@@ -15,12 +15,6 @@ $$
 
 >[!info]+ Remark: Starting Somewhere
 >The reader may wonder as to the level of rigor and ambiguity present in the naive definition of a set, which is valid because an overly naive and intuitive definition may leave logical gaps that lead to the reader misinterpreting its definition and subsequence properties. A more rigorous and less ambiguous definition can be constructed but doing so is far beyond the scope of this repository's treatment of real analysis. Nevertheless, more properties of sets may be explored by the reader in other aspects of the mathematical sciences—both in and outside of this repository of knowledge.
->
->An example of a definition that may be open to interpretation is what constitutes a soup. Everyone has an idea of what a soup is, and is considered fairly banal by many. However, some may raise questions on what fits the definition of soup:
->- *Borscht* is a famous European dish that is made from beets. Unlike other soups, however, it is traditionally served cold. Those who believe that soups are served hot may not consider this to be a soup. 
->- Is cereal a soup? If the definition of a soup is that it may be cold, then cereal may fit that definition. However, many consider it a snack or dessert item, but not a soup.
->
->With these questions in mind, what is a soup? Are there exceptions that should be considered soups? Perhaps the definition of a soup should be more precise and unambiguous so as to reduce the chances of an edge case occurring that makes it difficult to determine whether or not something qualifies for a soup.
 
 If $x$ is an object and $P$ is a *unary predicate*—a property or condition—the expression $P(x)$ asserts that $x$ satisfies property $P$. In naive set theory, the collection of all objects satisfying property $P$ is denoted by:
 $$
@@ -43,18 +37,6 @@ The objects comprising a set are termed its *elements* or *members*. If a set is
 >- If $R \notin R$, then $R$ satisfies the defining property, requiring that $R \in R$, equally a contradiction.
 >
 >In algorithmic database design, an analogous defect occurs when a query is permitted to reference an unbounded, self-referential domain without constraint (such as an execution rule that acts upon all rules that do not trigger themselves). To establish a solid foundation for analysis, mathematics requires an axiomatic framework, such as the *Zermelo-Fraenkel set theory* formulated by *Ernst Zermelo* and *Adolf Fraenkel*, that forbids unrestricted comprehension. In this formal framework, sets cannot be conjured from arbitrary verbal definitions; they can only be constructed from existing sets through bounded operations.
-
->[!example]+ Example: Simple Sets
->Below are examples of simple sets in day-to-day life:
->- In standard canonical scriptures of Christianity, the set of all wives of Adam contains Eve. Symbolically, this is represented as:
->  $$
->  \text{Set of all wives of Adam } = \{ \text{Eve} \} \tag{2}
->  $$
->- The set of all sovereign heads of state who have held office. 
->- The set of all people who attended the local concert:
-> $$
->  \text{Who attended the concert } = \{\text{Jeffrey, Mark, Samantha}  \} \tag{3}
->  $$
 
 ### The Inclusion Relation
 Mathematical set theory utilizes standardized relational symbols to express belonging, containment, and quantification:
@@ -129,23 +111,6 @@ $$
 >- **Union ($A \cup B$):** Corresponds to the logical disjunction $\lor$. In financial econometrics, if state $A$ denotes a domestic sovereign default and state $B$ denotes a banking liquidity crisis, $A \cup B$ encompasses all scenario paths where at least one systemic crisis materializes.
 >- **Intersection ($A \cap B$):** Corresponds to the logical conjunction $\wedge$. This isolates the compound shock: the market regime where sovereign default and banking liquidity collapse occur concurrently.
 >- **Difference ($A \setminus B$) and Complement ($A^c$):** Corresponds to conditional exclusion and negation $\neg$. The complement $A^c$ encompasses all benign macroeconomic states where sovereign default is avoided. The algebra of sets provides the exact logical grammar used to partition state spaces and isolate mutually exclusive outcomes.
-
->[!example]- Example: Pizza Preferences
->Let $C$ be the set of people who are interested in having pizza for dinner, where the two available options are Pepperoni, denoted by $A$, and Hawaiian, denoted by $B$. Thus, $A$ represents the set of people willing to eat Pepperoni, while $B$ represents the set of people willing to eat Hawaiian. Suppose that ten people participate in tonight's dinner:
->$$
->C = \{\text{Abel, Bart, Cain, Dan, Eve, Frank, Gerry, Harry, Iris, Jules}\} \tag{8}
->$$
->Suppose that Abel, Bart, and Cain exclusively prefer Pepperoni; Dan, Eve, Frank, and Gerry exclusively prefer Hawaiian; and Harry, Iris, and Jules are happy with either option (and therefore belong to both $A$ and $B$). The resulting sets and their intersection and relative differences are:
->$$
->\begin{align}
->A &= \{\text{Abel, Bart, Cain, Harry, Iris, Jules}\} \\[2mm]
->B &= \{\text{Dan, Eve, Frank, Gerry, Harry, Iris, Jules}\} \\[2mm]
->A \cap B &= \{\text{Harry, Iris, Jules}\} \\[2mm]
->A \setminus B &= \{\text{Abel, Bart, Cain}\} \\[2mm]
->B \setminus A &= \{\text{Dan, Eve, Frank, Gerry}\} \tag{9}
->\end{align}
->$$
->Now suppose that the gathering is expanded to an ambient set $D$ of twenty people, containing the original ten participants in $C$ together with ten additional guests who do not eat pizza. Since every member of $C$ belongs to $D$ and $C \neq D$, $C$ is a proper subset of $D$ ($C \subsetneq D$). The set of guests in $D$ who are not part of the original pizza group $C$ is the complement $C_D(C) = D \setminus C$ (or simply $C^c$ when the ambient set $D$ is understood from context).
 
 ---
 # Fundamental Axioms of Set Theory

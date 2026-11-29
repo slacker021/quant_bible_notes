@@ -8,7 +8,6 @@ This architectural separation is vital for quantitative finance. Financial syste
 
 ---
 # Structuring the Domain Model: Algorithmic Order Book and Execution
-
 To evaluate functional structures and interfaces, the application is modeled on an institutional electronic trading engine. This domain requires tracking limit orders, market sides, price-time priority levels, and matching behaviors.
 
 The structural properties of the market entities are represented by the following composite type definitions:
@@ -476,9 +475,9 @@ using Test
 
 The table below contrasts modern interface methodologies within the Julia ecosystem:
 
-| Interface Methodology | Verification Mode | Structural Model | Syntactic Overhead | Production Considerations |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Holy Traits** | Compile-Time (Dispatch) | Compositional / Orthogonal | Low | Built directly into core Julia without external dependencies. |
-| **`RequiredInterfaces.jl`** | Test-Time (Static Analysis) | Abstract Type Bound | Minimal | Lightweight dependency; ideal for package testing suites. |
-| **Informal Documentation** | Runtime Failures | Duck Typing | Zero | Fragile; prone to `MethodError` exceptions during live trading. |
-| **`Interfaces.jl`** | Test-Time (Property Checking) | Structural & Behavioral | Moderate | Enforces behavioral invariants alongside signature checks. |
+| Interface Methodology       | Verification Mode             | Structural Model           | Syntactic Overhead | Production Considerations                                       |
+| :-------------------------- | :---------------------------- | :------------------------- | :----------------- | :-------------------------------------------------------------- |
+| **Holy Traits**             | Compile-Time (Dispatch)       | Compositional / Orthogonal | Low                | Built directly into core Julia without external dependencies.   |
+| **`RequiredInterfaces.jl`** | Test-Time (Static Analysis)   | Abstract Type Bound        | Minimal            | Lightweight dependency; ideal for package testing suites.       |
+| **Informal Documentation**  | Runtime Failures              | Duck Typing                | Zero               | Fragile; prone to `MethodError` exceptions during live trading. |
+| **`Interfaces.jl`**         | Test-Time (Property Checking) | Structural & Behavioral    | Moderate           | Enforces behavioral invariants alongside signature checks.      |

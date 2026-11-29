@@ -225,15 +225,6 @@ The strict inequality $x < y$ is defined as $(x \le y) \wedge (x \ne y)$. The no
 >A partial order permits ambiguity: two states can be mutually incomparable, like vector bundles or multi-criteria preferences. A total order eliminates incomparability entirely. For any two coordinates along the real line, either one strictly precedes the other, or they designate the exact same point. In empirical measurement, total ordering ensures that any physical scalar (temperature, mass, pressure) or financial variable (asset price, yield, portfolio return) can be ranked on a definitive one-dimensional scale.
 >
 
->[!example]- Example: Avenger Versus Exorcist Class Grand Cruisers
->The *Imperium of Mankind* employs many classes of spacefaring vessels for various purposes, ranging from high-volume commerce to infantry transport. Among the classes of vessels is the *Grand Cruisers*, which is considered to be the largest class of space cruisers that can cruise through the Warp. Two notable examples of these cruisers are the *Avenger* and *Exorcist* classes. When it comes to measuring the acceleration of each cruiser, the Imperium of Mankind uses the *Gravity* $(G)$ as a unit of measurement. 
->
->Suppose that $A_{G}$ is the acceleration of the Avenger-class cruiser while $E_{G}$ is the acceleration of the Exorcist-class cruiser. The Imperium states that the Avenger-class has a max acceleration of $2.2 \ Gs$ while the Exorcist-class has a max acceleration of $1.99 \ Gs$. If the axioms of ordering hold, then the relationship between the two accelerations is: 
->$$
->A_{G} > E_{G} \text{ and } E_{G} < A_{G} \tag{16}
->$$
->In other words, the Avenger-class cruiser accelerates faster than the Exorcist-class cruiser. 
-
 >[!question]+ Application: Price-Time Priority and Linear Order in Financial Exchanges
 >Modern electronic financial exchanges organize incoming orders inside a Central Limit Order Book (CLOB). To execute transactions deterministically without ambiguity, the matching engine must project all competing trade interests onto a total order.
 >

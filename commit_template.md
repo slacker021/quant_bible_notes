@@ -1,11 +1,11 @@
 # General Git Message Template for Commits
-Below is the standard Git message commit template that is to be used for every single commit made, effective as of the time of this markdown document being created: 
+Below is the standard Git message commit template that is to be used for major single commits: 
 ```text
 <type>(<scope>): <subject line/title under 100 characters>
 
-- Rationale: The theoretical, formal, or visual motivation for the revision.
+- Rationale: The theoretical, formal, or visual motivation for the revision. 
 - Mechanics: The precise modification made (e.g., altered definition, refactored proof, updated frontmatter).
-- Coherence: Impact on downstream notes, Mathlib alignment, or garden rendering.
+- Coherence: Impact on downstream notes, Mathlib alignment, or garden rendering. What is the significance of this addition/alteration/removal?
 
 [Footer: Optional metadata, backlinks, and formal citations]
 Refs: [[Volume/Module#Target]] | Paper / Lemma Identifier
@@ -47,3 +47,7 @@ The footer maintains traceability in the form of custom metadata:
 - The use of grammatical contractions is (e.g. isn't, ain't, aren't, don't) are strictly prohibited.
 - The use of emojis is strictly prohibited.
 - All messages are to be typed in gender-neutral and third-person prose for uniformity, consistency, and impersonality.
+
+### Additional Notes
+- This commit standard need not be used for literally every single commit, especially if the commit contains very minor changes that do not warrant detailed documentation. 
+- This template must be used during major commits, such as when merging a new module into the main branch.
