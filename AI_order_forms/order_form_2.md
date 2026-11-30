@@ -3,8 +3,7 @@
 > **Usage Note:** This form is dedicated to **non-mathematical implementation chapters and modules** centered on Julia, software engineering, data structures, and concrete algorithms. Fill in **Section 1** and check the toggles in **Section 2**. Paste **Sections 1–6** to initiate **Phase 1 (Pre-Write Inspection)**. Paste **Section 7** only after reviewing and approving the agent's plan.
 
 ---
-
-## 1. Order Manifest (Parameters & Routing)
+# 1. Order Manifest (Parameters & Routing)
 
 Fill in all fields below. Delete unused options inside brackets `[Option A | Option B]`.
 
@@ -31,8 +30,7 @@ Fill in all fields below. Delete unused options inside brackets `[Option A | Opt
 * **Chapter-Specific Overrides:** `[None | e.g., "Reduce original examples quota from 5 to 3", "Include C++ interoperability comparison", etc.]`
 
 ---
-
-## 2. Governing Instructions, Filtering & Precedence
+# 2. Governing Instructions, Filtering & Precedence
 
 Before analyzing the source material, read the applicable documents in `[Agent Instructions Directory]`.
 
@@ -57,8 +55,7 @@ If two instruction documents conflict, resolve the conflict strictly in this ord
 * Do not rely on deprecated APIs, undocumented internals, or unverified third-party packages.
 
 ---
-
-## 3. Julia Engineering Mandates & Separation of Concerns
+# 3. Julia Engineering Mandates & Separation of Concerns
 
 ### Theoretical Quarantine Rule
 This order is strictly **implementation-focused**. Formal mathematical proofs, axiom-lemma-theorem chains, and external proof files are **prohibited** here.
@@ -81,8 +78,7 @@ This order is strictly **implementation-focused**. Formal mathematical proofs, a
 * **Explicit Contracts:** For every non-trivial function or data structure, clearly state its type signature, mutating (`!`) vs. non-mutating semantics, time/space complexity, and allocation behavior.
 
 ---
-
-## 4. Phase 1 — Pre-Write Inspection (STRICTLY READ-ONLY)
+# 4. Phase 1 — Pre-Write Inspection (STRICTLY READ-ONLY)
 
 **CRITICAL CONSTRAINT:** During Phase 1, **NO workspace files, markdown notes, or `.jl` scripts may be created, edited, or deleted.** Your sole deliverable is a structured Pre-Write Plan adhering to the seven-part contract below.
 
@@ -107,8 +103,7 @@ Present your plan using the exact seven sections below:
 Stop immediately after presenting the Phase 1 Plan and await **Phase 2 Approval**.
 
 ---
-
-## 5. Execution Architecture (Active Only After Phase 2 Approval)
+# 5. Execution Architecture (Active Only After Phase 2 Approval)
 
 ### If `Execution Scope = Single Chapter`
 The Lead Agent drafts the chapter markdown, writes the externalized `.jl` modules and unit tests, executes the verification checks, and completes the Audit Gate directly.
@@ -130,8 +125,7 @@ Chapters must be constructed strictly in order ($1, 2, \dots, N$):
 4. Repeat until Chapter $N$ passes the Audit Gate.
 
 ---
-
-## 6. Pre-Completion Audit Gate
+# 6. Pre-Completion Audit Gate
 
 No chapter is considered complete until the agent(s) verify and confirm all items below:
 
@@ -143,8 +137,7 @@ No chapter is considered complete until the agent(s) verify and confirm all item
 * [ ] **Backlink Integrity:** Every `(see [[...]])` backlink matches an exact filename in `Externalized Code & Tests Path` or `Prerequisite Scope`.
 
 ---
-
-## 7. Phase 2 — Execution Approval Trigger
+# 7. Phase 2 — Execution Approval Trigger
 
 *(Paste this section in a follow-up message ONLY after reviewing the Phase 1 Plan.)*
 

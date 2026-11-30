@@ -1,6 +1,11 @@
 # The Quant's Bible — Chapter & Module Order Form
+**Usage Note:** This form is dedicated to **mathematical theory chapters and modules** centered on Mathematics, Computer Science, Statistics, or Financial Economics. Thus, the chapter/module is expected to contain axioms, definitions, lemmas, propositions, theorems, and corollaries. This is not a software guide, but a treatise worded in the language of pure mathematics. 
 
-## 1\. Order Manifest (Parameters & Routing)
+Sections 1 to 4 are the first to be read by a high-level planning agentic orchastrator, which is the planning phase. 
+Sections 5 to 7 are the execution instructions read by both the planner and worker agents. 
+
+---
+# 1. Order Manifest (Parameters & Routing)
 
 Fill in all fields below. Delete unused options inside brackets `[Option A | Option B]`.
 
@@ -44,7 +49,8 @@ Fill in all fields below. Delete unused options inside brackets `[Option A | Opt
 
 * **Chapter-Specific Overrides:** `[None | e.g., "Reduce original examples quota from 5 to 3", "Omit section X of primary source", etc.]`
 
-## 2\. Governing Instructions, Filtering & Precedence
+---
+# 2. Governing Instructions, Filtering & Precedence
 
 Before analyzing the source material, read the applicable documents in `[Agent Instructions Directory]`.
 
@@ -82,7 +88,8 @@ If two instruction documents conflict, resolve the conflict strictly in this ord
 
 * Maintain a timeless, jurisdiction-invariant framing. Do not anchor core theory to transient regional statutes, specific calendar years, or ephemeral market commentary.
 
-## 3\. Track Mandates & Separation of Concerns
+---
+# 3. Track Mandates & Separation of Concerns
 
 ### Quarantine Rule (Preventing Hybrid Drift)
 
@@ -116,7 +123,8 @@ Mixing formal mathematical proofs and concrete software implementation in the sa
 
   4. **Externalize Full Implementations:** Place complete, runnable modules and unit test suites in the `Code & Tests Folder`. Keep the main chapter page focused on well-explained architectural excerpts, complexity/memory trade-offs, and backlinks to the full source files.
 
-## 4\. Phase 1 — Pre-Write Inspection (STRICTLY READ-ONLY)
+---
+# 4. Phase 1 — Pre-Write Inspection (STRICTLY READ-ONLY)
 
 **CRITICAL CONSTRAINT:** During Phase 1, **NO workspace files may be created, edited, or deleted.** Your sole deliverable is a structured Pre-Write Plan adhering to the contract below.
 
@@ -151,7 +159,8 @@ Present your plan using the exact seven sections below:
 
 Stop immediately after presenting the Phase 1 Plan and await **Phase 2 Approval**.
 
-## 5\. Execution Architecture (Active Only After Phase 2 Approval)
+---
+# 5. Execution Architecture (Active Only After Phase 2 Approval)
 
 ### If `Execution Scope = Single Chapter`
 
@@ -187,7 +196,8 @@ Chapters must be constructed strictly in order ($1, 2, \dots, N$):
 
 4. Repeat until Chapter $N$ passes the Audit Gate.
 
-## 6\. Pre-Completion Audit Gate
+---
+# 6. Pre-Completion Audit Gate
 
 No chapter is considered complete until the agent(s) verify and confirm all applicable items below:
 
@@ -205,7 +215,8 @@ No chapter is considered complete until the agent(s) verify and confirm all appl
 
   * *Implementation:* All externalized scripts compile and pass unit tests cleanly in the specified runtime; performance/allocation claims match observed behavior.
 
-## 7\. Phase 2 — Execution Approval Trigger
+---
+# 7. Phase 2 — Execution Approval Trigger
 
 *(Paste this section in a follow-up message ONLY after reviewing the Phase 1 Plan.)*
 
