@@ -1,0 +1,47 @@
+---
+dg-publish: true
+---
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $U$, $V$, and $W$ be vector spaces over $\mathbb{F}$ with unique additive identities $0_U \in U$, $0_V \in V$, and $0_W \in W$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), and let $I_U \in \mathcal{L}(U)$, $I_V \in \mathcal{L}(V)$, and $I_W \in \mathcal{L}(W)$ denote the respective identity operators ([[Chapter 1 - Vector Space of Linear Maps]]). Taking $U = V = W = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2) := (x_1 + x_2, x_2)$ and $S(x_1, x_2) := ((1_{\mathbb{F}} + 1_{\mathbb{F}})x_1, x_2)$—which are invertible with inverses $T^{-1}(x_1, x_2) = (x_1 - x_2, x_2)$ and $S^{-1}(x_1, x_2) = ((1_{\mathbb{F}} + 1_{\mathbb{F}})^{-1} x_1, x_2)$, satisfying $(ST)^{-1}(x_1, x_2) = ((1_{\mathbb{F}} + 1_{\mathbb{F}})^{-1} x_1 - x_2, x_2) = (T^{-1}S^{-1})(x_1, x_2)$—supplies an explicit non-degenerate witness satisfying the hypotheses of all three propositions simultaneously. Note that when any of $U, V, W$ equals the zero space $\{0\}$, every operator equality below holds at the sole vector $0$.
+
+---
+# Proposition 1
+Suppose that $T \in \mathcal{L}(V, W)$ is invertible ([[Chapter 4 - Invertibility and Isomorphisms]]), and let $S_1, S_2 \in \mathcal{L}(W, V)$ both be inverses of $T$. By definition of an inverse, $S_1$ and $S_2$ satisfy:
+$$
+\begin{gather}
+S_1 T = I_V, \qquad T S_2 = I_W \tag{1}
+\end{gather}
+$$
+Applying Proposition 3 of [[Proof of Algebraic Properties of Products of Linear Maps]] ($S_1 I_W = S_1$ and $I_V S_2 = S_2$), Proposition 2 of [[Proof of Algebraic Properties of Products of Linear Maps]] (associativity of composition), and step 1 yields:
+$$
+\begin{align}
+S_1 &= S_1 I_W \\[2mm]
+&= S_1 (T S_2) \\[2mm]
+&= (S_1 T) S_2 \\[2mm]
+&= I_V S_2 = S_2 \tag{2}
+\end{align}
+$$
+Step 2 establishes $S_1 = S_2$, proving that an invertible linear map has a unique inverse (denoted $T^{-1} \in \mathcal{L}(W, V)$ by [[Chapter 4 - Invertibility and Isomorphisms]]).
+
+---
+# Proposition 2
+Suppose that $T \in \mathcal{L}(V, W)$ is invertible, with unique inverse $T^{-1} \in \mathcal{L}(W, V)$ furnished by Proposition 1. By definition of $T^{-1}$ ([[Chapter 4 - Invertibility and Isomorphisms]]):
+$$
+\begin{gather}
+T^{-1} T = I_V \qquad \text{and} \qquad T T^{-1} = I_W \tag{3}
+\end{gather}
+$$
+Reading the two equations in step 3 with the roles of $T$ and $T^{-1}$ interchanged shows that $T \in \mathcal{L}(V, W)$ satisfies $T (T^{-1}) = I_W$ and $(T^{-1}) T = I_V$. By definition of invertibility and an inverse ([[Chapter 4 - Invertibility and Isomorphisms]]), $T^{-1}$ is invertible and $T$ is an inverse of $T^{-1}$. Applying Proposition 1 to the invertible map $T^{-1}$ forces $(T^{-1})^{-1} = T$.
+
+---
+# Proposition 3
+Suppose that $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$ are both invertible, with unique inverses $T^{-1} \in \mathcal{L}(V, U)$ and $S^{-1} \in \mathcal{L}(W, V)$ furnished by Proposition 1. By Proposition 1 of [[Proof of Algebraic Properties of Products of Linear Maps]], $ST \in \mathcal{L}(U, W)$ and $T^{-1} S^{-1} \in \mathcal{L}(W, U)$.
+
+Using associativity and identity properties of linear-map products (Propositions 2 and 3 of [[Proof of Algebraic Properties of Products of Linear Maps]]) together with the defining inverse equations $S^{-1} S = I_V$, $S S^{-1} = I_W$, $T^{-1} T = I_U$, and $T T^{-1} = I_V$ yields:
+$$
+\begin{align}
+(T^{-1} S^{-1})(S T) &= T^{-1} (S^{-1} S) T = T^{-1} I_V T = T^{-1} T = I_U \tag{4} \\[2mm]
+(S T)(T^{-1} S^{-1}) &= S (T T^{-1}) S^{-1} = S I_V S^{-1} = S S^{-1} = I_W \tag{5}
+\end{align}
+$$
+Step 4 and step 5 verify that $T^{-1} S^{-1} \in \mathcal{L}(W, U)$ is an inverse of $ST \in \mathcal{L}(U, W)$ ([[Chapter 4 - Invertibility and Isomorphisms]]). Therefore $ST$ is invertible, and Proposition 1 gives $(ST)^{-1} = T^{-1} S^{-1}$.
+$$\textbf{Q.E.D.}$$

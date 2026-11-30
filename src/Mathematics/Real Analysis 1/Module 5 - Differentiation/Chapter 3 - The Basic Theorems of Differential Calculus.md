@@ -161,7 +161,7 @@ $$
 While Rolle's theorem requires the rigid condition $f(a) = f(b)$, Joseph-Louis Lagrange recognized in 1797 that subtracting an affine secant correction yields an identity for generic differentiable functions:
 $$
 \begin{gather}
-\textbf{Theorem: Lagrange's Finite-Increment Theorem} \\[5mm]
+\textbf{Lagrange's Finite-Increment Theorem: } \\[5mm]
 \text{Let } f: [a, b] \to \mathbb{R} \text{ be a function satisfying:} \\[2mm]
 1. \text{ The function } f \text{ is continuous on the closed compact interval } [a, b]; \\[2mm]
 2. \text{ The function } f \text{ is differentiable on the open interior interval } (a, b). \\[3.5mm]

@@ -418,7 +418,7 @@ In many analytical problems, the relationship between dependent and independent 
 Suppose that $y = y(x)$ is a differentiable function satisfying an algebraic identity $F(x, y(x)) \equiv 0$ on an interval $I \subset \mathbb{R}$. Under appropriate smoothness conditions, differentiating both sides with respect to $x$ via the Chain Rule enables the determination of $y'(x)$ without resolving $y$ into an explicit functional form: 
 $$
 \begin{gather}
-\textbf{Proposition: The Implicit Derivative Proposition} \\[5mm]
+\textbf{Proposition: The Implicit Derivative} \\[5mm]
 \text{Let } x = x(t) \text{ and } y = y(t) \text{ be differentiable functions defined on an open neighborhood } U(t_0). \\[2mm]
 \text{Suppose that } x'(t_0) \neq 0. \text{ Then there exists a neighborhood } V(x_0) \text{ of } x_0 = x(t_0) \\[2mm]
 \text{on which the inverse function } t = t(x) \text{ is defined and differentiable, and the composite} \\[2mm]
@@ -562,7 +562,7 @@ As $x \to 0$, the factor $2x \sin(1/x)$ vanishes, but the term $\cos(1/x)$ oscil
 Even more striking is the divide between infinitely differentiable functions ($C^\infty$) and real-analytic functions ($C^\omega$). Augustin-Louis Cauchy discovered that a smooth function can be completely flat at an anchor point without being zero elsewhere:
 $$
 \begin{gather}
-\textbf{Theorem: The Cauchy Flatness Theorem} \\[5mm]
+\textbf{The Cauchy Flatness Theorem: } \\[5mm]
 \text{Consider the function } f: \mathbb{R} \to \mathbb{R} \text{ defined by:} \\[2mm]
 f(x) = \begin{cases} \exp\left(-\frac{1}{x^2}\right) & \text{if } x \neq 0 \\ 0 & \text{if } x = 0 \end{cases} \\[3.5mm]
 \text{Then } f \in C^\infty(\mathbb{R}), \text{ and every derivative of } f \text{ vanishes at the origin:} \\[2mm]

@@ -1,0 +1,33 @@
+---
+dg-publish: true
+---
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with unique additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), let $U \subseteq V$ be an arbitrary subset, and let $V' = \mathcal{L}(V, \mathbb{F})$ be the dual space equipped with its pointwise vector space structure over $\mathbb{F}$ and zero functional $0_{V'} := 0_{\mathcal{L}(V, \mathbb{F})}$ ([[Chapter 6 - Duality]], [[Chapter 1 - Vector Space of Linear Maps]], [[Proof of Vector Space Structure of the Space of Linear Maps]]). Recall from [[Chapter 6 - Duality]] that the annihilator of $U$ is the subset $U^0 := \{\varphi \in V' : \varphi(u) = 0_{\mathbb{F}} \text{ for all } u \in U\}$. Taking $V = \mathbb{F}^3$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $U = \{(1_{\mathbb{F}}, 0_{\mathbb{F}}, 0_{\mathbb{F}}), (0_{\mathbb{F}}, 1_{\mathbb{F}}, 0_{\mathbb{F}})\}$—where $U^0 = \{c\varphi_3 : c \in \mathbb{F}\}$ for $\varphi_3(x_1, x_2, x_3) := x_3$ is a subspace of $(\mathbb{F}^3)'$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+
+---
+### Boundary Cases ($U = \varnothing$, $U = \{0_V\}$, and $U = V$)
+1. **Empty Subset ($U = \varnothing$):** Every $\varphi \in V'$ satisfies $\varphi(u) = 0_{\mathbb{F}}$ for all $u \in \varnothing$ vacuously, so $\varnothing^0 = V'$, which is a subspace of $V'$.
+2. **Zero Subset ($U = \{0_V\}$):** By Proposition 1 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]], $\varphi(0_V) = 0_{\mathbb{F}}$ for every $\varphi \in V'$, so $\{0_V\}^0 = V'$, a subspace of $V'$.
+3. **Full Space ($U = V$):** Every $\varphi \in V^0$ satisfies $\varphi(v) = 0_{\mathbb{F}}$ for all $v \in V$, so $\varphi = 0_{V'}$ by function equality ([[Chapter 4 - Functions and Cardinality]]); hence $V^0 = \{0_{V'}\}$, which is a subspace of $V'$.
+
+---
+### Verification of the Subspace Criterion for $U^0$
+Because $U^0 \subseteq V'$ by definition, [[Proof of the Subspace Criterion]] establishes that $U^0$ is a subspace of $V'$ provided $U^0$ contains $0_{V'}$ and is closed under addition and scalar multiplication.
+
+1. **Additive Identity ($0_{V'} \in U^0$):** For every $u \in U$, the definition of the zero linear functional gives $0_{V'}(u) = 0_{\mathbb{F}}$. Thus $0_{V'} \in U^0$.
+2. **Closure under Addition:** Let $\varphi, \psi \in U^0$ be arbitrary, so $\varphi, \psi \in V'$ and $\varphi(u) = 0_{\mathbb{F}}$ and $\psi(u) = 0_{\mathbb{F}}$ for all $u \in U$. By pointwise addition in $V'$ ([[Chapter 1 - Vector Space of Linear Maps]]), for every $u \in U$:
+$$
+\begin{gather}
+(\varphi + \psi)(u) = \varphi(u) + \psi(u) = 0_{\mathbb{F}} + 0_{\mathbb{F}} = 0_{\mathbb{F}} \tag{1}
+\end{gather}
+$$
+   Step 1 places $\varphi + \psi \in U^0$.
+3. **Closure under Scalar Multiplication:** Let $\lambda \in \mathbb{F}$ and $\varphi \in U^0$ be arbitrary. By pointwise scalar multiplication in $V'$ ([[Chapter 1 - Vector Space of Linear Maps]]), for every $u \in U$:
+$$
+\begin{gather}
+(\lambda \varphi)(u) = \lambda \big(\varphi(u)\big) = \lambda \cdot 0_{\mathbb{F}} = 0_{\mathbb{F}} \tag{2}
+\end{gather}
+$$
+   Step 2 places $\lambda \varphi \in U^0$.
+
+Applying [[Proof of the Subspace Criterion]] concludes that $U^0$ is a subspace of $V'$.
+$$\textbf{Q.E.D.}$$

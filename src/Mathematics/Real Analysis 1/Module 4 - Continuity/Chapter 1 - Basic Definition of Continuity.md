@@ -357,7 +357,6 @@ Furthermore, because every directional half-interval $(a - \delta, a)$ and $(a, 
 ### 2. Thomae’s Function: Rational Discontinuity, Irrational Continuity
 Consider the function $R: (0, 1) \to \mathbb{R}$, introduced by *Carl Johannes Thomae*, defined by:
 $$R(x) := \begin{cases} \frac{1}{q}, & \text{if } x = \frac{p}{q} \in \mathbb{Q} \cap (0, 1) \text{ in lowest terms } (p, q \in \mathbb{N}, \ \gcd(p, q) = 1) \\ 0, & \text{if } x \in (0, 1) \setminus \mathbb{Q} \end{cases} \tag{10}$$
-
 $$\begin{gather}
 \textbf{Proposition: Dense-Irrational Continuity of Thomae's Function} \\[5mm]
 \text{Thomae's function } R \text{ is discontinuous at every rational point } a \in \mathbb{Q} \cap (0, 1), \\[2mm]

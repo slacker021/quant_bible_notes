@@ -24,7 +24,6 @@ In the realm of real numbers, *addition* and *multiplication* form the two funda
 
 ### The Field Axioms
 The field axioms establish the algebraic mechanics of addition and multiplication upon $\mathbb{R}$, ensuring that elementary arithmetic operations can be inverted and combined consistently:
-
 ##### Axioms of Addition
 $$
 \begin{gather}

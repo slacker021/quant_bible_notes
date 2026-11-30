@@ -423,7 +423,7 @@ write "$\\text{Universal } 2\\delta(\\varepsilon)$" at (4.85, 0.15) in teal, sma
 Just as compactness transforms local boundedness into global boundedness, compactness forces pointwise continuity to become uniform continuity: 
 $$
 \begin{gather}
-\textbf{Theorem: Cantor's Uniform Continuity Theorem} \\[5mm]
+\textbf{Cantor's Uniform Continuity Theorem: } \\[5mm]
 \text{Let } K \subset \mathbb{R} \text{ be a compact set, and let } f: K \to \mathbb{R}. \\[2mm]
 \text{If } f \text{ is continuous at every point of } K, \text{ then } f \text{ is uniformly continuous on } K.
 \end{gather}
@@ -512,7 +512,7 @@ A jump discontinuity would excise an open gap from the codomain, preventing the 
 A continuous injective mapping from an interval onto an interval possesses an inverse that is automatically continuous: 
 $$
 \begin{gather}
-\textbf{Theorem: The Continuous Inverse Mapping Theorem} \\[5mm]
+\textbf{Theorem: The Continuous Inverse Mappings} \\[5mm]
 \text{Let } I \subseteq \mathbb{R} \text{ be an interval, and let } f: I \to \mathbb{R} \text{ be continuous and strictly monotonic.} \\[2mm]
 \text{Let } J = f(I) \text{ denote the image interval. Then the inverse mapping } f^{-1}: J \to I \text{ exists,} \\[2mm]
 \text{is strictly monotonic in the same direction as } f, \text{ and is continuous at every point of } J.

@@ -449,7 +449,7 @@ The strategy of the proof isolates each of the finitely many discontinuity nodes
 A fundamental question regarding the algebraic structure of $\mathcal{R}[a, b]$ is whether integrability is preserved under function composition. While the composition of two arbitrary integrable functions generally fails to be integrable (as demonstrated in the Pathological Gallery below), post-composition by a continuous mapping is universally valid: 
 $$
 \begin{gather}
-\textbf{Theorem: Continuous Composition Integrability Theorem} \\[5mm]
+\textbf{Continuous Composition Integrability Theorem: } \\[5mm]
 \text{Let } f \in \mathcal{R}[a, b] \text{ with image } f([a, b]) \subseteq [c, d] \subset \mathbb{R}. \\[2mm]
 \text{If } \phi: [c, d] \to \mathbb{R} \text{ is continuous on } [c, d], \text{ then the composite function:} \\[3.5mm]
 (\phi \circ f)(x) := \phi(f(x)) \\[3.5mm]

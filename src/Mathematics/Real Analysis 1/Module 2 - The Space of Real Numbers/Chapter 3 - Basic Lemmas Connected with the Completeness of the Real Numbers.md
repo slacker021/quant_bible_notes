@@ -29,7 +29,7 @@ $$
 With the definitions of sequences and nested intervals in place, the first fundamental lemma of completeness can be formulated. Geometrically, these intervals contract as the index $n$ increases. The completeness of the real numbers guarantees that a nested sequence of closed intervals must contract around at least one common real point:
 $$
 \begin{gather}
-\textbf{Lemma: The Cauchy-Cantor Principle (Nested Interval Lemma)} \\[5mm]
+\textbf{Lemma: The Cauchy-Cantor Principle of Nested Intervals} \\[5mm]
 \text{For any sequence of nested closed intervals } I_1 \supset I_2 \supset \dots \supset I_n \supset \dots, \\[2mm]
 \text{there exists at least one point } c \in \mathbb{R} \text{ that belongs to all of them.} \\[3.5mm]
 \bigcap_{n=1}^\infty I_n \neq \emptyset \\[3.5mm]

@@ -300,7 +300,7 @@ where $c_n \in \mathbb{C}$ and $z_0 \in \mathbb{C}$ is the center of expansion. 
 The structural foundation of power series convergence rests on *Abel's Lemma*, which demonstrates that boundedness of terms at a single point forces absolute and uniform convergence throughout a smaller open disk: 
 $$
 \begin{gather}
-\textbf{Lemma: Abel's Lemma for Power Series} \\[5mm]
+\textbf{Abel's Lemma for Power Series: } \\[5mm]
   \text{Suppose the sequence of terms } \big(c_n (z_1 - z_0)^n\big)_{n=0}^\infty \text{ is bounded for some } z_1 \neq z_0; \\[2mm]
   \text{that is, there exists } M > 0 \text{ such that } |c_n| |z_1 - z_0|^n \le M \text{ for all } n \ge 0. \\[2mm]
   \text{Then for every } z \in \mathbb{C} \text{ satisfying } |z - z_0| < |z_1 - z_0|, \\[2mm]
