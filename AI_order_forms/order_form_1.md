@@ -49,6 +49,8 @@ Fill in all fields below. Delete unused options inside brackets `[Option A | Opt
 
 * **Chapter-Specific Overrides:** `[None | e.g., "Reduce original examples quota from 5 to 3", "Omit section X of primary source", etc.]`
 
+* **Additional Readings / Citations Path:** `[None | Exact Workspace Path to Appendix Citations File (e.g., .../Appendix/Citations.md)]`
+
 ---
 # 2. Governing Instructions, Filtering & Precedence
 
@@ -130,7 +132,7 @@ Mixing formal mathematical proofs and concrete software implementation in the sa
 
 ### Required Plan Output Contract
 
-Present your plan using the exact seven sections below:
+Present your plan using the exact eight sections below:
 
 2. **Canonical Primitive Inventory:**
 
@@ -157,6 +159,10 @@ Present your plan using the exact seven sections below:
 
    * Provide the proposed chapter breakdown and a locked **Fact & Symbol Registry** (Theoretical) or **API & Type Registry** (Implementation) establishing canonical titles, filenames, and notation across all chapters in the module.
 
+8. **Secondary Source Citations Plan (Required if `Additional Readings / Citations Path` is not `None`):**
+
+   * List the proposed secondary sources per chapter (if any), the exact target `Citations.md` file path within the designated `Appendix` directory, and for each source specify its topic label, author/venue, verified URL (or local path), classification tag (`[Deeper Rigor]`, `[Context]`, `[Further Reading]`, `[Intuition]`, or `[Alternative Proof]`), and a one-sentence annotation. Do **not** modify `Citations.md` during Phase 1.
+
 Stop immediately after presenting the Phase 1 Plan and await **Phase 2 Approval**.
 
 ---
@@ -164,17 +170,17 @@ Stop immediately after presenting the Phase 1 Plan and await **Phase 2 Approval*
 
 ### If `Execution Scope = Single Chapter`
 
-The Lead Agent executes drafting, artifact generation, and self-auditing directly according to the approved Phase 1 Plan.
+The Lead Agent executes drafting, artifact generation, citation updates (if `Additional Readings / Citations Path` is enabled), and self-auditing directly according to the approved Phase 1 Plan.
 
 ### If `Execution Scope = Full Module`
 
-Because a full module exceeds safe single-agent context limits, execution must be coordinated sequentially across specialized agentic trios:
+Because a full module exceeds safe single-agent context limits, execution must be coordinated sequentially across specialized agentic teams:
 
-* **Lead Agent:** Owns the approved Phase 1 Plan and the read-only **Shared Registry** (exact titles, filenames, symbols/APIs). Dispatches trios sequentially and verifies each chapter's Audit Gate before advancing.
+* **Lead Agent:** Owns the approved Phase 1 Plan and the read-only **Shared Registry** (exact titles, filenames, symbols/APIs). Dispatches teams sequentially and verifies each chapter's Audit Gate before advancing.
 
-* **Per-Chapter Agentic Trio:**
+* **Per-Chapter Agentic Team:**
 
-  1. **Reader Agent:** Parses the assigned chapter (plus its exercises and appendices) against the Lead Agent's Shared Registry, and passes a clean, self-contained specification to both the Writer Agent and the Specialist Agent.
+  1. **Reader Agent:** Parses the assigned chapter (plus its exercises and appendices) against the Lead Agent's Shared Registry, and passes a clean, self-contained specification to the Writer Agent, Specialist Agent, and Citations Agent.
 
   2. **Writer Agent:** Drafts the main chapter markdown file—prose, LaTeX statement blocks or code excerpts, standardized Obsidian callouts, Easy-TikZ figures, and exact backlinks—strictly adhering to the Shared Registry.
 
@@ -184,15 +190,27 @@ Because a full module exceeds safe single-agent context limits, execution must b
 
      * *If `Track = Implementation` (**Code & Verification Agent**):* Writes runnable modules and unit tests in the `Code & Tests Folder`, executes all tests in the target runtime, and verifies type-stability, memory allocations, and edge-case handling.
 
+  4. **Citations Agent:**
+
+     * *Scope & Activation:* Active when `Secondary Sources` is not `Prohibited` and `Additional Readings / Citations Path` is specified. Operates strictly on the designated `Citations.md` file in the `Appendix` directory (creating it with `dg-publish: true` YAML frontmatter, `# Non-Module-Specific`, and `# Module-Specific Secondary Sources` sections if absent, or preserving all existing entries if present).
+
+     * *Placement & Backlink Alignment:* Inserts chapter-specific citations under the corresponding `### Module <N>` and `##### [[<Exact Chapter Filename>|<Display Chapter Title>]]` heading, matching the exact chapter filename from the Shared Registry. Any overarching module-wide or volume-wide secondary sources are placed under `# Non-Module-Specific` → `### Secondary Sources` only if not already listed.
+
+     * *Canonical Entry Format:* Formats each chapter-specific entry on a single bullet line as:
+       `- **<Topic / Concept>** · [<Source Title>](<URL>) (*<Author(s), Publication or Platform>*) — \`[<Tag>]\` <One-sentence annotation explaining how the source supports the chapter.>`
+       where `<Tag>` is strictly one of `[Deeper Rigor]`, `[Context]`, `[Further Reading]`, `[Intuition]`, or `[Alternative Proof]`.
+
+     * *Verification & Non-Destructive Editing:* Cites only verified, accessible sources actually consulted or approved in the Phase 1 Plan (never fabricating URLs, authors, or titles), avoids duplicate entries, and leaves all existing citations for other chapters and modules untouched.
+
 ### Sequential Context-Isolation Loop
 
 Chapters must be constructed strictly in order ($1, 2, \dots, N$):
 
-1. Trio $1$ receives its scope and the Shared Registry from the Lead Agent and completes Chapter $1$.
+1. Team $1$ receives its scope and the Shared Registry from the Lead Agent and completes Chapter $1$.
 
-2. Chapter $1$ must pass the **Pre-Completion Audit Gate** (Section 6\) before Trio $2$ begins.
+2. Chapter $1$ must pass the **Pre-Completion Audit Gate** (Section 6\) before Team $2$ begins.
 
-3. **Zero Instruction Relay:** Trio $k$ shall **not** pass conversational notes, summaries, or ad-hoc instructions to Trio $k+1$ (to prevent working-memory degradation). Trio $k+1$ reads only the finalized Chapter $k$ file(s), the Shared Registry, and its own source chapter.
+3. **Zero Instruction Relay:** Team $k$ shall **not** pass conversational notes, summaries, or ad-hoc instructions to Team $k+1$ (to prevent working-memory degradation). Team $k+1$ reads only the finalized Chapter $k$ file(s), the Shared Registry, and its own source chapter.
 
 4. Repeat until Chapter $N$ passes the Audit Gate.
 
@@ -214,6 +232,8 @@ No chapter is considered complete until the agent(s) verify and confirm all appl
   * *Theoretical:* Zero inline proofs on the chapter page; every proof ends with $\textbf{Q.E.D.}$; all proofs pass the 8-point checklist in `Proofs and Derivations.md` (including Non-Vacuity Witness and Negative Mutation checks) and Lean 4 check (if required).
 
   * *Implementation:* All externalized scripts compile and pass unit tests cleanly in the specified runtime; performance/allocation claims match observed behavior.
+
+* \[ \] **Secondary Sources & Citations (If Enabled):** All approved secondary sources for the chapter are recorded in the designated `Citations.md` file under the exact `### Module <N>` and `##### [[Exact Chapter Filename|Display Title]]` heading, using the canonical `- **Topic** · [Title](URL) (*Author, Venue*) — \`[Tag]\` Annotation` format, with verified URLs and zero unintended edits to other chapters' entries.
 
 ---
 # 7. Phase 2 — Execution Approval Trigger
