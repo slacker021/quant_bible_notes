@@ -18,237 +18,214 @@ dg-publish: true
 # Module-Specific Secondary Sources
 
 ### Module 1
-##### Chapter 2
-1. https://math.stackexchange.com/questions/4720195/well-defined-set-in-naive-set-theory
-2. https://web.stanford.edu/class/archive/cs/cs103/cs103.1232/lectures/04/Condensed%20Slides.pdf
-3. https://plato.stanford.edu/entries/russell-paradox/
-4. https://faculty.etsu.edu/gardnerr/3000/notes-MR/Gerstein-2-4.pdf
-5. https://cse.buffalo.edu/~xinhe/cse191/Classnotes/note04-1x2.pdf
-6. https://people.math.ethz.ch/~halorenz/4students/LogikGT/Ch13.pdf
-7. https://math.stackexchange.com/questions/631042/direct-proof-of-empty-set-being-subset-of-every-set
-8. https://people.math.ethz.ch/~halorenz/4students/Algebra/AC.pdf
-9. https://www.cuemath.com/data/de-morgans-law/
-10. https://math.stackexchange.com/questions/3706996/review-of-proof-of-demorgan-s-law-for-sets
-11. https://math.stackexchange.com/questions/2895603/prove-distributive-law-of-sets
 
-##### Chapter 3
-1. https://math.libretexts.org/Bookshelves/Applied_Mathematics/Calculus_for_Business_and_Social_Sciences_Corequisite_Workbook_(Dominguez_Martinez_and_Saykali)/02%3A_Cartesian_Coordinate_System/2.02%3A_Ordered_Pairs
-2. https://www.ebsco.com/research-starters/mathematics/coordinate-geometry/
-3. https://math.libretexts.org/Courses/Monroe_Community_College/MTH_220_Discrete_Math/6%3A_Relations/6.3%3A_Equivalence_Relations_and_Partitions
-4. https://math.stackexchange.com/questions/4018718/particular-proof-of-the-fundamental-theorem-of-equivalence-relations
-5. https://proofwiki.org/wiki/Fundamental_Theorem_on_Equivalence_Relations
-6. https://math.libretexts.org/Courses/Monroe_Community_College/MTH_220_Discrete_Math/4%3A_Sets/4.4%3A_Cartesian_Products
-7. https://math.stackexchange.com/questions/2827670/empty-cartesian-product-what-is-mathbbr0
-8. https://math.stackexchange.com/questions/4646939/proof-for-existence-of-a-set-of-cartesian-products
-9. https://youtu.be/x92k7egQWNY?si=gyEWUKbvrsruOKQk
-10. https://youtu.be/XmkGxHZDer8?si=Tq5GHTYCFRA57a9E
-11. https://math.stackexchange.com/questions/4018718/particular-proof-of-the-fundamental-theorem-of-equivalence-relations
-12. https://www3.cs.stonybrook.edu/~pfodor/courses/CSE215/L10-Sets.pdf
-13. https://proofwiki.org/wiki/Cartesian_Product_Distributes_over_Union
-14. https://www.adammil.net/math/topic_topSetHypos.html
+##### [[Chapter 1 - Basic Rules of Logic|Chapter 1: Basic Rules of Logic]]
+- **Principle of Bivalence, Atomic Propositions & Axiomatic Foundations** · [Classical Logic](https://plato.stanford.edu/entries/logic-classical/) (*Stewart Shapiro & Teresa Kouri Kissel, Stanford Encyclopedia of Philosophy*) — `[Deeper Rigor]` Formalizes classical bivalent propositional semantics, deductive systems, and the distinction between semantic bivalence and syntactic excluded middle.
+- **Implication & Vacuous Truth** · [The Logic of Conditionals](https://plato.stanford.edu/entries/conditionals/) (*Dorothy Edgington, Stanford Encyclopedia of Philosophy*) — `[Context]` Clarifies truth-functional material implication, why false antecedents yield vacuous truth, and how formal conditionals diverge from natural language.
+- **Direct Proof, Contraposition & Proof by Contradiction** · [Mathematical Reasoning: Writing and Proof (Ch. 2–3)](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Book%3A_Mathematical_Reasoning__Writing_and_Proof_(Sundstrom)) (*Ted Sundstrom, Mathematics LibreTexts*) — `[Further Reading]` Provides rigorous, proof-oriented exposition and worked examples of direct proof, contraposition, and contradiction tailored to analysis preparation.
+- **De Morgan's Laws & Propositional Equivalences** · [de Morgan's Laws](https://mathworld.wolfram.com/deMorgansLaws.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Concise reference uniting the propositional-logic and set-theoretic dual formulations of De Morgan's Laws.
+- **Logical Connectives & Proof Templates** · [6.042J Mathematics for Computer Science (Spring 2015)](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) (*Albert Meyer & Adam Chlipala, MIT OpenCourseWare*) — `[Intuition]` High-signal lecture notes and videos bridging propositional logic, inference rules, and proof templates.
+- **Boolean Algebra & Digital Switching Circuits** · [The Mathematics of Boolean Algebra](https://plato.stanford.edu/entries/boolalg-math/) (*J. Donald Monk, Stanford Encyclopedia of Philosophy*) — `[Further Reading]` Rigorously connects two-valued propositional logic to the Boolean algebraic structures underlying digital computers.
 
-##### Chapter 4
-1. https://math.stackexchange.com/questions/2187701/prove-that-if-an-inverse-function-exists-then-it-is-unique
-2. https://proofwiki.org/wiki/Inverse_Mapping_is_Unique
-3. https://math.stackexchange.com/questions/2187701/prove-that-if-an-inverse-function-exists-then-it-is-unique
-4. https://youtu.be/mCnjpnhLeDU?si=Z3yJO7AI7jWK2tit
-5. https://youtu.be/oUw-XPLy-dc?si=yimLojx92gNTZz0N
-6. https://math.stackexchange.com/questions/523906/show-that-function-compositions-are-associative
-7. https://youtu.be/LfWpJeAQsvU?si=9bTT0aUela9GwQId
-8. https://math.stackexchange.com/questions/2957139/cantors-theorem-with-proof-and-example
-9. https://math.stackexchange.com/questions/699117/proving-properties-of-the-images-and-inverse-images-of-functions
-10. https://planetmath.org/directimage
-11. https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/An_Introduction_to_Proof_via_Inquiry-Based_Learning_(Ernst)/08%3A_New_Page/8.04%3A_New_Page
-12. https://math.stackexchange.com/questions/359693/overview-of-basic-results-about-images-and-preimages
-13. https://math.stackexchange.com/questions/1026674/preimage-of-the-complement
+##### [[Chapter 2 - Naive Set Theory|Chapter 2: Naive Set Theory]]
+- **The Naive Concept of a Set & Axiomatic Transition** · [The Early Development of Set Theory](https://plato.stanford.edu/entries/settheory-early/) (*José Ferreirós, Stanford Encyclopedia of Philosophy*) — `[Context]` Traces Cantor's naive formulation of sets, the 1850–1930 foundational crisis, and the transition to axiomatic set theory.
+- **Russell's Paradox & Unrestricted Comprehension** · [Russell's Paradox](https://plato.stanford.edu/entries/russell-paradox/) (*Andrew David Irvine & Harry Deutsch, Stanford Encyclopedia of Philosophy*) — `[Context]` Authoritative account of how unrestricted comprehension fails and forced axiomatic restraint.
+- **Extensionality, Separation & ZFC Axioms** · [Set Theory](https://plato.stanford.edu/entries/set-theory/) (*Joan Bagaria, Stanford Encyclopedia of Philosophy*) — `[Deeper Rigor]` Formal first-order presentation of ZFC axioms, including the Separation schema, Replacement, and the cumulative hierarchy.
+- **Axiom of Choice** · [The Axiom of Choice](https://plato.stanford.edu/entries/axiom-choice/) (*John L. Bell, Stanford Encyclopedia of Philosophy*) — `[Context]` Details Zermelo's formulation, non-constructive nature, equivalents (Zorn's Lemma, Well-Ordering), and independence in ZFC.
+- **Axiom of Choice (Algebraic & Analytic Context)** · [The Axiom of Choice](https://people.math.ethz.ch/~halorenz/4students/Algebra/AC.pdf) (*ETH Zürich Lecture Notes*) — `[Further Reading]` Concise mathematical treatment of the Axiom of Choice and its standard equivalents.
+- **Empty Set Inclusion & Set-Algebraic Identities** · [Proofs and Concepts: The Fundamentals of Abstract Mathematics](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Proofs_and_Concepts_-_The_Fundamentals_of_Abstract_Mathematics_(Morris_and_Morris)) (*Dave Witte Morris & Joy Morris, Mathematics LibreTexts*) — `[Alternative Proof]` Clean formal proofs of vacuous subset inclusion ($\emptyset \subseteq X$) and Boolean set laws.
+
+##### [[Chapter 3 - Cartesian Products and Relations|Chapter 3: Cartesian Products and Relations]]
+- **Ordered Pair (Kuratowski) & Coordinate Uniqueness** · [Ordered Pair](https://mathworld.wolfram.com/OrderedPair.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Concise formal reference for Kuratowski's set-theoretic encoding $(x, y) := \{\{x\}, \{x, y\}\}$ and its coordinate-uniqueness property.
+- **Cartesian Products & ZFC Construction** · [5.4: Cartesian Products](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Book%3A_Mathematical_Reasoning__Writing_and_Proof_(Sundstrom)/05%3A_Set_Theory/5.04%3A_Cartesian_Products) (*Ted Sundstrom, Mathematics LibreTexts*) — `[Further Reading]` Covers Cartesian product construction, non-commutativity, and set-theoretic foundations of ordered pairs.
+- **Equivalence Relations, Classes & Partitions** · [6.3: Equivalence Relations and Partitions](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Book%3A_Mathematical_Reasoning__Writing_and_Proof_(Sundstrom)/06%3A_Functions/6.03%3A_Injections_Surjections_and_Bijections) (*Ted Sundstrom, Mathematics LibreTexts*) — `[Alternative Proof]` Rigorous bijection proof between equivalence relations on $X$ and partitions of $X$.
+- **Fundamental Theorem on Equivalence Relations** · [Fundamental Theorem on Equivalence Relations](https://proofwiki.org/wiki/Fundamental_Theorem_on_Equivalence_Relations) (*ProofWiki*) — `[Deeper Rigor]` Step-by-step formal proof establishing the correspondence between equivalence relations and partitions.
+- **Partial Orders, Posets & Total Orders** · [Partially Ordered Set](https://mathworld.wolfram.com/PartiallyOrderedSet.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Standard reference for poset axioms, comparability, total orders, and canonical examples including $(\mathcal{P}(M), \subseteq)$.
+- **Componentwise Dominance vs. Lexicographic Order** · [Lexicographic Order](https://mathworld.wolfram.com/LexicographicOrder.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Intuition]` Defines lexicographic total ordering on Cartesian products and contrasts it with componentwise product orders.
+- **Distributivity of Cartesian Products** · [Cartesian Product Distributes over Union](https://proofwiki.org/wiki/Cartesian_Product_Distributes_over_Union) (*ProofWiki*) — `[Alternative Proof]` Direct element-chasing proof of Cartesian product distributivity over set unions.
+
+##### [[Chapter 4 - Functions and Cardinality|Chapter 4: Functions and Cardinality]]
+- **Functions, Injections, Surjections & Bijections** · [Gentle Introduction to the Art of Mathematics](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Gentle_Introduction_to_the_Art_of_Mathematics_(Fields)) (*Joseph Fields, Mathematics LibreTexts*) — `[Further Reading]` Rigorously builds functions as left-total, single-valued subsets of $X \times Y$ and develops injectivity, surjectivity, and bijectivity.
+- **Uniqueness of Inverse Mappings** · [Inverse Mapping is Unique](https://proofwiki.org/wiki/Inverse_Mapping_is_Unique) (*ProofWiki*) — `[Deeper Rigor]` Formal proof that whenever an inverse mapping exists, it is uniquely determined.
+- **Preimage Operator vs. Pointwise Inverse** · [Preimage](https://mathworld.wolfram.com/Preimage.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Separates the set-valued preimage operator $f^{-1}: \mathcal{P}(Y) \to \mathcal{P}(X)$ from pointwise inverse functions and summarizes Boolean preservation properties.
+- **Direct Image of a Mapping** · [Direct Image](https://planetmath.org/directimage) (*PlanetMath*) — `[Deeper Rigor]` Formalizes the direct image operator $f(A)$ and its basic set-inclusion properties.
+- **Characteristic (Indicator) Mappings** · [Indicator Function](https://mathworld.wolfram.com/IndicatorFunction.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Formalizes $\chi_E$ and its algebraic identities with unions, intersections, and complements.
+- **Cantor's Theorem ($|X| < |\mathcal{P}(X)|$)** · [Cantor's Theorem](https://mathworld.wolfram.com/CantorsTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Alternative Proof]` Concise proof via diagonalization showing no surjection $X \to \mathcal{P}(X)$ exists.
+- **Image & Preimage Boolean Properties** · [Mathematical Reasoning: Writing and Proof (Ch. 6: Functions)](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Book%3A_Mathematical_Reasoning__Writing_and_Proof_(Sundstrom)/06%3A_Functions) (*Ted Sundstrom, Mathematics LibreTexts*) — `[Alternative Proof]` Comprehensive proofs of direct-image intersection failure ($f(A \cap B) \subseteq f(A) \cap f(B)$), preimage Boolean preservation, and injectivity/surjectivity characterizations.
 
 ### Module 2
 
-##### Chapter 1
-1. https://mathworld.wolfram.com/FieldAxioms.html
-2. https://www.math.uchicago.edu/~boller/IBL/M162script6.pdf
-3. https://mathworld.wolfram.com/Subtraction.html
-4. https://mathworld.wolfram.com/AdditiveGroup.html
-5. https://math.libretexts.org/Bookshelves/Analysis/Introduction_to_Mathematical_Analysis_I_(Lafferriere_Lafferriere_and_Nguyen)/01%3A_Tools_for_Analysis/1.4%3A_Ordered_Field_Axioms
-6. https://mathworld.wolfram.com/DedekindsAxiom.html
-7. https://math.stackexchange.com/questions/3794168/help-with-a-proof-of-a-consequence-from-the-axioms-of-addition-and-multiplicatio
-8. https://youtu.be/5ppfmcB7KnE?si=8DEBEsm7BLlzhyUu
-9. https://youtu.be/aRqabK3-f8I?si=nTSAPK1rHY6lvIvy
-10. https://math.stackexchange.com/questions/2086757/proof-verification-for-proving-greatest-lower-bound-for-a-set-with-a-lower-bound
-11. https://mathworld.wolfram.com/GreatestLowerBound.html
+##### [[Chapter 1 - Basic Properties of Real Numbers|Chapter 1: Basic Properties of Real Numbers]]
+- **Field Axioms & Additive Group Structure** · [Field Axioms](https://mathworld.wolfram.com/FieldAxioms.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Concise axiomatic reference for the field operations and algebraic identities underlying $\mathbb{R}$.
+- **Ordered Field Axioms & Compatibility with Operations** · [Section 1.4: Ordered Field Axioms](https://math.libretexts.org/Bookshelves/Analysis/Introduction_to_Mathematical_Analysis_I_(Lafferriere_Lafferriere_and_Nguyen)/01%3A_Tools_for_Analysis/1.4%3A_Ordered_Field_Axioms) (*Lafferriere, Lafferriere & Nguyen, Mathematics LibreTexts*) — `[Deeper Rigor]` Rigorous derivation of order-field compatibility rules and standard algebraic consequences in $\mathbb{R}$.
+- **Ordered Field Axioms (IBL Treatment)** · [M162 Script 6: The Real Numbers](https://www.math.uchicago.edu/~boller/IBL/M162script6.pdf) (*John Boller, University of Chicago*) — `[Alternative Proof]` Inquiry-based axiomatic development of ordered fields and completeness from first principles.
+- **Dedekind Continuity & Foundations of Completeness** · [Dedekind's Contributions to the Foundations of Mathematics](https://plato.stanford.edu/entries/dedekind-foundations/) (*Stanford Encyclopedia of Philosophy*) — `[Context]` Historical and foundational analysis of Dedekind cuts, line-completeness, and eliminating gaps in $\mathbb{Q}$.
+- **Axiom of Completeness (Dedekind's Axiom)** · [Dedekind's Axiom](https://mathworld.wolfram.com/DedekindsAxiom.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Compact formal statement of Dedekind continuity and its equivalence to the completeness of the real line.
+- **Greatest Lower Bound & Supremum Principles** · [Greatest Lower Bound](https://mathworld.wolfram.com/GreatestLowerBound.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formal characterization of infima and lower bounds alongside their duality with least upper bounds.
 
-##### Chapter 2
-1. https://mathworld.wolfram.com/InductiveSet.html
-2. https://math.stackexchange.com/questions/1227114/clarifying-the-definition-of-an-inductive-set
-3. https://math.stackexchange.com/questions/3224764/why-is-the-definition-of-inductive-set-well-defined
-4. https://math.stackexchange.com/questions/283/is-0-a-natural-number
-5. https://math.stackexchange.com/questions/215846/how-do-you-prove-that-proof-by-induction-is-a-proof
-6. https://math.libretexts.org/Courses/Coalinga_College/Math_for_Educators_(MATH_010A_and_010B_CID120)/03%3A_The_Real_Number_System/3.02%3A_Whole_and_Natural_Numbers
-7. https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Elementary_Number_Theory_(Raji)/02%3A_Prime_Numbers/2.03%3A_The_Fundamental_Theorem_of_Arithmetic
-8. https://math.stackexchange.com/questions/2141369/proof-of-the-fundamental-theorem-of-arithmeticv
-9. https://www.math.uh.edu/~minru/spring11/fundamental-theorem.pdf
-10. https://math.stackexchange.com/questions/1581173/proof-of-euclids-lemma
-11. https://www.youtube.com/watch?v=2FlMkP7jqQo
-12. https://math.stackexchange.com/questions/2228718/understanding-a-proof-of-axiom-of-archimedes
-13. https://youtu.be/051WWg9twO0?si=90w3cPhB0dqTTRPY
+##### [[Chapter 2 - The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers|Chapter 2: The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers]]
+- **Inductive Sets & Natural Numbers** · [Inductive Set](https://mathworld.wolfram.com/InductiveSet.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formal set-theoretic definition of inductive sets used to construct $\mathbb{N}$ as the minimal inductive subset of $\mathbb{R}$.
+- **Role of Zero in $\mathbb{N}$** · [Is 0 a Natural Number?](https://math.stackexchange.com/questions/283/is-0-a-natural-number) (*Mathematics Stack Exchange*) — `[Context]` Clarifies the convention split between classical analysis ($\mathbb{N} = \{1, 2, \dots\}$) and set-theoretic/von Neumann foundations ($0 = \emptyset$).
+- **Principle of Mathematical Induction** · [How Do You Prove That Proof by Induction Is a Proof?](https://math.stackexchange.com/questions/215846/how-do-you-prove-that-proof-by-induction-is-a-proof) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Explains how induction follows from the inductive-set definition of $\mathbb{N}$ and its equivalence to the Well-Ordering Principle.
+- **Fundamental Theorem of Arithmetic** · [Section 2.3: The Fundamental Theorem of Arithmetic](https://math.libretexts.org/Bookshelves/Combinatorics_and_Discrete_Mathematics/Elementary_Number_Theory_(Raji)/02%3A_Prime_Numbers/2.03%3A_The_Fundamental_Theorem_of_Arithmetic) (*Wissam Raji, Mathematics LibreTexts*) — `[Deeper Rigor]` Complete proof of unique prime factorization separating existence (induction) from uniqueness (Euclid's Lemma).
+- **Euclid's Lemma** · [Proof of Euclid's Lemma](https://math.stackexchange.com/questions/1581173/proof-of-euclids-lemma) (*Mathematics Stack Exchange*) — `[Alternative Proof]` Clean Bézout-identity and well-ordering proofs of Euclid's Lemma underpinning unique factorization.
+- **Principle of Archimedes** · [Understanding a Proof of the Axiom of Archimedes](https://math.stackexchange.com/questions/2228718/understanding-a-proof-of-axiom-of-archimedes) (*Mathematics Stack Exchange*) — `[Intuition]` Walks through the supremum-based proof by contradiction showing $\mathbb{N}$ is unbounded in $\mathbb{R}$.
+- **Errors in Computations, IEEE 754 & Machine Epsilon** · [What Every Computer Scientist Should Know About Floating-Point Arithmetic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html) (*David Goldberg, ACM Computing Surveys*) — `[Further Reading]` Canonical reference on IEEE 754 binary representation, machine epsilon, rounding error propagation, and catastrophic cancellation.
 
-##### Chapter 3
-1. https://math.stackexchange.com/questions/3797645/help-with-proof-of-borel-lebesgue-theorem
-2. https://personal.math.ubc.ca/~feldman/m320/bolzano.pdf
-3. https://math.stackexchange.com/questions/551630/subset-of-a-countable-set-is-itself-countable
+##### [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|Chapter 3: Basic Lemmas Connected with the Completeness of the Real Numbers]]
+- **Borel-Lebesgue (Heine-Borel) Principle** · [Heine-Borel Theorem](https://mathworld.wolfram.com/Heine-BorelTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formal statement of compactness in $\mathbb{R}^n$ as closed and bounded, with historical Borel-Lebesgue context.
+- **Borel-Lebesgue Proof Techniques** · [Help with Proof of Borel-Lebesgue Theorem](https://math.stackexchange.com/questions/3797645/help-with-proof-of-borel-lebesgue-theorem) (*Mathematics Stack Exchange*) — `[Alternative Proof]` Detailed bisection and supremum-based proof of the finite subcover property on closed bounded intervals.
+- **Bolzano-Weierstrass Principle** · [Bolzano-Weierstrass Theorem](https://mathworld.wolfram.com/Bolzano-WeierstrassTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Connects the limit-point formulation for bounded infinite sets with the convergent-subsequence formulation.
+- **Bolzano-Weierstrass (Lecture Proof)** · [The Bolzano-Weierstrass Theorem](https://personal.math.ubc.ca/~feldman/m320/bolzano.pdf) (*Joel Feldman, University of British Columbia*) — `[Alternative Proof]` Concise university lecture proof of Bolzano-Weierstrass via nested interval bisection.
 
-##### Chapter 4
-1. https://math.stackexchange.com/questions/659302/how-to-prove-that-mathbbq-the-rationals-is-a-countable-set
-2. https://math.stackexchange.com/questions/333221/how-to-prove-that-the-set-of-rational-numbers-are-countable
-3. https://math.stackexchange.com/questions/237300/why-is-the-set-of-all-real-numbers-uncountable
-4. https://math.stackexchange.com/questions/489186/prove-that-the-set-of-all-algebraic-numbers-is-countable
-5. https://sites.math.rutgers.edu/~greenfie/mill_courses/math411/pdfstuff/mratner.pdf
-6. https://math.stackexchange.com/questions/1204501/cardinality-of-transcendental-numbers
-7. https://youtu.be/OxGsU8oIWjY?si=bEmaD1H4cNGwCOu9
-8. https://math.stackexchange.com/questions/4868354/different-ways-to-describe-hilberts-hotel
-9. https://youtu.be/Uj3_KqkI9Zo?si=QGlAobLp0j9bloPk
-10. https://mathworld.wolfram.com/HilbertHotel.html
+##### [[Chapter 4 - The Cardinality of the Continuum|Chapter 4: The Cardinality of the Continuum]]
+- **Subsets & Unions of Countable Sets** · [Section 1.4: Some Theorems on Countable Sets](https://math.libretexts.org/Bookshelves/Analysis/Mathematical_Analysis_(Zakon)/01%3A_Set_Theory/1.04%3A_Some_Theorems_on_Countable_Sets) (*Elias Zakon, Mathematics LibreTexts*) — `[Deeper Rigor]` Formal proofs that subsets of countable sets and countable unions of countable sets remain countable.
+- **Countability of $\mathbb{Q}$ & Countable Sets** · [Section 9.5: Countable Sets](https://math.libretexts.org/Bookshelves/Mathematical_Logic_and_Proof/Proofs_and_Concepts_-_The_Fundamentals_of_Abstract_Mathematics_(Morris_and_Morris)/09%3A_Cardinality/9.05%3A_Countable_sets) (*Dave Witte Morris & Joy Morris, Mathematics LibreTexts*) — `[Alternative Proof]` Proof-oriented exposition of countable-set closure properties and Cantor's enumeration of $\mathbb{Q}$.
+- **Subsets of Countable Sets** · [Subset of a Countable Set Is Itself Countable](https://math.stackexchange.com/questions/551630/subset-of-a-countable-set-is-itself-countable) (*Mathematics Stack Exchange*) — `[Alternative Proof]` Direct well-ordering construction of a bijection from $\mathbb{N}$ to any infinite subset of a countable set.
+- **Uncountability of $\mathbb{R}$ (Cantor's Diagonal Argument)** · [Cantor Diagonal Method](https://mathworld.wolfram.com/CantorDiagonalMethod.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Summarizes Cantor's 1891 diagonalization proof establishing $\mathfrak{c} > \aleph_0$.
+- **Countability of Algebraic Numbers & Transcendental Complement** · [Algebraic Number](https://mathworld.wolfram.com/AlgebraicNumber.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Connects the countability of integer-polynomial roots to the uncountability of transcendental numbers.
+- **Countability of Algebraic Numbers (Lecture Notes)** · [Countability of the Algebraic Numbers](https://sites.math.rutgers.edu/~greenfie/mill_courses/math411/pdfstuff/mratner.pdf) (*Michael Ratner*) — `[Alternative Proof]` Short, self-contained height-function proof that the set of algebraic numbers is countable.
+- **Hilbert's Hotel & Infinite Cardinality** · [Hilbert Hotel](https://mathworld.wolfram.com/HilbertHotel.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Intuition]` Illustrates Dedekind-infinite sets and $\aleph_0 \cdot \aleph_0 = \aleph_0$ via Hilbert's classic thought experiment.
 
 ### Module 3
 
-##### Chapter 1
-1. https://www.youtube.com/watch?v=O-quXJi6-ws&vl=en
-2. https://www.youtube.com/watch?v=RmsvftFNMtE
-3. https://math.stackexchange.com/questions/882250/proving-that-a-convergent-sequence-has-a-unique-limit
-4. https://math.stackexchange.com/questions/213936/prove-convergent-sequences-are-bounded
-5. https://math.stackexchange.com/questions/1452823/proof-of-the-cauchy-criterion-for-series
-6. https://math.stackexchange.com/questions/2636629/is-there-a-way-to-remember-the-limit-definition-for-e
-7. https://www.youtube.com/watch?v=EGVNs0AxEKw
-8. https://youtu.be/HaOwPqGM-kE?si=RwyG7zf3IrF7abFj
-9. https://www.whitman.edu/mathematics/cgt_online/book/section01.06.html
-10. https://mathworld.wolfram.com/FaulhabersFormula.html
-11. https://math.stackexchange.com/questions/1667258/how-is-faulhabers-formula-derived
+##### [[Chapter 1 - Limits of Sequences|Chapter 1: Limits of Sequences]]
+- **Limit of a Sequence, Error Tolerance & Basic Limit Laws** · [5.1: Sequences (Calculus Volume 2)](https://openstax.org/books/calculus-volume-2/pages/5-1-sequences) (*OpenStax*) — `[Deeper Rigor]` Structured $\varepsilon$-$N$ treatment of sequence limits, uniqueness, boundedness, and the $(1+1/n)^n$ exponential limit.
+- **Cauchy Criterion for Convergence** · [3.13: Cauchy Sequences. Completeness](https://math.libretexts.org/Bookshelves/Analysis/Mathematical_Analysis_(Zakon)/03%3A_Vector_Spaces_and_Metric_Spaces/3.13%3A_Cauchy_Sequences._Completeness) (*Elias Zakon, Mathematics LibreTexts*) — `[Deeper Rigor]` Rigorously connects intrinsic Cauchy convergence to completeness of $\mathbb{R}$ (and metric spaces) without presupposing a limit value.
+- **Weierstrass Monotone Convergence Theorem & Euler's Number ($e$)** · [2.3: Monotone Sequences](https://math.libretexts.org/Bookshelves/Analysis/Introduction_to_Mathematical_Analysis_I_(Lafferriere_Lafferriere_and_Nguyen)/02%3A_Sequences/2.3%3A_Monotone_Sequences) (*Lafferriere, Lafferriere & Nguyen, Mathematics LibreTexts*) — `[Alternative Proof]` Presents the formal Monotone Convergence Theorem proof via completeness and establishes convergence of $(1+1/n)^n$.
+- **Bolzano-Weierstrass for Sequences** · [7.3: The Bolzano-Weierstrass Theorem](https://math.libretexts.org/Bookshelves/Analysis/Real_Analysis_(Boman_and_Rogers)/07%3A_Intermediate_and_Extreme_Values/7.03%3A_The_Bolzano-Weierstrass_Theorem) (*Eugene Boman & Robert Rogers, Mathematics LibreTexts*) — `[Alternative Proof]` Self-contained real analysis proof of Bolzano-Weierstrass for bounded sequences tied directly to completeness.
+- **Inferior & Superior Partial Limits ($\limsup$ / $\liminf$)** · [2.5: Limit Superior and Limit Inferior](https://math.libretexts.org/Bookshelves/Analysis/Introduction_to_Mathematical_Analysis_I_(Lafferriere_Lafferriere_and_Nguyen)/02%3A_Sequences/2.5%3A_Limit_Superior_and_Limit_Inferior) (*Lafferriere, Lafferriere & Nguyen, Mathematics LibreTexts*) — `[Deeper Rigor]` Formalizes $\limsup$ and $\liminf$ via tail suprema/infima and proves their characterization as extremal subsequential limits.
+- **Cauchy Criterion for Series & Absolute Convergence** · [Absolute Convergence](https://mathworld.wolfram.com/AbsoluteConvergence.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Concise reference on absolute vs. conditional convergence and why absolute convergence implies ordinary convergence.
+- **Cauchy Condensation Test** · [Cauchy Condensation Test](https://mathworld.wolfram.com/CauchyCondensationTest.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Alternative Proof]` States the dyadic condensation criterion and its direct application to series convergence.
+- **Dirichlet $p$-Series** · [p-Series](https://mathworld.wolfram.com/p-Series.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Establishes the convergence threshold $p > 1$ and divergence for $p \le 1$ of $\sum n^{-p}$.
+- **Riemann's Rearrangement Theorem** · [Riemann Series Theorem](https://mathworld.wolfram.com/RiemannSeriesTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Shows how terms of a conditionally convergent series can be rearranged to converge to any extended real value.
+- **Leibniz Alternating Series Test** · [Alternating Series Test](https://mathworld.wolfram.com/AlternatingSeriesTest.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes Leibniz's criterion and alternating remainder error bounds.
+- **Faulhaber's Formula for Power Sums** · [Faulhaber's Formula](https://mathworld.wolfram.com/FaulhabersFormula.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Reference for closed-form polynomial expressions of $\sum_{k=1}^n k^p$ via Bernoulli numbers.
+- **Periodicity of Rational $q$-ary Expansions** · [Repeating Decimal](https://mathworld.wolfram.com/RepeatingDecimal.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Connects long-division remainders, the pigeonhole principle, and eventual periodicity of rational numbers in integer bases $q \ge 2$.
 
-##### Chapter 2
-1. https://peer.asee.org/a-geometrical-derivation-of-the-three-trigonometric-identities.pdf
-2. https://www.youtube.com/watch?v=4iKHG9ffoVI
+##### [[Chapter 2 - Limits of Functions|Chapter 2: Limits of Functions]]
+- **Historical Origins of Functional Limits** · [Augustin-Louis Cauchy](https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/) (*J. J. O'Connor & E. F. Robertson, MacTutor History of Mathematics*) — `[Context]` Traces Cauchy's 19th-century *Cours d'Analyse* rigorization of limits and continuity away from informal infinitesimals.
+- **Cauchy's Calculus & Rigorization** · [Cauchy's Calculus](https://mathshistory.st-andrews.ac.uk/Extras/Cauchy_Calculus/) (*J. J. O'Connor & E. F. Robertson, MacTutor History of Mathematics*) — `[Context]` Examines Cauchy's original limit definitions and early analysis proofs.
+- **Càdlàg Price Trajectories & Jump Discontinuities** · [Càdlàg](https://en.wikipedia.org/wiki/C%C3%A0dl%C3%A0g) (*Wikipedia*) — `[Further Reading]` Connects one-sided functional limits directly to right-continuous-with-left-limits (RCLL) sample paths in stochastic processes.
+- **Equivalence of Cauchy & Heine Limit Definitions** · [Limit of a Function](https://en.wikipedia.org/wiki/Limit_of_a_function) (*Wikipedia*) — `[Deeper Rigor]` Summarizes the equivalence between $\varepsilon$-$\delta$ (Cauchy) and sequential (Heine) characterizations of functional limits at accumulation points.
+- **Filter Bases & Limits Over an Arbitrary Base** · [Filters in Topology](https://en.wikipedia.org/wiki/Filters_in_topology) (*Wikipedia*) — `[Deeper Rigor]` Develops Cartan/Bourbaki filter bases and convergence along a filter, unifying sequence limits, punctured-neighborhood limits, one-sided limits, and limits at infinity.
+- **Limit of a Composite Function & Outer Discontinuity Trap** · [Limit of Composite Function](https://proofwiki.org/wiki/Limit_of_Composite_Function) (*ProofWiki*) — `[Deeper Rigor]` Gives the exact hypotheses (outer continuity or local avoidance $g(x) \neq b$) required to prevent the classic outer-discontinuity failure in $\lim f(g(x))$.
+- **Limits of Monotonic Functions** · [Limit of Monotone Real Function/Increasing](https://proofwiki.org/wiki/Limit_of_Monotone_Real_Function/Increasing) (*ProofWiki*) — `[Alternative Proof]` Proves that monotonic functions on intervals always possess finite or infinite one-sided limits via supremum/infimum bounds.
+- **Fundamental Trigonometric Limit ($\sin x / x \to 1$)** · [Limit of Sine of X over X](https://www.sfu.ca/math-coursenotes/Math%20157%20Course%20Notes/sec_TrigLimits.html) (*Simon Fraser University*) — `[Alternative Proof]` Presents the non-circular geometric area/squeeze proof of $\lim_{x \to 0} \frac{\sin x}{x} = 1$, avoiding L'Hôpital circularity.
 
 ### Module 4
 
-##### Chapter 1
-1. https://faculty.etsu.edu/gardnerr/5210/notes/9-3.pdf
-2. https://math.stackexchange.com/questions/455296/can-a-function-with-just-one-point-in-its-domain-be-continuous
-3. https://mathworld.wolfram.com/ContinuousMap.html
-4. https://www.stat.cmu.edu/~arinaldo/Teaching/36752/S18/Scribed_Lectures/Apr5.pdf
-5. https://math.stackexchange.com/questions/914387/characterization-of-continuity-in-terms-of-preimages-of-open-sets
-6. https://math.stackexchange.com/questions/437829/the-preimage-of-continuous-function-on-a-closed-set-is-closed
-7. https://math.stackexchange.com/questions/4921706/confused-about-one-detail-on-proof-relating-two-sided-limits-with-one-sided-li
-8. https://users.math.msu.edu/users/yanb/chapter4.pdf
-9. https://math.stackexchange.com/questions/1932688/proving-discontinuity-using-epsilon-delta-definition-have-i-understood-this-cor
-10. https://math.stackexchange.com/questions/417219/proof-that-the-dirichlet-function-is-discontinuous
-11. https://mathworld.wolfram.com/ThomaeFunction.html
+##### [[Chapter 1 - Basic Definition of Continuity|Chapter 1: Basic Definition of Continuity]]
+- **Historical Transition to $\varepsilon$-$\delta$ Continuity** · [Continuity and Infinitesimals](https://plato.stanford.edu/entries/continuity/) (*John L. Bell, Stanford Encyclopedia of Philosophy*) — `[Context]` Traces the historical shift from geometric/infinitesimal intuition (Euler, Cauchy) to static Weierstrassian $\varepsilon$-$\delta$ and topological neighborhood formulations.
+- **Pointwise & Topological Continuity** · [Continuous Function](https://mathworld.wolfram.com/ContinuousFunction.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Concise reference contrasting metric $\varepsilon$-$\delta$ continuity with open-set topological continuity.
+- **Isolated Points & Accumulation Limits** · [Basic Analysis 1 (Ch. 3)](https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/mit18_100af20_basic_analysis.pdf) (*Jiri Lebl*) — `[Deeper Rigor]` Rigorously develops continuity on arbitrary subsets $S \subseteq \mathbb{R}$, handling vacuous continuity at isolated points and equivalence with $\lim_{x \to c} f(x) = f(c)$ at cluster points.
+- **Continuity via Local Oscillation** · [Oscillation](https://mathworld.wolfram.com/Oscillation.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Defines local oscillation $\omega(f; a)$ and its role in characterizing continuity via $\omega(f; a) = 0$.
+- **Directional Continuity & Jump Dislocation Operator** · [Jump Discontinuity](https://mathworld.wolfram.com/JumpDiscontinuity.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes left/right limits, jump magnitude $\Delta f(a) = f(a^+) - f(a^-)$, and discontinuities of the first kind.
+- **Taxonomy of Discontinuities** · [Discontinuity](https://mathworld.wolfram.com/Discontinuity.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Classifies removable, jump, and essential/infinite discontinuities across real functions.
+- **Removable Singularities & Continuous Extensions** · [Removable Discontinuity](https://mathworld.wolfram.com/RemovableDiscontinuity.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes removable discontinuities and unique continuous extension across punctured neighborhoods.
+- **Pathological Gallery: Dirichlet Function** · [Dirichlet Function](https://mathworld.wolfram.com/DirichletFunction.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Intuition]` Reference for the nowhere-continuous indicator $\mathbf{1}_{\mathbb{Q}}$.
+- **Pathological Gallery: Thomae's Function** · [Thomae's Function](https://mathworld.wolfram.com/ThomaeFunction.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Intuition]` Documents the popcorn function, continuous at all irrationals and discontinuous at all rationals.
+- **Pathological Gallery: Topologist's Sine Curve** · [Topologist's Sine Curve](https://mathworld.wolfram.com/TopologistsSineCurve.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Intuition]` Illustrates essential oscillatory breakdown via $\sin(1/x)$ near the origin.
 
-##### Chapter 2
-1. https://math.stackexchange.com/questions/3741661/proof-of-the-continuity-of-composite-functions-in-metric-spaces
-2. https://mathworld.wolfram.com/BolzanosTheorem.html
-3. https://youtu.be/FjC53qBsWcg?si=GRvbCm0xKNmqH3UQ
-4. https://math.stackexchange.com/questions/3941443/some-confusion-about-the-proof-for-darbouxs-theorem
-5. https://math.stackexchange.com/questions/3337253/first-weierstrass-theorems-about-boundedness-of-a-function-within-closed-bounde
-6. https://mathworld.wolfram.com/ExtremeValueTheorem.html
-7. https://math.stackexchange.com/questions/376589/extreme-value-theorem-proof-help
-8. https://math.stackexchange.com/questions/4402754/proving-the-heine-cantor-theorem-on-uniform-continuity-but-using-sequences
-9. https://planetmath.org/proofofheinecantortheorem
-10. https://math.stackexchange.com/questions/252538/how-do-i-prove-a-uniformly-continuous-function-preserves-cauchy-sequences
-11. https://math.stackexchange.com/questions/836892/a-question-regarding-the-inverse-of-continuous-mappings
+##### [[Chapter 2 - Properties of Continuous Functions|Chapter 2: Properties of Continuous Functions]]
+- **Local Regularity, Algebraic Combinations & Composition** · [Introduction to Real Analysis (Ch. 2.2)](https://digitalcommons.trinity.edu/cgi/viewcontent.cgi?article=1006&context=mono) (*William F. Trench, Trinity University Digital Commons*) — `[Alternative Proof]` Rigorous, concise proofs of local boundedness, local sign preservation, algebraic combinations, and composition of continuous functions.
+- **Vector Lattice Structure of $C(E)$** · [Riesz Space](https://ncatlab.org/nlab/show/Riesz+space) (*nLab*) — `[Deeper Rigor]` Formalizes vector lattices (Riesz spaces) and highlights $C(X)$ under pointwise operations and $\max/\min$ joins/meets as the canonical functional-analytic prototype.
+- **Bolzano's Theorem & Analytic Continuity** · [Bernard Bolzano](https://plato.stanford.edu/entries/bolzano/) (*Edgar Morscher, Stanford Encyclopedia of Philosophy*) — `[Context]` Covers Bolzano's 1817 purely analytic proof of the Intermediate Value Theorem and his early rigorous formulation of continuity.
+- **Bolzano–Cauchy Intermediate Value Theorem** · [Intermediate Value Theorem](https://mathworld.wolfram.com/IntermediateValueTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Standard reference statement and context for Bolzano's theorem and the intermediate value property.
+- **The Darboux Converse Trap (Conway Base-13 Function)** · [Arithmetic Digit Manipulation and The Conway Base-13 Function](https://arxiv.org/pdf/2103.10249) (*Lyam K. Boylan, arXiv*) — `[Further Reading]` Directly illustrates the Darboux converse trap via John H. Conway's base-13 function, which satisfies the intermediate value property on every interval while being everywhere discontinuous.
+- **Weierstrass Boundedness & Extreme Value Theorems** · [Extreme Value Theorem](https://mathworld.wolfram.com/ExtremeValueTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Concise reference for the Weierstrass boundedness and attainment theorems on compact intervals.
+- **Uniform Continuity & Quantifier Ordering Asymmetry** · [Uniform Continuity](https://mathworld.wolfram.com/UniformContinuity.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Intuition]` Contrasts pointwise $\delta(\varepsilon; x)$ dependence with uniform $\delta(\varepsilon)$ and classic breakdown examples such as $1/x$ on $(0,1)$.
+- **Heine–Cantor Theorem & Metric Completions** · [uniformly continuous map](https://ncatlab.org/nlab/show/uniformly+continuous+map) (*nLab*) — `[Deeper Rigor]` Covers the Heine–Cantor theorem on compact spaces, preservation of Cauchy sequences, and unique continuous extension to metric completions.
+- **Uniform Continuity & Continuous Extensions (Undergraduate Proofs)** · [Basic Analysis: Introduction to Real Analysis](https://www.jirka.org/ra/) (*Jiří Lebl, Oklahoma State University*) — `[Alternative Proof]` Clean treatment of uniform continuity on compact intervals (Section 3.4), Cauchy sequence preservation, continuous extensions, and Lipschitz functions.
+- **Quantitative Modulus of Continuity** · [Chapter 8: More on Continuity](https://www.stat.cmu.edu/~cshalizi/754/notes/lecture-08.pdf) (*Department of Statistics, Carnegie Mellon University*) — `[Deeper Rigor]` Authoritative reference on $\omega_f(\delta)$, monotonicity, subadditivity, and characterization of uniform continuity via $\lim_{\delta \to 0^+} \omega_f(\delta) = 0$.
+- **Lipschitz Continuity** · [Lipschitz Function](https://mathworld.wolfram.com/LipschitzFunction.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formal definition and properties of $C^{0,1}$ Lipschitz maps.
+- **Hölder Regularity Hierarchy** · [Hölder Condition](https://mathworld.wolfram.com/HoelderCondition.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes $C^{0,\alpha}$ Hölder continuity within the regularity hierarchy $C^{0,1} \subset C^{0,\alpha} \subset \mathrm{UC} \subset C(E)$.
+- **Strictly Monotonic Continuous Inverse Mapping** · [2.2: Continuity (Inverse Function Theorem for Monotonic Functions)](https://digitalcommons.trinity.edu/cgi/viewcontent.cgi?article=1006&context=mono) (*William F. Trench, Mathematics LibreTexts*) — `[Alternative Proof]` Proves that a strictly monotonic continuous function on an interval maps to an interval and possesses a strictly monotonic continuous inverse.
 
 ### Module 5
 
-##### Chapter 1
-1. https://math.stackexchange.com/questions/393176/prove-that-the-derivative-is-unique
-2. https://wl.apsva.us/wp-content/uploads/sites/38/2016/08/6.3-completed-notes.pdf
-3. https://www.zweigmedia.com/RealWorld/proofs/powerruleproof.html
-4. https://math.stackexchange.com/questions/199447/proof-of-derivative-of-ex-is-ex-without-using-chain-rule
-5. https://vchan2.github.io/2021Calculus/Trig_derivatives_proofs.pdf
+##### [[Chapter 1 - Differentiable Functions|Chapter 1: Differentiable Functions]]
+- **Uniqueness of the Derivative** · [Prove that the Derivative is Unique](https://math.stackexchange.com/questions/393176/prove-that-the-derivative-is-unique) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Verifies that the linear functional $df(x_0)$ and derivative value are uniquely determined by the first-order affine approximation.
+- **Carathéodory Differentiability Criterion** · [Carathéodory Derivative](https://mathworld.wolfram.com/CaratheodoryDerivative.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Alternative Proof]` Formulates pointwise differentiability via a continuous factor $\varphi(x)$ without dividing by $x - x_0$.
+- **Nowhere-Differentiable Continuous Functions (Weierstrass's Monster)** · [Weierstrass Function](https://mathworld.wolfram.com/WeierstrassFunction.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Summarizes Weierstrass's 1872 construction $W(x) = \sum a^n \cos(b^n \pi x)$ and Hardy's 1916 sharpening $ab \ge 1$.
+- **Derivative of Exponential Functions** · [Proof that $(e^x)' = e^x$ Without the Chain Rule](https://math.stackexchange.com/questions/199447/proof-of-derivative-of-ex-is-ex-without-using-chain-rule) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Provides a direct limit-based derivation of $(e^x)' = e^x$ independent of the Chain Rule.
 
-##### Chapter 2
-1. https://math.stackexchange.com/questions/1357127/proving-linearity-of-derivative
-2. https://physicspages.com/pdf/Mathematics/Generalized%20product%20rule%20-%20Leibniz's%20formula.pdf
-3. https://math.mit.edu/~djk/18_01/chapter03/proof06.html
-4. https://math.stackexchange.com/questions/194062/derivative-of-an-even-function-is-odd-and-vice-versa
-5. https://math.stackexchange.com/questions/487806/concerning-carath%C3%A9odorys-criteria-of-differentiability-and-a-proof-that-differe
-6. https://mathworld.wolfram.com/CaratheodoryDerivative.html
-7. https://math.stackexchange.com/questions/1180686/how-to-prove-the-chain-rule
-8. https://math.stackexchange.com/questions/315835/prove-the-relation-involving-derivative-of-inverse-of-a-function
-9. https://youtu.be/Q6-QZxUDfE0?si=F-KN2V0NKtBVUh33
-10. https://youtu.be/i-Mbkz4tDhU?si=jOC6i0-eRa54eBjz
-11. https://youtu.be/05kEWaKA1b0?si=TN5syqNRXmgT2Agu
-12. https://youtu.be/SvQXbg6Nzh4?si=WEXlqpSFFJXquxQX
-13. https://math.stackexchange.com/questions/1566874/proof-that-the-derivative-of-a-constant-is-zero
-14. https://youtu.be/PplaBASQ_3M?si=QF3AqsXM58KKqs9y
+##### [[Chapter 2 - The Basic Rules of Differentiation|Chapter 2: The Basic Rules of Differentiation]]
+- **Carathéodory Criterion & Chain Rule** · [Concerning Carathéodory's Criterion of Differentiability](https://math.stackexchange.com/questions/487806/concerning-carath%C3%A9odorys-criteria-of-differentiability-and-a-proof-that-differe) (*Mathematics Stack Exchange*) — `[Alternative Proof]` Demonstrates how Carathéodory's continuous-factor characterization yields a division-by-zero-free proof of the Chain Rule.
+- **Derivative of an Inverse Function** · [Relation Involving the Derivative of an Inverse Function](https://math.stackexchange.com/questions/315835/prove-the-relation-involving-derivative-of-inverse-of-a-function) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Proves $(f^{-1})'(y_0) = 1/f'(x_0)$ and highlights the necessity of continuity of $f^{-1}$ at $y_0$.
+- **General Leibniz Rule** · [Leibniz Identity](https://mathworld.wolfram.com/LeibnizIdentity.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` States the binomial expansion $(fg)^{(n)} = \sum_{k=0}^n \binom{n}{k} f^{(n-k)} g^{(k)}$ for higher-order product derivatives.
+- **Cauchy Flatness Theorem ($e^{-1/x^2}$)** · [Non-Analytic Smooth Function](https://en.wikipedia.org/wiki/Non-analytic_smooth_function) (*Wikipedia*) — `[Further Reading]` Proves that $e^{-1/x^2}$ is $C^\infty$ with all derivatives vanishing at $0$, establishing the strict inclusion $C^\omega \subsetneq C^\infty$.
+- **Compactly Supported Smooth Bump Functions** · [Bump Function](https://en.wikipedia.org/wiki/Bump_function) (*Wikipedia*) — `[Further Reading]` Constructs compactly supported $C^\infty$ test functions from Cauchy's flat function and connects them to smooth partitions of unity.
 
-##### Chapter 3
-1. https://math.stackexchange.com/questions/1317834/proof-of-fermats-theorem-on-extremum-of-functions
-2. https://math.libretexts.org/Courses/Mission_College/Math_3A%3A_Calculus_I_(Kravets)/04%3A_Applications_of_Derivatives/4.04%3A_The_Mean_Value_Theorem
-3. https://people.clas.ufl.edu/bruceedwards/files/GeneralRolle.pdf
-4. https://mathworld.wolfram.com/LagrangeInversionTheorem.html
-5. https://math.stackexchange.com/questions/1194305/prove-by-mean-value-theorem-frac15b-a-arctan-left1-frac1a-right-ar
-6. https://people.clas.ufl.edu/kees/files/TaylorRemainderProof.pdf
+##### [[Chapter 3 - The Basic Theorems of Differential Calculus|Chapter 3: The Basic Theorems of Differential Calculus]]
+- **Fermat's Interior Extremum Lemma** · [Proof of Fermat's Theorem on Extremum of Functions](https://math.stackexchange.com/questions/1317834/proof-of-fermats-theorem-on-extremum-of-functions) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Establishes vanishing of the derivative at interior local extrema via one-sided difference quotients.
+- **Generalized Rolle's Theorem** · [Generalized Rolle's Theorem](https://people.clas.ufl.edu/bruceedwards/files/GeneralRolle.pdf) (*Bruce Edwards, University of Florida*) — `[Deeper Rigor]` Extends Rolle's theorem to $n+1$ distinct roots and $n$-th derivatives, underpinning interpolation error formulas.
+- **Darboux's Intermediate-Value Theorem for Derivatives** · [Darboux's Theorem (Analysis)](https://en.wikipedia.org/wiki/Darboux%27s_theorem_(analysis)) (*Wikipedia*) — `[Context]` Presents Darboux's 1875 theorem showing every derivative obeys the intermediate value property even when discontinuous.
+- **Landau–Kolmogorov Derivative Inequalities** · [Landau–Kolmogorov Constants](https://mathworld.wolfram.com/Landau-KolmogorovConstants.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Summarizes the sharp constants ($\sqrt{2}$ on $\mathbb{R}$, $2$ on $\mathbb{R}_+$) and Favard constants for bounding intermediate derivatives.
+- **Landau–Kolmogorov Inequality (Modern Survey)** · [Landau–Kolmogorov Inequality Revisited](https://arxiv.org/pdf/1210.7708) (*Alexei Shadrin, arXiv*) — `[Further Reading]` Surveys sharp constants, Euler perfect spline extremals, and finite-interval extensions of the Landau–Kolmogorov inequality.
+- **Taylor's Formula with Schlömilch–Roche Remainder** · [Schlömilch Remainder](https://mathworld.wolfram.com/SchloemilchRemainder.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Unifies the Lagrange ($p = n+1$) and Cauchy ($p = 1$) remainder forms as special cases of the general Schlömilch–Roche remainder.
+- **Taylor's Theorem & Remainder Proofs** · [Taylor Remainder Proof](https://people.clas.ufl.edu/kees/files/TaylorRemainderProof.pdf) (*University of Florida*) — `[Alternative Proof]` Clean Rolle's-theorem derivation of Taylor's formula with explicit remainder control.
+- **Hermite–Lagrange Interpolation Error Formula** · [Hermite's Interpolating Polynomial](https://mathworld.wolfram.com/HermitesInterpolatingPolynomial.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Summarizes the osculating polynomial matching function and derivative values and its $(2n+2)$-order remainder.
 
-##### Chapter 4
-1. https://mathworld.wolfram.com/MonotonicFunction.html
-2. https://math.libretexts.org/Bookshelves/Calculus/Calculus_(OpenStax)/04%3A_Applications_of_Derivatives/4.03%3A_Maxima_and_Minima
-3. https://math.stackexchange.com/questions/219947/using-higher-order-derivatives-to-analyze-local-extrema
-4. https://youtu.be/xx2K_JKAW7U?si=oZPjr64uKMvMwNqB
-5. https://arxiv.org/pdf/1202.2786
-6. https://www.stat.cmu.edu/~siva/teaching/725/lec12.pdf
-7. https://math.stackexchange.com/questions/3075429/does-youngs-inequality-hold-only-for-conjugate-exponents
-8. https://proofwiki.org/wiki/H%C3%B6lder%27s_Inequality_for_Sums
-9. https://planetmath.org/proofofminkowskiinequality
-10. https://scispace.com/pdf/a-proof-of-jensen-s-inequality-36euaym0ip.pdf
-11. https://www.macmillanlearning.com/studentresources/highschool/mathematics/rogawskiap2e/additionalproofs/proofoflhopitalsrule.pdf
+##### [[Chapter 4 - The Study of Functions Using Methods of Differential Calculus|Chapter 4: The Study of Functions Using Methods of Differential Calculus]]
+- **Higher-Order Derivative Test for Local Extrema** · [Using Higher-Order Derivatives to Analyze Local Extrema](https://math.stackexchange.com/questions/219947/using-higher-order-derivatives-to-analyze-local-extrema) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Justifies the higher-order Taylor jet parity criterion for classifying stationary points.
+- **Young's Conjugate Inequality** · [Young's Inequality](https://mathworld.wolfram.com/YoungsInequality.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Presents the conjugate-exponent inequality $ab \le a^p/p + b^q/q$ and its geometric area interpretation.
+- **Hölder's Discrete Summation Inequality** · [Hölder's Inequality for Sums](https://proofwiki.org/wiki/H%C3%B6lder%27s_Inequality_for_Sums) (*ProofWiki*) — `[Deeper Rigor]` Step-by-step normalization proof of discrete Hölder's inequality directly from Young's inequality.
+- **Minkowski's Norm Triangle Inequality** · [Proof of Minkowski Inequality](https://planetmath.org/proofofminkowskiinequality) (*PlanetMath*) — `[Deeper Rigor]` Derives the $\ell^p$ triangle inequality from Hölder's inequality for $p \ge 1$.
+- **Convexity & Subdifferential Geometry** · [Convex Functions and Subgradients (Lecture 12)](https://www.stat.cmu.edu/~siva/teaching/725/lec12.pdf) (*Siva Balakrishnan, Carnegie Mellon University*) — `[Further Reading]` Develops supporting hyperplanes, unilateral derivatives, and subdifferential geometry for convex functions.
+- **Legendre–Fenchel Conjugate Duality** · [Legendre Transform](https://mathworld.wolfram.com/LegendreTransform.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Connects the classical slope-intercept Legendre transform to convex conjugation and duality.
+- **Convexity Inequalities & Adamović–Mitrinović Context** · [Convex Functions and Inequalities](https://arxiv.org/pdf/1202.2786) (*arXiv*) — `[Further Reading]` Expands on analytic inequalities derived from convexity and derivative monotonicity.
+- **Cauchy–L'Hôpital Indeterminate Ratio Rule** · [Proof of L'Hôpital's Rule](https://www.macmillanlearning.com/studentresources/highschool/mathematics/rogawskiap2e/additionalproofs/proofoflhopitalsrule.pdf) (*Jon Rogawski, Macmillan*) — `[Deeper Rigor]` Proves both $0/0$ and $\infty/\infty$ indeterminate forms rigorously via Cauchy's Mean Value Theorem.
 
-##### Chapter 5
-1. https://math.stackexchange.com/questions/4444144/is-the-field-of-complex-numbers-complete
-2. https://math.stackexchange.com/questions/141314/show-that-the-set-of-complex-numbers-is-complete-metric-space
-3. https://youtu.be/fkJjsqVsaXc?si=22Hbp0-lGz6pUG3l
-4. https://math.stackexchange.com/questions/267882/abels-theorem-on-convergence-of-power-series
-5. https://math.stackexchange.com/questions/331770/radius-of-convergence-and-ratio-test
+##### [[Chapter 5 - Complex Numbers and Elementary Functions|Chapter 5: Complex Numbers and Elementary Functions]]
+- **Metric Completeness of $\mathbb{C}$** · [Show that $\mathbb{C}$ is a Complete Metric Space](https://math.stackexchange.com/questions/141314/show-that-the-set-of-complex-numbers-is-complete-metric-space) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Proves Cauchy completeness of $\mathbb{C}$ directly from componentwise completeness of $\mathbb{R}$.
+- **Cauchy–Hadamard Radius of Convergence Formula** · [Cauchy–Hadamard Theorem](https://mathworld.wolfram.com/Cauchy-HadamardTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Establishes $1/R = \limsup_{n \to \infty} |c_n|^{1/n}$ for the convergence disk of complex power series.
+- **Abel's Limit Theorem for Power Series** · [Abel's Theorem on Convergence of Power Series](https://math.stackexchange.com/questions/267882/abels-theorem-on-convergence-of-power-series) (*Mathematics Stack Exchange*) — `[Further Reading]` Extends power-series continuity to boundary points of the convergence disk where the series converges.
+- **Identity Principle for Analytic Power Series** · [Identity Theorem](https://en.wikipedia.org/wiki/Identity_theorem) (*Wikipedia*) — `[Context]` Explains isolated zeros and connectedness propagation, contrasting analytic rigidity with $C^\infty$ real bump functions.
+- **Fundamental Theorem of Complex Algebra** · [Fundamental Theorem of Algebra](https://mathworld.wolfram.com/FundamentalTheoremofAlgebra.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Summarizes analytic and topological proofs of the algebraic completeness of $\mathbb{C}$, including the Minimum Modulus Principle approach.
 
-##### Chapter 6
-1. https://math.stackexchange.com/questions/2775143/linearity-of-indefinite-integrals
-2. https://math.stackexchange.com/questions/932053/proof-of-the-substitution-rule-for-integrals-for-the-indefinite-case
-3. https://math.stackexchange.com/questions/2019247/prove-the-integration-by-parts-formula-intb-afxgxdx-fbgb-fag
-4. https://math.stackexchange.com/questions/368665/derivation-of-the-general-forms-of-partial-fractions
+##### [[Chapter 6 - Primitives|Chapter 6: Primitives]]
+- **Linearity of Primitives** · [Linearity of Indefinite Integrals](https://math.stackexchange.com/questions/2775143/linearity-of-indefinite-integrals) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Formalizes the vector-space structure of primitives up to additive constants on connected intervals.
+- **Substitution Rule for Primitives** · [Proof of the Substitution Rule for Indefinite Integrals](https://math.stackexchange.com/questions/932053/proof-of-the-substitution-rule-for-integrals-for-the-indefinite-case) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Derives the change-of-variable rule for primitives directly from the Chain Rule.
+- **Integration by Parts for Primitives** · [Proof of the Integration by Parts Formula](https://math.stackexchange.com/questions/2019247/prove-the-integration-by-parts-formula-intb-afxgxdx-fbgb-fag) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Establishes integration by parts from the product rule for differentiable functions.
+- **Partial Fraction Decomposition** · [Derivation of the General Forms of Partial Fractions](https://math.stackexchange.com/questions/368665/derivation-of-the-general-forms-of-partial-fractions) (*Mathematics Stack Exchange*) — `[Deeper Rigor]` Proves the algebraic decomposition of proper rational functions over $\mathbb{R}$ into linear and irreducible quadratic terms.
+- **Ostrogradsky's Rational Integration Method** · [Mikhail Ostrogradsky](https://en.wikipedia.org/wiki/Mikhail_Ostrogradsky) (*Wikipedia*) — `[Context]` Historical context for Ostrogradsky's 1845 algebraic method of extracting the rational part of $\int P/Q\,dx$ via $\gcd(Q, Q')$.
+- **Weierstrass Universal Half-Angle Substitution** · [Weierstrass Substitution](https://mathworld.wolfram.com/WeierstrassSubstitution.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Intuition]` Presents $t = \tan(x/2)$ and its rationalizing identities for integrating rational functions of $\sin x$ and $\cos x$.
 
 ### Module 6
 
-##### Chapter 1
-1. https://math.stackexchange.com/questions/2246901/how-to-show-that-a-riemann-integrable-function-is-bounded
-2. https://math.stackexchange.com/questions/2544888/proof-that-the-lower-darboux-integral-is-monotonic
-3. https://people.tamu.edu/~yvorobets/MATH409-2025C/Lect4-08web.pdf
-4. https://math.stackexchange.com/questions/244580/the-lebesgue-criterion-for-riemann-integrability-a-proof-without-using-the-con
-5. https://math.stackexchange.com/questions/3248823/proving-riemann-integrability-of-continuous-function-over-compact-interval
-6. https://math.stackexchange.com/questions/1035758/showing-that-all-monotone-functions-are-integrable
-7. https://math.stackexchange.com/questions/3080195/bounded-function-with-finitely-many-discontinuities-is-integrable-overset
-8. https://math.stackexchange.com/questions/2724751/composition-of-riemann-integrable-and-continuous-function-is-integrable
-9. https://math.stackexchange.com/questions/3088699/understanding-the-lebesgue-criterion-for-riemann-integrability
-10. https://www.math.drexel.edu/~tolya/Lebesgue%20criterion%20for%20Riemann%20integrability.pdf
+##### [[Chapter 1 - Definition of the Integral and Description of the Set of Integrable Functions|Chapter 1: Definition of the Integral and Description of the Set of Integrable Functions]]
+- **Formal Limit of Riemann Sums** · [Riemann Integral](https://mathworld.wolfram.com/RiemannIntegral.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Concise reference contrasting the tagged-partition mesh-limit definition of the Riemann integral with Darboux and Lebesgue formulations.
+- **Darboux Sums & Refinement Monotonicity** · [Darboux Integral](https://mathworld.wolfram.com/DarbouxIntegral.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Alternative Proof]` Formalizes upper/lower Darboux sums, refinement monotonicity, and equivalence with Riemann integrability.
+- **Darboux's Reformulation of Integration** · [Gaston Darboux (1842–1917)](https://mathshistory.st-andrews.ac.uk/Biographies/Darboux/) (*J. J. O'Connor & E. F. Robertson, MacTutor History of Mathematics*) — `[Context]` Contextualizes Darboux's 1875 reformulation of Riemann integration via supremum/infimum envelopes.
+- **Boundedness Necessity & Oscillation Criterion** · [MATH 409 Lecture Notes: The Riemann Integral](https://people.tamu.edu/~yvorobets/MATH409-2025C/Lect4-08web.pdf) (*Yevgeniy Vorobets, Texas A&M University*) — `[Deeper Rigor]` University lecture notes covering boundedness necessity, the oscillation criterion, and integrability of continuous and monotone functions.
+- **Lebesgue's Criterion for Riemann Integrability** · [Lebesgue Criterion for Riemann Integrability](https://www.math.drexel.edu/~tolya/Lebesgue%20criterion%20for%20Riemann%20integrability.pdf) (*Anatolii Grinshpan, Drexel University*) — `[Deeper Rigor]` Self-contained, rigorous proof of Lebesgue's measure-zero characterization via pointwise oscillation without requiring full measure theory.
+- **Measure-Zero Characterization (Historical Context)** · [Henri Léon Lebesgue (1875–1941)](https://mathshistory.st-andrews.ac.uk/Biographies/Lebesgue/) (*J. J. O'Connor & E. F. Robertson, MacTutor History of Mathematics*) — `[Context]` Explains how Lebesgue's 1902 thesis resolved the characterization of Riemann-integrable functions and motivated measure-theoretic integration.
+- **Pathological Gallery: Dirichlet Function** · [Dirichlet Function](https://mathworld.wolfram.com/DirichletFunction.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Canonical reference for the nowhere-continuous, non-Riemann-integrable indicator of $\mathbb{Q}$.
+- **Pathological Gallery: Thomae's Function** · [Thomae's Function](https://mathworld.wolfram.com/ThomaeFunction.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Intuition]` Documents the popcorn function (continuous on irrationals, discontinuous on rationals, Riemann-integrable with integral $0$) and composition counterexamples.
+- **Cantor Ternary Set Indicator ($\chi_C$)** · [Cantor Set](https://mathworld.wolfram.com/CantorSet.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Reference for the uncountable, measure-zero ternary set whose indicator $\chi_C$ is Riemann-integrable.
 
+##### [[Chapter 2 - Linearity, Additivity, and Monotonicity of the Integral|Chapter 2: Linearity, Additivity, and Monotonicity of the Integral]]
+- **Algebra of Riemann-Integrable Functions ($\mathcal{R}[a,b]$)** · [MATH 410 Notes: The Riemann Integral](https://www.terpconnect.umd.edu/~lvrmr/2018-2019-F/Classes/MATH410/NOTES/Riemann.pdf) (*C. David Levermore, University of Maryland*) — `[Deeper Rigor]` University notes proving linearity, product integrability, interval additivity, and monotonicity/absolute value inequalities.
+- **Cauchy–Bunyakovsky–Schwarz Inequality for Integrals** · [Schwarz's Inequality](https://mathworld.wolfram.com/SchwarzsInequality.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Alternative Proof]` Concise statement and quadratic-discriminant proof of the integral CBS inequality and equality condition.
+- **Bunyakovsky's Priority (1859)** · [Viktor Yakovlevich Bunyakovsky (1804–1889)](https://mathshistory.st-andrews.ac.uk/Biographies/Bunyakovsky/) (*J. J. O'Connor & E. F. Robertson, MacTutor History of Mathematics*) — `[Context]` Documents Bunyakovsky's 1859 *Mémoire* establishing the integral inequality 25 years before Schwarz.
+- **Cauchy–Schwarz Geometry in $L^2$** · [Cauchy–Schwarz Inequality](https://en.wikipedia.org/wiki/Cauchy%E2%80%93Schwarz_inequality) (*Wikipedia*) — `[Further Reading]` Links the integral CBS inequality to $L^2$ inner-product geometry and historical naming conventions.
+- **First & Second Mean-Value Theorems for Integrals** · [Mean Value Theorem](https://en.wikipedia.org/wiki/Mean_value_theorem) (*Wikipedia*) — `[Alternative Proof]` Covers the First MVT, Generalized First MVT, and both Bonnet's and Weierstrass's forms of the Second MVT for integrals.
 
-##### Chapter 2
-1. https://math.stackexchange.com/questions/4077608/when-does-linearity-of-definite-riemann-integrals-hold
-2. https://www.terpconnect.umd.edu/~lvrmr/2018-2019-F/Classes/MATH410/NOTES/Riemann.pdf
-3. https://math.stackexchange.com/questions/351905/cauchy-schwarz-inequality-for-integrals-for-any-two-functions-clarification
-4. https://math.stackexchange.com/questions/3290410/proof-of-the-mean-value-theorem-for-integrals
+##### [[Chapter 3 - The Integral and the Derivative|Chapter 3: The Integral and the Derivative]]
+- **Fundamental Theorems of Calculus & Newton–Leibniz** · [Fundamental Theorems of Calculus](https://mathworld.wolfram.com/FundamentalTheoremsofCalculus.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formal statement of both parts of the FTC, distinguishing continuity of $f$ for $F'=f$ from integrability of $F'$ for Newton–Leibniz.
+- **Hyperbolic Quadrature & the Natural Logarithm** · [Gregory of Saint-Vincent (1584–1667)](https://mathshistory.st-andrews.ac.uk/Biographies/Saint-Vincent/) (*J. J. O'Connor & E. F. Robertson, MacTutor History of Mathematics*) — `[Context]` Details Saint-Vincent's 1647 quadrature of $xy=1$ and de Sarasa's 1649 identification of hyperbolic areas with logarithms.
+- **Integral-Theoretic Foundation of $\ln$** · [Natural Logarithm](https://en.wikipedia.org/wiki/Natural_logarithm) (*Wikipedia*) — `[Further Reading]` Connects the rigorous integral definition $\ln x := \int_1^x dt/t$ to hyperbola dilation invariance.
+- **Definite Integration by Parts** · [Calculus (Late Transcendentals) — Section 9.2: Integration by Parts](https://www.whitman.edu/mathematics/calculus_late_online/section09.02.html) (*David Guichard, Whitman College*) — `[Intuition]` Clean open-textbook treatment of definite integration by parts.
+- **Taylor's Formula with Integral Remainder** · [Taylor's Theorem](https://mathworld.wolfram.com/TaylorsTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Alternative Proof]` Compares the exact integral remainder (via FTC and iterated integration by parts) against existential Lagrange and Cauchy remainders.
+- **Volterra's Counterexample (1881)** · [Volterra's Function](https://en.wikipedia.org/wiki/Volterra%27s_function) (*Wikipedia*) — `[Deeper Rigor]` Explicit construction of an everywhere-differentiable function with bounded, non-Riemann-integrable derivative on a Smith–Volterra–Cantor set.
+- **Volterra & the Limits of Riemann Integration** · [Vito Volterra (1860–1940)](https://mathshistory.st-andrews.ac.uk/Biographies/Volterra/) (*J. J. O'Connor & E. F. Robertson, MacTutor History of Mathematics*) — `[Context]` Biographical context for Volterra's counterexample and its motivation for Lebesgue integration.
 
-##### Chapter 3
-1. https://www.whitman.edu/mathematics/calculus_late_online/section09.02.html
-2. https://math.stackexchange.com/questions/4745540/proving-formula-for-definite-integration-by-parts
-3. https://math.stackexchange.com/questions/2295199/proof-of-a-change-of-variables-formula-in-integrals
-
-##### Chapter 4
-1. https://math.stackexchange.com/questions/2522991/proof-of-a-basic-proposition-of-improper-integral-using-integration-by-parts
-2. https://math.stackexchange.com/questions/365137/prove-convergence-of-improper-integral-using-change-of-variable
-3. https://math.iisc.ac.in/~vamsipingali/teaching/ma200mul2023autumn/10Oct2023MA200.pdf
-4. https://youtu.be/FqJSWNtT_aA?si=bcGxPYb1vHCECg6w
-5. https://youtu.be/2hOr_4hc3pA?si=2BYUO-v5MMjiTYTR
-6. https://math.stackexchange.com/questions/2476478/proving-convergence-of-sum-0-infty-frac1n-using-the-maclaurin-cauchy
-7. https://math.stackexchange.com/questions/4843695/cauchy-criterion-for-improper-integral
-8. https://math.stackexchange.com/questions/4953605/proving-absolute-convergence-of-improper-integrals-implies-convergence
-9. https://mathsci.kaist.ac.kr/~kdryul/files/articles/Dirichlet's%20Test%20for%20Improper%20Integrals.pdf
-10. https://algebrica.org/convergence-tests-for-improper-integrals/
+##### [[Chapter 4 - Improper Integrals|Chapter 4: Improper Integrals]]
+- **Improper Integrals, Comparison Tests & $p$-Integrals** · [MA200 Lecture Notes: Improper Integrals](https://math.iisc.ac.in/~vamsipingali/teaching/ma200mul2023autumn/10Oct2023MA200.pdf) (*Vamsi Pritham Pingali, Indian Institute of Science*) — `[Deeper Rigor]` University lecture notes covering improper integrals of the 1st and 2nd kind, comparison tests, and convergence criteria.
+- **Cauchy Principal Value** · [Cauchy Principal Value](https://mathworld.wolfram.com/CauchyPrincipalValue.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes symmetric exhaustion around interior singularities and $\pm\infty$, contrasting principal-value existence with genuine improper convergence.
+- **Cauchy–Maclaurin Integral Test** · [Integral Test](https://mathworld.wolfram.com/IntegralTest.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formal statement of the Cauchy–Maclaurin integral test and its series remainder bounds.
+- **Euler–Mascheroni Constant ($\gamma$)** · [Euler–Mascheroni Constant](https://mathworld.wolfram.com/Euler-MascheroniConstant.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Connects the integral test comparison of $H_n$ and $\ln n$ directly to the existence and bounds of $\gamma$.
+- **Dirichlet's Test for Improper Integrals** · [Dirichlet's Test for Improper Integrals](https://mathsci.kaist.ac.kr/~kdryul/files/articles/Dirichlet's%20Test%20for%20Improper%20Integrals.pdf) (*KAIST Department of Mathematical Sciences*) — `[Deeper Rigor]` Focused university note proving Dirichlet's test for oscillatory improper integrals via Bonnet's Second MVT and integration by parts.
+- **Dirichlet Sinc Integral ($\int_0^\infty \frac{\sin x}{x}\,dx$)** · [Dirichlet Integral](https://en.wikipedia.org/wiki/Dirichlet_integral) (*Wikipedia*) — `[Alternative Proof]` Analyzes the conditional convergence of $\int_0^\infty \frac{\sin x}{x}\,dx = \frac{\pi}{2}$ and contrasts its divergence in $L^1$.
+- **Fresnel Integrals** · [Fresnel Integrals](https://mathworld.wolfram.com/FresnelIntegrals.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Reference for $\int_0^\infty \sin(x^2)\,dx$ and $\int_0^\infty \cos(x^2)\,dx$, their conditional convergence via substitution and Dirichlet's test, and their physical origin in optics.
