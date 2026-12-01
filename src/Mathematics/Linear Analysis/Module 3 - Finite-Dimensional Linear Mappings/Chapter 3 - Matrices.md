@@ -495,311 +495,315 @@ $$
 ---
 # Applied Examples
 
-### Robotics and Kinematics: Differential Velocity Matrix Across Non-Standard Joint and Twist Bases
+>[!example]- Example: Differential Velocity Matrix Across Non-Standard Joint and Twist Bases (Robotics and Kinematics)
+>
+>**Premise:**
+>Consider a planar three-degree-of-freedom serial robotic manipulator whose instantaneous joint angular velocities are $\dot{q} = (\dot{q}_1, \dot{q}_2, \dot{q}_3) \in \mathbb{R}^3$ and whose instantaneous end-effector spatial twist is $\xi = (v_x, v_y, \omega_z) \in \mathbb{R}^3$, where $(v_x, v_y)$ denotes planar linear velocity and $\omega_z$ denotes planar angular velocity. At a nominal arm configuration, the differential kinematics operator $T \in \mathcal{L}(\mathbb{R}^3)$ is defined in standard coordinates by:
+>$$
+>\begin{gather}
+>T(\dot{q}_1, \dot{q}_2, \dot{q}_3) := \big(-2\dot{q}_1 - \dot{q}_2,\;\; 3\dot{q}_1 + 2\dot{q}_2 + \dot{q}_3,\;\; \dot{q}_1 + \dot{q}_2 + 2\dot{q}_3\big). \tag{13}
+>\end{gather}
+>$$
+>To decouple shoulder–elbow synergies from wrist actuation, kinematics engineers specify a synergistic joint-velocity basis $(u_1, u_2, u_3)$ and a task-space twist basis $(w_1, w_2, w_3)$ of $\mathbb{R}^3$:
+>$$
+>\begin{align}
+>u_1 &:= (1, -1, 0), \qquad & u_2 &:= (0, 1, -1), \qquad & u_3 &:= (0, 0, 1), \\[2mm]
+>w_1 &:= (1, 0, 0), \qquad & w_2 &:= (0, 1, 1), \qquad & w_3 &:= (0, 0, 1). \tag{14}
+>\end{align}
+>$$
+>
+>**Problem Statement:**
+>1. Verify that $(u_1, u_2, u_3)$ and $(w_1, w_2, w_3)$ in step 14 are bases of $\mathbb{R}^3$, and compute both the standard-basis matrix $\mathcal{M}(T)$ and the synergistic-to-task matrix $M := \mathcal{M}(T, (u_1, u_2, u_3), (w_1, w_2, w_3))$.
+>2. Express the joint velocity $\dot{q} = (2, -1, 3)$ in the basis $(u_1, u_2, u_3)$ as a coordinate column $b \in \mathbb{R}^{3, 1}$, compute $Mb$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows*, and reconstruct the resulting end-effector twist $T\dot{q}$ in standard coordinates.
+>3. Apply *Proposition: Square-Matrix Rank and Injectivity Equivalences* to determine whether $T$ is injective (kinematically non-singular) directly from the columns of $M$.
+>
+>**Solution:**
+>
+>**Step 1: Basis Verification and Computation of $\mathcal{M}(T)$ and $M$:**
+>Suppose $c_1 u_1 + c_2 u_2 + c_3 u_3 = (0, 0, 0)$. Step 14 gives $(c_1,\, -c_1 + c_2,\, -c_2 + c_3) = (0, 0, 0)$, forcing $c_1 = 0$, hence $c_2 = 0$, hence $c_3 = 0$. Similarly, $d_1 w_1 + d_2 w_2 + d_3 w_3 = (d_1,\, d_2,\, d_2 + d_3) = (0, 0, 0)$ forces $d_1 = d_2 = d_3 = 0$. Because $\dim \mathbb{R}^3 = 3$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $(u_1, u_2, u_3)$ and $(w_1, w_2, w_3)$ are both bases of $\mathbb{R}^3$.
+>
+>Evaluating step 13 on the standard basis $e_1, e_2, e_3$ yields $Te_1 = (-2, 3, 1)$, $Te_2 = (-1, 2, 1)$, and $Te_3 = (0, 1, 2)$, so the standard-basis matrix is:
+>$$
+>\begin{gather}
+>\mathcal{M}(T) = \begin{pmatrix} -2 & -1 & 0 \\ 3 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}. \tag{15}
+>\end{gather}
+>$$
+>To construct $M = \mathcal{M}(T, (u_1, u_2, u_3), (w_1, w_2, w_3))$, evaluate step 13 on each $u_k$ and expand the result in $(w_1, w_2, w_3)$:
+>$$
+>\begin{align}
+>Tu_1 &= T(1, -1, 0) = (-1, 1, 0) = -1 w_1 + 1 w_2 - 1 w_3, \\[2mm]
+>Tu_2 &= T(0, 1, -1) = (-1, 1, -1) = -1 w_1 + 1 w_2 - 2 w_3, \\[2mm]
+>Tu_3 &= T(0, 0, 1) = (0, 1, 2) = 0 w_1 + 1 w_2 + 1 w_3. \tag{16}
+>\end{align}
+>$$
+>Collecting the coordinate scalars from step 16 into columns produces:
+>$$
+>\begin{gather}
+>M = \mathcal{M}\big(T, (u_1, u_2, u_3), (w_1, w_2, w_3)\big) = \begin{pmatrix} -1 & -1 & 0 \\ 1 & 1 & 1 \\ -1 & -2 & 1 \end{pmatrix}. \tag{17}
+>\end{gather}
+>$$
+>
+>**Step 2: Coordinate Transformation and Linear Combination of Columns:**
+>Writing $\dot{q} = (2, -1, 3) = b_1 u_1 + b_2 u_2 + b_3 u_3 = (b_1,\, -b_1 + b_2,\, -b_2 + b_3)$ gives $b_1 = 2$, $b_2 = 1$, and $b_3 = 4$, so $b = \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix} \in \mathbb{R}^{3, 1}$. Applying *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* to $M$ from step 17 yields:
+>$$
+>\begin{gather}
+>Mb = 2\begin{pmatrix} -1 \\ 1 \\ -1 \end{pmatrix} + 1\begin{pmatrix} -1 \\ 1 \\ -2 \end{pmatrix} + 4\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} -3 \\ 7 \\ 0 \end{pmatrix}. \tag{18}
+>\end{gather}
+>$$
+>Reconstructing the end-effector twist from the $(w_1, w_2, w_3)$-coordinates in step 18 gives $T\dot{q} = -3 w_1 + 7 w_2 + 0 w_3 = (-3, 7, 7)$, which matches direct evaluation of step 13: $T(2, -1, 3) = (-4 + 1,\, 6 - 2 + 3,\, 2 - 1 + 6) = (-3, 7, 7)$.
+>
+>**Step 3: Injectivity Verification via Columns of $M$:**
+>Suppose $\alpha_1 M_{\cdot, 1} + \alpha_2 M_{\cdot, 2} + \alpha_3 M_{\cdot, 3} = 0_{3, 1}$. From step 17:
+>$$
+>\begin{gather}
+>\big(-\alpha_1 - \alpha_2,\;\; \alpha_1 + \alpha_2 + \alpha_3,\;\; -\alpha_1 - 2\alpha_2 + \alpha_3\big) = (0, 0, 0). \tag{19}
+>\end{gather}
+>$$
+>Adding the first two components of step 19 forces $\alpha_3 = 0$; substituting $\alpha_2 = -\alpha_1$ and $\alpha_3 = 0$ into the third component yields $-\alpha_1 + 2\alpha_1 = \alpha_1 = 0$, whence $\alpha_2 = 0$. Hence the columns of $M$ are linearly independent in $\mathbb{R}^{3, 1}$. By *Proposition: Square-Matrix Rank and Injectivity Equivalences*, $T$ is injective, confirming that no nonzero joint-velocity combination produces zero end-effector twist.
+>
+>---
 
-##### Premise
-Consider a planar three-degree-of-freedom serial robotic manipulator whose instantaneous joint angular velocities are $\dot{q} = (\dot{q}_1, \dot{q}_2, \dot{q}_3) \in \mathbb{R}^3$ and whose instantaneous end-effector spatial twist is $\xi = (v_x, v_y, \omega_z) \in \mathbb{R}^3$, where $(v_x, v_y)$ denotes planar linear velocity and $\omega_z$ denotes planar angular velocity. At a nominal arm configuration, the differential kinematics operator $T \in \mathcal{L}(\mathbb{R}^3)$ is defined in standard coordinates by:
-$$
-\begin{gather}
-T(\dot{q}_1, \dot{q}_2, \dot{q}_3) := \big(-2\dot{q}_1 - \dot{q}_2,\;\; 3\dot{q}_1 + 2\dot{q}_2 + \dot{q}_3,\;\; \dot{q}_1 + \dot{q}_2 + 2\dot{q}_3\big). \tag{13}
-\end{gather}
-$$
-To decouple shoulder–elbow synergies from wrist actuation, kinematics engineers specify a synergistic joint-velocity basis $(u_1, u_2, u_3)$ and a task-space twist basis $(w_1, w_2, w_3)$ of $\mathbb{R}^3$:
-$$
-\begin{align}
-u_1 &:= (1, -1, 0), \qquad & u_2 &:= (0, 1, -1), \qquad & u_3 &:= (0, 0, 1), \\[2mm]
-w_1 &:= (1, 0, 0), \qquad & w_2 &:= (0, 1, 1), \qquad & w_3 &:= (0, 0, 1). \tag{14}
-\end{align}
-$$
+>[!example]- Example: Constitutive Compliance Representation and Superposition Under Composite Loading (Materials Science)
+>
+>**Premise:**
+>In linearized planar elasticity for an orthotropic composite lamina, in-plane engineering stress is parameterized by $\sigma = (\sigma_{11}, \sigma_{22}, \tau_{12}) \in \mathbb{R}^3$ and in-plane engineering strain by $\varepsilon = (\varepsilon_{11}, \varepsilon_{22}, \gamma_{12}) \in \mathbb{R}^3$ (measured in dimensionless units scaled by $10^{-3}\,\text{GPa}^{-1}$ per unit stress). Engineers measure material compliance relative to the hydrostatic–deviatoric–shear basis $u_1 := (1, 1, 0)$, $u_2 := (1, -1, 0)$, $u_3 := (0, 0, 1)$ of $\mathbb{R}^3$ for both domain stress and codomain strain. Relative to $(u_1, u_2, u_3)$, the baseline compliance operator $S_1 \in \mathcal{L}(\mathbb{R}^3)$ and the microcrack-damage compliance increment $S_2 \in \mathcal{L}(\mathbb{R}^3)$ satisfy:
+>$$
+>\begin{align}
+>S_1 u_1 &= 2 u_1 - u_2, \qquad & S_1 u_2 &= -u_1 + 3 u_2, \qquad & S_1 u_3 &= 4 u_3, \\[2mm]
+>S_2 u_1 &= u_1 + u_2, \qquad & S_2 u_2 &= u_2 + u_3, \qquad & S_2 u_3 &= 2 u_3. \tag{20}
+>\end{align}
+>$$
+>Under coupled thermal-mechanical degradation, the effective constitutive compliance map is $S_{\text{eff}} := 3 S_1 + 2 S_2 \in \mathcal{L}(\mathbb{R}^3)$.
+>
+>**Problem Statement:**
+>1. Write $A := \mathcal{M}(S_1, (u_1, u_2, u_3), (u_1, u_2, u_3))$ and $B := \mathcal{M}(S_2, (u_1, u_2, u_3), (u_1, u_2, u_3))$ in $\mathbb{R}^{3, 3}$, and use *Proposition: Linearity of Matrix Representation* to compute $\mathcal{M}(S_{\text{eff}}, (u_1, u_2, u_3), (u_1, u_2, u_3))$.
+>2. Expand $\mathcal{M}(S_{\text{eff}})$ in the standard matrix-unit basis $\{E_{j, k}\}$ of *Proposition: Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$*, and state $\dim \mathbb{R}^{3, 3}$.
+>3. Compute the strain response $S_{\text{eff}}(\sigma)$ to the stress state $\sigma = (3, 1, 2)$ in standard coordinates.
+>
+>**Solution:**
+>
+>**Step 1: Matrices of $S_1$, $S_2$, and $S_{\text{eff}}$:**
+>By *Definition: Matrix of a Linear Map* applied to step 20 with identical domain and codomain basis $(u_1, u_2, u_3)$:
+>$$
+>\begin{gather}
+>A = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix}. \tag{21}
+>\end{gather}
+>$$
+>Applying *Proposition: Linearity of Matrix Representation* twice—first for sums and then for scalar multiples—together with *Definition: Matrix Addition, Scalar Multiplication, and the Space $\mathbb{F}^{m, n}$* to step 21 gives:
+>$$
+>\begin{gather}
+>\mathcal{M}(S_{\text{eff}}) = \mathcal{M}(3S_1 + 2S_2) = 3\mathcal{M}(S_1) + 2\mathcal{M}(S_2) = 3\begin{pmatrix} 2 & -1 & 0 \\ -1 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix} + 2\begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix} = \begin{pmatrix} 8 & -3 & 0 \\ -1 & 11 & 0 \\ 0 & 2 & 16 \end{pmatrix}. \tag{22}
+>\end{gather}
+>$$
+>
+>**Step 2: Expansion in the Standard Matrix-Unit Basis:**
+>By *Proposition: Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$*, $\mathbb{R}^{3, 3}$ has dimension $3 \cdot 3 = 9$, and the nonzero entries in step 22 yield the unique basis expansion:
+>$$
+>\begin{gather}
+>\mathcal{M}(S_{\text{eff}}) = 8 E_{1, 1} - 3 E_{1, 2} - E_{2, 1} + 11 E_{2, 2} + 2 E_{3, 2} + 16 E_{3, 3}. \tag{23}
+>\end{gather}
+>$$
+>Step 23 shows explicitly that a general planar compliance operator on $\mathbb{R}^3$ requires at most $9$ independent scalar parameters, of which $6$ are active in $S_{\text{eff}}$.
+>
+>**Step 3: Strain Response Under Composite Stress:**
+>Notice that $\sigma = (3, 1, 2) = 2 u_1 + 1 u_2 + 2 u_3$, corresponding to coordinate column $b = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix} \in \mathbb{R}^{3, 1}$. Multiplying $\mathcal{M}(S_{\text{eff}})$ from step 22 by $b$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* gives:
+>$$
+>\begin{gather}
+>\mathcal{M}(S_{\text{eff}}) b = 2\begin{pmatrix} 8 \\ -1 \\ 0 \end{pmatrix} + 1\begin{pmatrix} -3 \\ 11 \\ 2 \end{pmatrix} + 2\begin{pmatrix} 0 \\ 0 \\ 16 \end{pmatrix} = \begin{pmatrix} 13 \\ 9 \\ 34 \end{pmatrix}. \tag{24}
+>\end{gather}
+>$$
+>Converting the $(u_1, u_2, u_3)$-coordinates in step 24 back into standard coordinates yields:
+>$$
+>\begin{gather}
+>S_{\text{eff}}(\sigma) = 13 u_1 + 9 u_2 + 34 u_3 = 13(1, 1, 0) + 9(1, -1, 0) + 34(0, 0, 1) = (22, 4, 34). \tag{25}
+>\end{gather}
+>$$
+>Cross-checking directly from step 20 confirms $3(2(2u_1 - u_2) + (-u_1 + 3u_2) + 8u_3) + 2(2(u_1 + u_2) + (u_2 + u_3) + 4u_3) = 13u_1 + 9u_2 + 34u_3 = (22, 4, 34)$, matching step 25.
+>
+>---
 
-##### Problem Statement
-1. Verify that $(u_1, u_2, u_3)$ and $(w_1, w_2, w_3)$ in step 14 are bases of $\mathbb{R}^3$, and compute both the standard-basis matrix $\mathcal{M}(T)$ and the synergistic-to-task matrix $M := \mathcal{M}(T, (u_1, u_2, u_3), (w_1, w_2, w_3))$.
-2. Express the joint velocity $\dot{q} = (2, -1, 3)$ in the basis $(u_1, u_2, u_3)$ as a coordinate column $b \in \mathbb{R}^{3, 1}$, compute $Mb$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows*, and reconstruct the resulting end-effector twist $T\dot{q}$ in standard coordinates.
-3. Apply *Proposition: Square-Matrix Rank and Injectivity Equivalences* to determine whether $T$ is injective (kinematically non-singular) directly from the columns of $M$.
+>[!example]- Example: Column–Row Factorization of a Planar Projection Matrix (Computer Graphics)
+>
+>**Premise:**
+>In a $3\text{D}$ graphics rendering pipeline acting on homogeneous coordinate tuples $(x, y, z, w) \in \mathbb{R}^4$, an oblique planar projection operator is represented in the standard basis by the $4$-by-$4$ matrix:
+>$$
+>\begin{gather}
+>A = \begin{pmatrix} 1 & 0 & 2 & -1 \\ 0 & 1 & -1 & 3 \\ 2 & 1 & 3 & 1 \\ -1 & 2 & -4 & 7 \end{pmatrix} \in \mathbb{R}^{4, 4}. \tag{26}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Determine the column rank of $A$ in step 26 by reducing its column list to a basis of $\operatorname{span}(A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4})$ in $\mathbb{R}^{4, 1}$, and construct an explicit column–row factorization $A = CR$ with $C \in \mathbb{R}^{4, 2}$ and $R \in \mathbb{R}^{2, 4}$ as guaranteed by *Theorem: Column–Row Factorization*.
+>2. Verify via *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* that every row of $A$ is a linear combination of the rows of $R$, and verify explicitly that the row rank of $A$ equals its column rank in accordance with *Theorem: Equality of Column Rank and Row Rank*.
+>3. Compute the projected vector $Ab$ for a vertex $b = (1, -2, 3, 1)^{\mathrm{t}} \in \mathbb{R}^{4, 1}$ both directly from $A$ and via the associative factorization $C(Rb)$ justified by *Proposition: Algebraic Properties of Matrix Multiplication*.
+>
+>**Solution:**
+>
+>**Step 1: Column Rank and Column–Row Factorization $A = CR$:**
+>Inspecting the first two columns of $A$ in step 26 shows that $A_{\cdot, 1} = (1, 0, 2, -1)^{\mathrm{t}}$ and $A_{\cdot, 2} = (0, 1, 1, 2)^{\mathrm{t}}$ are linearly independent in $\mathbb{R}^{4, 1}$ because neither is a scalar multiple of the other (their top $2$-by-$2$ entries form standard unit vectors). Expressing the remaining two columns in terms of $A_{\cdot, 1}$ and $A_{\cdot, 2}$ yields:
+>$$
+>\begin{gather}
+>A_{\cdot, 3} = 2 A_{\cdot, 1} - 1 A_{\cdot, 2}, \qquad A_{\cdot, 4} = -1 A_{\cdot, 1} + 3 A_{\cdot, 2}. \tag{27}
+>\end{gather}
+>$$
+>By step 27, $A_{\cdot, 1}, A_{\cdot, 2}$ spans $\operatorname{span}(A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4})$ and is linearly independent; hence $A_{\cdot, 1}, A_{\cdot, 2}$ is a basis of the column span and the column rank of $A$ equals $c = 2$. Following the construction in *Theorem: Column–Row Factorization* places $A_{\cdot, 1}, A_{\cdot, 2}$ into $C \in \mathbb{R}^{4, 2}$ and places the four coefficient columns from step 27 into $R \in \mathbb{R}^{2, 4}$:
+>$$
+>\begin{gather}
+>C := \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 2 & 1 \\ -1 & 2 \end{pmatrix}, \qquad R := \begin{pmatrix} 1 & 0 & 2 & -1 \\ 0 & 1 & -1 & 3 \end{pmatrix}. \tag{28}
+>\end{gather}
+>$$
+>By item 1 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows*, the columns of $CR$ match $A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4}$, so $A = CR$.
+>
+>**Step 2: Verification of Row Span and Row Rank Equality:**
+>Applying item 2 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* to $A = CR$ in step 28 expresses all four rows of $A$ directly as linear combinations of $R_{1, \cdot} = (1, 0, 2, -1)$ and $R_{2, \cdot} = (0, 1, -1, 3)$:
+>$$
+>\begin{align}
+>A_{1, \cdot} &= 1 R_{1, \cdot} + 0 R_{2, \cdot}, \qquad & A_{2, \cdot} &= 0 R_{1, \cdot} + 1 R_{2, \cdot}, \\[2mm]
+>A_{3, \cdot} &= 2 R_{1, \cdot} + 1 R_{2, \cdot}, \qquad & A_{4, \cdot} &= -1 R_{1, \cdot} + 2 R_{2, \cdot}. \tag{29}
+>\end{align}
+>$$
+>Step 29 shows that $A_{1, \cdot} = R_{1, \cdot}$ and $A_{2, \cdot} = R_{2, \cdot}$ span the row space of $A$ in $\mathbb{R}^{1, 4}$. Because their first two entries are $(1, 0)$ and $(0, 1)$, $A_{1, \cdot}, A_{2, \cdot}$ is linearly independent and forms a basis of $\operatorname{span}(A_{1, \cdot}, \dots, A_{4, \cdot})$. Thus the row rank of $A$ is $2$, matching the column rank $2$ in accordance with *Theorem: Equality of Column Rank and Row Rank*.
+>
+>**Step 3: Vertex Projection via Direct Multiplication and Factored Pipeline $C(Rb)$:**
+>Using *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* directly on step 26 for $b = (1, -2, 3, 1)^{\mathrm{t}}$ yields:
+>$$
+>\begin{gather}
+>Ab = 1\begin{pmatrix} 1 \\ 0 \\ 2 \\ -1 \end{pmatrix} - 2\begin{pmatrix} 0 \\ 1 \\ 1 \\ 2 \end{pmatrix} + 3\begin{pmatrix} 2 \\ -1 \\ 3 \\ -4 \end{pmatrix} + 1\begin{pmatrix} -1 \\ 3 \\ 1 \\ 7 \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \\ 10 \\ -10 \end{pmatrix}. \tag{30}
+>\end{gather}
+>$$
+>Alternatively, by *Proposition: Algebraic Properties of Matrix Multiplication* (associativity), $Ab = (CR)b = C(Rb)$. Computing first in the $2$-dimensional bottleneck gives:
+>$$
+>\begin{gather}
+>Rb = \begin{pmatrix} 1(1) + 0(-2) + 2(3) - 1(1) \\ 0(1) + 1(-2) - 1(3) + 3(1) \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \end{pmatrix}, \qquad C(Rb) = 6\begin{pmatrix} 1 \\ 0 \\ 2 \\ -1 \end{pmatrix} - 2\begin{pmatrix} 0 \\ 1 \\ 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \\ 10 \\ -10 \end{pmatrix}, \tag{31}
+>\end{gather}
+>$$
+>reproducing step 30 with two $2$-dimensional intermediates instead of the full $4$-by-$4$ array.
+>
+>---
 
-##### Solution
+>[!example]- Example: Outer-Product Decomposition of an Interaction Enthalpy Array (Chemical Thermodynamics)
+>
+>**Premise:**
+>In a regular-solution thermodynamic model mixing $4$ donor solvents ($j \in \{1, 2, 3, 4\}$) with $3$ acceptor solutes ($k \in \{1, 2, 3\}$), the molar excess-enthalpy interaction matrix $A \in \mathbb{R}^{4, 3}$ (in $\text{kJ}\cdot\text{mol}^{-1}$) measured at fixed temperature is:
+>$$
+>\begin{gather}
+>A = \begin{pmatrix} 6 & -9 & 15 \\ -2 & 3 & -5 \\ 4 & -6 & 10 \\ 10 & -15 & 25 \end{pmatrix}. \tag{32}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Apply *Proposition: Outer-Product Characterization of Rank-One Matrices* to prove that $\operatorname{rank} A = 1$ by exhibiting vectors $c = (c_1, c_2, c_3, c_4) \in \mathbb{R}^4$ and $d = (d_1, d_2, d_3) \in \mathbb{R}^3$ such that $A_{j, k} = c_j d_k$ (equivalently $A = \tilde{c}\tilde{d}$ with $\tilde{c} \in \mathbb{R}^{4, 1}$ and $\tilde{d} \in \mathbb{R}^{1, 3}$), and explain why any nonzero scalar $\alpha \in \mathbb{R} \setminus \{0\}$ generates an equally valid pair $(\alpha \tilde{c}, \alpha^{-1}\tilde{d})$.
+>2. Compute $A^{\mathrm{t}} \in \mathbb{R}^{3, 4}$ and verify directly the transpose-product reversal identity $A^{\mathrm{t}} = (\tilde{c}\tilde{d})^{\mathrm{t}} = \tilde{d}^{\mathrm{t}}\tilde{c}^{\mathrm{t}}$ from *Proposition: Algebraic Properties of Matrix Transposition*.
+>3. For a solute mole-fraction vector $x = (0.2, 0.5, 0.3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$, compute the solvent chemical-potential response $Ax$ both via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* and via $\tilde{c}(\tilde{d}x)$.
+>
+>**Solution:**
+>
+>**Step 1: Rank-One Outer-Product Decomposition:**
+>Factoring common integer divisors out of the rows and columns of step 32 shows that every entry satisfies $A_{j, k} = c_j d_k$ with:
+>$$
+>\begin{gather}
+>c = (3, -1, 2, 5) \in \mathbb{R}^4, \qquad d = (2, -3, 5) \in \mathbb{R}^3. \tag{33}
+>\end{gather}
+>$$
+>Writing $\tilde{c} := \begin{pmatrix} 3 \\ -1 \\ 2 \\ 5 \end{pmatrix} \in \mathbb{R}^{4, 1}$ and $\tilde{d} := \begin{pmatrix} 2 & -3 & 5 \end{pmatrix} \in \mathbb{R}^{1, 3}$ gives:
+>$$
+>\begin{gather}
+>\tilde{c}\tilde{d} = \begin{pmatrix} 3 \\ -1 \\ 2 \\ 5 \end{pmatrix} \begin{pmatrix} 2 & -3 & 5 \end{pmatrix} = \begin{pmatrix} 6 & -9 & 15 \\ -2 & 3 & -5 \\ 4 & -6 & 10 \\ 10 & -15 & 25 \end{pmatrix} = A. \tag{34}
+>\end{gather}
+>$$
+>Because $A \neq 0_{4, 3}$, *Proposition: Outer-Product Characterization of Rank-One Matrices* certifies immediately from step 33 and step 34 that $\operatorname{rank} A = 1$. Moreover, by scalar bilinearity (*Proposition: Algebraic Properties of Matrix Multiplication*), for any $\alpha \in \mathbb{R} \setminus \{0\}$, $(\alpha \tilde{c})(\alpha^{-1}\tilde{d}) = (\alpha \alpha^{-1})(\tilde{c}\tilde{d}) = \tilde{c}\tilde{d} = A$, reflecting the physical freedom to rescale donor strengths if acceptor strengths are reciprocally rescaled.
+>
+>**Step 2: Transpose and Order-Reversal Verification:**
+>Applying *Definition: Transpose of a Matrix* to step 32 and to $\tilde{c}, \tilde{d}$ produces:
+>$$
+>\begin{gather}
+>A^{\mathrm{t}} = \begin{pmatrix} 6 & -2 & 4 & 10 \\ -9 & 3 & -6 & -15 \\ 15 & -5 & 10 & 25 \end{pmatrix} \in \mathbb{R}^{3, 4}, \qquad \tilde{d}^{\mathrm{t}} = \begin{pmatrix} 2 \\ -3 \\ 5 \end{pmatrix} \in \mathbb{R}^{3, 1}, \qquad \tilde{c}^{\mathrm{t}} = \begin{pmatrix} 3 & -1 & 2 & 5 \end{pmatrix} \in \mathbb{R}^{1, 4}. \tag{35}
+>\end{gather}
+>$$
+>Multiplying $\tilde{d}^{\mathrm{t}}$ and $\tilde{c}^{\mathrm{t}}$ from step 35 gives:
+>$$
+>\begin{gather}
+>\tilde{d}^{\mathrm{t}} \tilde{c}^{\mathrm{t}} = \begin{pmatrix} 2 \\ -3 \\ 5 \end{pmatrix} \begin{pmatrix} 3 & -1 & 2 & 5 \end{pmatrix} = \begin{pmatrix} 6 & -2 & 4 & 10 \\ -9 & 3 & -6 & -15 \\ 15 & -5 & 10 & 25 \end{pmatrix} = A^{\mathrm{t}}, \tag{36}
+>\end{gather}
+>$$
+>verifying $(\tilde{c}\tilde{d})^{\mathrm{t}} = \tilde{d}^{\mathrm{t}}\tilde{c}^{\mathrm{t}}$ from *Proposition: Algebraic Properties of Matrix Transposition*.
+>
+>**Step 3: Solvent Response via Column Combination and Scalar Factorization:**
+>Using *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* on step 32 with $x = (0.2, 0.5, 0.3)^{\mathrm{t}}$ gives:
+>$$
+>\begin{gather}
+>Ax = 0.2\begin{pmatrix} 6 \\ -2 \\ 4 \\ 10 \end{pmatrix} + 0.5\begin{pmatrix} -9 \\ 3 \\ -6 \\ -15 \end{pmatrix} + 0.3\begin{pmatrix} 15 \\ -5 \\ 10 \\ 25 \end{pmatrix} = \begin{pmatrix} 1.2 - 4.5 + 4.5 \\ -0.4 + 1.5 - 1.5 \\ 0.8 - 3.0 + 3.0 \\ 2.0 - 7.5 + 7.5 \end{pmatrix} = \begin{pmatrix} 1.2 \\ -0.4 \\ 0.8 \\ 2.0 \end{pmatrix}. \tag{37}
+>\end{gather}
+>$$
+>Using associativity on $A = \tilde{c}\tilde{d}$ from step 34 yields $\tilde{d}x = 2(0.2) - 3(0.5) + 5(0.3) = 0.4 \in \mathbb{R}^{1, 1}$, whence:
+>$$
+>\begin{gather}
+>\tilde{c}(\tilde{d}x) = 0.4 \begin{pmatrix} 3 \\ -1 \\ 2 \\ 5 \end{pmatrix} = \begin{pmatrix} 1.2 \\ -0.4 \\ 0.8 \\ 2.0 \end{pmatrix}, \tag{38}
+>\end{gather}
+>$$
+>confirming step 37 and illustrating that every solute mixture induces a scalar multiple of the single donor signature vector $\tilde{c}$.
+>
+>---
 
-**Step 1: Basis Verification and Computation of $\mathcal{M}(T)$ and $M$:**
-Suppose $c_1 u_1 + c_2 u_2 + c_3 u_3 = (0, 0, 0)$. Step 14 gives $(c_1,\, -c_1 + c_2,\, -c_2 + c_3) = (0, 0, 0)$, forcing $c_1 = 0$, hence $c_2 = 0$, hence $c_3 = 0$. Similarly, $d_1 w_1 + d_2 w_2 + d_3 w_3 = (d_1,\, d_2,\, d_2 + d_3) = (0, 0, 0)$ forces $d_1 = d_2 = d_3 = 0$. Because $\dim \mathbb{R}^3 = 3$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $(u_1, u_2, u_3)$ and $(w_1, w_2, w_3)$ are both bases of $\mathbb{R}^3$.
-
-Evaluating step 13 on the standard basis $e_1, e_2, e_3$ yields $Te_1 = (-2, 3, 1)$, $Te_2 = (-1, 2, 1)$, and $Te_3 = (0, 1, 2)$, so the standard-basis matrix is:
-$$
-\begin{gather}
-\mathcal{M}(T) = \begin{pmatrix} -2 & -1 & 0 \\ 3 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}. \tag{15}
-\end{gather}
-$$
-To construct $M = \mathcal{M}(T, (u_1, u_2, u_3), (w_1, w_2, w_3))$, evaluate step 13 on each $u_k$ and expand the result in $(w_1, w_2, w_3)$:
-$$
-\begin{align}
-Tu_1 &= T(1, -1, 0) = (-1, 1, 0) = -1 w_1 + 1 w_2 - 1 w_3, \\[2mm]
-Tu_2 &= T(0, 1, -1) = (-1, 1, -1) = -1 w_1 + 1 w_2 - 2 w_3, \\[2mm]
-Tu_3 &= T(0, 0, 1) = (0, 1, 2) = 0 w_1 + 1 w_2 + 1 w_3. \tag{16}
-\end{align}
-$$
-Collecting the coordinate scalars from step 16 into columns produces:
-$$
-\begin{gather}
-M = \mathcal{M}\big(T, (u_1, u_2, u_3), (w_1, w_2, w_3)\big) = \begin{pmatrix} -1 & -1 & 0 \\ 1 & 1 & 1 \\ -1 & -2 & 1 \end{pmatrix}. \tag{17}
-\end{gather}
-$$
-
-**Step 2: Coordinate Transformation and Linear Combination of Columns:**
-Writing $\dot{q} = (2, -1, 3) = b_1 u_1 + b_2 u_2 + b_3 u_3 = (b_1,\, -b_1 + b_2,\, -b_2 + b_3)$ gives $b_1 = 2$, $b_2 = 1$, and $b_3 = 4$, so $b = \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix} \in \mathbb{R}^{3, 1}$. Applying *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* to $M$ from step 17 yields:
-$$
-\begin{gather}
-Mb = 2\begin{pmatrix} -1 \\ 1 \\ -1 \end{pmatrix} + 1\begin{pmatrix} -1 \\ 1 \\ -2 \end{pmatrix} + 4\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} -3 \\ 7 \\ 0 \end{pmatrix}. \tag{18}
-\end{gather}
-$$
-Reconstructing the end-effector twist from the $(w_1, w_2, w_3)$-coordinates in step 18 gives $T\dot{q} = -3 w_1 + 7 w_2 + 0 w_3 = (-3, 7, 7)$, which matches direct evaluation of step 13: $T(2, -1, 3) = (-4 + 1,\, 6 - 2 + 3,\, 2 - 1 + 6) = (-3, 7, 7)$.
-
-**Step 3: Injectivity Verification via Columns of $M$:**
-Suppose $\alpha_1 M_{\cdot, 1} + \alpha_2 M_{\cdot, 2} + \alpha_3 M_{\cdot, 3} = 0_{3, 1}$. From step 17:
-$$
-\begin{gather}
-\big(-\alpha_1 - \alpha_2,\;\; \alpha_1 + \alpha_2 + \alpha_3,\;\; -\alpha_1 - 2\alpha_2 + \alpha_3\big) = (0, 0, 0). \tag{19}
-\end{gather}
-$$
-Adding the first two components of step 19 forces $\alpha_3 = 0$; substituting $\alpha_2 = -\alpha_1$ and $\alpha_3 = 0$ into the third component yields $-\alpha_1 + 2\alpha_1 = \alpha_1 = 0$, whence $\alpha_2 = 0$. Hence the columns of $M$ are linearly independent in $\mathbb{R}^{3, 1}$. By *Proposition: Square-Matrix Rank and Injectivity Equivalences*, $T$ is injective, confirming that no nonzero joint-velocity combination produces zero end-effector twist.
-
----
-### Materials Science: Constitutive Compliance Representation and Superposition Under Composite Loading
-
-##### Premise
-In linearized planar elasticity for an orthotropic composite lamina, in-plane engineering stress is parameterized by $\sigma = (\sigma_{11}, \sigma_{22}, \tau_{12}) \in \mathbb{R}^3$ and in-plane engineering strain by $\varepsilon = (\varepsilon_{11}, \varepsilon_{22}, \gamma_{12}) \in \mathbb{R}^3$ (measured in dimensionless units scaled by $10^{-3}\,\text{GPa}^{-1}$ per unit stress). Engineers measure material compliance relative to the hydrostatic–deviatoric–shear basis $u_1 := (1, 1, 0)$, $u_2 := (1, -1, 0)$, $u_3 := (0, 0, 1)$ of $\mathbb{R}^3$ for both domain stress and codomain strain. Relative to $(u_1, u_2, u_3)$, the baseline compliance operator $S_1 \in \mathcal{L}(\mathbb{R}^3)$ and the microcrack-damage compliance increment $S_2 \in \mathcal{L}(\mathbb{R}^3)$ satisfy:
-$$
-\begin{align}
-S_1 u_1 &= 2 u_1 - u_2, \qquad & S_1 u_2 &= -u_1 + 3 u_2, \qquad & S_1 u_3 &= 4 u_3, \\[2mm]
-S_2 u_1 &= u_1 + u_2, \qquad & S_2 u_2 &= u_2 + u_3, \qquad & S_2 u_3 &= 2 u_3. \tag{20}
-\end{align}
-$$
-Under coupled thermal-mechanical degradation, the effective constitutive compliance map is $S_{\text{eff}} := 3 S_1 + 2 S_2 \in \mathcal{L}(\mathbb{R}^3)$.
-
-##### Problem Statement
-1. Write $A := \mathcal{M}(S_1, (u_1, u_2, u_3), (u_1, u_2, u_3))$ and $B := \mathcal{M}(S_2, (u_1, u_2, u_3), (u_1, u_2, u_3))$ in $\mathbb{R}^{3, 3}$, and use *Proposition: Linearity of Matrix Representation* to compute $\mathcal{M}(S_{\text{eff}}, (u_1, u_2, u_3), (u_1, u_2, u_3))$.
-2. Expand $\mathcal{M}(S_{\text{eff}})$ in the standard matrix-unit basis $\{E_{j, k}\}$ of *Proposition: Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$*, and state $\dim \mathbb{R}^{3, 3}$.
-3. Compute the strain response $S_{\text{eff}}(\sigma)$ to the stress state $\sigma = (3, 1, 2)$ in standard coordinates.
-
-##### Solution
-
-**Step 1: Matrices of $S_1$, $S_2$, and $S_{\text{eff}}$:**
-By *Definition: Matrix of a Linear Map* applied to step 20 with identical domain and codomain basis $(u_1, u_2, u_3)$:
-$$
-\begin{gather}
-A = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix}. \tag{21}
-\end{gather}
-$$
-Applying *Proposition: Linearity of Matrix Representation* twice—first for sums and then for scalar multiples—together with *Definition: Matrix Addition, Scalar Multiplication, and the Space $\mathbb{F}^{m, n}$* to step 21 gives:
-$$
-\begin{gather}
-\mathcal{M}(S_{\text{eff}}) = \mathcal{M}(3S_1 + 2S_2) = 3\mathcal{M}(S_1) + 2\mathcal{M}(S_2) = 3\begin{pmatrix} 2 & -1 & 0 \\ -1 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix} + 2\begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix} = \begin{pmatrix} 8 & -3 & 0 \\ -1 & 11 & 0 \\ 0 & 2 & 16 \end{pmatrix}. \tag{22}
-\end{gather}
-$$
-
-**Step 2: Expansion in the Standard Matrix-Unit Basis:**
-By *Proposition: Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$*, $\mathbb{R}^{3, 3}$ has dimension $3 \cdot 3 = 9$, and the nonzero entries in step 22 yield the unique basis expansion:
-$$
-\begin{gather}
-\mathcal{M}(S_{\text{eff}}) = 8 E_{1, 1} - 3 E_{1, 2} - E_{2, 1} + 11 E_{2, 2} + 2 E_{3, 2} + 16 E_{3, 3}. \tag{23}
-\end{gather}
-$$
-Step 23 shows explicitly that a general planar compliance operator on $\mathbb{R}^3$ requires at most $9$ independent scalar parameters, of which $6$ are active in $S_{\text{eff}}$.
-
-**Step 3: Strain Response Under Composite Stress:**
-Notice that $\sigma = (3, 1, 2) = 2 u_1 + 1 u_2 + 2 u_3$, corresponding to coordinate column $b = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix} \in \mathbb{R}^{3, 1}$. Multiplying $\mathcal{M}(S_{\text{eff}})$ from step 22 by $b$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* gives:
-$$
-\begin{gather}
-\mathcal{M}(S_{\text{eff}}) b = 2\begin{pmatrix} 8 \\ -1 \\ 0 \end{pmatrix} + 1\begin{pmatrix} -3 \\ 11 \\ 2 \end{pmatrix} + 2\begin{pmatrix} 0 \\ 0 \\ 16 \end{pmatrix} = \begin{pmatrix} 13 \\ 9 \\ 34 \end{pmatrix}. \tag{24}
-\end{gather}
-$$
-Converting the $(u_1, u_2, u_3)$-coordinates in step 24 back into standard coordinates yields:
-$$
-\begin{gather}
-S_{\text{eff}}(\sigma) = 13 u_1 + 9 u_2 + 34 u_3 = 13(1, 1, 0) + 9(1, -1, 0) + 34(0, 0, 1) = (22, 4, 34). \tag{25}
-\end{gather}
-$$
-Cross-checking directly from step 20 confirms $3(2(2u_1 - u_2) + (-u_1 + 3u_2) + 8u_3) + 2(2(u_1 + u_2) + (u_2 + u_3) + 4u_3) = 13u_1 + 9u_2 + 34u_3 = (22, 4, 34)$, matching step 25.
-
----
-### Computer Graphics: Column–Row Factorization of a Planar Projection Matrix
-
-##### Premise
-In a $3\text{D}$ graphics rendering pipeline acting on homogeneous coordinate tuples $(x, y, z, w) \in \mathbb{R}^4$, an oblique planar projection operator is represented in the standard basis by the $4$-by-$4$ matrix:
-$$
-\begin{gather}
-A = \begin{pmatrix} 1 & 0 & 2 & -1 \\ 0 & 1 & -1 & 3 \\ 2 & 1 & 3 & 1 \\ -1 & 2 & -4 & 7 \end{pmatrix} \in \mathbb{R}^{4, 4}. \tag{26}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Determine the column rank of $A$ in step 26 by reducing its column list to a basis of $\operatorname{span}(A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4})$ in $\mathbb{R}^{4, 1}$, and construct an explicit column–row factorization $A = CR$ with $C \in \mathbb{R}^{4, 2}$ and $R \in \mathbb{R}^{2, 4}$ as guaranteed by *Theorem: Column–Row Factorization*.
-2. Verify via *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* that every row of $A$ is a linear combination of the rows of $R$, and verify explicitly that the row rank of $A$ equals its column rank in accordance with *Theorem: Equality of Column Rank and Row Rank*.
-3. Compute the projected vector $Ab$ for a vertex $b = (1, -2, 3, 1)^{\mathrm{t}} \in \mathbb{R}^{4, 1}$ both directly from $A$ and via the associative factorization $C(Rb)$ justified by *Proposition: Algebraic Properties of Matrix Multiplication*.
-
-##### Solution
-
-**Step 1: Column Rank and Column–Row Factorization $A = CR$:**
-Inspecting the first two columns of $A$ in step 26 shows that $A_{\cdot, 1} = (1, 0, 2, -1)^{\mathrm{t}}$ and $A_{\cdot, 2} = (0, 1, 1, 2)^{\mathrm{t}}$ are linearly independent in $\mathbb{R}^{4, 1}$ because neither is a scalar multiple of the other (their top $2$-by-$2$ entries form standard unit vectors). Expressing the remaining two columns in terms of $A_{\cdot, 1}$ and $A_{\cdot, 2}$ yields:
-$$
-\begin{gather}
-A_{\cdot, 3} = 2 A_{\cdot, 1} - 1 A_{\cdot, 2}, \qquad A_{\cdot, 4} = -1 A_{\cdot, 1} + 3 A_{\cdot, 2}. \tag{27}
-\end{gather}
-$$
-By step 27, $A_{\cdot, 1}, A_{\cdot, 2}$ spans $\operatorname{span}(A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4})$ and is linearly independent; hence $A_{\cdot, 1}, A_{\cdot, 2}$ is a basis of the column span and the column rank of $A$ equals $c = 2$. Following the construction in *Theorem: Column–Row Factorization* places $A_{\cdot, 1}, A_{\cdot, 2}$ into $C \in \mathbb{R}^{4, 2}$ and places the four coefficient columns from step 27 into $R \in \mathbb{R}^{2, 4}$:
-$$
-\begin{gather}
-C := \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 2 & 1 \\ -1 & 2 \end{pmatrix}, \qquad R := \begin{pmatrix} 1 & 0 & 2 & -1 \\ 0 & 1 & -1 & 3 \end{pmatrix}. \tag{28}
-\end{gather}
-$$
-By item 1 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows*, the columns of $CR$ match $A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4}$, so $A = CR$.
-
-**Step 2: Verification of Row Span and Row Rank Equality:**
-Applying item 2 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* to $A = CR$ in step 28 expresses all four rows of $A$ directly as linear combinations of $R_{1, \cdot} = (1, 0, 2, -1)$ and $R_{2, \cdot} = (0, 1, -1, 3)$:
-$$
-\begin{align}
-A_{1, \cdot} &= 1 R_{1, \cdot} + 0 R_{2, \cdot}, \qquad & A_{2, \cdot} &= 0 R_{1, \cdot} + 1 R_{2, \cdot}, \\[2mm]
-A_{3, \cdot} &= 2 R_{1, \cdot} + 1 R_{2, \cdot}, \qquad & A_{4, \cdot} &= -1 R_{1, \cdot} + 2 R_{2, \cdot}. \tag{29}
-\end{align}
-$$
-Step 29 shows that $A_{1, \cdot} = R_{1, \cdot}$ and $A_{2, \cdot} = R_{2, \cdot}$ span the row space of $A$ in $\mathbb{R}^{1, 4}$. Because their first two entries are $(1, 0)$ and $(0, 1)$, $A_{1, \cdot}, A_{2, \cdot}$ is linearly independent and forms a basis of $\operatorname{span}(A_{1, \cdot}, \dots, A_{4, \cdot})$. Thus the row rank of $A$ is $2$, matching the column rank $2$ in accordance with *Theorem: Equality of Column Rank and Row Rank*.
-
-**Step 3: Vertex Projection via Direct Multiplication and Factored Pipeline $C(Rb)$:**
-Using *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* directly on step 26 for $b = (1, -2, 3, 1)^{\mathrm{t}}$ yields:
-$$
-\begin{gather}
-Ab = 1\begin{pmatrix} 1 \\ 0 \\ 2 \\ -1 \end{pmatrix} - 2\begin{pmatrix} 0 \\ 1 \\ 1 \\ 2 \end{pmatrix} + 3\begin{pmatrix} 2 \\ -1 \\ 3 \\ -4 \end{pmatrix} + 1\begin{pmatrix} -1 \\ 3 \\ 1 \\ 7 \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \\ 10 \\ -10 \end{pmatrix}. \tag{30}
-\end{gather}
-$$
-Alternatively, by *Proposition: Algebraic Properties of Matrix Multiplication* (associativity), $Ab = (CR)b = C(Rb)$. Computing first in the $2$-dimensional bottleneck gives:
-$$
-\begin{gather}
-Rb = \begin{pmatrix} 1(1) + 0(-2) + 2(3) - 1(1) \\ 0(1) + 1(-2) - 1(3) + 3(1) \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \end{pmatrix}, \qquad C(Rb) = 6\begin{pmatrix} 1 \\ 0 \\ 2 \\ -1 \end{pmatrix} - 2\begin{pmatrix} 0 \\ 1 \\ 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \\ 10 \\ -10 \end{pmatrix}, \tag{31}
-\end{gather}
-$$
-reproducing step 30 with two $2$-dimensional intermediates instead of the full $4$-by-$4$ array.
-
----
-### Chemical Thermodynamics: Outer-Product Decomposition of an Interaction Enthalpy Array
-
-##### Premise
-In a regular-solution thermodynamic model mixing $4$ donor solvents ($j \in \{1, 2, 3, 4\}$) with $3$ acceptor solutes ($k \in \{1, 2, 3\}$), the molar excess-enthalpy interaction matrix $A \in \mathbb{R}^{4, 3}$ (in $\text{kJ}\cdot\text{mol}^{-1}$) measured at fixed temperature is:
-$$
-\begin{gather}
-A = \begin{pmatrix} 6 & -9 & 15 \\ -2 & 3 & -5 \\ 4 & -6 & 10 \\ 10 & -15 & 25 \end{pmatrix}. \tag{32}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Apply *Proposition: Outer-Product Characterization of Rank-One Matrices* to prove that $\operatorname{rank} A = 1$ by exhibiting vectors $c = (c_1, c_2, c_3, c_4) \in \mathbb{R}^4$ and $d = (d_1, d_2, d_3) \in \mathbb{R}^3$ such that $A_{j, k} = c_j d_k$ (equivalently $A = \tilde{c}\tilde{d}$ with $\tilde{c} \in \mathbb{R}^{4, 1}$ and $\tilde{d} \in \mathbb{R}^{1, 3}$), and explain why any nonzero scalar $\alpha \in \mathbb{R} \setminus \{0\}$ generates an equally valid pair $(\alpha \tilde{c}, \alpha^{-1}\tilde{d})$.
-2. Compute $A^{\mathrm{t}} \in \mathbb{R}^{3, 4}$ and verify directly the transpose-product reversal identity $A^{\mathrm{t}} = (\tilde{c}\tilde{d})^{\mathrm{t}} = \tilde{d}^{\mathrm{t}}\tilde{c}^{\mathrm{t}}$ from *Proposition: Algebraic Properties of Matrix Transposition*.
-3. For a solute mole-fraction vector $x = (0.2, 0.5, 0.3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$, compute the solvent chemical-potential response $Ax$ both via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* and via $\tilde{c}(\tilde{d}x)$.
-
-##### Solution
-
-**Step 1: Rank-One Outer-Product Decomposition:**
-Factoring common integer divisors out of the rows and columns of step 32 shows that every entry satisfies $A_{j, k} = c_j d_k$ with:
-$$
-\begin{gather}
-c = (3, -1, 2, 5) \in \mathbb{R}^4, \qquad d = (2, -3, 5) \in \mathbb{R}^3. \tag{33}
-\end{gather}
-$$
-Writing $\tilde{c} := \begin{pmatrix} 3 \\ -1 \\ 2 \\ 5 \end{pmatrix} \in \mathbb{R}^{4, 1}$ and $\tilde{d} := \begin{pmatrix} 2 & -3 & 5 \end{pmatrix} \in \mathbb{R}^{1, 3}$ gives:
-$$
-\begin{gather}
-\tilde{c}\tilde{d} = \begin{pmatrix} 3 \\ -1 \\ 2 \\ 5 \end{pmatrix} \begin{pmatrix} 2 & -3 & 5 \end{pmatrix} = \begin{pmatrix} 6 & -9 & 15 \\ -2 & 3 & -5 \\ 4 & -6 & 10 \\ 10 & -15 & 25 \end{pmatrix} = A. \tag{34}
-\end{gather}
-$$
-Because $A \neq 0_{4, 3}$, *Proposition: Outer-Product Characterization of Rank-One Matrices* certifies immediately from step 33 and step 34 that $\operatorname{rank} A = 1$. Moreover, by scalar bilinearity (*Proposition: Algebraic Properties of Matrix Multiplication*), for any $\alpha \in \mathbb{R} \setminus \{0\}$, $(\alpha \tilde{c})(\alpha^{-1}\tilde{d}) = (\alpha \alpha^{-1})(\tilde{c}\tilde{d}) = \tilde{c}\tilde{d} = A$, reflecting the physical freedom to rescale donor strengths if acceptor strengths are reciprocally rescaled.
-
-**Step 2: Transpose and Order-Reversal Verification:**
-Applying *Definition: Transpose of a Matrix* to step 32 and to $\tilde{c}, \tilde{d}$ produces:
-$$
-\begin{gather}
-A^{\mathrm{t}} = \begin{pmatrix} 6 & -2 & 4 & 10 \\ -9 & 3 & -6 & -15 \\ 15 & -5 & 10 & 25 \end{pmatrix} \in \mathbb{R}^{3, 4}, \qquad \tilde{d}^{\mathrm{t}} = \begin{pmatrix} 2 \\ -3 \\ 5 \end{pmatrix} \in \mathbb{R}^{3, 1}, \qquad \tilde{c}^{\mathrm{t}} = \begin{pmatrix} 3 & -1 & 2 & 5 \end{pmatrix} \in \mathbb{R}^{1, 4}. \tag{35}
-\end{gather}
-$$
-Multiplying $\tilde{d}^{\mathrm{t}}$ and $\tilde{c}^{\mathrm{t}}$ from step 35 gives:
-$$
-\begin{gather}
-\tilde{d}^{\mathrm{t}} \tilde{c}^{\mathrm{t}} = \begin{pmatrix} 2 \\ -3 \\ 5 \end{pmatrix} \begin{pmatrix} 3 & -1 & 2 & 5 \end{pmatrix} = \begin{pmatrix} 6 & -2 & 4 & 10 \\ -9 & 3 & -6 & -15 \\ 15 & -5 & 10 & 25 \end{pmatrix} = A^{\mathrm{t}}, \tag{36}
-\end{gather}
-$$
-verifying $(\tilde{c}\tilde{d})^{\mathrm{t}} = \tilde{d}^{\mathrm{t}}\tilde{c}^{\mathrm{t}}$ from *Proposition: Algebraic Properties of Matrix Transposition*.
-
-**Step 3: Solvent Response via Column Combination and Scalar Factorization:**
-Using *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* on step 32 with $x = (0.2, 0.5, 0.3)^{\mathrm{t}}$ gives:
-$$
-\begin{gather}
-Ax = 0.2\begin{pmatrix} 6 \\ -2 \\ 4 \\ 10 \end{pmatrix} + 0.5\begin{pmatrix} -9 \\ 3 \\ -6 \\ -15 \end{pmatrix} + 0.3\begin{pmatrix} 15 \\ -5 \\ 10 \\ 25 \end{pmatrix} = \begin{pmatrix} 1.2 - 4.5 + 4.5 \\ -0.4 + 1.5 - 1.5 \\ 0.8 - 3.0 + 3.0 \\ 2.0 - 7.5 + 7.5 \end{pmatrix} = \begin{pmatrix} 1.2 \\ -0.4 \\ 0.8 \\ 2.0 \end{pmatrix}. \tag{37}
-\end{gather}
-$$
-Using associativity on $A = \tilde{c}\tilde{d}$ from step 34 yields $\tilde{d}x = 2(0.2) - 3(0.5) + 5(0.3) = 0.4 \in \mathbb{R}^{1, 1}$, whence:
-$$
-\begin{gather}
-\tilde{c}(\tilde{d}x) = 0.4 \begin{pmatrix} 3 \\ -1 \\ 2 \\ 5 \end{pmatrix} = \begin{pmatrix} 1.2 \\ -0.4 \\ 0.8 \\ 2.0 \end{pmatrix}, \tag{38}
-\end{gather}
-$$
-confirming step 37 and illustrating that every solute mixture induces a scalar multiple of the single donor signature vector $\tilde{c}$.
-
----
-### Nuclear Decay and Compartmental Modeling: Sequential Stage Transition Matrices
-
-##### Premise
-Consider a two-stage compartmental isotope-processing cascade transferring radionuclide mass across storage stages. Stage $1$ maps an initial inventory vector $x \in \mathbb{R}^3$ across three reactor fuel zones into four intermediate cooling pools $y \in \mathbb{R}^4$ via a linear transfer map $T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^4)$ whose standard-basis matrix is $M_1 := \mathcal{M}(T_1) \in \mathbb{R}^{4, 3}$, and Stage $2$ routes the four intermediate pools into two final waste-repository streams $z \in \mathbb{R}^2$ via a linear extraction map $T_2 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$ whose standard-basis matrix is $M_2 := \mathcal{M}(T_2) \in \mathbb{R}^{2, 4}$:
-$$
-\begin{gather}
-M_1 = \begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 0 \\ 0 & 3 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \qquad M_2 = \begin{pmatrix} 2 & 1 & 0 & 3 \\ 0 & 2 & 1 & 1 \end{pmatrix}. \tag{39}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Invoke *Theorem: Matrix of a Product of Linear Maps* to express $\mathcal{M}(T_2 T_1)$ for the composite map $T_2 T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ in terms of $M_1$ and $M_2$ from step 39, and explain why $M_1 M_2$ is undefined.
-2. Compute $M := M_2 M_1 \in \mathbb{R}^{2, 3}$ in two independent ways: (a) via *Proposition: Entry of a Matrix Product as Row-Times-Column*, and (b) via *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* (computing columns of $M_2 M_1$ as linear combinations of columns of $M_2$, and rows of $M_2 M_1$ as linear combinations of rows of $M_1$).
-3. Compute the final repository output $Mb$ for an input batch $b = (4, 1, 3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows*, and determine $\operatorname{rank} M$ using *Definition: Rank of a Matrix*.
-
-##### Solution
-
-**Step 1: Composite Transfer Matrix and Dimension Compatibility:**
-Because $T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^4)$ and $T_2 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$ share the standard basis of $\mathbb{R}^4$ as intermediate basis, *Theorem: Matrix of a Product of Linear Maps* yields:
-$$
-\begin{gather}
-\mathcal{M}(T_2 T_1) = \mathcal{M}(T_2)\mathcal{M}(T_1) = M_2 M_1. \tag{40}
-\end{gather}
-$$
-Here $M_2$ has size $2$-by-$4$ and $M_1$ has size $4$-by-$3$, so the column count of $M_2$ matches the row count of $M_1$ (both equal $4$), making $M_2 M_1 \in \mathbb{R}^{2, 3}$ well-defined. Conversely, $M_1 M_2$ is undefined because $M_1$ has $3$ columns whereas $M_2$ has $2$ rows ($3 \neq 2$).
-
-**Step 2: Computation of $M_2 M_1$ via Row-Times-Column and Slice Combinations:**
-First, applying *Proposition: Entry of a Matrix Product as Row-Times-Column* to step 39 computes each $(M_2 M_1)_{j, k} = (M_2)_{j, \cdot} (M_1)_{\cdot, k}$:
-$$
-\begin{align}
-(M_2 M_1)_{1, 1} &= 2(1) + 1(2) + 0(0) + 3(1) = 7, \qquad & (M_2 M_1)_{1, 2} &= 2(0) + 1(1) + 0(3) + 3(1) = 4, \\[2mm]
-(M_2 M_1)_{1, 3} &= 2(2) + 1(0) + 0(1) + 3(1) = 7, \qquad & (M_2 M_1)_{2, 1} &= 0(1) + 2(2) + 1(0) + 1(1) = 5, \\[2mm]
-(M_2 M_1)_{2, 2} &= 0(0) + 2(1) + 1(3) + 1(1) = 6, \qquad & (M_2 M_1)_{2, 3} &= 0(2) + 2(0) + 1(1) + 1(1) = 2, \tag{41}
-\end{align}
-$$
-yielding $M = \begin{pmatrix} 7 & 4 & 7 \\ 5 & 6 & 2 \end{pmatrix}$.
-
-Second, applying item 1 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* expresses the three columns of $M_2 M_1$ as linear combinations of the columns of $M_2$:
-$$
-\begin{align}
-(M_2 M_1)_{\cdot, 1} &= 1\begin{pmatrix} 2 \\ 0 \end{pmatrix} + 2\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 0\begin{pmatrix} 0 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 5 \end{pmatrix}, \\[2mm]
-(M_2 M_1)_{\cdot, 2} &= 0\begin{pmatrix} 2 \\ 0 \end{pmatrix} + 1\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 3\begin{pmatrix} 0 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 4 \\ 6 \end{pmatrix}, \\[2mm]
-(M_2 M_1)_{\cdot, 3} &= 2\begin{pmatrix} 2 \\ 0 \end{pmatrix} + 0\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 1\begin{pmatrix} 0 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 2 \end{pmatrix}. \tag{42}
-\end{align}
-$$
-Equivalently, item 2 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* expresses the two rows of $M_2 M_1$ as linear combinations of the rows of $M_1$:
-$$
-\begin{align}
-(M_2 M_1)_{1, \cdot} &= 2(1, 0, 2) + 1(2, 1, 0) + 0(0, 3, 1) + 3(1, 1, 1) = (7, 4, 7), \\[2mm]
-(M_2 M_1)_{2, \cdot} &= 0(1, 0, 2) + 2(2, 1, 0) + 1(0, 3, 1) + 1(1, 1, 1) = (5, 6, 2). \tag{43}
-\end{align}
-$$
-All three methods in step 41, step 42, and step 43 agree identically on $M = \begin{pmatrix} 7 & 4 & 7 \\ 5 & 6 & 2 \end{pmatrix}$.
-
-**Step 3: Repository Output and Matrix Rank:**
-Applying *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* to $b = (4, 1, 3)^{\mathrm{t}}$ with $M$ gives:
-$$
-\begin{gather}
-Mb = 4\begin{pmatrix} 7 \\ 5 \end{pmatrix} + 1\begin{pmatrix} 4 \\ 6 \end{pmatrix} + 3\begin{pmatrix} 7 \\ 2 \end{pmatrix} = \begin{pmatrix} 28 + 4 + 21 \\ 20 + 6 + 6 \end{pmatrix} = \begin{pmatrix} 53 \\ 32 \end{pmatrix}. \tag{44}
-\end{gather}
-$$
-Finally, neither row $(7, 4, 7)$ nor $(5, 6, 2)$ of $M$ is a scalar multiple of the other (since $\frac{7}{5} \neq \frac{4}{6}$), so the row rank of $M$ is $2$. By *Theorem: Equality of Column Rank and Row Rank* and *Definition: Rank of a Matrix*, $\operatorname{rank} M = 2$, confirming that the two-stage cascade reaches every state in $\mathbb{R}^2$.
+>[!example]- Example: Sequential Stage Transition Matrices (Nuclear Decay and Compartmental Modeling)
+>
+>**Premise:**
+>Consider a two-stage compartmental isotope-processing cascade transferring radionuclide mass across storage stages. Stage $1$ maps an initial inventory vector $x \in \mathbb{R}^3$ across three reactor fuel zones into four intermediate cooling pools $y \in \mathbb{R}^4$ via a linear transfer map $T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^4)$ whose standard-basis matrix is $M_1 := \mathcal{M}(T_1) \in \mathbb{R}^{4, 3}$, and Stage $2$ routes the four intermediate pools into two final waste-repository streams $z \in \mathbb{R}^2$ via a linear extraction map $T_2 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$ whose standard-basis matrix is $M_2 := \mathcal{M}(T_2) \in \mathbb{R}^{2, 4}$:
+>$$
+>\begin{gather}
+>M_1 = \begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 0 \\ 0 & 3 & 1 \\ 1 & 1 & 1 \end{pmatrix}, \qquad M_2 = \begin{pmatrix} 2 & 1 & 0 & 3 \\ 0 & 2 & 1 & 1 \end{pmatrix}. \tag{39}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Invoke *Theorem: Matrix of a Product of Linear Maps* to express $\mathcal{M}(T_2 T_1)$ for the composite map $T_2 T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ in terms of $M_1$ and $M_2$ from step 39, and explain why $M_1 M_2$ is undefined.
+>2. Compute $M := M_2 M_1 \in \mathbb{R}^{2, 3}$ in two independent ways: (a) via *Proposition: Entry of a Matrix Product as Row-Times-Column*, and (b) via *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* (computing columns of $M_2 M_1$ as linear combinations of columns of $M_2$, and rows of $M_2 M_1$ as linear combinations of rows of $M_1$).
+>3. Compute the final repository output $Mb$ for an input batch $b = (4, 1, 3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows*, and determine $\operatorname{rank} M$ using *Definition: Rank of a Matrix*.
+>
+>**Solution:**
+>
+>**Step 1: Composite Transfer Matrix and Dimension Compatibility:**
+>Because $T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^4)$ and $T_2 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$ share the standard basis of $\mathbb{R}^4$ as intermediate basis, *Theorem: Matrix of a Product of Linear Maps* yields:
+>$$
+>\begin{gather}
+>\mathcal{M}(T_2 T_1) = \mathcal{M}(T_2)\mathcal{M}(T_1) = M_2 M_1. \tag{40}
+>\end{gather}
+>$$
+>Here $M_2$ has size $2$-by-$4$ and $M_1$ has size $4$-by-$3$, so the column count of $M_2$ matches the row count of $M_1$ (both equal $4$), making $M_2 M_1 \in \mathbb{R}^{2, 3}$ well-defined. Conversely, $M_1 M_2$ is undefined because $M_1$ has $3$ columns whereas $M_2$ has $2$ rows ($3 \neq 2$).
+>
+>**Step 2: Computation of $M_2 M_1$ via Row-Times-Column and Slice Combinations:**
+>First, applying *Proposition: Entry of a Matrix Product as Row-Times-Column* to step 39 computes each $(M_2 M_1)_{j, k} = (M_2)_{j, \cdot} (M_1)_{\cdot, k}$:
+>$$
+>\begin{align}
+>(M_2 M_1)_{1, 1} &= 2(1) + 1(2) + 0(0) + 3(1) = 7, \qquad & (M_2 M_1)_{1, 2} &= 2(0) + 1(1) + 0(3) + 3(1) = 4, \\[2mm]
+>(M_2 M_1)_{1, 3} &= 2(2) + 1(0) + 0(1) + 3(1) = 7, \qquad & (M_2 M_1)_{2, 1} &= 0(1) + 2(2) + 1(0) + 1(1) = 5, \\[2mm]
+>(M_2 M_1)_{2, 2} &= 0(0) + 2(1) + 1(3) + 1(1) = 6, \qquad & (M_2 M_1)_{2, 3} &= 0(2) + 2(0) + 1(1) + 1(1) = 2, \tag{41}
+>\end{align}
+>$$
+>yielding $M = \begin{pmatrix} 7 & 4 & 7 \\ 5 & 6 & 2 \end{pmatrix}$.
+>
+>Second, applying item 1 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* expresses the three columns of $M_2 M_1$ as linear combinations of the columns of $M_2$:
+>$$
+>\begin{align}
+>(M_2 M_1)_{\cdot, 1} &= 1\begin{pmatrix} 2 \\ 0 \end{pmatrix} + 2\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 0\begin{pmatrix} 0 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 5 \end{pmatrix}, \\[2mm]
+>(M_2 M_1)_{\cdot, 2} &= 0\begin{pmatrix} 2 \\ 0 \end{pmatrix} + 1\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 3\begin{pmatrix} 0 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 4 \\ 6 \end{pmatrix}, \\[2mm]
+>(M_2 M_1)_{\cdot, 3} &= 2\begin{pmatrix} 2 \\ 0 \end{pmatrix} + 0\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 1\begin{pmatrix} 0 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 2 \end{pmatrix}. \tag{42}
+>\end{align}
+>$$
+>Equivalently, item 2 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* expresses the two rows of $M_2 M_1$ as linear combinations of the rows of $M_1$:
+>$$
+>\begin{align}
+>(M_2 M_1)_{1, \cdot} &= 2(1, 0, 2) + 1(2, 1, 0) + 0(0, 3, 1) + 3(1, 1, 1) = (7, 4, 7), \\[2mm]
+>(M_2 M_1)_{2, \cdot} &= 0(1, 0, 2) + 2(2, 1, 0) + 1(0, 3, 1) + 1(1, 1, 1) = (5, 6, 2). \tag{43}
+>\end{align}
+>$$
+>All three methods in step 41, step 42, and step 43 agree identically on $M = \begin{pmatrix} 7 & 4 & 7 \\ 5 & 6 & 2 \end{pmatrix}$.
+>
+>**Step 3: Repository Output and Matrix Rank:**
+>Applying *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* to $b = (4, 1, 3)^{\mathrm{t}}$ with $M$ gives:
+>$$
+>\begin{gather}
+>Mb = 4\begin{pmatrix} 7 \\ 5 \end{pmatrix} + 1\begin{pmatrix} 4 \\ 6 \end{pmatrix} + 3\begin{pmatrix} 7 \\ 2 \end{pmatrix} = \begin{pmatrix} 28 + 4 + 21 \\ 20 + 6 + 6 \end{pmatrix} = \begin{pmatrix} 53 \\ 32 \end{pmatrix}. \tag{44}
+>\end{gather}
+>$$
+>Finally, neither row $(7, 4, 7)$ nor $(5, 6, 2)$ of $M$ is a scalar multiple of the other (since $\frac{7}{5} \neq \frac{4}{6}$), so the row rank of $M$ is $2$. By *Theorem: Equality of Column Rank and Row Rank* and *Definition: Rank of a Matrix*, $\operatorname{rank} M = 2$, confirming that the two-stage cascade reaches every state in $\mathbb{R}^2$.

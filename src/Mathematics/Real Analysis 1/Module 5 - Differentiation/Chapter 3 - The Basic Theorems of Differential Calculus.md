@@ -757,184 +757,184 @@ write "$P_3(x) = x - \\frac{x^3}{6} + \\frac{x^5}{120}$" at (-4, -1.3) in purple
 ---
 # Applications of the Basic Theorems of Differential Calculus
 
-### Quantitative Finance: Non-Linear Delta-Gamma Tracking Error Bounds via Lagrange Remainder
-In financial derivatives engineering, the market value of a portfolio of European options written on a underlying spot asset $S$ is modeled by a non-linear mapping $V(S)$. When an asset moves from its initial spot price $S_0$ by a finite displacement $h = \Delta S$ over a short rebalancing interval $[S_0 - \epsilon, S_0 + \epsilon]$, the portfolio manager constructs a *delta-gamma neutral hedge*. 
+>[!example]- Example: Non-Linear Delta-Gamma Tracking Error Bounds via Lagrange Remainder (Quantitative Finance)
+>In financial derivatives engineering, the market value of a portfolio of European options written on a underlying spot asset $S$ is modeled by a non-linear mapping $V(S)$. When an asset moves from its initial spot price $S_0$ by a finite displacement $h = \Delta S$ over a short rebalancing interval $[S_0 - \epsilon, S_0 + \epsilon]$, the portfolio manager constructs a *delta-gamma neutral hedge*. 
+>
+>The hedge eliminates the linear sensitivity $\Delta := V'(S_0)$ and the quadratic curvature sensitivity $\Gamma := V''(S_0)$ by taking offsetting positions in the underlying asset and liquid exchange-traded benchmark options. The unhedged residual financial exposure—termed the *tracking error*—is given by:
+>$$
+>\begin{gather}
+>\varepsilon(h) := V(S_0 + h) - \left(V(S_0) + \Delta h + \frac{1}{2}\Gamma h^2\right) \tag{43}
+>\end{gather}
+>$$
+>Under the classical Black–Scholes framework, the value function for an options portfolio is $C^\infty$ on $(0, \infty)$. Applying Taylor's theorem with the Lagrange form of the remainder of order $n = 2$ on the compact price interval $[S_0 - \epsilon, S_0 + \epsilon]$, there exists an intermediate spot price $\xi \in (S_0 - |h|, S_0 + |h|)$ such that:
+>$$
+>\begin{gather}
+>\varepsilon(h) = \frac{V'''(\xi)}{3!} h^3 = \frac{1}{6} V'''(\xi) h^3 \tag{44}
+>\end{gather}
+>$$
+>The third derivative of an option value with respect to the underlying asset is known as *speed* ($\text{Speed} := \frac{\partial^3 V}{\partial S^3} = \frac{\partial \Gamma}{\partial S}$). Let $M_3 := \sup_{S \in [S_0 - \epsilon, S_0 + \epsilon]} |V'''(S)|$ denote the maximum speed over the shock horizon. By virtue of the Lagrange remainder of step 44, the worst-case financial tracking error satisfies the rigorous deterministic bound:
+>$$
+>\begin{gather}
+>|\varepsilon(h)| \le \frac{M_3}{6} |h|^3 \tag{45}
+>\end{gather}
+>$$
+>The cubic decay of step 45 proves why delta-gamma hedging provides exceptional stability during normal volatility regimes: halving the asset displacement $h$ compresses the unhedged risk exposure by an entire factor of eight.
 
-The hedge eliminates the linear sensitivity $\Delta := V'(S_0)$ and the quadratic curvature sensitivity $\Gamma := V''(S_0)$ by taking offsetting positions in the underlying asset and liquid exchange-traded benchmark options. The unhedged residual financial exposure—termed the *tracking error*—is given by:
-$$
-\begin{gather}
-\varepsilon(h) := V(S_0 + h) - \left(V(S_0) + \Delta h + \frac{1}{2}\Gamma h^2\right) \tag{43}
-\end{gather}
-$$
-Under the classical Black–Scholes framework, the value function for an options portfolio is $C^\infty$ on $(0, \infty)$. Applying Taylor's theorem with the Lagrange form of the remainder of order $n = 2$ on the compact price interval $[S_0 - \epsilon, S_0 + \epsilon]$, there exists an intermediate spot price $\xi \in (S_0 - |h|, S_0 + |h|)$ such that:
-$$
-\begin{gather}
-\varepsilon(h) = \frac{V'''(\xi)}{3!} h^3 = \frac{1}{6} V'''(\xi) h^3 \tag{44}
-\end{gather}
-$$
-The third derivative of an option value with respect to the underlying asset is known as *speed* ($\text{Speed} := \frac{\partial^3 V}{\partial S^3} = \frac{\partial \Gamma}{\partial S}$). Let $M_3 := \sup_{S \in [S_0 - \epsilon, S_0 + \epsilon]} |V'''(S)|$ denote the maximum speed over the shock horizon. By virtue of the Lagrange remainder of step 44, the worst-case financial tracking error satisfies the rigorous deterministic bound:
-$$
-\begin{gather}
-|\varepsilon(h)| \le \frac{M_3}{6} |h|^3 \tag{45}
-\end{gather}
-$$
-The cubic decay of step 45 proves why delta-gamma hedging provides exceptional stability during normal volatility regimes: halving the asset displacement $h$ compresses the unhedged risk exposure by an entire factor of eight.
+>[!example]- Example: Potential Energy Stationary States and Equilibrium Stability via Fermat's Lemma (Classical Mechanics)
+>Consider a conservative one-dimensional mechanical system consisting of a rigid pendulum arm of length $L$ and mass $m$ attached to a non-linear torsional spring. When the arm is deflected by an inclination angle $\theta \in (-\pi, \pi)$ from the downward vertical, the net potential energy of the system is the sum of gravitational potential energy and elastic deformation energy:
+>$$
+>\begin{gather}
+>V(\theta) := -mgL \cos(\theta) + \frac{1}{2}\kappa \theta^2 + \frac{1}{4}\beta \theta^4 \tag{46}
+>\end{gather}
+>$$
+>where $\kappa > 0$ is the linear torsional stiffness and $\beta > 0$ represents the hardening non-linear elastic modulus. The system configuration space is the open interval $(-\pi, \pi)$.
+>
+>According to the principle of virtual work, a static equilibrium configuration is one where the net generalized force $Q(\theta) := -V'(\theta)$ vanishes identically. Differentiating step 46:
+>$$
+>\begin{gather}
+>V'(\theta) = mgL \sin(\theta) + \kappa \theta + \beta \theta^3 \tag{47}
+>\end{gather}
+>$$
+>By Fermat's Interior Extremum Lemma, any local minimum of $V(\theta)$ must occur at an interior stationary point $V'(\theta_0) = 0$. Because $\theta = 0$ yields $\sin(0) = 0$, $\theta_0 = 0$ is always a stationary point. Evaluating the second derivative:
+>$$
+>\begin{gather}
+>V''(\theta) = mgL \cos(\theta) + \kappa + 3\beta \theta^2 \implies V''(0) = mgL + \kappa > 0 \tag{48}
+>\end{gather}
+>$$
+>Because $V''(0) > 0$, the downward vertical state $\theta = 0$ is a strict interior local minimum.
+>
+>Now suppose the system is inverted, such that the pendulum arm is balanced near the upward vertical $\phi := \theta - \pi \in (-\frac{\pi}{2}, \frac{\pi}{2})$, giving the inverted potential:
+>$$
+>\begin{gather}
+>\widetilde{V}(\phi) := mgL \cos(\phi) + \frac{1}{2}\kappa \phi^2 + \frac{1}{4}\beta \phi^4 \tag{49}
+>\end{gather}
+>$$
+>The first derivative is $\widetilde{V}'(\phi) = -mgL \sin(\phi) + \kappa \phi + \beta \phi^3$. Evaluating the curvature at the upward vertical $\phi = 0$:
+>$$
+>\begin{gather}
+>\widetilde{V}''(0) = -mgL + \kappa \tag{50}
+>\end{gather}
+>$$
+>- Case 1: If $\kappa > mgL$, $\widetilde{V}''(0) > 0$; the upward equilibrium is a strict local minimum and remains unconditionally stable.
+>- Case 2: If $\kappa < mgL$, $\widetilde{V}''(0) < 0$; the origin becomes a local maximum, destabilizing the vertical post. By Darboux's theorem and the intermediate-value property applied to $\widetilde{V}'(\phi)$, two symmetrical non-zero stationary points $\pm \phi^*$ emerge where $\kappa \phi^* + \beta (\phi^*)^3 = mgL \sin(\phi^*)$, creating two new stable equilibrium branches (a pitchfork bifurcation) without invoking differential equations.
 
-### Classical Mechanics: Potential Energy Stationary States and Equilibrium Stability via Fermat's Lemma
-Consider a conservative one-dimensional mechanical system consisting of a rigid pendulum arm of length $L$ and mass $m$ attached to a non-linear torsional spring. When the arm is deflected by an inclination angle $\theta \in (-\pi, \pi)$ from the downward vertical, the net potential energy of the system is the sum of gravitational potential energy and elastic deformation energy:
-$$
-\begin{gather}
-V(\theta) := -mgL \cos(\theta) + \frac{1}{2}\kappa \theta^2 + \frac{1}{4}\beta \theta^4 \tag{46}
-\end{gather}
-$$
-where $\kappa > 0$ is the linear torsional stiffness and $\beta > 0$ represents the hardening non-linear elastic modulus. The system configuration space is the open interval $(-\pi, \pi)$.
+>[!example]- Example: Aerodynamic Lift-to-Moment Sensitivity Coupling via Cauchy's Mean Value Theorem (Aerospace Dynamics)
+>In flight dynamics and aeronautical design, an aircraft traversing a maneuver undergoes variations in angle of attack $\alpha \in [\alpha_1, \alpha_2]$. The aerodynamic performance is governed by two scalar coefficients: the lift coefficient $C_L(\alpha)$ and the pitching moment coefficient about the center of gravity $C_m(\alpha)$. For safe longitudinal flight, an aircraft must maintain pitch stiffness, meaning that an increase in lift must produce a restoring nose-down pitching moment.
+>
+>Suppose that during a gust encounter, the angle of attack shifts from $\alpha_1$ to $\alpha_2$. The macroscopic ratio of total lift variation to total moment variation is:
+>$$
+>\begin{gather}
+>\frac{\Delta C_L}{\Delta C_m} = \frac{C_L(\alpha_2) - C_L(\alpha_1)}{C_m(\alpha_2) - C_m(\alpha_1)} \tag{51}
+>\end{gather}
+>$$
+>Both $C_L(\alpha)$ and $C_m(\alpha)$ are smooth functions on $[\alpha_1, \alpha_2]$. Provided that the pitch control surface prevents moment stagnation ($C_m'(\alpha) \neq 0$), Cauchy's Generalized Finite-Increment Theorem guarantees the existence of an intermediate angle of attack $\alpha^* \in (\alpha_1, \alpha_2)$ such that:
+>$$
+>\begin{gather}
+>\frac{C_L(\alpha_2) - C_L(\alpha_1)}{C_m(\alpha_2) - C_m(\alpha_1)} = \frac{C_L'(\alpha^*)}{C_m'(\alpha^*)} \tag{52}
+>\end{gather}
+>$$
+>In aerodynamics, the ratio of derivatives $\frac{dC_m}{dC_L} = \frac{C_m'(\alpha)}{C_L'(\alpha)}$ defines the *static margin*:
+>$$
+>\begin{gather}
+>K_n := -\frac{C_m'(\alpha)}{C_L'(\alpha)} = \frac{x_{np} - x_{cg}}{\bar{c}} \tag{53}
+>\end{gather}
+>$$
+>where $x_{np}$ is the neutral point of the aircraft, $x_{cg}$ is the center of gravity, and $\bar{c}$ is the mean aerodynamic chord. 
+>
+>Cauchy's theorem of step 52 proves that the macroscopic aerodynamic load shift experienced across an entire gust excursion is governed identically by the local static margin evaluated at an instantaneous intermediate angle of attack $\alpha^*$. Consequently, if the instantaneous static margin $K_n(\alpha)$ remains strictly positive throughout $(\alpha_1, \alpha_2)$, the total flight excursion cannot suffer a catastrophic uncommanded pitch divergence.
 
-According to the principle of virtual work, a static equilibrium configuration is one where the net generalized force $Q(\theta) := -V'(\theta)$ vanishes identically. Differentiating step 46:
-$$
-\begin{gather}
-V'(\theta) = mgL \sin(\theta) + \kappa \theta + \beta \theta^3 \tag{47}
-\end{gather}
-$$
-By Fermat's Interior Extremum Lemma, any local minimum of $V(\theta)$ must occur at an interior stationary point $V'(\theta_0) = 0$. Because $\theta = 0$ yields $\sin(0) = 0$, $\theta_0 = 0$ is always a stationary point. Evaluating the second derivative:
-$$
-\begin{gather}
-V''(\theta) = mgL \cos(\theta) + \kappa + 3\beta \theta^2 \implies V''(0) = mgL + \kappa > 0 \tag{48}
-\end{gather}
-$$
-Because $V''(0) > 0$, the downward vertical state $\theta = 0$ is a strict interior local minimum.
+>[!example]- Example: Maximum Reaction Velocity in Autocatalytic Batch Processes via Rolle's Theorem (Chemical Kinetics)
+>In chemical reactor engineering, consider an isothermal liquid-phase batch reactor carrying out a second-order autocatalytic reaction of the form:
+>$$
+>\begin{gather}
+>A + B \xrightarrow{k} 2B \tag{54}
+>\end{gather}
+>$$
+>Let $C_{A0}$ and $C_{B0}$ denote the initial concentrations of reactant $A$ and catalyst product $B$ at time $t = 0$. The reaction extent is parametrized by the fractional conversion of the limiting reactant $X \in [0, 1]$, such that the instantaneous concentrations are:
+>$$
+>\begin{gather}
+>C_A(X) = C_{A0}(1 - X), \quad C_B(X) = C_{B0} + C_{A0}X \tag{55}
+>\end{gather}
+>$$
+>According to the law of mass action, the reaction rate $R(X)$ (in moles per unit volume per second) is:
+>$$
+>\begin{gather}
+>R(X) := k C_A(X) C_B(X) = k C_{A0}^2 (1 - X)\left(\frac{C_{B0}}{C_{A0}} + X\right) \tag{56}
+>\end{gather}
+>$$
+>Defining the initial concentration ratio $\theta_B := \frac{C_{B0}}{C_{A0}} > 0$ and the rate constant factor $K := k C_{A0}^2$, the rate function becomes:
+>$$
+>\begin{gather}
+>R(X) = K(1 - X)(\theta_B + X) = K\big(\theta_B + (1 - \theta_B)X - X^2\big) \tag{57}
+>\end{gather}
+>$$
+>Consider the case where pure reactant $A$ is seeded with an infinitesimal trace of catalyst such that $\theta_B \to 0$. The rate function satisfies boundary conditions:
+>$$
+>\begin{gather}
+>R(0) = 0 \quad \text{and} \quad R(1) = 0 \tag{58}
+>\end{gather}
+>$$
+>Because $R(X)$ is continuous on the compact interval $[0, 1]$, differentiable on $(0, 1)$, and satisfies $R(0) = R(1) = 0$, all hypotheses of Rolle's Theorem are fulfilled on $[0, 1]$. 
+>
+>Therefore, there exists at least one interior conversion level $X^* \in (0, 1)$ where the derivative vanishes:
+>$$
+>\begin{gather}
+>R'(X^*) = 0 \tag{59}
+>\end{gather}
+>$$
+>Differentiating step 57:
+>$$
+>\begin{gather}
+>R'(X) = K\big((1 - \theta_B) - 2X\big) = 0 \implies X^* = \frac{1 - \theta_B}{2} \tag{60}
+>\end{gather}
+>$$
+>For trace seeding ($\theta_B \ll 1$), the peak reaction rate occurs precisely at the midpoint conversion $X^* \approx 0.5$. Because $R''(X) = -2K < 0$, this stationary point is a global maximum. Rolle's theorem proves that every autocatalytic process must experience an internal maximum reaction rate without needing to integrate the underlying non-linear rate equation.
 
-Now suppose the system is inverted, such that the pendulum arm is balanced near the upward vertical $\phi := \theta - \pi \in (-\frac{\pi}{2}, \frac{\pi}{2})$, giving the inverted potential:
-$$
-\begin{gather}
-\widetilde{V}(\phi) := mgL \cos(\phi) + \frac{1}{2}\kappa \phi^2 + \frac{1}{4}\beta \phi^4 \tag{49}
-\end{gather}
-$$
-The first derivative is $\widetilde{V}'(\phi) = -mgL \sin(\phi) + \kappa \phi + \beta \phi^3$. Evaluating the curvature at the upward vertical $\phi = 0$:
-$$
-\begin{gather}
-\widetilde{V}''(0) = -mgL + \kappa \tag{50}
-\end{gather}
-$$
-- Case 1: If $\kappa > mgL$, $\widetilde{V}''(0) > 0$; the upward equilibrium is a strict local minimum and remains unconditionally stable.
-- Case 2: If $\kappa < mgL$, $\widetilde{V}''(0) < 0$; the origin becomes a local maximum, destabilizing the vertical post. By Darboux's theorem and the intermediate-value property applied to $\widetilde{V}'(\phi)$, two symmetrical non-zero stationary points $\pm \phi^*$ emerge where $\kappa \phi^* + \beta (\phi^*)^3 = mgL \sin(\phi^*)$, creating two new stable equilibrium branches (a pitchfork bifurcation) without invoking differential equations.
-
-### Aerospace Dynamics: Aerodynamic Lift-to-Moment Sensitivity Coupling via Cauchy's Mean Value Theorem
-In flight dynamics and aeronautical design, an aircraft traversing a maneuver undergoes variations in angle of attack $\alpha \in [\alpha_1, \alpha_2]$. The aerodynamic performance is governed by two scalar coefficients: the lift coefficient $C_L(\alpha)$ and the pitching moment coefficient about the center of gravity $C_m(\alpha)$. For safe longitudinal flight, an aircraft must maintain pitch stiffness, meaning that an increase in lift must produce a restoring nose-down pitching moment.
-
-Suppose that during a gust encounter, the angle of attack shifts from $\alpha_1$ to $\alpha_2$. The macroscopic ratio of total lift variation to total moment variation is:
-$$
-\begin{gather}
-\frac{\Delta C_L}{\Delta C_m} = \frac{C_L(\alpha_2) - C_L(\alpha_1)}{C_m(\alpha_2) - C_m(\alpha_1)} \tag{51}
-\end{gather}
-$$
-Both $C_L(\alpha)$ and $C_m(\alpha)$ are smooth functions on $[\alpha_1, \alpha_2]$. Provided that the pitch control surface prevents moment stagnation ($C_m'(\alpha) \neq 0$), Cauchy's Generalized Finite-Increment Theorem guarantees the existence of an intermediate angle of attack $\alpha^* \in (\alpha_1, \alpha_2)$ such that:
-$$
-\begin{gather}
-\frac{C_L(\alpha_2) - C_L(\alpha_1)}{C_m(\alpha_2) - C_m(\alpha_1)} = \frac{C_L'(\alpha^*)}{C_m'(\alpha^*)} \tag{52}
-\end{gather}
-$$
-In aerodynamics, the ratio of derivatives $\frac{dC_m}{dC_L} = \frac{C_m'(\alpha)}{C_L'(\alpha)}$ defines the *static margin*:
-$$
-\begin{gather}
-K_n := -\frac{C_m'(\alpha)}{C_L'(\alpha)} = \frac{x_{np} - x_{cg}}{\bar{c}} \tag{53}
-\end{gather}
-$$
-where $x_{np}$ is the neutral point of the aircraft, $x_{cg}$ is the center of gravity, and $\bar{c}$ is the mean aerodynamic chord. 
-
-Cauchy's theorem of step 52 proves that the macroscopic aerodynamic load shift experienced across an entire gust excursion is governed identically by the local static margin evaluated at an instantaneous intermediate angle of attack $\alpha^*$. Consequently, if the instantaneous static margin $K_n(\alpha)$ remains strictly positive throughout $(\alpha_1, \alpha_2)$, the total flight excursion cannot suffer a catastrophic uncommanded pitch divergence.
-
-### Chemical Kinetics: Maximum Reaction Velocity in Autocatalytic Batch Processes via Rolle's Theorem
-In chemical reactor engineering, consider an isothermal liquid-phase batch reactor carrying out a second-order autocatalytic reaction of the form:
-$$
-\begin{gather}
-A + B \xrightarrow{k} 2B \tag{54}
-\end{gather}
-$$
-Let $C_{A0}$ and $C_{B0}$ denote the initial concentrations of reactant $A$ and catalyst product $B$ at time $t = 0$. The reaction extent is parametrized by the fractional conversion of the limiting reactant $X \in [0, 1]$, such that the instantaneous concentrations are:
-$$
-\begin{gather}
-C_A(X) = C_{A0}(1 - X), \quad C_B(X) = C_{B0} + C_{A0}X \tag{55}
-\end{gather}
-$$
-According to the law of mass action, the reaction rate $R(X)$ (in moles per unit volume per second) is:
-$$
-\begin{gather}
-R(X) := k C_A(X) C_B(X) = k C_{A0}^2 (1 - X)\left(\frac{C_{B0}}{C_{A0}} + X\right) \tag{56}
-\end{gather}
-$$
-Defining the initial concentration ratio $\theta_B := \frac{C_{B0}}{C_{A0}} > 0$ and the rate constant factor $K := k C_{A0}^2$, the rate function becomes:
-$$
-\begin{gather}
-R(X) = K(1 - X)(\theta_B + X) = K\big(\theta_B + (1 - \theta_B)X - X^2\big) \tag{57}
-\end{gather}
-$$
-Consider the case where pure reactant $A$ is seeded with an infinitesimal trace of catalyst such that $\theta_B \to 0$. The rate function satisfies boundary conditions:
-$$
-\begin{gather}
-R(0) = 0 \quad \text{and} \quad R(1) = 0 \tag{58}
-\end{gather}
-$$
-Because $R(X)$ is continuous on the compact interval $[0, 1]$, differentiable on $(0, 1)$, and satisfies $R(0) = R(1) = 0$, all hypotheses of Rolle's Theorem are fulfilled on $[0, 1]$. 
-
-Therefore, there exists at least one interior conversion level $X^* \in (0, 1)$ where the derivative vanishes:
-$$
-\begin{gather}
-R'(X^*) = 0 \tag{59}
-\end{gather}
-$$
-Differentiating step 57:
-$$
-\begin{gather}
-R'(X) = K\big((1 - \theta_B) - 2X\big) = 0 \implies X^* = \frac{1 - \theta_B}{2} \tag{60}
-\end{gather}
-$$
-For trace seeding ($\theta_B \ll 1$), the peak reaction rate occurs precisely at the midpoint conversion $X^* \approx 0.5$. Because $R''(X) = -2K < 0$, this stationary point is a global maximum. Rolle's theorem proves that every autocatalytic process must experience an internal maximum reaction rate without needing to integrate the underlying non-linear rate equation.
-
-### Biomedical Engineering: Allometric Metabolic Clearance and Bounded Sensitivity via Lagrange's Theorem
-In quantitative pharmacokinetics and physiological scaling, the basal metabolic clearance rate $Cl(M)$ of a therapeutic drug across mammalian species scales with total body mass $M$ according to Kleiber's allometric power law:
-$$
-\begin{gather}
-Cl(M) := \kappa M^{3/4} \tag{61}
-\end{gather}
-$$
-where $\kappa > 0$ is a compound-specific clearance constant and the exponent $3/4$ is a rational number.
-
-When scaling pediatric dosages to adult populations over a body mass interval $[M_1, M_2] \subset (0, \infty)$ (for example, from a child of mass $M_1 = 16\text{ kg}$ to an adult of mass $M_2 = 81\text{ kg}$), the total change in physiological clearance is $\Delta Cl = Cl(M_2) - Cl(M_1)$.
-
-Because $Cl(M)$ is continuous on $[M_1, M_2]$ and differentiable on $(M_1, M_2)$, Lagrange's Finite-Increment Theorem guarantees that there exists an intermediate physiological mass $M^* \in (M_1, M_2)$ such that:
-$$
-\begin{gather}
-Cl(M_2) - Cl(M_1) = Cl'(M^*)(M_2 - M_1) \tag{62}
-\end{gather}
-$$
-Computing the derivative using the power rule for rational exponents established in Chapter 2:
-$$
-\begin{gather}
-Cl'(M) = \frac{3}{4}\kappa M^{-1/4} = \frac{3\kappa}{4 M^{1/4}} \tag{63}
-\end{gather}
-$$
-Substituting step 63 into step 62:
-$$
-\begin{gather}
-\Delta Cl = \frac{3\kappa}{4 (M^*)^{1/4}} (M_2 - M_1) \tag{64}
-\end{gather}
-$$
-Because $M \mapsto M^{-1/4}$ is strictly decreasing on $(0, \infty)$, the intermediate derivative is strictly bounded by the endpoints:
-$$
-\begin{gather}
-\frac{3\kappa}{4 M_2^{1/4}} < Cl'(M^*) < \frac{3\kappa}{4 M_1^{1/4}} \tag{65}
-\end{gather}
-$$
-Multiplying by $(M_2 - M_1)$ yields rigorous deterministic upper and lower bounds for the total clearance increase:
-$$
-\begin{gather}
-\frac{3\kappa (M_2 - M_1)}{4 M_2^{1/4}} < \Delta Cl < \frac{3\kappa (M_2 - M_1)}{4 M_1^{1/4}} \tag{66}
-\end{gather}
-$$
-For $M_1 = 16\text{ kg}$ ($M_1^{1/4} = 2$) and $M_2 = 81\text{ kg}$ ($M_2^{1/4} = 3$), with mass displacement $M_2 - M_1 = 65\text{ kg}$:
-$$
-\begin{gather}
-\frac{3\kappa (65)}{4 \times 3} = 16.25 \kappa < \Delta Cl < \frac{3\kappa (65)}{4 \times 2} = 24.375 \kappa \tag{67}
-\end{gather}
-$$
-The exact variation is $Cl(81) - Cl(16) = \kappa (81^{3/4} - 16^{3/4}) = \kappa(27 - 8) = 19\kappa$, which lies strictly within the analytical bounds of step 67. The intermediate mass $M^*$ is found by solving $\frac{3\kappa}{4(M^*)^{1/4}} \times 65 = 19\kappa$, which yields $(M^*)^{1/4} = \frac{195}{76} \approx 2.5657 \implies M^* \approx 43.33\text{ kg}$, demonstrating that the effective sensitivity point is skewed toward the lower mass boundary.
+>[!example]- Example: Allometric Metabolic Clearance and Bounded Sensitivity via Lagrange's Theorem (Biomedical Engineering)
+>In quantitative pharmacokinetics and physiological scaling, the basal metabolic clearance rate $Cl(M)$ of a therapeutic drug across mammalian species scales with total body mass $M$ according to Kleiber's allometric power law:
+>$$
+>\begin{gather}
+>Cl(M) := \kappa M^{3/4} \tag{61}
+>\end{gather}
+>$$
+>where $\kappa > 0$ is a compound-specific clearance constant and the exponent $3/4$ is a rational number.
+>
+>When scaling pediatric dosages to adult populations over a body mass interval $[M_1, M_2] \subset (0, \infty)$ (for example, from a child of mass $M_1 = 16\text{ kg}$ to an adult of mass $M_2 = 81\text{ kg}$), the total change in physiological clearance is $\Delta Cl = Cl(M_2) - Cl(M_1)$.
+>
+>Because $Cl(M)$ is continuous on $[M_1, M_2]$ and differentiable on $(M_1, M_2)$, Lagrange's Finite-Increment Theorem guarantees that there exists an intermediate physiological mass $M^* \in (M_1, M_2)$ such that:
+>$$
+>\begin{gather}
+>Cl(M_2) - Cl(M_1) = Cl'(M^*)(M_2 - M_1) \tag{62}
+>\end{gather}
+>$$
+>Computing the derivative using the power rule for rational exponents established in Chapter 2:
+>$$
+>\begin{gather}
+>Cl'(M) = \frac{3}{4}\kappa M^{-1/4} = \frac{3\kappa}{4 M^{1/4}} \tag{63}
+>\end{gather}
+>$$
+>Substituting step 63 into step 62:
+>$$
+>\begin{gather}
+>\Delta Cl = \frac{3\kappa}{4 (M^*)^{1/4}} (M_2 - M_1) \tag{64}
+>\end{gather}
+>$$
+>Because $M \mapsto M^{-1/4}$ is strictly decreasing on $(0, \infty)$, the intermediate derivative is strictly bounded by the endpoints:
+>$$
+>\begin{gather}
+>\frac{3\kappa}{4 M_2^{1/4}} < Cl'(M^*) < \frac{3\kappa}{4 M_1^{1/4}} \tag{65}
+>\end{gather}
+>$$
+>Multiplying by $(M_2 - M_1)$ yields rigorous deterministic upper and lower bounds for the total clearance increase:
+>$$
+>\begin{gather}
+>\frac{3\kappa (M_2 - M_1)}{4 M_2^{1/4}} < \Delta Cl < \frac{3\kappa (M_2 - M_1)}{4 M_1^{1/4}} \tag{66}
+>\end{gather}
+>$$
+>For $M_1 = 16\text{ kg}$ ($M_1^{1/4} = 2$) and $M_2 = 81\text{ kg}$ ($M_2^{1/4} = 3$), with mass displacement $M_2 - M_1 = 65\text{ kg}$:
+>$$
+>\begin{gather}
+>\frac{3\kappa (65)}{4 \times 3} = 16.25 \kappa < \Delta Cl < \frac{3\kappa (65)}{4 \times 2} = 24.375 \kappa \tag{67}
+>\end{gather}
+>$$
+>The exact variation is $Cl(81) - Cl(16) = \kappa (81^{3/4} - 16^{3/4}) = \kappa(27 - 8) = 19\kappa$, which lies strictly within the analytical bounds of step 67. The intermediate mass $M^*$ is found by solving $\frac{3\kappa}{4(M^*)^{1/4}} \times 65 = 19\kappa$, which yields $(M^*)^{1/4} = \frac{195}{76} \approx 2.5657 \implies M^* \approx 43.33\text{ kg}$, demonstrating that the effective sensitivity point is skewed toward the lower mass boundary.

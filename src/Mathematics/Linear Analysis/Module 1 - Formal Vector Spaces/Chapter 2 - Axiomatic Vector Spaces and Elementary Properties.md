@@ -248,258 +248,254 @@ $$
 # Applications of Vectors
 The six vector space axioms and their elementary arithmetic consequences unify superposition, cancellation, and complex phase extension across thermodynamics, signal processing, fluid mechanics, optics, and acoustics.
 
-### Thermodynamics: Steady-State Thermal Profile Superposition
+>[!example]- Example: Steady-State Thermal Profile Superposition (Thermodynamics)
+>**Premise:**
+>Heat conduction along an insulated cylindrical metallic rod of length $L = 2\text{ m}$ occupies the interval $S = [0, 2]$. Under steady-state conditions, temperature deviations $T : [0, 2] \to \mathbb{R}$ (in kelvins relative to an ambient reference of $300\text{ K}$) form elements of the real function space $\mathbb{R}^{[0, 2]}$.
+>
+>Two independent boundary and volumetric heating regimes induce the following steady-state temperature deviation profiles on $[0, 2]$:
+>$$
+>\begin{gather}
+>T_1(x) = 12 - 4x, \qquad T_2(x) = 3x^2 - 6x + 5 \quad \text{for all } x \in [0, 2] \tag{2}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Determine the combined steady-state profile $T_1 + T_2 \in \mathbb{R}^{[0, 2]}$ via pointwise superposition, and evaluate $(T_1 + T_2)(x)$ at the endpoints and midpoint $x = 0, 1, 2$.
+>2. For dimensionless intensity factors $\lambda = 0.5 \in \mathbb{R}$ and $\mu = -1.5 \in \mathbb{R}$, verify both vector distributivity $\lambda(T_1 + T_2) = \lambda T_1 + \lambda T_2$ and scalar distributivity $(\lambda + \mu)T_1 = \lambda T_1 + \mu T_1$ across every coordinate $x \in [0, 2]$.
+>3. Identify the additive identity $0_{\mathbb{R}^{[0, 2]}}$ corresponding to uniform ambient equilibrium at $300\text{ K}$, and compute the unique additive inverse $-T_1$ required for an active cooling jacket to cancel $T_1$ back to $0_{\mathbb{R}^{[0, 2]}}$.
+>
+>**Solution:**
+>
+>**Step 1: Pointwise Superposition of Thermal Profiles:**
+>By *Definition: Pointwise Function Spaces $V^S$, $\mathbb{F}^S$, and Sequence Space $\mathbb{F}^\infty$* and *Proposition: Vector Space Structure of Function Spaces $V^S$*, the combined steady-state profile $T_1 + T_2 \in \mathbb{R}^{[0, 2]}$ is defined pointwise at every $x \in [0, 2]$ by adding the entries of step 2:
+>$$
+>\begin{gather}
+>(T_1 + T_2)(x) = (12 - 4x) + (3x^2 - 6x + 5) = 3x^2 - 10x + 17 \tag{3}
+>\end{gather}
+>$$
+>Evaluating step 3 at the endpoints and midpoint ($x = 0, 1, 2$) gives $(T_1 + T_2)(0) = 12 + 5 = 17\text{ K}$, $(T_1 + T_2)(1) = 8 + 2 = 10\text{ K}$, and $(T_1 + T_2)(2) = 4 + 5 = 9\text{ K}$.
+>
+>**Step 2: Distributivity Across Scaled Heat Loads:**
+>With the two heating sources weighted by $\lambda = 0.5 \in \mathbb{R}$ and $\mu = -1.5 \in \mathbb{R}$, applying vector distributivity to step 3 produces:
+>$$
+>\begin{align}
+>\big(\lambda(T_1 + T_2)\big)(x) &= 0.5(3x^2 - 10x + 17) = 1.5x^2 - 5x + 8.5 \\[2mm]
+>(\lambda T_1 + \lambda T_2)(x) &= (6 - 2x) + (1.5x^2 - 3x + 2.5) = 1.5x^2 - 5x + 8.5 \tag{4}
+>\end{align}
+>$$
+>Similarly, applying scalar distributivity to $T_1$ yields:
+>$$
+>\begin{align}
+>\big((\lambda + \mu)T_1\big)(x) &= (-1.0)(12 - 4x) = -12 + 4x \\[2mm]
+>(\lambda T_1 + \mu T_1)(x) &= (6 - 2x) + (-18 + 6x) = -12 + 4x \tag{5}
+>\end{align}
+>$$
+>Step 4 and step 5 verify both distributive laws identically at every coordinate $x \in [0, 2]$.
+>
+>**Step 3: Equilibrium Reference and Thermal Cooling Inverse:**
+>The additive identity in $\mathbb{R}^{[0, 2]}$ is the identically zero deviation $0_{\mathbb{R}^{[0, 2]}}(x) = 0$, corresponding to uniform ambient equilibrium at $300\text{ K}$. To cancel the primary profile $T_1$ completely back to $0_{\mathbb{R}^{[0, 2]}}$, an active cooling jacket must apply the unique additive inverse of $T_1$, which by item 3 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* equals $(-1)T_1$:
+>$$
+>\begin{gather}
+>(-T_1)(x) = (-1)(12 - 4x) = -12 + 4x \quad \text{for all } x \in [0, 2] \tag{6}
+>\end{gather}
+>$$
+>Adding step 6 to $T_1$ yields $(T_1 + (-T_1))(x) = (12 - 4x) + (-12 + 4x) = 0$ at every point along the rod.
 
-##### Premise
-Heat conduction along an insulated cylindrical metallic rod of length $L = 2\text{ m}$ occupies the interval $S = [0, 2]$. Under steady-state conditions, temperature deviations $T : [0, 2] \to \mathbb{R}$ (in kelvins relative to an ambient reference of $300\text{ K}$) form elements of the real function space $\mathbb{R}^{[0, 2]}$.
+>[!example]- Example: Baseband Signal Cancellation (Digital Signal Processing)
+>**Premise:**
+>In discrete-time digital communications, complex baseband waveforms sampled at integer instants $k \in \mathbb{N}$ form elements of the complex sequence space $\mathbb{C}^\infty = \mathbb{C}^{\mathbb{N}}$. Consider a transmitted pilot sequence $s = (s_1, s_2, s_3, \dots) \in \mathbb{C}^\infty$ and an interfering echo sequence $r = (r_1, r_2, r_3, \dots) \in \mathbb{C}^\infty$ defined for every $k \in \mathbb{N}$ by:
+>$$
+>\begin{gather}
+>s_k := (2 + i)\left(\frac{i}{2}\right)^{k-1}, \qquad r_k := (1 - 3i)\left(\frac{i}{2}\right)^{k-1} \tag{7}
+>\end{gather}
+>$$
+>Inspecting the first three samples of step 7 gives:
+>$$
+>\begin{align}
+>s &= \left(2 + i,\; -\frac{1}{2} + i,\; -\frac{1}{2} - \frac{1}{4}i,\; \dots\right) \in \mathbb{C}^\infty \\[2mm]
+>r &= \left(1 - 3i,\; \frac{3}{2} + \frac{1}{2}i,\; -\frac{1}{4} + \frac{3}{4}i,\; \dots\right) \in \mathbb{C}^\infty \tag{8}
+>\end{align}
+>$$
+>
+>**Problem Statement:**
+>1. Compute the $k$-th entries of the received sum $s + r$ and the echo-subtracted difference $s - r = s + (-r)$ for every $k \in \mathbb{N}$.
+>2. Suppose two receiver filter branches apply complex gains $a_1, a_2 \in \mathbb{C}$ to the pilot signal $s$ and their output difference vanishes identically across every sample index $k \in \mathbb{N}$ ($a_1 s - a_2 s = 0_{\mathbb{C}^\infty}$). Prove using the zero-product property that $a_1 = a_2$.
+>3. Determine the exact complex gain $\lambda \in \mathbb{C}$ required to synthesize a scaled pilot copy $\lambda s$ that cancels the echo $r$ across the entire infinite sequence ($r + \lambda s = 0_{\mathbb{C}^\infty}$), and verify that $\lambda s$ equals the exact additive inverse $-r$ in $\mathbb{C}^\infty$.
+>
+>**Solution:**
+>
+>**Step 1: Entrywise Superposition and Subtraction:**
+>By *Definition: Pointwise Function Spaces $V^S$, $\mathbb{F}^S$, and Sequence Space $\mathbb{F}^\infty$* and step 1, the received sum $s + r$ and echo-subtracted difference $s - r = s + (-r)$ have $k$-th entries:
+>$$
+>\begin{align}
+>(s + r)_k &= \big((2 + i) + (1 - 3i)\big)\left(\frac{i}{2}\right)^{k-1} = (3 - 2i)\left(\frac{i}{2}\right)^{k-1} \\[2mm]
+>(s - r)_k &= \big((2 + i) - (1 - 3i)\big)\left(\frac{i}{2}\right)^{k-1} = (1 + 4i)\left(\frac{i}{2}\right)^{k-1} \tag{9}
+>\end{align}
+>$$
+>
+>**Step 2: Zero-Product Criterion for Filter Gain Identification:**
+>Because the output difference between the two receiver filter branches vanishes identically across every sample index $k \in \mathbb{N}$:
+>$$
+>\begin{gather}
+>a_1 s - a_2 s = 0_{\mathbb{C}^\infty} \tag{10}
+>\end{gather}
+>$$
+>By item 3 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* and scalar distributivity, step 10 rewrites as:
+>$$
+>\begin{gather}
+>a_1 s + (-1)(a_2 s) = a_1 s + (-a_2)s = (a_1 - a_2)s = 0_{\mathbb{C}^\infty} \tag{11}
+>\end{gather}
+>$$
+>By item 5 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* (the zero-product property), step 11 implies either $a_1 - a_2 = 0_{\mathbb{C}}$ or $s = 0_{\mathbb{C}^\infty}$. Because $s_1 = 2 + i \neq 0_{\mathbb{C}}$ in step 8, $s \neq 0_{\mathbb{C}^\infty}$; hence $a_1 - a_2 = 0_{\mathbb{C}}$, forcing $a_1 = a_2$. Even a single nonzero sample completely rules out distinct gains producing identical outputs.
+>
+>**Step 3: Exact Echo-Nulling Gain:**
+>To synthesize a scaled pilot copy $\lambda s$ that cancels the echo $r$ across the entire infinite sequence ($r + \lambda s = 0_{\mathbb{C}^\infty}$), the complex gain $\lambda \in \mathbb{C}$ must satisfy $(1 - 3i) + \lambda(2 + i) = 0_{\mathbb{C}}$ at $k = 1$:
+>$$
+>\begin{gather}
+>\lambda = -\frac{1 - 3i}{2 + i} = -\frac{(1 - 3i)(2 - i)}{(2 + i)(2 - i)} = -\frac{-1 - 7i}{5} = \frac{1}{5} + \frac{7}{5}i \in \mathbb{C} \tag{12}
+>\end{gather}
+>$$
+>Multiplying $s_k$ by step 12 yields $\lambda s_k = \left(\frac{1}{5} + \frac{7}{5}i\right)(2 + i)\left(\frac{i}{2}\right)^{k-1} = (-1 + 3i)\left(\frac{i}{2}\right)^{k-1} = -r_k$ for every $k \in \mathbb{N}$, proving that $\lambda s$ equals the exact additive inverse $-r$ in $\mathbb{C}^\infty$.
 
-Two independent boundary and volumetric heating regimes induce the following steady-state temperature deviation profiles on $[0, 2]$:
-$$
-\begin{gather}
-T_1(x) = 12 - 4x, \qquad T_2(x) = 3x^2 - 6x + 5 \quad \text{for all } x \in [0, 2] \tag{2}
-\end{gather}
-$$
+>[!example]- Example: Steady Laminar Velocity Fields (Fluid Mechanics)
+>**Premise:**
+>Let $\Omega := \{(x, y, z) \in \mathbb{R}^3 : x^2 + y^2 < 4,\; 0 < z < 10\}$ denote the interior of a cylindrical conduit of radius $2\text{ m}$ and length $10\text{ m}$. At each point $(x, y, z) \in \Omega$, an incompressible steady fluid velocity is a vector in $V = \mathbb{R}^3$ (measured in $\text{m/s}$). By *Proposition: Vector Space Structure of Function Spaces $V^S$*, the collection $(\mathbb{R}^3)^\Omega$ of all vector-valued velocity fields $\mathbf{v} : \Omega \to \mathbb{R}^3$ forms a real vector space under pointwise addition and scalar multiplication.
+>
+>Consider an axial parabolic Poiseuille profile $\mathbf{v}_1 \in (\mathbb{R}^3)^\Omega$ and a rigid-swirl cross-drift profile $\mathbf{v}_2 \in (\mathbb{R}^3)^\Omega$ defined for all $(x, y, z) \in \Omega$ by:
+>$$
+>\begin{align}
+>\mathbf{v}_1(x, y, z) &:= \big(0,\; 0,\; 4 - (x^2 + y^2)\big) \in \mathbb{R}^3 \\[2mm]
+>\mathbf{v}_2(x, y, z) &:= (-0.5 y,\; 0.5 x,\; 0.2 x) \in \mathbb{R}^3 \tag{13}
+>\end{align}
+>$$
+>
+>**Problem Statement:**
+>1. Compute the pointwise helical superposition $\mathbf{v}_1 + \mathbf{v}_2 \in (\mathbb{R}^3)^\Omega$ and evaluate it at the interior sample point $p = (1, 1, 5) \in \Omega$.
+>2. Identify the additive identity (stagnant field) of $(\mathbb{R}^3)^\Omega$, compute the flow-reversal inverse $-(\mathbf{v}_1 + \mathbf{v}_2)$, and evaluate it at $p = (1, 1, 5)$.
+>3. For scalars $\alpha = 1.5 \in \mathbb{R}$ and $\beta = -0.5 \in \mathbb{R}$, verify scalar distributivity $\big((\alpha + \beta)(\mathbf{v}_1 + \mathbf{v}_2)\big)(p) = \big(\alpha(\mathbf{v}_1 + \mathbf{v}_2)\big)(p) + \big(\beta(\mathbf{v}_1 + \mathbf{v}_2)\big)(p)$ at $p$.
+>
+>**Solution:**
+>
+>**Step 1: Pointwise Field Superposition:**
+>Adding the two fields of step 13 pointwise produces a helical velocity field $\mathbf{v}_1 + \mathbf{v}_2 \in (\mathbb{R}^3)^\Omega$:
+>$$
+>\begin{gather}
+>(\mathbf{v}_1 + \mathbf{v}_2)(x, y, z) = \big(-0.5 y,\; 0.5 x,\; 4 - (x^2 + y^2) + 0.2 x\big) \tag{14}
+>\end{gather}
+>$$
+>At the interior sample point $p = (1, 1, 5) \in \Omega$ (satisfying $1^2 + 1^2 = 2 < 4$), $\mathbf{v}_1(p) = (0, 0, 2)$ and $\mathbf{v}_2(p) = (-0.5, 0.5, 0.2)$, so step 14 evaluates to $(\mathbf{v}_1 + \mathbf{v}_2)(p) = (-0.5, 0.5, 2.2)\text{ m/s}$.
+>
+>**Step 2: Zero Stagnant Field and Flow-Reversal Inverse:**
+>The additive identity of $(\mathbb{R}^3)^\Omega$ is the stagnant field $0_{(\mathbb{R}^3)^\Omega}(x, y, z) := (0, 0, 0) = 0_{\mathbb{R}^3}$ for every $(x, y, z) \in \Omega$. By *Proposition: Vector Space Structure of Function Spaces $V^S$*, the flow-reversal inverse of step 14 is obtained pointwise as:
+>$$
+>\begin{gather}
+>\big(-(\mathbf{v}_1 + \mathbf{v}_2)\big)(x, y, z) = \big(0.5 y,\; -0.5 x,\; (x^2 + y^2) - 4 - 0.2 x\big) \tag{15}
+>\end{gather}
+>$$
+>Evaluating step 15 at $p = (1, 1, 5)$ gives $(0.5, -0.5, -2.2)$, whose coordinatewise sum with $(-0.5, 0.5, 2.2)$ is $0_{\mathbb{R}^3}$.
+>
+>**Step 3: Verification of Scalar Distributivity at $p$:**
+>Let $\alpha = 1.5 \in \mathbb{R}$ and $\beta = -0.5 \in \mathbb{R}$. Because $\alpha + \beta = 1.0$, evaluating $\big((\alpha + \beta)(\mathbf{v}_1 + \mathbf{v}_2)\big)(p)$ directly gives $(-0.5, 0.5, 2.2)$. Scaling separately first produces:
+>$$
+>\begin{align}
+>\big(\alpha(\mathbf{v}_1 + \mathbf{v}_2)\big)(p) &= 1.5(-0.5, 0.5, 2.2) = (-0.75, 0.75, 3.3) \\[2mm]
+>\big(\beta(\mathbf{v}_1 + \mathbf{v}_2)\big)(p) &= -0.5(-0.5, 0.5, 2.2) = (0.25, -0.25, -1.1) \tag{16}
+>\end{align}
+>$$
+>Adding the two vectors in step 16 gives $(-0.75 + 0.25,\; 0.75 - 0.25,\; 3.3 - 1.1) = (-0.5, 0.5, 2.2)$, confirming scalar distributivity in $(\mathbb{R}^3)^\Omega$.
 
-##### Problem Statement
-1. Determine the combined steady-state profile $T_1 + T_2 \in \mathbb{R}^{[0, 2]}$ via pointwise superposition, and evaluate $(T_1 + T_2)(x)$ at the endpoints and midpoint $x = 0, 1, 2$.
-2. For dimensionless intensity factors $\lambda = 0.5 \in \mathbb{R}$ and $\mu = -1.5 \in \mathbb{R}$, verify both vector distributivity $\lambda(T_1 + T_2) = \lambda T_1 + \lambda T_2$ and scalar distributivity $(\lambda + \mu)T_1 = \lambda T_1 + \mu T_1$ across every coordinate $x \in [0, 2]$.
-3. Identify the additive identity $0_{\mathbb{R}^{[0, 2]}}$ corresponding to uniform ambient equilibrium at $300\text{ K}$, and compute the unique additive inverse $-T_1$ required for an active cooling jacket to cancel $T_1$ back to $0_{\mathbb{R}^{[0, 2]}}$.
+>[!example]- Example: Quadrature Spatial Wave Amplitudes via Complexification (Optics)
+>**Premise:**
+>In monochromatic scalar wave optics over an optical cavity $[0, L]$, real-valued spatial field amplitudes belong to the real vector space $V = \mathbb{R}^{[0, L]}$. To model optical phase retardations, $V$ is embedded inside its complexification $V_{\mathbb{C}} = V \times V$, where an analytic field envelope $w = u + iv \in V_{\mathbb{C}}$ pairs an in-phase envelope $u \in V$ with a quadrature envelope $v \in V$.
+>
+>Consider the spatial envelopes $u, v \in \mathbb{R}^{[0, L]}$ defined for $x \in [0, L]$ by:
+>$$
+>\begin{gather}
+>u(x) := 4\cos\!\left(\frac{\pi x}{L}\right), \qquad v(x) := 2\sin\!\left(\frac{\pi x}{L}\right) \tag{17}
+>\end{gather}
+>$$
+>so that $w = u + iv \in V_{\mathbb{C}}$. From [[Chapter 5 - Complex Numbers and Elementary Functions]], a phase shift by angle $\phi \in \mathbb{R}$ corresponds to the unit-modulus complex scalar $e^{i\phi} = \cos\phi + i\sin\phi \in \mathbb{C}$.
+>
+>**Problem Statement:**
+>1. Apply a quarter-wave-plate retardation of $\phi_1 = \pi / 3$ to $w$ via complex scalar multiplication in $V_{\mathbb{C}}$ to determine the transformed state $w_1 := e^{i\pi/3} w$.
+>2. Pass $w_1$ through a second optical element imparting $\phi_2 = \pi / 6$, compute $e^{i\pi/6}(e^{i\pi/3} w)$, and verify consistency with scalar associativity $(e^{i\pi/6} e^{i\pi/3})w$.
+>3. Evaluate the action of a pure real attenuation $r = 0.25 + 0i \in \mathbb{C}$ on an embedded zero-quadrature profile $u + i0_V$ in the real slice $V \times \{0_V\}$.
+>
+>**Solution:**
+>
+>**Step 1: Phase Retardation via Complex Scalar Multiplication:**
+>Applying a quarter-wave-plate retardation of $\phi_1 = \pi / 3$ to $w$ scales $w$ by $e^{i\pi/3} = \frac{1}{2} + i\frac{\sqrt{3}}{2}$. By *Definition: Complexification of a Real Vector Space*, the transformed state $w_1 := e^{i\pi/3} w$ is:
+>$$
+>\begin{align}
+>w_1 &= \left(\frac{1}{2} + \frac{\sqrt{3}}{2}i\right)(u + iv) = \left(\frac{1}{2}u - \frac{\sqrt{3}}{2}v\right) + i\left(\frac{1}{2}v + \frac{\sqrt{3}}{2}u\right) \\[2mm]
+>&= \left[2\cos\!\left(\frac{\pi x}{L}\right) - \sqrt{3}\sin\!\left(\frac{\pi x}{L}\right)\right] + i\left[2\sqrt{3}\cos\!\left(\frac{\pi x}{L}\right) + \sin\!\left(\frac{\pi x}{L}\right)\right] \tag{18}
+>\end{align}
+>$$
+>
+>**Step 2: Sequential Phase Shift and Scalar Associativity:**
+>Passing $w_1$ through a second optical element imparting $\phi_2 = \pi / 6$ scales step 18 by $e^{i\pi/6} = \frac{\sqrt{3}}{2} + \frac{1}{2}i$:
+>$$
+>\begin{align}
+>\text{Re}(e^{i\pi/6} w_1) &= \frac{\sqrt{3}}{2}\left(\frac{1}{2}u - \frac{\sqrt{3}}{2}v\right) - \frac{1}{2}\left(\frac{1}{2}v + \frac{\sqrt{3}}{2}u\right) = \left(\frac{\sqrt{3}}{4} - \frac{\sqrt{3}}{4}\right)u - \left(\frac{3}{4} + \frac{1}{4}\right)v = -v \\[2mm]
+>\text{Im}(e^{i\pi/6} w_1) &= \frac{\sqrt{3}}{2}\left(\frac{1}{2}v + \frac{\sqrt{3}}{2}u\right) + \frac{1}{2}\left(\frac{1}{2}u - \frac{\sqrt{3}}{2}v\right) = \left(\frac{3}{4} + \frac{1}{4}\right)u + \left(\frac{\sqrt{3}}{4} - \frac{\sqrt{3}}{4}\right)v = u \tag{19}
+>\end{align}
+>$$
+>Substituting step 17 into step 19 yields:
+>$$
+>\begin{gather}
+>e^{i\pi/6}(e^{i\pi/3} w) = -v + iu = -2\sin\!\left(\frac{\pi x}{L}\right) + i\,4\cos\!\left(\frac{\pi x}{L}\right) \tag{20}
+>\end{gather}
+>$$
+>By *Proposition: Complex Vector Space Structure of the Complexification $V_{\mathbb{C}}$*, scalar associativity gives $e^{i\pi/6}(e^{i\pi/3} w) = (e^{i\pi/6} e^{i\pi/3})w = e^{i\pi/2} w = i(u + iv) = -v + iu$, matching step 20 identically.
+>
+>**Step 3: Real Embedding of Zero-Quadrature Profiles:**
+>Under the real embedding $u \mapsto u + i0_V$, a pure real attenuation $r = 0.25 + 0i \in \mathbb{C}$ acts by $0.25(u + i0_V) = 0.25 u + i0_V = \cos(\pi x/L) + i0_V$, keeping the wave confined strictly to the real slice $V \times \{0_V\}$.
 
-##### Solution
+>[!example]- Example: Multiplicative Intensity Ratios versus Clipped Saturation (Acoustics)
+>**Premise:**
+>In architectural acoustics, strictly positive acoustic intensity ratios $u = I / I_{\text{ref}} \in (0, \infty)$ combine multiplicatively across cascaded gain stages and scale as powers under logarithmic decibel amplification. Define $V := (0, \infty)$ over $\mathbb{R}$ equipped with nonstandard operations $\oplus : V \times V \to V$ and $\odot : \mathbb{R} \times V \to V$:
+>$$
+>\begin{gather}
+>u \oplus v := u \cdot v, \qquad a \odot u := u^a \quad \text{for all } u, v \in (0, \infty) \text{ and } a \in \mathbb{R} \tag{21}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Verify all six axioms of *Definition: Vector Space over $\mathbb{F}$* for $(V, \oplus, \odot)$ over $\mathbb{R}$, identify its additive identity $0_V$ and additive inverse of $u \in V$, and confirm vector distributivity for $u = 4$, $v = 25$, and $a = 0.5$ along with $0_{\mathbb{R}} \odot u = 0_V$ and $(-1) \odot u = u^{-1}$.
+>2. Contrast $(V, \oplus, \odot)$ with a hardware-clipped acoustic intensity system on the bounded interval $W := [0, 100]$ (in $\text{W/m}^2$) governed by saturated addition $u \boxplus v := \min(u + v, 100)$ and clipped scaling $a \boxtimes u := \min\big(\max(au, 0), 100\big)$. Identify the additive identity $0_W$ and demonstrate explicit failures of the additive inverse axiom and both distributive laws.
+>
+>**Solution:**
+>
+>**Step 1: Axiomatic Verification of $(V, \oplus, \odot)$:**
+>Every axiom of *Definition: Vector Space over $\mathbb{F}$* holds for step 21:
+>- *Closure:* For $u, v > 0$ and $a \in \mathbb{R}$, both $uv > 0$ and $u^a > 0$ belong to $(0, \infty)$.
+>- *Commutativity and Associativity:* $u \oplus v = uv = vu = v \oplus u$, $(u \oplus v) \oplus w = (uv)w = u(vw) = u \oplus (v \oplus w)$, and $(ab) \odot u = u^{ab} = (u^b)^a = a \odot (b \odot u)$.
+>- *Additive Identity and Inverse:* The vector additive identity is $0_V := 1 \in (0, \infty)$, since $u \oplus 1 = u \cdot 1 = u$ for all $u > 0$. For each $u > 0$, the additive inverse is $u^{-1} = 1/u \in (0, \infty)$, since $u \oplus u^{-1} = u(1/u) = 1 = 0_V$.
+>- *Multiplicative Identity and Distributivity:* $1 \odot u = u^1 = u$, $a \odot (u \oplus v) = (uv)^a = u^a v^a = (a \odot u) \oplus (a \odot v)$, and $(a + b) \odot u = u^{a+b} = u^a u^b = (a \odot u) \oplus (b \odot u)$.
+>
+>For numerical ratios $u = 4$ and $v = 25$ with exponent $a = 0.5$:
+>$$
+>\begin{gather}
+>0.5 \odot (4 \oplus 25) = (100)^{0.5} = 10 = 2 \cdot 5 = (0.5 \odot 4) \oplus (0.5 \odot 25) \tag{22}
+>\end{gather}
+>$$
+>Consistent with *Proposition: Elementary Arithmetic Properties of Vector Spaces*, multiplying by the scalar $0_{\mathbb{R}}$ yields $0_{\mathbb{R}} \odot u = u^0 = 1 = 0_V$, while $(-1) \odot u = u^{-1}$, confirming step 22 and the axiomatic identities inside a non-Euclidean arithmetic.
+>
+>**Step 2: Non-Example — Hardware-Clipped Acoustic Intensities:**
+>An amplifier hardware limiter restricts acoustic intensities to the bounded interval $W := [0, 100]$ (in $\text{W/m}^2$) with saturated addition and clipped real scaling:
+>$$
+>\begin{gather}
+>u \boxplus v := \min(u + v, 100), \qquad a \boxtimes u := \min\big(\max(au, 0), 100\big) \quad \text{for } u, v \in W,\; a \in \mathbb{R} \tag{23}
+>\end{gather}
+>$$
+>Although $0_W := 0 \in W$ acts as an additive identity ($\min(u + 0, 100) = u$ for all $u \in [0, 100]$), $(W, \boxplus, \boxtimes)$ fails to be a real vector space on multiple axioms simultaneously:
+>- *Failure of Additive Inverse:* For $u = 20 \in W$, every $w \in [0, 100]$ satisfies $20 \boxplus w = \min(20 + w, 100) \ge 20 > 0_W$, so $20$ has no additive inverse in $W$.
+>- *Failure of Both Distributive Laws:* Taking $a = 0.5$, $u = 70$, and $v = 70$ in step 23 violates vector distributivity, while taking $a = 2$, $b = -1$, and $u = 70$ violates scalar distributivity:
+>$$
+>\begin{align}
+>0.5 \boxtimes (70 \boxplus 70) &= 0.5 \boxtimes 100 = 50 \neq 70 = 35 \boxplus 35 = (0.5 \boxtimes 70) \boxplus (0.5 \boxtimes 70) \\[2mm]
+>(2 + (-1)) \boxtimes 70 &= 1 \boxtimes 70 = 70 \neq 100 = 100 \boxplus 0 = (2 \boxtimes 70) \boxplus ((-1) \boxtimes 70) \tag{24}
+>\end{align}
+>$$
+>Step 24 demonstrates concretely why nonlinear saturation destroys vector space structure even when closure on $W$ is artificially enforced by clipping.
 
-**Step 1: Pointwise Superposition of Thermal Profiles:**
-By *Definition: Pointwise Function Spaces $V^S$, $\mathbb{F}^S$, and Sequence Space $\mathbb{F}^\infty$* and *Proposition: Vector Space Structure of Function Spaces $V^S$*, the combined steady-state profile $T_1 + T_2 \in \mathbb{R}^{[0, 2]}$ is defined pointwise at every $x \in [0, 2]$ by adding the entries of step 2:
-$$
-\begin{gather}
-(T_1 + T_2)(x) = (12 - 4x) + (3x^2 - 6x + 5) = 3x^2 - 10x + 17 \tag{3}
-\end{gather}
-$$
-Evaluating step 3 at the endpoints and midpoint ($x = 0, 1, 2$) gives $(T_1 + T_2)(0) = 12 + 5 = 17\text{ K}$, $(T_1 + T_2)(1) = 8 + 2 = 10\text{ K}$, and $(T_1 + T_2)(2) = 4 + 5 = 9\text{ K}$.
-
-**Step 2: Distributivity Across Scaled Heat Loads:**
-With the two heating sources weighted by $\lambda = 0.5 \in \mathbb{R}$ and $\mu = -1.5 \in \mathbb{R}$, applying vector distributivity to step 3 produces:
-$$
-\begin{align}
-\big(\lambda(T_1 + T_2)\big)(x) &= 0.5(3x^2 - 10x + 17) = 1.5x^2 - 5x + 8.5 \\[2mm]
-(\lambda T_1 + \lambda T_2)(x) &= (6 - 2x) + (1.5x^2 - 3x + 2.5) = 1.5x^2 - 5x + 8.5 \tag{4}
-\end{align}
-$$
-Similarly, applying scalar distributivity to $T_1$ yields:
-$$
-\begin{align}
-\big((\lambda + \mu)T_1\big)(x) &= (-1.0)(12 - 4x) = -12 + 4x \\[2mm]
-(\lambda T_1 + \mu T_1)(x) &= (6 - 2x) + (-18 + 6x) = -12 + 4x \tag{5}
-\end{align}
-$$
-Step 4 and step 5 verify both distributive laws identically at every coordinate $x \in [0, 2]$.
-
-**Step 3: Equilibrium Reference and Thermal Cooling Inverse:**
-The additive identity in $\mathbb{R}^{[0, 2]}$ is the identically zero deviation $0_{\mathbb{R}^{[0, 2]}}(x) = 0$, corresponding to uniform ambient equilibrium at $300\text{ K}$. To cancel the primary profile $T_1$ completely back to $0_{\mathbb{R}^{[0, 2]}}$, an active cooling jacket must apply the unique additive inverse of $T_1$, which by item 3 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* equals $(-1)T_1$:
-$$
-\begin{gather}
-(-T_1)(x) = (-1)(12 - 4x) = -12 + 4x \quad \text{for all } x \in [0, 2] \tag{6}
-\end{gather}
-$$
-Adding step 6 to $T_1$ yields $(T_1 + (-T_1))(x) = (12 - 4x) + (-12 + 4x) = 0$ at every point along the rod.
-
-### Digital Signal Processing: Baseband Signal Cancellation
-
-##### Premise
-In discrete-time digital communications, complex baseband waveforms sampled at integer instants $k \in \mathbb{N}$ form elements of the complex sequence space $\mathbb{C}^\infty = \mathbb{C}^{\mathbb{N}}$. Consider a transmitted pilot sequence $s = (s_1, s_2, s_3, \dots) \in \mathbb{C}^\infty$ and an interfering echo sequence $r = (r_1, r_2, r_3, \dots) \in \mathbb{C}^\infty$ defined for every $k \in \mathbb{N}$ by:
-$$
-\begin{gather}
-s_k := (2 + i)\left(\frac{i}{2}\right)^{k-1}, \qquad r_k := (1 - 3i)\left(\frac{i}{2}\right)^{k-1} \tag{7}
-\end{gather}
-$$
-Inspecting the first three samples of step 7 gives:
-$$
-\begin{align}
-s &= \left(2 + i,\; -\frac{1}{2} + i,\; -\frac{1}{2} - \frac{1}{4}i,\; \dots\right) \in \mathbb{C}^\infty \\[2mm]
-r &= \left(1 - 3i,\; \frac{3}{2} + \frac{1}{2}i,\; -\frac{1}{4} + \frac{3}{4}i,\; \dots\right) \in \mathbb{C}^\infty \tag{8}
-\end{align}
-$$
-
-##### Problem Statement
-1. Compute the $k$-th entries of the received sum $s + r$ and the echo-subtracted difference $s - r = s + (-r)$ for every $k \in \mathbb{N}$.
-2. Suppose two receiver filter branches apply complex gains $a_1, a_2 \in \mathbb{C}$ to the pilot signal $s$ and their output difference vanishes identically across every sample index $k \in \mathbb{N}$ ($a_1 s - a_2 s = 0_{\mathbb{C}^\infty}$). Prove using the zero-product property that $a_1 = a_2$.
-3. Determine the exact complex gain $\lambda \in \mathbb{C}$ required to synthesize a scaled pilot copy $\lambda s$ that cancels the echo $r$ across the entire infinite sequence ($r + \lambda s = 0_{\mathbb{C}^\infty}$), and verify that $\lambda s$ equals the exact additive inverse $-r$ in $\mathbb{C}^\infty$.
-
-##### Solution
-
-**Step 1: Entrywise Superposition and Subtraction:**
-By *Definition: Pointwise Function Spaces $V^S$, $\mathbb{F}^S$, and Sequence Space $\mathbb{F}^\infty$* and step 1, the received sum $s + r$ and echo-subtracted difference $s - r = s + (-r)$ have $k$-th entries:
-$$
-\begin{align}
-(s + r)_k &= \big((2 + i) + (1 - 3i)\big)\left(\frac{i}{2}\right)^{k-1} = (3 - 2i)\left(\frac{i}{2}\right)^{k-1} \\[2mm]
-(s - r)_k &= \big((2 + i) - (1 - 3i)\big)\left(\frac{i}{2}\right)^{k-1} = (1 + 4i)\left(\frac{i}{2}\right)^{k-1} \tag{9}
-\end{align}
-$$
-
-**Step 2: Zero-Product Criterion for Filter Gain Identification:**
-Because the output difference between the two receiver filter branches vanishes identically across every sample index $k \in \mathbb{N}$:
-$$
-\begin{gather}
-a_1 s - a_2 s = 0_{\mathbb{C}^\infty} \tag{10}
-\end{gather}
-$$
-By item 3 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* and scalar distributivity, step 10 rewrites as:
-$$
-\begin{gather}
-a_1 s + (-1)(a_2 s) = a_1 s + (-a_2)s = (a_1 - a_2)s = 0_{\mathbb{C}^\infty} \tag{11}
-\end{gather}
-$$
-By item 5 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* (the zero-product property), step 11 implies either $a_1 - a_2 = 0_{\mathbb{C}}$ or $s = 0_{\mathbb{C}^\infty}$. Because $s_1 = 2 + i \neq 0_{\mathbb{C}}$ in step 8, $s \neq 0_{\mathbb{C}^\infty}$; hence $a_1 - a_2 = 0_{\mathbb{C}}$, forcing $a_1 = a_2$. Even a single nonzero sample completely rules out distinct gains producing identical outputs.
-
-**Step 3: Exact Echo-Nulling Gain:**
-To synthesize a scaled pilot copy $\lambda s$ that cancels the echo $r$ across the entire infinite sequence ($r + \lambda s = 0_{\mathbb{C}^\infty}$), the complex gain $\lambda \in \mathbb{C}$ must satisfy $(1 - 3i) + \lambda(2 + i) = 0_{\mathbb{C}}$ at $k = 1$:
-$$
-\begin{gather}
-\lambda = -\frac{1 - 3i}{2 + i} = -\frac{(1 - 3i)(2 - i)}{(2 + i)(2 - i)} = -\frac{-1 - 7i}{5} = \frac{1}{5} + \frac{7}{5}i \in \mathbb{C} \tag{12}
-\end{gather}
-$$
-Multiplying $s_k$ by step 12 yields $\lambda s_k = \left(\frac{1}{5} + \frac{7}{5}i\right)(2 + i)\left(\frac{i}{2}\right)^{k-1} = (-1 + 3i)\left(\frac{i}{2}\right)^{k-1} = -r_k$ for every $k \in \mathbb{N}$, proving that $\lambda s$ equals the exact additive inverse $-r$ in $\mathbb{C}^\infty$.
-
-### Fluid Mechanics: Steady Laminar Velocity Fields
-
-##### Premise
-Let $\Omega := \{(x, y, z) \in \mathbb{R}^3 : x^2 + y^2 < 4,\; 0 < z < 10\}$ denote the interior of a cylindrical conduit of radius $2\text{ m}$ and length $10\text{ m}$. At each point $(x, y, z) \in \Omega$, an incompressible steady fluid velocity is a vector in $V = \mathbb{R}^3$ (measured in $\text{m/s}$). By *Proposition: Vector Space Structure of Function Spaces $V^S$*, the collection $(\mathbb{R}^3)^\Omega$ of all vector-valued velocity fields $\mathbf{v} : \Omega \to \mathbb{R}^3$ forms a real vector space under pointwise addition and scalar multiplication.
-
-Consider an axial parabolic Poiseuille profile $\mathbf{v}_1 \in (\mathbb{R}^3)^\Omega$ and a rigid-swirl cross-drift profile $\mathbf{v}_2 \in (\mathbb{R}^3)^\Omega$ defined for all $(x, y, z) \in \Omega$ by:
-$$
-\begin{align}
-\mathbf{v}_1(x, y, z) &:= \big(0,\; 0,\; 4 - (x^2 + y^2)\big) \in \mathbb{R}^3 \\[2mm]
-\mathbf{v}_2(x, y, z) &:= (-0.5 y,\; 0.5 x,\; 0.2 x) \in \mathbb{R}^3 \tag{13}
-\end{align}
-$$
-
-##### Problem Statement
-1. Compute the pointwise helical superposition $\mathbf{v}_1 + \mathbf{v}_2 \in (\mathbb{R}^3)^\Omega$ and evaluate it at the interior sample point $p = (1, 1, 5) \in \Omega$.
-2. Identify the additive identity (stagnant field) of $(\mathbb{R}^3)^\Omega$, compute the flow-reversal inverse $-(\mathbf{v}_1 + \mathbf{v}_2)$, and evaluate it at $p = (1, 1, 5)$.
-3. For scalars $\alpha = 1.5 \in \mathbb{R}$ and $\beta = -0.5 \in \mathbb{R}$, verify scalar distributivity $\big((\alpha + \beta)(\mathbf{v}_1 + \mathbf{v}_2)\big)(p) = \big(\alpha(\mathbf{v}_1 + \mathbf{v}_2)\big)(p) + \big(\beta(\mathbf{v}_1 + \mathbf{v}_2)\big)(p)$ at $p$.
-
-##### Solution
-
-**Step 1: Pointwise Field Superposition:**
-Adding the two fields of step 13 pointwise produces a helical velocity field $\mathbf{v}_1 + \mathbf{v}_2 \in (\mathbb{R}^3)^\Omega$:
-$$
-\begin{gather}
-(\mathbf{v}_1 + \mathbf{v}_2)(x, y, z) = \big(-0.5 y,\; 0.5 x,\; 4 - (x^2 + y^2) + 0.2 x\big) \tag{14}
-\end{gather}
-$$
-At the interior sample point $p = (1, 1, 5) \in \Omega$ (satisfying $1^2 + 1^2 = 2 < 4$), $\mathbf{v}_1(p) = (0, 0, 2)$ and $\mathbf{v}_2(p) = (-0.5, 0.5, 0.2)$, so step 14 evaluates to $(\mathbf{v}_1 + \mathbf{v}_2)(p) = (-0.5, 0.5, 2.2)\text{ m/s}$.
-
-**Step 2: Zero Stagnant Field and Flow-Reversal Inverse:**
-The additive identity of $(\mathbb{R}^3)^\Omega$ is the stagnant field $0_{(\mathbb{R}^3)^\Omega}(x, y, z) := (0, 0, 0) = 0_{\mathbb{R}^3}$ for every $(x, y, z) \in \Omega$. By *Proposition: Vector Space Structure of Function Spaces $V^S$*, the flow-reversal inverse of step 14 is obtained pointwise as:
-$$
-\begin{gather}
-\big(-(\mathbf{v}_1 + \mathbf{v}_2)\big)(x, y, z) = \big(0.5 y,\; -0.5 x,\; (x^2 + y^2) - 4 - 0.2 x\big) \tag{15}
-\end{gather}
-$$
-Evaluating step 15 at $p = (1, 1, 5)$ gives $(0.5, -0.5, -2.2)$, whose coordinatewise sum with $(-0.5, 0.5, 2.2)$ is $0_{\mathbb{R}^3}$.
-
-**Step 3: Verification of Scalar Distributivity at $p$:**
-Let $\alpha = 1.5 \in \mathbb{R}$ and $\beta = -0.5 \in \mathbb{R}$. Because $\alpha + \beta = 1.0$, evaluating $\big((\alpha + \beta)(\mathbf{v}_1 + \mathbf{v}_2)\big)(p)$ directly gives $(-0.5, 0.5, 2.2)$. Scaling separately first produces:
-$$
-\begin{align}
-\big(\alpha(\mathbf{v}_1 + \mathbf{v}_2)\big)(p) &= 1.5(-0.5, 0.5, 2.2) = (-0.75, 0.75, 3.3) \\[2mm]
-\big(\beta(\mathbf{v}_1 + \mathbf{v}_2)\big)(p) &= -0.5(-0.5, 0.5, 2.2) = (0.25, -0.25, -1.1) \tag{16}
-\end{align}
-$$
-Adding the two vectors in step 16 gives $(-0.75 + 0.25,\; 0.75 - 0.25,\; 3.3 - 1.1) = (-0.5, 0.5, 2.2)$, confirming scalar distributivity in $(\mathbb{R}^3)^\Omega$.
-
-### Optics: Quadrature Spatial Wave Amplitudes via Complexification
-
-##### Premise
-In monochromatic scalar wave optics over an optical cavity $[0, L]$, real-valued spatial field amplitudes belong to the real vector space $V = \mathbb{R}^{[0, L]}$. To model optical phase retardations, $V$ is embedded inside its complexification $V_{\mathbb{C}} = V \times V$, where an analytic field envelope $w = u + iv \in V_{\mathbb{C}}$ pairs an in-phase envelope $u \in V$ with a quadrature envelope $v \in V$.
-
-Consider the spatial envelopes $u, v \in \mathbb{R}^{[0, L]}$ defined for $x \in [0, L]$ by:
-$$
-\begin{gather}
-u(x) := 4\cos\!\left(\frac{\pi x}{L}\right), \qquad v(x) := 2\sin\!\left(\frac{\pi x}{L}\right) \tag{17}
-\end{gather}
-$$
-so that $w = u + iv \in V_{\mathbb{C}}$. From [[Chapter 5 - Complex Numbers and Elementary Functions]], a phase shift by angle $\phi \in \mathbb{R}$ corresponds to the unit-modulus complex scalar $e^{i\phi} = \cos\phi + i\sin\phi \in \mathbb{C}$.
-
-##### Problem Statement
-1. Apply a quarter-wave-plate retardation of $\phi_1 = \pi / 3$ to $w$ via complex scalar multiplication in $V_{\mathbb{C}}$ to determine the transformed state $w_1 := e^{i\pi/3} w$.
-2. Pass $w_1$ through a second optical element imparting $\phi_2 = \pi / 6$, compute $e^{i\pi/6}(e^{i\pi/3} w)$, and verify consistency with scalar associativity $(e^{i\pi/6} e^{i\pi/3})w$.
-3. Evaluate the action of a pure real attenuation $r = 0.25 + 0i \in \mathbb{C}$ on an embedded zero-quadrature profile $u + i0_V$ in the real slice $V \times \{0_V\}$.
-
-##### Solution
-
-**Step 1: Phase Retardation via Complex Scalar Multiplication:**
-Applying a quarter-wave-plate retardation of $\phi_1 = \pi / 3$ to $w$ scales $w$ by $e^{i\pi/3} = \frac{1}{2} + i\frac{\sqrt{3}}{2}$. By *Definition: Complexification of a Real Vector Space*, the transformed state $w_1 := e^{i\pi/3} w$ is:
-$$
-\begin{align}
-w_1 &= \left(\frac{1}{2} + \frac{\sqrt{3}}{2}i\right)(u + iv) = \left(\frac{1}{2}u - \frac{\sqrt{3}}{2}v\right) + i\left(\frac{1}{2}v + \frac{\sqrt{3}}{2}u\right) \\[2mm]
-&= \left[2\cos\!\left(\frac{\pi x}{L}\right) - \sqrt{3}\sin\!\left(\frac{\pi x}{L}\right)\right] + i\left[2\sqrt{3}\cos\!\left(\frac{\pi x}{L}\right) + \sin\!\left(\frac{\pi x}{L}\right)\right] \tag{18}
-\end{align}
-$$
-
-**Step 2: Sequential Phase Shift and Scalar Associativity:**
-Passing $w_1$ through a second optical element imparting $\phi_2 = \pi / 6$ scales step 18 by $e^{i\pi/6} = \frac{\sqrt{3}}{2} + \frac{1}{2}i$:
-$$
-\begin{align}
-\text{Re}(e^{i\pi/6} w_1) &= \frac{\sqrt{3}}{2}\left(\frac{1}{2}u - \frac{\sqrt{3}}{2}v\right) - \frac{1}{2}\left(\frac{1}{2}v + \frac{\sqrt{3}}{2}u\right) = \left(\frac{\sqrt{3}}{4} - \frac{\sqrt{3}}{4}\right)u - \left(\frac{3}{4} + \frac{1}{4}\right)v = -v \\[2mm]
-\text{Im}(e^{i\pi/6} w_1) &= \frac{\sqrt{3}}{2}\left(\frac{1}{2}v + \frac{\sqrt{3}}{2}u\right) + \frac{1}{2}\left(\frac{1}{2}u - \frac{\sqrt{3}}{2}v\right) = \left(\frac{3}{4} + \frac{1}{4}\right)u + \left(\frac{\sqrt{3}}{4} - \frac{\sqrt{3}}{4}\right)v = u \tag{19}
-\end{align}
-$$
-Substituting step 17 into step 19 yields:
-$$
-\begin{gather}
-e^{i\pi/6}(e^{i\pi/3} w) = -v + iu = -2\sin\!\left(\frac{\pi x}{L}\right) + i\,4\cos\!\left(\frac{\pi x}{L}\right) \tag{20}
-\end{gather}
-$$
-By *Proposition: Complex Vector Space Structure of the Complexification $V_{\mathbb{C}}$*, scalar associativity gives $e^{i\pi/6}(e^{i\pi/3} w) = (e^{i\pi/6} e^{i\pi/3})w = e^{i\pi/2} w = i(u + iv) = -v + iu$, matching step 20 identically.
-
-**Step 3: Real Embedding of Zero-Quadrature Profiles:**
-Under the real embedding $u \mapsto u + i0_V$, a pure real attenuation $r = 0.25 + 0i \in \mathbb{C}$ acts by $0.25(u + i0_V) = 0.25 u + i0_V = \cos(\pi x/L) + i0_V$, keeping the wave confined strictly to the real slice $V \times \{0_V\}$.
-
-### Acoustics: Multiplicative Intensity Ratios versus Clipped Saturation
-
-##### Premise
-In architectural acoustics, strictly positive acoustic intensity ratios $u = I / I_{\text{ref}} \in (0, \infty)$ combine multiplicatively across cascaded gain stages and scale as powers under logarithmic decibel amplification. Define $V := (0, \infty)$ over $\mathbb{R}$ equipped with nonstandard operations $\oplus : V \times V \to V$ and $\odot : \mathbb{R} \times V \to V$:
-$$
-\begin{gather}
-u \oplus v := u \cdot v, \qquad a \odot u := u^a \quad \text{for all } u, v \in (0, \infty) \text{ and } a \in \mathbb{R} \tag{21}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Verify all six axioms of *Definition: Vector Space over $\mathbb{F}$* for $(V, \oplus, \odot)$ over $\mathbb{R}$, identify its additive identity $0_V$ and additive inverse of $u \in V$, and confirm vector distributivity for $u = 4$, $v = 25$, and $a = 0.5$ along with $0_{\mathbb{R}} \odot u = 0_V$ and $(-1) \odot u = u^{-1}$.
-2. Contrast $(V, \oplus, \odot)$ with a hardware-clipped acoustic intensity system on the bounded interval $W := [0, 100]$ (in $\text{W/m}^2$) governed by saturated addition $u \boxplus v := \min(u + v, 100)$ and clipped scaling $a \boxtimes u := \min\big(\max(au, 0), 100\big)$. Identify the additive identity $0_W$ and demonstrate explicit failures of the additive inverse axiom and both distributive laws.
-
-##### Solution
-
-**Step 1: Axiomatic Verification of $(V, \oplus, \odot)$:**
-Every axiom of *Definition: Vector Space over $\mathbb{F}$* holds for step 21:
-- *Closure:* For $u, v > 0$ and $a \in \mathbb{R}$, both $uv > 0$ and $u^a > 0$ belong to $(0, \infty)$.
-- *Commutativity and Associativity:* $u \oplus v = uv = vu = v \oplus u$, $(u \oplus v) \oplus w = (uv)w = u(vw) = u \oplus (v \oplus w)$, and $(ab) \odot u = u^{ab} = (u^b)^a = a \odot (b \odot u)$.
-- *Additive Identity and Inverse:* The vector additive identity is $0_V := 1 \in (0, \infty)$, since $u \oplus 1 = u \cdot 1 = u$ for all $u > 0$. For each $u > 0$, the additive inverse is $u^{-1} = 1/u \in (0, \infty)$, since $u \oplus u^{-1} = u(1/u) = 1 = 0_V$.
-- *Multiplicative Identity and Distributivity:* $1 \odot u = u^1 = u$, $a \odot (u \oplus v) = (uv)^a = u^a v^a = (a \odot u) \oplus (a \odot v)$, and $(a + b) \odot u = u^{a+b} = u^a u^b = (a \odot u) \oplus (b \odot u)$.
-
-For numerical ratios $u = 4$ and $v = 25$ with exponent $a = 0.5$:
-$$
-\begin{gather}
-0.5 \odot (4 \oplus 25) = (100)^{0.5} = 10 = 2 \cdot 5 = (0.5 \odot 4) \oplus (0.5 \odot 25) \tag{22}
-\end{gather}
-$$
-Consistent with *Proposition: Elementary Arithmetic Properties of Vector Spaces*, multiplying by the scalar $0_{\mathbb{R}}$ yields $0_{\mathbb{R}} \odot u = u^0 = 1 = 0_V$, while $(-1) \odot u = u^{-1}$, confirming step 22 and the axiomatic identities inside a non-Euclidean arithmetic.
-
-**Step 2: Non-Example — Hardware-Clipped Acoustic Intensities:**
-An amplifier hardware limiter restricts acoustic intensities to the bounded interval $W := [0, 100]$ (in $\text{W/m}^2$) with saturated addition and clipped real scaling:
-$$
-\begin{gather}
-u \boxplus v := \min(u + v, 100), \qquad a \boxtimes u := \min\big(\max(au, 0), 100\big) \quad \text{for } u, v \in W,\; a \in \mathbb{R} \tag{23}
-\end{gather}
-$$
-Although $0_W := 0 \in W$ acts as an additive identity ($\min(u + 0, 100) = u$ for all $u \in [0, 100]$), $(W, \boxplus, \boxtimes)$ fails to be a real vector space on multiple axioms simultaneously:
-- *Failure of Additive Inverse:* For $u = 20 \in W$, every $w \in [0, 100]$ satisfies $20 \boxplus w = \min(20 + w, 100) \ge 20 > 0_W$, so $20$ has no additive inverse in $W$.
-- *Failure of Both Distributive Laws:* Taking $a = 0.5$, $u = 70$, and $v = 70$ in step 23 violates vector distributivity, while taking $a = 2$, $b = -1$, and $u = 70$ violates scalar distributivity:
-$$
-\begin{align}
-0.5 \boxtimes (70 \boxplus 70) &= 0.5 \boxtimes 100 = 50 \neq 70 = 35 \boxplus 35 = (0.5 \boxtimes 70) \boxplus (0.5 \boxtimes 70) \\[2mm]
-(2 + (-1)) \boxtimes 70 &= 1 \boxtimes 70 = 70 \neq 100 = 100 \boxplus 0 = (2 \boxtimes 70) \boxplus ((-1) \boxtimes 70) \tag{24}
-\end{align}
-$$
-Step 24 demonstrates concretely why nonlinear saturation destroys vector space structure even when closure on $W$ is artificially enforced by clipping.

@@ -131,73 +131,73 @@ f'(x_0) = f''(x_0) = \dots = f^{(n-1)}(x_0) = 0 \quad \text{and} \quad f^{(n)}(x
 $$
 (see [[Proof of Higher-Order Taylor Jet Criterion for Local Extrema]])
 
-### Geometric Optics and Fermat's Principle of Least Time
-A classical physical realization of the first-derivative extremum criterion is *Snell*'s law of refraction in geometric optics. According to Fermat's principle, a light ray traveling between two spatial points traverses the path that minimizes the total transit time.
-
-Consider two optical media separated by a planar interface along the horizontal coordinate axis $y = 0$. Let medium 1 occupy the upper half-plane $y > 0$ with light velocity $c_1$, and medium 2 occupy the lower half-plane $y < 0$ with light velocity $c_2$. Suppose light emanates from $A_1 = (0, h_1)$ in medium 1 and arrives at $A_2 = (a, -h_2)$ in medium 2, where $h_1, h_2, a > 0$.
-
-Let the ray cross the boundary interface at an intermediate point $(x, 0)$, where $x \in [0, a]$. The total propagation time is given by:
-$$
-\begin{gather}
-T(x) = \frac{\sqrt{h_1^2 + x^2}}{c_1} + \frac{\sqrt{h_2^2 + (a - x)^2}}{c_2} \tag{7}
-\end{gather}
-$$
-
-Differentiating step 7 with respect to the interface coordinate $x$ yields:
-$$
-\begin{gather}
-T'(x) = \frac{x}{c_1 \sqrt{h_1^2 + x^2}} - \frac{a - x}{c_2 \sqrt{h_2^2 + (a - x)^2}} \tag{8}
-\end{gather}
-$$
-
-Defining the angles of incidence $\alpha_1$ and refraction $\alpha_2$ between the ray paths and the surface normal, the geometric ratios in step 8 become:
-$$
-\begin{gather}
-\sin(\alpha_1) = \frac{x}{\sqrt{h_1^2 + x^2}}, \quad \sin(\alpha_2) = \frac{a - x}{\sqrt{h_2^2 + (a - x)^2}} \tag{9}
-\end{gather}
-$$
-
-Setting $T'(x) = 0$ in step 8 yields Snell's law:
-$$
-\begin{gather}
-\frac{\sin(\alpha_1)}{c_1} = \frac{\sin(\alpha_2)}{c_2} \implies \frac{\sin(\alpha_1)}{\sin(\alpha_2)} = \frac{c_1}{c_2} \tag{10}
-\end{gather}
-$$
-
-Differentiating step 8 a second time reveals:
-$$
-\begin{gather}
-T''(x) = \frac{h_1^2}{c_1 (h_1^2 + x^2)^{3/2}} + \frac{h_2^2}{c_2 (h_2^2 + (a - x)^2)^{3/2}} > 0 \tag{11}
-\end{gather}
-$$
-Because $T''(x) > 0$ strictly for all $x \in \mathbb{R}$, the stationary solution defined by Snell's law is the unique global minimum of transit time.
-
-```easy-tikz
-title $\text{Snell's Law: Optical Path Optimization at an Interface}$
-xlabel $x$
-ylabel $y$
-show x from -0.5 to 7.0 and y from -4.0 to 4.5
-axes on the edges
-size 12 x 8
-draw a line from (-0.5, 0.0) to (7.0, 0.0), in gray, very thick
-draw a line from (3.0, -3.5) to (3.0, 4.0), in gray, dashed
-draw a line from (0.5, 3.5) to (3.0, 0.0), in cyan, very thick
-draw a line from (3.0, 0.0) to (6.0, -3.0), in orange, very thick
-draw a line from (0.5, 0.0) to (0.5, 3.5), in gray, dashed
-draw a line from (6.0, 0.0) to (6.0, -3.0), in gray, dashed
-mark (0.5, 3.5), in cyan, large
-mark (3.0, 0.0), in green, large
-mark (6.0, -3.0), in orange, large
-write "$A_1(0, h_1)$" at (0.5, 3.9) in cyan, center
-write "$A_2(a, -h_2)$" at (6.0, -3.4) in orange, center
-write "$\\text{Interface } y = 0$" at (3.8, 0.4) in gray, right
-write "$\\text{Medium 1 } (c_1)$" at (1.4, 0.85) in teal, center
-write "$\\text{Medium 2 } (c_2)$" at (5.05, -0.95) in orange, center
-write "$(x, 0)$" at (3.35, 0.45) in green, center
-write "$\\alpha_1$" at (2.5, 1.2) in cyan, center
-write "$\\alpha_2$" at (3.5, -1.2) in orange, center
-
-```
+>[!example]- Example: Geometric Optics and Fermat's Principle of Least Time
+>A classical physical realization of the first-derivative extremum criterion is *Snell*'s law of refraction in geometric optics. According to Fermat's principle, a light ray traveling between two spatial points traverses the path that minimizes the total transit time.
+>
+>Consider two optical media separated by a planar interface along the horizontal coordinate axis $y = 0$. Let medium 1 occupy the upper half-plane $y > 0$ with light velocity $c_1$, and medium 2 occupy the lower half-plane $y < 0$ with light velocity $c_2$. Suppose light emanates from $A_1 = (0, h_1)$ in medium 1 and arrives at $A_2 = (a, -h_2)$ in medium 2, where $h_1, h_2, a > 0$.
+>
+>Let the ray cross the boundary interface at an intermediate point $(x, 0)$, where $x \in [0, a]$. The total propagation time is given by:
+>$$
+>\begin{gather}
+>T(x) = \frac{\sqrt{h_1^2 + x^2}}{c_1} + \frac{\sqrt{h_2^2 + (a - x)^2}}{c_2} \tag{7}
+>\end{gather}
+>$$
+>
+>Differentiating step 7 with respect to the interface coordinate $x$ yields:
+>$$
+>\begin{gather}
+>T'(x) = \frac{x}{c_1 \sqrt{h_1^2 + x^2}} - \frac{a - x}{c_2 \sqrt{h_2^2 + (a - x)^2}} \tag{8}
+>\end{gather}
+>$$
+>
+>Defining the angles of incidence $\alpha_1$ and refraction $\alpha_2$ between the ray paths and the surface normal, the geometric ratios in step 8 become:
+>$$
+>\begin{gather}
+>\sin(\alpha_1) = \frac{x}{\sqrt{h_1^2 + x^2}}, \quad \sin(\alpha_2) = \frac{a - x}{\sqrt{h_2^2 + (a - x)^2}} \tag{9}
+>\end{gather}
+>$$
+>
+>Setting $T'(x) = 0$ in step 8 yields Snell's law:
+>$$
+>\begin{gather}
+>\frac{\sin(\alpha_1)}{c_1} = \frac{\sin(\alpha_2)}{c_2} \implies \frac{\sin(\alpha_1)}{\sin(\alpha_2)} = \frac{c_1}{c_2} \tag{10}
+>\end{gather}
+>$$
+>
+>Differentiating step 8 a second time reveals:
+>$$
+>\begin{gather}
+>T''(x) = \frac{h_1^2}{c_1 (h_1^2 + x^2)^{3/2}} + \frac{h_2^2}{c_2 (h_2^2 + (a - x)^2)^{3/2}} > 0 \tag{11}
+>\end{gather}
+>$$
+>Because $T''(x) > 0$ strictly for all $x \in \mathbb{R}$, the stationary solution defined by Snell's law is the unique global minimum of transit time.
+>
+>```easy-tikz
+>title $\text{Snell's Law: Optical Path Optimization at an Interface}$
+>xlabel $x$
+>ylabel $y$
+>show x from -0.5 to 7.0 and y from -4.0 to 4.5
+>axes on the edges
+>size 12 x 8
+>draw a line from (-0.5, 0.0) to (7.0, 0.0), in gray, very thick
+>draw a line from (3.0, -3.5) to (3.0, 4.0), in gray, dashed
+>draw a line from (0.5, 3.5) to (3.0, 0.0), in cyan, very thick
+>draw a line from (3.0, 0.0) to (6.0, -3.0), in orange, very thick
+>draw a line from (0.5, 0.0) to (0.5, 3.5), in gray, dashed
+>draw a line from (6.0, 0.0) to (6.0, -3.0), in gray, dashed
+>mark (0.5, 3.5), in cyan, large
+>mark (3.0, 0.0), in green, large
+>mark (6.0, -3.0), in orange, large
+>write "$A_1(0, h_1)$" at (0.5, 3.9) in cyan, center
+>write "$A_2(a, -h_2)$" at (6.0, -3.4) in orange, center
+>write "$\\text{Interface } y = 0$" at (3.8, 0.4) in gray, right
+>write "$\\text{Medium 1 } (c_1)$" at (1.4, 0.85) in teal, center
+>write "$\\text{Medium 2 } (c_2)$" at (5.05, -0.95) in orange, center
+>write "$(x, 0)$" at (3.35, 0.45) in green, center
+>write "$\\alpha_1$" at (2.5, 1.2) in cyan, center
+>write "$\\alpha_2$" at (3.5, -1.2) in orange, center
+>
+>```
 
 ### Classical Algebraic Inequalities via Differential Optimization
 The extremum criteria enable the derivation of fundamental inequalities that underpin classical analysis. Consider the parameterized real power function on the positive ray $(0, \infty)$:
@@ -638,292 +638,292 @@ write "$\\text{Inflection } (0, 0)$" at (-3.7, 4.8) in green, right
 ---
 # Applications of the Study of Functions Through Differential Calculus
 
-### Astrophysics: Effective Potential Wells and Orbital Stability
-In classical celestial mechanics and astrophysics, the planar trajectory of a satellite of mass $m$ orbiting a central celestial body of mass $M$ with fixed angular momentum $L > 0$ is governed by the one-dimensional *effective potential energy* $V_{\text{eff}}: (0, \infty) \to \mathbb{R}$:
-$$
-\begin{gather}
-V_{\text{eff}}(r) := \frac{L^2}{2m r^2} - \frac{G M m}{r} \tag{21}
-\end{gather}
-$$
-where $G > 0$ denotes Newton's gravitational constant and $r$ is the radial separation distance. The motion requires determining stable circular orbits, escape thresholds, and the curvature characteristics of the potential well.
+>[!example]- Example: Effective Potential Wells and Orbital Stability (Astrophysics)
+>In classical celestial mechanics and astrophysics, the planar trajectory of a satellite of mass $m$ orbiting a central celestial body of mass $M$ with fixed angular momentum $L > 0$ is governed by the one-dimensional *effective potential energy* $V_{\text{eff}}: (0, \infty) \to \mathbb{R}$:
+>$$
+>\begin{gather}
+>V_{\text{eff}}(r) := \frac{L^2}{2m r^2} - \frac{G M m}{r} \tag{21}
+>\end{gather}
+>$$
+>where $G > 0$ denotes Newton's gravitational constant and $r$ is the radial separation distance. The motion requires determining stable circular orbits, escape thresholds, and the curvature characteristics of the potential well.
+>
+>##### 1. Asymptotic Profile and Boundary Singularities
+>Inspecting the boundaries of the radial domain $(0, \infty)$:
+>- As $r \to 0^+$: The positive centrifugal barrier term $\frac{L^2}{2m r^2}$ scales as $r^{-2}$, dominating the negative gravitational term $-\frac{GMm}{r}$ which scales as $r^{-1}$. Thus:
+>  $$
+>  \begin{gather}
+>  \lim_{r \to 0^+} V_{\text{eff}}(r) = +\infty \tag{22}
+>  \end{gather}
+>  $$
+>  The vertical axis $r = 0$ is a vertical asymptote representing an impenetrable centrifugal barrier.
+>- As $r \to \infty$: Both terms vanish asymptotically, with the slower-decaying gravitational potential dominating from below:
+>  $$
+>  \begin{gather}
+>  \lim_{r \to \infty} V_{\text{eff}}(r) = 0^- \tag{23}
+>  \end{gather}
+>  $$
+>  The horizontal axis $V = 0$ is a horizontal asymptote.
+>
+>##### 2. First-Derivative Analysis: Stationary Radius of Circular Equilibrium
+>Differentiating step 21 with respect to $r$ yields the radial generalized force:
+>$$
+>\begin{gather}
+>V'_{\text{eff}}(r) = -\frac{L^2}{m r^3} + \frac{G M m}{r^2} = \frac{1}{r^3} \left(-\frac{L^2}{m} + G M m r\right) \tag{24}
+>\end{gather}
+>$$
+>Setting $V'_{\text{eff}}(r) = 0$ in step 24 yields a unique stationary point:
+>$$
+>\begin{gather}
+>r_0 = \frac{L^2}{G M m^2} \tag{25}
+>\end{gather}
+>$$
+>For $r \in (0, r_0)$, step 24 shows that $V'_{\text{eff}}(r) < 0$, so $V_{\text{eff}}$ is strictly decreasing. For $r \in (r_0, \infty)$, $V'_{\text{eff}}(r) > 0$, so $V_{\text{eff}}$ is strictly increasing. By the first-derivative test, $r_0$ is a strict global minimum.
+>
+>The energy of this circular orbit is:
+>$$
+>\begin{gather}
+>V_{\text{eff}}(r_0) = \frac{L^2}{2m \left(\frac{L^2}{GMm^2}\right)^2} - \frac{GMm}{\frac{L^2}{GMm^2}} = \frac{G^2 M^2 m^3}{2L^2} - \frac{G^2 M^2 m^3}{L^2} = -\frac{G^2 M^2 m^3}{2 L^2} < 0 \tag{26}
+>\end{gather}
+>$$
+>
+>##### 3. Second-Derivative Analysis: Orbital Stability and Potential Well Convexity
+>Differentiating step 24 yields the second derivative:
+>$$
+>\begin{gather}
+>V''_{\text{eff}}(r) = \frac{3L^2}{m r^4} - \frac{2 G M m}{r^3} = \frac{1}{r^4} \left(\frac{3L^2}{m} - 2 G M m r\right) \tag{27}
+>\end{gather}
+>$$
+>Evaluating step 27 at the stationary equilibrium radius $r_0 = \frac{L^2}{GMm^2}$:
+>$$
+>\begin{gather}
+>V''_{\text{eff}}(r_0) = \frac{1}{r_0^4} \left(\frac{3L^2}{m} - 2 \frac{L^2}{m}\right) = \frac{L^2}{m r_0^4} > 0 \tag{28}
+>\end{gather}
+>$$
+>Because $V''_{\text{eff}}(r_0) > 0$, the circular orbit represents a stable equilibrium configuration: small radial perturbations induce harmonic oscillations about $r_0$.
+>
+>##### 4. Inflection Point and Transition of Convexity
+>Setting $V''_{\text{eff}}(r) = 0$ in step 27 identifies the inflection radius:
+>$$
+>\begin{gather}
+>r_{\text{infl}} = \frac{3 L^2}{2 G M m^2} = \frac{3}{2} r_0 \tag{29}
+>\end{gather}
+>$$
+>For $r \in (0, r_{\text{infl}})$, $V''_{\text{eff}}(r) > 0$, meaning the potential is strictly convex (downward), forming the stable orbital well. For $r \in (r_{\text{infl}}, \infty)$, $V''_{\text{eff}}(r) < 0$, meaning the potential is concave (convex upward), asymptotically flattening towards the horizontal line $V = 0$.
 
-##### 1. Asymptotic Profile and Boundary Singularities
-Inspecting the boundaries of the radial domain $(0, \infty)$:
-- As $r \to 0^+$: The positive centrifugal barrier term $\frac{L^2}{2m r^2}$ scales as $r^{-2}$, dominating the negative gravitational term $-\frac{GMm}{r}$ which scales as $r^{-1}$. Thus:
-  $$
-  \begin{gather}
-  \lim_{r \to 0^+} V_{\text{eff}}(r) = +\infty \tag{22}
-  \end{gather}
-  $$
-  The vertical axis $r = 0$ is a vertical asymptote representing an impenetrable centrifugal barrier.
-- As $r \to \infty$: Both terms vanish asymptotically, with the slower-decaying gravitational potential dominating from below:
-  $$
-  \begin{gather}
-  \lim_{r \to \infty} V_{\text{eff}}(r) = 0^- \tag{23}
-  \end{gather}
-  $$
-  The horizontal axis $V = 0$ is a horizontal asymptote.
+>[!example]- Example: Quartic Deflection Profiles of an Elastic Beam (Structural Engineering)
+>In civil and mechanical structural analysis, the transverse deflection $w(x)$ of a uniform horizontal elastic girder of length $L > 0$ clamped at the left boundary $x = 0$ and simply supported at the right boundary $x = L$ under a uniform load $q_0 > 0$ is governed by the fourth-order polynomial:
+>$$
+>\begin{gather}
+>w(x) := \frac{q_0}{48 E I} \left(2x^4 - 3L x^3 + L^3 x\right) \tag{30}
+>\end{gather}
+>$$
+>where $E > 0$ is Young's modulus of elasticity, $I > 0$ is the cross-sectional area moment of inertia, and $x \in [0, L]$. Structural safety requires determining the point of maximum downward deflection, the distribution of bending moments, and the inflection point where internal stress reverses direction.
+>
+>##### 1. Boundary Anchors and Kinematic Restraints
+>Evaluating step 30 at the beam boundaries:
+>- At the clamped clamp root $x = 0$: $w(0) = 0$.
+>- At the pinned roller support $x = L$: $w(L) = \frac{q_0}{48 E I}(2L^4 - 3L^4 + L^4) = 0$.
+>
+>##### 2. First-Derivative Analysis: Location of Maximum Sag
+>The slope of the deflected centerline is given by $w'(x)$:
+>$$
+>\begin{gather}
+>w'(x) = \frac{q_0}{48 E I} \left(8x^3 - 9L x^2 + L^3\right) \tag{31}
+>\end{gather}
+>$$
+>At the clamped boundary $x = 0$, $w'(0) = \frac{q_0 L^3}{48 E I} > 0$. At the pinned boundary $x = L$, evaluating step 31 yields $w'(L) = \frac{q_0}{48 E I}(8L^3 - 9L^3 + L^3) = 0$.
+>
+>Factoring the cubic polynomial in step 31 using the root at $x = L$:
+>$$
+>\begin{gather}
+>8x^3 - 9L x^2 + L^3 = (x - L)(8x^2 - L x - L^2) \tag{32}
+>\end{gather}
+>$$
+>Setting the quadratic factor to zero yields the interior stationary point in $(0, L)$:
+>$$
+>\begin{gather}
+>x^* = \frac{L + \sqrt{L^2 - 4(8)(-L^2)}}{16} = \frac{1 + \sqrt{33}}{16} L \approx 0.4215 L \tag{33}
+>\end{gather}
+>$$
+>On $[0, x^*)$, $w'(x) > 0$; on $(x^*, L)$, $w'(x) < 0$. By the first-derivative criterion, the maximum transverse displacement occurs at $x^* \approx 0.4215 L$, shifting towards the less rigid pinned end.
+>
+>##### 3. Second-Derivative Analysis: Bending Moment and Inflection Stress Inversion
+>According to Euler-Bernoulli beam theory, the internal bending moment $M(x)$ satisfies $M(x) = E I w''(x)$. Differentiating step 31 yields:
+>$$
+>\begin{gather}
+>w''(x) = \frac{q_0}{48 E I} \left(24x^2 - 18L x\right) = \frac{q_0 x}{8 E I} \left(4x - 3L\right) \tag{34}
+>\end{gather}
+>$$
+>Inside the open span $(0, L)$, step 34 vanishes at a unique point:
+>$$
+>\begin{gather}
+>x_{\text{infl}} = \frac{3}{4} L = 0.75 L \tag{35}
+>\end{gather}
+>$$
+>Evaluating the second derivative across the partition:
+>- For $x \in (0, 0.75 L)$: $4x - 3L < 0$, whence $w''(x) < 0$. The beam is concave (convex upward), experiencing negative bending moment with tension along the upper fibers.
+>- For $x \in (0.75 L, L)$: $4x - 3L > 0$, whence $w''(x) > 0$. The beam is convex (convex downward), experiencing positive bending moment with tension along the lower fibers.
+>
+>The point $x = 0.75 L$ is a genuine point of inflection where the internal bending moment vanishes identically.
 
-##### 2. First-Derivative Analysis: Stationary Radius of Circular Equilibrium
-Differentiating step 21 with respect to $r$ yields the radial generalized force:
-$$
-\begin{gather}
-V'_{\text{eff}}(r) = -\frac{L^2}{m r^3} + \frac{G M m}{r^2} = \frac{1}{r^3} \left(-\frac{L^2}{m} + G M m r\right) \tag{24}
-\end{gather}
-$$
-Setting $V'_{\text{eff}}(r) = 0$ in step 24 yields a unique stationary point:
-$$
-\begin{gather}
-r_0 = \frac{L^2}{G M m^2} \tag{25}
-\end{gather}
-$$
-For $r \in (0, r_0)$, step 24 shows that $V'_{\text{eff}}(r) < 0$, so $V_{\text{eff}}$ is strictly decreasing. For $r \in (r_0, \infty)$, $V'_{\text{eff}}(r) > 0$, so $V_{\text{eff}}$ is strictly increasing. By the first-derivative test, $r_0$ is a strict global minimum.
+>[!example]- Example: Sigmoidal Allostery and Cooperativity in Enzyme Kinetics (Biochemistry)
+>In biochemistry and cellular biophysics, the initial catalytic velocity $v(S)$ of an allosteric multimeric enzyme displaying positive cooperativity is modeled by the Hill equation without logarithms:
+>$$
+>\begin{gather}
+>v(S) := \frac{V_{\max} S^2}{K^2 + S^2} \tag{36}
+>\end{gather}
+>$$
+>where $S \in [0, \infty)$ denotes substrate concentration, $V_{\max} > 0$ is the limiting saturated velocity, and $K > 0$ represents the apparent dissociation constant (the half-saturation concentration where $v(K) = \frac{1}{2} V_{\max}$).
+>
+>##### 1. Domain Limits and Asymptotic Saturation
+>Evaluating boundary conditions on $[0, \infty)$:
+>- At zero substrate concentration: $v(0) = 0$.
+>- As $S \to \infty$:
+>  $$
+>  \begin{gather}
+>  \lim_{S \to \infty} v(S) = \lim_{S \to \infty} \frac{V_{\max}}{1 + \frac{K^2}{S^2}} = V_{\max} \tag{37}
+>  \end{gather}
+>  $$
+>  The horizontal line $v = V_{\max}$ is a horizontal asymptote.
+>
+>##### 2. First-Derivative Analysis: Monotonicity
+>Differentiating step 36 via the quotient rule:
+>$$
+>\begin{gather}
+>v'(S) = V_{\max} \frac{2S(K^2 + S^2) - S^2(2S)}{(K^2 + S^2)^2} = \frac{2 V_{\max} K^2 S}{(K^2 + S^2)^2} \tag{38}
+>\end{gather}
+>$$
+>Because $V_{\max}, K > 0$, for all $S > 0$:
+>$$
+>\begin{gather}
+>v'(S) > 0 \tag{39}
+>\end{gather}
+>$$
+>Step 39 proves that catalytic throughput increases strictly monotonically across all substrate levels. At the origin, $v'(0) = 0$, meaning the velocity curve leaves the origin horizontally rather than with a steep hyperbolic slope.
+>
+>##### 3. Second-Derivative Analysis: The Inflection Threshold of Ultrasensitivity
+>Differentiating step 38 yields:
+>$$
+>\begin{gather}
+>v''(S) = 2 V_{\max} K^2 \frac{(K^2 + S^2)^2 - S \cdot 2(K^2 + S^2)(2S)}{(K^2 + S^2)^4} = \frac{2 V_{\max} K^2 (K^2 - 3S^2)}{(K^2 + S^2)^3} \tag{40}
+>\end{gather}
+>$$
+>Setting $v''(S) = 0$ in step 40 produces the critical substrate threshold:
+>$$
+>\begin{gather}
+>K^2 - 3S^2 = 0 \implies S^* = \frac{K}{\sqrt{3}} \tag{41}
+>\end{gather}
+>$$
+>Analyzing the sign partition of $v''(S)$ across $S^*$:
+>- For $S \in \left(0, \frac{K}{\sqrt{3}}\right)$: $K^2 - 3S^2 > 0$, so $v''(S) > 0$. The reaction velocity is strictly convex (downward). The catalytic throughput accelerates, displaying an ultrasensitive threshold switch.
+>- For $S \in \left(\frac{K}{\sqrt{3}}, \infty\right)$: $K^2 - 3S^2 < 0$, so $v''(S) < 0$. The reaction velocity is strictly concave, decelerating as the active sites become saturated.
+>
+>The point $S^* = K/\sqrt{3}$ is an inflection point representing the concentration of maximum marginal sensitivity, where $v'(S)$ attains its global maximum:
+>$$
+>\begin{gather}
+>v'\left(\frac{K}{\sqrt{3}}\right) = \frac{2 V_{\max} K^2 \left(\frac{K}{\sqrt{3}}\right)}{\left(K^2 + \frac{K^2}{3}\right)^2} = \frac{\frac{2}{\sqrt{3}} V_{\max} K^3}{\frac{16}{9} K^4} = \frac{3\sqrt{3}}{8} \frac{V_{\max}}{K} \approx 0.6495 \frac{V_{\max}}{K} \tag{42}
+>\end{gather}
+>$$
 
-The energy of this circular orbit is:
-$$
-\begin{gather}
-V_{\text{eff}}(r_0) = \frac{L^2}{2m \left(\frac{L^2}{GMm^2}\right)^2} - \frac{GMm}{\frac{L^2}{GMm^2}} = \frac{G^2 M^2 m^3}{2L^2} - \frac{G^2 M^2 m^3}{L^2} = -\frac{G^2 M^2 m^3}{2 L^2} < 0 \tag{26}
-\end{gather}
-$$
+>[!example]- Example: Pressure Coefficient Distribution Across an Aerodynamic Venturi (Aerodynamics)
+>In fluid dynamics and aerodynamic duct design, the non-dimensional surface pressure coefficient $C_p(x)$ along the symmetric throat of a planar contraction channel is governed by the rational flow-acceleration model:
+>$$
+>\begin{gather}
+>C_p(x) := 1 - \left(\frac{x^2 - a^2}{x^2 + a^2}\right)^2 \tag{43}
+>\end{gather}
+>$$
+>where $a > 0$ defines the geometric throat half-width and $x \in \mathbb{R}$ is the longitudinal channel coordinate.
+>
+>##### 1. Symmetry and Asymptotic Recovery
+>Inspecting algebraic symmetries:
+>- Even Symmetry: $C_p(-x) = C_p(x)$. The pressure distribution is symmetric about the throat plane $x = 0$.
+>- Asymptotic Far-Field: As $x \to \pm\infty$:
+>  $$
+>  \begin{gather}
+>  \lim_{x \to \pm\infty} \frac{x^2 - a^2}{x^2 + a^2} = 1 \implies \lim_{x \to \pm\infty} C_p(x) = 1 - 1^2 = 0 \tag{44}
+>  \end{gather}
+>  $$
+>  The horizontal line $C_p = 0$ is a horizontal asymptote.
+>
+>##### 2. First-Derivative Analysis: Suction Peaks and Stagnation Points
+>Let $u(x) := \frac{x^2 - a^2}{x^2 + a^2} = 1 - \frac{2a^2}{x^2 + a^2}$. Then $C_p(x) = 1 - u(x)^2$. Differentiating yields:
+>$$
+>\begin{gather}
+>u'(x) = \frac{4a^2 x}{(x^2 + a^2)^2} \tag{45}
+>\end{gather}
+>$$
+>whence:
+>$$
+>\begin{gather}
+>C_p'(x) = -2 u(x) u'(x) = -2 \left(\frac{x^2 - a^2}{x^2 + a^2}\right) \left(\frac{4a^2 x}{(x^2 + a^2)^2}\right) = -\frac{8a^2 x (x - a)(x + a)}{(x^2 + a^2)^3} \tag{46}
+>\end{gather}
+>$$
+>The stationary points occur where $C_p'(x) = 0$, identifying three critical locations: $x = -a$, $x = 0$, and $x = a$.
+>
+>Evaluating the sign of $C_p'(x)$ across these intervals:
+>- On $(-\infty, -a)$: $x < 0, x - a < 0, x + a < 0$, so $C_p'(x) > 0$. $C_p$ increases strictly from $0$ to $C_p(-a) = 1$.
+>- On $(-a, 0)$: $x < 0, x - a < 0, x + a > 0$, so $C_p'(x) < 0$. $C_p$ decreases strictly from $1$ to $C_p(0) = 0$.
+>- On $(0, a)$: $x > 0, x - a < 0, x + a > 0$, so $C_p'(x) > 0$. $C_p$ increases strictly from $0$ to $C_p(a) = 1$.
+>- On $(a, \infty)$: All factors are positive, so $C_p'(x) < 0$. $C_p$ decreases strictly from $1$ towards $0$.
+>
+>By the first-derivative criterion:
+>- $x = \pm a$ are strict global maxima with value $C_p(\pm a) = 1$ (complete stagnation recovery).
+>- $x = 0$ is a strict local minimum with value $C_p(0) = 0$ (maximum throat dynamic suction).
 
-##### 3. Second-Derivative Analysis: Orbital Stability and Potential Well Convexity
-Differentiating step 24 yields the second derivative:
-$$
-\begin{gather}
-V''_{\text{eff}}(r) = \frac{3L^2}{m r^4} - \frac{2 G M m}{r^3} = \frac{1}{r^4} \left(\frac{3L^2}{m} - 2 G M m r\right) \tag{27}
-\end{gather}
-$$
-Evaluating step 27 at the stationary equilibrium radius $r_0 = \frac{L^2}{GMm^2}$:
-$$
-\begin{gather}
-V''_{\text{eff}}(r_0) = \frac{1}{r_0^4} \left(\frac{3L^2}{m} - 2 \frac{L^2}{m}\right) = \frac{L^2}{m r_0^4} > 0 \tag{28}
-\end{gather}
-$$
-Because $V''_{\text{eff}}(r_0) > 0$, the circular orbit represents a stable equilibrium configuration: small radial perturbations induce harmonic oscillations about $r_0$.
-
-##### 4. Inflection Point and Transition of Convexity
-Setting $V''_{\text{eff}}(r) = 0$ in step 27 identifies the inflection radius:
-$$
-\begin{gather}
-r_{\text{infl}} = \frac{3 L^2}{2 G M m^2} = \frac{3}{2} r_0 \tag{29}
-\end{gather}
-$$
-For $r \in (0, r_{\text{infl}})$, $V''_{\text{eff}}(r) > 0$, meaning the potential is strictly convex (downward), forming the stable orbital well. For $r \in (r_{\text{infl}}, \infty)$, $V''_{\text{eff}}(r) < 0$, meaning the potential is concave (convex upward), asymptotically flattening towards the horizontal line $V = 0$.
-
-### Structural Engineering: Quartic Deflection Profiles of an Elastic Beam
-In civil and mechanical structural analysis, the transverse deflection $w(x)$ of a uniform horizontal elastic girder of length $L > 0$ clamped at the left boundary $x = 0$ and simply supported at the right boundary $x = L$ under a uniform load $q_0 > 0$ is governed by the fourth-order polynomial:
-$$
-\begin{gather}
-w(x) := \frac{q_0}{48 E I} \left(2x^4 - 3L x^3 + L^3 x\right) \tag{30}
-\end{gather}
-$$
-where $E > 0$ is Young's modulus of elasticity, $I > 0$ is the cross-sectional area moment of inertia, and $x \in [0, L]$. Structural safety requires determining the point of maximum downward deflection, the distribution of bending moments, and the inflection point where internal stress reverses direction.
-
-##### 1. Boundary Anchors and Kinematic Restraints
-Evaluating step 30 at the beam boundaries:
-- At the clamped clamp root $x = 0$: $w(0) = 0$.
-- At the pinned roller support $x = L$: $w(L) = \frac{q_0}{48 E I}(2L^4 - 3L^4 + L^4) = 0$.
-
-##### 2. First-Derivative Analysis: Location of Maximum Sag
-The slope of the deflected centerline is given by $w'(x)$:
-$$
-\begin{gather}
-w'(x) = \frac{q_0}{48 E I} \left(8x^3 - 9L x^2 + L^3\right) \tag{31}
-\end{gather}
-$$
-At the clamped boundary $x = 0$, $w'(0) = \frac{q_0 L^3}{48 E I} > 0$. At the pinned boundary $x = L$, evaluating step 31 yields $w'(L) = \frac{q_0}{48 E I}(8L^3 - 9L^3 + L^3) = 0$.
-
-Factoring the cubic polynomial in step 31 using the root at $x = L$:
-$$
-\begin{gather}
-8x^3 - 9L x^2 + L^3 = (x - L)(8x^2 - L x - L^2) \tag{32}
-\end{gather}
-$$
-Setting the quadratic factor to zero yields the interior stationary point in $(0, L)$:
-$$
-\begin{gather}
-x^* = \frac{L + \sqrt{L^2 - 4(8)(-L^2)}}{16} = \frac{1 + \sqrt{33}}{16} L \approx 0.4215 L \tag{33}
-\end{gather}
-$$
-On $[0, x^*)$, $w'(x) > 0$; on $(x^*, L)$, $w'(x) < 0$. By the first-derivative criterion, the maximum transverse displacement occurs at $x^* \approx 0.4215 L$, shifting towards the less rigid pinned end.
-
-##### 3. Second-Derivative Analysis: Bending Moment and Inflection Stress Inversion
-According to Euler-Bernoulli beam theory, the internal bending moment $M(x)$ satisfies $M(x) = E I w''(x)$. Differentiating step 31 yields:
-$$
-\begin{gather}
-w''(x) = \frac{q_0}{48 E I} \left(24x^2 - 18L x\right) = \frac{q_0 x}{8 E I} \left(4x - 3L\right) \tag{34}
-\end{gather}
-$$
-Inside the open span $(0, L)$, step 34 vanishes at a unique point:
-$$
-\begin{gather}
-x_{\text{infl}} = \frac{3}{4} L = 0.75 L \tag{35}
-\end{gather}
-$$
-Evaluating the second derivative across the partition:
-- For $x \in (0, 0.75 L)$: $4x - 3L < 0$, whence $w''(x) < 0$. The beam is concave (convex upward), experiencing negative bending moment with tension along the upper fibers.
-- For $x \in (0.75 L, L)$: $4x - 3L > 0$, whence $w''(x) > 0$. The beam is convex (convex downward), experiencing positive bending moment with tension along the lower fibers.
-
-The point $x = 0.75 L$ is a genuine point of inflection where the internal bending moment vanishes identically.
-
-### Biochemistry: Sigmoidal Allostery and Cooperativity in Enzyme Kinetics
-In biochemistry and cellular biophysics, the initial catalytic velocity $v(S)$ of an allosteric multimeric enzyme displaying positive cooperativity is modeled by the Hill equation without logarithms:
-$$
-\begin{gather}
-v(S) := \frac{V_{\max} S^2}{K^2 + S^2} \tag{36}
-\end{gather}
-$$
-where $S \in [0, \infty)$ denotes substrate concentration, $V_{\max} > 0$ is the limiting saturated velocity, and $K > 0$ represents the apparent dissociation constant (the half-saturation concentration where $v(K) = \frac{1}{2} V_{\max}$).
-
-##### 1. Domain Limits and Asymptotic Saturation
-Evaluating boundary conditions on $[0, \infty)$:
-- At zero substrate concentration: $v(0) = 0$.
-- As $S \to \infty$:
-  $$
-  \begin{gather}
-  \lim_{S \to \infty} v(S) = \lim_{S \to \infty} \frac{V_{\max}}{1 + \frac{K^2}{S^2}} = V_{\max} \tag{37}
-  \end{gather}
-  $$
-  The horizontal line $v = V_{\max}$ is a horizontal asymptote.
-
-##### 2. First-Derivative Analysis: Monotonicity
-Differentiating step 36 via the quotient rule:
-$$
-\begin{gather}
-v'(S) = V_{\max} \frac{2S(K^2 + S^2) - S^2(2S)}{(K^2 + S^2)^2} = \frac{2 V_{\max} K^2 S}{(K^2 + S^2)^2} \tag{38}
-\end{gather}
-$$
-Because $V_{\max}, K > 0$, for all $S > 0$:
-$$
-\begin{gather}
-v'(S) > 0 \tag{39}
-\end{gather}
-$$
-Step 39 proves that catalytic throughput increases strictly monotonically across all substrate levels. At the origin, $v'(0) = 0$, meaning the velocity curve leaves the origin horizontally rather than with a steep hyperbolic slope.
-
-##### 3. Second-Derivative Analysis: The Inflection Threshold of Ultrasensitivity
-Differentiating step 38 yields:
-$$
-\begin{gather}
-v''(S) = 2 V_{\max} K^2 \frac{(K^2 + S^2)^2 - S \cdot 2(K^2 + S^2)(2S)}{(K^2 + S^2)^4} = \frac{2 V_{\max} K^2 (K^2 - 3S^2)}{(K^2 + S^2)^3} \tag{40}
-\end{gather}
-$$
-Setting $v''(S) = 0$ in step 40 produces the critical substrate threshold:
-$$
-\begin{gather}
-K^2 - 3S^2 = 0 \implies S^* = \frac{K}{\sqrt{3}} \tag{41}
-\end{gather}
-$$
-Analyzing the sign partition of $v''(S)$ across $S^*$:
-- For $S \in \left(0, \frac{K}{\sqrt{3}}\right)$: $K^2 - 3S^2 > 0$, so $v''(S) > 0$. The reaction velocity is strictly convex (downward). The catalytic throughput accelerates, displaying an ultrasensitive threshold switch.
-- For $S \in \left(\frac{K}{\sqrt{3}}, \infty\right)$: $K^2 - 3S^2 < 0$, so $v''(S) < 0$. The reaction velocity is strictly concave, decelerating as the active sites become saturated.
-
-The point $S^* = K/\sqrt{3}$ is an inflection point representing the concentration of maximum marginal sensitivity, where $v'(S)$ attains its global maximum:
-$$
-\begin{gather}
-v'\left(\frac{K}{\sqrt{3}}\right) = \frac{2 V_{\max} K^2 \left(\frac{K}{\sqrt{3}}\right)}{\left(K^2 + \frac{K^2}{3}\right)^2} = \frac{\frac{2}{\sqrt{3}} V_{\max} K^3}{\frac{16}{9} K^4} = \frac{3\sqrt{3}}{8} \frac{V_{\max}}{K} \approx 0.6495 \frac{V_{\max}}{K} \tag{42}
-\end{gather}
-$$
-
-### Aerodynamics: Pressure Coefficient Distribution Across an Aerodynamic Venturi
-In fluid dynamics and aerodynamic duct design, the non-dimensional surface pressure coefficient $C_p(x)$ along the symmetric throat of a planar contraction channel is governed by the rational flow-acceleration model:
-$$
-\begin{gather}
-C_p(x) := 1 - \left(\frac{x^2 - a^2}{x^2 + a^2}\right)^2 \tag{43}
-\end{gather}
-$$
-where $a > 0$ defines the geometric throat half-width and $x \in \mathbb{R}$ is the longitudinal channel coordinate.
-
-##### 1. Symmetry and Asymptotic Recovery
-Inspecting algebraic symmetries:
-- Even Symmetry: $C_p(-x) = C_p(x)$. The pressure distribution is symmetric about the throat plane $x = 0$.
-- Asymptotic Far-Field: As $x \to \pm\infty$:
-  $$
-  \begin{gather}
-  \lim_{x \to \pm\infty} \frac{x^2 - a^2}{x^2 + a^2} = 1 \implies \lim_{x \to \pm\infty} C_p(x) = 1 - 1^2 = 0 \tag{44}
-  \end{gather}
-  $$
-  The horizontal line $C_p = 0$ is a horizontal asymptote.
-
-##### 2. First-Derivative Analysis: Suction Peaks and Stagnation Points
-Let $u(x) := \frac{x^2 - a^2}{x^2 + a^2} = 1 - \frac{2a^2}{x^2 + a^2}$. Then $C_p(x) = 1 - u(x)^2$. Differentiating yields:
-$$
-\begin{gather}
-u'(x) = \frac{4a^2 x}{(x^2 + a^2)^2} \tag{45}
-\end{gather}
-$$
-whence:
-$$
-\begin{gather}
-C_p'(x) = -2 u(x) u'(x) = -2 \left(\frac{x^2 - a^2}{x^2 + a^2}\right) \left(\frac{4a^2 x}{(x^2 + a^2)^2}\right) = -\frac{8a^2 x (x - a)(x + a)}{(x^2 + a^2)^3} \tag{46}
-\end{gather}
-$$
-The stationary points occur where $C_p'(x) = 0$, identifying three critical locations: $x = -a$, $x = 0$, and $x = a$.
-
-Evaluating the sign of $C_p'(x)$ across these intervals:
-- On $(-\infty, -a)$: $x < 0, x - a < 0, x + a < 0$, so $C_p'(x) > 0$. $C_p$ increases strictly from $0$ to $C_p(-a) = 1$.
-- On $(-a, 0)$: $x < 0, x - a < 0, x + a > 0$, so $C_p'(x) < 0$. $C_p$ decreases strictly from $1$ to $C_p(0) = 0$.
-- On $(0, a)$: $x > 0, x - a < 0, x + a > 0$, so $C_p'(x) > 0$. $C_p$ increases strictly from $0$ to $C_p(a) = 1$.
-- On $(a, \infty)$: All factors are positive, so $C_p'(x) < 0$. $C_p$ decreases strictly from $1$ towards $0$.
-
-By the first-derivative criterion:
-- $x = \pm a$ are strict global maxima with value $C_p(\pm a) = 1$ (complete stagnation recovery).
-- $x = 0$ is a strict local minimum with value $C_p(0) = 0$ (maximum throat dynamic suction).
-
-### Relativistic Kinematics: Longitudinal Acceleration and Inertial Singularities
-In relativistic mechanics, an elementary particle of rest mass $m_0 > 0$ subjected to a constant electrostatic force $F_0 > 0$ along a linear accelerator achieves a velocity $v \in (-c, c)$, where $c > 0$ denotes the speed of light. Its longitudinal acceleration $a(v)$ satisfies:
-$$
-\begin{gather}
-a(v) := \frac{F_0}{m_0} \left(1 - \frac{v^2}{c^2}\right)^{3/2} \tag{47}
-\end{gather}
-$$
-The problem requires analyzing how relativistic mass increase suppresses acceleration as the particle approaches the cosmic speed limit.
-
-##### 1. Domain Boundaries and Symmetry
-The physical velocity domain is the open interval $(-c, c)$.
-- Even Symmetry: $a(-v) = a(v)$. Acceleration is symmetric with respect to velocity reversals.
-- Boundary Asymptotics: As $v \to \pm c^-$:
-  $$
-  \begin{gather}
-  \lim_{v \to c^-} a(v) = 0, \quad \lim_{v \to -c^+} a(v) = 0 \tag{48}
-  \end{gather}
-  $$
-
-##### 2. First-Derivative Analysis: Maximum Rest Acceleration
-Differentiating step 47 with respect to velocity $v$:
-$$
-\begin{gather}
-a'(v) = \frac{F_0}{m_0} \cdot \frac{3}{2} \left(1 - \frac{v^2}{c^2}\right)^{1/2} \left(-\frac{2v}{c^2}\right) = -\frac{3 F_0}{m_0 c^2} v \sqrt{1 - \frac{v^2}{c^2}} \tag{49}
-\end{gather}
-$$
-Setting $a'(v) = 0$ yields a unique stationary point inside $(-c, c)$:
-$$
-\begin{gather}
-v = 0 \tag{50}
-\end{gather}
-$$
-For $v \in (-c, 0)$, $a'(v) > 0$, so acceleration is strictly increasing. For $v \in (0, c)$, $a'(v) < 0$, so acceleration is strictly decreasing. Consequently, the rest frame $v = 0$ provides the strict global maximum of acceleration:
-$$
-\begin{gather}
-a_{\max} = a(0) = \frac{F_0}{m_0} \tag{51}
-\end{gather}
-$$
-
-##### 3. Second-Derivative Analysis: Inflection Points and Convexity Regimes
-Differentiating step 49 via the product rule:
-$$
-\begin{gather}
-a''(v) = -\frac{3 F_0}{m_0 c^2} \left[\sqrt{1 - \frac{v^2}{c^2}} + v \cdot \frac{-\frac{v}{c^2}}{\sqrt{1 - \frac{v^2}{c^2}}}\right] = -\frac{3 F_0}{m_0 c^2 \sqrt{1 - \frac{v^2}{c^2}}} \left(1 - \frac{2v^2}{c^2}\right) \tag{52}
-\end{gather}
-$$
-Setting $a''(v) = 0$ in step 52 produces the relativistic inflection velocities:
-$$
-\begin{gather}
-1 - \frac{2v^2}{c^2} = 0 \implies v_{\text{infl}} = \pm \frac{c}{\sqrt{2}} \tag{53}
-\end{gather}
-$$
-Analyzing the sign of $a''(v)$:
-- For $v \in \left(-\frac{c}{\sqrt{2}}, \frac{c}{\sqrt{2}}\right)$: $1 - \frac{2v^2}{c^2} > 0$, whence $a''(v) < 0$. The acceleration profile is strictly concave (convex upward), curving downwards from its maximum peak at $v = 0$.
-- For $v \in \left(-c, -\frac{c}{\sqrt{2}}\right) \cup \left(\frac{c}{\sqrt{2}}, c\right)$: $1 - \frac{2v^2}{c^2} < 0$, whence $a''(v) > 0$. The acceleration curve is strictly convex (downward), flattening asymptotically as it approaches zero at the boundary $v \to \pm c$.
-
-The velocities $v = \pm c/\sqrt{2}$ mark inflection points where the relativistic deceleration rate achieves its steepest magnitude.
+>[!example]- Example: Longitudinal Acceleration and Inertial Singularities (Relativistic Kinematics)
+>In relativistic mechanics, an elementary particle of rest mass $m_0 > 0$ subjected to a constant electrostatic force $F_0 > 0$ along a linear accelerator achieves a velocity $v \in (-c, c)$, where $c > 0$ denotes the speed of light. Its longitudinal acceleration $a(v)$ satisfies:
+>$$
+>\begin{gather}
+>a(v) := \frac{F_0}{m_0} \left(1 - \frac{v^2}{c^2}\right)^{3/2} \tag{47}
+>\end{gather}
+>$$
+>The problem requires analyzing how relativistic mass increase suppresses acceleration as the particle approaches the cosmic speed limit.
+>
+>##### 1. Domain Boundaries and Symmetry
+>The physical velocity domain is the open interval $(-c, c)$.
+>- Even Symmetry: $a(-v) = a(v)$. Acceleration is symmetric with respect to velocity reversals.
+>- Boundary Asymptotics: As $v \to \pm c^-$:
+>  $$
+>  \begin{gather}
+>  \lim_{v \to c^-} a(v) = 0, \quad \lim_{v \to -c^+} a(v) = 0 \tag{48}
+>  \end{gather}
+>  $$
+>
+>##### 2. First-Derivative Analysis: Maximum Rest Acceleration
+>Differentiating step 47 with respect to velocity $v$:
+>$$
+>\begin{gather}
+>a'(v) = \frac{F_0}{m_0} \cdot \frac{3}{2} \left(1 - \frac{v^2}{c^2}\right)^{1/2} \left(-\frac{2v}{c^2}\right) = -\frac{3 F_0}{m_0 c^2} v \sqrt{1 - \frac{v^2}{c^2}} \tag{49}
+>\end{gather}
+>$$
+>Setting $a'(v) = 0$ yields a unique stationary point inside $(-c, c)$:
+>$$
+>\begin{gather}
+>v = 0 \tag{50}
+>\end{gather}
+>$$
+>For $v \in (-c, 0)$, $a'(v) > 0$, so acceleration is strictly increasing. For $v \in (0, c)$, $a'(v) < 0$, so acceleration is strictly decreasing. Consequently, the rest frame $v = 0$ provides the strict global maximum of acceleration:
+>$$
+>\begin{gather}
+>a_{\max} = a(0) = \frac{F_0}{m_0} \tag{51}
+>\end{gather}
+>$$
+>
+>##### 3. Second-Derivative Analysis: Inflection Points and Convexity Regimes
+>Differentiating step 49 via the product rule:
+>$$
+>\begin{gather}
+>a''(v) = -\frac{3 F_0}{m_0 c^2} \left[\sqrt{1 - \frac{v^2}{c^2}} + v \cdot \frac{-\frac{v}{c^2}}{\sqrt{1 - \frac{v^2}{c^2}}}\right] = -\frac{3 F_0}{m_0 c^2 \sqrt{1 - \frac{v^2}{c^2}}} \left(1 - \frac{2v^2}{c^2}\right) \tag{52}
+>\end{gather}
+>$$
+>Setting $a''(v) = 0$ in step 52 produces the relativistic inflection velocities:
+>$$
+>\begin{gather}
+>1 - \frac{2v^2}{c^2} = 0 \implies v_{\text{infl}} = \pm \frac{c}{\sqrt{2}} \tag{53}
+>\end{gather}
+>$$
+>Analyzing the sign of $a''(v)$:
+>- For $v \in \left(-\frac{c}{\sqrt{2}}, \frac{c}{\sqrt{2}}\right)$: $1 - \frac{2v^2}{c^2} > 0$, whence $a''(v) < 0$. The acceleration profile is strictly concave (convex upward), curving downwards from its maximum peak at $v = 0$.
+>- For $v \in \left(-c, -\frac{c}{\sqrt{2}}\right) \cup \left(\frac{c}{\sqrt{2}}, c\right)$: $1 - \frac{2v^2}{c^2} < 0$, whence $a''(v) > 0$. The acceleration curve is strictly convex (downward), flattening asymptotically as it approaches zero at the boundary $v \to \pm c$.
+>
+>The velocities $v = \pm c/\sqrt{2}$ mark inflection points where the relativistic deceleration rate achieves its steepest magnitude.

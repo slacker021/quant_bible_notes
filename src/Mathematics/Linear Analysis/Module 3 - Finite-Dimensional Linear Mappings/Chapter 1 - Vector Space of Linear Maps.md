@@ -365,258 +365,262 @@ $$
 ---
 # Applied Examples
 
-### Classical Mechanics: Linearized Phase-Space Evolution of a Coupled Two-Mass Harmonic Oscillator
+>[!example]- Example: Linearized Phase-Space Evolution of a Coupled Two-Mass Harmonic Oscillator (Classical Mechanics)
+>
+>**Premise:**
+>Two equal unit masses oscillating along a frictionless linear track are coupled by identical wall springs and an interconnecting spring. Near static equilibrium, the instantaneous phase-space state of the system is $v = (q_1, q_2, p_1, p_2) \in \mathbb{R}^4$, where $q_1, q_2$ denote mass displacements and $p_1, p_2$ denote linear momenta. Rather than describing the infinitesimal time-evolution generator $T \in \mathcal{L}(\mathbb{R}^4)$ directly in standard coordinates, physical normal-mode measurements prescribe $T$ on four symmetric and antisymmetric modal vectors:
+>$$
+>\begin{align}
+>v_1 &:= (1, 1, 0, 0) \mapsto w_1 := (0, 0, -2, -2), \qquad & v_2 &:= (1, -1, 0, 0) \mapsto w_2 := (0, 0, -6, 6), \\[2mm]
+>v_3 &:= (0, 0, 1, 1) \mapsto w_3 := (1, 1, 0, 0), \qquad & v_4 &:= (0, 0, 1, -1) \mapsto w_4 := (1, -1, 0, 0). \tag{3}
+>\end{align}
+>$$
+>
+>**Problem Statement:**
+>1. Prove that $v_1, v_2, v_3, v_4$ in step 3 is a basis of $\mathbb{R}^4$, and invoke *Lemma: The Linear Map Lemma* to deduce that the prescription in step 3 uniquely defines a linear operator $T \in \mathcal{L}(\mathbb{R}^4)$.
+>2. Derive the canonical coordinate formula for $T(q_1, q_2, p_1, p_2)$ guaranteed by *Proposition: Canonical Coordinate Representation of Linear Maps from $\mathbb{F}^n$ to $\mathbb{F}^m$*, and compute $T(3, -1, 2, 0)$.
+>3. Compute the action of the second-order acceleration operator $T^2 := TT \in \mathcal{L}(\mathbb{R}^4)$ on the displacement modes $v_1$ and $v_2$.
+>
+>**Solution:**
+>
+>**Step 1: Basis Verification and Existence-Uniqueness of $T$:**
+>Let $c_1, c_2, c_3, c_4 \in \mathbb{R}$ satisfy $c_1 v_1 + c_2 v_2 + c_3 v_3 + c_4 v_4 = (0, 0, 0, 0)$. Writing out the four coordinates yields:
+>$$
+>\begin{gather}
+>(c_1 + c_2,\; c_1 - c_2,\; c_3 + c_4,\; c_3 - c_4) = (0, 0, 0, 0) \tag{4}
+>\end{gather}
+>$$
+>Adding and subtracting the first two equations in step 4 forces $2c_1 = 0$ and $2c_2 = 0$, so $c_1 = c_2 = 0$; adding and subtracting the last two equations forces $c_3 = c_4 = 0$. Hence $v_1, v_2, v_3, v_4$ is linearly independent in $\mathbb{R}^4$. Because $\dim \mathbb{R}^4 = 4$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $v_1, v_2, v_3, v_4$ is a basis of $\mathbb{R}^4$. By *Lemma: The Linear Map Lemma*, there exists a unique linear operator $T \in \mathcal{L}(\mathbb{R}^4)$ satisfying $Tv_k = w_k$ for $k \in \{1, 2, 3, 4\}$.
+>
+>**Step 2: Canonical Coordinate Representation of $T$:**
+>Equating an arbitrary state $(q_1, q_2, p_1, p_2) \in \mathbb{R}^4$ to $c_1 v_1 + c_2 v_2 + c_3 v_3 + c_4 v_4$ in step 4 gives:
+>$$
+>\begin{gather}
+>c_1 = \frac{q_1 + q_2}{2}, \qquad c_2 = \frac{q_1 - q_2}{2}, \qquad c_3 = \frac{p_1 + p_2}{2}, \qquad c_4 = \frac{p_1 - p_2}{2} \tag{5}
+>\end{gather}
+>$$
+>Applying *Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* to step 5 and substituting $w_1, w_2, w_3, w_4$ from step 3 gives:
+>$$
+>\begin{align}
+>T(q_1, q_2, p_1, p_2) &= \frac{q_1 + q_2}{2}(0, 0, -2, -2) + \frac{q_1 - q_2}{2}(0, 0, -6, 6) + \frac{p_1 + p_2}{2}(1, 1, 0, 0) + \frac{p_1 - p_2}{2}(1, -1, 0, 0) \\[2mm]
+>&= \big(p_1,\; p_2,\; -4q_1 + 2q_2,\; 2q_1 - 4q_2\big) \tag{6}
+>\end{align}
+>$$
+>Step 6 exhibits the canonical coordinate representation of $T$ with scalar coefficients $A_{1,3} = A_{2,4} = 1$, $A_{3,1} = A_{4,2} = -4$, $A_{3,2} = A_{4,1} = 2$, and all remaining $A_{j,k} = 0$. Evaluating step 6 at $(3, -1, 2, 0)$ yields $T(3, -1, 2, 0) = (2, 0, -14, 10)$.
+>
+>**Step 3: Action of the Composite Operator $T^2$ on Displacement Modes:**
+>By *Definition: Product (Composition) of Linear Maps* and step 3:
+>$$
+>\begin{align}
+>T^2 v_1 &= T(Tv_1) = T(0, 0, -2, -2) = T(-2v_3) = -2Tv_3 = -2(1, 1, 0, 0) = -2v_1 \\[2mm]
+>T^2 v_2 &= T(Tv_2) = T(0, 0, -6, 6) = T(-6v_4) = -6Tv_4 = -6(1, -1, 0, 0) = -6v_2 \tag{7}
+>\end{align}
+>$$
+>Step 7 confirms that the in-phase displacement mode $v_1$ experiences a restoring acceleration factor of $-2$ (stretching only the two wall springs), whereas the out-of-phase displacement mode $v_2$ experiences a stiffer restoring acceleration factor of $-6$ (stretching both the wall springs and the central coupling spring).
+>
+>---
 
-##### Premise
-Two equal unit masses oscillating along a frictionless linear track are coupled by identical wall springs and an interconnecting spring. Near static equilibrium, the instantaneous phase-space state of the system is $v = (q_1, q_2, p_1, p_2) \in \mathbb{R}^4$, where $q_1, q_2$ denote mass displacements and $p_1, p_2$ denote linear momenta. Rather than describing the infinitesimal time-evolution generator $T \in \mathcal{L}(\mathbb{R}^4)$ directly in standard coordinates, physical normal-mode measurements prescribe $T$ on four symmetric and antisymmetric modal vectors:
-$$
-\begin{align}
-v_1 &:= (1, 1, 0, 0) \mapsto w_1 := (0, 0, -2, -2), \qquad & v_2 &:= (1, -1, 0, 0) \mapsto w_2 := (0, 0, -6, 6), \\[2mm]
-v_3 &:= (0, 0, 1, 1) \mapsto w_3 := (1, 1, 0, 0), \qquad & v_4 &:= (0, 0, 1, -1) \mapsto w_4 := (1, -1, 0, 0). \tag{3}
-\end{align}
-$$
+>[!example]- Example: Noncommutativity of a Differencing Filter and a Time-Varying Gain Window (Electrical Engineering)
+>
+>**Premise:**
+>A digital signal processor operates on finite four-sample voltage buffers $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ using two sequential linear stages: a discrete first-difference filter $D : \mathbb{R}^4 \to \mathbb{R}^4$ and a linearly ramped gain window $W : \mathbb{R}^4 \to \mathbb{R}^4$, defined by:
+>$$
+>\begin{gather}
+>D(x_1, x_2, x_3, x_4) := (x_1,\; x_2 - x_1,\; x_3 - x_2,\; x_4 - x_3), \qquad W(x_1, x_2, x_3, x_4) := (x_1,\; 2x_2,\; 3x_3,\; 4x_4) \tag{8}
+>\end{gather}
+>$$
+>Compare two cascade architectures: $WD$ (differencing before windowing) and $DW$ (windowing before differencing).
+>
+>**Problem Statement:**
+>1. Verify directly from *Definition: Linear Map* that $D, W \in \mathcal{L}(\mathbb{R}^4)$.
+>2. Compute the explicit coordinate formulas for $(WD)(x)$ and $(DW)(x)$, and evaluate the residual operator $(DW - WD) \in \mathcal{L}(\mathbb{R}^4)$ to establish $WD \neq DW$ in accordance with *Proposition: Noncommutativity of $\mathcal{L}(V)$ for $\dim V > 1$*.
+>3. Evaluate both cascades on a constant DC bias buffer $x_{\text{DC}} := (c, c, c, c)$ ($c \neq 0$) and on a unit sample pulse $e_2 := (0, 1, 0, 0)$ to quantify the stage-ordering discrepancy.
+>
+>**Solution:**
+>
+>**Step 1: Verification of Linearity for $D$ and $W$:**
+>For any $x = (x_1, x_2, x_3, x_4), y = (y_1, y_2, y_3, y_4) \in \mathbb{R}^4$ and $\lambda \in \mathbb{R}$, step 8 gives:
+>$$
+>\begin{align}
+>D(x + y) &= (x_1 + y_1,\; (x_2 + y_2) - (x_1 + y_1),\; (x_3 + y_3) - (x_2 + y_2),\; (x_4 + y_4) - (x_3 + y_3)) = Dx + Dy \\[2mm]
+>D(\lambda x) &= (\lambda x_1,\; \lambda(x_2 - x_1),\; \lambda(x_3 - x_2),\; \lambda(x_4 - x_3)) = \lambda(Dx) \tag{9}
+>\end{align}
+>$$
+>Likewise, $W(x + y) = (x_1 + y_1, 2(x_2 + y_2), 3(x_3 + y_3), 4(x_4 + y_4)) = Wx + Wy$ and $W(\lambda x) = (\lambda x_1, 2\lambda x_2, 3\lambda x_3, 4\lambda x_4) = \lambda(Wx)$. Thus $D, W \in \mathcal{L}(\mathbb{R}^4)$.
+>
+>**Step 2: Noncommuting Cascades $WD$ and $DW$:**
+>By *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*, both $WD$ and $DW$ lie in $\mathcal{L}(\mathbb{R}^4)$, and by *Proposition: Vector Space Structure of $\mathcal{L}(V, W)$*, their difference $DW - WD$ also lies in $\mathcal{L}(\mathbb{R}^4)$. Composing step 8 in both orders yields:
+>$$
+>\begin{align}
+>(WD)(x) &= W(x_1,\; x_2 - x_1,\; x_3 - x_2,\; x_4 - x_3) = (x_1,\; 2x_2 - 2x_1,\; 3x_3 - 3x_2,\; 4x_4 - 4x_3) \\[2mm]
+>(DW)(x) &= D(x_1,\; 2x_2,\; 3x_3,\; 4x_4) = (x_1,\; 2x_2 - x_1,\; 3x_3 - 2x_2,\; 4x_4 - 3x_3) \tag{10}
+>\end{align}
+>$$
+>Subtracting the two expressions in step 10 reveals the exact delay-shift discrepancy:
+>$$
+>\begin{gather}
+>(DW - WD)(x) = (DW)(x) - (WD)(x) = (0,\; x_1,\; x_2,\; x_3) \tag{11}
+>\end{gather}
+>$$
+>Because step 11 is nonzero whenever $(x_1, x_2, x_3) \neq (0, 0, 0)$, it follows that $WD \neq DW$.
+>
+>**Step 3: Response on a Constant DC Bias and a Unit Impulse:**
+>Evaluating step 10 and step 11 on $x_{\text{DC}} = (c, c, c, c)$ with $c \neq 0$ yields $(WD)(x_{\text{DC}}) = (c, 0, 0, 0)$ whereas $(DW)(x_{\text{DC}}) = (c, c, c, c)$, with discrepancy $(DW - WD)(x_{\text{DC}}) = (0, c, c, c) \neq 0_{\mathbb{R}^4}$: differencing first rejects the steady DC offset across channels $2, 3, 4$, whereas windowing first turns the flat bias into a ramp whose differences leak a false constant signal $c$ into every downstream channel. On $e_2 = (0, 1, 0, 0)$, $(WD)(e_2) = (0, 2, -3, 0)$ while $(DW)(e_2) = (0, 2, -2, 0)$, leaving a single-sample residual $(DW - WD)(e_2) = (0, 0, 1, 0) = e_3$.
+>
+>---
 
-##### Problem Statement
-1. Prove that $v_1, v_2, v_3, v_4$ in step 3 is a basis of $\mathbb{R}^4$, and invoke *Lemma: The Linear Map Lemma* to deduce that the prescription in step 3 uniquely defines a linear operator $T \in \mathcal{L}(\mathbb{R}^4)$.
-2. Derive the canonical coordinate formula for $T(q_1, q_2, p_1, p_2)$ guaranteed by *Proposition: Canonical Coordinate Representation of Linear Maps from $\mathbb{F}^n$ to $\mathbb{F}^m$*, and compute $T(3, -1, 2, 0)$.
-3. Compute the action of the second-order acceleration operator $T^2 := TT \in \mathcal{L}(\mathbb{R}^4)$ on the displacement modes $v_1$ and $v_2$.
+>[!example]- Example: Stoichiometric Element-Conservation Mapping on Reaction-Extent Space (Chemical Engineering)
+>
+>**Premise:**
+>In a syngas conversion reactor tracking five gas species $(\text{CO}, \text{H}_2, \text{CO}_2, \text{H}_2\text{O}, \text{CH}_4)$ with molar change vector $n = (n_1, n_2, n_3, n_4, n_5) \in \mathbb{R}^5$, three balanced reaction channels (water-gas shift, CO methanation, and $\text{CO}_2$ methanation) alongside a fourth uncompensated boundary feed channel are parameterized by an extent vector $\xi = (\xi_1, \xi_2, \xi_3, \xi_4) \in \mathbb{R}^4$. The species production map $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^5)$ and the atomic inventory map $E \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ into $(\Delta N_{\text{C}}, \Delta N_{\text{H}}, \Delta N_{\text{O}}) \in \mathbb{R}^3$ are defined by:
+>$$
+>\begin{align}
+>S(\xi_1, \xi_2, \xi_3, \xi_4) &:= (-\xi_1 - \xi_2,\; \xi_1 - 3\xi_2 - 4\xi_3,\; \xi_1 - \xi_3 + \xi_4,\; -\xi_1 + \xi_2 + 2\xi_3 + \xi_4,\; \xi_2 + \xi_3) \\[2mm]
+>E(n_1, n_2, n_3, n_4, n_5) &:= (n_1 + n_3 + n_5,\; 2n_2 + 2n_4 + 4n_5,\; n_1 + 2n_3 + n_4) \tag{12}
+>\end{align}
+>$$
+>
+>**Problem Statement:**
+>1. Compute the composite element-balance map $T := ES \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$ in canonical coordinate form, and determine which standard basis channels $e_1, e_2, e_3, e_4 \in \mathbb{R}^4$ conserve all three atomic species ($\text{C}, \text{H}, \text{O}$).
+>2. Let $s_k := Se_k \in \mathbb{R}^5$ for $k \in \{1, 2, 3, 4\}$. Prove that $s_1, s_2, s_4$ is linearly independent in $\mathbb{R}^5$, whereas $s_1, s_2, s_3$ is linearly dependent, and invoke *Proposition: Preimage Preservation of Linear Independence under Linear Maps* to draw an immediate conclusion about $e_1, e_2, e_4$.
+>3. Apply *Proposition: Obstruction to Arbitrary Prescription on Linearly Dependent Lists* to explain why no linear species-to-element law $\tilde{E} \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ can assign arbitrary atomic balances $(w_1, w_2, w_3)$ to $(s_1, s_2, s_3)$ unless $w_1 - w_2 + w_3 = 0_{\mathbb{R}^3}$.
+>
+>**Solution:**
+>
+>**Step 1: Composite Atomic Balance Map $T = ES$:**
+>By *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*, $T := ES$ belongs to $\mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$. Substituting the five coordinates of $S(\xi)$ from step 12 into $E$ yields:
+>$$
+>\begin{align}
+>\Delta N_{\text{C}} &= (-\xi_1 - \xi_2) + (\xi_1 - \xi_3 + \xi_4) + (\xi_2 + \xi_3) = \xi_4 \\[2mm]
+>\Delta N_{\text{H}} &= 2(\xi_1 - 3\xi_2 - 4\xi_3) + 2(-\xi_1 + \xi_2 + 2\xi_3 + \xi_4) + 4(\xi_2 + \xi_3) = 2\xi_4 \\[2mm]
+>\Delta N_{\text{O}} &= (-\xi_1 - \xi_2) + 2(\xi_1 - \xi_3 + \xi_4) + (-\xi_1 + \xi_2 + 2\xi_3 + \xi_4) = 3\xi_4 \tag{13}
+>\end{align}
+>$$
+>Thus $T(\xi_1, \xi_2, \xi_3, \xi_4) = (\xi_4, 2\xi_4, 3\xi_4)$. Evaluating step 13 on the standard basis of $\mathbb{R}^4$ gives $Te_1 = Te_2 = Te_3 = (0, 0, 0)$, verifying exact atomic conservation for the first three reactions, while $Te_4 = (1, 2, 3)$ reflects the open feed of one mole of $\text{CO}_2$ and one mole of $\text{H}_2\text{O}$ per unit extent $\xi_4$.
+>
+>**Step 2: Linear Independence of Reaction Stoichiometries and Preimage Preservation:**
+>Evaluating $S$ in step 12 on the standard basis $e_1, e_2, e_3, e_4 \in \mathbb{R}^4$ produces:
+>$$
+>\begin{align}
+>s_1 &= (-1, 1, 1, -1, 0), \qquad & s_2 &= (-1, -3, 0, 1, 1), \\[2mm]
+>s_3 &= (0, -4, -1, 2, 1), \qquad & s_4 &= (0, 0, 1, 1, 0). \tag{14}
+>\end{align}
+>$$
+>To test $s_1, s_2, s_4$, suppose $c_1 s_1 + c_2 s_2 + c_4 s_4 = (0, 0, 0, 0, 0)$. Reading coordinates $5$, $1$, and $3$ in step 14 sequentially yields $c_2 = 0$, then $-c_1 - c_2 = 0 \implies c_1 = 0$, and finally $c_1 + c_4 = 0 \implies c_4 = 0$. Hence $s_1, s_2, s_4$ is linearly independent in $\mathbb{R}^5$, so *Proposition: Preimage Preservation of Linear Independence under Linear Maps* immediately confirms that $e_1, e_2, e_4$ is linearly independent in $\mathbb{R}^4$. By contrast, subtracting $s_2$ from $s_1$ in step 14 yields $s_1 - s_2 + s_3 = 0_{\mathbb{R}^5}$ (because $\text{CO}_2$ methanation equals $\text{CO}$ methanation minus the water-gas shift), proving that $s_1, s_2, s_3$ is linearly dependent.
+>
+>**Step 3: Obstruction to Arbitrary Balance Prescription:**
+>Because $s_1 - s_2 + s_3 = 0_{\mathbb{R}^5}$ and $\mathbb{R}^3 \neq \{0_{\mathbb{R}^3}\}$, *Proposition: Obstruction to Arbitrary Prescription on Linearly Dependent Lists* guarantees that arbitrary target triples $(w_1, w_2, w_3) \in (\mathbb{R}^3)^3$ cannot be prescribed on $(s_1, s_2, s_3)$. Specifically, for any linear conservation map $\tilde{E} \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ satisfying $\tilde{E}s_k = w_k$, item 3 of *Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* forces:
+>$$
+>\begin{gather}
+>w_1 - w_2 + w_3 = \tilde{E}(s_1 - s_2 + s_3) = \tilde{E}(0_{\mathbb{R}^5}) = (0, 0, 0) \tag{15}
+>\end{gather}
+>$$
+>Consequently, any target assignment violating step 15—such as $(w_1, w_2, w_3) = ((0, 0, 0), (0, 0, 0), (1, 0, 0))$—admits no linear map $\tilde{E} \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ realizing it.
+>
+>---
 
-##### Solution
+>[!example]- Example: Subspace Extension of an Aerodynamic Control-Surface Sensitivity Map (Aerospace Engineering)
+>
+>**Premise:**
+>Linearized aerodynamic control inputs for a fixed-wing aircraft lie in $\mathbb{R}^4$ with coordinates $(\delta_e, \delta_a, \delta_r, \delta_T)$ (elevator, aileron, rudder, and thrust deflections), mapping into body-axis incremental lift and moment responses $(\Delta L, \Delta M, \Delta N) \in \mathbb{R}^3$. Wind-tunnel trim calibration is conducted strictly within the symmetric-flight subspace:
+>$$
+>\begin{gather}
+>U := \big\{(\delta_e, \delta_a, \delta_r, \delta_T) \in \mathbb{R}^4 : \delta_a = 0 \text{ and } \delta_r = 0\big\} \tag{16}
+>\end{gather}
+>$$
+>On $U$, calibrated measurements establish the linear longitudinal sensitivity map $S \in \mathcal{L}(U, \mathbb{R}^3)$ given by:
+>$$
+>\begin{gather}
+>S(\delta_e, 0, 0, \delta_T) := (-4\delta_e + \delta_T,\; -5\delta_e + 2\delta_T,\; 0) \tag{17}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Exhibit a basis $u_1, u_2$ of $U$ in step 16, extend it to a basis of $\mathbb{R}^4$, and apply *Theorem: Extension of Linear Maps from Subspaces in Finite-Dimensional Spaces* (via *Lemma: The Linear Map Lemma*) to construct two distinct linear extensions $T_1, T_2 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$ of $S$ in step 17: $T_1$ with zero lateral-directional response on $e_2, e_3$, and $T_2$ satisfying $T_2 e_2 = (0, 0, -1)$ (aileron adverse yaw) and $T_2 e_3 = (0, 0, 3)$ (rudder yaw authority).
+>2. Show explicitly that the naive piecewise zero-extension $T_{\text{naive}} : \mathbb{R}^4 \to \mathbb{R}^3$ defined by $T_{\text{naive}}(v) := Sv$ for $v \in U$ and $T_{\text{naive}}(v) := (0, 0, 0)$ for $v \notin U$ fails to be a linear map.
+>3. Compute the discrepancy operator $T_2 - T_1 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$ and verify that it vanishes identically on $U$.
+>
+>**Solution:**
+>
+>**Step 1: Basis of $U$, Extension to $\mathbb{R}^4$, and Construction of $T_1$ and $T_2$:**
+>Every vector in $U$ in step 16 has the form $(\delta_e, 0, 0, \delta_T) = \delta_e e_1 + \delta_T e_4$, where $e_1 = (1, 0, 0, 0)$ and $e_4 = (0, 0, 0, 1)$ are linearly independent because $a_1 e_1 + a_4 e_4 = (a_1, 0, 0, a_4) = (0, 0, 0, 0)$ forces $a_1 = a_4 = 0$. Hence $u_1 := e_1, u_2 := e_4$ is a basis of $U$. Adjoining $u_3 := e_2 = (0, 1, 0, 0)$ and $u_4 := e_3 = (0, 0, 1, 0)$ yields the permuted standard basis $u_1, u_2, u_3, u_4$ of $\mathbb{R}^4$. From step 17, $Su_1 = (-4, -5, 0)$ and $Su_2 = (1, 2, 0)$. Applying *Lemma: The Linear Map Lemma* to construct two extensions in *Theorem: Extension of Linear Maps from Subspaces in Finite-Dimensional Spaces*:
+>- Defining $T_1 u_1 := (-4, -5, 0)$, $T_1 u_2 := (1, 2, 0)$, $T_1 u_3 := (0, 0, 0)$, and $T_1 u_4 := (0, 0, 0)$ produces:
+>$$
+>\begin{gather}
+>T_1(\delta_e, \delta_a, \delta_r, \delta_T) = \delta_e(-4, -5, 0) + \delta_T(1, 2, 0) = (-4\delta_e + \delta_T,\; -5\delta_e + 2\delta_T,\; 0) \tag{18}
+>\end{gather}
+>$$
+>- Defining $T_2 u_1 := (-4, -5, 0)$, $T_2 u_2 := (1, 2, 0)$, $T_2 u_3 := (0, 0, -1)$, and $T_2 u_4 := (0, 0, 3)$ produces:
+>$$
+>\begin{gather}
+>T_2(\delta_e, \delta_a, \delta_r, \delta_T) = (-4\delta_e + \delta_T,\; -5\delta_e + 2\delta_T,\; -\delta_a + 3\delta_r) \tag{19}
+>\end{gather}
+>$$
+>Setting $\delta_a = \delta_r = 0$ in both step 18 and step 19 recovers step 17 identically, confirming that both $T_1$ and $T_2$ extend $S$.
+>
+>**Step 2: Breakdown of the Naive Piecewise Zero-Extension:**
+>Test $T_{\text{naive}}$ on $u_1 = (1, 0, 0, 0) \in U$ and $u_3 = (0, 1, 0, 0) \notin U$. Because $u_1 + u_3 = (1, 1, 0, 0)$ has second coordinate $1 \neq 0$, $u_1 + u_3 \notin U$, so:
+>$$
+>\begin{gather}
+>T_{\text{naive}}(u_1 + u_3) = (0, 0, 0) \neq (-4, -5, 0) = (-4, -5, 0) + (0, 0, 0) = T_{\text{naive}}(u_1) + T_{\text{naive}}(u_3) \tag{20}
+>\end{gather}
+>$$
+>Step 20 violates additivity, proving $T_{\text{naive}} \notin \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$.
+>
+>**Step 3: Discrepancy Operator $T_2 - T_1$:**
+>By *Proposition: Vector Space Structure of $\mathcal{L}(V, W)$*, $T_2 - T_1 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$. Subtracting step 18 from step 19 gives:
+>$$
+>\begin{gather}
+>(T_2 - T_1)(\delta_e, \delta_a, \delta_r, \delta_T) = (0,\; 0,\; -\delta_a + 3\delta_r) \tag{21}
+>\end{gather}
+>$$
+>For every $u = (\delta_e, 0, 0, \delta_T) \in U$, step 21 evaluates to $(0, 0, 0)$, demonstrating how any two extensions of $S$ agree on $U$ while diverging on the off-trim lateral-directional modes $\delta_a$ and $\delta_r$.
+>
+>---
 
-**Step 1: Basis Verification and Existence-Uniqueness of $T$:**
-Let $c_1, c_2, c_3, c_4 \in \mathbb{R}$ satisfy $c_1 v_1 + c_2 v_2 + c_3 v_3 + c_4 v_4 = (0, 0, 0, 0)$. Writing out the four coordinates yields:
-$$
-\begin{gather}
-(c_1 + c_2,\; c_1 - c_2,\; c_3 + c_4,\; c_3 - c_4) = (0, 0, 0, 0) \tag{4}
-\end{gather}
-$$
-Adding and subtracting the first two equations in step 4 forces $2c_1 = 0$ and $2c_2 = 0$, so $c_1 = c_2 = 0$; adding and subtracting the last two equations forces $c_3 = c_4 = 0$. Hence $v_1, v_2, v_3, v_4$ is linearly independent in $\mathbb{R}^4$. Because $\dim \mathbb{R}^4 = 4$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $v_1, v_2, v_3, v_4$ is a basis of $\mathbb{R}^4$. By *Lemma: The Linear Map Lemma*, there exists a unique linear operator $T \in \mathcal{L}(\mathbb{R}^4)$ satisfying $Tv_k = w_k$ for $k \in \{1, 2, 3, 4\}$.
-
-**Step 2: Canonical Coordinate Representation of $T$:**
-Equating an arbitrary state $(q_1, q_2, p_1, p_2) \in \mathbb{R}^4$ to $c_1 v_1 + c_2 v_2 + c_3 v_3 + c_4 v_4$ in step 4 gives:
-$$
-\begin{gather}
-c_1 = \frac{q_1 + q_2}{2}, \qquad c_2 = \frac{q_1 - q_2}{2}, \qquad c_3 = \frac{p_1 + p_2}{2}, \qquad c_4 = \frac{p_1 - p_2}{2} \tag{5}
-\end{gather}
-$$
-Applying *Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* to step 5 and substituting $w_1, w_2, w_3, w_4$ from step 3 gives:
-$$
-\begin{align}
-T(q_1, q_2, p_1, p_2) &= \frac{q_1 + q_2}{2}(0, 0, -2, -2) + \frac{q_1 - q_2}{2}(0, 0, -6, 6) + \frac{p_1 + p_2}{2}(1, 1, 0, 0) + \frac{p_1 - p_2}{2}(1, -1, 0, 0) \\[2mm]
-&= \big(p_1,\; p_2,\; -4q_1 + 2q_2,\; 2q_1 - 4q_2\big) \tag{6}
-\end{align}
-$$
-Step 6 exhibits the canonical coordinate representation of $T$ with scalar coefficients $A_{1,3} = A_{2,4} = 1$, $A_{3,1} = A_{4,2} = -4$, $A_{3,2} = A_{4,1} = 2$, and all remaining $A_{j,k} = 0$. Evaluating step 6 at $(3, -1, 2, 0)$ yields $T(3, -1, 2, 0) = (2, 0, -14, 10)$.
-
-**Step 3: Action of the Composite Operator $T^2$ on Displacement Modes:**
-By *Definition: Product (Composition) of Linear Maps* and step 3:
-$$
-\begin{align}
-T^2 v_1 &= T(Tv_1) = T(0, 0, -2, -2) = T(-2v_3) = -2Tv_3 = -2(1, 1, 0, 0) = -2v_1 \\[2mm]
-T^2 v_2 &= T(Tv_2) = T(0, 0, -6, 6) = T(-6v_4) = -6Tv_4 = -6(1, -1, 0, 0) = -6v_2 \tag{7}
-\end{align}
-$$
-Step 7 confirms that the in-phase displacement mode $v_1$ experiences a restoring acceleration factor of $-2$ (stretching only the two wall springs), whereas the out-of-phase displacement mode $v_2$ experiences a stiffer restoring acceleration factor of $-6$ (stretching both the wall springs and the central coupling spring).
-
----
-### Electrical Engineering: Noncommutativity of a Differencing Filter and a Time-Varying Gain Window
-
-##### Premise
-A digital signal processor operates on finite four-sample voltage buffers $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ using two sequential linear stages: a discrete first-difference filter $D : \mathbb{R}^4 \to \mathbb{R}^4$ and a linearly ramped gain window $W : \mathbb{R}^4 \to \mathbb{R}^4$, defined by:
-$$
-\begin{gather}
-D(x_1, x_2, x_3, x_4) := (x_1,\; x_2 - x_1,\; x_3 - x_2,\; x_4 - x_3), \qquad W(x_1, x_2, x_3, x_4) := (x_1,\; 2x_2,\; 3x_3,\; 4x_4) \tag{8}
-\end{gather}
-$$
-Compare two cascade architectures: $WD$ (differencing before windowing) and $DW$ (windowing before differencing).
-
-##### Problem Statement
-1. Verify directly from *Definition: Linear Map* that $D, W \in \mathcal{L}(\mathbb{R}^4)$.
-2. Compute the explicit coordinate formulas for $(WD)(x)$ and $(DW)(x)$, and evaluate the residual operator $(DW - WD) \in \mathcal{L}(\mathbb{R}^4)$ to establish $WD \neq DW$ in accordance with *Proposition: Noncommutativity of $\mathcal{L}(V)$ for $\dim V > 1$*.
-3. Evaluate both cascades on a constant DC bias buffer $x_{\text{DC}} := (c, c, c, c)$ ($c \neq 0$) and on a unit sample pulse $e_2 := (0, 1, 0, 0)$ to quantify the stage-ordering discrepancy.
-
-##### Solution
-
-**Step 1: Verification of Linearity for $D$ and $W$:**
-For any $x = (x_1, x_2, x_3, x_4), y = (y_1, y_2, y_3, y_4) \in \mathbb{R}^4$ and $\lambda \in \mathbb{R}$, step 8 gives:
-$$
-\begin{align}
-D(x + y) &= (x_1 + y_1,\; (x_2 + y_2) - (x_1 + y_1),\; (x_3 + y_3) - (x_2 + y_2),\; (x_4 + y_4) - (x_3 + y_3)) = Dx + Dy \\[2mm]
-D(\lambda x) &= (\lambda x_1,\; \lambda(x_2 - x_1),\; \lambda(x_3 - x_2),\; \lambda(x_4 - x_3)) = \lambda(Dx) \tag{9}
-\end{align}
-$$
-Likewise, $W(x + y) = (x_1 + y_1, 2(x_2 + y_2), 3(x_3 + y_3), 4(x_4 + y_4)) = Wx + Wy$ and $W(\lambda x) = (\lambda x_1, 2\lambda x_2, 3\lambda x_3, 4\lambda x_4) = \lambda(Wx)$. Thus $D, W \in \mathcal{L}(\mathbb{R}^4)$.
-
-**Step 2: Noncommuting Cascades $WD$ and $DW$:**
-By *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*, both $WD$ and $DW$ lie in $\mathcal{L}(\mathbb{R}^4)$, and by *Proposition: Vector Space Structure of $\mathcal{L}(V, W)$*, their difference $DW - WD$ also lies in $\mathcal{L}(\mathbb{R}^4)$. Composing step 8 in both orders yields:
-$$
-\begin{align}
-(WD)(x) &= W(x_1,\; x_2 - x_1,\; x_3 - x_2,\; x_4 - x_3) = (x_1,\; 2x_2 - 2x_1,\; 3x_3 - 3x_2,\; 4x_4 - 4x_3) \\[2mm]
-(DW)(x) &= D(x_1,\; 2x_2,\; 3x_3,\; 4x_4) = (x_1,\; 2x_2 - x_1,\; 3x_3 - 2x_2,\; 4x_4 - 3x_3) \tag{10}
-\end{align}
-$$
-Subtracting the two expressions in step 10 reveals the exact delay-shift discrepancy:
-$$
-\begin{gather}
-(DW - WD)(x) = (DW)(x) - (WD)(x) = (0,\; x_1,\; x_2,\; x_3) \tag{11}
-\end{gather}
-$$
-Because step 11 is nonzero whenever $(x_1, x_2, x_3) \neq (0, 0, 0)$, it follows that $WD \neq DW$.
-
-**Step 3: Response on a Constant DC Bias and a Unit Impulse:**
-Evaluating step 10 and step 11 on $x_{\text{DC}} = (c, c, c, c)$ with $c \neq 0$ yields $(WD)(x_{\text{DC}}) = (c, 0, 0, 0)$ whereas $(DW)(x_{\text{DC}}) = (c, c, c, c)$, with discrepancy $(DW - WD)(x_{\text{DC}}) = (0, c, c, c) \neq 0_{\mathbb{R}^4}$: differencing first rejects the steady DC offset across channels $2, 3, 4$, whereas windowing first turns the flat bias into a ramp whose differences leak a false constant signal $c$ into every downstream channel. On $e_2 = (0, 1, 0, 0)$, $(WD)(e_2) = (0, 2, -3, 0)$ while $(DW)(e_2) = (0, 2, -2, 0)$, leaving a single-sample residual $(DW - WD)(e_2) = (0, 0, 1, 0) = e_3$.
-
----
-### Chemical Engineering: Stoichiometric Element-Conservation Mapping on Reaction-Extent Space
-
-##### Premise
-In a syngas conversion reactor tracking five gas species $(\text{CO}, \text{H}_2, \text{CO}_2, \text{H}_2\text{O}, \text{CH}_4)$ with molar change vector $n = (n_1, n_2, n_3, n_4, n_5) \in \mathbb{R}^5$, three balanced reaction channels (water-gas shift, CO methanation, and $\text{CO}_2$ methanation) alongside a fourth uncompensated boundary feed channel are parameterized by an extent vector $\xi = (\xi_1, \xi_2, \xi_3, \xi_4) \in \mathbb{R}^4$. The species production map $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^5)$ and the atomic inventory map $E \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ into $(\Delta N_{\text{C}}, \Delta N_{\text{H}}, \Delta N_{\text{O}}) \in \mathbb{R}^3$ are defined by:
-$$
-\begin{align}
-S(\xi_1, \xi_2, \xi_3, \xi_4) &:= (-\xi_1 - \xi_2,\; \xi_1 - 3\xi_2 - 4\xi_3,\; \xi_1 - \xi_3 + \xi_4,\; -\xi_1 + \xi_2 + 2\xi_3 + \xi_4,\; \xi_2 + \xi_3) \\[2mm]
-E(n_1, n_2, n_3, n_4, n_5) &:= (n_1 + n_3 + n_5,\; 2n_2 + 2n_4 + 4n_5,\; n_1 + 2n_3 + n_4) \tag{12}
-\end{align}
-$$
-
-##### Problem Statement
-1. Compute the composite element-balance map $T := ES \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$ in canonical coordinate form, and determine which standard basis channels $e_1, e_2, e_3, e_4 \in \mathbb{R}^4$ conserve all three atomic species ($\text{C}, \text{H}, \text{O}$).
-2. Let $s_k := Se_k \in \mathbb{R}^5$ for $k \in \{1, 2, 3, 4\}$. Prove that $s_1, s_2, s_4$ is linearly independent in $\mathbb{R}^5$, whereas $s_1, s_2, s_3$ is linearly dependent, and invoke *Proposition: Preimage Preservation of Linear Independence under Linear Maps* to draw an immediate conclusion about $e_1, e_2, e_4$.
-3. Apply *Proposition: Obstruction to Arbitrary Prescription on Linearly Dependent Lists* to explain why no linear species-to-element law $\tilde{E} \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ can assign arbitrary atomic balances $(w_1, w_2, w_3)$ to $(s_1, s_2, s_3)$ unless $w_1 - w_2 + w_3 = 0_{\mathbb{R}^3}$.
-
-##### Solution
-
-**Step 1: Composite Atomic Balance Map $T = ES$:**
-By *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*, $T := ES$ belongs to $\mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$. Substituting the five coordinates of $S(\xi)$ from step 12 into $E$ yields:
-$$
-\begin{align}
-\Delta N_{\text{C}} &= (-\xi_1 - \xi_2) + (\xi_1 - \xi_3 + \xi_4) + (\xi_2 + \xi_3) = \xi_4 \\[2mm]
-\Delta N_{\text{H}} &= 2(\xi_1 - 3\xi_2 - 4\xi_3) + 2(-\xi_1 + \xi_2 + 2\xi_3 + \xi_4) + 4(\xi_2 + \xi_3) = 2\xi_4 \\[2mm]
-\Delta N_{\text{O}} &= (-\xi_1 - \xi_2) + 2(\xi_1 - \xi_3 + \xi_4) + (-\xi_1 + \xi_2 + 2\xi_3 + \xi_4) = 3\xi_4 \tag{13}
-\end{align}
-$$
-Thus $T(\xi_1, \xi_2, \xi_3, \xi_4) = (\xi_4, 2\xi_4, 3\xi_4)$. Evaluating step 13 on the standard basis of $\mathbb{R}^4$ gives $Te_1 = Te_2 = Te_3 = (0, 0, 0)$, verifying exact atomic conservation for the first three reactions, while $Te_4 = (1, 2, 3)$ reflects the open feed of one mole of $\text{CO}_2$ and one mole of $\text{H}_2\text{O}$ per unit extent $\xi_4$.
-
-**Step 2: Linear Independence of Reaction Stoichiometries and Preimage Preservation:**
-Evaluating $S$ in step 12 on the standard basis $e_1, e_2, e_3, e_4 \in \mathbb{R}^4$ produces:
-$$
-\begin{align}
-s_1 &= (-1, 1, 1, -1, 0), \qquad & s_2 &= (-1, -3, 0, 1, 1), \\[2mm]
-s_3 &= (0, -4, -1, 2, 1), \qquad & s_4 &= (0, 0, 1, 1, 0). \tag{14}
-\end{align}
-$$
-To test $s_1, s_2, s_4$, suppose $c_1 s_1 + c_2 s_2 + c_4 s_4 = (0, 0, 0, 0, 0)$. Reading coordinates $5$, $1$, and $3$ in step 14 sequentially yields $c_2 = 0$, then $-c_1 - c_2 = 0 \implies c_1 = 0$, and finally $c_1 + c_4 = 0 \implies c_4 = 0$. Hence $s_1, s_2, s_4$ is linearly independent in $\mathbb{R}^5$, so *Proposition: Preimage Preservation of Linear Independence under Linear Maps* immediately confirms that $e_1, e_2, e_4$ is linearly independent in $\mathbb{R}^4$. By contrast, subtracting $s_2$ from $s_1$ in step 14 yields $s_1 - s_2 + s_3 = 0_{\mathbb{R}^5}$ (because $\text{CO}_2$ methanation equals $\text{CO}$ methanation minus the water-gas shift), proving that $s_1, s_2, s_3$ is linearly dependent.
-
-**Step 3: Obstruction to Arbitrary Balance Prescription:**
-Because $s_1 - s_2 + s_3 = 0_{\mathbb{R}^5}$ and $\mathbb{R}^3 \neq \{0_{\mathbb{R}^3}\}$, *Proposition: Obstruction to Arbitrary Prescription on Linearly Dependent Lists* guarantees that arbitrary target triples $(w_1, w_2, w_3) \in (\mathbb{R}^3)^3$ cannot be prescribed on $(s_1, s_2, s_3)$. Specifically, for any linear conservation map $\tilde{E} \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ satisfying $\tilde{E}s_k = w_k$, item 3 of *Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* forces:
-$$
-\begin{gather}
-w_1 - w_2 + w_3 = \tilde{E}(s_1 - s_2 + s_3) = \tilde{E}(0_{\mathbb{R}^5}) = (0, 0, 0) \tag{15}
-\end{gather}
-$$
-Consequently, any target assignment violating step 15—such as $(w_1, w_2, w_3) = ((0, 0, 0), (0, 0, 0), (1, 0, 0))$—admits no linear map $\tilde{E} \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ realizing it.
-
----
-### Aerospace Engineering: Subspace Extension of an Aerodynamic Control-Surface Sensitivity Map
-
-##### Premise
-Linearized aerodynamic control inputs for a fixed-wing aircraft lie in $\mathbb{R}^4$ with coordinates $(\delta_e, \delta_a, \delta_r, \delta_T)$ (elevator, aileron, rudder, and thrust deflections), mapping into body-axis incremental lift and moment responses $(\Delta L, \Delta M, \Delta N) \in \mathbb{R}^3$. Wind-tunnel trim calibration is conducted strictly within the symmetric-flight subspace:
-$$
-\begin{gather}
-U := \big\{(\delta_e, \delta_a, \delta_r, \delta_T) \in \mathbb{R}^4 : \delta_a = 0 \text{ and } \delta_r = 0\big\} \tag{16}
-\end{gather}
-$$
-On $U$, calibrated measurements establish the linear longitudinal sensitivity map $S \in \mathcal{L}(U, \mathbb{R}^3)$ given by:
-$$
-\begin{gather}
-S(\delta_e, 0, 0, \delta_T) := (-4\delta_e + \delta_T,\; -5\delta_e + 2\delta_T,\; 0) \tag{17}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Exhibit a basis $u_1, u_2$ of $U$ in step 16, extend it to a basis of $\mathbb{R}^4$, and apply *Theorem: Extension of Linear Maps from Subspaces in Finite-Dimensional Spaces* (via *Lemma: The Linear Map Lemma*) to construct two distinct linear extensions $T_1, T_2 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$ of $S$ in step 17: $T_1$ with zero lateral-directional response on $e_2, e_3$, and $T_2$ satisfying $T_2 e_2 = (0, 0, -1)$ (aileron adverse yaw) and $T_2 e_3 = (0, 0, 3)$ (rudder yaw authority).
-2. Show explicitly that the naive piecewise zero-extension $T_{\text{naive}} : \mathbb{R}^4 \to \mathbb{R}^3$ defined by $T_{\text{naive}}(v) := Sv$ for $v \in U$ and $T_{\text{naive}}(v) := (0, 0, 0)$ for $v \notin U$ fails to be a linear map.
-3. Compute the discrepancy operator $T_2 - T_1 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$ and verify that it vanishes identically on $U$.
-
-##### Solution
-
-**Step 1: Basis of $U$, Extension to $\mathbb{R}^4$, and Construction of $T_1$ and $T_2$:**
-Every vector in $U$ in step 16 has the form $(\delta_e, 0, 0, \delta_T) = \delta_e e_1 + \delta_T e_4$, where $e_1 = (1, 0, 0, 0)$ and $e_4 = (0, 0, 0, 1)$ are linearly independent because $a_1 e_1 + a_4 e_4 = (a_1, 0, 0, a_4) = (0, 0, 0, 0)$ forces $a_1 = a_4 = 0$. Hence $u_1 := e_1, u_2 := e_4$ is a basis of $U$. Adjoining $u_3 := e_2 = (0, 1, 0, 0)$ and $u_4 := e_3 = (0, 0, 1, 0)$ yields the permuted standard basis $u_1, u_2, u_3, u_4$ of $\mathbb{R}^4$. From step 17, $Su_1 = (-4, -5, 0)$ and $Su_2 = (1, 2, 0)$. Applying *Lemma: The Linear Map Lemma* to construct two extensions in *Theorem: Extension of Linear Maps from Subspaces in Finite-Dimensional Spaces*:
-- Defining $T_1 u_1 := (-4, -5, 0)$, $T_1 u_2 := (1, 2, 0)$, $T_1 u_3 := (0, 0, 0)$, and $T_1 u_4 := (0, 0, 0)$ produces:
-$$
-\begin{gather}
-T_1(\delta_e, \delta_a, \delta_r, \delta_T) = \delta_e(-4, -5, 0) + \delta_T(1, 2, 0) = (-4\delta_e + \delta_T,\; -5\delta_e + 2\delta_T,\; 0) \tag{18}
-\end{gather}
-$$
-- Defining $T_2 u_1 := (-4, -5, 0)$, $T_2 u_2 := (1, 2, 0)$, $T_2 u_3 := (0, 0, -1)$, and $T_2 u_4 := (0, 0, 3)$ produces:
-$$
-\begin{gather}
-T_2(\delta_e, \delta_a, \delta_r, \delta_T) = (-4\delta_e + \delta_T,\; -5\delta_e + 2\delta_T,\; -\delta_a + 3\delta_r) \tag{19}
-\end{gather}
-$$
-Setting $\delta_a = \delta_r = 0$ in both step 18 and step 19 recovers step 17 identically, confirming that both $T_1$ and $T_2$ extend $S$.
-
-**Step 2: Breakdown of the Naive Piecewise Zero-Extension:**
-Test $T_{\text{naive}}$ on $u_1 = (1, 0, 0, 0) \in U$ and $u_3 = (0, 1, 0, 0) \notin U$. Because $u_1 + u_3 = (1, 1, 0, 0)$ has second coordinate $1 \neq 0$, $u_1 + u_3 \notin U$, so:
-$$
-\begin{gather}
-T_{\text{naive}}(u_1 + u_3) = (0, 0, 0) \neq (-4, -5, 0) = (-4, -5, 0) + (0, 0, 0) = T_{\text{naive}}(u_1) + T_{\text{naive}}(u_3) \tag{20}
-\end{gather}
-$$
-Step 20 violates additivity, proving $T_{\text{naive}} \notin \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$.
-
-**Step 3: Discrepancy Operator $T_2 - T_1$:**
-By *Proposition: Vector Space Structure of $\mathcal{L}(V, W)$*, $T_2 - T_1 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$. Subtracting step 18 from step 19 gives:
-$$
-\begin{gather}
-(T_2 - T_1)(\delta_e, \delta_a, \delta_r, \delta_T) = (0,\; 0,\; -\delta_a + 3\delta_r) \tag{21}
-\end{gather}
-$$
-For every $u = (\delta_e, 0, 0, \delta_T) \in U$, step 21 evaluates to $(0, 0, 0)$, demonstrating how any two extensions of $S$ agree on $U$ while diverging on the off-trim lateral-directional modes $\delta_a$ and $\delta_r$.
-
----
-### Optics (Paraxial Ray Tracing): Composition of Thin-Lens Refraction and Free-Space Propagation Maps
-
-##### Premise
-In paraxial geometric optics along an optical bench axis $z$, a light ray crossing a transverse reference plane is parameterized by $(y, \theta) \in \mathbb{R}^2$, where $y$ is its height above the optical axis (in millimeters) and $\theta$ is its small paraxial angle (in radians). Free-space propagation over distance $d > 0$ and refraction through a thin converging lens of focal length $f > 0$ act as operators $P_d, L_f : \mathbb{R}^2 \to \mathbb{R}^2$ defined by:
-$$
-\begin{gather}
-P_d(y, \theta) := (y + d\theta,\; \theta), \qquad L_f(y, \theta) := \left(y,\; -\frac{1}{f}y + \theta\right) \tag{22}
-\end{gather}
-$$
-Fix $d = 2$ and $f = 1$ to compare the two-element cascades $P_2 L_1$ and $L_1 P_2$, as well as the symmetric three-stage imaging relay $T_{\text{relay}} := P_1 L_1 P_1$.
-
-##### Problem Statement
-1. Verify that $P_d, L_f \in \mathcal{L}(\mathbb{R}^2)$ for all $d, f > 0$, and prove that $P_2 L_1 \neq L_1 P_2$ by deriving both composite formulas via *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*.
-2. Track an incoming collimated ray $r_0 := (3, 0)$ through $P_2 L_1$ (lens at $z = 0$ followed by $2\text{ m}$ propagation) versus $L_1 P_2$ ($2\text{ m}$ propagation followed by the lens), and interpret the physical difference.
-3. Compute $T_{\text{relay}} := P_1 L_1 P_1 \in \mathcal{L}(\mathbb{R}^2)$ using associativity, and apply *Theorem: Center of the Operator Algebra $\mathcal{L}(V)$* to determine whether $T_{\text{relay}}$ commutes with every operator in $\mathcal{L}(\mathbb{R}^2)$.
-
-##### Solution
-
-**Step 1: Linearity of $P_d$ and $L_f$ and Noncommutativity of $P_2$ and $L_1$:**
-Both $P_d$ and $L_f$ in step 22 have the canonical coordinate form of step 1 (with $m = n = 2$) and are therefore linear maps in $\mathcal{L}(\mathbb{R}^2)$ (verified directly: $P_d(\lambda u + v) = \lambda P_d u + P_d v$ and $L_f(\lambda u + v) = \lambda L_f u + L_f v$). Setting $d = 2$ and $f = 1$ gives $P_2(y, \theta) = (y + 2\theta, \theta)$ and $L_1(y, \theta) = (y, -y + \theta)$. By *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*, both $P_2 L_1$ and $L_1 P_2$ belong to $\mathcal{L}(\mathbb{R}^2)$, with:
-$$
-\begin{align}
-(P_2 L_1)(y, \theta) &= P_2(y,\; -y + \theta) = (y + 2(-y + \theta),\; -y + \theta) = (-y + 2\theta,\; -y + \theta) \\[2mm]
-(L_1 P_2)(y, \theta) &= L_1(y + 2\theta,\; \theta) = (y + 2\theta,\; -(y + 2\theta) + \theta) = (y + 2\theta,\; -y - \theta) \tag{23}
-\end{align}
-$$
-Because $(-y + 2\theta, -y + \theta) \neq (y + 2\theta, -y - \theta)$ for $(y, \theta) = (1, 0)$ (where $(P_2 L_1)(1, 0) = (-1, -1)$ while $(L_1 P_2)(1, 0) = (1, -1)$), $P_2 L_1 \neq L_1 P_2$.
-
-**Step 2: Ray Tracing of the Collimated Input $r_0 = (3, 0)$:**
-Evaluating step 23 at $r_0 = (3, 0)$ yields:
-$$
-\begin{gather}
-(P_2 L_1)(3, 0) = (-3, -3), \qquad (L_1 P_2)(3, 0) = (3, -3) \tag{24}
-\end{gather}
-$$
-In step 24, placing the unit-focal-length lens first ($P_2 L_1$) bends the parallel ray downward to angle $-3$, causing it to cross the optical axis at $z = 1$ (its focal plane) and arrive at height $-3$ at $z = 2$. Propagating $2\text{ m}$ first ($L_1 P_2$) leaves the parallel ray unchanged at height $3$ until it strikes the lens at $z = 2$, exiting at height $+3$ with angle $-3$.
-
-**Step 3: Associativity of $T_{\text{relay}} = P_1 L_1 P_1$ and Non-Membership in the Center:**
-Using $P_1(y, \theta) = (y + \theta, \theta)$ from step 22 and associativity in *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*:
-$$
-\begin{align}
-(L_1 P_1)(y, \theta) &= L_1(y + \theta, \theta) = (y + \theta,\; -(y + \theta) + \theta) = (y + \theta,\; -y) \\[2mm]
-T_{\text{relay}}(y, \theta) &= P_1\big((L_1 P_1)(y, \theta)\big) = P_1(y + \theta,\; -y) = ((y + \theta) + (-y),\; -y) = (\theta,\; -y) \tag{25}
-\end{align}
-$$
-Grouping in the opposite order confirms associativity: $(P_1 L_1)(y, \theta) = (\theta, -y + \theta)$, and $((P_1 L_1) P_1)(y, \theta) = (\theta, -(y + \theta) + \theta) = (\theta, -y)$. By *Theorem: Center of the Operator Algebra $\mathcal{L}(V)$*, $T_{\text{relay}}$ commutes with every $S \in \mathcal{L}(\mathbb{R}^2)$ if and only if $T_{\text{relay}} = \lambda I_{\mathbb{R}^2}$ for some $\lambda \in \mathbb{R}$. Because $T_{\text{relay}}(1, 0) = (0, -1)$ in step 25 is not a scalar multiple of $(1, 0)$, no such $\lambda$ exists; hence $T_{\text{relay}}$ does not lie in the center of $\mathcal{L}(\mathbb{R}^2)$ (for instance, $P_1 T_{\text{relay}}(1, 0) = (-1, -1) \neq (0, -1) = T_{\text{relay}} P_1(1, 0)$).
+>[!example]- Example: Composition of Thin-Lens Refraction and Free-Space Propagation Maps (Optics (Paraxial Ray Tracing))
+>
+>**Premise:**
+>In paraxial geometric optics along an optical bench axis $z$, a light ray crossing a transverse reference plane is parameterized by $(y, \theta) \in \mathbb{R}^2$, where $y$ is its height above the optical axis (in millimeters) and $\theta$ is its small paraxial angle (in radians). Free-space propagation over distance $d > 0$ and refraction through a thin converging lens of focal length $f > 0$ act as operators $P_d, L_f : \mathbb{R}^2 \to \mathbb{R}^2$ defined by:
+>$$
+>\begin{gather}
+>P_d(y, \theta) := (y + d\theta,\; \theta), \qquad L_f(y, \theta) := \left(y,\; -\frac{1}{f}y + \theta\right) \tag{22}
+>\end{gather}
+>$$
+>Fix $d = 2$ and $f = 1$ to compare the two-element cascades $P_2 L_1$ and $L_1 P_2$, as well as the symmetric three-stage imaging relay $T_{\text{relay}} := P_1 L_1 P_1$.
+>
+>**Problem Statement:**
+>1. Verify that $P_d, L_f \in \mathcal{L}(\mathbb{R}^2)$ for all $d, f > 0$, and prove that $P_2 L_1 \neq L_1 P_2$ by deriving both composite formulas via *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*.
+>2. Track an incoming collimated ray $r_0 := (3, 0)$ through $P_2 L_1$ (lens at $z = 0$ followed by $2\text{ m}$ propagation) versus $L_1 P_2$ ($2\text{ m}$ propagation followed by the lens), and interpret the physical difference.
+>3. Compute $T_{\text{relay}} := P_1 L_1 P_1 \in \mathcal{L}(\mathbb{R}^2)$ using associativity, and apply *Theorem: Center of the Operator Algebra $\mathcal{L}(V)$* to determine whether $T_{\text{relay}}$ commutes with every operator in $\mathcal{L}(\mathbb{R}^2)$.
+>
+>**Solution:**
+>
+>**Step 1: Linearity of $P_d$ and $L_f$ and Noncommutativity of $P_2$ and $L_1$:**
+>Both $P_d$ and $L_f$ in step 22 have the canonical coordinate form of step 1 (with $m = n = 2$) and are therefore linear maps in $\mathcal{L}(\mathbb{R}^2)$ (verified directly: $P_d(\lambda u + v) = \lambda P_d u + P_d v$ and $L_f(\lambda u + v) = \lambda L_f u + L_f v$). Setting $d = 2$ and $f = 1$ gives $P_2(y, \theta) = (y + 2\theta, \theta)$ and $L_1(y, \theta) = (y, -y + \theta)$. By *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*, both $P_2 L_1$ and $L_1 P_2$ belong to $\mathcal{L}(\mathbb{R}^2)$, with:
+>$$
+>\begin{align}
+>(P_2 L_1)(y, \theta) &= P_2(y,\; -y + \theta) = (y + 2(-y + \theta),\; -y + \theta) = (-y + 2\theta,\; -y + \theta) \\[2mm]
+>(L_1 P_2)(y, \theta) &= L_1(y + 2\theta,\; \theta) = (y + 2\theta,\; -(y + 2\theta) + \theta) = (y + 2\theta,\; -y - \theta) \tag{23}
+>\end{align}
+>$$
+>Because $(-y + 2\theta, -y + \theta) \neq (y + 2\theta, -y - \theta)$ for $(y, \theta) = (1, 0)$ (where $(P_2 L_1)(1, 0) = (-1, -1)$ while $(L_1 P_2)(1, 0) = (1, -1)$), $P_2 L_1 \neq L_1 P_2$.
+>
+>**Step 2: Ray Tracing of the Collimated Input $r_0 = (3, 0)$:**
+>Evaluating step 23 at $r_0 = (3, 0)$ yields:
+>$$
+>\begin{gather}
+>(P_2 L_1)(3, 0) = (-3, -3), \qquad (L_1 P_2)(3, 0) = (3, -3) \tag{24}
+>\end{gather}
+>$$
+>In step 24, placing the unit-focal-length lens first ($P_2 L_1$) bends the parallel ray downward to angle $-3$, causing it to cross the optical axis at $z = 1$ (its focal plane) and arrive at height $-3$ at $z = 2$. Propagating $2\text{ m}$ first ($L_1 P_2$) leaves the parallel ray unchanged at height $3$ until it strikes the lens at $z = 2$, exiting at height $+3$ with angle $-3$.
+>
+>**Step 3: Associativity of $T_{\text{relay}} = P_1 L_1 P_1$ and Non-Membership in the Center:**
+>Using $P_1(y, \theta) = (y + \theta, \theta)$ from step 22 and associativity in *Proposition: Linearity and Algebraic Properties of Products of Linear Maps*:
+>$$
+>\begin{align}
+>(L_1 P_1)(y, \theta) &= L_1(y + \theta, \theta) = (y + \theta,\; -(y + \theta) + \theta) = (y + \theta,\; -y) \\[2mm]
+>T_{\text{relay}}(y, \theta) &= P_1\big((L_1 P_1)(y, \theta)\big) = P_1(y + \theta,\; -y) = ((y + \theta) + (-y),\; -y) = (\theta,\; -y) \tag{25}
+>\end{align}
+>$$
+>Grouping in the opposite order confirms associativity: $(P_1 L_1)(y, \theta) = (\theta, -y + \theta)$, and $((P_1 L_1) P_1)(y, \theta) = (\theta, -(y + \theta) + \theta) = (\theta, -y)$. By *Theorem: Center of the Operator Algebra $\mathcal{L}(V)$*, $T_{\text{relay}}$ commutes with every $S \in \mathcal{L}(\mathbb{R}^2)$ if and only if $T_{\text{relay}} = \lambda I_{\mathbb{R}^2}$ for some $\lambda \in \mathbb{R}$. Because $T_{\text{relay}}(1, 0) = (0, -1)$ in step 25 is not a scalar multiple of $(1, 0)$, no such $\lambda$ exists; hence $T_{\text{relay}}$ does not lie in the center of $\mathcal{L}(\mathbb{R}^2)$ (for instance, $P_1 T_{\text{relay}}(1, 0) = (-1, -1) \neq (0, -1) = T_{\text{relay}} P_1(1, 0)$).

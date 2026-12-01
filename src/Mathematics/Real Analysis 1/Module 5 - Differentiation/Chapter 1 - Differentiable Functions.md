@@ -535,87 +535,33 @@ The neon red marker highlights the singular apex where the left-hand and right-h
 ---
 # Applications of Differentiable Functions
 
-### Quantitative Finance: Modified Duration as a Logarithmic Derivative
-Let $P(y)$ denote the market price of a fixed-income bond as a function of its yield-to-maturity $y$:
-$$
-\begin{gather}
-P(y) = \sum_{k=1}^n \frac{C_k}{(1 + y)^{t_k}} \tag{30}
-\end{gather}
-$$
-where $C_k$ represents the cash flow received at temporal node $t_k$. Because $P(y) > 0$, the proportional price volatility under a small interest rate perturbation $dy$ is governed by the logarithmic derivative:
-$$
-\begin{gather}
-\frac{d \ln P}{dy} = \frac{1}{P} \frac{dP}{dy} \tag{31}
-\end{gather}
-$$
-Computing the derivative of step 30 directly yields:
-$$
-\begin{gather}
-\frac{dP}{dy} = -\sum_{k=1}^n \frac{t_k C_k}{(1 + y)^{t_k + 1}} = -\frac{1}{1 + y} \sum_{k=1}^n \frac{t_k C_k}{(1 + y)^{t_k}} \tag{32}
-\end{gather}
-$$
-Defining the *Macaulay Duration* $D_{\text{Mac}} := \frac{1}{P} \sum_{k=1}^n \frac{t_k C_k}{(1 + y)^{t_k}}$, the linear price differential becomes:
-$$
-\begin{gather}
-\frac{dP}{P} = -D^* dy \tag{33}
-\end{gather}
-$$
-where $D^* := \frac{D_{\text{Mac}}}{1 + y}$ is the *Modified Duration*. The equation of step 33 is the differential approximation of bond pricing: the percentage change in bond price is strictly linear in the yield shift $dy$, up to an infinitesimal error of order $o(dy)$.
-
-### Chemical Kinetics: Instantaneous Rates of Reaction
-In a homogeneous chemical reactor, consider an irreversible second-order reaction of the form $2A \to B$. Let $[A](t)$ denote the molar concentration of reactant $A$ at time $t$. Over a macroscopic duration $\Delta t$, the average rate of consumption is $-\frac{\Delta [A]}{\Delta t}$. 
-$$
-\begin{gather}
-r(t) := -\frac{d[A]}{dt} \tag{34}
-\end{gather}
-$$
-According to the empirical law of mass action, the instantaneous rate is proportional to the square of the instantaneous concentration:
-$$
-\begin{gather}
--\frac{d[A]}{dt} = k [A]^2 \tag{35}
-\end{gather}
-$$
-where $k > 0$ is the kinetic rate constant. Applying the chain rule to the reciprocal function $y(t) := \frac{1}{[A](t)}$ yields:
-$$
-\begin{gather}
-\frac{d}{dt}\left(\frac{1}{[A]}\right) = -\frac{1}{[A]^2} \frac{d[A]}{dt} = -\frac{1}{[A]^2} \big(-k [A]^2\big) = k \tag{36}
-\end{gather}
-$$
-Because the derivative of the reciprocal concentration is constant ($k$), it follows that $\frac{1}{[A](t)}$ is an affine linear function of time:
-$$
-\begin{gather}
-\frac{1}{[A](t)} = \frac{1}{[A]_0} + k t \implies [A](t) = \frac{[A]_0}{1 + k [A]_0 t} \tag{37}
-\end{gather}
-$$
-The derivative isolates the instantaneous molecular turnover, transforming the non-linear kinetic rate into a solvable differential relationship.
-
-### Electrical Engineering: Small-Signal Conductance Linearization
-In semiconductor electronics, the current-voltage characteristic of an ideal $p$-$n$ junction diode is governed by the Shockley equation:
-$$
-\begin{gather}
-I_D(V_D) = I_S \left(e^{\frac{V_D}{\eta V_T}} - 1\right) \tag{38}
-\end{gather}
-$$
-where $I_S$ is the reverse saturation current, $V_T := \frac{k_B T}{q}$ is the thermal voltage, and $\eta \ge 1$ is the ideality factor. The relationship between diode voltage $V_D$ and diode current $I_D$ is non-linear.
-
-In signal processing, the diode is biased at a constant direct-current operating point $(V_{DQ}, I_{DQ})$, known as the quiescent operating point ($Q$-point), upon which a small alternating-current signal $v_d(t)$ is superimposed ($V_D(t) = V_{DQ} + v_d(t)$ with $|v_d| \ll V_T$). 
-
-Expanding the current via its differential at $V_{DQ}$ yields:
-$$
-\begin{gather}
-I_D(V_{DQ} + v_d) = I_{DQ} + dI_D(V_{DQ})(v_d) + o(v_d) \tag{39}
-\end{gather}
-$$
-Computing the derivative from the exponential derivative formula of the Master Catalog of Elementary Derivatives yields:
-$$
-\begin{gather}
-g_d := \left.\frac{dI_D}{dV_D}\right|_{V_{DQ}} = \frac{I_S}{\eta V_T} e^{\frac{V_{DQ}}{\eta V_T}} = \frac{I_{DQ} + I_S}{\eta V_T} \approx \frac{I_{DQ}}{\eta V_T} \tag{40}
-\end{gather}
-$$
-The linear coefficient $g_d$ is the *small-signal dynamic conductance* (and its reciprocal $r_d := 1/g_d$ is the dynamic resistance). For small signal amplitudes, the non-linear diode behaves as a linear ohmic resistor:
-$$
-\begin{gather}
-i_d(t) \approx g_d \cdot v_d(t) \tag{41}
-\end{gather}
-$$
-This linear approximation enables electronic engineers to design amplifiers, active filters, and operational transconductance circuits using standard linear circuit theory.
+>[!example]- Example: Small-Signal Conductance Linearization (Electrical Engineering)
+>In semiconductor electronics, the current-voltage characteristic of an ideal $p$-$n$ junction diode is governed by the Shockley equation:
+>$$
+>\begin{gather}
+>I_D(V_D) = I_S \left(e^{\frac{V_D}{\eta V_T}} - 1\right) \tag{30}
+>\end{gather}
+>$$
+>where $I_S$ is the reverse saturation current, $V_T := \frac{k_B T}{q}$ is the thermal voltage, and $\eta \ge 1$ is the ideality factor. The relationship between diode voltage $V_D$ and diode current $I_D$ is non-linear.
+>
+>In signal processing, the diode is biased at a constant direct-current operating point $(V_{DQ}, I_{DQ})$, known as the quiescent operating point ($Q$-point), upon which a small alternating-current signal $v_d(t)$ is superimposed ($V_D(t) = V_{DQ} + v_d(t)$ with $|v_d| \ll V_T$). 
+>
+>Expanding the current via its differential at $V_{DQ}$ yields:
+>$$
+>\begin{gather}
+>I_D(V_{DQ} + v_d) = I_{DQ} + dI_D(V_{DQ})(v_d) + o(v_d) \tag{31}
+>\end{gather}
+>$$
+>Computing the derivative from the exponential derivative formula of the Master Catalog of Elementary Derivatives yields:
+>$$
+>\begin{gather}
+>g_d := \left.\frac{dI_D}{dV_D}\right|_{V_{DQ}} = \frac{I_S}{\eta V_T} e^{\frac{V_{DQ}}{\eta V_T}} = \frac{I_{DQ} + I_S}{\eta V_T} \approx \frac{I_{DQ}}{\eta V_T} \tag{32}
+>\end{gather}
+>$$
+>The linear coefficient $g_d$ is the *small-signal dynamic conductance* (and its reciprocal $r_d := 1/g_d$ is the dynamic resistance). For small signal amplitudes, the non-linear diode behaves as a linear ohmic resistor:
+>$$
+>\begin{gather}
+>i_d(t) \approx g_d \cdot v_d(t) \tag{33}
+>\end{gather}
+>$$
+>This linear approximation enables electronic engineers to design amplifiers, active filters, and operational transconductance circuits using standard linear circuit theory.

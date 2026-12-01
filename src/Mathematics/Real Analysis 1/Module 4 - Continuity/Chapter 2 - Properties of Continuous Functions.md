@@ -571,42 +571,42 @@ Because $I$ is an interval by hypothesis, the strictly monotonic mapping $f^{-1}
 ---
 # Applications of Global Continuity
 
-### Quantitative Finance: Bond Yield-to-Maturity Calibration and Extremal Risk Management
-In fixed-income markets, dealers observe the market clean price $P_{\text{mkt}} > 0$ of a coupon-bearing Treasury or corporate bond. Given $n \in \mathbb{N}$ strictly positive scheduled coupon payments $C_1, C_2, \dots, C_n > 0$ and a terminal face value redemption $F > 0$, the present-value pricing operator as a function of the periodic yield-to-maturity $y \in (-1, \infty)$ is:
-$$
-P(y) := \sum_{k=1}^n \frac{C_k}{(1 + y)^k} + \frac{F}{(1 + y)^n} \tag{21}
-$$
-
-Each discounting term $(1 + y)^{-k}$ is a continuous, strictly decreasing rational function on the interval $(-1, \infty)$:
-$$
-y_1 < y_2 \implies (1 + y_1)^{-k} > (1 + y_2)^{-k}, \quad \forall k \in \{1, \dots, n\} \tag{22}
-$$
-
-Consequently, $P(y)$ is continuous and strictly decreasing on $(-1, \infty)$, with boundary limits:
-$$
-\lim_{y \to -1^+} P(y) = +\infty, \qquad \lim_{y \to \infty} P(y) = 0 \tag{23}
-$$
-
-For any observed positive market price $P_{\text{mkt}} > 0$, define the calibration residual function:
-$$
-G(y) := P(y) - P_{\text{mkt}} \tag{24}
-$$
-
-Evaluating the boundary limits of $G(y)$ yields:
-$$
-\lim_{y \to -1^+} G(y) = +\infty > 0 \quad \text{and} \quad \lim_{y \to \infty} G(y) = -P_{\text{mkt}} < 0 \tag{25}
-$$
-
-By step 25, there exist finite yield bounds $-1 < y_{\min} < y_{\max} < \infty$ such that $G(y_{\min}) > 0$ and $G(y_{\max}) < 0$. 
-
-By the Bolzano–Cauchy Zero Theorem applied on the compact interval $[y_{\min}, y_{\max}]$, there exists an internal rate of return (yield-to-maturity) $y^* \in (y_{\min}, y_{\max})$ such that:
-$$
-G(y^*) = 0 \iff P(y^*) = P_{\text{mkt}} \tag{26}
-$$
-
-Because $P(y)$ is strictly decreasing, the yield-to-maturity $y^*$ is unique. 
-
-Furthermore, the Continuous Inverse Mapping Theorem guarantees that the yield calibration operator $P_{\text{mkt}} \mapsto y^* = P^{-1}(P_{\text{mkt}})$ is continuous and strictly decreasing on $(0, \infty)$, ensuring numerical stability when quoting yields from market prices.
+>[!example]- Example: Bond Yield-to-Maturity Calibration and Extremal Risk Management (Quantitative Finance)
+>In fixed-income markets, dealers observe the market clean price $P_{\text{mkt}} > 0$ of a coupon-bearing Treasury or corporate bond. Given $n \in \mathbb{N}$ strictly positive scheduled coupon payments $C_1, C_2, \dots, C_n > 0$ and a terminal face value redemption $F > 0$, the present-value pricing operator as a function of the periodic yield-to-maturity $y \in (-1, \infty)$ is:
+>$$
+>P(y) := \sum_{k=1}^n \frac{C_k}{(1 + y)^k} + \frac{F}{(1 + y)^n} \tag{21}
+>$$
+>
+>Each discounting term $(1 + y)^{-k}$ is a continuous, strictly decreasing rational function on the interval $(-1, \infty)$:
+>$$
+>y_1 < y_2 \implies (1 + y_1)^{-k} > (1 + y_2)^{-k}, \quad \forall k \in \{1, \dots, n\} \tag{22}
+>$$
+>
+>Consequently, $P(y)$ is continuous and strictly decreasing on $(-1, \infty)$, with boundary limits:
+>$$
+>\lim_{y \to -1^+} P(y) = +\infty, \qquad \lim_{y \to \infty} P(y) = 0 \tag{23}
+>$$
+>
+>For any observed positive market price $P_{\text{mkt}} > 0$, define the calibration residual function:
+>$$
+>G(y) := P(y) - P_{\text{mkt}} \tag{24}
+>$$
+>
+>Evaluating the boundary limits of $G(y)$ yields:
+>$$
+>\lim_{y \to -1^+} G(y) = +\infty > 0 \quad \text{and} \quad \lim_{y \to \infty} G(y) = -P_{\text{mkt}} < 0 \tag{25}
+>$$
+>
+>By step 25, there exist finite yield bounds $-1 < y_{\min} < y_{\max} < \infty$ such that $G(y_{\min}) > 0$ and $G(y_{\max}) < 0$. 
+>
+>By the Bolzano–Cauchy Zero Theorem applied on the compact interval $[y_{\min}, y_{\max}]$, there exists an internal rate of return (yield-to-maturity) $y^* \in (y_{\min}, y_{\max})$ such that:
+>$$
+>G(y^*) = 0 \iff P(y^*) = P_{\text{mkt}} \tag{26}
+>$$
+>
+>Because $P(y)$ is strictly decreasing, the yield-to-maturity $y^*$ is unique. 
+>
+>Furthermore, the Continuous Inverse Mapping Theorem guarantees that the yield calibration operator $P_{\text{mkt}} \mapsto y^* = P^{-1}(P_{\text{mkt}})$ is continuous and strictly decreasing on $(0, \infty)$, ensuring numerical stability when quoting yields from market prices.
 
 >[!question]+ Application: Worst-Case Portfolio Loss Optimization under Macroeconomic Stress
 >In regulatory stress testing (Comprehensive Capital Analysis and Review—CCAR, and Basel III/IV), risk managers evaluate the loss profile of a structured asset portfolio across a bounded shock parameter:
@@ -625,97 +625,97 @@ Furthermore, the Continuous Inverse Mapping Theorem guarantees that the yield ca
 >
 >The compactness of $\Theta$ eliminates the hazard of asymptotic escapes, providing a well-defined upper bound for required risk-weighted capital reserves.
 
-### Classical Mechanics: Collinear Lagrange Equilibrium Points
-In orbital mechanics and celestial astrodynamics, consider the collinear restricted three-body problem studied by *Joseph-Louis Lagrange* (such as the Earth, Moon, and a satellite). Along the co-rotating coordinate line $x \in \mathbb{R} \setminus \{x_1, x_2\}$ connecting the two primary masses $M_1, M_2 > 0$ at positions $x_1 < x_2$, the scalar gravitational-centrifugal potential energy per unit mass is:
-$$
-U_{\text{eff}}(x) = -\frac{1}{2} \omega^2 x^2 - \frac{G M_1}{|x - x_1|} - \frac{G M_2}{|x - x_2|} \tag{30}
-$$
+>[!example]- Example: Collinear Lagrange Equilibrium Points (Classical Mechanics)
+>In orbital mechanics and celestial astrodynamics, consider the collinear restricted three-body problem studied by *Joseph-Louis Lagrange* (such as the Earth, Moon, and a satellite). Along the co-rotating coordinate line $x \in \mathbb{R} \setminus \{x_1, x_2\}$ connecting the two primary masses $M_1, M_2 > 0$ at positions $x_1 < x_2$, the scalar gravitational-centrifugal potential energy per unit mass is:
+>$$
+>U_{\text{eff}}(x) = -\frac{1}{2} \omega^2 x^2 - \frac{G M_1}{|x - x_1|} - \frac{G M_2}{|x - x_2|} \tag{30}
+>$$
+>
+>Equilibrium points (the collinear Lagrange points $L_1, L_2, L_3$) occur where the net effective gravitational and centrifugal acceleration acting on the satellite vanishes. By Newton's law of universal gravitation and centrifugal mechanics, this net acceleration is the continuous rational function:
+>$$
+>F_{\text{eff}}(x) := \omega^2 x - \frac{G M_1 (x - x_1)}{|x - x_1|^3} - \frac{G M_2 (x - x_2)}{|x - x_2|^3} = 0 \tag{31}
+>$$
+>
+>Examining the open interval between the two primary bodies $x \in (x_1, x_2)$:
+>$$
+>\lim_{x \to x_1^+} F_{\text{eff}}(x) = -\infty, \qquad \lim_{x \to x_2^-} F_{\text{eff}}(x) = +\infty \tag{32}
+>$$
+>
+>By virtue of step 32, there exist interior coordinates $a, b$ with $x_1 < a < b < x_2$ such that $F_{\text{eff}}(a) < 0$ and $F_{\text{eff}}(b) > 0$. 
+>
+>Because $F_{\text{eff}}$ is continuous on $[a, b]$, the Bolzano–Cauchy Zero Theorem guarantees the existence of a root $\xi \in (a, b)$ satisfying $F_{\text{eff}}(\xi) = 0$. 
+>
+>This confirms the physical existence of the interior collinear Lagrange equilibrium point $L_1$. 
+>
+>Concurrently, on any compact orbital sub-interval $K = [a, b] \subset (x_1, x_2)$, the Weierstrass Extreme Value Theorem guarantees that the effective potential energy $U_{\text{eff}}(x)$ is bounded and attains its extremal values.
 
-Equilibrium points (the collinear Lagrange points $L_1, L_2, L_3$) occur where the net effective gravitational and centrifugal acceleration acting on the satellite vanishes. By Newton's law of universal gravitation and centrifugal mechanics, this net acceleration is the continuous rational function:
-$$
-F_{\text{eff}}(x) := \omega^2 x - \frac{G M_1 (x - x_1)}{|x - x_1|^3} - \frac{G M_2 (x - x_2)}{|x - x_2|^3} = 0 \tag{31}
-$$
+>[!example]- Example: Compressibility Roots of the Van der Waals Equation of State (Chemical Thermodynamics)
+>In physical chemistry, a non-ideal fluid is modeled by the equation of state formulated by *Johannes Diderik van der Waals*:
+>$$
+>P(v; T) = \frac{R T}{v - b} - \frac{a}{v^2} \tag{33}
+>$$
+>where $v > b$ is the molar volume, $T > 0$ is the absolute temperature, $R > 0$ is the gas constant, and $a, b > 0$ are parameters accounting for intermolecular attraction and excluded molecular volume.
+>
+>Given a fixed ambient pressure $P_0 > 0$ and temperature $T > 0$, finding the equilibrium molar volume $v > b$ of the fluid requires solving $P(v; T) = P_0$. Clearing the non-zero denominators $(v - b)v^2 > 0$ yields the cubic state polynomial:
+>$$
+>\Psi(v) := P_0 v^3 - (P_0 b + R T) v^2 + a v - a b = 0 \tag{34}
+>$$
+>
+>Evaluating $\Psi(v)$ at the excluded-volume boundary $v = b$ and in the large-volume limit $v \to \infty$ gives:
+>$$
+>\Psi(b) = -R T b^2 < 0, \qquad \lim_{v \to \infty} \Psi(v) = +\infty \tag{35}
+>$$
+>
+>Because $\Psi(b) < 0$ and $\lim_{v \to \infty} \Psi(v) = +\infty$, there exists a sufficiently large molar volume $v_{\max} > b$ such that $\Psi(v_{\max}) > 0$. 
+>
+>Because the polynomial $\Psi(v)$ is continuous on the compact interval $[b, v_{\max}]$, the Bolzano–Cauchy Zero Theorem guarantees the existence of at least one physically admissible molar volume $v^* \in (b, v_{\max})$ satisfying:
+>$$
+>\Psi(v^*) = 0 \iff P(v^*; T) = P_0 \tag{36}
+>$$
+>
+>In the supercritical regime ($T > T_c = \frac{8a}{27Rb}$), $P(v; T)$ is strictly decreasing on $(b, \infty)$, and the Continuous Inverse Mapping Theorem guarantees that the equilibrium volume $v^*(P_0)$ is a unique, continuous function of pressure.
 
-Examining the open interval between the two primary bodies $x \in (x_1, x_2)$:
-$$
-\lim_{x \to x_1^+} F_{\text{eff}}(x) = -\infty, \qquad \lim_{x \to x_2^-} F_{\text{eff}}(x) = +\infty \tag{32}
-$$
+>[!example]- Example: Robust Tracking via Uniform Modulus of Continuity (Control Engineering)
+>In digital control theory, continuous plant dynamics are sampled by zero-order-hold digital processors operating at sampling interval $T_s > 0$. Let $x: [0, T] \to \mathbb{R}$ represent a continuous scalar system state trajectory.
+>
+>Because the operating time horizon $[0, T]$ is compact, Cantor's Uniform Continuity Theorem establishes that the state trajectory $x(t)$ is uniformly continuous on $[0, T]$. 
+>
+>Let $\omega_x(\delta)$ denote the modulus of continuity of the state trajectory. 
+>
+>For any user-specified error tracking tolerance $\varepsilon > 0$, the proposition on the modulus of continuity guarantees that there exists a threshold $\delta > 0$ such that $\omega_x(\delta) < \varepsilon$. 
+>
+>If the digital control engineer chooses the sampling frequency $f_s = \frac{1}{T_s}$ such that:
+>$$
+>T_s < \delta \tag{37}
+>$$
+>then for all sampling intervals $t \in [k T_s, (k + 1)T_s]$:
+>$$
+>|x(t) - x(k T_s)| \le \omega_x(T_s) < \varepsilon \tag{38}
+>$$
+>
+>The inequality of step 38 guarantees that the inter-sample discretization error cannot exceed $\varepsilon$ anywhere along the operating trajectory, demonstrating how uniform continuity provides deterministic tracking guarantees for real-time control systems.
 
-By virtue of step 32, there exist interior coordinates $a, b$ with $x_1 < a < b < x_2$ such that $F_{\text{eff}}(a) < 0$ and $F_{\text{eff}}(b) > 0$. 
-
-Because $F_{\text{eff}}$ is continuous on $[a, b]$, the Bolzano–Cauchy Zero Theorem guarantees the existence of a root $\xi \in (a, b)$ satisfying $F_{\text{eff}}(\xi) = 0$. 
-
-This confirms the physical existence of the interior collinear Lagrange equilibrium point $L_1$. 
-
-Concurrently, on any compact orbital sub-interval $K = [a, b] \subset (x_1, x_2)$, the Weierstrass Extreme Value Theorem guarantees that the effective potential energy $U_{\text{eff}}(x)$ is bounded and attains its extremal values.
-
-### Chemical Thermodynamics: Compressibility Roots of the Van der Waals Equation of State
-In physical chemistry, a non-ideal fluid is modeled by the equation of state formulated by *Johannes Diderik van der Waals*:
-$$
-P(v; T) = \frac{R T}{v - b} - \frac{a}{v^2} \tag{33}
-$$
-where $v > b$ is the molar volume, $T > 0$ is the absolute temperature, $R > 0$ is the gas constant, and $a, b > 0$ are parameters accounting for intermolecular attraction and excluded molecular volume.
-
-Given a fixed ambient pressure $P_0 > 0$ and temperature $T > 0$, finding the equilibrium molar volume $v > b$ of the fluid requires solving $P(v; T) = P_0$. Clearing the non-zero denominators $(v - b)v^2 > 0$ yields the cubic state polynomial:
-$$
-\Psi(v) := P_0 v^3 - (P_0 b + R T) v^2 + a v - a b = 0 \tag{34}
-$$
-
-Evaluating $\Psi(v)$ at the excluded-volume boundary $v = b$ and in the large-volume limit $v \to \infty$ gives:
-$$
-\Psi(b) = -R T b^2 < 0, \qquad \lim_{v \to \infty} \Psi(v) = +\infty \tag{35}
-$$
-
-Because $\Psi(b) < 0$ and $\lim_{v \to \infty} \Psi(v) = +\infty$, there exists a sufficiently large molar volume $v_{\max} > b$ such that $\Psi(v_{\max}) > 0$. 
-
-Because the polynomial $\Psi(v)$ is continuous on the compact interval $[b, v_{\max}]$, the Bolzano–Cauchy Zero Theorem guarantees the existence of at least one physically admissible molar volume $v^* \in (b, v_{\max})$ satisfying:
-$$
-\Psi(v^*) = 0 \iff P(v^*; T) = P_0 \tag{36}
-$$
-
-In the supercritical regime ($T > T_c = \frac{8a}{27Rb}$), $P(v; T)$ is strictly decreasing on $(b, \infty)$, and the Continuous Inverse Mapping Theorem guarantees that the equilibrium volume $v^*(P_0)$ is a unique, continuous function of pressure.
-
-### Control Engineering: Robust Tracking via Uniform Modulus of Continuity
-In digital control theory, continuous plant dynamics are sampled by zero-order-hold digital processors operating at sampling interval $T_s > 0$. Let $x: [0, T] \to \mathbb{R}$ represent a continuous scalar system state trajectory.
-
-Because the operating time horizon $[0, T]$ is compact, Cantor's Uniform Continuity Theorem establishes that the state trajectory $x(t)$ is uniformly continuous on $[0, T]$. 
-
-Let $\omega_x(\delta)$ denote the modulus of continuity of the state trajectory. 
-
-For any user-specified error tracking tolerance $\varepsilon > 0$, the proposition on the modulus of continuity guarantees that there exists a threshold $\delta > 0$ such that $\omega_x(\delta) < \varepsilon$. 
-
-If the digital control engineer chooses the sampling frequency $f_s = \frac{1}{T_s}$ such that:
-$$
-T_s < \delta \tag{37}
-$$
-then for all sampling intervals $t \in [k T_s, (k + 1)T_s]$:
-$$
-|x(t) - x(k T_s)| \le \omega_x(T_s) < \varepsilon \tag{38}
-$$
-
-The inequality of step 38 guarantees that the inter-sample discretization error cannot exceed $\varepsilon$ anywhere along the operating trajectory, demonstrating how uniform continuity provides deterministic tracking guarantees for real-time control systems.
-
-### Structural Engineering: Peak Bending Stress in Euler–Bernoulli Beams
-In structural engineering, consider a bridge girder modeled as an Euler–Bernoulli beam spanning the spatial interval $x \in [0, L]$. 
-
-The beam is subjected to a distributed load $q(x)$ and discrete axle point loads. 
-
-The internal bending moment distribution $M: [0, L] \to \mathbb{R}$ is continuous across the span:
-$$
-M(x) = M_0(x) + R_A x - \sum_{i=1}^k P_i (x - x_i) \mathbf{1}_{[x_i, L]}(x) \tag{39}
-$$
-
-The maximum normal flexural stress $\sigma_{\text{max}}(x)$ at the outer fibers of the beam cross-section is:
-$$
-\sigma(x) = \frac{|M(x)| y_{\text{max}}}{I_z} \tag{40}
-$$
-where $y_{\text{max}}$ is the distance to the extreme fiber and $I_z$ is the second moment of area.
-
-Because the structural span $[0, L]$ is a compact set and $\sigma(x)$ is continuous, the Weierstrass Extreme Value Theorem guarantees that there exists a cross-section $x^* \in [0, L]$ where the flexural stress attains its absolute maximum:
-$$
-\sigma_{\text{peak}} = \max_{x \in [0, L]} \sigma(x) = \sigma(x^*) \tag{41}
-$$
-
-Structural engineers size the flange thickness and yield strength of structural steel members based directly on $\sigma_{\text{peak}}$. 
-
-The compactness of the beam span guarantees that peak stresses are achieved at a determinable location, ensuring structural integrity against catastrophic fracture.
+>[!example]- Example: Peak Bending Stress in Euler–Bernoulli Beams (Structural Engineering)
+>In structural engineering, consider a bridge girder modeled as an Euler–Bernoulli beam spanning the spatial interval $x \in [0, L]$. 
+>
+>The beam is subjected to a distributed load $q(x)$ and discrete axle point loads. 
+>
+>The internal bending moment distribution $M: [0, L] \to \mathbb{R}$ is continuous across the span:
+>$$
+>M(x) = M_0(x) + R_A x - \sum_{i=1}^k P_i (x - x_i) \mathbf{1}_{[x_i, L]}(x) \tag{39}
+>$$
+>
+>The maximum normal flexural stress $\sigma_{\text{max}}(x)$ at the outer fibers of the beam cross-section is:
+>$$
+>\sigma(x) = \frac{|M(x)| y_{\text{max}}}{I_z} \tag{40}
+>$$
+>where $y_{\text{max}}$ is the distance to the extreme fiber and $I_z$ is the second moment of area.
+>
+>Because the structural span $[0, L]$ is a compact set and $\sigma(x)$ is continuous, the Weierstrass Extreme Value Theorem guarantees that there exists a cross-section $x^* \in [0, L]$ where the flexural stress attains its absolute maximum:
+>$$
+>\sigma_{\text{peak}} = \max_{x \in [0, L]} \sigma(x) = \sigma(x^*) \tag{41}
+>$$
+>
+>Structural engineers size the flange thickness and yield strength of structural steel members based directly on $\sigma_{\text{peak}}$. 
+>
+>The compactness of the beam span guarantees that peak stresses are achieved at a determinable location, ensuring structural integrity against catastrophic fracture.

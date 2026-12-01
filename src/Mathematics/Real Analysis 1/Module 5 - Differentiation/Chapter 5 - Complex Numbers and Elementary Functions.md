@@ -447,49 +447,5 @@ $$
 $$
 Along a circle $C_R$ of sufficiently large radius $R$, the leading term $a_n z^n$ dominates all lower-order terms. As a point traverses $C_R$ once counterclockwise, the vector field $\vec{V}$ winds around the origin exactly $n$ times. By topological degree theory and the Poincaré-Hopf theorem, the total winding number of the boundary vector field must equal the sum of the indices of the interior singular points (where $\vec{V} = \vec{0}$). Because the boundary winding number is $n \ge 1$, the vector field must vanish at one or more interior points, establishing the existence of roots.
 
----
-# Applications of the Basics of Complex Numbers and Functions
-
-### Acoustics and the Damped Harmonic Oscillator
-Consider the acoustic pressure wave or mechanical displacement $x(t)$ of a damped harmonic oscillator governed by the second-order linear differential equation:
-$$
-\begin{gather}
-m \frac{d^2 x}{dt^2} + \gamma \frac{dx}{dt} + k x = 0 \tag{27}
-\end{gather}
-$$
-where $m > 0$ is the mass (or acoustic inertia), $\gamma > 0$ is the damping coefficient (viscous friction), and $k > 0$ is the stiffness. 
-
-To solve step 27, real analysis benefits from extending the real displacement $x(t)$ to a complex ansatz $z(t) = C e^{st}$, where $s \in \mathbb{C}$. Substituting into the differential operator yields the characteristic equation:
-$$
-\begin{gather}
-m s^2 + \gamma s + k = 0 \tag{28}
-\end{gather}
-$$
-By the quadratic formula, the characteristic roots are:
-$$
-\begin{gather}
-s_{1, 2} = -\frac{\gamma}{2m} \pm \sqrt{\left(\frac{\gamma}{2m}\right)^2 - \frac{k}{m}} \tag{29}
-\end{gather}
-$$
-In the underdamped regime, where $\gamma^2 < 4mk$, the quantity under the square root is strictly negative. Writing $\omega_0 := \sqrt{k/m}$ for the undamped natural frequency and $\beta := \gamma / (2m)$ for the damping factor, the roots emerge as a complex conjugate pair:
-$$
-\begin{gather}
-s_{1, 2} = -\beta \pm i \omega_d, \quad \omega_d := \sqrt{\omega_0^2 - \beta^2} \tag{30}
-\end{gather}
-$$
-By virtue of Euler's formula, the complex solution takes the form:
-$$
-\begin{gather}
-z(t) = e^{(-\beta + i \omega_d)t} = e^{-\beta t} \big(\cos(\omega_d t) + i \sin(\omega_d t)\big) \tag{31}
-\end{gather}
-$$
-The physical displacement is extracted as the real part:
-$$
-\begin{gather}
-x(t) = \operatorname{Re}\big(A e^{i\phi} z(t)\big) = A e^{-\beta t} \cos(\omega_d t + \phi) \tag{32}
-\end{gather}
-$$
-where amplitude $A$ and phase $\phi$ are determined by the initial conditions $x(0)$ and $x'(0)$. The complex representation decouples the decaying envelope $e^{-\beta t}$ (governed by $\operatorname{Re}(s)$) from the oscillatory frequency $\omega_d$ (governed by $\operatorname{Im}(s)$).
-
 
 

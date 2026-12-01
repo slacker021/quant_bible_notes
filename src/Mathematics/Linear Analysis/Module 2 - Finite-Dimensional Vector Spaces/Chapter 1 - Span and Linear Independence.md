@@ -436,258 +436,260 @@ $$
 
 ---
 # Applications of Vector Spans and Linear Independence
+
 The algebraic machinery of span, linear independence, sequential pruning, and capacity bounds resolves concrete problems across chemical stoichiometry, structural statics, acoustics, continuum fluid mechanics, and discrete-time control theory.
 
-### Physical Chemistry: Atomic-Species Stoichiometry in Combustion Reactions
+>[!example]- Example: Atomic-Species Stoichiometry in Combustion Reactions (Physical Chemistry)
+>
+>**Premise:**
+>In a high-temperature carbon-oxygen gasifier, track molar changes across the four chemical species arranged in the fixed tuple $(\text{C}, \text{O}_2, \text{CO}, \text{CO}_2)$ as a state vector $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$. Conservation of carbon ($\text{C}$) and oxygen ($\text{O}$) atoms confines all physically valid reaction-change vectors to the intersection subspace $U \subseteq \mathbb{R}^4$ defined by:
+>$$
+>\begin{gather}
+>U := \big\{(x_1, x_2, x_3, x_4) \in \mathbb{R}^4 : x_1 + x_3 + x_4 = 0 \text{ and } 2x_2 + x_3 + 2x_4 = 0\big\} \tag{16}
+>\end{gather}
+>$$
+>Four elementary reaction pathways are cataloged in a kinetic mechanism:
+>- Partial oxidation ($2\text{C} + \text{O}_2 \to 2\text{CO}$): $r_1 := (-2, -1, 2, 0)$
+>- Carbon monoxide oxidation ($2\text{CO} + \text{O}_2 \to 2\text{CO}_2$): $r_2 := (0, -1, -2, 2)$
+>- Complete combustion ($\text{C} + \text{O}_2 \to \text{CO}_2$): $r_3 := (-1, -1, 0, 1)$
+>- Boudouard gasification ($\text{C} + \text{CO}_2 \to 2\text{CO}$): $r_4 := (-1, 0, 2, -1)$
+>
+>**Problem Statement:**
+>1. Verify that every $r_k$ ($k \in \{1, 2, 3, 4\}$) lies in $U$ of step 16, prove that $r_1, r_2$ is linearly independent in $\mathbb{R}^4$, and prove that $\operatorname{span}(r_1, r_2) = U$.
+>2. Apply *Lemma: The Linear Dependence Lemma* to the full four-reaction list $r_1, r_2, r_3, r_4$ to identify the smallest redundant index $k$, express $r_4$ as a linear combination of $r_1, r_2$, and verify that $\operatorname{span}(r_1, r_2, r_3, r_4) = \operatorname{span}(r_1, r_2) = U$.
+>3. Using *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List*, determine the maximum length of any linearly independent reaction list in $U$ and the minimum length of any spanning list for $U$, and test membership in $U$ for $y = (-3, -2, 2, 1)$ and $z = (-1, -1, 1, 1)$.
+>
+>**Solution:**
+>
+>**Step 1: Linear Independence and Spanning of $U$ by $r_1, r_2$:**
+>Direct substitution into step 16 confirms $r_1, r_2, r_3, r_4 \in U$: for instance, $r_1$ satisfies $-2 + 2 + 0 = 0$ and $2(-1) + 2 + 0 = 0$, while $r_4$ satisfies $-1 + 2 - 1 = 0$ and $0 + 2 + 2(-1) = 0$. To test linear independence of $r_1, r_2$, set $a_1 r_1 + a_2 r_2 = (0, 0, 0, 0)$:
+>$$
+>\begin{gather}
+>(-2a_1,\, -a_1 - a_2,\, 2a_1 - 2a_2,\, 2a_2) = (0, 0, 0, 0) \tag{17}
+>\end{gather}
+>$$
+>Equating the first and fourth entries of step 17 forces $-2a_1 = 0$ and $2a_2 = 0$, so $a_1 = a_2 = 0$. Hence $r_1, r_2$ is linearly independent. By *Theorem: Span as the Smallest Containing Subspace*, $\operatorname{span}(r_1, r_2) \subseteq U$ because $r_1, r_2 \in U$. Conversely, let $x = (x_1, x_2, x_3, x_4) \in U$. Selecting $a_1 := -\frac{1}{2}x_1$ and $a_2 := \frac{1}{2}x_4$, the atomic balances $x_3 = -x_1 - x_4$ and $x_2 = -\frac{1}{2}x_3 - x_4 = \frac{1}{2}x_1 - \frac{1}{2}x_4$ yield:
+>$$
+>\begin{gather}
+>a_1 r_1 + a_2 r_2 = \left(x_1,\, \frac{1}{2}x_1 - \frac{1}{2}x_4,\, -x_1 - x_4,\, x_4\right) = (x_1, x_2, x_3, x_4) \tag{18}
+>\end{gather}
+>$$
+>Step 18 establishes $U \subseteq \operatorname{span}(r_1, r_2)$, proving $\operatorname{span}(r_1, r_2) = U$.
+>
+>**Step 2: Sequential Pruning via the Linear Dependence Lemma:**
+>Inspect $r_1, r_2, r_3, r_4$ sequentially:
+>- $r_1 \neq (0, 0, 0, 0)$, so $k = 1$ fails.
+>- Because $r_1, r_2$ is linearly independent, $r_2 \notin \operatorname{span}(r_1)$ by item 5 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*, so $k = 2$ fails.
+>- Applying step 18 to $r_3 = (-1, -1, 0, 1)$ gives $a_1 = -\frac{1}{2}(-1) = \frac{1}{2}$ and $a_2 = \frac{1}{2}(1) = \frac{1}{2}$, verifying:
+>$$
+>\begin{gather}
+>r_3 = \frac{1}{2} r_1 + \frac{1}{2} r_2 \tag{19}
+>\end{gather}
+>$$
+>Thus $k = 3$ is the smallest index satisfying *Lemma: The Linear Dependence Lemma*, and removing $r_3$ preserves the span. Applying step 18 to $r_4 = (-1, 0, 2, -1)$ similarly gives $a_1 = \frac{1}{2}$ and $a_2 = -\frac{1}{2}$, yielding $r_4 = \frac{1}{2} r_1 - \frac{1}{2} r_2 \in \operatorname{span}(r_1, r_2)$. Removing $r_4$ by a second application of *Lemma: The Linear Dependence Lemma* yields $\operatorname{span}(r_1, r_2, r_3, r_4) = \operatorname{span}(r_1, r_2) = U$.
+>
+>**Step 3: Capacity Bounds and Membership Testing:**
+>Because $r_1, r_2$ spans $U$ with length $2$ and is linearly independent with length $2$, *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* guarantees that every linearly independent list in $U$ has length at most $2$ and every spanning list of $U$ has length at least $2$. For $y = (-3, -2, 2, 1)$, checking step 16 gives $-3 + 2 + 1 = 0$ and $2(-2) + 2 + 2 = 0$, so $y \in U = \operatorname{span}(r_1, r_2)$ with unique reaction extents $y = \frac{3}{2}r_1 + \frac{1}{2}r_2$ via step 18 and item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*. For $z = (-1, -1, 1, 1)$, carbon conservation fails because $-1 + 1 + 1 = 1 \neq 0$, so $z \notin U = \operatorname{span}(r_1, r_2)$.
 
-##### Premise
-In a high-temperature carbon-oxygen gasifier, track molar changes across the four chemical species arranged in the fixed tuple $(\text{C}, \text{O}_2, \text{CO}, \text{CO}_2)$ as a state vector $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$. Conservation of carbon ($\text{C}$) and oxygen ($\text{O}$) atoms confines all physically valid reaction-change vectors to the intersection subspace $U \subseteq \mathbb{R}^4$ defined by:
-$$
-\begin{gather}
-U := \big\{(x_1, x_2, x_3, x_4) \in \mathbb{R}^4 : x_1 + x_3 + x_4 = 0 \text{ and } 2x_2 + x_3 + 2x_4 = 0\big\} \tag{16}
-\end{gather}
-$$
-Four elementary reaction pathways are cataloged in a kinetic mechanism:
-- Partial oxidation ($2\text{C} + \text{O}_2 \to 2\text{CO}$): $r_1 := (-2, -1, 2, 0)$
-- Carbon monoxide oxidation ($2\text{CO} + \text{O}_2 \to 2\text{CO}_2$): $r_2 := (0, -1, -2, 2)$
-- Complete combustion ($\text{C} + \text{O}_2 \to \text{CO}_2$): $r_3 := (-1, -1, 0, 1)$
-- Boudouard gasification ($\text{C} + \text{CO}_2 \to 2\text{CO}$): $r_4 := (-1, 0, 2, -1)$
+>[!example]- Example: Planar Truss Nodal Force Independence (Structural Engineering)
+>
+>**Premise:**
+>At a pin-jointed structural node, axial forces transmitted by connected truss members act along unit direction vectors in either the planar workspace $\mathbb{R}^2$ or the spatial workspace $\mathbb{R}^3$. Consider first a planar joint carrying three concurrent member directions at angles $0^\circ$, $60^\circ$, and $120^\circ$:
+>$$
+>\begin{gather}
+>f_1 := (1, 0), \qquad f_2 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right), \qquad f_3 := \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right) \tag{20}
+>\end{gather}
+>$$
+>Consider next a spatial joint obtained by elevating the third member out of the horizontal plane into $\mathbb{R}^3$:
+>$$
+>\begin{gather}
+>g_1 := (1, 0, 0), \qquad g_2 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right), \qquad g_3 := \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}, 1\right) \tag{21}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Using *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List*, prove without solving equations that $f_1, f_2, f_3$ in step 20 cannot be linearly independent in $\mathbb{R}^2$, exhibit an explicit nonzero self-equilibrating relation among $f_1, f_2, f_3$, and explain its physical implication via *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*.
+>2. Prove that the spatial list $g_1, g_2, g_3$ in step 21 is both linearly independent in $\mathbb{R}^3$ and spans $\mathbb{R}^3$.
+>3. Determine the unique axial force multipliers $(c_1, c_2, c_3)$ required to equilibrate the spatial nodal load $p = (3, 2\sqrt{3}, 2) \in \mathbb{R}^3$, and prove why adding any fourth member $g_4 \in \mathbb{R}^3$ renders the member list linearly dependent.
+>
+>**Solution:**
+>
+>**Step 1: Planar Over-Constrained Indeterminacy in $\mathbb{R}^2$:**
+>By step 3 with $n = 2$, the standard list $(1, 0), (0, 1)$ of length $2$ spans $\mathbb{R}^2$. By *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List*, no list of length $3$ can be linearly independent in $\mathbb{R}^2$; hence $f_1, f_2, f_3$ in step 20 is linearly dependent. Direct arithmetic exhibits a nontrivial zero combination:
+>$$
+>\begin{gather}
+>1 \cdot f_1 - 1 \cdot f_2 + 1 \cdot f_3 = (1, 0) - \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) + \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = (0, 0) \tag{22}
+>\end{gather}
+>$$
+>Physically, step 22 represents a nonzero internal self-stress state carrying zero external load. By item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*, any planar nodal load $q \in \operatorname{span}(f_1, f_2, f_3) = \mathbb{R}^2$ admits infinitely many distinct axial force assignments $(c_1, c_2, c_3)$—specifically $(c_1 + t, c_2 - t, c_3 + t)$ for every $t \in \mathbb{R}$—rendering the planar joint statically indeterminate.
+>
+>**Step 2: Linear Independence and Spanning of Spatial Members in $\mathbb{R}^3$:**
+>Test linear independence of $g_1, g_2, g_3$ in step 21 by setting $c_1 g_1 + c_2 g_2 + c_3 g_3 = (0, 0, 0)$:
+>$$
+>\begin{gather}
+>\left(c_1 + \frac{1}{2}c_2 - \frac{1}{2}c_3,\; \frac{\sqrt{3}}{2}c_2 + \frac{\sqrt{3}}{2}c_3,\; c_3\right) = (0, 0, 0) \tag{23}
+>\end{gather}
+>$$
+>Equating the third coordinate of step 23 forces $c_3 = 0$. Substituting $c_3 = 0$ into the second coordinate gives $\frac{\sqrt{3}}{2}c_2 = 0$, forcing $c_2 = 0$. Substituting $c_2 = c_3 = 0$ into the first coordinate forces $c_1 = 0$. Hence $g_1, g_2, g_3$ is linearly independent in $\mathbb{R}^3$. Moreover, for an arbitrary target load $(p_x, p_y, p_z) \in \mathbb{R}^3$, setting:
+>$$
+>\begin{gather}
+>c_3 := p_z, \qquad c_2 := \frac{2}{\sqrt{3}} p_y - p_z, \qquad c_1 := p_x - \frac{1}{\sqrt{3}} p_y + p_z \tag{24}
+>\end{gather}
+>$$
+>satisfies $c_1 g_1 + c_2 g_2 + c_3 g_3 = (p_x, p_y, p_z)$ identically, proving that $g_1, g_2, g_3$ spans $\mathbb{R}^3$.
+>
+>**Step 3: Unique Force Resolution and Spatial Capacity Limit:**
+>Substituting $p = (3, 2\sqrt{3}, 2)$ into step 24 yields $c_3 = 2$, $c_2 = \frac{2}{\sqrt{3}}(2\sqrt{3}) - 2 = 2$, and $c_1 = 3 - \frac{1}{\sqrt{3}}(2\sqrt{3}) + 2 = 3$. Direct verification confirms:
+>$$
+>\begin{gather}
+>3(1, 0, 0) + 2\left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right) + 2\left(-\frac{1}{2}, \frac{\sqrt{3}}{2}, 1\right) = (3 + 1 - 1,\, \sqrt{3} + \sqrt{3},\, 2) = (3, 2\sqrt{3}, 2) \tag{25}
+>\end{gather}
+>$$
+>Because $g_1, g_2, g_3$ is linearly independent, item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* guarantees that $(3, 2, 2)$ in step 25 is the sole axial force assignment equilibrating $p$. Finally, because $(1, 0, 0), (0, 1, 0), (0, 0, 1)$ spans $\mathbb{R}^3$ with length $3$, *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* guarantees that adjoining any fourth member $g_4 \in \mathbb{R}^3$ creates a length-$4$ list in $\mathbb{R}^3$ that is necessarily linearly dependent.
 
-##### Problem Statement
-1. Verify that every $r_k$ ($k \in \{1, 2, 3, 4\}$) lies in $U$ of step 16, prove that $r_1, r_2$ is linearly independent in $\mathbb{R}^4$, and prove that $\operatorname{span}(r_1, r_2) = U$.
-2. Apply *Lemma: The Linear Dependence Lemma* to the full four-reaction list $r_1, r_2, r_3, r_4$ to identify the smallest redundant index $k$, express $r_4$ as a linear combination of $r_1, r_2$, and verify that $\operatorname{span}(r_1, r_2, r_3, r_4) = \operatorname{span}(r_1, r_2) = U$.
-3. Using *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List*, determine the maximum length of any linearly independent reaction list in $U$ and the minimum length of any spanning list for $U$, and test membership in $U$ for $y = (-3, -2, 2, 1)$ and $z = (-1, -1, 1, 1)$.
+>[!example]- Example: Harmonic Mode Independence via Strategic Phase Evaluation (Acoustics and Signal Processing)
+>
+>**Premise:**
+>In acoustic resonance synthesis inside the real function space $\mathbb{R}^{\mathbb{R}}$, steady-state pressure envelopes are superposed from harmonic cosine partials $h_0, h_1, h_2, h_3 \in \mathbb{R}^{\mathbb{R}}$ defined for all $t \in \mathbb{R}$ by:
+>$$
+>\begin{gather}
+>h_0(t) := 1, \qquad h_1(t) := \cos t, \qquad h_2(t) := \cos(2t), \qquad h_3(t) := \cos(3t) \tag{26}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Prove that the four-mode list $h_0, h_1, h_2, h_3$ in step 26 is linearly independent in $\mathbb{R}^{\mathbb{R}}$ strictly by evaluating a zero linear combination at the four strategic phases $t = 0$, $t = \pi$, $t = \frac{\pi}{2}$, and $t = \frac{\pi}{3}$.
+>2. Express the composite nonlinear acoustic response $s(t) := 4\cos^3 t - 3\cos t + 2\cos^2 t$ as a linear combination of $h_0, h_1, h_2, h_3$, and justify why those spectral weights are unique.
+>3. Prove that the quadrature fundamental $g(t) := \sin t$ does not belong to $\operatorname{span}(h_0, h_1, h_2, h_3)$, and deduce that $h_0, h_1, h_2, h_3, g$ is linearly independent in $\mathbb{R}^{\mathbb{R}}$.
+>
+>**Solution:**
+>
+>**Step 1: Linear Independence via Strategic Phase Evaluation:**
+>Suppose $a_0, a_1, a_2, a_3 \in \mathbb{R}$ satisfy $a_0 h_0 + a_1 h_1 + a_2 h_2 + a_3 h_3 = 0_{\mathbb{R}^{\mathbb{R}}}$, meaning:
+>$$
+>\begin{gather}
+>a_0 + a_1 \cos t + a_2 \cos(2t) + a_3 \cos(3t) = 0 \quad \text{for all } t \in \mathbb{R} \tag{27}
+>\end{gather}
+>$$
+>Evaluating step 27 at $t = 0$ and $t = \pi$ gives:
+>$$
+>\begin{align}
+>a_0 + a_1 + a_2 + a_3 &= 0 \\[2mm]
+>a_0 - a_1 + a_2 - a_3 &= 0 \tag{28}
+>\end{align}
+>$$
+>Adding the two equations of step 28 yields $2(a_0 + a_2) = 0$, so $a_2 = -a_0$; subtracting the second from the first yields $2(a_1 + a_3) = 0$, so $a_3 = -a_1$. Next, evaluating step 27 at $t = \frac{\pi}{2}$ (where $\cos(\frac{\pi}{2}) = 0$, $\cos(\pi) = -1$, and $\cos(\frac{3\pi}{2}) = 0$) gives $a_0 - a_2 = 0$, or $a_2 = a_0$. Combining $a_2 = -a_0$ with $a_2 = a_0$ forces $2a_0 = 0$, hence $a_0 = 0$ and $a_2 = 0$. Finally, evaluating step 27 at $t = \frac{\pi}{3}$ with $a_0 = a_2 = 0$ (and $\cos(\frac{\pi}{3}) = \frac{1}{2}$, $\cos(\pi) = -1$) gives:
+>$$
+>\begin{gather}
+>\frac{1}{2}a_1 - a_3 = 0 \tag{29}
+>\end{gather}
+>$$
+>Substituting $a_3 = -a_1$ into step 29 gives $\frac{3}{2}a_1 = 0$, forcing $a_1 = 0$ and $a_3 = 0$. Therefore $h_0, h_1, h_2, h_3$ is linearly independent in $\mathbb{R}^{\mathbb{R}}$.
+>
+>**Step 2: Unique Harmonic Expansion of the Nonlinear Acoustic Waveform:**
+>Applying the trigonometric identities $\cos(3t) = 4\cos^3 t - 3\cos t$ and $2\cos^2 t = 1 + \cos(2t)$ established via [[Proof of Trigonometric Addition Formulas via Euler's Homomorphism]] converts $s(t)$ into:
+>$$
+>\begin{gather}
+>s(t) = 1 \cdot h_0(t) + 0 \cdot h_1(t) + 1 \cdot h_2(t) + 1 \cdot h_3(t) \tag{30}
+>\end{gather}
+>$$
+>Thus $s \in \operatorname{span}(h_0, h_1, h_2, h_3)$ with harmonic amplitudes $(1, 0, 1, 1)$. Because $h_0, h_1, h_2, h_3$ was proved linearly independent in step 1, item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* guarantees that the decomposition in step 30 is unique.
+>
+>**Step 3: Exclusion of the Quadrature Mode and Extension of Independence:**
+>Every function $f \in \operatorname{span}(h_0, h_1, h_2, h_3)$ is a linear combination of even cosine functions and therefore satisfies $f(-t) = f(t)$ for all $t \in \mathbb{R}$. By contrast, $g(t) := \sin t$ satisfies $g(\frac{\pi}{2}) = 1 \neq -1 = g(-\frac{\pi}{2})$, so $g \notin \operatorname{span}(h_0, h_1, h_2, h_3)$. By item 5 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*, adjoining $g$ preserves linear independence, making $h_0, h_1, h_2, h_3, g$ linearly independent in $\mathbb{R}^{\mathbb{R}}$.
 
-##### Solution
+>[!example]- Example: Admissible Laminar Pipe-Flow Velocity Profiles (Fluid Mechanics)
+>
+>**Premise:**
+>In steady axisymmetric flow through a cylindrical pipe of normalized radius $1$, candidate radial velocity profiles $u : \mathbb{R} \to \mathbb{R}$ are approximated within the polynomial space $\mathcal{P}_4(\mathbb{R})$ of degree at most $4$. The physical no-slip condition at the pipe wall ($r = 1$) restricts admissible profiles to the set:
+>$$
+>\begin{gather}
+>U := \big\{p \in \mathcal{P}_4(\mathbb{R}) : p(1) = 0\big\} \tag{31}
+>\end{gather}
+>$$
+>Consider the four wall-vanishing polynomial modes $q_1, q_2, q_3, q_4 \in U$ defined for all $r \in \mathbb{R}$ by:
+>$$
+>\begin{gather}
+>q_1(r) := r - 1, \qquad q_2(r) := r^2 - 1, \qquad q_3(r) := r^3 - 1, \qquad q_4(r) := r^4 - 1 \tag{32}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Prove via *Theorem: Subspace Criterion* and *Theorem: Subspaces of Finite-Dimensional Vector Spaces are Finite-Dimensional* that $U$ in step 31 is a finite-dimensional subspace of $\mathcal{P}_4(\mathbb{R})$, and prove that $\operatorname{span}(q_1, q_2, q_3, q_4) = U$.
+>2. Prove using *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces* that $q_1, q_2, q_3, q_4$ in step 32 is linearly independent in $U$, and express the classical parabolic Hagen–Poiseuille profile $u_{\text{HP}}(r) := U_{\max}(1 - r^2)$ (for centerline speed $U_{\max} > 0$) uniquely in terms of $q_1, q_2, q_3, q_4$.
+>3. Apply *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* to prove both that no three polynomials can span $U$ and that any five polynomials $p_0, p_1, p_2, p_3, p_4 \in U$ must be linearly dependent.
+>
+>**Solution:**
+>
+>**Step 1: Subspace Verification, Finite-Dimensionality, and Spanning of $U$:**
+>By *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces*, $\mathcal{P}_4(\mathbb{F})$ with $\mathbb{F} = \mathbb{R}$ is finite-dimensional. Test $U$ in step 31 against *Theorem: Subspace Criterion*:
+>- The zero polynomial $0_{\mathcal{P}_4(\mathbb{R})}$ satisfies $0_{\mathcal{P}_4(\mathbb{R})}(1) = 0$, so $0_{\mathcal{P}_4(\mathbb{R})} \in U$.
+>- For any $p, q \in U$ and $a \in \mathbb{R}$, $(p + q)(1) = p(1) + q(1) = 0 + 0 = 0$ and $(ap)(1) = a p(1) = 0$, while $p + q, ap \in \mathcal{P}_4(\mathbb{R})$.
+>
+>Thus $U$ is a subspace of $\mathcal{P}_4(\mathbb{R})$, and *Theorem: Subspaces of Finite-Dimensional Vector Spaces are Finite-Dimensional* guarantees that $U$ is finite-dimensional. Because $q_k(1) = 1^k - 1 = 0$ for each $k \in \{1, 2, 3, 4\}$, every $q_k \in U$, so $\operatorname{span}(q_1, q_2, q_3, q_4) \subseteq U$ by *Theorem: Span as the Smallest Containing Subspace*. Conversely, let $p \in U$, and write $p(r) = a_0 + a_1 r + a_2 r^2 + a_3 r^3 + a_4 r^4$. Evaluating at $r = 1$ forces $p(1) = a_0 + a_1 + a_2 + a_3 + a_4 = 0$, so $a_0 = -(a_1 + a_2 + a_3 + a_4)$. Substituting $a_0$ yields:
+>$$
+>\begin{gather}
+>p(r) = a_1(r - 1) + a_2(r^2 - 1) + a_3(r^3 - 1) + a_4(r^4 - 1) = a_1 q_1(r) + a_2 q_2(r) + a_3 q_3(r) + a_4 q_4(r) \tag{33}
+>\end{gather}
+>$$
+>Step 33 establishes $U \subseteq \operatorname{span}(q_1, q_2, q_3, q_4)$, whence $\operatorname{span}(q_1, q_2, q_3, q_4) = U$.
+>
+>**Step 2: Linear Independence of $q_1, q_2, q_3, q_4$ and the Hagen–Poiseuille Profile:**
+>Suppose $c_1, c_2, c_3, c_4 \in \mathbb{R}$ satisfy $c_1 q_1 + c_2 q_2 + c_3 q_3 + c_4 q_4 = 0_{\mathcal{P}_4(\mathbb{R})}$. Expanding by powers of $r$ gives for all $r \in \mathbb{R}$:
+>$$
+>\begin{gather}
+>-(c_1 + c_2 + c_3 + c_4) + c_1 r + c_2 r^2 + c_3 r^3 + c_4 r^4 = 0 \tag{34}
+>\end{gather}
+>$$
+>By item 2 of *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces*, every coefficient in step 34 vanishes identically, forcing $c_1 = c_2 = c_3 = c_4 = 0$. Therefore $q_1, q_2, q_3, q_4$ is linearly independent in $U$. In particular, the Hagen–Poiseuille profile $u_{\text{HP}}(r) = U_{\max}(1 - r^2)$ admits the unique modal representation $u_{\text{HP}} = 0 \cdot q_1 - U_{\max} q_2 + 0 \cdot q_3 + 0 \cdot q_4$ by item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*.
+>
+>**Step 3: Lower Spanning Bound and Five-Profile Dependence in $U$:**
+>Because $q_1, q_2, q_3, q_4$ is a linearly independent list of length $4$ in $U$, *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* forbids any list of length $3$ from spanning $U$. Next, let $p_0, p_1, p_2, p_3, p_4 \in U$ be any five admissible profiles. Because every function in $\operatorname{span}(p_0, p_1, p_2, p_3, p_4)$ vanishes at $r = 1$, the constant polynomial $1 \in \mathcal{P}_4(\mathbb{R})$ (which satisfies $1 \neq 0$ at $r = 1$) does not belong to $\operatorname{span}(p_0, p_1, p_2, p_3, p_4)$. If $p_0, p_1, p_2, p_3, p_4$ were linearly independent, item 5 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* would imply that $p_0, p_1, p_2, p_3, p_4, 1$ is a linearly independent list of length $6$ in $\mathcal{P}_4(\mathbb{R})$, violating *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* against the length-$5$ spanning list $1, r, r^2, r^3, r^4$ of $\mathcal{P}_4(\mathbb{R})$. Thus $p_0, p_1, p_2, p_3, p_4$ is linearly dependent in $U$.
 
-**Step 1: Linear Independence and Spanning of $U$ by $r_1, r_2$:**
-Direct substitution into step 16 confirms $r_1, r_2, r_3, r_4 \in U$: for instance, $r_1$ satisfies $-2 + 2 + 0 = 0$ and $2(-1) + 2 + 0 = 0$, while $r_4$ satisfies $-1 + 2 - 1 = 0$ and $0 + 2 + 2(-1) = 0$. To test linear independence of $r_1, r_2$, set $a_1 r_1 + a_2 r_2 = (0, 0, 0, 0)$:
-$$
-\begin{gather}
-(-2a_1,\, -a_1 - a_2,\, 2a_1 - 2a_2,\, 2a_2) = (0, 0, 0, 0) \tag{17}
-\end{gather}
-$$
-Equating the first and fourth entries of step 17 forces $-2a_1 = 0$ and $2a_2 = 0$, so $a_1 = a_2 = 0$. Hence $r_1, r_2$ is linearly independent. By *Theorem: Span as the Smallest Containing Subspace*, $\operatorname{span}(r_1, r_2) \subseteq U$ because $r_1, r_2 \in U$. Conversely, let $x = (x_1, x_2, x_3, x_4) \in U$. Selecting $a_1 := -\frac{1}{2}x_1$ and $a_2 := \frac{1}{2}x_4$, the atomic balances $x_3 = -x_1 - x_4$ and $x_2 = -\frac{1}{2}x_3 - x_4 = \frac{1}{2}x_1 - \frac{1}{2}x_4$ yield:
-$$
-\begin{gather}
-a_1 r_1 + a_2 r_2 = \left(x_1,\, \frac{1}{2}x_1 - \frac{1}{2}x_4,\, -x_1 - x_4,\, x_4\right) = (x_1, x_2, x_3, x_4) \tag{18}
-\end{gather}
-$$
-Step 18 establishes $U \subseteq \operatorname{span}(r_1, r_2)$, proving $\operatorname{span}(r_1, r_2) = U$.
+>[!example]- Example: Discrete-Time Geometric Impulse Response Modes (Control Engineering)
+>
+>**Premise:**
+>In discrete-time linear systems modeled inside the real sequence space $\mathbb{R}^\infty$, a single-pole mode with decay rate $r \in (0, 1)$ generates the geometric impulse response sequence:
+>$$
+>\begin{gather}
+>e_r := (1, r, r^2, r^3, \dots) \in \mathbb{R}^\infty \tag{35}
+>\end{gather}
+>$$
+>whose $k$-th entry ($k \in \{1, 2, 3, \dots\}$) equals $r^{k - 1}$. Let $U_{\text{stab}} \subseteq \mathbb{R}^\infty$ denote the subspace of all sequences $(x_1, x_2, \dots) \in \mathbb{R}^\infty$ satisfying $\lim_{k \to \infty} x_k = 0$ (verified to be a subspace in [[Chapter 3 - Subspaces, Sums, and Direct Sums]]).
+>
+>**Problem Statement:**
+>1. For any finite collection of distinct pole rates $0 < r_1 < r_2 < \cdots < r_m < 1$, prove that the geometric mode list $e_{r_1}, \dots, e_{r_m}$ from step 35 is linearly independent in $\mathbb{R}^\infty$ (and in $U_{\text{stab}}$) using asymptotic ratio limits.
+>2. Invoke *Theorem: Sequential Characterization of Infinite-Dimensional Vector Spaces* with the explicit pole sequence $r_j := \frac{j}{j + 1}$ ($j = 1, 2, \dots$) to prove that $U_{\text{stab}}$ (and $\mathbb{R}^\infty$) is infinite-dimensional.
+>3. For the three-mode transient $y := 2 e_{1/2} - 3 e_{2/3} + 4 e_{3/4}$, compute the initial samples $(y_1, y_2, y_3)$, justify why the modal weights $(2, -3, 4)$ are uniquely determined by $y$, and verify that adjoining a fourth pole mode $e_{4/5}$ preserves linear independence.
+>
+>**Solution:**
+>
+>**Step 1: Linear Independence via Dominant-Pole Asymptotic Ratios:**
+>Because $0 < r_j < 1$, [[Proof of Theorem About r and n]] confirms $\lim_{k \to \infty} r_j^{k - 1} = 0$, so $e_{r_j} \in U_{\text{stab}}$. Suppose $c_1, \dots, c_m \in \mathbb{R}$ satisfy $c_1 e_{r_1} + \cdots + c_m e_{r_m} = 0_{\mathbb{R}^\infty}$, which states coordinatewise that:
+>$$
+>\begin{gather}
+>c_1 r_1^{k - 1} + c_2 r_2^{k - 1} + \cdots + c_m r_m^{k - 1} = 0 \quad \text{for all } k \in \{1, 2, 3, \dots\} \tag{36}
+>\end{gather}
+>$$
+>Assume toward a contradiction that not all $c_1, \dots, c_m$ equal zero, and let $p \in \{1, \dots, m\}$ be the largest index such that $c_p \neq 0$ (the dominant surviving pole). Dropping zero terms with $j > p$ and dividing step 36 by $r_p^{k - 1} > 0$ produces:
+>$$
+>\begin{gather}
+>c_p + \sum_{j = 1}^{p - 1} c_j \left(\frac{r_j}{r_p}\right)^{k - 1} = 0 \quad \text{for all } k \in \{1, 2, 3, \dots\} \tag{37}
+>\end{gather}
+>$$
+>For every $j \in \{1, \dots, p - 1\}$, the strict ordering $0 < r_j < r_p$ implies $0 < \frac{r_j}{r_p} < 1$, so $\lim_{k \to \infty} \left(\frac{r_j}{r_p}\right)^{k - 1} = 0$. Passing to the limit $k \to \infty$ in step 37 via [[Proof of Arithmetic Operations Involving Limits]] forces $c_p = 0$, contradicting $c_p \neq 0$. Therefore $c_1 = \cdots = c_m = 0$, proving that $e_{r_1}, \dots, e_{r_m}$ is linearly independent.
+>
+>**Step 2: Infinite-Dimensionality of $U_{\text{stab}}$ via Sequential Poles:**
+>Define the infinite sequence of vectors $v_1, v_2, \dots \in U_{\text{stab}}$ by setting $v_j := e_{r_j}$ with $r_j := \frac{j}{j + 1}$ for each $j \in \{1, 2, 3, \dots\}$. Because $\frac{1}{2} < \frac{2}{3} < \cdots < \frac{m}{m + 1} < 1$ holds for every positive integer $m$, step 1 proves that every finite prefix $v_1, \dots, v_m$ is linearly independent in $U_{\text{stab}}$. By *Theorem: Sequential Characterization of Infinite-Dimensional Vector Spaces*, $U_{\text{stab}}$ is infinite-dimensional; furthermore, by the contrapositive of *Theorem: Subspaces of Finite-Dimensional Vector Spaces are Finite-Dimensional*, the ambient space $\mathbb{R}^\infty$ is infinite-dimensional as well.
+>
+>**Step 3: Modal Synthesis, Uniqueness, and Mode Extension:**
+>For $y := 2 e_{1/2} - 3 e_{2/3} + 4 e_{3/4}$, entrywise evaluation gives:
+>$$
+>\begin{align}
+>y_1 &= 2(1) - 3(1) + 4(1) = 3 \\[2mm]
+>y_2 &= 2\left(\frac{1}{2}\right) - 3\left(\frac{2}{3}\right) + 4\left(\frac{3}{4}\right) = 1 - 2 + 3 = 2 \\[2mm]
+>y_3 &= 2\left(\frac{1}{4}\right) - 3\left(\frac{4}{9}\right) + 4\left(\frac{9}{16}\right) = \frac{1}{2} - \frac{4}{3} + \frac{9}{4} = \frac{17}{12} \tag{38}
+>\end{align}
+>$$
+>Because $e_{1/2}, e_{2/3}, e_{3/4}$ is linearly independent by step 1, item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* guarantees that $(2, -3, 4)$ in step 38 are the unique modal weights synthesizing the full trajectory $y$. Finally, because $\frac{1}{2} < \frac{2}{3} < \frac{3}{4} < \frac{4}{5} < 1$, step 1 also guarantees that $e_{1/2}, e_{2/3}, e_{3/4}, e_{4/5}$ is linearly independent; equivalently, by item 5 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*, the slower mode $e_{4/5}$ cannot lie in $\operatorname{span}(e_{1/2}, e_{2/3}, e_{3/4})$.
 
-**Step 2: Sequential Pruning via the Linear Dependence Lemma:**
-Inspect $r_1, r_2, r_3, r_4$ sequentially:
-- $r_1 \neq (0, 0, 0, 0)$, so $k = 1$ fails.
-- Because $r_1, r_2$ is linearly independent, $r_2 \notin \operatorname{span}(r_1)$ by item 5 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*, so $k = 2$ fails.
-- Applying step 18 to $r_3 = (-1, -1, 0, 1)$ gives $a_1 = -\frac{1}{2}(-1) = \frac{1}{2}$ and $a_2 = \frac{1}{2}(1) = \frac{1}{2}$, verifying:
-$$
-\begin{gather}
-r_3 = \frac{1}{2} r_1 + \frac{1}{2} r_2 \tag{19}
-\end{gather}
-$$
-Thus $k = 3$ is the smallest index satisfying *Lemma: The Linear Dependence Lemma*, and removing $r_3$ preserves the span. Applying step 18 to $r_4 = (-1, 0, 2, -1)$ similarly gives $a_1 = \frac{1}{2}$ and $a_2 = -\frac{1}{2}$, yielding $r_4 = \frac{1}{2} r_1 - \frac{1}{2} r_2 \in \operatorname{span}(r_1, r_2)$. Removing $r_4$ by a second application of *Lemma: The Linear Dependence Lemma* yields $\operatorname{span}(r_1, r_2, r_3, r_4) = \operatorname{span}(r_1, r_2) = U$.
-
-**Step 3: Capacity Bounds and Membership Testing:**
-Because $r_1, r_2$ spans $U$ with length $2$ and is linearly independent with length $2$, *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* guarantees that every linearly independent list in $U$ has length at most $2$ and every spanning list of $U$ has length at least $2$. For $y = (-3, -2, 2, 1)$, checking step 16 gives $-3 + 2 + 1 = 0$ and $2(-2) + 2 + 2 = 0$, so $y \in U = \operatorname{span}(r_1, r_2)$ with unique reaction extents $y = \frac{3}{2}r_1 + \frac{1}{2}r_2$ via step 18 and item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*. For $z = (-1, -1, 1, 1)$, carbon conservation fails because $-1 + 1 + 1 = 1 \neq 0$, so $z \notin U = \operatorname{span}(r_1, r_2)$.
-
-### Structural Engineering: Planar Truss Nodal Force Independence
-
-##### Premise
-At a pin-jointed structural node, axial forces transmitted by connected truss members act along unit direction vectors in either the planar workspace $\mathbb{R}^2$ or the spatial workspace $\mathbb{R}^3$. Consider first a planar joint carrying three concurrent member directions at angles $0^\circ$, $60^\circ$, and $120^\circ$:
-$$
-\begin{gather}
-f_1 := (1, 0), \qquad f_2 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right), \qquad f_3 := \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right) \tag{20}
-\end{gather}
-$$
-Consider next a spatial joint obtained by elevating the third member out of the horizontal plane into $\mathbb{R}^3$:
-$$
-\begin{gather}
-g_1 := (1, 0, 0), \qquad g_2 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right), \qquad g_3 := \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}, 1\right) \tag{21}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Using *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List*, prove without solving equations that $f_1, f_2, f_3$ in step 20 cannot be linearly independent in $\mathbb{R}^2$, exhibit an explicit nonzero self-equilibrating relation among $f_1, f_2, f_3$, and explain its physical implication via *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*.
-2. Prove that the spatial list $g_1, g_2, g_3$ in step 21 is both linearly independent in $\mathbb{R}^3$ and spans $\mathbb{R}^3$.
-3. Determine the unique axial force multipliers $(c_1, c_2, c_3)$ required to equilibrate the spatial nodal load $p = (3, 2\sqrt{3}, 2) \in \mathbb{R}^3$, and prove why adding any fourth member $g_4 \in \mathbb{R}^3$ renders the member list linearly dependent.
-
-##### Solution
-
-**Step 1: Planar Over-Constrained Indeterminacy in $\mathbb{R}^2$:**
-By step 3 with $n = 2$, the standard list $(1, 0), (0, 1)$ of length $2$ spans $\mathbb{R}^2$. By *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List*, no list of length $3$ can be linearly independent in $\mathbb{R}^2$; hence $f_1, f_2, f_3$ in step 20 is linearly dependent. Direct arithmetic exhibits a nontrivial zero combination:
-$$
-\begin{gather}
-1 \cdot f_1 - 1 \cdot f_2 + 1 \cdot f_3 = (1, 0) - \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) + \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = (0, 0) \tag{22}
-\end{gather}
-$$
-Physically, step 22 represents a nonzero internal self-stress state carrying zero external load. By item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*, any planar nodal load $q \in \operatorname{span}(f_1, f_2, f_3) = \mathbb{R}^2$ admits infinitely many distinct axial force assignments $(c_1, c_2, c_3)$—specifically $(c_1 + t, c_2 - t, c_3 + t)$ for every $t \in \mathbb{R}$—rendering the planar joint statically indeterminate.
-
-**Step 2: Linear Independence and Spanning of Spatial Members in $\mathbb{R}^3$:**
-Test linear independence of $g_1, g_2, g_3$ in step 21 by setting $c_1 g_1 + c_2 g_2 + c_3 g_3 = (0, 0, 0)$:
-$$
-\begin{gather}
-\left(c_1 + \frac{1}{2}c_2 - \frac{1}{2}c_3,\; \frac{\sqrt{3}}{2}c_2 + \frac{\sqrt{3}}{2}c_3,\; c_3\right) = (0, 0, 0) \tag{23}
-\end{gather}
-$$
-Equating the third coordinate of step 23 forces $c_3 = 0$. Substituting $c_3 = 0$ into the second coordinate gives $\frac{\sqrt{3}}{2}c_2 = 0$, forcing $c_2 = 0$. Substituting $c_2 = c_3 = 0$ into the first coordinate forces $c_1 = 0$. Hence $g_1, g_2, g_3$ is linearly independent in $\mathbb{R}^3$. Moreover, for an arbitrary target load $(p_x, p_y, p_z) \in \mathbb{R}^3$, setting:
-$$
-\begin{gather}
-c_3 := p_z, \qquad c_2 := \frac{2}{\sqrt{3}} p_y - p_z, \qquad c_1 := p_x - \frac{1}{\sqrt{3}} p_y + p_z \tag{24}
-\end{gather}
-$$
-satisfies $c_1 g_1 + c_2 g_2 + c_3 g_3 = (p_x, p_y, p_z)$ identically, proving that $g_1, g_2, g_3$ spans $\mathbb{R}^3$.
-
-**Step 3: Unique Force Resolution and Spatial Capacity Limit:**
-Substituting $p = (3, 2\sqrt{3}, 2)$ into step 24 yields $c_3 = 2$, $c_2 = \frac{2}{\sqrt{3}}(2\sqrt{3}) - 2 = 2$, and $c_1 = 3 - \frac{1}{\sqrt{3}}(2\sqrt{3}) + 2 = 3$. Direct verification confirms:
-$$
-\begin{gather}
-3(1, 0, 0) + 2\left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right) + 2\left(-\frac{1}{2}, \frac{\sqrt{3}}{2}, 1\right) = (3 + 1 - 1,\, \sqrt{3} + \sqrt{3},\, 2) = (3, 2\sqrt{3}, 2) \tag{25}
-\end{gather}
-$$
-Because $g_1, g_2, g_3$ is linearly independent, item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* guarantees that $(3, 2, 2)$ in step 25 is the sole axial force assignment equilibrating $p$. Finally, because $(1, 0, 0), (0, 1, 0), (0, 0, 1)$ spans $\mathbb{R}^3$ with length $3$, *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* guarantees that adjoining any fourth member $g_4 \in \mathbb{R}^3$ creates a length-$4$ list in $\mathbb{R}^3$ that is necessarily linearly dependent.
-
-### Acoustics and Signal Processing: Harmonic Mode Independence via Strategic Phase Evaluation
-
-##### Premise
-In acoustic resonance synthesis inside the real function space $\mathbb{R}^{\mathbb{R}}$, steady-state pressure envelopes are superposed from harmonic cosine partials $h_0, h_1, h_2, h_3 \in \mathbb{R}^{\mathbb{R}}$ defined for all $t \in \mathbb{R}$ by:
-$$
-\begin{gather}
-h_0(t) := 1, \qquad h_1(t) := \cos t, \qquad h_2(t) := \cos(2t), \qquad h_3(t) := \cos(3t) \tag{26}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Prove that the four-mode list $h_0, h_1, h_2, h_3$ in step 26 is linearly independent in $\mathbb{R}^{\mathbb{R}}$ strictly by evaluating a zero linear combination at the four strategic phases $t = 0$, $t = \pi$, $t = \frac{\pi}{2}$, and $t = \frac{\pi}{3}$.
-2. Express the composite nonlinear acoustic response $s(t) := 4\cos^3 t - 3\cos t + 2\cos^2 t$ as a linear combination of $h_0, h_1, h_2, h_3$, and justify why those spectral weights are unique.
-3. Prove that the quadrature fundamental $g(t) := \sin t$ does not belong to $\operatorname{span}(h_0, h_1, h_2, h_3)$, and deduce that $h_0, h_1, h_2, h_3, g$ is linearly independent in $\mathbb{R}^{\mathbb{R}}$.
-
-##### Solution
-
-**Step 1: Linear Independence via Strategic Phase Evaluation:**
-Suppose $a_0, a_1, a_2, a_3 \in \mathbb{R}$ satisfy $a_0 h_0 + a_1 h_1 + a_2 h_2 + a_3 h_3 = 0_{\mathbb{R}^{\mathbb{R}}}$, meaning:
-$$
-\begin{gather}
-a_0 + a_1 \cos t + a_2 \cos(2t) + a_3 \cos(3t) = 0 \quad \text{for all } t \in \mathbb{R} \tag{27}
-\end{gather}
-$$
-Evaluating step 27 at $t = 0$ and $t = \pi$ gives:
-$$
-\begin{align}
-a_0 + a_1 + a_2 + a_3 &= 0 \\[2mm]
-a_0 - a_1 + a_2 - a_3 &= 0 \tag{28}
-\end{align}
-$$
-Adding the two equations of step 28 yields $2(a_0 + a_2) = 0$, so $a_2 = -a_0$; subtracting the second from the first yields $2(a_1 + a_3) = 0$, so $a_3 = -a_1$. Next, evaluating step 27 at $t = \frac{\pi}{2}$ (where $\cos(\frac{\pi}{2}) = 0$, $\cos(\pi) = -1$, and $\cos(\frac{3\pi}{2}) = 0$) gives $a_0 - a_2 = 0$, or $a_2 = a_0$. Combining $a_2 = -a_0$ with $a_2 = a_0$ forces $2a_0 = 0$, hence $a_0 = 0$ and $a_2 = 0$. Finally, evaluating step 27 at $t = \frac{\pi}{3}$ with $a_0 = a_2 = 0$ (and $\cos(\frac{\pi}{3}) = \frac{1}{2}$, $\cos(\pi) = -1$) gives:
-$$
-\begin{gather}
-\frac{1}{2}a_1 - a_3 = 0 \tag{29}
-\end{gather}
-$$
-Substituting $a_3 = -a_1$ into step 29 gives $\frac{3}{2}a_1 = 0$, forcing $a_1 = 0$ and $a_3 = 0$. Therefore $h_0, h_1, h_2, h_3$ is linearly independent in $\mathbb{R}^{\mathbb{R}}$.
-
-**Step 2: Unique Harmonic Expansion of the Nonlinear Acoustic Waveform:**
-Applying the trigonometric identities $\cos(3t) = 4\cos^3 t - 3\cos t$ and $2\cos^2 t = 1 + \cos(2t)$ established via [[Proof of Trigonometric Addition Formulas via Euler's Homomorphism]] converts $s(t)$ into:
-$$
-\begin{gather}
-s(t) = 1 \cdot h_0(t) + 0 \cdot h_1(t) + 1 \cdot h_2(t) + 1 \cdot h_3(t) \tag{30}
-\end{gather}
-$$
-Thus $s \in \operatorname{span}(h_0, h_1, h_2, h_3)$ with harmonic amplitudes $(1, 0, 1, 1)$. Because $h_0, h_1, h_2, h_3$ was proved linearly independent in step 1, item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* guarantees that the decomposition in step 30 is unique.
-
-**Step 3: Exclusion of the Quadrature Mode and Extension of Independence:**
-Every function $f \in \operatorname{span}(h_0, h_1, h_2, h_3)$ is a linear combination of even cosine functions and therefore satisfies $f(-t) = f(t)$ for all $t \in \mathbb{R}$. By contrast, $g(t) := \sin t$ satisfies $g(\frac{\pi}{2}) = 1 \neq -1 = g(-\frac{\pi}{2})$, so $g \notin \operatorname{span}(h_0, h_1, h_2, h_3)$. By item 5 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*, adjoining $g$ preserves linear independence, making $h_0, h_1, h_2, h_3, g$ linearly independent in $\mathbb{R}^{\mathbb{R}}$.
-
-### Fluid Mechanics: Admissible Laminar Pipe-Flow Velocity Profiles
-
-##### Premise
-In steady axisymmetric flow through a cylindrical pipe of normalized radius $1$, candidate radial velocity profiles $u : \mathbb{R} \to \mathbb{R}$ are approximated within the polynomial space $\mathcal{P}_4(\mathbb{R})$ of degree at most $4$. The physical no-slip condition at the pipe wall ($r = 1$) restricts admissible profiles to the set:
-$$
-\begin{gather}
-U := \big\{p \in \mathcal{P}_4(\mathbb{R}) : p(1) = 0\big\} \tag{31}
-\end{gather}
-$$
-Consider the four wall-vanishing polynomial modes $q_1, q_2, q_3, q_4 \in U$ defined for all $r \in \mathbb{R}$ by:
-$$
-\begin{gather}
-q_1(r) := r - 1, \qquad q_2(r) := r^2 - 1, \qquad q_3(r) := r^3 - 1, \qquad q_4(r) := r^4 - 1 \tag{32}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Prove via *Theorem: Subspace Criterion* and *Theorem: Subspaces of Finite-Dimensional Vector Spaces are Finite-Dimensional* that $U$ in step 31 is a finite-dimensional subspace of $\mathcal{P}_4(\mathbb{R})$, and prove that $\operatorname{span}(q_1, q_2, q_3, q_4) = U$.
-2. Prove using *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces* that $q_1, q_2, q_3, q_4$ in step 32 is linearly independent in $U$, and express the classical parabolic Hagen–Poiseuille profile $u_{\text{HP}}(r) := U_{\max}(1 - r^2)$ (for centerline speed $U_{\max} > 0$) uniquely in terms of $q_1, q_2, q_3, q_4$.
-3. Apply *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* to prove both that no three polynomials can span $U$ and that any five polynomials $p_0, p_1, p_2, p_3, p_4 \in U$ must be linearly dependent.
-
-##### Solution
-
-**Step 1: Subspace Verification, Finite-Dimensionality, and Spanning of $U$:**
-By *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces*, $\mathcal{P}_4(\mathbb{F})$ with $\mathbb{F} = \mathbb{R}$ is finite-dimensional. Test $U$ in step 31 against *Theorem: Subspace Criterion*:
-- The zero polynomial $0_{\mathcal{P}_4(\mathbb{R})}$ satisfies $0_{\mathcal{P}_4(\mathbb{R})}(1) = 0$, so $0_{\mathcal{P}_4(\mathbb{R})} \in U$.
-- For any $p, q \in U$ and $a \in \mathbb{R}$, $(p + q)(1) = p(1) + q(1) = 0 + 0 = 0$ and $(ap)(1) = a p(1) = 0$, while $p + q, ap \in \mathcal{P}_4(\mathbb{R})$.
-
-Thus $U$ is a subspace of $\mathcal{P}_4(\mathbb{R})$, and *Theorem: Subspaces of Finite-Dimensional Vector Spaces are Finite-Dimensional* guarantees that $U$ is finite-dimensional. Because $q_k(1) = 1^k - 1 = 0$ for each $k \in \{1, 2, 3, 4\}$, every $q_k \in U$, so $\operatorname{span}(q_1, q_2, q_3, q_4) \subseteq U$ by *Theorem: Span as the Smallest Containing Subspace*. Conversely, let $p \in U$, and write $p(r) = a_0 + a_1 r + a_2 r^2 + a_3 r^3 + a_4 r^4$. Evaluating at $r = 1$ forces $p(1) = a_0 + a_1 + a_2 + a_3 + a_4 = 0$, so $a_0 = -(a_1 + a_2 + a_3 + a_4)$. Substituting $a_0$ yields:
-$$
-\begin{gather}
-p(r) = a_1(r - 1) + a_2(r^2 - 1) + a_3(r^3 - 1) + a_4(r^4 - 1) = a_1 q_1(r) + a_2 q_2(r) + a_3 q_3(r) + a_4 q_4(r) \tag{33}
-\end{gather}
-$$
-Step 33 establishes $U \subseteq \operatorname{span}(q_1, q_2, q_3, q_4)$, whence $\operatorname{span}(q_1, q_2, q_3, q_4) = U$.
-
-**Step 2: Linear Independence of $q_1, q_2, q_3, q_4$ and the Hagen–Poiseuille Profile:**
-Suppose $c_1, c_2, c_3, c_4 \in \mathbb{R}$ satisfy $c_1 q_1 + c_2 q_2 + c_3 q_3 + c_4 q_4 = 0_{\mathcal{P}_4(\mathbb{R})}$. Expanding by powers of $r$ gives for all $r \in \mathbb{R}$:
-$$
-\begin{gather}
--(c_1 + c_2 + c_3 + c_4) + c_1 r + c_2 r^2 + c_3 r^3 + c_4 r^4 = 0 \tag{34}
-\end{gather}
-$$
-By item 2 of *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces*, every coefficient in step 34 vanishes identically, forcing $c_1 = c_2 = c_3 = c_4 = 0$. Therefore $q_1, q_2, q_3, q_4$ is linearly independent in $U$. In particular, the Hagen–Poiseuille profile $u_{\text{HP}}(r) = U_{\max}(1 - r^2)$ admits the unique modal representation $u_{\text{HP}} = 0 \cdot q_1 - U_{\max} q_2 + 0 \cdot q_3 + 0 \cdot q_4$ by item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*.
-
-**Step 3: Lower Spanning Bound and Five-Profile Dependence in $U$:**
-Because $q_1, q_2, q_3, q_4$ is a linearly independent list of length $4$ in $U$, *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* forbids any list of length $3$ from spanning $U$. Next, let $p_0, p_1, p_2, p_3, p_4 \in U$ be any five admissible profiles. Because every function in $\operatorname{span}(p_0, p_1, p_2, p_3, p_4)$ vanishes at $r = 1$, the constant polynomial $1 \in \mathcal{P}_4(\mathbb{R})$ (which satisfies $1 \neq 0$ at $r = 1$) does not belong to $\operatorname{span}(p_0, p_1, p_2, p_3, p_4)$. If $p_0, p_1, p_2, p_3, p_4$ were linearly independent, item 5 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* would imply that $p_0, p_1, p_2, p_3, p_4, 1$ is a linearly independent list of length $6$ in $\mathcal{P}_4(\mathbb{R})$, violating *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* against the length-$5$ spanning list $1, r, r^2, r^3, r^4$ of $\mathcal{P}_4(\mathbb{R})$. Thus $p_0, p_1, p_2, p_3, p_4$ is linearly dependent in $U$.
-
-### Control Engineering: Discrete-Time Geometric Impulse Response Modes
-
-##### Premise
-In discrete-time linear systems modeled inside the real sequence space $\mathbb{R}^\infty$, a single-pole mode with decay rate $r \in (0, 1)$ generates the geometric impulse response sequence:
-$$
-\begin{gather}
-e_r := (1, r, r^2, r^3, \dots) \in \mathbb{R}^\infty \tag{35}
-\end{gather}
-$$
-whose $k$-th entry ($k \in \{1, 2, 3, \dots\}$) equals $r^{k - 1}$. Let $U_{\text{stab}} \subseteq \mathbb{R}^\infty$ denote the subspace of all sequences $(x_1, x_2, \dots) \in \mathbb{R}^\infty$ satisfying $\lim_{k \to \infty} x_k = 0$ (verified to be a subspace in [[Chapter 3 - Subspaces, Sums, and Direct Sums]]).
-
-##### Problem Statement
-1. For any finite collection of distinct pole rates $0 < r_1 < r_2 < \cdots < r_m < 1$, prove that the geometric mode list $e_{r_1}, \dots, e_{r_m}$ from step 35 is linearly independent in $\mathbb{R}^\infty$ (and in $U_{\text{stab}}$) using asymptotic ratio limits.
-2. Invoke *Theorem: Sequential Characterization of Infinite-Dimensional Vector Spaces* with the explicit pole sequence $r_j := \frac{j}{j + 1}$ ($j = 1, 2, \dots$) to prove that $U_{\text{stab}}$ (and $\mathbb{R}^\infty$) is infinite-dimensional.
-3. For the three-mode transient $y := 2 e_{1/2} - 3 e_{2/3} + 4 e_{3/4}$, compute the initial samples $(y_1, y_2, y_3)$, justify why the modal weights $(2, -3, 4)$ are uniquely determined by $y$, and verify that adjoining a fourth pole mode $e_{4/5}$ preserves linear independence.
-
-##### Solution
-
-**Step 1: Linear Independence via Dominant-Pole Asymptotic Ratios:**
-Because $0 < r_j < 1$, [[Proof of Theorem About r and n]] confirms $\lim_{k \to \infty} r_j^{k - 1} = 0$, so $e_{r_j} \in U_{\text{stab}}$. Suppose $c_1, \dots, c_m \in \mathbb{R}$ satisfy $c_1 e_{r_1} + \cdots + c_m e_{r_m} = 0_{\mathbb{R}^\infty}$, which states coordinatewise that:
-$$
-\begin{gather}
-c_1 r_1^{k - 1} + c_2 r_2^{k - 1} + \cdots + c_m r_m^{k - 1} = 0 \quad \text{for all } k \in \{1, 2, 3, \dots\} \tag{36}
-\end{gather}
-$$
-Assume toward a contradiction that not all $c_1, \dots, c_m$ equal zero, and let $p \in \{1, \dots, m\}$ be the largest index such that $c_p \neq 0$ (the dominant surviving pole). Dropping zero terms with $j > p$ and dividing step 36 by $r_p^{k - 1} > 0$ produces:
-$$
-\begin{gather}
-c_p + \sum_{j = 1}^{p - 1} c_j \left(\frac{r_j}{r_p}\right)^{k - 1} = 0 \quad \text{for all } k \in \{1, 2, 3, \dots\} \tag{37}
-\end{gather}
-$$
-For every $j \in \{1, \dots, p - 1\}$, the strict ordering $0 < r_j < r_p$ implies $0 < \frac{r_j}{r_p} < 1$, so $\lim_{k \to \infty} \left(\frac{r_j}{r_p}\right)^{k - 1} = 0$. Passing to the limit $k \to \infty$ in step 37 via [[Proof of Arithmetic Operations Involving Limits]] forces $c_p = 0$, contradicting $c_p \neq 0$. Therefore $c_1 = \cdots = c_m = 0$, proving that $e_{r_1}, \dots, e_{r_m}$ is linearly independent.
-
-**Step 2: Infinite-Dimensionality of $U_{\text{stab}}$ via Sequential Poles:**
-Define the infinite sequence of vectors $v_1, v_2, \dots \in U_{\text{stab}}$ by setting $v_j := e_{r_j}$ with $r_j := \frac{j}{j + 1}$ for each $j \in \{1, 2, 3, \dots\}$. Because $\frac{1}{2} < \frac{2}{3} < \cdots < \frac{m}{m + 1} < 1$ holds for every positive integer $m$, step 1 proves that every finite prefix $v_1, \dots, v_m$ is linearly independent in $U_{\text{stab}}$. By *Theorem: Sequential Characterization of Infinite-Dimensional Vector Spaces*, $U_{\text{stab}}$ is infinite-dimensional; furthermore, by the contrapositive of *Theorem: Subspaces of Finite-Dimensional Vector Spaces are Finite-Dimensional*, the ambient space $\mathbb{R}^\infty$ is infinite-dimensional as well.
-
-**Step 3: Modal Synthesis, Uniqueness, and Mode Extension:**
-For $y := 2 e_{1/2} - 3 e_{2/3} + 4 e_{3/4}$, entrywise evaluation gives:
-$$
-\begin{align}
-y_1 &= 2(1) - 3(1) + 4(1) = 3 \\[2mm]
-y_2 &= 2\left(\frac{1}{2}\right) - 3\left(\frac{2}{3}\right) + 4\left(\frac{3}{4}\right) = 1 - 2 + 3 = 2 \\[2mm]
-y_3 &= 2\left(\frac{1}{4}\right) - 3\left(\frac{4}{9}\right) + 4\left(\frac{9}{16}\right) = \frac{1}{2} - \frac{4}{3} + \frac{9}{4} = \frac{17}{12} \tag{38}
-\end{align}
-$$
-Because $e_{1/2}, e_{2/3}, e_{3/4}$ is linearly independent by step 1, item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* guarantees that $(2, -3, 4)$ in step 38 are the unique modal weights synthesizing the full trajectory $y$. Finally, because $\frac{1}{2} < \frac{2}{3} < \frac{3}{4} < \frac{4}{5} < 1$, step 1 also guarantees that $e_{1/2}, e_{2/3}, e_{3/4}, e_{4/5}$ is linearly independent; equivalently, by item 5 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*, the slower mode $e_{4/5}$ cannot lie in $\operatorname{span}(e_{1/2}, e_{2/3}, e_{3/4})$.

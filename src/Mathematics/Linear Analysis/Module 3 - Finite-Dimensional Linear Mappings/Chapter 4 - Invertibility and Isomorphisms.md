@@ -536,314 +536,318 @@ $$
 ---
 # Applied Examples
 
-### Solid Mechanics: Change-of-Basis Transformation of a Planar Strain-Rate Operator
+>[!example]- Example: Change-of-Basis Transformation of a Planar Strain-Rate Operator (Solid Mechanics)
+>
+>**Premise:**
+>In linearized continuum mechanics of a fiber-reinforced composite sheet, the planar velocity-gradient (strain-rate) operator $T \in \mathcal{L}(\mathbb{R}^2)$ maps velocity vectors $w \in \mathbb{R}^2$ (in $\text{m}\cdot\text{s}^{-1}$) to strain-rate vectors $Tw \in \mathbb{R}^2$. Let $(v_1, v_2) := \big((1, 0),\, (0, 1)\big)$ denote the standard global laboratory axes of $\mathbb{R}^2$, and let $(u_1, u_2) := \big((2, 1),\, (1, 1)\big)$ denote the oblique material fiber axes embedded in the composite sheet. With respect to the global laboratory basis $(v_1, v_2)$, optical velocimetry determines the matrix of $T$ to be:
+>$$
+>\begin{gather}
+>B := \mathcal{M}\big(T, (v_1, v_2)\big) = \begin{pmatrix} 3 & 2 \\ -1 & 4 \end{pmatrix} \in \mathbb{R}^{2, 2}. \tag{10}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Verify that $(u_1, u_2)$ is a basis of $\mathbb{R}^2$, compute the change-of-basis matrix $C := \mathcal{M}\big(I_{\mathbb{R}^2}, (u_1, u_2), (v_1, v_2)\big)$, and determine $C^{-1}$ via *Proposition: Invertibility of Change-of-Basis Matrices*.
+>2. Apply *Theorem: Change-of-Basis Formula* to transform the global strain-rate matrix $B$ in step 10 into the material fiber-axis matrix $A := \mathcal{M}\big(T, (u_1, u_2)\big) = C^{-1} B C$, and verify the result directly by evaluating $T u_1$ and $T u_2$.
+>3. For a fiber-aligned velocity field $w = 3 u_1 - u_2$, compute the coordinate matrix $\mathcal{M}(Tw)$ in the fiber basis $(u_1, u_2)$ using *Theorem: Action of a Linear Map via Matrix Multiplication* and confirm consistency with global laboratory coordinates.
+>
+>**Solution:**
+>
+>**Step 1: Basis Verification and Change-of-Basis Matrices $C$ and $C^{-1}$:**
+>Suppose $c_1 u_1 + c_2 u_2 = (0, 0)$. Substituting $u_1 = (2, 1)$ and $u_2 = (1, 1)$ gives $(2c_1 + c_2,\, c_1 + c_2) = (0, 0)$, whence subtracting the second component from the first forces $c_1 = 0$, and then $c_2 = 0$. Because $\dim \mathbb{R}^2 = 2$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $(u_1, u_2)$ is a basis of $\mathbb{R}^2$.
+>
+>Because $I_{\mathbb{R}^2} u_1 = 2v_1 + 1v_2$ and $I_{\mathbb{R}^2} u_2 = 1v_1 + 1v_2$, *Definition: Matrix of a Linear Map* in [[Chapter 3 - Matrices]] gives:
+>$$
+>\begin{gather}
+>C = \mathcal{M}\big(I_{\mathbb{R}^2}, (u_1, u_2), (v_1, v_2)\big) = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}. \tag{11}
+>\end{gather}
+>$$
+>Expressing the global basis vectors in $(u_1, u_2)$ yields $v_1 = (1, 0) = 1u_1 - 1u_2$ and $v_2 = (0, 1) = -1u_1 + 2u_2$. By *Proposition: Invertibility of Change-of-Basis Matrices*:
+>$$
+>\begin{gather}
+>C^{-1} = \mathcal{M}\big(I_{\mathbb{R}^2}, (v_1, v_2), (u_1, u_2)\big) = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}. \tag{12}
+>\end{gather}
+>$$
+>Multiplying step 11 and step 12 confirms $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2$.
+>
+>**Step 2: Application of the Change-of-Basis Formula $A = C^{-1}BC$:**
+>Applying *Theorem: Change-of-Basis Formula* with step 10, step 11, and step 12 produces:
+>$$
+>\begin{gather}
+>BC = \begin{pmatrix} 3 & 2 \\ -1 & 4 \end{pmatrix} \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 8 & 5 \\ 2 & 3 \end{pmatrix}, \tag{13}
+>\end{gather}
+>$$
+>and hence:
+>$$
+>\begin{gather}
+>A = C^{-1}(BC) = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} \begin{pmatrix} 8 & 5 \\ 2 & 3 \end{pmatrix} = \begin{pmatrix} 6 & 2 \\ -4 & 1 \end{pmatrix}. \tag{14}
+>\end{gather}
+>$$
+>Cross-checking step 14 directly in the laboratory coordinates via $B$ gives $Tu_1 = (3\cdot 2 + 2\cdot 1,\, -1\cdot 2 + 4\cdot 1) = (8, 2) = 6u_1 - 4u_2$ and $Tu_2 = (3\cdot 1 + 2\cdot 1,\, -1\cdot 1 + 4\cdot 1) = (5, 3) = 2u_1 + 1u_2$, matching both columns of $A$ in step 14.
+>
+>**Step 3: Strain-Rate Action in Fiber and Laboratory Coordinates:**
+>For $w = 3u_1 - u_2$, the coordinate matrix with respect to $(u_1, u_2)$ is $\mathcal{M}_u(w) = \begin{pmatrix} 3 \\ -1 \end{pmatrix}$. By *Theorem: Action of a Linear Map via Matrix Multiplication* applied to step 14:
+>$$
+>\begin{gather}
+>\mathcal{M}_u(Tw) = A\,\mathcal{M}_u(w) = \begin{pmatrix} 6 & 2 \\ -4 & 1 \end{pmatrix} \begin{pmatrix} 3 \\ -1 \end{pmatrix} = \begin{pmatrix} 16 \\ -13 \end{pmatrix}. \tag{15}
+>\end{gather}
+>$$
+>In global laboratory coordinates, $w = 3(2, 1) - (1, 1) = (5, 2)$ and step 15 translates to $Tw = 16(2, 1) - 13(1, 1) = (19, 3)$, matching global matrix multiplication $B \begin{pmatrix} 5 \\ 2 \end{pmatrix} = \begin{pmatrix} 15 + 4 \\ -5 + 8 \end{pmatrix} = \begin{pmatrix} 19 \\ 3 \end{pmatrix}$.
+>
+>---
 
-##### Premise
-In linearized continuum mechanics of a fiber-reinforced composite sheet, the planar velocity-gradient (strain-rate) operator $T \in \mathcal{L}(\mathbb{R}^2)$ maps velocity vectors $w \in \mathbb{R}^2$ (in $\text{m}\cdot\text{s}^{-1}$) to strain-rate vectors $Tw \in \mathbb{R}^2$. Let $(v_1, v_2) := \big((1, 0),\, (0, 1)\big)$ denote the standard global laboratory axes of $\mathbb{R}^2$, and let $(u_1, u_2) := \big((2, 1),\, (1, 1)\big)$ denote the oblique material fiber axes embedded in the composite sheet. With respect to the global laboratory basis $(v_1, v_2)$, optical velocimetry determines the matrix of $T$ to be:
-$$
-\begin{gather}
-B := \mathcal{M}\big(T, (v_1, v_2)\big) = \begin{pmatrix} 3 & 2 \\ -1 & 4 \end{pmatrix} \in \mathbb{R}^{2, 2}. \tag{10}
-\end{gather}
-$$
+>[!example]- Example: Invertible Lagrange Evaluation Isomorphism from $\mathcal{P}_3(\mathbb{R})$ to $\mathbb{R}^4$ (Communication Engineering)
+>
+>**Premise:**
+>In digital baseband pulse shaping, a cubic polynomial waveform $p \in \mathcal{P}_3(\mathbb{R})$ over normalized symbol time $x \in [-1, 2]$ is sampled at four distinct strobe instants $x_0 = -1$, $x_1 = 0$, $x_2 = 1$, and $x_3 = 2$. Define the sampling linear map $T \in \mathcal{L}(\mathcal{P}_3(\mathbb{R}), \mathbb{R}^4)$ by:
+>$$
+>\begin{gather}
+>T(p) := \big(p(-1),\, p(0),\, p(1),\, p(2)\big). \tag{16}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Prove that $\operatorname{null} T = \{0_{\mathcal{P}_3(\mathbb{R})}\}$ and invoke *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* and *Definition: Isomorphism and Isomorphic Vector Spaces* to conclude that $T$ is an isomorphism $\mathcal{P}_3(\mathbb{R}) \cong \mathbb{R}^4$.
+>2. Compute the four Lagrange interpolation polynomials $L_k := T^{-1}(e_{k+1}) \in \mathcal{P}_3(\mathbb{R})$ ($k \in \{0, 1, 2, 3\}$) corresponding to the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$, and write the explicit formula for $T^{-1}(y_0, y_1, y_2, y_3)$.
+>3. Reconstruct the unique pulse $p = T^{-1}(2, 1, 2, 17)$, and verify that the matrices $\mathcal{M}\big(T, (1, x, x^2, x^3), (e_1, e_2, e_3, e_4)\big)$ and $\mathcal{M}\big(T^{-1}, (e_1, e_2, e_3, e_4), (1, x, x^2, x^3)\big)$ are inverses of each other.
+>
+>**Solution:**
+>
+>**Step 1: Null Space and Isomorphism Verification:**
+>Suppose $p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 \in \operatorname{null} T$. By step 16, $p(0) = 0$ forces $a_0 = 0$. The remaining three sampling conditions yield:
+>$$
+>\begin{gather}
+>-a_1 + a_2 - a_3 = 0, \qquad a_1 + a_2 + a_3 = 0, \qquad 2a_1 + 4a_2 + 8a_3 = 0. \tag{17}
+>\end{gather}
+>$$
+>Adding the first two equations of step 17 yields $2a_2 = 0$, so $a_2 = 0$ and $a_3 = -a_1$. Substituting into the third equation gives $2a_1 - 8a_1 = -6a_1 = 0$, forcing $a_1 = 0$ and hence $a_3 = 0$. Thus $\operatorname{null} T = \{0_{\mathcal{P}_3(\mathbb{R})}\}$, so $T$ is injective by *Theorem: Null-Space Criterion for Injectivity* in [[Chapter 2 - Null Spaces and Ranges]]. Because $\dim \mathcal{P}_3(\mathbb{R}) = 4 = \dim \mathbb{R}^4$, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* certifies that $T$ is invertible; by *Definition: Isomorphism and Isomorphic Vector Spaces*, $T$ is an isomorphism $\mathcal{P}_3(\mathbb{R}) \cong \mathbb{R}^4$.
+>
+>**Step 2: Explicit Inverse $T^{-1}$ via Lagrange Basis Polynomials:**
+>By *Proposition: Uniqueness and Algebraic Laws of Operator Inverses*, $T^{-1} \in \mathcal{L}(\mathbb{R}^4, \mathcal{P}_3(\mathbb{R}))$ is uniquely determined by its action $L_k := T^{-1}(e_{k+1})$ on the standard basis of $\mathbb{R}^4$. Requiring $L_0$ to vanish at $0, 1, 2$ and satisfy $L_0(-1) = 1$, and analogously for $L_1, L_2, L_3$, produces:
+>$$
+>\begin{align}
+>L_0(x) &= -\frac{1}{6} x(x - 1)(x - 2) = -\frac{1}{3} x + \frac{1}{2} x^2 - \frac{1}{6} x^3, \\[2mm]
+>L_1(x) &= \frac{1}{2}(x + 1)(x - 1)(x - 2) = 1 - \frac{1}{2} x - x^2 + \frac{1}{2} x^3, \\[2mm]
+>L_2(x) &= -\frac{1}{2}(x + 1)x(x - 2) = x + \frac{1}{2} x^2 - \frac{1}{2} x^3, \\[2mm]
+>L_3(x) &= \frac{1}{6}(x + 1)x(x - 1) = -\frac{1}{6} x + \frac{1}{6} x^3. \tag{18}
+>\end{align}
+>$$
+>Direct substitution confirms $T(L_k) = e_{k+1}$ for each $k \in \{0, 1, 2, 3\}$. By linearity (*Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* in [[Chapter 1 - Vector Space of Linear Maps]]):
+>$$
+>\begin{gather}
+>T^{-1}(y_0, y_1, y_2, y_3) = y_0 L_0 + y_1 L_1 + y_2 L_2 + y_3 L_3. \tag{19}
+>\end{gather}
+>$$
+>
+>**Step 3: Pulse Reconstruction and Inverse Matrix Verification:**
+>Substituting $(y_0, y_1, y_2, y_3) = (2, 1, 2, 17)$ into step 19 using step 18 yields:
+>$$
+>\begin{align}
+>p(x) &= 2 L_0(x) + L_1(x) + 2 L_2(x) + 17 L_3(x) \\[2mm]
+>&= 1 + \left(-\frac{2}{3} - \frac{1}{2} + 2 - \frac{17}{6}\right)x + \left(1 - 1 + 1\right)x^2 + \left(-\frac{1}{3} + \frac{1}{2} - 1 + \frac{17}{6}\right)x^3 \\[2mm]
+>&= 1 - 2x + x^2 + 2x^3. \tag{20}
+>\end{align}
+>$$
+>Evaluating step 20 confirms $T(p) = (1 + 2 + 1 - 2,\, 1,\, 1 - 2 + 1 + 2,\, 1 - 4 + 4 + 16) = (2, 1, 2, 17)$.
+>
+>Recording $T(1), T(x), T(x^2), T(x^3)$ as columns and $L_0, L_1, L_2, L_3$ from step 18 as columns in the standard monomial basis $(1, x, x^2, x^3)$ gives:
+>$$
+>\begin{gather}
+>M := \mathcal{M}(T) = \begin{pmatrix} 1 & -1 & 1 & -1 \\ 1 & 0 & 0 & 0 \\ 1 & 1 & 1 & 1 \\ 1 & 2 & 4 & 8 \end{pmatrix}, \qquad N := \mathcal{M}(T^{-1}) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ -\frac{1}{3} & -\frac{1}{2} & 1 & -\frac{1}{6} \\ \frac{1}{2} & -1 & \frac{1}{2} & 0 \\ -\frac{1}{6} & \frac{1}{2} & -\frac{1}{2} & \frac{1}{6} \end{pmatrix}. \tag{21}
+>\end{gather}
+>$$
+>Multiplying the matrices in step 21 yields $M N = I_4$; by item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, $N M = I_4$ as well, confirming $N = M^{-1}$.
+>
+>---
 
-##### Problem Statement
-1. Verify that $(u_1, u_2)$ is a basis of $\mathbb{R}^2$, compute the change-of-basis matrix $C := \mathcal{M}\big(I_{\mathbb{R}^2}, (u_1, u_2), (v_1, v_2)\big)$, and determine $C^{-1}$ via *Proposition: Invertibility of Change-of-Basis Matrices*.
-2. Apply *Theorem: Change-of-Basis Formula* to transform the global strain-rate matrix $B$ in step 10 into the material fiber-axis matrix $A := \mathcal{M}\big(T, (u_1, u_2)\big) = C^{-1} B C$, and verify the result directly by evaluating $T u_1$ and $T u_2$.
-3. For a fiber-aligned velocity field $w = 3 u_1 - u_2$, compute the coordinate matrix $\mathcal{M}(Tw)$ in the fiber basis $(u_1, u_2)$ using *Theorem: Action of a Linear Map via Matrix Multiplication* and confirm consistency with global laboratory coordinates.
+>[!example]- Example: Nodal-Conductance Square Linear System in $\mathbb{R}^3$ (Electrical Network Analysis)
+>
+>**Premise:**
+>In a three-node passive DC resistive ladder network connected to a grounded reference node, the nodal voltage vector $v = (v_1, v_2, v_3) \in \mathbb{R}^3$ (in $\text{V}$) and the externally injected nodal current vector $c = (c_1, c_2, c_3) \in \mathbb{R}^3$ (in $\text{A}$) are related by the $3$-by-$3$ nodal-conductance system $\sum_{k=1}^3 G_{j, k} v_k = c_j$ ($j \in \{1, 2, 3\}$), where the grounded conductance matrix $G \in \mathbb{R}^{3, 3}$ (in $\text{S}$) is:
+>$$
+>\begin{gather}
+>G := \begin{pmatrix} 3 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 3 \end{pmatrix}. \tag{22}
+>\end{gather}
+>$$
+>If both external ground-shunt resistors at nodes $1$ and $3$ fail open-circuit, the network degenerates into an ungrounded floating conductance matrix:
+>$$
+>\begin{gather}
+>G_{\text{float}} := \begin{pmatrix} 1 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 1 \end{pmatrix}. \tag{23}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Show that the homogeneous system $G v = 0_{3, 1}$ associated with step 22 admits only the zero solution $v_1 = v_2 = v_3 = 0$, and apply *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* to deduce that every current injection $(c_1, c_2, c_3) \in \mathbb{R}^3$ induces a unique nodal voltage vector.
+>2. Construct a right inverse $B \in \mathbb{R}^{3, 3}$ satisfying $GB = I_3$, apply item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices* to conclude $BG = I_3$ and $B = G^{-1}$, and solve for $v$ when $c = (2, 11, 5)$.
+>3. Exhibit a nontrivial solution to the homogeneous floating system for $G_{\text{float}}$ in step 23, and apply *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* to demonstrate an inconsistent current injection $(c_1, c_2, c_3) \in \mathbb{R}^3$.
+>
+>**Solution:**
+>
+>**Step 1: Uniqueness of the Homogeneous Solution and Universal Solvability for $G$:**
+>Consider the homogeneous system associated with step 22:
+>$$
+>\begin{gather}
+>3v_1 - v_2 = 0, \qquad -v_1 + 4v_2 - v_3 = 0, \qquad -v_2 + 3v_3 = 0. \tag{24}
+>\end{gather}
+>$$
+>The first equation in step 24 gives $v_2 = 3v_1$, and substituting into the second gives $v_3 = 4v_2 - v_1 = 11v_1$. Substituting both into the third equation yields $-3v_1 + 33v_1 = 30 v_1 = 0$, forcing $v_1 = 0$, whence $v_2 = 0$ and $v_3 = 0$. Because the zero solution is the unique solution to step 24, *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* implies that for every $(c_1, c_2, c_3) \in \mathbb{R}^3$, the system $\sum_{k=1}^3 G_{j, k} v_k = c_j$ ($j = 1, 2, 3$) possesses a unique solution.
+>
+>**Step 2: Explicit Matrix Inverse via One-Sided Invertibility and Voltage Solution:**
+>Solving $3v_1 - v_2 = c_1$, $-v_1 + 4v_2 - v_3 = c_2$, and $-v_2 + 3v_3 = c_3$ by forward elimination yields $v_2 = 3v_1 - c_1$, $v_3 = 11v_1 - 4c_1 - c_2$, and $30 v_1 = 11c_1 + 3c_2 + c_3$, leading to:
+>$$
+>\begin{gather}
+>B := \frac{1}{30} \begin{pmatrix} 11 & 3 & 1 \\ 3 & 9 & 3 \\ 1 & 3 & 11 \end{pmatrix} \in \mathbb{R}^{3, 3}. \tag{25}
+>\end{gather}
+>$$
+>Direct multiplication of step 22 and step 25 gives:
+>$$
+>\begin{gather}
+>GB = \frac{1}{30} \begin{pmatrix} 33 - 3 & 9 - 9 & 3 - 3 \\ -11 + 12 - 1 & -3 + 36 - 3 & -1 + 12 - 11 \\ -3 + 3 & -9 + 9 & -3 + 33 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I_3. \tag{26}
+>\end{gather}
+>$$
+>By item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, step 26 forces $BG = I_3$, so $G$ is invertible with $G^{-1} = B$. For the current injection $c = (2, 11, 5)$:
+>$$
+>\begin{gather}
+>\begin{pmatrix} v_1 \\ v_2 \\ v_3 \end{pmatrix} = G^{-1} \begin{pmatrix} 2 \\ 11 \\ 5 \end{pmatrix} = \frac{1}{30} \begin{pmatrix} 22 + 33 + 5 \\ 6 + 99 + 15 \\ 2 + 33 + 55 \end{pmatrix} = \frac{1}{30} \begin{pmatrix} 60 \\ 120 \\ 90 \end{pmatrix} = \begin{pmatrix} 2 \\ 4 \\ 3 \end{pmatrix}. \tag{27}
+>\end{gather}
+>$$
+>Checking step 27 in step 22 confirms $(3\cdot 2 - 4,\, -2 + 4\cdot 4 - 3,\, -4 + 3\cdot 3) = (2, 11, 5)$.
+>
+>**Step 3: Homogeneous Floating Mode and Inconsistent Current Injection:**
+>For the floating matrix $G_{\text{float}}$ in step 23, the uniform potential $(v_1, v_2, v_3) = (1, 1, 1) \neq (0, 0, 0)$ satisfies $1 - 1 = 0$, $-1 + 2 - 1 = 0$, and $-1 + 1 = 0$. Because the homogeneous system has a nontrivial solution, the contrapositive of *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* guarantees the existence of unsolvable inhomogeneous systems. Indeed, summing the three equations of $G_{\text{float}} v = c$ yields:
+>$$
+>\begin{gather}
+>(v_1 - v_2) + (-v_1 + 2v_2 - v_3) + (-v_2 + v_3) = 0 = c_1 + c_2 + c_3, \tag{28}
+>\end{gather}
+>$$
+>so any imbalanced current injection with $c_1 + c_2 + c_3 \neq 0$ (such as $c = (1, 0, 0)$) admits no voltage solution in $\mathbb{R}^3$.
+>
+>---
 
-##### Solution
+>[!example]- Example: Inverting a Coupled Linearized Three-Axis Attitude Sensor Calibration Operator (Aerospace Navigation)
+>
+>**Premise:**
+>During pre-flight calibration of a three-axis spacecraft inertial measurement unit, cross-axis mounting misalignment and scale-factor coupling relate the true body angular-rate vector $\omega = (\omega_1, \omega_2, \omega_3) \in \mathbb{R}^3$ (in $\text{rad}\cdot\text{s}^{-1}$) to the raw gyroscope readout $y = T\omega \in \mathbb{R}^3$ via the linear calibration operator $T \in \mathcal{L}(\mathbb{R}^3)$ defined with respect to the standard body basis $(e_1, e_2, e_3)$ by:
+>$$
+>\begin{gather}
+>T(\omega_1, \omega_2, \omega_3) := (3\omega_1 + 2\omega_2,\; \omega_1 + 7\omega_2 + 3\omega_3,\; 2\omega_2 + \omega_3). \tag{29}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Compute the standard-basis matrix $\mathcal{M}(T) \in \mathbb{R}^{3, 3}$ of $T$ in step 29, prove that $T$ is invertible via *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces*, and verify item 4 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*.
+>2. Derive the explicit inverse operator $T^{-1} \in \mathcal{L}(\mathbb{R}^3)$, compute $\mathcal{M}(T^{-1})$, and verify directly that $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$ in accordance with *Proposition: Matrix of an Inverse Operator*.
+>3. Use *Theorem: Action of a Linear Map via Matrix Multiplication* on $\mathcal{M}(T^{-1})$ to recover the true angular rate $\omega = T^{-1} y$ from a raw sensor readout $y = (0.4, 0.3, 0.1)\,\text{rad}\cdot\text{s}^{-1}$.
+>
+>**Solution:**
+>
+>**Step 1: Matrix Representation and Invertibility of $T$:**
+>Evaluating step 29 on the standard basis $e_1, e_2, e_3$ yields $Te_1 = (3, 1, 0)$, $Te_2 = (2, 7, 2)$, and $Te_3 = (0, 3, 1)$, so:
+>$$
+>\begin{gather}
+>\mathcal{M}(T) = \begin{pmatrix} 3 & 2 & 0 \\ 1 & 7 & 3 \\ 0 & 2 & 1 \end{pmatrix} \in \mathbb{R}^{3, 3}. \tag{30}
+>\end{gather}
+>$$
+>Suppose $\omega \in \operatorname{null} T$, so $3\omega_1 + 2\omega_2 = 0$, $\omega_1 + 7\omega_2 + 3\omega_3 = 0$, and $2\omega_2 + \omega_3 = 0$. Substituting $\omega_3 = -2\omega_2$ into the second equation gives $\omega_1 + \omega_2 = 0$, whence $\omega_1 = -\omega_2$. Substituting into the first equation yields $-3\omega_2 + 2\omega_2 = -\omega_2 = 0$, forcing $\omega_2 = 0$, $\omega_1 = 0$, and $\omega_3 = 0$. Thus $\operatorname{null} T = \{0_{\mathbb{R}^3}\}$, so $T$ is injective. Since $\mathbb{R}^3$ is finite-dimensional, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* establishes that $T$ is invertible, and item 4 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices* guarantees that $\mathcal{M}(T)$ in step 30 is an invertible matrix.
+>
+>**Step 2: Explicit Inverse Operator $T^{-1}$ and Verification of $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$:**
+>To solve $T(\omega_1, \omega_2, \omega_3) = (y_1, y_2, y_3)$ for arbitrary $(y_1, y_2, y_3) \in \mathbb{R}^3$, isolate $\omega_3 = y_3 - 2\omega_2$ from the third component of step 29 and substitute into the second component:
+>$$
+>\begin{gather}
+>\omega_1 + 7\omega_2 + 3(y_3 - 2\omega_2) = y_2 \implies \omega_1 + \omega_2 = y_2 - 3y_3. \tag{31}
+>\end{gather}
+>$$
+>Subtracting $2(\omega_1 + \omega_2) = 2y_2 - 6y_3$ from the first component $3\omega_1 + 2\omega_2 = y_1$ yields $\omega_1 = y_1 - 2y_2 + 6y_3$. Back-substituting into step 31 gives $\omega_2 = -y_1 + 3y_2 - 9y_3$, and then $\omega_3 = y_3 - 2\omega_2 = 2y_1 - 6y_2 + 19y_3$. Thus the inverse calibration operator $T^{-1} \in \mathcal{L}(\mathbb{R}^3)$ is:
+>$$
+>\begin{gather}
+>T^{-1}(y_1, y_2, y_3) = (y_1 - 2y_2 + 6y_3,\; -y_1 + 3y_2 - 9y_3,\; 2y_1 - 6y_2 + 19y_3). \tag{32}
+>\end{gather}
+>$$
+>Reading the images of $e_1, e_2, e_3$ from step 32 produces $\mathcal{M}(T^{-1})$:
+>$$
+>\begin{gather}
+>\mathcal{M}(T^{-1}) = \begin{pmatrix} 1 & -2 & 6 \\ -1 & 3 & -9 \\ 2 & -6 & 19 \end{pmatrix}. \tag{33}
+>\end{gather}
+>$$
+>Multiplying step 30 and step 33 directly gives:
+>$$
+>\begin{gather}
+>\mathcal{M}(T)\mathcal{M}(T^{-1}) = \begin{pmatrix} 3 - 2 & -6 + 6 & 18 - 18 \\ 1 - 7 + 6 & -2 + 21 - 18 & 6 - 63 + 57 \\ -2 + 2 & 6 - 6 & -18 + 19 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I_3. \tag{34}
+>\end{gather}
+>$$
+>By item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, step 34 confirms $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$, verifying *Proposition: Matrix of an Inverse Operator*.
+>
+>**Step 3: Angular-Rate Recovery via Matrix Multiplication:**
+>For the raw gyroscope readout $y = (0.4, 0.3, 0.1)$, its coordinate matrix is $\mathcal{M}(y) = \begin{pmatrix} 0.4 \\ 0.3 \\ 0.1 \end{pmatrix}$. Applying *Theorem: Action of a Linear Map via Matrix Multiplication* with step 33 gives:
+>$$
+>\begin{gather}
+>\mathcal{M}(T^{-1}y) = \mathcal{M}(T^{-1})\mathcal{M}(y) = \begin{pmatrix} 1 & -2 & 6 \\ -1 & 3 & -9 \\ 2 & -6 & 19 \end{pmatrix} \begin{pmatrix} 0.4 \\ 0.3 \\ 0.1 \end{pmatrix} = \begin{pmatrix} 0.4 - 0.6 + 0.6 \\ -0.4 + 0.9 - 0.9 \\ 0.8 - 1.8 + 1.9 \end{pmatrix} = \begin{pmatrix} 0.4 \\ -0.4 \\ 0.9 \end{pmatrix}. \tag{35}
+>\end{gather}
+>$$
+>Hence $\omega = (0.4, -0.4, 0.9)\,\text{rad}\cdot\text{s}^{-1}$. Substituting back into step 29 yields $(1.2 - 0.8,\, 0.4 - 2.8 + 2.7,\, -0.8 + 0.9) = (0.4, 0.3, 0.1)$, confirming step 35.
+>
+>---
 
-**Step 1: Basis Verification and Change-of-Basis Matrices $C$ and $C^{-1}$:**
-Suppose $c_1 u_1 + c_2 u_2 = (0, 0)$. Substituting $u_1 = (2, 1)$ and $u_2 = (1, 1)$ gives $(2c_1 + c_2,\, c_1 + c_2) = (0, 0)$, whence subtracting the second component from the first forces $c_1 = 0$, and then $c_2 = 0$. Because $\dim \mathbb{R}^2 = 2$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $(u_1, u_2)$ is a basis of $\mathbb{R}^2$.
-
-Because $I_{\mathbb{R}^2} u_1 = 2v_1 + 1v_2$ and $I_{\mathbb{R}^2} u_2 = 1v_1 + 1v_2$, *Definition: Matrix of a Linear Map* in [[Chapter 3 - Matrices]] gives:
-$$
-\begin{gather}
-C = \mathcal{M}\big(I_{\mathbb{R}^2}, (u_1, u_2), (v_1, v_2)\big) = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}. \tag{11}
-\end{gather}
-$$
-Expressing the global basis vectors in $(u_1, u_2)$ yields $v_1 = (1, 0) = 1u_1 - 1u_2$ and $v_2 = (0, 1) = -1u_1 + 2u_2$. By *Proposition: Invertibility of Change-of-Basis Matrices*:
-$$
-\begin{gather}
-C^{-1} = \mathcal{M}\big(I_{\mathbb{R}^2}, (v_1, v_2), (u_1, u_2)\big) = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}. \tag{12}
-\end{gather}
-$$
-Multiplying step 11 and step 12 confirms $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2$.
-
-**Step 2: Application of the Change-of-Basis Formula $A = C^{-1}BC$:**
-Applying *Theorem: Change-of-Basis Formula* with step 10, step 11, and step 12 produces:
-$$
-\begin{gather}
-BC = \begin{pmatrix} 3 & 2 \\ -1 & 4 \end{pmatrix} \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 8 & 5 \\ 2 & 3 \end{pmatrix}, \tag{13}
-\end{gather}
-$$
-and hence:
-$$
-\begin{gather}
-A = C^{-1}(BC) = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} \begin{pmatrix} 8 & 5 \\ 2 & 3 \end{pmatrix} = \begin{pmatrix} 6 & 2 \\ -4 & 1 \end{pmatrix}. \tag{14}
-\end{gather}
-$$
-Cross-checking step 14 directly in the laboratory coordinates via $B$ gives $Tu_1 = (3\cdot 2 + 2\cdot 1,\, -1\cdot 2 + 4\cdot 1) = (8, 2) = 6u_1 - 4u_2$ and $Tu_2 = (3\cdot 1 + 2\cdot 1,\, -1\cdot 1 + 4\cdot 1) = (5, 3) = 2u_1 + 1u_2$, matching both columns of $A$ in step 14.
-
-**Step 3: Strain-Rate Action in Fiber and Laboratory Coordinates:**
-For $w = 3u_1 - u_2$, the coordinate matrix with respect to $(u_1, u_2)$ is $\mathcal{M}_u(w) = \begin{pmatrix} 3 \\ -1 \end{pmatrix}$. By *Theorem: Action of a Linear Map via Matrix Multiplication* applied to step 14:
-$$
-\begin{gather}
-\mathcal{M}_u(Tw) = A\,\mathcal{M}_u(w) = \begin{pmatrix} 6 & 2 \\ -4 & 1 \end{pmatrix} \begin{pmatrix} 3 \\ -1 \end{pmatrix} = \begin{pmatrix} 16 \\ -13 \end{pmatrix}. \tag{15}
-\end{gather}
-$$
-In global laboratory coordinates, $w = 3(2, 1) - (1, 1) = (5, 2)$ and step 15 translates to $Tw = 16(2, 1) - 13(1, 1) = (19, 3)$, matching global matrix multiplication $B \begin{pmatrix} 5 \\ 2 \end{pmatrix} = \begin{pmatrix} 15 + 4 \\ -5 + 8 \end{pmatrix} = \begin{pmatrix} 19 \\ 3 \end{pmatrix}$.
-
----
-### Communication Engineering: Invertible Lagrange Evaluation Isomorphism from $\mathcal{P}_3(\mathbb{R})$ to $\mathbb{R}^4$
-
-##### Premise
-In digital baseband pulse shaping, a cubic polynomial waveform $p \in \mathcal{P}_3(\mathbb{R})$ over normalized symbol time $x \in [-1, 2]$ is sampled at four distinct strobe instants $x_0 = -1$, $x_1 = 0$, $x_2 = 1$, and $x_3 = 2$. Define the sampling linear map $T \in \mathcal{L}(\mathcal{P}_3(\mathbb{R}), \mathbb{R}^4)$ by:
-$$
-\begin{gather}
-T(p) := \big(p(-1),\, p(0),\, p(1),\, p(2)\big). \tag{16}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Prove that $\operatorname{null} T = \{0_{\mathcal{P}_3(\mathbb{R})}\}$ and invoke *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* and *Definition: Isomorphism and Isomorphic Vector Spaces* to conclude that $T$ is an isomorphism $\mathcal{P}_3(\mathbb{R}) \cong \mathbb{R}^4$.
-2. Compute the four Lagrange interpolation polynomials $L_k := T^{-1}(e_{k+1}) \in \mathcal{P}_3(\mathbb{R})$ ($k \in \{0, 1, 2, 3\}$) corresponding to the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$, and write the explicit formula for $T^{-1}(y_0, y_1, y_2, y_3)$.
-3. Reconstruct the unique pulse $p = T^{-1}(2, 1, 2, 17)$, and verify that the matrices $\mathcal{M}\big(T, (1, x, x^2, x^3), (e_1, e_2, e_3, e_4)\big)$ and $\mathcal{M}\big(T^{-1}, (e_1, e_2, e_3, e_4), (1, x, x^2, x^3)\big)$ are inverses of each other.
-
-##### Solution
-
-**Step 1: Null Space and Isomorphism Verification:**
-Suppose $p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 \in \operatorname{null} T$. By step 16, $p(0) = 0$ forces $a_0 = 0$. The remaining three sampling conditions yield:
-$$
-\begin{gather}
--a_1 + a_2 - a_3 = 0, \qquad a_1 + a_2 + a_3 = 0, \qquad 2a_1 + 4a_2 + 8a_3 = 0. \tag{17}
-\end{gather}
-$$
-Adding the first two equations of step 17 yields $2a_2 = 0$, so $a_2 = 0$ and $a_3 = -a_1$. Substituting into the third equation gives $2a_1 - 8a_1 = -6a_1 = 0$, forcing $a_1 = 0$ and hence $a_3 = 0$. Thus $\operatorname{null} T = \{0_{\mathcal{P}_3(\mathbb{R})}\}$, so $T$ is injective by *Theorem: Null-Space Criterion for Injectivity* in [[Chapter 2 - Null Spaces and Ranges]]. Because $\dim \mathcal{P}_3(\mathbb{R}) = 4 = \dim \mathbb{R}^4$, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* certifies that $T$ is invertible; by *Definition: Isomorphism and Isomorphic Vector Spaces*, $T$ is an isomorphism $\mathcal{P}_3(\mathbb{R}) \cong \mathbb{R}^4$.
-
-**Step 2: Explicit Inverse $T^{-1}$ via Lagrange Basis Polynomials:**
-By *Proposition: Uniqueness and Algebraic Laws of Operator Inverses*, $T^{-1} \in \mathcal{L}(\mathbb{R}^4, \mathcal{P}_3(\mathbb{R}))$ is uniquely determined by its action $L_k := T^{-1}(e_{k+1})$ on the standard basis of $\mathbb{R}^4$. Requiring $L_0$ to vanish at $0, 1, 2$ and satisfy $L_0(-1) = 1$, and analogously for $L_1, L_2, L_3$, produces:
-$$
-\begin{align}
-L_0(x) &= -\frac{1}{6} x(x - 1)(x - 2) = -\frac{1}{3} x + \frac{1}{2} x^2 - \frac{1}{6} x^3, \\[2mm]
-L_1(x) &= \frac{1}{2}(x + 1)(x - 1)(x - 2) = 1 - \frac{1}{2} x - x^2 + \frac{1}{2} x^3, \\[2mm]
-L_2(x) &= -\frac{1}{2}(x + 1)x(x - 2) = x + \frac{1}{2} x^2 - \frac{1}{2} x^3, \\[2mm]
-L_3(x) &= \frac{1}{6}(x + 1)x(x - 1) = -\frac{1}{6} x + \frac{1}{6} x^3. \tag{18}
-\end{align}
-$$
-Direct substitution confirms $T(L_k) = e_{k+1}$ for each $k \in \{0, 1, 2, 3\}$. By linearity (*Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* in [[Chapter 1 - Vector Space of Linear Maps]]):
-$$
-\begin{gather}
-T^{-1}(y_0, y_1, y_2, y_3) = y_0 L_0 + y_1 L_1 + y_2 L_2 + y_3 L_3. \tag{19}
-\end{gather}
-$$
-
-**Step 3: Pulse Reconstruction and Inverse Matrix Verification:**
-Substituting $(y_0, y_1, y_2, y_3) = (2, 1, 2, 17)$ into step 19 using step 18 yields:
-$$
-\begin{align}
-p(x) &= 2 L_0(x) + L_1(x) + 2 L_2(x) + 17 L_3(x) \\[2mm]
-&= 1 + \left(-\frac{2}{3} - \frac{1}{2} + 2 - \frac{17}{6}\right)x + \left(1 - 1 + 1\right)x^2 + \left(-\frac{1}{3} + \frac{1}{2} - 1 + \frac{17}{6}\right)x^3 \\[2mm]
-&= 1 - 2x + x^2 + 2x^3. \tag{20}
-\end{align}
-$$
-Evaluating step 20 confirms $T(p) = (1 + 2 + 1 - 2,\, 1,\, 1 - 2 + 1 + 2,\, 1 - 4 + 4 + 16) = (2, 1, 2, 17)$.
-
-Recording $T(1), T(x), T(x^2), T(x^3)$ as columns and $L_0, L_1, L_2, L_3$ from step 18 as columns in the standard monomial basis $(1, x, x^2, x^3)$ gives:
-$$
-\begin{gather}
-M := \mathcal{M}(T) = \begin{pmatrix} 1 & -1 & 1 & -1 \\ 1 & 0 & 0 & 0 \\ 1 & 1 & 1 & 1 \\ 1 & 2 & 4 & 8 \end{pmatrix}, \qquad N := \mathcal{M}(T^{-1}) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ -\frac{1}{3} & -\frac{1}{2} & 1 & -\frac{1}{6} \\ \frac{1}{2} & -1 & \frac{1}{2} & 0 \\ -\frac{1}{6} & \frac{1}{2} & -\frac{1}{2} & \frac{1}{6} \end{pmatrix}. \tag{21}
-\end{gather}
-$$
-Multiplying the matrices in step 21 yields $M N = I_4$; by item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, $N M = I_4$ as well, confirming $N = M^{-1}$.
-
----
-### Electrical Network Analysis: Nodal-Conductance Square Linear System in $\mathbb{R}^3$
-
-##### Premise
-In a three-node passive DC resistive ladder network connected to a grounded reference node, the nodal voltage vector $v = (v_1, v_2, v_3) \in \mathbb{R}^3$ (in $\text{V}$) and the externally injected nodal current vector $c = (c_1, c_2, c_3) \in \mathbb{R}^3$ (in $\text{A}$) are related by the $3$-by-$3$ nodal-conductance system $\sum_{k=1}^3 G_{j, k} v_k = c_j$ ($j \in \{1, 2, 3\}$), where the grounded conductance matrix $G \in \mathbb{R}^{3, 3}$ (in $\text{S}$) is:
-$$
-\begin{gather}
-G := \begin{pmatrix} 3 & -1 & 0 \\ -1 & 4 & -1 \\ 0 & -1 & 3 \end{pmatrix}. \tag{22}
-\end{gather}
-$$
-If both external ground-shunt resistors at nodes $1$ and $3$ fail open-circuit, the network degenerates into an ungrounded floating conductance matrix:
-$$
-\begin{gather}
-G_{\text{float}} := \begin{pmatrix} 1 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 1 \end{pmatrix}. \tag{23}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Show that the homogeneous system $G v = 0_{3, 1}$ associated with step 22 admits only the zero solution $v_1 = v_2 = v_3 = 0$, and apply *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* to deduce that every current injection $(c_1, c_2, c_3) \in \mathbb{R}^3$ induces a unique nodal voltage vector.
-2. Construct a right inverse $B \in \mathbb{R}^{3, 3}$ satisfying $GB = I_3$, apply item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices* to conclude $BG = I_3$ and $B = G^{-1}$, and solve for $v$ when $c = (2, 11, 5)$.
-3. Exhibit a nontrivial solution to the homogeneous floating system for $G_{\text{float}}$ in step 23, and apply *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* to demonstrate an inconsistent current injection $(c_1, c_2, c_3) \in \mathbb{R}^3$.
-
-##### Solution
-
-**Step 1: Uniqueness of the Homogeneous Solution and Universal Solvability for $G$:**
-Consider the homogeneous system associated with step 22:
-$$
-\begin{gather}
-3v_1 - v_2 = 0, \qquad -v_1 + 4v_2 - v_3 = 0, \qquad -v_2 + 3v_3 = 0. \tag{24}
-\end{gather}
-$$
-The first equation in step 24 gives $v_2 = 3v_1$, and substituting into the second gives $v_3 = 4v_2 - v_1 = 11v_1$. Substituting both into the third equation yields $-3v_1 + 33v_1 = 30 v_1 = 0$, forcing $v_1 = 0$, whence $v_2 = 0$ and $v_3 = 0$. Because the zero solution is the unique solution to step 24, *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* implies that for every $(c_1, c_2, c_3) \in \mathbb{R}^3$, the system $\sum_{k=1}^3 G_{j, k} v_k = c_j$ ($j = 1, 2, 3$) possesses a unique solution.
-
-**Step 2: Explicit Matrix Inverse via One-Sided Invertibility and Voltage Solution:**
-Solving $3v_1 - v_2 = c_1$, $-v_1 + 4v_2 - v_3 = c_2$, and $-v_2 + 3v_3 = c_3$ by forward elimination yields $v_2 = 3v_1 - c_1$, $v_3 = 11v_1 - 4c_1 - c_2$, and $30 v_1 = 11c_1 + 3c_2 + c_3$, leading to:
-$$
-\begin{gather}
-B := \frac{1}{30} \begin{pmatrix} 11 & 3 & 1 \\ 3 & 9 & 3 \\ 1 & 3 & 11 \end{pmatrix} \in \mathbb{R}^{3, 3}. \tag{25}
-\end{gather}
-$$
-Direct multiplication of step 22 and step 25 gives:
-$$
-\begin{gather}
-GB = \frac{1}{30} \begin{pmatrix} 33 - 3 & 9 - 9 & 3 - 3 \\ -11 + 12 - 1 & -3 + 36 - 3 & -1 + 12 - 11 \\ -3 + 3 & -9 + 9 & -3 + 33 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I_3. \tag{26}
-\end{gather}
-$$
-By item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, step 26 forces $BG = I_3$, so $G$ is invertible with $G^{-1} = B$. For the current injection $c = (2, 11, 5)$:
-$$
-\begin{gather}
-\begin{pmatrix} v_1 \\ v_2 \\ v_3 \end{pmatrix} = G^{-1} \begin{pmatrix} 2 \\ 11 \\ 5 \end{pmatrix} = \frac{1}{30} \begin{pmatrix} 22 + 33 + 5 \\ 6 + 99 + 15 \\ 2 + 33 + 55 \end{pmatrix} = \frac{1}{30} \begin{pmatrix} 60 \\ 120 \\ 90 \end{pmatrix} = \begin{pmatrix} 2 \\ 4 \\ 3 \end{pmatrix}. \tag{27}
-\end{gather}
-$$
-Checking step 27 in step 22 confirms $(3\cdot 2 - 4,\, -2 + 4\cdot 4 - 3,\, -4 + 3\cdot 3) = (2, 11, 5)$.
-
-**Step 3: Homogeneous Floating Mode and Inconsistent Current Injection:**
-For the floating matrix $G_{\text{float}}$ in step 23, the uniform potential $(v_1, v_2, v_3) = (1, 1, 1) \neq (0, 0, 0)$ satisfies $1 - 1 = 0$, $-1 + 2 - 1 = 0$, and $-1 + 1 = 0$. Because the homogeneous system has a nontrivial solution, the contrapositive of *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* guarantees the existence of unsolvable inhomogeneous systems. Indeed, summing the three equations of $G_{\text{float}} v = c$ yields:
-$$
-\begin{gather}
-(v_1 - v_2) + (-v_1 + 2v_2 - v_3) + (-v_2 + v_3) = 0 = c_1 + c_2 + c_3, \tag{28}
-\end{gather}
-$$
-so any imbalanced current injection with $c_1 + c_2 + c_3 \neq 0$ (such as $c = (1, 0, 0)$) admits no voltage solution in $\mathbb{R}^3$.
-
----
-### Aerospace Navigation: Inverting a Coupled Linearized Three-Axis Attitude Sensor Calibration Operator
-
-##### Premise
-During pre-flight calibration of a three-axis spacecraft inertial measurement unit, cross-axis mounting misalignment and scale-factor coupling relate the true body angular-rate vector $\omega = (\omega_1, \omega_2, \omega_3) \in \mathbb{R}^3$ (in $\text{rad}\cdot\text{s}^{-1}$) to the raw gyroscope readout $y = T\omega \in \mathbb{R}^3$ via the linear calibration operator $T \in \mathcal{L}(\mathbb{R}^3)$ defined with respect to the standard body basis $(e_1, e_2, e_3)$ by:
-$$
-\begin{gather}
-T(\omega_1, \omega_2, \omega_3) := (3\omega_1 + 2\omega_2,\; \omega_1 + 7\omega_2 + 3\omega_3,\; 2\omega_2 + \omega_3). \tag{29}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Compute the standard-basis matrix $\mathcal{M}(T) \in \mathbb{R}^{3, 3}$ of $T$ in step 29, prove that $T$ is invertible via *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces*, and verify item 4 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*.
-2. Derive the explicit inverse operator $T^{-1} \in \mathcal{L}(\mathbb{R}^3)$, compute $\mathcal{M}(T^{-1})$, and verify directly that $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$ in accordance with *Proposition: Matrix of an Inverse Operator*.
-3. Use *Theorem: Action of a Linear Map via Matrix Multiplication* on $\mathcal{M}(T^{-1})$ to recover the true angular rate $\omega = T^{-1} y$ from a raw sensor readout $y = (0.4, 0.3, 0.1)\,\text{rad}\cdot\text{s}^{-1}$.
-
-##### Solution
-
-**Step 1: Matrix Representation and Invertibility of $T$:**
-Evaluating step 29 on the standard basis $e_1, e_2, e_3$ yields $Te_1 = (3, 1, 0)$, $Te_2 = (2, 7, 2)$, and $Te_3 = (0, 3, 1)$, so:
-$$
-\begin{gather}
-\mathcal{M}(T) = \begin{pmatrix} 3 & 2 & 0 \\ 1 & 7 & 3 \\ 0 & 2 & 1 \end{pmatrix} \in \mathbb{R}^{3, 3}. \tag{30}
-\end{gather}
-$$
-Suppose $\omega \in \operatorname{null} T$, so $3\omega_1 + 2\omega_2 = 0$, $\omega_1 + 7\omega_2 + 3\omega_3 = 0$, and $2\omega_2 + \omega_3 = 0$. Substituting $\omega_3 = -2\omega_2$ into the second equation gives $\omega_1 + \omega_2 = 0$, whence $\omega_1 = -\omega_2$. Substituting into the first equation yields $-3\omega_2 + 2\omega_2 = -\omega_2 = 0$, forcing $\omega_2 = 0$, $\omega_1 = 0$, and $\omega_3 = 0$. Thus $\operatorname{null} T = \{0_{\mathbb{R}^3}\}$, so $T$ is injective. Since $\mathbb{R}^3$ is finite-dimensional, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* establishes that $T$ is invertible, and item 4 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices* guarantees that $\mathcal{M}(T)$ in step 30 is an invertible matrix.
-
-**Step 2: Explicit Inverse Operator $T^{-1}$ and Verification of $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$:**
-To solve $T(\omega_1, \omega_2, \omega_3) = (y_1, y_2, y_3)$ for arbitrary $(y_1, y_2, y_3) \in \mathbb{R}^3$, isolate $\omega_3 = y_3 - 2\omega_2$ from the third component of step 29 and substitute into the second component:
-$$
-\begin{gather}
-\omega_1 + 7\omega_2 + 3(y_3 - 2\omega_2) = y_2 \implies \omega_1 + \omega_2 = y_2 - 3y_3. \tag{31}
-\end{gather}
-$$
-Subtracting $2(\omega_1 + \omega_2) = 2y_2 - 6y_3$ from the first component $3\omega_1 + 2\omega_2 = y_1$ yields $\omega_1 = y_1 - 2y_2 + 6y_3$. Back-substituting into step 31 gives $\omega_2 = -y_1 + 3y_2 - 9y_3$, and then $\omega_3 = y_3 - 2\omega_2 = 2y_1 - 6y_2 + 19y_3$. Thus the inverse calibration operator $T^{-1} \in \mathcal{L}(\mathbb{R}^3)$ is:
-$$
-\begin{gather}
-T^{-1}(y_1, y_2, y_3) = (y_1 - 2y_2 + 6y_3,\; -y_1 + 3y_2 - 9y_3,\; 2y_1 - 6y_2 + 19y_3). \tag{32}
-\end{gather}
-$$
-Reading the images of $e_1, e_2, e_3$ from step 32 produces $\mathcal{M}(T^{-1})$:
-$$
-\begin{gather}
-\mathcal{M}(T^{-1}) = \begin{pmatrix} 1 & -2 & 6 \\ -1 & 3 & -9 \\ 2 & -6 & 19 \end{pmatrix}. \tag{33}
-\end{gather}
-$$
-Multiplying step 30 and step 33 directly gives:
-$$
-\begin{gather}
-\mathcal{M}(T)\mathcal{M}(T^{-1}) = \begin{pmatrix} 3 - 2 & -6 + 6 & 18 - 18 \\ 1 - 7 + 6 & -2 + 21 - 18 & 6 - 63 + 57 \\ -2 + 2 & 6 - 6 & -18 + 19 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I_3. \tag{34}
-\end{gather}
-$$
-By item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, step 34 confirms $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$, verifying *Proposition: Matrix of an Inverse Operator*.
-
-**Step 3: Angular-Rate Recovery via Matrix Multiplication:**
-For the raw gyroscope readout $y = (0.4, 0.3, 0.1)$, its coordinate matrix is $\mathcal{M}(y) = \begin{pmatrix} 0.4 \\ 0.3 \\ 0.1 \end{pmatrix}$. Applying *Theorem: Action of a Linear Map via Matrix Multiplication* with step 33 gives:
-$$
-\begin{gather}
-\mathcal{M}(T^{-1}y) = \mathcal{M}(T^{-1})\mathcal{M}(y) = \begin{pmatrix} 1 & -2 & 6 \\ -1 & 3 & -9 \\ 2 & -6 & 19 \end{pmatrix} \begin{pmatrix} 0.4 \\ 0.3 \\ 0.1 \end{pmatrix} = \begin{pmatrix} 0.4 - 0.6 + 0.6 \\ -0.4 + 0.9 - 0.9 \\ 0.8 - 1.8 + 1.9 \end{pmatrix} = \begin{pmatrix} 0.4 \\ -0.4 \\ 0.9 \end{pmatrix}. \tag{35}
-\end{gather}
-$$
-Hence $\omega = (0.4, -0.4, 0.9)\,\text{rad}\cdot\text{s}^{-1}$. Substituting back into step 29 yields $(1.2 - 0.8,\, 0.4 - 2.8 + 2.7,\, -0.8 + 0.9) = (0.4, 0.3, 0.1)$, confirming step 35.
-
----
-### Statistical Mechanics and Polymer Physics: Matrix-Representation Isomorphism and Left-Multiplication Superoperator
-
-##### Premise
-In a coarse-grained Rouse polymer chain model over the dimensionless arc-length parameter $x \in [0, 1]$, local chain-contour conformations are modeled by quadratic polynomials $p \in \mathcal{P}_2(\mathbb{R})$. Consider the macroscopic chain-observable mapping $T \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ returning the end-to-end contour displacement and the integrated mean position:
-$$
-\begin{gather}
-T(p) := \left(p(1) - p(0),\; \int_0^1 p(x)\,dx\right). \tag{36}
-\end{gather}
-$$
-Separately, the spatial differentiation operator $D \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ defined by $Dp := p'$ induces a left-multiplication superoperator $\mathcal{A} \in \mathcal{L}\big(\mathcal{L}(\mathcal{P}_2(\mathbb{R}))\big)$ acting on all linear conformational endomorphisms $R \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ via:
-$$
-\begin{gather}
-\mathcal{A}(R) := DR. \tag{37}
-\end{gather}
-$$
-
-##### Problem Statement
-1. State the isomorphism between $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ and $\mathbb{R}^{2, 3}$ guaranteed by *Theorem: Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$*, compute $\dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ via *Corollary: Dimension of the Space of Linear Maps*, and determine $\mathcal{M}(T)$ with respect to the standard bases $(1, x, x^2)$ and $\big((1, 0), (0, 1)\big)$.
-2. Apply *Theorem: Equality of Range Dimension and Matrix Rank* to compute $\dim \operatorname{range} T$ from $\mathcal{M}(T)$ and determine whether $T$ is surjective.
-3. For the superoperator $\mathcal{A}$ in step 37, apply *Proposition: Nullity and Rank of the Left-Multiplication Operator on $\mathcal{L}(V)$* to compute $\dim \operatorname{null} \mathcal{A}$ and $\dim \operatorname{range} \mathcal{A}$, and exhibit an explicit basis of $\operatorname{null} \mathcal{A}$.
-
-##### Solution
-
-**Step 1: Matrix-Representation Isomorphism and Dimension of $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$:**
-Since $\dim \mathcal{P}_2(\mathbb{R}) = 3$ (standard basis $1, x, x^2$) and $\dim \mathbb{R}^2 = 2$ (standard basis $e_1, e_2$), *Theorem: Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$* establishes that $\mathcal{M} : \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \to \mathbb{R}^{2, 3}$ is an isomorphism, so $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \cong \mathbb{R}^{2, 3}$. By *Corollary: Dimension of the Space of Linear Maps*:
-$$
-\begin{gather}
-\dim \mathcal{L}\big(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2\big) = \big(\dim \mathcal{P}_2(\mathbb{R})\big)\big(\dim \mathbb{R}^2\big) = 3 \cdot 2 = 6. \tag{38}
-\end{gather}
-$$
-Evaluating step 36 on the standard basis $1, x, x^2$ of $\mathcal{P}_2(\mathbb{R})$ gives $T(1) = (0, 1)$, $T(x) = \left(1, \frac{1}{2}\right)$, and $T(x^2) = \left(1, \frac{1}{3}\right)$. Assembling these outputs into columns yields:
-$$
-\begin{gather}
-\mathcal{M}(T) = \begin{pmatrix} 0 & 1 & 1 \\ 1 & \frac{1}{2} & \frac{1}{3} \end{pmatrix} \in \mathbb{R}^{2, 3}. \tag{39}
-\end{gather}
-$$
-
-**Step 2: Range Dimension via Matrix Rank:**
-In step 39, the first two columns $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ \frac{1}{2} \end{pmatrix}$ are linearly independent in $\mathbb{R}^{2, 1}$ because neither is a scalar multiple of the other. Because $\dim \mathbb{R}^{2, 1} = 2$, the column rank of $\mathcal{M}(T)$ equals $2$. By *Theorem: Equality of Range Dimension and Matrix Rank*:
-$$
-\begin{gather}
-\dim \operatorname{range} T = \operatorname{rank} \mathcal{M}(T) = 2 = \dim \mathbb{R}^2, \tag{40}
-\end{gather}
-$$
-whence *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] implies $\operatorname{range} T = \mathbb{R}^2$, proving that every prescribed macroscopic observable pair in $\mathbb{R}^2$ is realized by a quadratic chain profile.
-
-**Step 3: Nullity, Rank, and Basis of the Superoperator Null Space:**
-For $D \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ given by $Dp = p'$, $\operatorname{null} D = \operatorname{span}(1)$ has dimension $\dim \operatorname{null} D = 1$, and $\operatorname{range} D = \mathcal{P}_1(\mathbb{R}) = \operatorname{span}(1, x)$ has dimension $\dim \operatorname{range} D = 2$. Applying *Proposition: Nullity and Rank of the Left-Multiplication Operator on $\mathcal{L}(V)$* with $V = \mathcal{P}_2(\mathbb{R})$ ($\dim V = 3$) and $S = D$ to step 37 yields:
-$$
-\begin{align}
-\dim \operatorname{null} \mathcal{A} &= \big(\dim \mathcal{P}_2(\mathbb{R})\big)(\dim \operatorname{null} D) = 3 \cdot 1 = 3, \\[2mm]
-\dim \operatorname{range} \mathcal{A} &= \big(\dim \mathcal{P}_2(\mathbb{R})\big)(\dim \operatorname{range} D) = 3 \cdot 2 = 6. \tag{41}
-\end{align}
-$$
-Adding the two values in step 41 confirms $\dim \operatorname{null} \mathcal{A} + \dim \operatorname{range} \mathcal{A} = 3 + 6 = 9 = 3^2 = \dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$, matching *Theorem: The Fundamental Theorem of Linear Maps* in [[Chapter 2 - Null Spaces and Ranges]].
-
-An operator $R \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ satisfies $\mathcal{A}(R) = DR = 0$ if and only if $\operatorname{range} R \subseteq \operatorname{null} D = \operatorname{span}(1)$. Defining three rank-one operators $R_0, R_1, R_2 \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ on the basis $1, x, x^2$ by:
-$$
-\begin{gather}
-R_k(a_0 + a_1 x + a_2 x^2) := a_k \cdot 1 \qquad (k \in \{0, 1, 2\}), \tag{42}
-\end{gather}
-$$
-gives $\mathcal{A}(R_k) = D R_k = 0$ for each $k$. If $c_0 R_0 + c_1 R_1 + c_2 R_2 = 0$, evaluating on $1, x, x^2$ forces $c_0 = c_1 = c_2 = 0$. Because $R_0, R_1, R_2$ is a linearly independent list of length $3 = \dim \operatorname{null} \mathcal{A}$ inside $\operatorname{null} \mathcal{A}$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $R_0, R_1, R_2$ in step 42 forms a basis of $\operatorname{null} \mathcal{A}$.
+>[!example]- Example: Matrix-Representation Isomorphism and Left-Multiplication Superoperator (Statistical Mechanics and Polymer Physics)
+>
+>**Premise:**
+>In a coarse-grained Rouse polymer chain model over the dimensionless arc-length parameter $x \in [0, 1]$, local chain-contour conformations are modeled by quadratic polynomials $p \in \mathcal{P}_2(\mathbb{R})$. Consider the macroscopic chain-observable mapping $T \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ returning the end-to-end contour displacement and the integrated mean position:
+>$$
+>\begin{gather}
+>T(p) := \left(p(1) - p(0),\; \int_0^1 p(x)\,dx\right). \tag{36}
+>\end{gather}
+>$$
+>Separately, the spatial differentiation operator $D \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ defined by $Dp := p'$ induces a left-multiplication superoperator $\mathcal{A} \in \mathcal{L}\big(\mathcal{L}(\mathcal{P}_2(\mathbb{R}))\big)$ acting on all linear conformational endomorphisms $R \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ via:
+>$$
+>\begin{gather}
+>\mathcal{A}(R) := DR. \tag{37}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. State the isomorphism between $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ and $\mathbb{R}^{2, 3}$ guaranteed by *Theorem: Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$*, compute $\dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ via *Corollary: Dimension of the Space of Linear Maps*, and determine $\mathcal{M}(T)$ with respect to the standard bases $(1, x, x^2)$ and $\big((1, 0), (0, 1)\big)$.
+>2. Apply *Theorem: Equality of Range Dimension and Matrix Rank* to compute $\dim \operatorname{range} T$ from $\mathcal{M}(T)$ and determine whether $T$ is surjective.
+>3. For the superoperator $\mathcal{A}$ in step 37, apply *Proposition: Nullity and Rank of the Left-Multiplication Operator on $\mathcal{L}(V)$* to compute $\dim \operatorname{null} \mathcal{A}$ and $\dim \operatorname{range} \mathcal{A}$, and exhibit an explicit basis of $\operatorname{null} \mathcal{A}$.
+>
+>**Solution:**
+>
+>**Step 1: Matrix-Representation Isomorphism and Dimension of $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$:**
+>Since $\dim \mathcal{P}_2(\mathbb{R}) = 3$ (standard basis $1, x, x^2$) and $\dim \mathbb{R}^2 = 2$ (standard basis $e_1, e_2$), *Theorem: Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$* establishes that $\mathcal{M} : \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \to \mathbb{R}^{2, 3}$ is an isomorphism, so $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \cong \mathbb{R}^{2, 3}$. By *Corollary: Dimension of the Space of Linear Maps*:
+>$$
+>\begin{gather}
+>\dim \mathcal{L}\big(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2\big) = \big(\dim \mathcal{P}_2(\mathbb{R})\big)\big(\dim \mathbb{R}^2\big) = 3 \cdot 2 = 6. \tag{38}
+>\end{gather}
+>$$
+>Evaluating step 36 on the standard basis $1, x, x^2$ of $\mathcal{P}_2(\mathbb{R})$ gives $T(1) = (0, 1)$, $T(x) = \left(1, \frac{1}{2}\right)$, and $T(x^2) = \left(1, \frac{1}{3}\right)$. Assembling these outputs into columns yields:
+>$$
+>\begin{gather}
+>\mathcal{M}(T) = \begin{pmatrix} 0 & 1 & 1 \\ 1 & \frac{1}{2} & \frac{1}{3} \end{pmatrix} \in \mathbb{R}^{2, 3}. \tag{39}
+>\end{gather}
+>$$
+>
+>**Step 2: Range Dimension via Matrix Rank:**
+>In step 39, the first two columns $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ \frac{1}{2} \end{pmatrix}$ are linearly independent in $\mathbb{R}^{2, 1}$ because neither is a scalar multiple of the other. Because $\dim \mathbb{R}^{2, 1} = 2$, the column rank of $\mathcal{M}(T)$ equals $2$. By *Theorem: Equality of Range Dimension and Matrix Rank*:
+>$$
+>\begin{gather}
+>\dim \operatorname{range} T = \operatorname{rank} \mathcal{M}(T) = 2 = \dim \mathbb{R}^2, \tag{40}
+>\end{gather}
+>$$
+>whence *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] implies $\operatorname{range} T = \mathbb{R}^2$, proving that every prescribed macroscopic observable pair in $\mathbb{R}^2$ is realized by a quadratic chain profile.
+>
+>**Step 3: Nullity, Rank, and Basis of the Superoperator Null Space:**
+>For $D \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ given by $Dp = p'$, $\operatorname{null} D = \operatorname{span}(1)$ has dimension $\dim \operatorname{null} D = 1$, and $\operatorname{range} D = \mathcal{P}_1(\mathbb{R}) = \operatorname{span}(1, x)$ has dimension $\dim \operatorname{range} D = 2$. Applying *Proposition: Nullity and Rank of the Left-Multiplication Operator on $\mathcal{L}(V)$* with $V = \mathcal{P}_2(\mathbb{R})$ ($\dim V = 3$) and $S = D$ to step 37 yields:
+>$$
+>\begin{align}
+>\dim \operatorname{null} \mathcal{A} &= \big(\dim \mathcal{P}_2(\mathbb{R})\big)(\dim \operatorname{null} D) = 3 \cdot 1 = 3, \\[2mm]
+>\dim \operatorname{range} \mathcal{A} &= \big(\dim \mathcal{P}_2(\mathbb{R})\big)(\dim \operatorname{range} D) = 3 \cdot 2 = 6. \tag{41}
+>\end{align}
+>$$
+>Adding the two values in step 41 confirms $\dim \operatorname{null} \mathcal{A} + \dim \operatorname{range} \mathcal{A} = 3 + 6 = 9 = 3^2 = \dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$, matching *Theorem: The Fundamental Theorem of Linear Maps* in [[Chapter 2 - Null Spaces and Ranges]].
+>
+>An operator $R \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ satisfies $\mathcal{A}(R) = DR = 0$ if and only if $\operatorname{range} R \subseteq \operatorname{null} D = \operatorname{span}(1)$. Defining three rank-one operators $R_0, R_1, R_2 \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ on the basis $1, x, x^2$ by:
+>$$
+>\begin{gather}
+>R_k(a_0 + a_1 x + a_2 x^2) := a_k \cdot 1 \qquad (k \in \{0, 1, 2\}), \tag{42}
+>\end{gather}
+>$$
+>gives $\mathcal{A}(R_k) = D R_k = 0$ for each $k$. If $c_0 R_0 + c_1 R_1 + c_2 R_2 = 0$, evaluating on $1, x, x^2$ forces $c_0 = c_1 = c_2 = 0$. Because $R_0, R_1, R_2$ is a linearly independent list of length $3 = \dim \operatorname{null} \mathcal{A}$ inside $\operatorname{null} \mathcal{A}$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $R_0, R_1, R_2$ in step 42 forms a basis of $\operatorname{null} \mathcal{A}$.

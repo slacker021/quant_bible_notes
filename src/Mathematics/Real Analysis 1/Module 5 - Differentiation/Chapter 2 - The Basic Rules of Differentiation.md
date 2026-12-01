@@ -663,111 +663,35 @@ write "$(0,0)$" at (0.0, 0.15) in gray, center
 ---
 # Applications of the Basic Rules of Differentiation
 
-### Quantitative Finance: Bond Convexity and Second-Order Price Sensitivities
-In fixed-income portfolio management, the price sensitivity of a bond to shifts in interest rate yield $y$ is described locally by its Taylor polynomial. Let $P(y) = \sum_{k=1}^m C_k (1 + y)^{-t_k}$ denote the price of a bond paying cash flows $C_k$ at future maturity dates $t_k$.
-
-Applying the rational power rule and linearity established in this chapter, the first derivative of the price with respect to yield is:
-$$
-\begin{gather}
-\frac{dP}{dy} = -\sum_{k=1}^m t_k C_k (1 + y)^{-(t_k + 1)} = -\frac{1}{1 + y} \sum_{k=1}^m t_k C_k (1 + y)^{-t_k} \tag{40}
-\end{gather}
-$$
-The *Modified Duration* $D^* := -\frac{1}{P}\frac{dP}{dy}$ captures the first-order linear approximation of the price swing. However, for non-infinitesimal interest rate shocks, the linear approximation introduces systematic pricing error due to the non-linear curvature of the discounting function.
-
-Applying the differentiation operator a second time via the power rule produces the second-order derivative:
-$$
-\begin{gather}
-\frac{d^2 P}{dy^2} = \sum_{k=1}^m t_k (t_k + 1) C_k (1 + y)^{-(t_k + 2)} > 0 \tag{41}
-\end{gather}
-$$
-The financial metric governing this curvature is the *Dollar Convexity*, normalized per dollar of investment as:
-$$
-\begin{gather}
-C := \frac{1}{P} \frac{d^2 P}{dy^2} = \frac{1}{P (1 + y)^2} \sum_{k=1}^m t_k (t_k + 1) \frac{C_k}{(1 + y)^{t_k}} \tag{42}
-\end{gather}
-$$
-By virtue of the second-order differential expansion $dP = \frac{dP}{dy} \Delta y + \frac{1}{2} \frac{d^2 P}{dy^2} (\Delta y)^2 + o\big((\Delta y)^2\big)$, the percentage return on the bond under a yield perturbation $\Delta y$ satisfies:
-$$
-\begin{gather}
-\frac{\Delta P}{P} \approx -D^* \, \Delta y + \frac{1}{2} C \, (\Delta y)^2 \tag{43}
-\end{gather}
-$$
-Because the second derivative is strictly positive ($C > 0$), bond prices are strictly convex functions of yield. The second-order term $\frac{1}{2} C (\Delta y)^2$ is always positive, demonstrating that a bond's price rises more when yields fall than it declines when yields rise by an identical magnitude. Quantitative risk desks utilize this second differential to construct gamma-neutral and convexity-hedged asset allocations.
-
-### Classical Mechanics: Relativistic Rapidity and Hyperbolic Velocity Composition
-In special relativity, the velocity $u$ of a particle moving along a spatial axis cannot exceed the speed of light $c$. When composing velocities between inertial reference frames moving at relative speed $v$, Newtonian Galilean addition $u' = u + v$ fails. Instead, velocities combine according to the Einstein addition formula:
-$$
-\begin{gather}
-u' = \frac{u + v}{1 + \frac{uv}{c^2}} \tag{44}
-\end{gather}
-$$
-The non-linear structure of step 44 is identical to the addition identity for the hyperbolic tangent established in step 24:
-$$
-\begin{gather}
-\tanh(\theta_1 + \theta_2) = \frac{\tanh(\theta_1) + \tanh(\theta_2)}{1 + \tanh(\theta_1)\tanh(\theta_2)} \tag{45}
-\end{gather}
-$$
-By defining the dimensionless velocity $\beta := \frac{u}{c} \in (-1, 1)$, one introduces the *relativistic rapidity* $\theta$ via the inverse hyperbolic tangent mapping:
-$$
-\begin{gather}
-\theta := \operatorname{artanh}(\beta) = \operatorname{artanh}\left(\frac{u}{c}\right) \tag{46}
-\end{gather}
-$$
-Under this functional transformation, the non-linear velocity composition law of step 44 linearizes completely:
-$$
-\begin{gather}
-\theta' = \theta_u + \theta_v \tag{47}
-\end{gather}
-$$
-Differentiating rapidity with respect to velocity using the derivative of the inverse hyperbolic tangent from the Proposition on the Derivatives of the Inverse Hyperbolic Functions and the Chain Rule yields:
-$$
-\begin{gather}
-\frac{d\theta}{du} = \frac{d}{du}\operatorname{artanh}\left(\frac{u}{c}\right) = \frac{1}{1 - \left(\frac{u}{c}\right)^2} \cdot \frac{1}{c} = \frac{c}{c^2 - u^2} \tag{48}
-\end{gather}
-$$
-Evaluating the acceleration in rapidity coordinates reveals that while spatial acceleration $a = \frac{du}{dt}$ must decay to zero as $u \to c$ under a constant applied force, the rate of change of rapidity $\frac{d\theta}{d\tau}$ with respect to proper time $\tau$ remains invariant, reflecting constant proper force.
-
-### Fluid Mechanics: Laminar Shear Stress and Invariant Vorticity in Poiseuille Flow
-Consider the steady laminar flow of an incompressible viscous Newtonian fluid between two infinite parallel plates separated by a distance $2h$, driven by an axial pressure gradient $-\frac{dP}{dx} = G > 0$. The fluid velocity $u(y)$ parallel to the channel axis depends exclusively on the transverse coordinate $y \in [-h, h]$.
-
-The velocity field satisfies the second-order Navier-Stokes differential equation:
-$$
-\begin{gather}
-\mu \frac{d^2 u}{dy^2} = -G \tag{49}
-\end{gather}
-$$
-subject to the no-slip boundary conditions $u(-h) = u(h) = 0$, where $\mu > 0$ represents the dynamic shear viscosity. 
-
-Integrating step 49 produces the parabolic plane Poiseuille profile:
-$$
-\begin{gather}
-u(y) = \frac{G}{2\mu} \big(h^2 - y^2\big) \tag{50}
-\end{gather}
-$$
-Applying the monomial differentiation rule to step 50 yields the transverse velocity gradient:
-$$
-\begin{gather}
-\frac{du}{dy} = -\frac{G}{\mu} y \tag{51}
-\end{gather}
-$$
-According to Newton's law of viscosity, the local shear stress $\tau(y)$ exerted between adjacent fluid layers is proportional to the first derivative of velocity:
-$$
-\begin{gather}
-\tau(y) = \mu \frac{du}{dy} = -G y \tag{52}
-\end{gather}
-$$
-The shear stress varies linearly across the channel, vanishing at the central streamline $y = 0$ and attaining maximum shear magnitude $|\tau| = Gh$ at the solid boundaries. 
-
-The fluid *vorticity* $\vec{\omega} := \nabla \times \vec{v}$ measures the local rate of angular rotation of fluid elements. For plane flow, the vorticity vector is oriented along the binormal axis $z$, with magnitude:
-$$
-\begin{gather}
-\omega_z(y) = -\frac{du}{dy} = \frac{G}{\mu} y \tag{53}
-\end{gather}
-$$
-Differentiating the vorticity once more yields the fluid rate-of-strain curvature:
-$$
-\begin{gather}
-\frac{d\omega_z}{dy} = -\frac{d^2 u}{dy^2} = \frac{G}{\mu} = \text{constant} \tag{54}
-\end{gather}
-$$
-The constancy of the second derivative of the velocity field in step 54 signifies that the shear deformation rate across adjacent lamina is uniform throughout the channel, a foundational principle in hydrodynamic lubrication and pipeline transport design.
+>[!example]- Example: Relativistic Rapidity and Hyperbolic Velocity Composition (Classical Mechanics)
+>In special relativity, the velocity $u$ of a particle moving along a spatial axis cannot exceed the speed of light $c$. When composing velocities between inertial reference frames moving at relative speed $v$, Newtonian Galilean addition $u' = u + v$ fails. Instead, velocities combine according to the Einstein addition formula:
+>$$
+>\begin{gather}
+>u' = \frac{u + v}{1 + \frac{uv}{c^2}} \tag{40}
+>\end{gather}
+>$$
+>The non-linear structure of step 40 is identical to the addition identity for the hyperbolic tangent established in step 24:
+>$$
+>\begin{gather}
+>\tanh(\theta_1 + \theta_2) = \frac{\tanh(\theta_1) + \tanh(\theta_2)}{1 + \tanh(\theta_1)\tanh(\theta_2)} \tag{41}
+>\end{gather}
+>$$
+>By defining the dimensionless velocity $\beta := \frac{u}{c} \in (-1, 1)$, one introduces the *relativistic rapidity* $\theta$ via the inverse hyperbolic tangent mapping:
+>$$
+>\begin{gather}
+>\theta := \operatorname{artanh}(\beta) = \operatorname{artanh}\left(\frac{u}{c}\right) \tag{42}
+>\end{gather}
+>$$
+>Under this functional transformation, the non-linear velocity composition law of step 40 linearizes completely:
+>$$
+>\begin{gather}
+>\theta' = \theta_u + \theta_v \tag{43}
+>\end{gather}
+>$$
+>Differentiating rapidity with respect to velocity using the derivative of the inverse hyperbolic tangent from the Proposition on the Derivatives of the Inverse Hyperbolic Functions and the Chain Rule yields:
+>$$
+>\begin{gather}
+>\frac{d\theta}{du} = \frac{d}{du}\operatorname{artanh}\left(\frac{u}{c}\right) = \frac{1}{1 - \left(\frac{u}{c}\right)^2} \cdot \frac{1}{c} = \frac{c}{c^2 - u^2} \tag{44}
+>\end{gather}
+>$$
+>Evaluating the acceleration in rapidity coordinates reveals that while spatial acceleration $a = \frac{du}{dt}$ must decay to zero as $u \to c$ under a constant applied force, the rate of change of rapidity $\frac{d\theta}{d\tau}$ with respect to proper time $\tau$ remains invariant, reflecting constant proper force.

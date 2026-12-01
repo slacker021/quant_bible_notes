@@ -466,316 +466,320 @@ $$
 ---
 # Applied Examples
 
-### Structural Civil Engineering: Static Equilibrium Operator of a Pin-Jointed Planar Truss
+>[!example]- Example: Static Equilibrium Operator of a Pin-Jointed Planar Truss (Structural Civil Engineering)
+>
+>**Premise:**
+>Consider a planar rectangular steel truss bay anchored to rigid foundation pins at $P_1 = (0, 0)$ and $P_2 = (1, 0)$, with two free upper pin joints at $A = (0, 1)$ and $B = (1, 1)$ connected by five axial members: vertical column $1$ ($P_1$–$A$), vertical column $2$ ($P_2$–$B$), horizontal chord $3$ ($A$–$B$), ascending diagonal $4$ ($P_1$–$B$), and descending diagonal $5$ ($P_2$–$A$). Parameterizing internal member tensions by force densities $q = (q_1, q_2, q_3, q_4, q_5) \in \mathbb{R}^5$ (axial force divided by member length) and external nodal loads at the free joints by $p = (p_{Ax}, p_{Ay}, p_{Bx}, p_{By}) \in \mathbb{R}^4$ defines the static equilibrium operator $T \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^4)$:
+>$$
+>\begin{gather}
+>T(q_1, q_2, q_3, q_4, q_5) := \big(-q_3 - q_5,\;\; q_1 + q_5,\;\; q_3 + q_4,\;\; q_2 + q_4\big) \tag{5}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Compute $\operatorname{null} T$ from step 5, identify a basis for the space of self-stress states (internal force patterns balancing zero external load), and apply *Corollary: Non-Injectivity of Linear Maps to Lower-Dimensional Spaces* and *Theorem: Null-Space Criterion for Injectivity* to explain why $T$ cannot be injective.
+>2. Prove that $\operatorname{range} T = \mathbb{R}^4$ via *Theorem: The Fundamental Theorem of Linear Maps*, construct an explicit complementary subspace $U \subseteq \mathbb{R}^5$ satisfying $U \cap \operatorname{null} T = \{0_{\mathbb{R}^5}\}$ and $\operatorname{range} T = \{Tu : u \in U\}$ as guaranteed by *Proposition: Complementary-Subspace Restriction onto the Range*, and construct a linear right inverse $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^5)$ satisfying $TS = I_{\mathbb{R}^4}$ in accordance with *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity*.
+>
+>**Solution:**
+>
+>**Step 1: Self-Stress States in $\operatorname{null} T$ and Non-Injectivity:**
+>Setting $T(q_1, q_2, q_3, q_4, q_5) = (0, 0, 0, 0)$ in step 5 produces four homogeneous linear equations:
+>$$
+>\begin{gather}
+>-q_3 - q_5 = 0, \qquad q_1 + q_5 = 0, \qquad q_3 + q_4 = 0, \qquad q_2 + q_4 = 0 \tag{6}
+>\end{gather}
+>$$
+>Expressing every variable in step 6 in terms of $q_5$ yields $q_3 = -q_5$, $q_1 = -q_5$, $q_4 = -q_3 = q_5$, and $q_2 = -q_4 = -q_5$. Thus:
+>$$
+>\begin{gather}
+>\operatorname{null} T = \big\{t(-1, -1, -1, 1, 1) : t \in \mathbb{R}\big\} = \operatorname{span}\big((-1, -1, -1, 1, 1)\big) \tag{7}
+>\end{gather}
+>$$
+>Because $(-1, -1, -1, 1, 1) \neq 0_{\mathbb{R}^5}$, it forms a basis of $\operatorname{null} T$, giving $\dim \operatorname{null} T = 1$. Physically, tightening both cross-diagonals in tension ($+t$) induces equal compression ($-t$) in the two columns and top chord without exerting any net force on joints $A$ or $B$. Because $\dim \mathbb{R}^5 = 5 > 4 = \dim \mathbb{R}^4$, *Corollary: Non-Injectivity of Linear Maps to Lower-Dimensional Spaces* already guaranteed $T$ could not be injective, and step 7 exhibits the exact nonzero null-space obstruction ruled out by *Theorem: Null-Space Criterion for Injectivity*.
+>
+>**Step 2: Rank-Nullity Balance, Complementary Restriction, and Right Inverse $S$:**
+>By *Theorem: The Fundamental Theorem of Linear Maps* and step 7:
+>$$
+>\begin{gather}
+>\dim \operatorname{range} T = \dim \mathbb{R}^5 - \dim \operatorname{null} T = 5 - 1 = 4 = \dim \mathbb{R}^4 \tag{8}
+>\end{gather}
+>$$
+>By *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]], step 8 forces $\operatorname{range} T = \mathbb{R}^4$, proving that $T$ is surjective: every external load $p \in \mathbb{R}^4$ can be equilibrated by the five-bar truss.
+>
+>To isolate a complementary subspace $U \subseteq \mathbb{R}^5$ as in *Proposition: Complementary-Subspace Restriction onto the Range*, set:
+>$$
+>\begin{gather}
+>U := \big\{(q_1, q_2, q_3, q_4, 0) : q_1, q_2, q_3, q_4 \in \mathbb{R}\big\} \tag{9}
+>\end{gather}
+>$$
+>Removing bar $5$ ($q_5 = 0$) leaves $U \cap \operatorname{null} T = \{0_{\mathbb{R}^5}\}$, because any vector $t(-1, -1, -1, 1, 1) \in U$ from step 7 must satisfy $t = 0$. Moreover, for any load $p = (p_1, p_2, p_3, p_4) \in \mathbb{R}^4$, solving $T(q_1, q_2, q_3, q_4, 0) = (p_1, p_2, p_3, p_4)$ in step 5 yields $-q_3 = p_1$, $q_1 = p_2$, $q_3 + q_4 = p_3$, and $q_2 + q_4 = p_4$, which determines unique force densities inside $U$:
+>$$
+>\begin{gather}
+>S(p_1, p_2, p_3, p_4) := \big(p_2,\;\; p_4 - p_3 - p_1,\;\; -p_1,\;\; p_3 + p_1,\;\; 0\big) \tag{10}
+>\end{gather}
+>$$
+>The map $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^5)$ in step 10 is linear and satisfies:
+>$$
+>\begin{gather}
+>(TS)(p_1, p_2, p_3, p_4) = \big(-(-p_1) - 0,\;\; p_2 + 0,\;\; (-p_1) + (p_3 + p_1),\;\; (p_4 - p_3 - p_1) + (p_3 + p_1)\big) = (p_1, p_2, p_3, p_4) \tag{11}
+>\end{gather}
+>$$
+>Step 11 verifies both that $\operatorname{range} T = \{Tu : u \in U\}$ for $U$ in step 9 and that $TS = I_{\mathbb{R}^4}$, exhibiting the linear right inverse guaranteed by *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity*.
+>
+>---
 
-##### Premise
-Consider a planar rectangular steel truss bay anchored to rigid foundation pins at $P_1 = (0, 0)$ and $P_2 = (1, 0)$, with two free upper pin joints at $A = (0, 1)$ and $B = (1, 1)$ connected by five axial members: vertical column $1$ ($P_1$–$A$), vertical column $2$ ($P_2$–$B$), horizontal chord $3$ ($A$–$B$), ascending diagonal $4$ ($P_1$–$B$), and descending diagonal $5$ ($P_2$–$A$). Parameterizing internal member tensions by force densities $q = (q_1, q_2, q_3, q_4, q_5) \in \mathbb{R}^5$ (axial force divided by member length) and external nodal loads at the free joints by $p = (p_{Ax}, p_{Ay}, p_{Bx}, p_{By}) \in \mathbb{R}^4$ defines the static equilibrium operator $T \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^4)$:
-$$
-\begin{gather}
-T(q_1, q_2, q_3, q_4, q_5) := \big(-q_3 - q_5,\;\; q_1 + q_5,\;\; q_3 + q_4,\;\; q_2 + q_4\big) \tag{5}
-\end{gather}
-$$
+>[!example]- Example: Metabolic Flux Network Stoichiometry Map (Biochemistry / Systems Biology)
+>
+>**Premise:**
+>An intracellular metabolic subnetwork tracks four internal metabolites $(M_1, M_2, M_3, M_4)$ linked by five enzymatic reaction channels with steady flux vector $v = (v_1, v_2, v_3, v_4, v_5) \in \mathbb{R}^5$:
+>- Channel 1: $M_1 \to M_2$ (rate $v_1$)
+>- Channel 2: $M_2 \to M_3$ (rate $v_2$)
+>- Channel 3: $M_3 \to M_1$ (rate $v_3$)
+>- Channel 4: $M_2 \to M_4$ (rate $v_4$)
+>- Channel 5: $M_4 \to M_3$ (rate $v_5$)
+>
+>The stoichiometric rate map $N \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^4)$ sending reaction fluxes $v$ to metabolite accumulation rates $r = (r_1, r_2, r_3, r_4) \in \mathbb{R}^4$ is:
+>$$
+>\begin{gather}
+>N(v_1, v_2, v_3, v_4, v_5) := \big(-v_1 + v_3,\;\; v_1 - v_2 - v_4,\;\; v_2 - v_3 + v_5,\;\; v_4 - v_5\big) \tag{12}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Compute a basis of the steady-state flux subspace $\operatorname{null} N$ (where all metabolite concentrations remain constant, $N(v) = 0_{\mathbb{R}^4}$), and determine $\dim \operatorname{null} N$.
+>2. Use *Theorem: The Fundamental Theorem of Linear Maps* and *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] to prove that the reachable accumulation space $\operatorname{range} N$ equals the total-mass conservation hyperplane $H := \{(r_1, r_2, r_3, r_4) \in \mathbb{R}^4 : r_1 + r_2 + r_3 + r_4 = 0\}$.
+>3. Consider the partial-homeostasis constraint subspace $U := \{(r_1, r_2, r_3, r_4) \in \mathbb{R}^4 : r_1 = 0 \text{ and } r_4 = 0\}$ (metabolites $M_1$ and $M_4$ held steady while $M_2$ and $M_3$ may drift). Apply *Proposition: Preimage Subspace and Dimension Formula* to compute $\dim N^{-1}(U)$ and exhibit a basis of $N^{-1}(U)$.
+>
+>**Solution:**
+>
+>**Step 1: Basis and Dimension of the Steady-State Flux Space $\operatorname{null} N$:**
+>Setting $N(v) = (0, 0, 0, 0)$ in step 12 enforces:
+>$$
+>\begin{gather}
+>-v_1 + v_3 = 0, \qquad v_1 - v_2 - v_4 = 0, \qquad v_2 - v_3 + v_5 = 0, \qquad v_4 - v_5 = 0 \tag{13}
+>\end{gather}
+>$$
+>From step 13, $v_3 = v_1$, $v_5 = v_4$, and $v_2 = v_1 - v_4$; substituting these into the third equation gives $(v_1 - v_4) - v_1 + v_4 = 0$, which holds identically. Every steady-state flux therefore decomposes as:
+>$$
+>\begin{gather}
+>v = (v_1,\; v_1 - v_4,\; v_1,\; v_4,\; v_4) = v_1(1, 1, 1, 0, 0) + v_4(0, -1, 0, 1, 1) \tag{14}
+>\end{gather}
+>$$
+>Define $c_1 := (1, 1, 1, 0, 0)$ (representing the primary futile cycle $M_1 \to M_2 \to M_3 \to M_1$) and $c_2 := (0, -1, 0, 1, 1)$ (representing the bypass loop $M_2 \to M_4 \to M_3 \to M_2$). Step 14 shows that $c_1, c_2$ spans $\operatorname{null} N$, and setting $a_1 c_1 + a_2 c_2 = (a_1, a_1 - a_2, a_1, a_2, a_2) = 0_{\mathbb{R}^5}$ forces $a_1 = a_2 = 0$. Hence $c_1, c_2$ is a basis of $\operatorname{null} N$, giving $\dim \operatorname{null} N = 2$.
+>
+>**Step 2: Exact Identification of $\operatorname{range} N$ via Rank-Nullity:**
+>Adding all four coordinates of $N(v)$ in step 12 gives:
+>$$
+>\begin{gather}
+>(-v_1 + v_3) + (v_1 - v_2 - v_4) + (v_2 - v_3 + v_5) + (v_4 - v_5) = 0 \tag{15}
+>\end{gather}
+>$$
+>Step 15 shows that $\operatorname{range} N \subseteq H := \{(r_1, r_2, r_3, r_4) \in \mathbb{R}^4 : r_1 + r_2 + r_3 + r_4 = 0\}$. Because every element of $H$ has the form $(-r_2 - r_3 - r_4, r_2, r_3, r_4) = r_2(-1, 1, 0, 0) + r_3(-1, 0, 1, 0) + r_4(-1, 0, 0, 1)$ and these three vectors are linearly independent (looking at coordinates $2, 3, 4$), $\dim H = 3$. By *Theorem: The Fundamental Theorem of Linear Maps* and step 14:
+>$$
+>\begin{gather}
+>\dim \operatorname{range} N = \dim \mathbb{R}^5 - \dim \operatorname{null} N = 5 - 2 = 3 = \dim H \tag{16}
+>\end{gather}
+>$$
+>Since $\operatorname{range} N$ is a subspace of $H$ with $\dim \operatorname{range} N = \dim H$ in step 16, *Corollary: Subspace of Full Dimension Equals the Ambient Space* guarantees $\operatorname{range} N = H$.
+>
+>**Step 3: Preimage Subspace $N^{-1}(U)$ for Partial Homeostasis:**
+>By *Proposition: Preimage Subspace and Dimension Formula*, $N^{-1}(U) = \{v \in \mathbb{R}^5 : Nv \in U\}$ is a subspace of $\mathbb{R}^5$ with:
+>$$
+>\begin{gather}
+>\dim N^{-1}(U) = \dim \operatorname{null} N + \dim(U \cap \operatorname{range} N) \tag{17}
+>\end{gather}
+>$$
+>Using step 16 ($\operatorname{range} N = H$), the intersection $U \cap \operatorname{range} N$ consists of all $(r_1, r_2, r_3, r_4) \in \mathbb{R}^4$ satisfying $r_1 = 0$, $r_4 = 0$, and $r_1 + r_2 + r_3 + r_4 = 0$, leaving $r_2 + r_3 = 0$:
+>$$
+>\begin{gather}
+>U \cap \operatorname{range} N = \big\{(0, r_2, -r_2, 0) : r_2 \in \mathbb{R}\big\} = \operatorname{span}\big((0, 1, -1, 0)\big) \tag{18}
+>\end{gather}
+>$$
+>From step 18, $\dim(U \cap \operatorname{range} N) = 1$, so step 17 yields $\dim N^{-1}(U) = 2 + 1 = 3$. Direct inspection of step 12 confirms that $Nv \in U$ holds if and only if $v_3 = v_1$ and $v_5 = v_4$, leaving $v_1, v_2, v_4$ independent:
+>$$
+>\begin{gather}
+>v = v_1(1, 0, 1, 0, 0) + v_2(0, 1, 0, 0, 0) + v_4(0, 0, 0, 1, 1) \tag{19}
+>\end{gather}
+>$$
+>Reading coordinates $1, 2, 4$ in step 19 verifies linear independence of the three generators $(1, 0, 1, 0, 0)$, $(0, 1, 0, 0, 0)$, and $(0, 0, 0, 1, 1)$, forming a basis of $N^{-1}(U)$ of exact length $3$.
+>
+>---
 
-##### Problem Statement
-1. Compute $\operatorname{null} T$ from step 5, identify a basis for the space of self-stress states (internal force patterns balancing zero external load), and apply *Corollary: Non-Injectivity of Linear Maps to Lower-Dimensional Spaces* and *Theorem: Null-Space Criterion for Injectivity* to explain why $T$ cannot be injective.
-2. Prove that $\operatorname{range} T = \mathbb{R}^4$ via *Theorem: The Fundamental Theorem of Linear Maps*, construct an explicit complementary subspace $U \subseteq \mathbb{R}^5$ satisfying $U \cap \operatorname{null} T = \{0_{\mathbb{R}^5}\}$ and $\operatorname{range} T = \{Tu : u \in U\}$ as guaranteed by *Proposition: Complementary-Subspace Restriction onto the Range*, and construct a linear right inverse $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^5)$ satisfying $TS = I_{\mathbb{R}^4}$ in accordance with *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity*.
+>[!example]- Example: Discrete Finite-Frame Convolution and Downsampling Operator (Acoustics / Signal Processing)
+>
+>**Premise:**
+>In digital audio decimation, a six-sample acoustic frame $x = (x_1, x_2, x_3, x_4, x_5, x_6) \in \mathbb{R}^6$ passes sequentially through a valid-mode three-tap finite-impulse-response anti-aliasing filter $T \in \mathcal{L}(\mathbb{R}^6, \mathbb{R}^4)$ and a factor-$2$ even-sample downsampler $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$ defined by:
+>$$
+>\begin{align}
+>T(x_1, x_2, x_3, x_4, x_5, x_6) &:= \big(x_1 + 2x_2 + x_3,\;\; x_2 + 2x_3 + x_4,\;\; x_3 + 2x_4 + x_5,\;\; x_4 + 2x_5 + x_6\big) \\[2mm]
+>S(y_1, y_2, y_3, y_4) &:= (y_2, y_4) \tag{20}
+>\end{align}
+>$$
+>
+>**Problem Statement:**
+>1. Compute $\operatorname{null} T$, determine $\dim \operatorname{null} T$, and apply *Theorem: The Fundamental Theorem of Linear Maps* to prove that $T$ is surjective onto $\mathbb{R}^4$ while failing injectivity (identifying the annihilated acoustic oscillation modes).
+>2. Compute the composite decimation operator $ST \in \mathcal{L}(\mathbb{R}^6, \mathbb{R}^2)$, determine $\dim \operatorname{null}(ST)$ and $\dim \operatorname{range}(ST)$, and verify both inequalities of *Proposition: Nullity and Rank Inequalities for Compositions* explicitly.
+>
+>**Solution:**
+>
+>**Step 1: Null Space, Rank, and Surjectivity of the Filter $T$:**
+>Setting $T(x) = (0, 0, 0, 0)$ in step 20 yields the recurrence $x_{k+2} = -2x_{k+1} - x_k$ for $k = 1, 2, 3, 4$. Solving sequentially in terms of the initial pair $(x_1, x_2)$ gives:
+>$$
+>\begin{align}
+>x_3 &= -x_1 - 2x_2, \qquad & x_4 &= -x_2 - 2(-x_1 - 2x_2) = 2x_1 + 3x_2, \\[2mm]
+>x_5 &= -(-x_1 - 2x_2) - 2(2x_1 + 3x_2) = -3x_1 - 4x_2, \qquad & x_6 &= -(2x_1 + 3x_2) - 2(-3x_1 - 4x_2) = 4x_1 + 5x_2 \tag{21}
+>\end{align}
+>$$
+>Hence every $x \in \operatorname{null} T$ expands as $x_1 w_1 + x_2 w_2$, where:
+>$$
+>\begin{gather}
+>w_1 := (1, 0, -1, 2, -3, 4), \qquad w_2 := (0, 1, -2, 3, -4, 5) \tag{22}
+>\end{gather}
+>$$
+>Direct substitution into step 20 confirms $Tw_1 = Tw_2 = (0, 0, 0, 0)$, and reading the first two coordinates of $a_1 w_1 + a_2 w_2 = (a_1, a_2, \dots)$ proves that $w_1, w_2$ is linearly independent. Thus $w_1, w_2$ in step 22 is a basis of $\operatorname{null} T$, giving $\dim \operatorname{null} T = 2$. In particular, $w_2 - w_1 = (-1, 1, -1, 1, -1, 1) \in \operatorname{null} T$ is a purely alternating Nyquist-frequency oscillation completely rejected by the $(1, 2, 1)$ filter, confirming non-injectivity by *Theorem: Null-Space Criterion for Injectivity* (and *Corollary: Non-Injectivity of Linear Maps to Lower-Dimensional Spaces*). Applying *Theorem: The Fundamental Theorem of Linear Maps* gives:
+>$$
+>\begin{gather}
+>\dim \operatorname{range} T = \dim \mathbb{R}^6 - \dim \operatorname{null} T = 6 - 2 = 4 = \dim \mathbb{R}^4 \tag{23}
+>\end{gather}
+>$$
+>By *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]], step 23 proves $\operatorname{range} T = \mathbb{R}^4$, so $T$ is surjective.
+>
+>**Step 2: Composite Decimation $ST$ and Nullity-Rank Composition Inequalities:**
+>Composing $S$ and $T$ from step 20 yields:
+>$$
+>\begin{gather}
+>(ST)(x_1, x_2, x_3, x_4, x_5, x_6) = \big(x_2 + 2x_3 + x_4,\;\; x_4 + 2x_5 + x_6\big) \tag{24}
+>\end{gather}
+>$$
+>For $S$, setting $S(y_1, y_2, y_3, y_4) = (y_2, y_4) = (0, 0)$ yields $\operatorname{null} S = \operatorname{span}((1, 0, 0, 0), (0, 0, 1, 0))$, so $\dim \operatorname{null} S = 2$ and $\dim \operatorname{range} S = 4 - 2 = 2$. For $ST$ in step 24, setting $(ST)(x) = (0, 0)$ gives $x_4 = -x_2 - 2x_3$ and $x_6 = -x_4 - 2x_5 = x_2 + 2x_3 - 2x_5$, leaving $(x_1, x_2, x_3, x_5) \in \mathbb{R}^4$ free:
+>$$
+>\begin{gather}
+>x = x_1(1, 0, 0, 0, 0, 0) + x_2(0, 1, 0, -1, 0, 1) + x_3(0, 0, 1, -2, 0, 2) + x_5(0, 0, 0, 0, 1, -2) \tag{25}
+>\end{gather}
+>$$
+>Inspecting coordinates $1, 2, 3, 5$ in step 25 verifies linear independence of the four generators, so $\dim \operatorname{null}(ST) = 4$. By *Theorem: The Fundamental Theorem of Linear Maps*, $\dim \operatorname{range}(ST) = 6 - 4 = 2$. Substituting these dimensions confirms both inequalities of *Proposition: Nullity and Rank Inequalities for Compositions*:
+>$$
+>\begin{gather}
+>\dim \operatorname{null}(ST) = 4 \le 2 + 2 = \dim \operatorname{null} S + \dim \operatorname{null} T, \qquad \dim \operatorname{range}(ST) = 2 \le \min\{2, 4\} = \min\{\dim \operatorname{range} S,\; \dim \operatorname{range} T\} \tag{26}
+>\end{gather}
+>$$
+>Step 26 illustrates exact saturation of both bounds: downsampling strips away two additional degrees of freedom from the four-dimensional output of $T$, enlarging the nullity from $2$ to $4$ and compressing the output dimension from $4$ to $2$.
+>
+>---
 
-##### Solution
+>[!example]- Example: Two-Step Reachability Map and Factorization in a Triple Integrator (Control Systems Engineering)
+>
+>**Premise:**
+>A discrete-time triple-integrator positioning system tracks position, velocity, and acceleration $x[k] = (x_1[k], x_2[k], x_3[k]) \in \mathbb{R}^3$ from rest $x[0] = (0, 0, 0)$ under scalar jerk commands $u[k] \in \mathbb{R}$ via $x[k+1] = A x[k] + B u[k]$, where $A(x_1, x_2, x_3) := (x_1 + x_2, x_2 + x_3, x_3)$ and $B u := (0, 0, u)$. Over a two-step control horizon ($m = 2 < 3 = n$), the command sequence $u = (u_0, u_1) \in \mathbb{R}^2$ produces $x[1] = (0, 0, u_0)$ and terminal state $x[2] = R_2(u_0, u_1)$, defining the two-step reachability map $R_2 \in \mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$ alongside a modified target-profile map $Q \in \mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$:
+>$$
+>\begin{gather}
+>R_2(u_0, u_1) := (0,\; u_0,\; u_0 + u_1), \qquad Q(u_0, u_1) := (0,\; 2u_0,\; u_0 - u_1) \tag{27}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Apply *Corollary: Non-Surjectivity of Linear Maps to Higher-Dimensional Spaces* to prove that $R_2$ in step 27 cannot reach arbitrary states in $\mathbb{R}^3$, and use *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity* to explain why $R_2$ admits no right inverse $S' \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ satisfying $R_2 S' = I_{\mathbb{R}^3}$.
+>2. Prove that $R_2$ is injective via *Theorem: Null-Space Criterion for Injectivity*, and construct a parametric family of linear left inverses $S_\alpha \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ ($\alpha \in \mathbb{R}$) satisfying $S_\alpha R_2 = I_{\mathbb{R}^2}$.
+>3. Verify both $\operatorname{range} Q \subseteq \operatorname{range} R_2$ and $\operatorname{null} R_2 \subseteq \operatorname{null} Q$ for the maps in step 27, and exhibit explicit factoring operators $E_R \in \mathcal{L}(\mathbb{R}^2)$ and $E_L \in \mathcal{L}(\mathbb{R}^3)$ satisfying $Q = R_2 E_R$ and $Q = E_L R_2$ as guaranteed by *Theorem: Factorization Criteria via Null-Space and Range Inclusions*.
+>
+>**Solution:**
+>
+>**Step 1: Non-Surjectivity and Nonexistence of a Right Inverse:**
+>Because $\dim \mathbb{R}^2 = 2 < 3 = \dim \mathbb{R}^3$, *Corollary: Non-Surjectivity of Linear Maps to Higher-Dimensional Spaces* guarantees that no linear map in $\mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$ can be surjective; in particular, $\operatorname{range} R_2 = \{(0, y, z) : y, z \in \mathbb{R}\} \neq \mathbb{R}^3$, so no two-step command can produce any nonzero position displacement $x_1[2] \neq 0$ (for example, $(1, 0, 0) \notin \operatorname{range} R_2$). By item 2 of *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity*, because $R_2$ is not surjective, there exists no linear map $S' \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ satisfying $R_2 S' = I_{\mathbb{R}^3}$.
+>
+>**Step 2: Injectivity and Parametric Left Inverses $S_\alpha$:**
+>Setting $R_2(u_0, u_1) = (0, u_0, u_0 + u_1) = (0, 0, 0)$ in step 27 forces $u_0 = 0$ and $u_1 = -u_0 = 0$, so $\operatorname{null} R_2 = \{0_{\mathbb{R}^2}\}$. By *Theorem: Null-Space Criterion for Injectivity*, $R_2$ is injective. Consequently, item 1 of *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity* guarantees the existence of at least one linear left inverse $S \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ satisfying $S R_2 = I_{\mathbb{R}^2}$. For any scalar $\alpha \in \mathbb{R}$, define $S_\alpha \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ by:
+>$$
+>\begin{gather}
+>S_\alpha(x_1, x_2, x_3) := \big(\alpha x_1 + x_2,\;\; x_3 - x_2\big) \tag{28}
+>\end{gather}
+>$$
+>Composing $S_\alpha$ in step 28 with $R_2$ in step 27 yields:
+>$$
+>\begin{gather}
+>(S_\alpha R_2)(u_0, u_1) = S_\alpha(0, u_0, u_0 + u_1) = \big(\alpha(0) + u_0,\;\; (u_0 + u_1) - u_0\big) = (u_0, u_1) \tag{29}
+>\end{gather}
+>$$
+>Step 29 confirms $S_\alpha R_2 = I_{\mathbb{R}^2}$ for every $\alpha \in \mathbb{R}$, demonstrating that a left inverse recovers the input sequence $(u_0, u_1)$ uniquely from any reachable state in $\operatorname{range} R_2$ while leaving freedom on the unreachable $x_1$-direction.
+>
+>**Step 3: Right and Left Factorizations via Range and Null-Space Inclusions:**
+>For every $(u_0, u_1) \in \mathbb{R}^2$, $Q(u_0, u_1) = (0, 2u_0, u_0 - u_1)$ has first coordinate $0$, placing $\operatorname{range} Q \subseteq \{(0, y, z) : y, z \in \mathbb{R}\} = \operatorname{range} R_2$. Simultaneously, $\operatorname{null} R_2 = \{0_{\mathbb{R}^2}\} \subseteq \operatorname{null} Q$. Both hypotheses of *Theorem: Factorization Criteria via Null-Space and Range Inclusions* are therefore satisfied:
+>- *Right factorization ($Q = R_2 E_R$):* Define $E_R \in \mathcal{L}(\mathbb{R}^2)$ by $E_R(u_0, u_1) := (2u_0,\; -u_0 - u_1)$. Then:
+>$$
+>\begin{gather}
+>(R_2 E_R)(u_0, u_1) = R_2(2u_0,\; -u_0 - u_1) = \big(0,\;\; 2u_0,\;\; 2u_0 + (-u_0 - u_1)\big) = (0, 2u_0, u_0 - u_1) = Q(u_0, u_1) \tag{30}
+>\end{gather}
+>$$
+>- *Left factorization ($Q = E_L R_2$):* Define $E_L \in \mathcal{L}(\mathbb{R}^3)$ by $E_L(x_1, x_2, x_3) := (0,\; 2x_2,\; 2x_2 - x_3)$. Then:
+>$$
+>\begin{gather}
+>(E_L R_2)(u_0, u_1) = E_L(0,\; u_0,\; u_0 + u_1) = \big(0,\;\; 2u_0,\;\; 2u_0 - (u_0 + u_1)\big) = (0, 2u_0, u_0 - u_1) = Q(u_0, u_1) \tag{31}
+>\end{gather}
+>$$
+>Steps 30 and 31 realize both $Q = R_2 E_R$ (command-space reparameterization) and $Q = E_L R_2$ (state-space post-transformation).
+>
+>---
 
-**Step 1: Self-Stress States in $\operatorname{null} T$ and Non-Injectivity:**
-Setting $T(q_1, q_2, q_3, q_4, q_5) = (0, 0, 0, 0)$ in step 5 produces four homogeneous linear equations:
-$$
-\begin{gather}
--q_3 - q_5 = 0, \qquad q_1 + q_5 = 0, \qquad q_3 + q_4 = 0, \qquad q_2 + q_4 = 0 \tag{6}
-\end{gather}
-$$
-Expressing every variable in step 6 in terms of $q_5$ yields $q_3 = -q_5$, $q_1 = -q_5$, $q_4 = -q_3 = q_5$, and $q_2 = -q_4 = -q_5$. Thus:
-$$
-\begin{gather}
-\operatorname{null} T = \big\{t(-1, -1, -1, 1, 1) : t \in \mathbb{R}\big\} = \operatorname{span}\big((-1, -1, -1, 1, 1)\big) \tag{7}
-\end{gather}
-$$
-Because $(-1, -1, -1, 1, 1) \neq 0_{\mathbb{R}^5}$, it forms a basis of $\operatorname{null} T$, giving $\dim \operatorname{null} T = 1$. Physically, tightening both cross-diagonals in tension ($+t$) induces equal compression ($-t$) in the two columns and top chord without exerting any net force on joints $A$ or $B$. Because $\dim \mathbb{R}^5 = 5 > 4 = \dim \mathbb{R}^4$, *Corollary: Non-Injectivity of Linear Maps to Lower-Dimensional Spaces* already guaranteed $T$ could not be injective, and step 7 exhibits the exact nonzero null-space obstruction ruled out by *Theorem: Null-Space Criterion for Injectivity*.
-
-**Step 2: Rank-Nullity Balance, Complementary Restriction, and Right Inverse $S$:**
-By *Theorem: The Fundamental Theorem of Linear Maps* and step 7:
-$$
-\begin{gather}
-\dim \operatorname{range} T = \dim \mathbb{R}^5 - \dim \operatorname{null} T = 5 - 1 = 4 = \dim \mathbb{R}^4 \tag{8}
-\end{gather}
-$$
-By *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]], step 8 forces $\operatorname{range} T = \mathbb{R}^4$, proving that $T$ is surjective: every external load $p \in \mathbb{R}^4$ can be equilibrated by the five-bar truss.
-
-To isolate a complementary subspace $U \subseteq \mathbb{R}^5$ as in *Proposition: Complementary-Subspace Restriction onto the Range*, set:
-$$
-\begin{gather}
-U := \big\{(q_1, q_2, q_3, q_4, 0) : q_1, q_2, q_3, q_4 \in \mathbb{R}\big\} \tag{9}
-\end{gather}
-$$
-Removing bar $5$ ($q_5 = 0$) leaves $U \cap \operatorname{null} T = \{0_{\mathbb{R}^5}\}$, because any vector $t(-1, -1, -1, 1, 1) \in U$ from step 7 must satisfy $t = 0$. Moreover, for any load $p = (p_1, p_2, p_3, p_4) \in \mathbb{R}^4$, solving $T(q_1, q_2, q_3, q_4, 0) = (p_1, p_2, p_3, p_4)$ in step 5 yields $-q_3 = p_1$, $q_1 = p_2$, $q_3 + q_4 = p_3$, and $q_2 + q_4 = p_4$, which determines unique force densities inside $U$:
-$$
-\begin{gather}
-S(p_1, p_2, p_3, p_4) := \big(p_2,\;\; p_4 - p_3 - p_1,\;\; -p_1,\;\; p_3 + p_1,\;\; 0\big) \tag{10}
-\end{gather}
-$$
-The map $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^5)$ in step 10 is linear and satisfies:
-$$
-\begin{gather}
-(TS)(p_1, p_2, p_3, p_4) = \big(-(-p_1) - 0,\;\; p_2 + 0,\;\; (-p_1) + (p_3 + p_1),\;\; (p_4 - p_3 - p_1) + (p_3 + p_1)\big) = (p_1, p_2, p_3, p_4) \tag{11}
-\end{gather}
-$$
-Step 11 verifies both that $\operatorname{range} T = \{Tu : u \in U\}$ for $U$ in step 9 and that $TS = I_{\mathbb{R}^4}$, exhibiting the linear right inverse guaranteed by *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity*.
-
----
-### Biochemistry / Systems Biology: Metabolic Flux Network Stoichiometry Map
-
-##### Premise
-An intracellular metabolic subnetwork tracks four internal metabolites $(M_1, M_2, M_3, M_4)$ linked by five enzymatic reaction channels with steady flux vector $v = (v_1, v_2, v_3, v_4, v_5) \in \mathbb{R}^5$:
-- Channel 1: $M_1 \to M_2$ (rate $v_1$)
-- Channel 2: $M_2 \to M_3$ (rate $v_2$)
-- Channel 3: $M_3 \to M_1$ (rate $v_3$)
-- Channel 4: $M_2 \to M_4$ (rate $v_4$)
-- Channel 5: $M_4 \to M_3$ (rate $v_5$)
-
-The stoichiometric rate map $N \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^4)$ sending reaction fluxes $v$ to metabolite accumulation rates $r = (r_1, r_2, r_3, r_4) \in \mathbb{R}^4$ is:
-$$
-\begin{gather}
-N(v_1, v_2, v_3, v_4, v_5) := \big(-v_1 + v_3,\;\; v_1 - v_2 - v_4,\;\; v_2 - v_3 + v_5,\;\; v_4 - v_5\big) \tag{12}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Compute a basis of the steady-state flux subspace $\operatorname{null} N$ (where all metabolite concentrations remain constant, $N(v) = 0_{\mathbb{R}^4}$), and determine $\dim \operatorname{null} N$.
-2. Use *Theorem: The Fundamental Theorem of Linear Maps* and *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] to prove that the reachable accumulation space $\operatorname{range} N$ equals the total-mass conservation hyperplane $H := \{(r_1, r_2, r_3, r_4) \in \mathbb{R}^4 : r_1 + r_2 + r_3 + r_4 = 0\}$.
-3. Consider the partial-homeostasis constraint subspace $U := \{(r_1, r_2, r_3, r_4) \in \mathbb{R}^4 : r_1 = 0 \text{ and } r_4 = 0\}$ (metabolites $M_1$ and $M_4$ held steady while $M_2$ and $M_3$ may drift). Apply *Proposition: Preimage Subspace and Dimension Formula* to compute $\dim N^{-1}(U)$ and exhibit a basis of $N^{-1}(U)$.
-
-##### Solution
-
-**Step 1: Basis and Dimension of the Steady-State Flux Space $\operatorname{null} N$:**
-Setting $N(v) = (0, 0, 0, 0)$ in step 12 enforces:
-$$
-\begin{gather}
--v_1 + v_3 = 0, \qquad v_1 - v_2 - v_4 = 0, \qquad v_2 - v_3 + v_5 = 0, \qquad v_4 - v_5 = 0 \tag{13}
-\end{gather}
-$$
-From step 13, $v_3 = v_1$, $v_5 = v_4$, and $v_2 = v_1 - v_4$; substituting these into the third equation gives $(v_1 - v_4) - v_1 + v_4 = 0$, which holds identically. Every steady-state flux therefore decomposes as:
-$$
-\begin{gather}
-v = (v_1,\; v_1 - v_4,\; v_1,\; v_4,\; v_4) = v_1(1, 1, 1, 0, 0) + v_4(0, -1, 0, 1, 1) \tag{14}
-\end{gather}
-$$
-Define $c_1 := (1, 1, 1, 0, 0)$ (representing the primary futile cycle $M_1 \to M_2 \to M_3 \to M_1$) and $c_2 := (0, -1, 0, 1, 1)$ (representing the bypass loop $M_2 \to M_4 \to M_3 \to M_2$). Step 14 shows that $c_1, c_2$ spans $\operatorname{null} N$, and setting $a_1 c_1 + a_2 c_2 = (a_1, a_1 - a_2, a_1, a_2, a_2) = 0_{\mathbb{R}^5}$ forces $a_1 = a_2 = 0$. Hence $c_1, c_2$ is a basis of $\operatorname{null} N$, giving $\dim \operatorname{null} N = 2$.
-
-**Step 2: Exact Identification of $\operatorname{range} N$ via Rank-Nullity:**
-Adding all four coordinates of $N(v)$ in step 12 gives:
-$$
-\begin{gather}
-(-v_1 + v_3) + (v_1 - v_2 - v_4) + (v_2 - v_3 + v_5) + (v_4 - v_5) = 0 \tag{15}
-\end{gather}
-$$
-Step 15 shows that $\operatorname{range} N \subseteq H := \{(r_1, r_2, r_3, r_4) \in \mathbb{R}^4 : r_1 + r_2 + r_3 + r_4 = 0\}$. Because every element of $H$ has the form $(-r_2 - r_3 - r_4, r_2, r_3, r_4) = r_2(-1, 1, 0, 0) + r_3(-1, 0, 1, 0) + r_4(-1, 0, 0, 1)$ and these three vectors are linearly independent (looking at coordinates $2, 3, 4$), $\dim H = 3$. By *Theorem: The Fundamental Theorem of Linear Maps* and step 14:
-$$
-\begin{gather}
-\dim \operatorname{range} N = \dim \mathbb{R}^5 - \dim \operatorname{null} N = 5 - 2 = 3 = \dim H \tag{16}
-\end{gather}
-$$
-Since $\operatorname{range} N$ is a subspace of $H$ with $\dim \operatorname{range} N = \dim H$ in step 16, *Corollary: Subspace of Full Dimension Equals the Ambient Space* guarantees $\operatorname{range} N = H$.
-
-**Step 3: Preimage Subspace $N^{-1}(U)$ for Partial Homeostasis:**
-By *Proposition: Preimage Subspace and Dimension Formula*, $N^{-1}(U) = \{v \in \mathbb{R}^5 : Nv \in U\}$ is a subspace of $\mathbb{R}^5$ with:
-$$
-\begin{gather}
-\dim N^{-1}(U) = \dim \operatorname{null} N + \dim(U \cap \operatorname{range} N) \tag{17}
-\end{gather}
-$$
-Using step 16 ($\operatorname{range} N = H$), the intersection $U \cap \operatorname{range} N$ consists of all $(r_1, r_2, r_3, r_4) \in \mathbb{R}^4$ satisfying $r_1 = 0$, $r_4 = 0$, and $r_1 + r_2 + r_3 + r_4 = 0$, leaving $r_2 + r_3 = 0$:
-$$
-\begin{gather}
-U \cap \operatorname{range} N = \big\{(0, r_2, -r_2, 0) : r_2 \in \mathbb{R}\big\} = \operatorname{span}\big((0, 1, -1, 0)\big) \tag{18}
-\end{gather}
-$$
-From step 18, $\dim(U \cap \operatorname{range} N) = 1$, so step 17 yields $\dim N^{-1}(U) = 2 + 1 = 3$. Direct inspection of step 12 confirms that $Nv \in U$ holds if and only if $v_3 = v_1$ and $v_5 = v_4$, leaving $v_1, v_2, v_4$ independent:
-$$
-\begin{gather}
-v = v_1(1, 0, 1, 0, 0) + v_2(0, 1, 0, 0, 0) + v_4(0, 0, 0, 1, 1) \tag{19}
-\end{gather}
-$$
-Reading coordinates $1, 2, 4$ in step 19 verifies linear independence of the three generators $(1, 0, 1, 0, 0)$, $(0, 1, 0, 0, 0)$, and $(0, 0, 0, 1, 1)$, forming a basis of $N^{-1}(U)$ of exact length $3$.
-
----
-### Acoustics / Signal Processing: Discrete Finite-Frame Convolution and Downsampling Operator
-
-##### Premise
-In digital audio decimation, a six-sample acoustic frame $x = (x_1, x_2, x_3, x_4, x_5, x_6) \in \mathbb{R}^6$ passes sequentially through a valid-mode three-tap finite-impulse-response anti-aliasing filter $T \in \mathcal{L}(\mathbb{R}^6, \mathbb{R}^4)$ and a factor-$2$ even-sample downsampler $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$ defined by:
-$$
-\begin{align}
-T(x_1, x_2, x_3, x_4, x_5, x_6) &:= \big(x_1 + 2x_2 + x_3,\;\; x_2 + 2x_3 + x_4,\;\; x_3 + 2x_4 + x_5,\;\; x_4 + 2x_5 + x_6\big) \\[2mm]
-S(y_1, y_2, y_3, y_4) &:= (y_2, y_4) \tag{20}
-\end{align}
-$$
-
-##### Problem Statement
-1. Compute $\operatorname{null} T$, determine $\dim \operatorname{null} T$, and apply *Theorem: The Fundamental Theorem of Linear Maps* to prove that $T$ is surjective onto $\mathbb{R}^4$ while failing injectivity (identifying the annihilated acoustic oscillation modes).
-2. Compute the composite decimation operator $ST \in \mathcal{L}(\mathbb{R}^6, \mathbb{R}^2)$, determine $\dim \operatorname{null}(ST)$ and $\dim \operatorname{range}(ST)$, and verify both inequalities of *Proposition: Nullity and Rank Inequalities for Compositions* explicitly.
-
-##### Solution
-
-**Step 1: Null Space, Rank, and Surjectivity of the Filter $T$:**
-Setting $T(x) = (0, 0, 0, 0)$ in step 20 yields the recurrence $x_{k+2} = -2x_{k+1} - x_k$ for $k = 1, 2, 3, 4$. Solving sequentially in terms of the initial pair $(x_1, x_2)$ gives:
-$$
-\begin{align}
-x_3 &= -x_1 - 2x_2, \qquad & x_4 &= -x_2 - 2(-x_1 - 2x_2) = 2x_1 + 3x_2, \\[2mm]
-x_5 &= -(-x_1 - 2x_2) - 2(2x_1 + 3x_2) = -3x_1 - 4x_2, \qquad & x_6 &= -(2x_1 + 3x_2) - 2(-3x_1 - 4x_2) = 4x_1 + 5x_2 \tag{21}
-\end{align}
-$$
-Hence every $x \in \operatorname{null} T$ expands as $x_1 w_1 + x_2 w_2$, where:
-$$
-\begin{gather}
-w_1 := (1, 0, -1, 2, -3, 4), \qquad w_2 := (0, 1, -2, 3, -4, 5) \tag{22}
-\end{gather}
-$$
-Direct substitution into step 20 confirms $Tw_1 = Tw_2 = (0, 0, 0, 0)$, and reading the first two coordinates of $a_1 w_1 + a_2 w_2 = (a_1, a_2, \dots)$ proves that $w_1, w_2$ is linearly independent. Thus $w_1, w_2$ in step 22 is a basis of $\operatorname{null} T$, giving $\dim \operatorname{null} T = 2$. In particular, $w_2 - w_1 = (-1, 1, -1, 1, -1, 1) \in \operatorname{null} T$ is a purely alternating Nyquist-frequency oscillation completely rejected by the $(1, 2, 1)$ filter, confirming non-injectivity by *Theorem: Null-Space Criterion for Injectivity* (and *Corollary: Non-Injectivity of Linear Maps to Lower-Dimensional Spaces*). Applying *Theorem: The Fundamental Theorem of Linear Maps* gives:
-$$
-\begin{gather}
-\dim \operatorname{range} T = \dim \mathbb{R}^6 - \dim \operatorname{null} T = 6 - 2 = 4 = \dim \mathbb{R}^4 \tag{23}
-\end{gather}
-$$
-By *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]], step 23 proves $\operatorname{range} T = \mathbb{R}^4$, so $T$ is surjective.
-
-**Step 2: Composite Decimation $ST$ and Nullity-Rank Composition Inequalities:**
-Composing $S$ and $T$ from step 20 yields:
-$$
-\begin{gather}
-(ST)(x_1, x_2, x_3, x_4, x_5, x_6) = \big(x_2 + 2x_3 + x_4,\;\; x_4 + 2x_5 + x_6\big) \tag{24}
-\end{gather}
-$$
-For $S$, setting $S(y_1, y_2, y_3, y_4) = (y_2, y_4) = (0, 0)$ yields $\operatorname{null} S = \operatorname{span}((1, 0, 0, 0), (0, 0, 1, 0))$, so $\dim \operatorname{null} S = 2$ and $\dim \operatorname{range} S = 4 - 2 = 2$. For $ST$ in step 24, setting $(ST)(x) = (0, 0)$ gives $x_4 = -x_2 - 2x_3$ and $x_6 = -x_4 - 2x_5 = x_2 + 2x_3 - 2x_5$, leaving $(x_1, x_2, x_3, x_5) \in \mathbb{R}^4$ free:
-$$
-\begin{gather}
-x = x_1(1, 0, 0, 0, 0, 0) + x_2(0, 1, 0, -1, 0, 1) + x_3(0, 0, 1, -2, 0, 2) + x_5(0, 0, 0, 0, 1, -2) \tag{25}
-\end{gather}
-$$
-Inspecting coordinates $1, 2, 3, 5$ in step 25 verifies linear independence of the four generators, so $\dim \operatorname{null}(ST) = 4$. By *Theorem: The Fundamental Theorem of Linear Maps*, $\dim \operatorname{range}(ST) = 6 - 4 = 2$. Substituting these dimensions confirms both inequalities of *Proposition: Nullity and Rank Inequalities for Compositions*:
-$$
-\begin{gather}
-\dim \operatorname{null}(ST) = 4 \le 2 + 2 = \dim \operatorname{null} S + \dim \operatorname{null} T, \qquad \dim \operatorname{range}(ST) = 2 \le \min\{2, 4\} = \min\{\dim \operatorname{range} S,\; \dim \operatorname{range} T\} \tag{26}
-\end{gather}
-$$
-Step 26 illustrates exact saturation of both bounds: downsampling strips away two additional degrees of freedom from the four-dimensional output of $T$, enlarging the nullity from $2$ to $4$ and compressing the output dimension from $4$ to $2$.
-
----
-### Control Systems Engineering: Two-Step Reachability Map and Factorization in a Triple Integrator
-
-##### Premise
-A discrete-time triple-integrator positioning system tracks position, velocity, and acceleration $x[k] = (x_1[k], x_2[k], x_3[k]) \in \mathbb{R}^3$ from rest $x[0] = (0, 0, 0)$ under scalar jerk commands $u[k] \in \mathbb{R}$ via $x[k+1] = A x[k] + B u[k]$, where $A(x_1, x_2, x_3) := (x_1 + x_2, x_2 + x_3, x_3)$ and $B u := (0, 0, u)$. Over a two-step control horizon ($m = 2 < 3 = n$), the command sequence $u = (u_0, u_1) \in \mathbb{R}^2$ produces $x[1] = (0, 0, u_0)$ and terminal state $x[2] = R_2(u_0, u_1)$, defining the two-step reachability map $R_2 \in \mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$ alongside a modified target-profile map $Q \in \mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$:
-$$
-\begin{gather}
-R_2(u_0, u_1) := (0,\; u_0,\; u_0 + u_1), \qquad Q(u_0, u_1) := (0,\; 2u_0,\; u_0 - u_1) \tag{27}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Apply *Corollary: Non-Surjectivity of Linear Maps to Higher-Dimensional Spaces* to prove that $R_2$ in step 27 cannot reach arbitrary states in $\mathbb{R}^3$, and use *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity* to explain why $R_2$ admits no right inverse $S' \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ satisfying $R_2 S' = I_{\mathbb{R}^3}$.
-2. Prove that $R_2$ is injective via *Theorem: Null-Space Criterion for Injectivity*, and construct a parametric family of linear left inverses $S_\alpha \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ ($\alpha \in \mathbb{R}$) satisfying $S_\alpha R_2 = I_{\mathbb{R}^2}$.
-3. Verify both $\operatorname{range} Q \subseteq \operatorname{range} R_2$ and $\operatorname{null} R_2 \subseteq \operatorname{null} Q$ for the maps in step 27, and exhibit explicit factoring operators $E_R \in \mathcal{L}(\mathbb{R}^2)$ and $E_L \in \mathcal{L}(\mathbb{R}^3)$ satisfying $Q = R_2 E_R$ and $Q = E_L R_2$ as guaranteed by *Theorem: Factorization Criteria via Null-Space and Range Inclusions*.
-
-##### Solution
-
-**Step 1: Non-Surjectivity and Nonexistence of a Right Inverse:**
-Because $\dim \mathbb{R}^2 = 2 < 3 = \dim \mathbb{R}^3$, *Corollary: Non-Surjectivity of Linear Maps to Higher-Dimensional Spaces* guarantees that no linear map in $\mathcal{L}(\mathbb{R}^2, \mathbb{R}^3)$ can be surjective; in particular, $\operatorname{range} R_2 = \{(0, y, z) : y, z \in \mathbb{R}\} \neq \mathbb{R}^3$, so no two-step command can produce any nonzero position displacement $x_1[2] \neq 0$ (for example, $(1, 0, 0) \notin \operatorname{range} R_2$). By item 2 of *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity*, because $R_2$ is not surjective, there exists no linear map $S' \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ satisfying $R_2 S' = I_{\mathbb{R}^3}$.
-
-**Step 2: Injectivity and Parametric Left Inverses $S_\alpha$:**
-Setting $R_2(u_0, u_1) = (0, u_0, u_0 + u_1) = (0, 0, 0)$ in step 27 forces $u_0 = 0$ and $u_1 = -u_0 = 0$, so $\operatorname{null} R_2 = \{0_{\mathbb{R}^2}\}$. By *Theorem: Null-Space Criterion for Injectivity*, $R_2$ is injective. Consequently, item 1 of *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity* guarantees the existence of at least one linear left inverse $S \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ satisfying $S R_2 = I_{\mathbb{R}^2}$. For any scalar $\alpha \in \mathbb{R}$, define $S_\alpha \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ by:
-$$
-\begin{gather}
-S_\alpha(x_1, x_2, x_3) := \big(\alpha x_1 + x_2,\;\; x_3 - x_2\big) \tag{28}
-\end{gather}
-$$
-Composing $S_\alpha$ in step 28 with $R_2$ in step 27 yields:
-$$
-\begin{gather}
-(S_\alpha R_2)(u_0, u_1) = S_\alpha(0, u_0, u_0 + u_1) = \big(\alpha(0) + u_0,\;\; (u_0 + u_1) - u_0\big) = (u_0, u_1) \tag{29}
-\end{gather}
-$$
-Step 29 confirms $S_\alpha R_2 = I_{\mathbb{R}^2}$ for every $\alpha \in \mathbb{R}$, demonstrating that a left inverse recovers the input sequence $(u_0, u_1)$ uniquely from any reachable state in $\operatorname{range} R_2$ while leaving freedom on the unreachable $x_1$-direction.
-
-**Step 3: Right and Left Factorizations via Range and Null-Space Inclusions:**
-For every $(u_0, u_1) \in \mathbb{R}^2$, $Q(u_0, u_1) = (0, 2u_0, u_0 - u_1)$ has first coordinate $0$, placing $\operatorname{range} Q \subseteq \{(0, y, z) : y, z \in \mathbb{R}\} = \operatorname{range} R_2$. Simultaneously, $\operatorname{null} R_2 = \{0_{\mathbb{R}^2}\} \subseteq \operatorname{null} Q$. Both hypotheses of *Theorem: Factorization Criteria via Null-Space and Range Inclusions* are therefore satisfied:
-- *Right factorization ($Q = R_2 E_R$):* Define $E_R \in \mathcal{L}(\mathbb{R}^2)$ by $E_R(u_0, u_1) := (2u_0,\; -u_0 - u_1)$. Then:
-$$
-\begin{gather}
-(R_2 E_R)(u_0, u_1) = R_2(2u_0,\; -u_0 - u_1) = \big(0,\;\; 2u_0,\;\; 2u_0 + (-u_0 - u_1)\big) = (0, 2u_0, u_0 - u_1) = Q(u_0, u_1) \tag{30}
-\end{gather}
-$$
-- *Left factorization ($Q = E_L R_2$):* Define $E_L \in \mathcal{L}(\mathbb{R}^3)$ by $E_L(x_1, x_2, x_3) := (0,\; 2x_2,\; 2x_2 - x_3)$. Then:
-$$
-\begin{gather}
-(E_L R_2)(u_0, u_1) = E_L(0,\; u_0,\; u_0 + u_1) = \big(0,\;\; 2u_0,\;\; 2u_0 - (u_0 + u_1)\big) = (0, 2u_0, u_0 - u_1) = Q(u_0, u_1) \tag{31}
-\end{gather}
-$$
-Steps 30 and 31 realize both $Q = R_2 E_R$ (command-space reparameterization) and $Q = E_L R_2$ (state-space post-transformation).
-
----
-### Wave and Mathematical Physics: Second-Order Differential Operator on Polynomials and Its Complexification
-
-##### Premise
-In critically damped one-dimensional oscillator and boundary-layer modeling, the second-order linear differential operator $L : \mathcal{P}_4(\mathbb{R}) \to \mathcal{P}_4(\mathbb{R})$ acts on real polynomials of degree at most $4$ via:
-$$
-\begin{gather}
-L(p) := p'' - 2p' + p \tag{32}
-\end{gather}
-$$
-Because differentiation $D$ decreases polynomial degree (or sends constants to $0_{\mathcal{P}_4(\mathbb{R})}$) and is linear by [[Proof of The Linearity of Differentiation]], $L = D^2 - 2D + I_{\mathcal{P}_4(\mathbb{R})}$ belongs to $\mathcal{L}(\mathcal{P}_4(\mathbb{R}))$ by *Proposition: Vector Space Structure of $\mathcal{L}(V, W)$* and *Proposition: Linearity and Algebraic Properties of Products of Linear Maps* in [[Chapter 1 - Vector Space of Linear Maps]].
-
-##### Problem Statement
-1. Evaluate $L$ in step 32 on the standard monomial basis $1, x, x^2, x^3, x^4$ of $\mathcal{P}_4(\mathbb{R})$, compute $\operatorname{null} L$, and invoke *Theorem: Null-Space Criterion for Injectivity* to prove that $L$ is injective.
-2. Apply *Theorem: The Fundamental Theorem of Linear Maps* and *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] to prove that $\operatorname{range} L = \mathcal{P}_4(\mathbb{R})$.
-3. Construct the complexification $L_{\mathbb{C}} \in \mathcal{L}\big((\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}\big)$ according to *Definition: Complexification of a Real Linear Map*, deduce via *Proposition: Linearity, Injectivity, and Surjectivity under Complexification* that $L_{\mathbb{C}}$ is both injective and surjective, and find the unique complexified polynomial $p + iq \in (\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$ satisfying $L_{\mathbb{C}}(p + iq) = x^2 + i(3x)$.
-
-##### Solution
-
-**Step 1: Action on Monomials, $\operatorname{null} L$, and Injectivity:**
-Applying step 32 to each standard basis monomial $1, x, x^2, x^3, x^4 \in \mathcal{P}_4(\mathbb{R})$ gives:
-$$
-\begin{align}
-L(1) &= 1, \qquad & L(x) &= x - 2, \qquad & L(x^2) &= x^2 - 4x + 2, \\[2mm]
-L(x^3) &= x^3 - 6x^2 + 6x, \qquad & L(x^4) &= x^4 - 8x^3 + 12x^2 \tag{33}
-\end{align}
-$$
-Take an arbitrary $p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 \in \operatorname{null} L$. Using linearity of $L$ and step 33:
-$$
-\begin{align}
-0 &= L(p)(x) \\[2mm]
-&= a_4 x^4 + (a_3 - 8a_4)x^3 + (a_2 - 6a_3 + 12a_4)x^2 + (a_1 - 4a_2 + 6a_3)x + (a_0 - 2a_1 + 2a_2) \tag{34}
-\end{align}
-$$
-By *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces* in [[Chapter 1 - Span and Linear Independence]], every coefficient in step 34 must vanish sequentially from $x^4$ down to the constant term: $a_4 = 0$, then $a_3 = 8a_4 = 0$, then $a_2 = 6a_3 - 12a_4 = 0$, then $a_1 = 4a_2 - 6a_3 = 0$, and finally $a_0 = 2a_1 - 2a_2 = 0$. Consequently, $\operatorname{null} L = \{0_{\mathcal{P}_4(\mathbb{R})}\}$, so $L$ is injective by *Theorem: Null-Space Criterion for Injectivity*.
-
-**Step 2: Surjectivity via Rank-Nullity:**
-Because $\dim \mathcal{P}_4(\mathbb{R}) = 5$ and $\dim \operatorname{null} L = 0$, *Theorem: The Fundamental Theorem of Linear Maps* yields:
-$$
-\begin{gather}
-\dim \operatorname{range} L = \dim \mathcal{P}_4(\mathbb{R}) - \dim \operatorname{null} L = 5 - 0 = 5 \tag{35}
-\end{gather}
-$$
-Since $\operatorname{range} L$ is a subspace of $\mathcal{P}_4(\mathbb{R})$ by *Proposition: The Range Is a Subspace* and matches $\dim \mathcal{P}_4(\mathbb{R}) = 5$ in step 35, *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] certifies $\operatorname{range} L = \mathcal{P}_4(\mathbb{R})$, proving that $L$ is surjective. (Note also that the five output polynomials in step 33 have exact degrees $0, 1, 2, 3, 4$ and therefore form a basis of $\mathcal{P}_4(\mathbb{R})$ by *Proposition: Graded-Degree Basis Criterion for $\mathcal{P}_m(\mathbb{F})$* in [[Chapter 3 - Dimension]].)
-
-**Step 3: Complexification $L_{\mathbb{C}}$ and Complex Harmonic Polynomial Forcing:**
-By *Definition: Complexification of a Real Linear Map*, $L_{\mathbb{C}} : (\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}} \to (\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$ is defined for all $p, q \in \mathcal{P}_4(\mathbb{R})$ by:
-$$
-\begin{gather}
-L_{\mathbb{C}}(p + iq) := L(p) + iL(q) = (p'' - 2p' + p) + i(q'' - 2q' + q) \tag{36}
-\end{gather}
-$$
-By *Proposition: Linearity, Injectivity, and Surjectivity under Complexification*, $L_{\mathbb{C}}$ is a complex linear operator on $(\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$; moreover, because $L$ was proved injective in step 1 and surjective in step 2, $L_{\mathbb{C}}$ is simultaneously injective and surjective onto $(\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$.
-
-To solve $L_{\mathbb{C}}(p + iq) = x^2 + i(3x)$ in step 36, separate the real and imaginary polynomial components into $L(p) = x^2$ and $L(q) = 3x$. Using step 34:
-- For $L(p) = x^2$, set $a_4 = a_3 = 0$, $a_2 = 1$, $a_1 - 4a_2 = 0 \implies a_1 = 4$, and $a_0 - 2a_1 + 2a_2 = 0 \implies a_0 = 6$, yielding $p(x) = x^2 + 4x + 6$.
-- For $L(q) = 3x$, set $b_4 = b_3 = b_2 = 0$, $b_1 = 3$, and $b_0 - 2b_1 = 0 \implies b_0 = 6$, yielding $q(x) = 3x + 6$.
-
-Direct differentiation verifies $(x^2 + 4x + 6)'' - 2(x^2 + 4x + 6)' + (x^2 + 4x + 6) = 2 - (4x + 8) + (x^2 + 4x + 6) = x^2$ and $(3x + 6)'' - 2(3x + 6)' + (3x + 6) = -6 + (3x + 6) = 3x$. Hence the unique solution in $(\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$ is:
-$$
-\begin{gather}
-p(x) + iq(x) = (x^2 + 4x + 6) + i(3x + 6) \tag{37}
-\end{gather}
-$$
+>[!example]- Example: Second-Order Differential Operator on Polynomials and Its Complexification (Wave and Mathematical Physics)
+>
+>**Premise:**
+>In critically damped one-dimensional oscillator and boundary-layer modeling, the second-order linear differential operator $L : \mathcal{P}_4(\mathbb{R}) \to \mathcal{P}_4(\mathbb{R})$ acts on real polynomials of degree at most $4$ via:
+>$$
+>\begin{gather}
+>L(p) := p'' - 2p' + p \tag{32}
+>\end{gather}
+>$$
+>Because differentiation $D$ decreases polynomial degree (or sends constants to $0_{\mathcal{P}_4(\mathbb{R})}$) and is linear by [[Proof of The Linearity of Differentiation]], $L = D^2 - 2D + I_{\mathcal{P}_4(\mathbb{R})}$ belongs to $\mathcal{L}(\mathcal{P}_4(\mathbb{R}))$ by *Proposition: Vector Space Structure of $\mathcal{L}(V, W)$* and *Proposition: Linearity and Algebraic Properties of Products of Linear Maps* in [[Chapter 1 - Vector Space of Linear Maps]].
+>
+>**Problem Statement:**
+>1. Evaluate $L$ in step 32 on the standard monomial basis $1, x, x^2, x^3, x^4$ of $\mathcal{P}_4(\mathbb{R})$, compute $\operatorname{null} L$, and invoke *Theorem: Null-Space Criterion for Injectivity* to prove that $L$ is injective.
+>2. Apply *Theorem: The Fundamental Theorem of Linear Maps* and *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] to prove that $\operatorname{range} L = \mathcal{P}_4(\mathbb{R})$.
+>3. Construct the complexification $L_{\mathbb{C}} \in \mathcal{L}\big((\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}\big)$ according to *Definition: Complexification of a Real Linear Map*, deduce via *Proposition: Linearity, Injectivity, and Surjectivity under Complexification* that $L_{\mathbb{C}}$ is both injective and surjective, and find the unique complexified polynomial $p + iq \in (\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$ satisfying $L_{\mathbb{C}}(p + iq) = x^2 + i(3x)$.
+>
+>**Solution:**
+>
+>**Step 1: Action on Monomials, $\operatorname{null} L$, and Injectivity:**
+>Applying step 32 to each standard basis monomial $1, x, x^2, x^3, x^4 \in \mathcal{P}_4(\mathbb{R})$ gives:
+>$$
+>\begin{align}
+>L(1) &= 1, \qquad & L(x) &= x - 2, \qquad & L(x^2) &= x^2 - 4x + 2, \\[2mm]
+>L(x^3) &= x^3 - 6x^2 + 6x, \qquad & L(x^4) &= x^4 - 8x^3 + 12x^2 \tag{33}
+>\end{align}
+>$$
+>Take an arbitrary $p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 \in \operatorname{null} L$. Using linearity of $L$ and step 33:
+>$$
+>\begin{align}
+>0 &= L(p)(x) \\[2mm]
+>&= a_4 x^4 + (a_3 - 8a_4)x^3 + (a_2 - 6a_3 + 12a_4)x^2 + (a_1 - 4a_2 + 6a_3)x + (a_0 - 2a_1 + 2a_2) \tag{34}
+>\end{align}
+>$$
+>By *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces* in [[Chapter 1 - Span and Linear Independence]], every coefficient in step 34 must vanish sequentially from $x^4$ down to the constant term: $a_4 = 0$, then $a_3 = 8a_4 = 0$, then $a_2 = 6a_3 - 12a_4 = 0$, then $a_1 = 4a_2 - 6a_3 = 0$, and finally $a_0 = 2a_1 - 2a_2 = 0$. Consequently, $\operatorname{null} L = \{0_{\mathcal{P}_4(\mathbb{R})}\}$, so $L$ is injective by *Theorem: Null-Space Criterion for Injectivity*.
+>
+>**Step 2: Surjectivity via Rank-Nullity:**
+>Because $\dim \mathcal{P}_4(\mathbb{R}) = 5$ and $\dim \operatorname{null} L = 0$, *Theorem: The Fundamental Theorem of Linear Maps* yields:
+>$$
+>\begin{gather}
+>\dim \operatorname{range} L = \dim \mathcal{P}_4(\mathbb{R}) - \dim \operatorname{null} L = 5 - 0 = 5 \tag{35}
+>\end{gather}
+>$$
+>Since $\operatorname{range} L$ is a subspace of $\mathcal{P}_4(\mathbb{R})$ by *Proposition: The Range Is a Subspace* and matches $\dim \mathcal{P}_4(\mathbb{R}) = 5$ in step 35, *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] certifies $\operatorname{range} L = \mathcal{P}_4(\mathbb{R})$, proving that $L$ is surjective. (Note also that the five output polynomials in step 33 have exact degrees $0, 1, 2, 3, 4$ and therefore form a basis of $\mathcal{P}_4(\mathbb{R})$ by *Proposition: Graded-Degree Basis Criterion for $\mathcal{P}_m(\mathbb{F})$* in [[Chapter 3 - Dimension]].)
+>
+>**Step 3: Complexification $L_{\mathbb{C}}$ and Complex Harmonic Polynomial Forcing:**
+>By *Definition: Complexification of a Real Linear Map*, $L_{\mathbb{C}} : (\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}} \to (\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$ is defined for all $p, q \in \mathcal{P}_4(\mathbb{R})$ by:
+>$$
+>\begin{gather}
+>L_{\mathbb{C}}(p + iq) := L(p) + iL(q) = (p'' - 2p' + p) + i(q'' - 2q' + q) \tag{36}
+>\end{gather}
+>$$
+>By *Proposition: Linearity, Injectivity, and Surjectivity under Complexification*, $L_{\mathbb{C}}$ is a complex linear operator on $(\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$; moreover, because $L$ was proved injective in step 1 and surjective in step 2, $L_{\mathbb{C}}$ is simultaneously injective and surjective onto $(\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$.
+>
+>To solve $L_{\mathbb{C}}(p + iq) = x^2 + i(3x)$ in step 36, separate the real and imaginary polynomial components into $L(p) = x^2$ and $L(q) = 3x$. Using step 34:
+>- For $L(p) = x^2$, set $a_4 = a_3 = 0$, $a_2 = 1$, $a_1 - 4a_2 = 0 \implies a_1 = 4$, and $a_0 - 2a_1 + 2a_2 = 0 \implies a_0 = 6$, yielding $p(x) = x^2 + 4x + 6$.
+>- For $L(q) = 3x$, set $b_4 = b_3 = b_2 = 0$, $b_1 = 3$, and $b_0 - 2b_1 = 0 \implies b_0 = 6$, yielding $q(x) = 3x + 6$.
+>
+>Direct differentiation verifies $(x^2 + 4x + 6)'' - 2(x^2 + 4x + 6)' + (x^2 + 4x + 6) = 2 - (4x + 8) + (x^2 + 4x + 6) = x^2$ and $(3x + 6)'' - 2(3x + 6)' + (3x + 6) = -6 + (3x + 6) = 3x$. Hence the unique solution in $(\mathcal{P}_4(\mathbb{R}))_{\mathbb{C}}$ is:
+>$$
+>\begin{gather}
+>p(x) + iq(x) = (x^2 + 4x + 6) + i(3x + 6) \tag{37}
+>\end{gather}
+>$$

@@ -403,285 +403,289 @@ $$
 ---
 # Applied Examples
 
-### Multiphysics Engineering: Thermomechanical Product State Space and Coupled Sensor Decomposition
+>[!example]- Example: Thermomechanical Product State Space and Coupled Sensor Decomposition (Multiphysics Engineering)
+>
+>**Premise:**
+>In a steady one-dimensional thermoelastic actuator rod parameterized by dimensionless axial coordinate $x \in [0, 1]$, the axial temperature profile is modeled by a quadratic polynomial $p \in \mathcal{P}_2(\mathbb{R})$ (in $\text{K}$), and the mechanical tip displacement is represented by a vector $d = (d_1, d_2, d_3) \in \mathbb{R}^3$ (in $\text{mm}$). The joint thermomechanical state space is the product vector space $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$ over $\mathbb{R}$. A linear telemetry transducer $T \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3,\, \mathbb{R}^2)$ aggregates the net thermal-mechanical extension mismatch and tip-weighted gradient via:
+>$$
+>\begin{gather}
+>T\big(p,\, (d_1, d_2, d_3)\big) := \big(p(1) - p(0) + 2d_1 - d_3,\; p'(0) + d_1 + 3d_2\big). \tag{8}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Compute $\dim(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3)$ via *Theorem: Dimension of a Product of Finite-Dimensional Vector Spaces* and exhibit an explicit basis of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$.
+>2. Apply *Proposition: Universal-Property Isomorphisms for Linear Maps on and into Products* to decompose $T$ in step 8 into a pair $(T_{\text{th}}, T_{\text{mech}}) \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \times \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$, and verify $T(p, d) = T_{\text{th}}(p) + T_{\text{mech}}(d)$ for all $(p, d) \in \mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$.
+>3. Compute $\dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3,\, \mathbb{R}^2)$ using both *Corollary: Dimension of the Space of Linear Maps* in [[Chapter 4 - Invertibility and Isomorphisms]] and the universal-property product decomposition, confirming dimensional consistency.
+>
+>**Solution:**
+>
+>**Step 1: Product Dimension and Explicit Basis of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$:**
+>Because $\dim \mathcal{P}_2(\mathbb{R}) = 3$ (with standard monomial basis $1, x, x^2$) and $\dim \mathbb{R}^3 = 3$ (with standard basis $e_1, e_2, e_3$), *Theorem: Dimension of a Product of Finite-Dimensional Vector Spaces* gives:
+>$$
+>\begin{gather}
+>\dim\big(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3\big) = \dim \mathcal{P}_2(\mathbb{R}) + \dim \mathbb{R}^3 = 3 + 3 = 6. \tag{9}
+>\end{gather}
+>$$
+>Embedding each basis vector into its corresponding slot with the additive identity in the complementary slot yields the length-$6$ basis of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$:
+>$$
+>\begin{gather}
+>\big(1, (0, 0, 0)\big),\; \big(x, (0, 0, 0)\big),\; \big(x^2, (0, 0, 0)\big),\; \big(0, (1, 0, 0)\big),\; \big(0, (0, 1, 0)\big),\; \big(0, (0, 0, 1)\big). \tag{10}
+>\end{gather}
+>$$
+>By *Definition: Product of Vector Spaces*, every state $(a_0 + a_1 x + a_2 x^2,\, (d_1, d_2, d_3))$ expands uniquely in the basis of step 10 with coefficients $(a_0, a_1, a_2, d_1, d_2, d_3)$, confirming step 9.
+>
+>**Step 2: Canonical Universal-Property Decomposition of $T$:**
+>Using the canonical slot inclusions $\iota_1(p) := (p, (0, 0, 0))$ and $\iota_2(d) := (0, d)$, item 1 of *Proposition: Universal-Property Isomorphisms for Linear Maps on and into Products* maps $T$ to $(T_{\text{th}}, T_{\text{mech}}) := (T \circ \iota_1,\, T \circ \iota_2) \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \times \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$. Evaluating step 8 on each inclusion gives:
+>$$
+>\begin{align}
+>T_{\text{th}}(p) &= T\big(p,\, (0, 0, 0)\big) = \big(p(1) - p(0),\; p'(0)\big), \\[2mm]
+>T_{\text{mech}}(d_1, d_2, d_3) &= T\big(0,\, (d_1, d_2, d_3)\big) = (2d_1 - d_3,\; d_1 + 3d_2). \tag{11}
+>\end{align}
+>$$
+>Summing the two expressions in step 11 directly yields:
+>$$
+>\begin{gather}
+>T_{\text{th}}(p) + T_{\text{mech}}(d) = \big(p(1) - p(0) + 2d_1 - d_3,\; p'(0) + d_1 + 3d_2\big) = T(p, d), \tag{12}
+>\end{gather}
+>$$
+>splitting the coupled telemetry reading in step 12 into pure thermal and pure mechanical contributions.
+>
+>**Step 3: Dimensional Consistency Check on the Space of Coupled Sensors:**
+>Applying *Corollary: Dimension of the Space of Linear Maps* in [[Chapter 4 - Invertibility and Isomorphisms]] directly to step 9 gives:
+>$$
+>\begin{gather}
+>\dim \mathcal{L}\big(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3,\, \mathbb{R}^2\big) = \dim\big(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3\big)\,\dim \mathbb{R}^2 = 6 \cdot 2 = 12. \tag{13}
+>\end{gather}
+>$$
+>Independently, combining item 1 of *Proposition: Universal-Property Isomorphisms for Linear Maps on and into Products* with *Theorem: Dimension of a Product of Finite-Dimensional Vector Spaces* and *Theorem: Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism* in [[Chapter 4 - Invertibility and Isomorphisms]] gives:
+>$$
+>\begin{align}
+>\dim\Big(\mathcal{L}\big(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2\big) \times \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)\Big)
+>&= \dim \mathcal{L}\big(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2\big) + \dim \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2) \\[2mm]
+>&= 3 \cdot 2 + 3 \cdot 2 = 6 + 6 = 12, \tag{14}
+>\end{align}
+>$$
+>confirming exact agreement between step 13 and step 14.
+>
+>---
 
-##### Premise
-In a steady one-dimensional thermoelastic actuator rod parameterized by dimensionless axial coordinate $x \in [0, 1]$, the axial temperature profile is modeled by a quadratic polynomial $p \in \mathcal{P}_2(\mathbb{R})$ (in $\text{K}$), and the mechanical tip displacement is represented by a vector $d = (d_1, d_2, d_3) \in \mathbb{R}^3$ (in $\text{mm}$). The joint thermomechanical state space is the product vector space $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$ over $\mathbb{R}$. A linear telemetry transducer $T \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3,\, \mathbb{R}^2)$ aggregates the net thermal-mechanical extension mismatch and tip-weighted gradient via:
-$$
-\begin{gather}
-T\big(p,\, (d_1, d_2, d_3)\big) := \big(p(1) - p(0) + 2d_1 - d_3,\; p'(0) + d_1 + 3d_2\big). \tag{8}
-\end{gather}
-$$
+>[!example]- Example: Electrostatic Scalar Potentials Modulo Constant Gauge Shifts via the First Isomorphism Theorem (Electromagnetism)
+>
+>**Premise:**
+>Across a one-dimensional charge distribution on $x \in \mathbb{R}$, admissible polynomial electrostatic scalar potentials belong to $V = \mathcal{P}_4(\mathbb{R})$. The longitudinal electric-field extraction operator $T \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}),\, \mathcal{P}_3(\mathbb{R}))$ acts via negative spatial differentiation:
+>$$
+>\begin{gather}
+>T(\phi) := -\phi'. \tag{15}
+>\end{gather}
+>$$
+>Let $U := \operatorname{span}(1) = \{c \in \mathcal{P}_4(\mathbb{R}) : c \in \mathbb{R}\}$ denote the $1$-dimensional subspace of spatially constant reference potentials (electrostatic gauge shifts).
+>
+>**Problem Statement:**
+>1. Determine $\operatorname{null} T$ and $\operatorname{range} T$ for step 15, verify $\operatorname{null} T = U$, and compute $\dim(\mathcal{P}_4(\mathbb{R}) / U)$ via *Theorem: Dimension of a Quotient Space*.
+>2. Describe the physical meaning of the translates $\phi + U \in \mathcal{P}_4(\mathbb{R}) / U$, construct the induced map $\widetilde{T} \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathcal{P}_3(\mathbb{R}))$ of *Theorem: The First Isomorphism Theorem for Vector Spaces*, and verify representative independence and $\widetilde{T} \circ \pi = T$.
+>3. Prove that $\widetilde{T}$ is an isomorphism $\mathcal{P}_4(\mathbb{R}) / U \cong \mathcal{P}_3(\mathbb{R})$, derive the explicit inverse $\widetilde{T}^{-1}(E)$ for an arbitrary electric field $E(x) = e_0 + e_1 x + e_2 x^2 + e_3 x^3 \in \mathcal{P}_3(\mathbb{R})$, and evaluate $\widetilde{T}^{-1}(2 - 6x + 3x^2 - 4x^3)$.
+>
+>**Solution:**
+>
+>**Step 1: Null Space, Range, and Quotient Dimension:**
+>For $\phi(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 \in \mathcal{P}_4(\mathbb{R})$, step 15 gives $T(\phi)(x) = -(a_1 + 2a_2 x + 3a_3 x^2 + 4a_4 x^3)$. By coefficient uniqueness (*Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces* in [[Chapter 1 - Span and Linear Independence]]), $T(\phi) = 0_{\mathcal{P}_3(\mathbb{R})}$ if and only if $a_1 = a_2 = a_3 = a_4 = 0$, leaving $a_0 \in \mathbb{R}$ free; hence $\operatorname{null} T = \operatorname{span}(1) = U$ and $\dim U = 1$. Every $E(x) = e_0 + e_1 x + e_2 x^2 + e_3 x^3 \in \mathcal{P}_3(\mathbb{R})$ equals $T(\phi)$ for $\phi(x) = -e_0 x - \frac{e_1}{2}x^2 - \frac{e_2}{3}x^3 - \frac{e_3}{4}x^4 \in \mathcal{P}_4(\mathbb{R})$, so $\operatorname{range} T = \mathcal{P}_3(\mathbb{R})$. Since $\dim \mathcal{P}_4(\mathbb{R}) = 5$, *Theorem: Dimension of a Quotient Space* gives:
+>$$
+>\begin{gather}
+>\dim\big(\mathcal{P}_4(\mathbb{R}) / U\big) = \dim \mathcal{P}_4(\mathbb{R}) - \dim U = 5 - 1 = 4. \tag{16}
+>\end{gather}
+>$$
+>
+>**Step 2: Gauge-Equivalence Classes and the Induced Map $\widetilde{T}$:**
+>Each translate $\phi + U = \{\phi + c : c \in \mathbb{R}\} \in \mathcal{P}_4(\mathbb{R}) / U$ is the equivalence class of all scalar potentials differing from $\phi$ solely by an unobservable constant ground-reference shift $c$. Because $\operatorname{null} T = U$, *Theorem: The First Isomorphism Theorem for Vector Spaces* defines $\widetilde{T} : \mathcal{P}_4(\mathbb{R}) / U \to \mathcal{P}_3(\mathbb{R})$ by:
+>$$
+>\begin{gather}
+>\widetilde{T}(\phi + U) := T(\phi) = -\phi'. \tag{17}
+>\end{gather}
+>$$
+>To check representative independence directly, if $\phi_1 + U = \phi_2 + U$, then $\phi_1 - \phi_2 = c \in U$ by *Lemma: Equality and Disjointness Criterion for Translates*, so $-\phi_1' = -(\phi_2 + c)' = -\phi_2'$. Moreover, for the canonical quotient map $\pi(\phi) = \phi + U$, $(\widetilde{T} \circ \pi)(\phi) = \widetilde{T}(\phi + U) = -\phi' = T(\phi)$, verifying $\widetilde{T} \circ \pi = T$.
+>
+>**Step 3: Canonical Isomorphism and Explicit Field-to-Potential Inversion:**
+>By *Theorem: The First Isomorphism Theorem for Vector Spaces*, $\widetilde{T}$ in step 17 is injective with $\operatorname{range} \widetilde{T} = \operatorname{range} T = \mathcal{P}_3(\mathbb{R})$. Because $\widetilde{T}$ is both injective and surjective, *Theorem: Equivalence of Invertibility and Bijectivity for Linear Maps* in [[Chapter 4 - Invertibility and Isomorphisms]] confirms that $\widetilde{T}$ is an isomorphism $\mathcal{P}_4(\mathbb{R}) / U \cong \mathcal{P}_3(\mathbb{R})$ (consistent with $\dim(\mathcal{P}_4(\mathbb{R})/U) = 4 = \dim \mathcal{P}_3(\mathbb{R})$ in step 16). Reversing differentiation while absorbing the arbitrary integration constant into $+ U$ gives the inverse isomorphism $\widetilde{T}^{-1} \in \mathcal{L}(\mathcal{P}_3(\mathbb{R}),\, \mathcal{P}_4(\mathbb{R}) / U)$:
+>$$
+>\begin{gather}
+>\widetilde{T}^{-1}(e_0 + e_1 x + e_2 x^2 + e_3 x^3) = \left(-e_0 x - \frac{e_1}{2}x^2 - \frac{e_2}{3}x^3 - \frac{e_3}{4}x^4\right) + U. \tag{18}
+>\end{gather}
+>$$
+>Substituting $E(x) = 2 - 6x + 3x^2 - 4x^3$ into step 18 produces the unique gauge-equivalence class of potentials:
+>$$
+>\begin{gather}
+>\widetilde{T}^{-1}(2 - 6x + 3x^2 - 4x^3) = (-2x + 3x^2 - x^3 + x^4) + U. \tag{19}
+>\end{gather}
+>$$
+>Differentiating any representative $\phi(x) = c - 2x + 3x^2 - x^3 + x^4$ in step 19 yields $-\phi'(x) = 2 - 6x + 3x^2 - 4x^3$, confirming $\widetilde{T}(\widetilde{T}^{-1}(E)) = E$.
+>
+>---
 
-##### Problem Statement
-1. Compute $\dim(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3)$ via *Theorem: Dimension of a Product of Finite-Dimensional Vector Spaces* and exhibit an explicit basis of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$.
-2. Apply *Proposition: Universal-Property Isomorphisms for Linear Maps on and into Products* to decompose $T$ in step 8 into a pair $(T_{\text{th}}, T_{\text{mech}}) \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \times \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$, and verify $T(p, d) = T_{\text{th}}(p) + T_{\text{mech}}(d)$ for all $(p, d) \in \mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$.
-3. Compute $\dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3,\, \mathbb{R}^2)$ using both *Corollary: Dimension of the Space of Linear Maps* in [[Chapter 4 - Invertibility and Isomorphisms]] and the universal-property product decomposition, confirming dimensional consistency.
+>[!example]- Example: Rigid-Body Motion Quotient and Strain-Mode Basis Lifting in a Planar Triangle Frame (Structural Mechanics)
+>
+>**Premise:**
+>Consider a planar triangular structural frame whose three joints occupy reference coordinates $P_1 = (0, 0)$, $P_2 = (1, 0)$, and $P_3 = (0, 1)$ in $\mathbb{R}^2$. Small nodal displacements are collected in $V = \mathbb{R}^6$ as $d = (u_1, v_1, u_2, v_2, u_3, v_3)$, where $(u_k, v_k)$ is the displacement of joint $P_k$. Linearized planar rigid-body motions (uniform translations $(t_x, t_y)$ and small rotation $\theta$ about the origin sending $(x, y) \mapsto (-\theta y, \theta x)$) form the subspace $U \subseteq \mathbb{R}^6$:
+>$$
+>\begin{gather}
+>U := \big\{(t_x,\, t_y,\, t_x,\, t_y + \theta,\, t_x - \theta,\, t_y) : t_x, t_y, \theta \in \mathbb{R}\big\}. \tag{20}
+>\end{gather}
+>$$
+>A pin-and-roller boundary support imposes $u_1 = v_1 = v_2 = 0$, defining the constrained displacement subspace:
+>$$
+>\begin{gather}
+>W := \{(0, 0, u_2, 0, u_3, v_3) : u_2, u_3, v_3 \in \mathbb{R}\} \subseteq \mathbb{R}^6. \tag{21}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Exhibit a basis $u_1, u_2, u_3$ of $U$ in step 20 and compute the dimension of the pure-deformation quotient space $\mathbb{R}^6 / U$ via *Theorem: Dimension of a Quotient Space*.
+>2. Prove that $\mathbb{R}^6 = U \oplus W$ for $W$ in step 21, exhibit the standard basis $w_1, w_2, w_3$ of $W$, and apply *Proposition: Quotient-Complement Splitting and Basis Lifting* to obtain an explicit basis of $\mathbb{R}^6 / U$ and verify $\mathbb{R}^6 \cong U \times (\mathbb{R}^6 / U)$.
+>3. Confirm via item 3 of *Proposition: Quotient-Complement Splitting and Basis Lifting* that $w_1, w_2, w_3, u_1, u_2, u_3$ is a basis of $\mathbb{R}^6$, and decompose the measured nodal displacement $d = (2, -1, 5, 3, 1, 4)$ uniquely across $U \oplus W$ to extract its strain-mode coordinates in $\mathbb{R}^6 / U$.
+>
+>**Solution:**
+>
+>**Step 1: Basis of Rigid-Body Modes $U$ and Deformation Quotient Dimension:**
+>Rewriting step 20 as $t_x(1, 0, 1, 0, 1, 0) + t_y(0, 1, 0, 1, 0, 1) + \theta(0, 0, 0, 1, -1, 0)$ shows that $U$ is spanned by:
+>$$
+>\begin{gather}
+>u_1 := (1, 0, 1, 0, 1, 0), \qquad u_2 := (0, 1, 0, 1, 0, 1), \qquad u_3 := (0, 0, 0, 1, -1, 0). \tag{22}
+>\end{gather}
+>$$
+>Setting $t_x u_1 + t_y u_2 + \theta u_3 = 0_{\mathbb{R}^6}$ forces $t_x = 0$ (first coordinate), $t_y = 0$ (second coordinate), and $t_y + \theta = 0 \implies \theta = 0$ (fourth coordinate). Thus $u_1, u_2, u_3$ in step 22 is a basis of $U$ and $\dim U = 3$. By *Theorem: Dimension of a Quotient Space*:
+>$$
+>\begin{gather}
+>\dim(\mathbb{R}^6 / U) = \dim \mathbb{R}^6 - \dim U = 6 - 3 = 3. \tag{23}
+>\end{gather}
+>$$
+>
+>**Step 2: Direct-Sum Splitting $\mathbb{R}^6 = U \oplus W$ and Quotient Basis:**
+>In step 21, $W$ is spanned by the linearly independent basis vectors:
+>$$
+>\begin{gather}
+>w_1 := (0, 0, 1, 0, 0, 0), \qquad w_2 := (0, 0, 0, 0, 1, 0), \qquad w_3 := (0, 0, 0, 0, 0, 1), \tag{24}
+>\end{gather}
+>$$
+>so $\dim W = 3$. Suppose $z \in U \cap W$; then $z = (t_x, t_y, t_x, t_y + \theta, t_x - \theta, t_y) \in W$ requires its first, second, and fourth entries to vanish, forcing $t_x = 0$, $t_y = 0$, and $t_y + \theta = 0 \implies \theta = 0$, whence $z = 0_{\mathbb{R}^6}$. Thus $U \cap W = \{0_{\mathbb{R}^6}\}$. By item 3 of *Theorem: Subadditivity of Dimension and Direct-Sum Equality Criterion* in [[Chapter 3 - Dimension]], $\dim(U + W) = \dim U + \dim W = 3 + 3 = 6 = \dim \mathbb{R}^6$; *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] gives $U + W = \mathbb{R}^6$, and *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* in [[Chapter 3 - Subspaces, Sums, and Direct Sums]] concludes:
+>$$
+>\begin{gather}
+>\mathbb{R}^6 = U \oplus W. \tag{25}
+>\end{gather}
+>$$
+>Applying item 2 of *Proposition: Quotient-Complement Splitting and Basis Lifting* to step 24 and step 25 proves that $w_1 + U,\, w_2 + U,\, w_3 + U$ is a basis of $\mathbb{R}^6 / U$ (matching $\dim(\mathbb{R}^6 / U) = 3$ in step 23), and item 1(c) confirms $\mathbb{R}^6 \cong U \times (\mathbb{R}^6 / U)$.
+>
+>**Step 3: Ambient Basis Lifting and Strain-Mode Decomposition:**
+>Applying item 3 of *Proposition: Quotient-Complement Splitting and Basis Lifting* to the quotient basis $w_1 + U, w_2 + U, w_3 + U$ and the basis $u_1, u_2, u_3$ of $U$ confirms that $w_1, w_2, w_3, u_1, u_2, u_3$ is a basis of $\mathbb{R}^6$. Writing $d = (2, -1, 5, 3, 1, 4)$ uniquely as $(t_x u_1 + t_y u_2 + \theta u_3) + (c_1 w_1 + c_2 w_2 + c_3 w_3)$ matches coordinates sequentially:
+>$$
+>\begin{gather}
+>t_x = 2, \qquad t_y = -1, \qquad t_y + \theta = 3 \implies \theta = 4, \tag{26}
+>\end{gather}
+>$$
+>and in the remaining coordinates $t_x + c_1 = 5$, $t_x - \theta + c_2 = 1$, and $t_y + c_3 = 4$, yielding $c_1 = 3$, $c_2 = 1 - (2 - 4) = 3$, and $c_3 = 4 - (-1) = 5$. Thus:
+>$$
+>\begin{gather}
+>d = (2, -1, 2, 3, -2, -1) + (0, 0, 3, 0, 3, 5) \in U \oplus W. \tag{27}
+>\end{gather}
+>$$
+>In $\mathbb{R}^6 / U$, step 27 gives $d + U = (0, 0, 3, 0, 3, 5) + U = 3(w_1 + U) + 3(w_2 + U) + 5(w_3 + U)$, isolating the three pure-deformation strain coordinates $(3, 3, 5)$ after removing the rigid-body shift $(2, -1, 4)$ of step 26.
+>
+>---
 
-##### Solution
+>[!example]- Example: Stoichiometric Reaction-Extent Translates and Intersection of Conservation Manifolds (Chemical Kinetics)
+>
+>**Premise:**
+>In an isothermal reactor tracking molar concentrations $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ (in $\text{mol}\cdot\text{L}^{-1}$) of four reactive species, two linear conservation gauges define the observation operator $T \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$:
+>$$
+>\begin{gather}
+>T(x_1, x_2, x_3, x_4) := (x_1 + x_2 + x_3,\; x_2 + 2x_3 + x_4). \tag{28}
+>\end{gather}
+>$$
+>A steady-feed target $c = (4, 5) \in \mathbb{R}^2$ restricts admissible concentrations to $A_1 := \{x \in \mathbb{R}^4 : Tx = c\}$. Simultaneously, a stoichiometric equilibrium regime restricts concentrations to a translate $A_2 := w + U_2$, where $w = (2, 1, 1, 2)$ and $U_2 := \{(a, b, 0, a) : a, b \in \mathbb{R}\} \subseteq \mathbb{R}^4$. A second test regime imposes the shifted translate $A_2' := w' + U_2$ with $w' = (2, 1, 5, 2)$.
+>
+>**Problem Statement:**
+>1. Compute a basis of $\operatorname{null} T$ for step 28, find a particular vector $x_0 \in A_1$, and apply item 2 of *Proposition: Structural Properties of Translates and Linear Solution Sets* to express $A_1$ as a translate $x_0 + \operatorname{null} T$.
+>2. Verify directly that $A_1$ satisfies the affine-combination criterion $\lambda x + (1 - \lambda)y \in A_1$ for all $x, y \in A_1$ and $\lambda \in \mathbb{R}$ from item 3 of *Proposition: Structural Properties of Translates and Linear Solution Sets*.
+>3. Apply item 4 of *Proposition: Structural Properties of Translates and Linear Solution Sets* and *Lemma: Equality and Disjointness Criterion for Translates* to compute $A_1 \cap A_2$ explicitly as a translate of $(\operatorname{null} T) \cap U_2$, and prove that $A_1 \cap A_2' = \emptyset$.
+>
+>**Solution:**
+>
+>**Step 1: Null Space of $T$ and Representation of $A_1$ as a Translate:**
+>Setting $T(x_1, x_2, x_3, x_4) = (0, 0)$ in step 28 yields $x_1 + x_2 + x_3 = 0$ and $x_2 + 2x_3 + x_4 = 0$. Parameterizing $x_3 = s$ and $x_4 = t$ gives $x_2 = -2s - t$ and $x_1 = -x_2 - x_3 = s + t$, so:
+>$$
+>\begin{gather}
+>\operatorname{null} T = \{(s + t,\, -2s - t,\, s,\, t) : s, t \in \mathbb{R}\} = \operatorname{span}\big((1, -2, 1, 0),\, (1, -1, 0, 1)\big). \tag{29}
+>\end{gather}
+>$$
+>Because $(1, -2, 1, 0)$ and $(1, -1, 0, 1)$ are not scalar multiples of one another, they form a basis of $\operatorname{null} T$ ($\dim \operatorname{null} T = 2$). Choosing $x_3 = 1$ and $x_4 = 0$ in $Tx = (4, 5)$ gives $x_2 + 2 = 5 \implies x_2 = 3$ and $x_1 + 3 + 1 = 4 \implies x_1 = 0$, so $x_0 := (0, 3, 1, 0) \in A_1$. By item 2 of *Proposition: Structural Properties of Translates and Linear Solution Sets*:
+>$$
+>\begin{gather}
+>A_1 = (0, 3, 1, 0) + \operatorname{null} T = (0, 3, 1, 0) + \operatorname{span}\big((1, -2, 1, 0),\, (1, -1, 0, 1)\big). \tag{30}
+>\end{gather}
+>$$
+>
+>**Step 2: Direct Verification of the Affine-Combination Criterion:**
+>Let $x, y \in A_1$ and $\lambda \in \mathbb{R}$, so $Tx = (4, 5)$ and $Ty = (4, 5)$. By linearity of $T$ (*Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* in [[Chapter 1 - Vector Space of Linear Maps]]):
+>$$
+>\begin{gather}
+>T\big(\lambda x + (1 - \lambda)y\big) = \lambda Tx + (1 - \lambda)Ty = \lambda(4, 5) + (1 - \lambda)(4, 5) = (4, 5), \tag{31}
+>\end{gather}
+>$$
+>confirming $\lambda x + (1 - \lambda)y \in A_1$ in accordance with item 3 of *Proposition: Structural Properties of Translates and Linear Solution Sets*.
+>
+>**Step 3: Intersections $A_1 \cap A_2$ and $A_1 \cap A_2'$:**
+>First compute $(\operatorname{null} T) \cap U_2$. Any vector $(s + t, -2s - t, s, t) \in \operatorname{null} T$ in step 29 belonging to $U_2 = \{(a, b, 0, a) : a, b \in \mathbb{R}\}$ must have third coordinate $s = 0$, reducing it to $(t, -t, 0, t)$, which automatically satisfies $(t, -t, 0, t) \in U_2$ with $a = t$ and $b = -t$. Hence:
+>$$
+>\begin{gather}
+>(\operatorname{null} T) \cap U_2 = \operatorname{span}\big((1, -1, 0, 1)\big). \tag{32}
+>\end{gather}
+>$$
+>Testing the vector $x_0 = (0, 3, 1, 0) \in A_1$ from step 30 against $A_2 = (2, 1, 1, 2) + U_2$ gives $x_0 - w = (-2, 2, 0, -2) \in U_2$ (taking $a = -2, b = 2$), so $x_0 \in A_2$ by *Lemma: Equality and Disjointness Criterion for Translates*. Since $A_1 \cap A_2 \neq \emptyset$, item 4 of *Proposition: Structural Properties of Translates and Linear Solution Sets* and step 32 yield the one-dimensional affine line:
+>$$
+>\begin{gather}
+>A_1 \cap A_2 = (0, 3, 1, 0) + \operatorname{span}\big((1, -1, 0, 1)\big). \tag{33}
+>\end{gather}
+>$$
+>By contrast, every $x \in A_1$ satisfies $x_1 + x_2 + x_3 = 4$ and $x_2 + 2x_3 + x_4 = 5$, whose difference forces $x_1 - x_4 = x_3 - 1$. Yet every $x \in A_2' = (2, 1, 5, 2) + U_2$ has the form $(2 + a,\, 1 + b,\, 5,\, 2 + a)$, forcing $x_3 = 5$ and $x_1 - x_4 = 0 \neq 5 - 1 = 4$. Thus $A_1 \cap A_2' = \emptyset$, realizing the empty intersection alternative of item 4 in *Proposition: Structural Properties of Translates and Linear Solution Sets* alongside the translate intersection in step 33.
+>
+>---
 
-**Step 1: Product Dimension and Explicit Basis of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$:**
-Because $\dim \mathcal{P}_2(\mathbb{R}) = 3$ (with standard monomial basis $1, x, x^2$) and $\dim \mathbb{R}^3 = 3$ (with standard basis $e_1, e_2, e_3$), *Theorem: Dimension of a Product of Finite-Dimensional Vector Spaces* gives:
-$$
-\begin{gather}
-\dim\big(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3\big) = \dim \mathcal{P}_2(\mathbb{R}) + \dim \mathbb{R}^3 = 3 + 3 = 6. \tag{9}
-\end{gather}
-$$
-Embedding each basis vector into its corresponding slot with the additive identity in the complementary slot yields the length-$6$ basis of $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3$:
-$$
-\begin{gather}
-\big(1, (0, 0, 0)\big),\; \big(x, (0, 0, 0)\big),\; \big(x^2, (0, 0, 0)\big),\; \big(0, (1, 0, 0)\big),\; \big(0, (0, 1, 0)\big),\; \big(0, (0, 0, 1)\big). \tag{10}
-\end{gather}
-$$
-By *Definition: Product of Vector Spaces*, every state $(a_0 + a_1 x + a_2 x^2,\, (d_1, d_2, d_3))$ expands uniquely in the basis of step 10 with coefficients $(a_0, a_1, a_2, d_1, d_2, d_3)$, confirming step 9.
-
-**Step 2: Canonical Universal-Property Decomposition of $T$:**
-Using the canonical slot inclusions $\iota_1(p) := (p, (0, 0, 0))$ and $\iota_2(d) := (0, d)$, item 1 of *Proposition: Universal-Property Isomorphisms for Linear Maps on and into Products* maps $T$ to $(T_{\text{th}}, T_{\text{mech}}) := (T \circ \iota_1,\, T \circ \iota_2) \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \times \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$. Evaluating step 8 on each inclusion gives:
-$$
-\begin{align}
-T_{\text{th}}(p) &= T\big(p,\, (0, 0, 0)\big) = \big(p(1) - p(0),\; p'(0)\big), \\[2mm]
-T_{\text{mech}}(d_1, d_2, d_3) &= T\big(0,\, (d_1, d_2, d_3)\big) = (2d_1 - d_3,\; d_1 + 3d_2). \tag{11}
-\end{align}
-$$
-Summing the two expressions in step 11 directly yields:
-$$
-\begin{gather}
-T_{\text{th}}(p) + T_{\text{mech}}(d) = \big(p(1) - p(0) + 2d_1 - d_3,\; p'(0) + d_1 + 3d_2\big) = T(p, d), \tag{12}
-\end{gather}
-$$
-splitting the coupled telemetry reading in step 12 into pure thermal and pure mechanical contributions.
-
-**Step 3: Dimensional Consistency Check on the Space of Coupled Sensors:**
-Applying *Corollary: Dimension of the Space of Linear Maps* in [[Chapter 4 - Invertibility and Isomorphisms]] directly to step 9 gives:
-$$
-\begin{gather}
-\dim \mathcal{L}\big(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3,\, \mathbb{R}^2\big) = \dim\big(\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^3\big)\,\dim \mathbb{R}^2 = 6 \cdot 2 = 12. \tag{13}
-\end{gather}
-$$
-Independently, combining item 1 of *Proposition: Universal-Property Isomorphisms for Linear Maps on and into Products* with *Theorem: Dimension of a Product of Finite-Dimensional Vector Spaces* and *Theorem: Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism* in [[Chapter 4 - Invertibility and Isomorphisms]] gives:
-$$
-\begin{align}
-\dim\Big(\mathcal{L}\big(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2\big) \times \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)\Big)
-&= \dim \mathcal{L}\big(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2\big) + \dim \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2) \\[2mm]
-&= 3 \cdot 2 + 3 \cdot 2 = 6 + 6 = 12, \tag{14}
-\end{align}
-$$
-confirming exact agreement between step 13 and step 14.
-
----
-### Electromagnetism: Electrostatic Scalar Potentials Modulo Constant Gauge Shifts via the First Isomorphism Theorem
-
-##### Premise
-Across a one-dimensional charge distribution on $x \in \mathbb{R}$, admissible polynomial electrostatic scalar potentials belong to $V = \mathcal{P}_4(\mathbb{R})$. The longitudinal electric-field extraction operator $T \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}),\, \mathcal{P}_3(\mathbb{R}))$ acts via negative spatial differentiation:
-$$
-\begin{gather}
-T(\phi) := -\phi'. \tag{15}
-\end{gather}
-$$
-Let $U := \operatorname{span}(1) = \{c \in \mathcal{P}_4(\mathbb{R}) : c \in \mathbb{R}\}$ denote the $1$-dimensional subspace of spatially constant reference potentials (electrostatic gauge shifts).
-
-##### Problem Statement
-1. Determine $\operatorname{null} T$ and $\operatorname{range} T$ for step 15, verify $\operatorname{null} T = U$, and compute $\dim(\mathcal{P}_4(\mathbb{R}) / U)$ via *Theorem: Dimension of a Quotient Space*.
-2. Describe the physical meaning of the translates $\phi + U \in \mathcal{P}_4(\mathbb{R}) / U$, construct the induced map $\widetilde{T} \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathcal{P}_3(\mathbb{R}))$ of *Theorem: The First Isomorphism Theorem for Vector Spaces*, and verify representative independence and $\widetilde{T} \circ \pi = T$.
-3. Prove that $\widetilde{T}$ is an isomorphism $\mathcal{P}_4(\mathbb{R}) / U \cong \mathcal{P}_3(\mathbb{R})$, derive the explicit inverse $\widetilde{T}^{-1}(E)$ for an arbitrary electric field $E(x) = e_0 + e_1 x + e_2 x^2 + e_3 x^3 \in \mathcal{P}_3(\mathbb{R})$, and evaluate $\widetilde{T}^{-1}(2 - 6x + 3x^2 - 4x^3)$.
-
-##### Solution
-
-**Step 1: Null Space, Range, and Quotient Dimension:**
-For $\phi(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4 \in \mathcal{P}_4(\mathbb{R})$, step 15 gives $T(\phi)(x) = -(a_1 + 2a_2 x + 3a_3 x^2 + 4a_4 x^3)$. By coefficient uniqueness (*Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces* in [[Chapter 1 - Span and Linear Independence]]), $T(\phi) = 0_{\mathcal{P}_3(\mathbb{R})}$ if and only if $a_1 = a_2 = a_3 = a_4 = 0$, leaving $a_0 \in \mathbb{R}$ free; hence $\operatorname{null} T = \operatorname{span}(1) = U$ and $\dim U = 1$. Every $E(x) = e_0 + e_1 x + e_2 x^2 + e_3 x^3 \in \mathcal{P}_3(\mathbb{R})$ equals $T(\phi)$ for $\phi(x) = -e_0 x - \frac{e_1}{2}x^2 - \frac{e_2}{3}x^3 - \frac{e_3}{4}x^4 \in \mathcal{P}_4(\mathbb{R})$, so $\operatorname{range} T = \mathcal{P}_3(\mathbb{R})$. Since $\dim \mathcal{P}_4(\mathbb{R}) = 5$, *Theorem: Dimension of a Quotient Space* gives:
-$$
-\begin{gather}
-\dim\big(\mathcal{P}_4(\mathbb{R}) / U\big) = \dim \mathcal{P}_4(\mathbb{R}) - \dim U = 5 - 1 = 4. \tag{16}
-\end{gather}
-$$
-
-**Step 2: Gauge-Equivalence Classes and the Induced Map $\widetilde{T}$:**
-Each translate $\phi + U = \{\phi + c : c \in \mathbb{R}\} \in \mathcal{P}_4(\mathbb{R}) / U$ is the equivalence class of all scalar potentials differing from $\phi$ solely by an unobservable constant ground-reference shift $c$. Because $\operatorname{null} T = U$, *Theorem: The First Isomorphism Theorem for Vector Spaces* defines $\widetilde{T} : \mathcal{P}_4(\mathbb{R}) / U \to \mathcal{P}_3(\mathbb{R})$ by:
-$$
-\begin{gather}
-\widetilde{T}(\phi + U) := T(\phi) = -\phi'. \tag{17}
-\end{gather}
-$$
-To check representative independence directly, if $\phi_1 + U = \phi_2 + U$, then $\phi_1 - \phi_2 = c \in U$ by *Lemma: Equality and Disjointness Criterion for Translates*, so $-\phi_1' = -(\phi_2 + c)' = -\phi_2'$. Moreover, for the canonical quotient map $\pi(\phi) = \phi + U$, $(\widetilde{T} \circ \pi)(\phi) = \widetilde{T}(\phi + U) = -\phi' = T(\phi)$, verifying $\widetilde{T} \circ \pi = T$.
-
-**Step 3: Canonical Isomorphism and Explicit Field-to-Potential Inversion:**
-By *Theorem: The First Isomorphism Theorem for Vector Spaces*, $\widetilde{T}$ in step 17 is injective with $\operatorname{range} \widetilde{T} = \operatorname{range} T = \mathcal{P}_3(\mathbb{R})$. Because $\widetilde{T}$ is both injective and surjective, *Theorem: Equivalence of Invertibility and Bijectivity for Linear Maps* in [[Chapter 4 - Invertibility and Isomorphisms]] confirms that $\widetilde{T}$ is an isomorphism $\mathcal{P}_4(\mathbb{R}) / U \cong \mathcal{P}_3(\mathbb{R})$ (consistent with $\dim(\mathcal{P}_4(\mathbb{R})/U) = 4 = \dim \mathcal{P}_3(\mathbb{R})$ in step 16). Reversing differentiation while absorbing the arbitrary integration constant into $+ U$ gives the inverse isomorphism $\widetilde{T}^{-1} \in \mathcal{L}(\mathcal{P}_3(\mathbb{R}),\, \mathcal{P}_4(\mathbb{R}) / U)$:
-$$
-\begin{gather}
-\widetilde{T}^{-1}(e_0 + e_1 x + e_2 x^2 + e_3 x^3) = \left(-e_0 x - \frac{e_1}{2}x^2 - \frac{e_2}{3}x^3 - \frac{e_3}{4}x^4\right) + U. \tag{18}
-\end{gather}
-$$
-Substituting $E(x) = 2 - 6x + 3x^2 - 4x^3$ into step 18 produces the unique gauge-equivalence class of potentials:
-$$
-\begin{gather}
-\widetilde{T}^{-1}(2 - 6x + 3x^2 - 4x^3) = (-2x + 3x^2 - x^3 + x^4) + U. \tag{19}
-\end{gather}
-$$
-Differentiating any representative $\phi(x) = c - 2x + 3x^2 - x^3 + x^4$ in step 19 yields $-\phi'(x) = 2 - 6x + 3x^2 - 4x^3$, confirming $\widetilde{T}(\widetilde{T}^{-1}(E)) = E$.
-
----
-### Structural Mechanics: Rigid-Body Motion Quotient and Strain-Mode Basis Lifting in a Planar Triangle Frame
-
-##### Premise
-Consider a planar triangular structural frame whose three joints occupy reference coordinates $P_1 = (0, 0)$, $P_2 = (1, 0)$, and $P_3 = (0, 1)$ in $\mathbb{R}^2$. Small nodal displacements are collected in $V = \mathbb{R}^6$ as $d = (u_1, v_1, u_2, v_2, u_3, v_3)$, where $(u_k, v_k)$ is the displacement of joint $P_k$. Linearized planar rigid-body motions (uniform translations $(t_x, t_y)$ and small rotation $\theta$ about the origin sending $(x, y) \mapsto (-\theta y, \theta x)$) form the subspace $U \subseteq \mathbb{R}^6$:
-$$
-\begin{gather}
-U := \big\{(t_x,\, t_y,\, t_x,\, t_y + \theta,\, t_x - \theta,\, t_y) : t_x, t_y, \theta \in \mathbb{R}\big\}. \tag{20}
-\end{gather}
-$$
-A pin-and-roller boundary support imposes $u_1 = v_1 = v_2 = 0$, defining the constrained displacement subspace:
-$$
-\begin{gather}
-W := \{(0, 0, u_2, 0, u_3, v_3) : u_2, u_3, v_3 \in \mathbb{R}\} \subseteq \mathbb{R}^6. \tag{21}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Exhibit a basis $u_1, u_2, u_3$ of $U$ in step 20 and compute the dimension of the pure-deformation quotient space $\mathbb{R}^6 / U$ via *Theorem: Dimension of a Quotient Space*.
-2. Prove that $\mathbb{R}^6 = U \oplus W$ for $W$ in step 21, exhibit the standard basis $w_1, w_2, w_3$ of $W$, and apply *Proposition: Quotient-Complement Splitting and Basis Lifting* to obtain an explicit basis of $\mathbb{R}^6 / U$ and verify $\mathbb{R}^6 \cong U \times (\mathbb{R}^6 / U)$.
-3. Confirm via item 3 of *Proposition: Quotient-Complement Splitting and Basis Lifting* that $w_1, w_2, w_3, u_1, u_2, u_3$ is a basis of $\mathbb{R}^6$, and decompose the measured nodal displacement $d = (2, -1, 5, 3, 1, 4)$ uniquely across $U \oplus W$ to extract its strain-mode coordinates in $\mathbb{R}^6 / U$.
-
-##### Solution
-
-**Step 1: Basis of Rigid-Body Modes $U$ and Deformation Quotient Dimension:**
-Rewriting step 20 as $t_x(1, 0, 1, 0, 1, 0) + t_y(0, 1, 0, 1, 0, 1) + \theta(0, 0, 0, 1, -1, 0)$ shows that $U$ is spanned by:
-$$
-\begin{gather}
-u_1 := (1, 0, 1, 0, 1, 0), \qquad u_2 := (0, 1, 0, 1, 0, 1), \qquad u_3 := (0, 0, 0, 1, -1, 0). \tag{22}
-\end{gather}
-$$
-Setting $t_x u_1 + t_y u_2 + \theta u_3 = 0_{\mathbb{R}^6}$ forces $t_x = 0$ (first coordinate), $t_y = 0$ (second coordinate), and $t_y + \theta = 0 \implies \theta = 0$ (fourth coordinate). Thus $u_1, u_2, u_3$ in step 22 is a basis of $U$ and $\dim U = 3$. By *Theorem: Dimension of a Quotient Space*:
-$$
-\begin{gather}
-\dim(\mathbb{R}^6 / U) = \dim \mathbb{R}^6 - \dim U = 6 - 3 = 3. \tag{23}
-\end{gather}
-$$
-
-**Step 2: Direct-Sum Splitting $\mathbb{R}^6 = U \oplus W$ and Quotient Basis:**
-In step 21, $W$ is spanned by the linearly independent basis vectors:
-$$
-\begin{gather}
-w_1 := (0, 0, 1, 0, 0, 0), \qquad w_2 := (0, 0, 0, 0, 1, 0), \qquad w_3 := (0, 0, 0, 0, 0, 1), \tag{24}
-\end{gather}
-$$
-so $\dim W = 3$. Suppose $z \in U \cap W$; then $z = (t_x, t_y, t_x, t_y + \theta, t_x - \theta, t_y) \in W$ requires its first, second, and fourth entries to vanish, forcing $t_x = 0$, $t_y = 0$, and $t_y + \theta = 0 \implies \theta = 0$, whence $z = 0_{\mathbb{R}^6}$. Thus $U \cap W = \{0_{\mathbb{R}^6}\}$. By item 3 of *Theorem: Subadditivity of Dimension and Direct-Sum Equality Criterion* in [[Chapter 3 - Dimension]], $\dim(U + W) = \dim U + \dim W = 3 + 3 = 6 = \dim \mathbb{R}^6$; *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] gives $U + W = \mathbb{R}^6$, and *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* in [[Chapter 3 - Subspaces, Sums, and Direct Sums]] concludes:
-$$
-\begin{gather}
-\mathbb{R}^6 = U \oplus W. \tag{25}
-\end{gather}
-$$
-Applying item 2 of *Proposition: Quotient-Complement Splitting and Basis Lifting* to step 24 and step 25 proves that $w_1 + U,\, w_2 + U,\, w_3 + U$ is a basis of $\mathbb{R}^6 / U$ (matching $\dim(\mathbb{R}^6 / U) = 3$ in step 23), and item 1(c) confirms $\mathbb{R}^6 \cong U \times (\mathbb{R}^6 / U)$.
-
-**Step 3: Ambient Basis Lifting and Strain-Mode Decomposition:**
-Applying item 3 of *Proposition: Quotient-Complement Splitting and Basis Lifting* to the quotient basis $w_1 + U, w_2 + U, w_3 + U$ and the basis $u_1, u_2, u_3$ of $U$ confirms that $w_1, w_2, w_3, u_1, u_2, u_3$ is a basis of $\mathbb{R}^6$. Writing $d = (2, -1, 5, 3, 1, 4)$ uniquely as $(t_x u_1 + t_y u_2 + \theta u_3) + (c_1 w_1 + c_2 w_2 + c_3 w_3)$ matches coordinates sequentially:
-$$
-\begin{gather}
-t_x = 2, \qquad t_y = -1, \qquad t_y + \theta = 3 \implies \theta = 4, \tag{26}
-\end{gather}
-$$
-and in the remaining coordinates $t_x + c_1 = 5$, $t_x - \theta + c_2 = 1$, and $t_y + c_3 = 4$, yielding $c_1 = 3$, $c_2 = 1 - (2 - 4) = 3$, and $c_3 = 4 - (-1) = 5$. Thus:
-$$
-\begin{gather}
-d = (2, -1, 2, 3, -2, -1) + (0, 0, 3, 0, 3, 5) \in U \oplus W. \tag{27}
-\end{gather}
-$$
-In $\mathbb{R}^6 / U$, step 27 gives $d + U = (0, 0, 3, 0, 3, 5) + U = 3(w_1 + U) + 3(w_2 + U) + 5(w_3 + U)$, isolating the three pure-deformation strain coordinates $(3, 3, 5)$ after removing the rigid-body shift $(2, -1, 4)$ of step 26.
-
----
-### Chemical Kinetics: Stoichiometric Reaction-Extent Translates and Intersection of Conservation Manifolds
-
-##### Premise
-In an isothermal reactor tracking molar concentrations $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ (in $\text{mol}\cdot\text{L}^{-1}$) of four reactive species, two linear conservation gauges define the observation operator $T \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$:
-$$
-\begin{gather}
-T(x_1, x_2, x_3, x_4) := (x_1 + x_2 + x_3,\; x_2 + 2x_3 + x_4). \tag{28}
-\end{gather}
-$$
-A steady-feed target $c = (4, 5) \in \mathbb{R}^2$ restricts admissible concentrations to $A_1 := \{x \in \mathbb{R}^4 : Tx = c\}$. Simultaneously, a stoichiometric equilibrium regime restricts concentrations to a translate $A_2 := w + U_2$, where $w = (2, 1, 1, 2)$ and $U_2 := \{(a, b, 0, a) : a, b \in \mathbb{R}\} \subseteq \mathbb{R}^4$. A second test regime imposes the shifted translate $A_2' := w' + U_2$ with $w' = (2, 1, 5, 2)$.
-
-##### Problem Statement
-1. Compute a basis of $\operatorname{null} T$ for step 28, find a particular vector $x_0 \in A_1$, and apply item 2 of *Proposition: Structural Properties of Translates and Linear Solution Sets* to express $A_1$ as a translate $x_0 + \operatorname{null} T$.
-2. Verify directly that $A_1$ satisfies the affine-combination criterion $\lambda x + (1 - \lambda)y \in A_1$ for all $x, y \in A_1$ and $\lambda \in \mathbb{R}$ from item 3 of *Proposition: Structural Properties of Translates and Linear Solution Sets*.
-3. Apply item 4 of *Proposition: Structural Properties of Translates and Linear Solution Sets* and *Lemma: Equality and Disjointness Criterion for Translates* to compute $A_1 \cap A_2$ explicitly as a translate of $(\operatorname{null} T) \cap U_2$, and prove that $A_1 \cap A_2' = \emptyset$.
-
-##### Solution
-
-**Step 1: Null Space of $T$ and Representation of $A_1$ as a Translate:**
-Setting $T(x_1, x_2, x_3, x_4) = (0, 0)$ in step 28 yields $x_1 + x_2 + x_3 = 0$ and $x_2 + 2x_3 + x_4 = 0$. Parameterizing $x_3 = s$ and $x_4 = t$ gives $x_2 = -2s - t$ and $x_1 = -x_2 - x_3 = s + t$, so:
-$$
-\begin{gather}
-\operatorname{null} T = \{(s + t,\, -2s - t,\, s,\, t) : s, t \in \mathbb{R}\} = \operatorname{span}\big((1, -2, 1, 0),\, (1, -1, 0, 1)\big). \tag{29}
-\end{gather}
-$$
-Because $(1, -2, 1, 0)$ and $(1, -1, 0, 1)$ are not scalar multiples of one another, they form a basis of $\operatorname{null} T$ ($\dim \operatorname{null} T = 2$). Choosing $x_3 = 1$ and $x_4 = 0$ in $Tx = (4, 5)$ gives $x_2 + 2 = 5 \implies x_2 = 3$ and $x_1 + 3 + 1 = 4 \implies x_1 = 0$, so $x_0 := (0, 3, 1, 0) \in A_1$. By item 2 of *Proposition: Structural Properties of Translates and Linear Solution Sets*:
-$$
-\begin{gather}
-A_1 = (0, 3, 1, 0) + \operatorname{null} T = (0, 3, 1, 0) + \operatorname{span}\big((1, -2, 1, 0),\, (1, -1, 0, 1)\big). \tag{30}
-\end{gather}
-$$
-
-**Step 2: Direct Verification of the Affine-Combination Criterion:**
-Let $x, y \in A_1$ and $\lambda \in \mathbb{R}$, so $Tx = (4, 5)$ and $Ty = (4, 5)$. By linearity of $T$ (*Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* in [[Chapter 1 - Vector Space of Linear Maps]]):
-$$
-\begin{gather}
-T\big(\lambda x + (1 - \lambda)y\big) = \lambda Tx + (1 - \lambda)Ty = \lambda(4, 5) + (1 - \lambda)(4, 5) = (4, 5), \tag{31}
-\end{gather}
-$$
-confirming $\lambda x + (1 - \lambda)y \in A_1$ in accordance with item 3 of *Proposition: Structural Properties of Translates and Linear Solution Sets*.
-
-**Step 3: Intersections $A_1 \cap A_2$ and $A_1 \cap A_2'$:**
-First compute $(\operatorname{null} T) \cap U_2$. Any vector $(s + t, -2s - t, s, t) \in \operatorname{null} T$ in step 29 belonging to $U_2 = \{(a, b, 0, a) : a, b \in \mathbb{R}\}$ must have third coordinate $s = 0$, reducing it to $(t, -t, 0, t)$, which automatically satisfies $(t, -t, 0, t) \in U_2$ with $a = t$ and $b = -t$. Hence:
-$$
-\begin{gather}
-(\operatorname{null} T) \cap U_2 = \operatorname{span}\big((1, -1, 0, 1)\big). \tag{32}
-\end{gather}
-$$
-Testing the vector $x_0 = (0, 3, 1, 0) \in A_1$ from step 30 against $A_2 = (2, 1, 1, 2) + U_2$ gives $x_0 - w = (-2, 2, 0, -2) \in U_2$ (taking $a = -2, b = 2$), so $x_0 \in A_2$ by *Lemma: Equality and Disjointness Criterion for Translates*. Since $A_1 \cap A_2 \neq \emptyset$, item 4 of *Proposition: Structural Properties of Translates and Linear Solution Sets* and step 32 yield the one-dimensional affine line:
-$$
-\begin{gather}
-A_1 \cap A_2 = (0, 3, 1, 0) + \operatorname{span}\big((1, -1, 0, 1)\big). \tag{33}
-\end{gather}
-$$
-By contrast, every $x \in A_1$ satisfies $x_1 + x_2 + x_3 = 4$ and $x_2 + 2x_3 + x_4 = 5$, whose difference forces $x_1 - x_4 = x_3 - 1$. Yet every $x \in A_2' = (2, 1, 5, 2) + U_2$ has the form $(2 + a,\, 1 + b,\, 5,\, 2 + a)$, forcing $x_3 = 5$ and $x_1 - x_4 = 0 \neq 5 - 1 = 4$. Thus $A_1 \cap A_2' = \emptyset$, realizing the empty intersection alternative of item 4 in *Proposition: Structural Properties of Translates and Linear Solution Sets* alongside the translate intersection in step 33.
-
----
-### Signal Processing: Factoring a Boundary-Difference Functional Map and Verifying the Universal Property of Quotient Spaces
-
-##### Premise
-In polynomial signal-window diagnostics over normalized time $x \in [0, 1]$, fourth-degree baseband pulses $p \in \mathcal{P}_4(\mathbb{R})$ are monitored by a boundary-difference operator $T \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}),\, \mathbb{R}^2)$ recording endpoint value and endpoint slope jumps:
-$$
-\begin{gather}
-T(p) := \big(p(1) - p(0),\; p'(1) - p'(0)\big). \tag{34}
-\end{gather}
-$$
-Consider the $2$-dimensional subspace $U := \operatorname{span}\big(1,\, x^2(x - 1)^2\big) \subseteq \mathcal{P}_4(\mathbb{R})$ generated by constant DC offsets and smooth interior bubble modes vanishing to first order at both endpoints, together with the terminal-value linear functional $R \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}),\, \mathbb{R})$ defined by $R(p) := p(0) + \int_0^1 p'(x)\,dx = p(1)$.
-
-##### Problem Statement
-1. Determine $\dim \operatorname{range} T$, $\dim \operatorname{null} T$, and an explicit basis of $\operatorname{null} T$ for step 34, verify $U \subseteq \operatorname{null} T$, and confirm that $U \neq \operatorname{null} T$.
-2. Apply *Theorem: Universal Property of Quotient Spaces* to decide whether $T$ factors uniquely as $T = S \circ \pi_U$ for some $S \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathbb{R}^2)$, and whether $R$ factors as $R = \widetilde{R} \circ \pi_U$ for some $\widetilde{R} \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathbb{R})$.
-3. Construct a complementary subspace $W$ with $\mathcal{P}_4(\mathbb{R}) = U \oplus W$, obtain a basis of $\mathcal{P}_4(\mathbb{R}) / U$ via *Proposition: Quotient-Complement Splitting and Basis Lifting*, compute the action of $S$ on that quotient basis, and contrast $S$ with the isomorphism $\widetilde{T} : \mathcal{P}_4(\mathbb{R}) / \operatorname{null} T \to \mathbb{R}^2$ of *Theorem: The First Isomorphism Theorem for Vector Spaces*.
-
-##### Solution
-
-**Step 1: Null Space of $T$ and Subspace Inclusion $U \subsetneq \operatorname{null} T$:**
-Evaluating step 34 on $x$ and $x^2$ gives $T(x) = (1, 0)$ and $T(x^2) = (1, 2)$, which are linearly independent in $\mathbb{R}^2$; since $\dim \mathbb{R}^2 = 2$, $\operatorname{range} T = \mathbb{R}^2$ and $\dim \operatorname{range} T = 2$. Because $\dim \mathcal{P}_4(\mathbb{R}) = 5$, *Theorem: The Fundamental Theorem of Linear Maps* in [[Chapter 2 - Null Spaces and Ranges]] gives $\dim \operatorname{null} T = 5 - 2 = 3$.
-
-Checking the generators of $U$ in step 34 shows $T(1) = (1 - 1, 0 - 0) = (0, 0)$, while $q(x) := x^2(x - 1)^2 = x^4 - 2x^3 + x^2$ satisfies $q(0) = q(1) = 0$ and $q'(x) = 4x^3 - 6x^2 + 2x$ with $q'(0) = q'(1) = 0$, giving $T(q) = (0, 0)$. Hence $U \subseteq \operatorname{null} T$. Since $1$ and $q(x)$ have distinct degrees $0$ and $4$, they are linearly independent and $\dim U = 2 < 3 = \dim \operatorname{null} T$, proving $U \subsetneq \operatorname{null} T$. Adjoining the cubic polynomial $r(x) := 2x^3 - 3x^2 + x$, which satisfies $r(0) = r(1) = 0$ and $r'(0) = 1 = r'(1)$, yields three polynomials $1,\, 2x^3 - 3x^2 + x,\, x^4 - 2x^3 + x^2$ of distinct degrees $0, 3, 4$ inside $\operatorname{null} T$; by *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]], they form a basis of $\operatorname{null} T$.
-
-**Step 2: Universal Property Factorization Test for $T$ and $R$:**
-Because $U \subseteq \operatorname{null} T$, *Theorem: Universal Property of Quotient Spaces* guarantees a unique linear map $S \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathbb{R}^2)$ satisfying $T = S \circ \pi_U$, given by $S(p + U) := Tp$. By contrast, $R(1) = 1 \neq 0$, so $1 \in U$ yet $1 \notin \operatorname{null} R$. Thus $U \not\subseteq \operatorname{null} R$, and *Theorem: Universal Property of Quotient Spaces* implies that no linear map $\widetilde{R} \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathbb{R})$ satisfies $R = \widetilde{R} \circ \pi_U$.
-
-**Step 3: Explicit Basis Action of $S$ Versus $\widetilde{T}$:**
-Let $W := \operatorname{span}(x, x^2, x^3) \subseteq \mathcal{P}_4(\mathbb{R})$, which has dimension $3$. Any polynomial $c_0 \cdot 1 + c_4(x^4 - 2x^3 + x^2) \in U \cap W$ lacks constant and $x^4$ terms, forcing $c_0 = c_4 = 0$ by coefficient uniqueness; hence $U \cap W = \{0_{\mathcal{P}_4(\mathbb{R})}\}$ and $\mathcal{P}_4(\mathbb{R}) = U \oplus W$ by dimension count. By item 2 of *Proposition: Quotient-Complement Splitting and Basis Lifting*, the cosets $x + U,\, x^2 + U,\, x^3 + U$ form a basis of $\mathcal{P}_4(\mathbb{R}) / U$ ($\dim(\mathcal{P}_4(\mathbb{R}) / U) = 5 - 2 = 3$). Evaluating $S(p + U) = Tp$ on this basis yields:
-$$
-\begin{gather}
-S(x + U) = (1, 0), \qquad S(x^2 + U) = (1, 2), \qquad S(x^3 + U) = (1, 3). \tag{35}
-\end{gather}
-$$
-Notice from step 35 that $S$ is not injective: the nonzero quotient vector $r + U = 2(x^3 + U) - 3(x^2 + U) + (x + U) \in \mathcal{P}_4(\mathbb{R})/U$ satisfies $S(r + U) = 2(1, 3) - 3(1, 2) + (1, 0) = (0, 0)$, spanning the $1$-dimensional null space $\operatorname{null} S = (\operatorname{null} T) / U$. Passing all the way to $\mathcal{P}_4(\mathbb{R}) / \operatorname{null} T$ (with complement $W_0 := \operatorname{span}(x, x^2)$ and quotient basis $x + \operatorname{null} T,\, x^2 + \operatorname{null} T$) collapses $r + \operatorname{null} T$ to zero and yields the induced map $\widetilde{T} \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / \operatorname{null} T,\, \mathbb{R}^2)$ of *Theorem: The First Isomorphism Theorem for Vector Spaces*:
-$$
-\begin{gather}
-\widetilde{T}(x + \operatorname{null} T) = (1, 0), \qquad \widetilde{T}(x^2 + \operatorname{null} T) = (1, 2), \tag{36}
-\end{gather}
-$$
-which is injective and surjective onto $\operatorname{range} T = \mathbb{R}^2$, establishing the canonical isomorphism $\mathcal{P}_4(\mathbb{R}) / \operatorname{null} T \cong \mathbb{R}^2$ in step 36.
+>[!example]- Example: Factoring a Boundary-Difference Functional Map and Verifying the Universal Property of Quotient Spaces (Signal Processing)
+>
+>**Premise:**
+>In polynomial signal-window diagnostics over normalized time $x \in [0, 1]$, fourth-degree baseband pulses $p \in \mathcal{P}_4(\mathbb{R})$ are monitored by a boundary-difference operator $T \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}),\, \mathbb{R}^2)$ recording endpoint value and endpoint slope jumps:
+>$$
+>\begin{gather}
+>T(p) := \big(p(1) - p(0),\; p'(1) - p'(0)\big). \tag{34}
+>\end{gather}
+>$$
+>Consider the $2$-dimensional subspace $U := \operatorname{span}\big(1,\, x^2(x - 1)^2\big) \subseteq \mathcal{P}_4(\mathbb{R})$ generated by constant DC offsets and smooth interior bubble modes vanishing to first order at both endpoints, together with the terminal-value linear functional $R \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}),\, \mathbb{R})$ defined by $R(p) := p(0) + \int_0^1 p'(x)\,dx = p(1)$.
+>
+>**Problem Statement:**
+>1. Determine $\dim \operatorname{range} T$, $\dim \operatorname{null} T$, and an explicit basis of $\operatorname{null} T$ for step 34, verify $U \subseteq \operatorname{null} T$, and confirm that $U \neq \operatorname{null} T$.
+>2. Apply *Theorem: Universal Property of Quotient Spaces* to decide whether $T$ factors uniquely as $T = S \circ \pi_U$ for some $S \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathbb{R}^2)$, and whether $R$ factors as $R = \widetilde{R} \circ \pi_U$ for some $\widetilde{R} \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathbb{R})$.
+>3. Construct a complementary subspace $W$ with $\mathcal{P}_4(\mathbb{R}) = U \oplus W$, obtain a basis of $\mathcal{P}_4(\mathbb{R}) / U$ via *Proposition: Quotient-Complement Splitting and Basis Lifting*, compute the action of $S$ on that quotient basis, and contrast $S$ with the isomorphism $\widetilde{T} : \mathcal{P}_4(\mathbb{R}) / \operatorname{null} T \to \mathbb{R}^2$ of *Theorem: The First Isomorphism Theorem for Vector Spaces*.
+>
+>**Solution:**
+>
+>**Step 1: Null Space of $T$ and Subspace Inclusion $U \subsetneq \operatorname{null} T$:**
+>Evaluating step 34 on $x$ and $x^2$ gives $T(x) = (1, 0)$ and $T(x^2) = (1, 2)$, which are linearly independent in $\mathbb{R}^2$; since $\dim \mathbb{R}^2 = 2$, $\operatorname{range} T = \mathbb{R}^2$ and $\dim \operatorname{range} T = 2$. Because $\dim \mathcal{P}_4(\mathbb{R}) = 5$, *Theorem: The Fundamental Theorem of Linear Maps* in [[Chapter 2 - Null Spaces and Ranges]] gives $\dim \operatorname{null} T = 5 - 2 = 3$.
+>
+>Checking the generators of $U$ in step 34 shows $T(1) = (1 - 1, 0 - 0) = (0, 0)$, while $q(x) := x^2(x - 1)^2 = x^4 - 2x^3 + x^2$ satisfies $q(0) = q(1) = 0$ and $q'(x) = 4x^3 - 6x^2 + 2x$ with $q'(0) = q'(1) = 0$, giving $T(q) = (0, 0)$. Hence $U \subseteq \operatorname{null} T$. Since $1$ and $q(x)$ have distinct degrees $0$ and $4$, they are linearly independent and $\dim U = 2 < 3 = \dim \operatorname{null} T$, proving $U \subsetneq \operatorname{null} T$. Adjoining the cubic polynomial $r(x) := 2x^3 - 3x^2 + x$, which satisfies $r(0) = r(1) = 0$ and $r'(0) = 1 = r'(1)$, yields three polynomials $1,\, 2x^3 - 3x^2 + x,\, x^4 - 2x^3 + x^2$ of distinct degrees $0, 3, 4$ inside $\operatorname{null} T$; by *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]], they form a basis of $\operatorname{null} T$.
+>
+>**Step 2: Universal Property Factorization Test for $T$ and $R$:**
+>Because $U \subseteq \operatorname{null} T$, *Theorem: Universal Property of Quotient Spaces* guarantees a unique linear map $S \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathbb{R}^2)$ satisfying $T = S \circ \pi_U$, given by $S(p + U) := Tp$. By contrast, $R(1) = 1 \neq 0$, so $1 \in U$ yet $1 \notin \operatorname{null} R$. Thus $U \not\subseteq \operatorname{null} R$, and *Theorem: Universal Property of Quotient Spaces* implies that no linear map $\widetilde{R} \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / U,\, \mathbb{R})$ satisfies $R = \widetilde{R} \circ \pi_U$.
+>
+>**Step 3: Explicit Basis Action of $S$ Versus $\widetilde{T}$:**
+>Let $W := \operatorname{span}(x, x^2, x^3) \subseteq \mathcal{P}_4(\mathbb{R})$, which has dimension $3$. Any polynomial $c_0 \cdot 1 + c_4(x^4 - 2x^3 + x^2) \in U \cap W$ lacks constant and $x^4$ terms, forcing $c_0 = c_4 = 0$ by coefficient uniqueness; hence $U \cap W = \{0_{\mathcal{P}_4(\mathbb{R})}\}$ and $\mathcal{P}_4(\mathbb{R}) = U \oplus W$ by dimension count. By item 2 of *Proposition: Quotient-Complement Splitting and Basis Lifting*, the cosets $x + U,\, x^2 + U,\, x^3 + U$ form a basis of $\mathcal{P}_4(\mathbb{R}) / U$ ($\dim(\mathcal{P}_4(\mathbb{R}) / U) = 5 - 2 = 3$). Evaluating $S(p + U) = Tp$ on this basis yields:
+>$$
+>\begin{gather}
+>S(x + U) = (1, 0), \qquad S(x^2 + U) = (1, 2), \qquad S(x^3 + U) = (1, 3). \tag{35}
+>\end{gather}
+>$$
+>Notice from step 35 that $S$ is not injective: the nonzero quotient vector $r + U = 2(x^3 + U) - 3(x^2 + U) + (x + U) \in \mathcal{P}_4(\mathbb{R})/U$ satisfies $S(r + U) = 2(1, 3) - 3(1, 2) + (1, 0) = (0, 0)$, spanning the $1$-dimensional null space $\operatorname{null} S = (\operatorname{null} T) / U$. Passing all the way to $\mathcal{P}_4(\mathbb{R}) / \operatorname{null} T$ (with complement $W_0 := \operatorname{span}(x, x^2)$ and quotient basis $x + \operatorname{null} T,\, x^2 + \operatorname{null} T$) collapses $r + \operatorname{null} T$ to zero and yields the induced map $\widetilde{T} \in \mathcal{L}(\mathcal{P}_4(\mathbb{R}) / \operatorname{null} T,\, \mathbb{R}^2)$ of *Theorem: The First Isomorphism Theorem for Vector Spaces*:
+>$$
+>\begin{gather}
+>\widetilde{T}(x + \operatorname{null} T) = (1, 0), \qquad \widetilde{T}(x^2 + \operatorname{null} T) = (1, 2), \tag{36}
+>\end{gather}
+>$$
+>which is injective and surjective onto $\operatorname{range} T = \mathbb{R}^2$, establishing the canonical isomorphism $\mathcal{P}_4(\mathbb{R}) / \operatorname{null} T \cong \mathbb{R}^2$ in step 36.

@@ -219,290 +219,286 @@ These eight properties establish the complete algebraic blueprint of $\mathbb{F}
 # Applications of Coordinate Spaces
 The algebraic architecture of $\mathbb{F}^n$ governs concrete systems across engineering, physics, chemistry, biology, and information theory whenever multiple numerical states evolve under superposition and scaling.
 
-### Electrical Engineering: AC Phasor Superposition and Complex Scaling
+>[!example]- Example: AC Phasor Superposition and Complex Scaling (Electrical Engineering)
+>**Premise:**
+>In steady-state alternating-current (AC) circuit analysis at a fixed angular frequency $\omega$, sinusoidal currents through three distinct branches meeting at a network junction are represented by complex *phasors* $(I_1, I_2, I_3) \in \mathbb{C}^3$, where each coordinate encodes both peak amplitude and phase angle.
+>
+>Suppose two independent AC generators inject nodal branch current tuples (in amperes):
+>$$
+>\begin{gather}
+>I^{(1)} = (3 + 4i,\, -2 + 5i,\, 1 - 3i) \in \mathbb{C}^3, \quad I^{(2)} = (1 - 2i,\, 4 + i,\, -3 + 7i) \in \mathbb{C}^3 \tag{1}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Apply Kirchhoff's Current Law via coordinatewise addition in $\mathbb{C}^3$ to compute the net branch current phasor $I_{\text{net}} = I^{(1)} + I^{(2)}$.
+>2. Determine the return bus current phasor $I_{\text{ret}}$ required to balance the junction so that total injected and outgoing phasors sum to zero ($I_{\text{net}} + I_{\text{ret}} = 0 \in \mathbb{C}^3$).
+>3. Given a balanced three-phase coupling stage that applies a uniform complex scaling factor $\lambda = 2 + 3i \in \mathbb{C}$ to every branch, compute the uniformly scaled net current phasor $\lambda I_{\text{net}}$.
+>4. Scale each generator phasor separately by $\lambda$ prior to superposition and verify vector distributivity $\lambda(I^{(1)} + I^{(2)}) = \lambda I^{(1)} + \lambda I^{(2)}$ directly in $\mathbb{C}^3$.
+>
+>**Solution:**
+>
+>**Step 1: Superposition via Coordinatewise Addition:**
+>By Kirchhoff's Current Law, the net branch currents are obtained by coordinatewise addition in $\mathbb{C}^3$:
+>$$
+>\begin{align}
+>I_{\text{net}} &= I^{(1)} + I^{(2)} \\[2mm]
+>&= \big((3 + 1) + (4 - 2)i,\; (-2 + 4) + (5 + 1)i,\; (1 - 3) + (-3 + 7)i\big) \\[2mm]
+>&= (4 + 2i,\, 2 + 6i,\, -2 + 4i) \in \mathbb{C}^3 \tag{2}
+>\end{align}
+>$$
+>
+>**Step 2: Return Current via Additive Inverse:**
+>To balance the junction so that total injected and outgoing phasors sum to zero ($I_{\text{net}} + I_{\text{ret}} = 0 \in \mathbb{C}^3$), the return bus must carry the additive inverse of step 2:
+>$$
+>\begin{gather}
+>I_{\text{ret}} = -I_{\text{net}} = (-4 - 2i,\, -2 - 6i,\, 2 - 4i) \in \mathbb{C}^3 \tag{3}
+>\end{gather}
+>$$
+>
+>**Step 3: Uniform Phase and Amplitude Scaling:**
+>Passing the network through a balanced three-phase coupling stage that applies a uniform complex scaling factor $\lambda = 2 + 3i \in \mathbb{C}$ to every branch and applying scalar multiplication directly to step 2 yields:
+>$$
+>\begin{align}
+>\lambda I_{\text{net}} &= (2 + 3i)(4 + 2i,\, 2 + 6i,\, -2 + 4i) \\[2mm]
+>&= \big((2 + 3i)(4 + 2i),\; (2 + 3i)(2 + 6i),\; (2 + 3i)(-2 + 4i)\big) \\[2mm]
+>&= \big((8 - 6) + (4 + 12)i,\; (4 - 18) + (12 + 6)i,\; (-4 - 12) + (8 - 6)i\big) \\[2mm]
+>&= (2 + 16i,\, -14 + 18i,\, -16 + 2i) \in \mathbb{C}^3 \tag{4}
+>\end{align}
+>$$
+>
+>**Step 4: Verification of Vector Distributivity:**
+>Scaling each generator separately prior to superposition yields:
+>$$
+>\begin{align}
+>\lambda I^{(1)} &= \big((2 + 3i)(3 + 4i),\; (2 + 3i)(-2 + 5i),\; (2 + 3i)(1 - 3i)\big) = (-6 + 17i,\, -19 + 4i,\, 11 - 3i) \\[2mm]
+>\lambda I^{(2)} &= \big((2 + 3i)(1 - 2i),\; (2 + 3i)(4 + i),\; (2 + 3i)(-3 + 7i)\big) = (8 - i,\, 5 + 14i,\, -27 + 5i) \tag{5}
+>\end{align}
+>$$
+>Adding the scaled tuples of step 5 coordinatewise gives:
+>$$
+>\begin{gather}
+>\lambda I^{(1)} + \lambda I^{(2)} = (2 + 16i,\, -14 + 18i,\, -16 + 2i) \tag{6}
+>\end{gather}
+>$$
+>Matching step 4 and step 6 confirms vector distributivity $\lambda(I^{(1)} + I^{(2)}) = \lambda I^{(1)} + \lambda I^{(2)}$ directly in $\mathbb{C}^3$.
 
-##### Premise
-In steady-state alternating-current (AC) circuit analysis at a fixed angular frequency $\omega$, sinusoidal currents through three distinct branches meeting at a network junction are represented by complex *phasors* $(I_1, I_2, I_3) \in \mathbb{C}^3$, where each coordinate encodes both peak amplitude and phase angle.
+>[!example]- Example: Coupled Multi-Particle Virtual Displacements (Classical Mechanics)
+>**Premise:**
+>In Lagrangian mechanics, the instantaneous configuration change of two coupled particles moving in three-dimensional Euclidean space is recorded as a single $6$-tuple of virtual displacements (in millimeters):
+>$$
+>\begin{gather}
+>\delta r = (\delta x_1, \delta y_1, \delta z_1, \delta x_2, \delta y_2, \delta z_2) \in \mathbb{R}^6 \tag{7}
+>\end{gather}
+>$$
+>Consider three elementary virtual displacements: a common rigid translation $u$, an antisymmetric internal stretch $v$, and an asymmetric external perturbation $w$:
+>$$
+>\begin{align}
+>u &= (1.5, -0.5, 2.0, 1.5, -0.5, 2.0) \\[2mm]
+>v &= (-0.5, 1.2, 0.4, 0.5, -1.2, -0.4) \\[2mm]
+>w &= (0.0, 0.3, -1.4, 1.0, 0.7, 0.6) \tag{8}
+>\end{align}
+>$$
+>Let dimensionless scaling weights be $a = 2.0 \in \mathbb{R}$ and $b = -0.5 \in \mathbb{R}$.
+>
+>**Problem Statement:**
+>1. Verify associativity of addition $(u + v) + w = u + (v + w)$ in $\mathbb{R}^6$ to confirm that cumulative virtual displacement is independent of how sequential perturbations are parenthesized.
+>2. Verify scalar distributivity $(a + b)u = au + bu$ and vector distributivity $a(u + v) = au + av$ using the displacements and scaling weights in step 8.
+>3. Determine the restoring displacement required to return the two-particle system from the net perturbation $(u + v) + w$ back to its undisplaced equilibrium state $0 = (0, 0, 0, 0, 0, 0) \in \mathbb{R}^6$.
+>
+>**Solution:**
+>
+>**Step 1: Verification of Associativity of Addition:**
+>Grouping the internal stretch with the translation first gives:
+>$$
+>\begin{align}
+>u + v &= (1.0, 0.7, 2.4, 2.0, -1.7, 1.6) \\[2mm]
+>(u + v) + w &= (1.0, 1.0, 1.0, 3.0, -1.0, 2.2) \tag{9}
+>\end{align}
+>$$
+>Grouping the internal stretch with the external perturbation first gives:
+>$$
+>\begin{align}
+>v + w &= (-0.5, 1.5, -1.0, 1.5, -0.5, 0.2) \\[2mm]
+>u + (v + w) &= (1.0, 1.0, 1.0, 3.0, -1.0, 2.2) \tag{10}
+>\end{align}
+>$$
+>Identical outputs in step 9 and step 10 verify associativity, ensuring that cumulative virtual displacement is independent of how sequential perturbations are parenthesized.
+>
+>**Step 2: Verification of Scalar and Vector Distributivity:**
+>Evaluating the combined weight $(a + b)u$ directly and comparing with $au + bu$ yields:
+>$$
+>\begin{align}
+>(a + b)u &= 1.5(1.5, -0.5, 2.0, 1.5, -0.5, 2.0) = (2.25, -0.75, 3.0, 2.25, -0.75, 3.0) \\[2mm]
+>au + bu &= (3.0, -1.0, 4.0, 3.0, -1.0, 4.0) + (-0.75, 0.25, -1.0, -0.75, 0.25, -1.0) \\[2mm]
+>&= (2.25, -0.75, 3.0, 2.25, -0.75, 3.0) \tag{11}
+>\end{align}
+>$$
+>Similarly, evaluating $a(u + v)$ and comparing with $au + av$ confirms vector distributivity:
+>$$
+>\begin{align}
+>a(u + v) &= 2.0(1.0, 0.7, 2.4, 2.0, -1.7, 1.6) = (2.0, 1.4, 4.8, 4.0, -3.4, 3.2) \\[2mm]
+>au + av &= (3.0, -1.0, 4.0, 3.0, -1.0, 4.0) + (-1.0, 2.4, 0.8, 1.0, -2.4, -0.8) \\[2mm]
+>&= (2.0, 1.4, 4.8, 4.0, -3.4, 3.2) \tag{12}
+>\end{align}
+>$$
+>
+>**Step 3: Restoring Equilibrium via Additive Inverse:**
+>To return the two-particle system from the net perturbation of step 9 back to its undisplaced equilibrium state $0 = (0, 0, 0, 0, 0, 0) \in \mathbb{R}^6$, a restoring displacement equal to the additive inverse is applied:
+>$$
+>\begin{gather}
+>-((u + v) + w) = (-1.0, -1.0, -1.0, -3.0, 1.0, -2.2) \in \mathbb{R}^6 \tag{13}
+>\end{gather}
+>$$
 
-Suppose two independent AC generators inject nodal branch current tuples (in amperes):
-$$
-\begin{gather}
-I^{(1)} = (3 + 4i,\, -2 + 5i,\, 1 - 3i) \in \mathbb{C}^3, \quad I^{(2)} = (1 - 2i,\, 4 + i,\, -3 + 7i) \in \mathbb{C}^3 \tag{1}
-\end{gather}
-$$
+>[!example]- Example: Stoichiometric Reaction-Extent Tuples (Analytical Chemistry)
+>**Premise:**
+>Consider the complete combustion of methane in a closed analytical calorimeter:
+>$$
+>\begin{gather}
+>\text{CH}_4 + 2\,\text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O} \tag{14}
+>\end{gather}
+>$$
+>Fixing the ordered chemical species tuple as $(\text{CH}_4, \text{O}_2, \text{CO}_2, \text{H}_2\text{O})$ assigns each reaction state to a coordinate vector in $\mathbb{R}^4$ measured in moles. Consumed reactants receive negative stoichiometric numbers and formed products receive positive stoichiometric numbers, producing the stoichiometric tuple:
+>$$
+>\begin{gather}
+>\nu = (-1, -2, 1, 2) \in \mathbb{R}^4 \tag{15}
+>\end{gather}
+>$$
+>Order sensitivity is physically essential: permuting the first two coordinates to $(-2, -1, 1, 2)$ would represent the erroneous stoichiometry $2\,\text{CH}_4 + \text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}$.
+>
+>Suppose the calorimeter initially holds $n_0 = (5.0, 12.0, 0.5, 1.0) \in \mathbb{R}^4$ moles, and the reaction proceeds in two consecutive stages with reaction extents $\xi_1 = 2.5\text{ mol}$ and $\xi_2 = 1.5\text{ mol}$.
+>
+>**Problem Statement:**
+>1. Compute the molar change vectors $\Delta n_1 = \xi_1 \nu$ and $\Delta n_2 = \xi_2 \nu$ via scalar multiplication in $\mathbb{R}^4$, and successively update the initial molar inventory $n_0$ to obtain $n_1$ and $n_2$.
+>2. Compute the total extent $\xi_{\text{total}} = \xi_1 + \xi_2$ first and evaluate $n_0 + (\xi_1 + \xi_2)\nu$ to verify scalar distributivity and associativity against the stagewise result.
+>3. Determine the molar change vector $-\Delta n_{\text{total}}$ for a hypothetical reversible synthesis step operating at extent $-\xi_{\text{total}} = -4.0\text{ mol}$, and verify that it restores the initial molar inventory $n_0$.
+>
+>**Solution:**
+>
+>**Step 1: Stagewise Molar Updates via Scalar Multiplication and Addition:**
+>By definition of scalar multiplication in $\mathbb{R}^4$, the molar change vectors for the two stages are:
+>$$
+>\begin{align}
+>\Delta n_1 &= \xi_1 \nu = 2.5(-1, -2, 1, 2) = (-2.5, -5.0, 2.5, 5.0) \in \mathbb{R}^4 \\[2mm]
+>\Delta n_2 &= \xi_2 \nu = 1.5(-1, -2, 1, 2) = (-1.5, -3.0, 1.5, 3.0) \in \mathbb{R}^4 \tag{16}
+>\end{align}
+>$$
+>Updating the initial molar inventory successively yields:
+>$$
+>\begin{align}
+>n_1 &= n_0 + \Delta n_1 = (2.5, 7.0, 3.0, 6.0) \\[2mm]
+>n_2 &= n_1 + \Delta n_2 = (1.0, 4.0, 4.5, 9.0) \in \mathbb{R}^4 \tag{17}
+>\end{align}
+>$$
+>
+>**Step 2: Scalar Distributivity across Total Extent:**
+>Computing the total extent $\xi_{\text{total}} = \xi_1 + \xi_2 = 4.0\text{ mol}$ first and scaling $\nu$ once produces:
+>$$
+>\begin{gather}
+>n_0 + (\xi_1 + \xi_2)\nu = (5.0, 12.0, 0.5, 1.0) + (-4.0, -8.0, 4.0, 8.0) = (1.0, 4.0, 4.5, 9.0) \tag{18}
+>\end{gather}
+>$$
+>By associativity and scalar distributivity, step 17 and step 18 coincide identically.
+>
+>**Step 3: Thermodynamic Reversal via Additive Inverse:**
+>In a hypothetical reversible synthesis step operating at extent $-\xi_{\text{total}} = -4.0\text{ mol}$, the molar change vector is the additive inverse:
+>$$
+>\begin{gather}
+>-\Delta n_{\text{total}} = (-4.0)\nu = (4.0, 8.0, -4.0, -8.0) \in \mathbb{R}^4 \tag{19}
+>\end{gather}
+>$$
+>Adding step 19 to the forward change $\Delta n_{\text{total}} = (-4.0, -8.0, 4.0, 8.0)$ yields $\Delta n_{\text{total}} + (-\Delta n_{\text{total}}) = (0, 0, 0, 0) = 0 \in \mathbb{R}^4$, restoring the exact initial molar inventory $n_0$.
 
-##### Problem Statement
-1. Apply Kirchhoff's Current Law via coordinatewise addition in $\mathbb{C}^3$ to compute the net branch current phasor $I_{\text{net}} = I^{(1)} + I^{(2)}$.
-2. Determine the return bus current phasor $I_{\text{ret}}$ required to balance the junction so that total injected and outgoing phasors sum to zero ($I_{\text{net}} + I_{\text{ret}} = 0 \in \mathbb{C}^3$).
-3. Given a balanced three-phase coupling stage that applies a uniform complex scaling factor $\lambda = 2 + 3i \in \mathbb{C}$ to every branch, compute the uniformly scaled net current phasor $\lambda I_{\text{net}}$.
-4. Scale each generator phasor separately by $\lambda$ prior to superposition and verify vector distributivity $\lambda(I^{(1)} + I^{(2)}) = \lambda I^{(1)} + \lambda I^{(2)}$ directly in $\mathbb{C}^3$.
+>[!example]- Example: Multi-Locus Differential Gene Expression (Molecular Biology)
+>**Premise:**
+>In transcriptomic profiling, differential expression across an ordered panel of five genetic loci—$(\textit{TP53}, \textit{BRCA1}, \textit{MYC}, \textit{EGFR}, \textit{GAPDH})$—is quantified by $\log_2$-fold changes in mRNA abundance relative to a baseline control, forming a coordinate tuple in $\mathbb{R}^5$.
+>
+>Consider two distinct cellular signaling perturbations:
+>$$
+>\begin{align}
+>u &= (2.4, 1.8, -1.2, -1.2, 0.0) \in \mathbb{R}^5 \quad \text{(DNA-damage stimulus)} \\[2mm]
+>v &= (-1.2, 0.0, 2.4, 1.8, -1.2) \in \mathbb{R}^5 \quad \text{(hypoxia-mimetic stimulus)} \tag{20}
+>\end{align}
+>$$
+>
+>**Problem Statement:**
+>1. Contrast the ordered $5$-tuple representation of $u$ and $v$ in step 20 against unordered set notation to demonstrate how sets lose both multiplicity and locus attribution.
+>2. Compute the superposed expression profile $u + v$ under a combined log-additive regulatory regime, and evaluate the scaled profile at a half-saturation dosage $\lambda = 0.5 \in \mathbb{R}$ while verifying vector distributivity $0.5(u + v) = 0.5 u + 0.5 v$.
+>3. Determine the additive inverse profile required for a targeted compensatory knockdown to return all five loci from the half-saturation perturbation back to the baseline zero state $0 = (0, 0, 0, 0, 0) \in \mathbb{R}^5$.
+>
+>**Solution:**
+>
+>**Step 1: Lists versus Sets in Locus Attribution:**
+>Suppose an analyst erroneously stored the measurements as unordered sets rather than $5$-tuples. Both lists of step 20 collapse to the identical four-element set:
+>$$
+>\begin{gather}
+>\{2.4, 1.8, -1.2, -1.2, 0.0\} = \{-1.2, 0.0, 1.8, 2.4\} = \{-1.2, 0.0, 2.4, 1.8, -1.2\} \tag{21}
+>\end{gather}
+>$$
+>Set representation in step 21 destroys both multiplicity (erasing that both $\textit{MYC}$ and $\textit{EGFR}$ experience identical $-1.2$ repression under $u$) and locus ordering (conflating upregulation of $\textit{TP53}$ under $u$ with upregulation of $\textit{MYC}$ under $v$). As elements of $\mathbb{R}^5$, $u \neq v$ because their coordinates differ at every index $k \in \{1, \dots, 5\}$.
+>
+>**Step 2: Additive Superposition and Dose Scaling:**
+>Under a combined log-additive regulatory regime, applying both stimuli simultaneously yields the superposed expression profile:
+>$$
+>\begin{gather}
+>u + v = (1.2, 1.8, 1.2, 0.6, -1.2) \in \mathbb{R}^5 \tag{22}
+>\end{gather}
+>$$
+>Administering a half-saturation dosage ($\lambda = 0.5 \in \mathbb{R}$) scales every coordinate uniformly by $0.5$:
+>$$
+>\begin{gather}
+>0.5(u + v) = (0.6, 0.9, 0.6, 0.3, -0.6) = 0.5 u + 0.5 v \in \mathbb{R}^5 \tag{23}
+>\end{gather}
+>$$
+>
+>**Step 3: Compensatory Knockdown to Baseline Homeostasis:**
+>To neutralize the half-saturation perturbation of step 23 and return all five loci to the baseline zero state $0 = (0, 0, 0, 0, 0) \in \mathbb{R}^5$, a targeted counter-perturbation must induce the additive inverse profile:
+>$$
+>\begin{gather}
+>-0.5(u + v) = (-0.6, -0.9, -0.6, -0.3, 0.6) \in \mathbb{R}^5 \tag{24}
+>\end{gather}
+>$$
 
-##### Solution
+>[!example]- Example: Binary Parity-Check Codewords over the Finite Field $\mathbb{F}_2$ (Digital Communications Engineering)
+>**Premise:**
+>In digital communications engineering, forward error-correcting codes operate not over $\mathbb{R}$ or $\mathbb{C}$, but over the two-element field $\mathbb{F}_2 = \{0, 1\}$, where multiplication is standard ($0 \cdot 0 = 0 \cdot 1 = 1 \cdot 0 = 0$, $1 \cdot 1 = 1$) and addition follows modulo-$2$ XOR logic ($0 + 0 = 0$, $0 + 1 = 1 + 0 = 1$, $1 + 1 = 0$).
+>
+>Consider $4$-bit codewords $(b_1, b_2, b_3, b_4) \in \mathbb{F}_2^4$ carrying three payload bits $(b_1, b_2, b_3)$ followed by an even-parity check bit $b_4$ chosen so that $b_1 + b_2 + b_3 + b_4 = 0$ in $\mathbb{F}_2$. Take two valid codewords:
+>$$
+>\begin{gather}
+>x = (1, 0, 1, 0) \in \mathbb{F}_2^4, \quad y = (1, 1, 0, 0) \in \mathbb{F}_2^4 \tag{25}
+>\end{gather}
+>$$
+>Both satisfy the even-parity condition in $\mathbb{F}_2$: $1 + 0 + 1 + 0 = 0$ and $1 + 1 + 0 + 0 = 0$.
+>
+>**Problem Statement:**
+>1. Compute the bitwise XOR sum $x + y$ in $\mathbb{F}_2^4$ via coordinatewise addition and verify that the resulting word remains an even-parity codeword.
+>2. Evaluate all scalar multiplications on $x \in \mathbb{F}_2^4$ over $\mathbb{F}_2$, compute $x + x$ via scalar distributivity, and demonstrate why every codeword is its own additive inverse while midpoints such as $\frac{1}{2}(x + y)$ are undefined in $\mathbb{F}_2^n$.
+>
+>**Solution:**
+>
+>**Step 1: Bitwise XOR Superposition:**
+>Defining addition coordinatewise over $\mathbb{F}_2$ produces the bitwise XOR sum:
+>$$
+>\begin{gather}
+>x + y = (1 + 1,\, 0 + 1,\, 1 + 0,\, 0 + 0) = (0, 1, 1, 0) \in \mathbb{F}_2^4 \tag{26}
+>\end{gather}
+>$$
+>The resulting word of step 26 remains an even-parity codeword ($0 + 1 + 1 + 0 = 0$), and coordinatewise addition in $\mathbb{F}_2^4$ satisfies commutativity and associativity just as in $\mathbb{R}^4$ and $\mathbb{C}^4$.
+>
+>**Step 2: Scalar Multiplication and Self-Inversion:**
+>Because $\mathbb{F}_2$ contains only two scalars, scalar multiplication on $x \in \mathbb{F}_2^4$ takes only two values:
+>$$
+>\begin{gather}
+>0x = (0, 0, 0, 0) = 0_{\mathbb{F}_2^4}, \quad 1x = (1, 0, 1, 0) = x \tag{27}
+>\end{gather}
+>$$
+>However, a sharp structural departure from $\mathbb{R}^4$ and $\mathbb{C}^4$ arises because $1 + 1 = 0$ in $\mathbb{F}_2$. By scalar distributivity:
+>$$
+>\begin{gather}
+>x + x = 1x + 1x = (1 + 1)x = 0x = (0, 0, 0, 0) = 0_{\mathbb{F}_2^4} \tag{28}
+>\end{gather}
+>$$
+>The equation of step 28 shows that every codeword $x \in \mathbb{F}_2^4$ is its own additive inverse ($-x = x$). While this self-inversion enables simple XOR cancellation of channel errors during decoding, the collapse $1 + 1 = 0$ prevents division by $2$—demonstrating concretely why midpoints such as $\frac{1}{2}(x + y)$ exist in $\mathbb{R}^n$ and $\mathbb{C}^n$ yet are undefined in $\mathbb{F}_2^n$.
 
-**Step 1: Superposition via Coordinatewise Addition:**
-By Kirchhoff's Current Law, the net branch currents are obtained by coordinatewise addition in $\mathbb{C}^3$:
-$$
-\begin{align}
-I_{\text{net}} &= I^{(1)} + I^{(2)} \\[2mm]
-&= \big((3 + 1) + (4 - 2)i,\; (-2 + 4) + (5 + 1)i,\; (1 - 3) + (-3 + 7)i\big) \\[2mm]
-&= (4 + 2i,\, 2 + 6i,\, -2 + 4i) \in \mathbb{C}^3 \tag{2}
-\end{align}
-$$
-
-**Step 2: Return Current via Additive Inverse:**
-To balance the junction so that total injected and outgoing phasors sum to zero ($I_{\text{net}} + I_{\text{ret}} = 0 \in \mathbb{C}^3$), the return bus must carry the additive inverse of step 2:
-$$
-\begin{gather}
-I_{\text{ret}} = -I_{\text{net}} = (-4 - 2i,\, -2 - 6i,\, 2 - 4i) \in \mathbb{C}^3 \tag{3}
-\end{gather}
-$$
-
-**Step 3: Uniform Phase and Amplitude Scaling:**
-Passing the network through a balanced three-phase coupling stage that applies a uniform complex scaling factor $\lambda = 2 + 3i \in \mathbb{C}$ to every branch and applying scalar multiplication directly to step 2 yields:
-$$
-\begin{align}
-\lambda I_{\text{net}} &= (2 + 3i)(4 + 2i,\, 2 + 6i,\, -2 + 4i) \\[2mm]
-&= \big((2 + 3i)(4 + 2i),\; (2 + 3i)(2 + 6i),\; (2 + 3i)(-2 + 4i)\big) \\[2mm]
-&= \big((8 - 6) + (4 + 12)i,\; (4 - 18) + (12 + 6)i,\; (-4 - 12) + (8 - 6)i\big) \\[2mm]
-&= (2 + 16i,\, -14 + 18i,\, -16 + 2i) \in \mathbb{C}^3 \tag{4}
-\end{align}
-$$
-
-**Step 4: Verification of Vector Distributivity:**
-Scaling each generator separately prior to superposition yields:
-$$
-\begin{align}
-\lambda I^{(1)} &= \big((2 + 3i)(3 + 4i),\; (2 + 3i)(-2 + 5i),\; (2 + 3i)(1 - 3i)\big) = (-6 + 17i,\, -19 + 4i,\, 11 - 3i) \\[2mm]
-\lambda I^{(2)} &= \big((2 + 3i)(1 - 2i),\; (2 + 3i)(4 + i),\; (2 + 3i)(-3 + 7i)\big) = (8 - i,\, 5 + 14i,\, -27 + 5i) \tag{5}
-\end{align}
-$$
-Adding the scaled tuples of step 5 coordinatewise gives:
-$$
-\begin{gather}
-\lambda I^{(1)} + \lambda I^{(2)} = (2 + 16i,\, -14 + 18i,\, -16 + 2i) \tag{6}
-\end{gather}
-$$
-Matching step 4 and step 6 confirms vector distributivity $\lambda(I^{(1)} + I^{(2)}) = \lambda I^{(1)} + \lambda I^{(2)}$ directly in $\mathbb{C}^3$.
-
-### Classical Mechanics: Coupled Multi-Particle Virtual Displacements
-
-##### Premise
-In Lagrangian mechanics, the instantaneous configuration change of two coupled particles moving in three-dimensional Euclidean space is recorded as a single $6$-tuple of virtual displacements (in millimeters):
-$$
-\begin{gather}
-\delta r = (\delta x_1, \delta y_1, \delta z_1, \delta x_2, \delta y_2, \delta z_2) \in \mathbb{R}^6 \tag{7}
-\end{gather}
-$$
-Consider three elementary virtual displacements: a common rigid translation $u$, an antisymmetric internal stretch $v$, and an asymmetric external perturbation $w$:
-$$
-\begin{align}
-u &= (1.5, -0.5, 2.0, 1.5, -0.5, 2.0) \\[2mm]
-v &= (-0.5, 1.2, 0.4, 0.5, -1.2, -0.4) \\[2mm]
-w &= (0.0, 0.3, -1.4, 1.0, 0.7, 0.6) \tag{8}
-\end{align}
-$$
-Let dimensionless scaling weights be $a = 2.0 \in \mathbb{R}$ and $b = -0.5 \in \mathbb{R}$.
-
-##### Problem Statement
-1. Verify associativity of addition $(u + v) + w = u + (v + w)$ in $\mathbb{R}^6$ to confirm that cumulative virtual displacement is independent of how sequential perturbations are parenthesized.
-2. Verify scalar distributivity $(a + b)u = au + bu$ and vector distributivity $a(u + v) = au + av$ using the displacements and scaling weights in step 8.
-3. Determine the restoring displacement required to return the two-particle system from the net perturbation $(u + v) + w$ back to its undisplaced equilibrium state $0 = (0, 0, 0, 0, 0, 0) \in \mathbb{R}^6$.
-
-##### Solution
-
-**Step 1: Verification of Associativity of Addition:**
-Grouping the internal stretch with the translation first gives:
-$$
-\begin{align}
-u + v &= (1.0, 0.7, 2.4, 2.0, -1.7, 1.6) \\[2mm]
-(u + v) + w &= (1.0, 1.0, 1.0, 3.0, -1.0, 2.2) \tag{9}
-\end{align}
-$$
-Grouping the internal stretch with the external perturbation first gives:
-$$
-\begin{align}
-v + w &= (-0.5, 1.5, -1.0, 1.5, -0.5, 0.2) \\[2mm]
-u + (v + w) &= (1.0, 1.0, 1.0, 3.0, -1.0, 2.2) \tag{10}
-\end{align}
-$$
-Identical outputs in step 9 and step 10 verify associativity, ensuring that cumulative virtual displacement is independent of how sequential perturbations are parenthesized.
-
-**Step 2: Verification of Scalar and Vector Distributivity:**
-Evaluating the combined weight $(a + b)u$ directly and comparing with $au + bu$ yields:
-$$
-\begin{align}
-(a + b)u &= 1.5(1.5, -0.5, 2.0, 1.5, -0.5, 2.0) = (2.25, -0.75, 3.0, 2.25, -0.75, 3.0) \\[2mm]
-au + bu &= (3.0, -1.0, 4.0, 3.0, -1.0, 4.0) + (-0.75, 0.25, -1.0, -0.75, 0.25, -1.0) \\[2mm]
-&= (2.25, -0.75, 3.0, 2.25, -0.75, 3.0) \tag{11}
-\end{align}
-$$
-Similarly, evaluating $a(u + v)$ and comparing with $au + av$ confirms vector distributivity:
-$$
-\begin{align}
-a(u + v) &= 2.0(1.0, 0.7, 2.4, 2.0, -1.7, 1.6) = (2.0, 1.4, 4.8, 4.0, -3.4, 3.2) \\[2mm]
-au + av &= (3.0, -1.0, 4.0, 3.0, -1.0, 4.0) + (-1.0, 2.4, 0.8, 1.0, -2.4, -0.8) \\[2mm]
-&= (2.0, 1.4, 4.8, 4.0, -3.4, 3.2) \tag{12}
-\end{align}
-$$
-
-**Step 3: Restoring Equilibrium via Additive Inverse:**
-To return the two-particle system from the net perturbation of step 9 back to its undisplaced equilibrium state $0 = (0, 0, 0, 0, 0, 0) \in \mathbb{R}^6$, a restoring displacement equal to the additive inverse is applied:
-$$
-\begin{gather}
--((u + v) + w) = (-1.0, -1.0, -1.0, -3.0, 1.0, -2.2) \in \mathbb{R}^6 \tag{13}
-\end{gather}
-$$
-
-### Analytical Chemistry: Stoichiometric Reaction-Extent Tuples
-
-##### Premise
-Consider the complete combustion of methane in a closed analytical calorimeter:
-$$
-\begin{gather}
-\text{CH}_4 + 2\,\text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O} \tag{14}
-\end{gather}
-$$
-Fixing the ordered chemical species tuple as $(\text{CH}_4, \text{O}_2, \text{CO}_2, \text{H}_2\text{O})$ assigns each reaction state to a coordinate vector in $\mathbb{R}^4$ measured in moles. Consumed reactants receive negative stoichiometric numbers and formed products receive positive stoichiometric numbers, producing the stoichiometric tuple:
-$$
-\begin{gather}
-\nu = (-1, -2, 1, 2) \in \mathbb{R}^4 \tag{15}
-\end{gather}
-$$
-Order sensitivity is physically essential: permuting the first two coordinates to $(-2, -1, 1, 2)$ would represent the erroneous stoichiometry $2\,\text{CH}_4 + \text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}$.
-
-Suppose the calorimeter initially holds $n_0 = (5.0, 12.0, 0.5, 1.0) \in \mathbb{R}^4$ moles, and the reaction proceeds in two consecutive stages with reaction extents $\xi_1 = 2.5\text{ mol}$ and $\xi_2 = 1.5\text{ mol}$.
-
-##### Problem Statement
-1. Compute the molar change vectors $\Delta n_1 = \xi_1 \nu$ and $\Delta n_2 = \xi_2 \nu$ via scalar multiplication in $\mathbb{R}^4$, and successively update the initial molar inventory $n_0$ to obtain $n_1$ and $n_2$.
-2. Compute the total extent $\xi_{\text{total}} = \xi_1 + \xi_2$ first and evaluate $n_0 + (\xi_1 + \xi_2)\nu$ to verify scalar distributivity and associativity against the stagewise result.
-3. Determine the molar change vector $-\Delta n_{\text{total}}$ for a hypothetical reversible synthesis step operating at extent $-\xi_{\text{total}} = -4.0\text{ mol}$, and verify that it restores the initial molar inventory $n_0$.
-
-##### Solution
-
-**Step 1: Stagewise Molar Updates via Scalar Multiplication and Addition:**
-By definition of scalar multiplication in $\mathbb{R}^4$, the molar change vectors for the two stages are:
-$$
-\begin{align}
-\Delta n_1 &= \xi_1 \nu = 2.5(-1, -2, 1, 2) = (-2.5, -5.0, 2.5, 5.0) \in \mathbb{R}^4 \\[2mm]
-\Delta n_2 &= \xi_2 \nu = 1.5(-1, -2, 1, 2) = (-1.5, -3.0, 1.5, 3.0) \in \mathbb{R}^4 \tag{16}
-\end{align}
-$$
-Updating the initial molar inventory successively yields:
-$$
-\begin{align}
-n_1 &= n_0 + \Delta n_1 = (2.5, 7.0, 3.0, 6.0) \\[2mm]
-n_2 &= n_1 + \Delta n_2 = (1.0, 4.0, 4.5, 9.0) \in \mathbb{R}^4 \tag{17}
-\end{align}
-$$
-
-**Step 2: Scalar Distributivity across Total Extent:**
-Computing the total extent $\xi_{\text{total}} = \xi_1 + \xi_2 = 4.0\text{ mol}$ first and scaling $\nu$ once produces:
-$$
-\begin{gather}
-n_0 + (\xi_1 + \xi_2)\nu = (5.0, 12.0, 0.5, 1.0) + (-4.0, -8.0, 4.0, 8.0) = (1.0, 4.0, 4.5, 9.0) \tag{18}
-\end{gather}
-$$
-By associativity and scalar distributivity, step 17 and step 18 coincide identically.
-
-**Step 3: Thermodynamic Reversal via Additive Inverse:**
-In a hypothetical reversible synthesis step operating at extent $-\xi_{\text{total}} = -4.0\text{ mol}$, the molar change vector is the additive inverse:
-$$
-\begin{gather}
--\Delta n_{\text{total}} = (-4.0)\nu = (4.0, 8.0, -4.0, -8.0) \in \mathbb{R}^4 \tag{19}
-\end{gather}
-$$
-Adding step 19 to the forward change $\Delta n_{\text{total}} = (-4.0, -8.0, 4.0, 8.0)$ yields $\Delta n_{\text{total}} + (-\Delta n_{\text{total}}) = (0, 0, 0, 0) = 0 \in \mathbb{R}^4$, restoring the exact initial molar inventory $n_0$.
-
-### Molecular Biology: Multi-Locus Differential Gene Expression
-
-##### Premise
-In transcriptomic profiling, differential expression across an ordered panel of five genetic loci—$(\textit{TP53}, \textit{BRCA1}, \textit{MYC}, \textit{EGFR}, \textit{GAPDH})$—is quantified by $\log_2$-fold changes in mRNA abundance relative to a baseline control, forming a coordinate tuple in $\mathbb{R}^5$.
-
-Consider two distinct cellular signaling perturbations:
-$$
-\begin{align}
-u &= (2.4, 1.8, -1.2, -1.2, 0.0) \in \mathbb{R}^5 \quad \text{(DNA-damage stimulus)} \\[2mm]
-v &= (-1.2, 0.0, 2.4, 1.8, -1.2) \in \mathbb{R}^5 \quad \text{(hypoxia-mimetic stimulus)} \tag{20}
-\end{align}
-$$
-
-##### Problem Statement
-1. Contrast the ordered $5$-tuple representation of $u$ and $v$ in step 20 against unordered set notation to demonstrate how sets lose both multiplicity and locus attribution.
-2. Compute the superposed expression profile $u + v$ under a combined log-additive regulatory regime, and evaluate the scaled profile at a half-saturation dosage $\lambda = 0.5 \in \mathbb{R}$ while verifying vector distributivity $0.5(u + v) = 0.5 u + 0.5 v$.
-3. Determine the additive inverse profile required for a targeted compensatory knockdown to return all five loci from the half-saturation perturbation back to the baseline zero state $0 = (0, 0, 0, 0, 0) \in \mathbb{R}^5$.
-
-##### Solution
-
-**Step 1: Lists versus Sets in Locus Attribution:**
-Suppose an analyst erroneously stored the measurements as unordered sets rather than $5$-tuples. Both lists of step 20 collapse to the identical four-element set:
-$$
-\begin{gather}
-\{2.4, 1.8, -1.2, -1.2, 0.0\} = \{-1.2, 0.0, 1.8, 2.4\} = \{-1.2, 0.0, 2.4, 1.8, -1.2\} \tag{21}
-\end{gather}
-$$
-Set representation in step 21 destroys both multiplicity (erasing that both $\textit{MYC}$ and $\textit{EGFR}$ experience identical $-1.2$ repression under $u$) and locus ordering (conflating upregulation of $\textit{TP53}$ under $u$ with upregulation of $\textit{MYC}$ under $v$). As elements of $\mathbb{R}^5$, $u \neq v$ because their coordinates differ at every index $k \in \{1, \dots, 5\}$.
-
-**Step 2: Additive Superposition and Dose Scaling:**
-Under a combined log-additive regulatory regime, applying both stimuli simultaneously yields the superposed expression profile:
-$$
-\begin{gather}
-u + v = (1.2, 1.8, 1.2, 0.6, -1.2) \in \mathbb{R}^5 \tag{22}
-\end{gather}
-$$
-Administering a half-saturation dosage ($\lambda = 0.5 \in \mathbb{R}$) scales every coordinate uniformly by $0.5$:
-$$
-\begin{gather}
-0.5(u + v) = (0.6, 0.9, 0.6, 0.3, -0.6) = 0.5 u + 0.5 v \in \mathbb{R}^5 \tag{23}
-\end{gather}
-$$
-
-**Step 3: Compensatory Knockdown to Baseline Homeostasis:**
-To neutralize the half-saturation perturbation of step 23 and return all five loci to the baseline zero state $0 = (0, 0, 0, 0, 0) \in \mathbb{R}^5$, a targeted counter-perturbation must induce the additive inverse profile:
-$$
-\begin{gather}
--0.5(u + v) = (-0.6, -0.9, -0.6, -0.3, 0.6) \in \mathbb{R}^5 \tag{24}
-\end{gather}
-$$
-
-### Digital Communications Engineering: Binary Parity-Check Codewords over the Finite Field $\mathbb{F}_2$
-
-##### Premise
-In digital communications engineering, forward error-correcting codes operate not over $\mathbb{R}$ or $\mathbb{C}$, but over the two-element field $\mathbb{F}_2 = \{0, 1\}$, where multiplication is standard ($0 \cdot 0 = 0 \cdot 1 = 1 \cdot 0 = 0$, $1 \cdot 1 = 1$) and addition follows modulo-$2$ XOR logic ($0 + 0 = 0$, $0 + 1 = 1 + 0 = 1$, $1 + 1 = 0$).
-
-Consider $4$-bit codewords $(b_1, b_2, b_3, b_4) \in \mathbb{F}_2^4$ carrying three payload bits $(b_1, b_2, b_3)$ followed by an even-parity check bit $b_4$ chosen so that $b_1 + b_2 + b_3 + b_4 = 0$ in $\mathbb{F}_2$. Take two valid codewords:
-$$
-\begin{gather}
-x = (1, 0, 1, 0) \in \mathbb{F}_2^4, \quad y = (1, 1, 0, 0) \in \mathbb{F}_2^4 \tag{25}
-\end{gather}
-$$
-Both satisfy the even-parity condition in $\mathbb{F}_2$: $1 + 0 + 1 + 0 = 0$ and $1 + 1 + 0 + 0 = 0$.
-
-##### Problem Statement
-1. Compute the bitwise XOR sum $x + y$ in $\mathbb{F}_2^4$ via coordinatewise addition and verify that the resulting word remains an even-parity codeword.
-2. Evaluate all scalar multiplications on $x \in \mathbb{F}_2^4$ over $\mathbb{F}_2$, compute $x + x$ via scalar distributivity, and demonstrate why every codeword is its own additive inverse while midpoints such as $\frac{1}{2}(x + y)$ are undefined in $\mathbb{F}_2^n$.
-
-##### Solution
-
-**Step 1: Bitwise XOR Superposition:**
-Defining addition coordinatewise over $\mathbb{F}_2$ produces the bitwise XOR sum:
-$$
-\begin{gather}
-x + y = (1 + 1,\, 0 + 1,\, 1 + 0,\, 0 + 0) = (0, 1, 1, 0) \in \mathbb{F}_2^4 \tag{26}
-\end{gather}
-$$
-The resulting word of step 26 remains an even-parity codeword ($0 + 1 + 1 + 0 = 0$), and coordinatewise addition in $\mathbb{F}_2^4$ satisfies commutativity and associativity just as in $\mathbb{R}^4$ and $\mathbb{C}^4$.
-
-**Step 2: Scalar Multiplication and Self-Inversion:**
-Because $\mathbb{F}_2$ contains only two scalars, scalar multiplication on $x \in \mathbb{F}_2^4$ takes only two values:
-$$
-\begin{gather}
-0x = (0, 0, 0, 0) = 0_{\mathbb{F}_2^4}, \quad 1x = (1, 0, 1, 0) = x \tag{27}
-\end{gather}
-$$
-However, a sharp structural departure from $\mathbb{R}^4$ and $\mathbb{C}^4$ arises because $1 + 1 = 0$ in $\mathbb{F}_2$. By scalar distributivity:
-$$
-\begin{gather}
-x + x = 1x + 1x = (1 + 1)x = 0x = (0, 0, 0, 0) = 0_{\mathbb{F}_2^4} \tag{28}
-\end{gather}
-$$
-The equation of step 28 shows that every codeword $x \in \mathbb{F}_2^4$ is its own additive inverse ($-x = x$). While this self-inversion enables simple XOR cancellation of channel errors during decoding, the collapse $1 + 1 = 0$ prevents division by $2$—demonstrating concretely why midpoints such as $\frac{1}{2}(x + y)$ exist in $\mathbb{R}^n$ and $\mathbb{C}^n$ yet are undefined in $\mathbb{F}_2^n$.

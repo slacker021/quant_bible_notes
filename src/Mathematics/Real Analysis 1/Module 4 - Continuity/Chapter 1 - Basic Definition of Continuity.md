@@ -412,99 +412,99 @@ Because distinct sequences converging to the same input point yield image sequen
 ---
 # Applications of Continuity at Point
 
-### Quantitative Finance: Asset Continuum vs. Order Book Microstructure and Binary Payoffs
-In continuous-time financial models, asset valuations $S$ are idealized as spanning the positive continuum $\mathbb{R}_{>0}$. However, exchange matching engines operate on a discrete tick grid $E = \tau \mathbb{Z} = \{0, \tau, 2\tau, \dots\}$, where $\tau > 0$ is the minimum tick size (e.g., $\tau = \$0.01$). 
-
-Consider the order-book execution map $P: \mathbb{R}_{>0} \to E$ that maps an unconstrained valuation $S$ to the prevailing limit order quote via floor quantization:
-$$P(S) = \tau \left\lfloor \frac{S}{\tau} \right\rfloor \tag{16}$$
-
-At any tick boundary $S_k = k\tau$ for $k \in \mathbb{N}$, evaluating the directional limits yields:
-$$\lim_{S \to S_k^-} P(S) = \tau (k - 1) = S_k - \tau, \qquad \lim_{S \to S_k^+} P(S) = \tau k = S_k \tag{17}$$
-
-Because $P(S_k) = S_k$, the pricing map is right-continuous, but undergoes a jump discontinuity of the first kind with jump amplitude $\Delta P(S_k) = \tau$.
-
-Concurrently, consider the terminal payoff $V: \mathbb{R}_{\ge 0} \to \mathbb{R}$ of a binary cash-or-nothing digital call option with strike price $K > 0$ and payout $B > 0$:
-$$V(S) = B \cdot \mathbf{1}_{[K, \infty)}(S) = \begin{cases} B, & S \ge K \\ 0, & 0 \le S < K \end{cases} \tag{18}$$
-
-Evaluating the directional limits at the strike price $K$:
-$$\lim_{S \to K^-} V(S) = 0, \qquad \lim_{S \to K^+} V(S) = B \tag{19}$$
-
-Because $V(K) = B = \lim_{S \to K^+} V(S)$, the contract payoff is right-continuous (càdlàg), but possesses a jump discontinuity of the first kind with amplitude $\Delta V(K) = B - 0 = B \ne 0$.
+>[!example]- Example: Asset Continuum vs. Order Book Microstructure and Binary Payoffs (Quantitative Finance)
+>In continuous-time financial models, asset valuations $S$ are idealized as spanning the positive continuum $\mathbb{R}_{>0}$. However, exchange matching engines operate on a discrete tick grid $E = \tau \mathbb{Z} = \{0, \tau, 2\tau, \dots\}$, where $\tau > 0$ is the minimum tick size (e.g., $\tau = \$0.01$). 
+>
+>Consider the order-book execution map $P: \mathbb{R}_{>0} \to E$ that maps an unconstrained valuation $S$ to the prevailing limit order quote via floor quantization:
+>$$P(S) = \tau \left\lfloor \frac{S}{\tau} \right\rfloor \tag{16}$$
+>
+>At any tick boundary $S_k = k\tau$ for $k \in \mathbb{N}$, evaluating the directional limits yields:
+>$$\lim_{S \to S_k^-} P(S) = \tau (k - 1) = S_k - \tau, \qquad \lim_{S \to S_k^+} P(S) = \tau k = S_k \tag{17}$$
+>
+>Because $P(S_k) = S_k$, the pricing map is right-continuous, but undergoes a jump discontinuity of the first kind with jump amplitude $\Delta P(S_k) = \tau$.
+>
+>Concurrently, consider the terminal payoff $V: \mathbb{R}_{\ge 0} \to \mathbb{R}$ of a binary cash-or-nothing digital call option with strike price $K > 0$ and payout $B > 0$:
+>$$V(S) = B \cdot \mathbf{1}_{[K, \infty)}(S) = \begin{cases} B, & S \ge K \\ 0, & 0 \le S < K \end{cases} \tag{18}$$
+>
+>Evaluating the directional limits at the strike price $K$:
+>$$\lim_{S \to K^-} V(S) = 0, \qquad \lim_{S \to K^+} V(S) = B \tag{19}$$
+>
+>Because $V(K) = B = \lim_{S \to K^+} V(S)$, the contract payoff is right-continuous (càdlàg), but possesses a jump discontinuity of the first kind with amplitude $\Delta V(K) = B - 0 = B \ne 0$.
 
 >[!question]+ Application: Derivative Discontinuities and Hedging Singularities
 >In derivative risk management, hedging portfolios rely on matching the sensitivity of the contract value to shifts in the underlying price $S$. For a continuous payoff (such as a standard European call $(S - K)^+$), the payoff is continuous everywhere. 
 >
 >For the binary digital call $V(S)$, the step dislocation of magnitude $B$ at $S = K$ creates an intractable structural challenge: approaching the strike price $K$ near expiration, maintaining a delta-neutral hedge requires an unbounded position in the underlying asset, exposing market makers to severe execution slippage. Payoff discontinuities directly generate computational and liquidity singularities.
 
-### Mechanical Engineering: Coulomb Friction and the Velocity Dislocation
-In mechanical and civil systems (such as automotive brake calipers, seismic fault lines, or machine ways), dry friction between two solid surfaces in relative motion is modeled by the *Charles-Augustin de Coulomb* and *Guillaume Amontons* constitutive relation. The resistive friction force $F_f$ is parameterized as a function of relative sliding velocity $v \in \mathbb{R}$:
-$$F_f(v) := -\mu_k F_N \operatorname{sgn}(v) = \begin{cases} -\mu_k F_N, & v > 0 \\ 0, & v = 0 \\ +\mu_k F_N, & v < 0 \end{cases} \tag{20}$$
+>[!example]- Example: Coulomb Friction and the Velocity Dislocation (Mechanical Engineering)
+>In mechanical and civil systems (such as automotive brake calipers, seismic fault lines, or machine ways), dry friction between two solid surfaces in relative motion is modeled by the *Charles-Augustin de Coulomb* and *Guillaume Amontons* constitutive relation. The resistive friction force $F_f$ is parameterized as a function of relative sliding velocity $v \in \mathbb{R}$:
+>$$F_f(v) := -\mu_k F_N \operatorname{sgn}(v) = \begin{cases} -\mu_k F_N, & v > 0 \\ 0, & v = 0 \\ +\mu_k F_N, & v < 0 \end{cases} \tag{20}$$
+>
+>where $\mu_k > 0$ is the kinetic friction coefficient, $F_N > 0$ is the normal load force, and $\operatorname{sgn}(v)$ is the signum function.
+>
+>Analyzing continuity across the velocity domain:
+>* For any $v_0 \ne 0$, choosing $\delta = |v_0| > 0$ keeps the sign of $v$ constant on $U_\delta(v_0)$, making $F_f(v)$ locally constant and hence continuous: $\lim_{v \to v_0} F_f(v) = F_f(v_0)$.
+>* At $v = 0$ (the transition between static adhesion and kinetic sliding), evaluating the one-sided limits yields:
+>$$\lim_{v \to 0^+} F_f(v) = -\mu_k F_N, \qquad \lim_{v \to 0^-} F_f(v) = +\mu_k F_N \tag{21}$$
+>
+>The directional limits are finite real numbers but fail to agree. The force mapping exhibits a jump discontinuity of the first kind at $v = 0$ with jump amplitude:
+>$$\Delta F_f(0) = \lim_{v \to 0^+} F_f(v) - \lim_{v \to 0^-} F_f(v) = -2\mu_k F_N \ne 0 \tag{22}$$
+>
+>This finite dislocation explains the mechanical instability known as "stick-slip" chatter (such as the squeal of railway wheels or brake chatter), which arises directly from the jump discontinuity of $F_f(v)$ at the zero-velocity boundary.
 
-where $\mu_k > 0$ is the kinetic friction coefficient, $F_N > 0$ is the normal load force, and $\operatorname{sgn}(v)$ is the signum function.
+>[!example]- Example: Projectile Motion and Geometric Obstacle Truncation (Physics)
+>Consider a projectile launched in a uniform gravitational field from an origin $(0, 0)$ with fixed initial speed $v_0$ and launch angle $\theta \in (0, \pi/2)$. Kinematic trajectory equations define the elevation $y$ as a function of horizontal distance $x$:
+>$$y(x; \theta) = x \tan\theta - \frac{g x^2}{2 v_0^2 \cos^2\theta} \tag{23}$$
+>
+>An impenetrable vertical wall of fixed height $H > 0$ is situated at a horizontal distance $x = d > 0$.
+>
+>If the projectile clears the wall ($y(d; \theta) \ge H$), its total horizontal flight distance is the unobstructed parabolic ground range:
+>$$R(\theta) = \frac{v_0^2 \sin(2\theta)}{g} \tag{24}$$
+>
+>where $R(\theta) > d$. If the projectile's altitude at $x = d$ satisfies $y(d; \theta) < H$, the trajectory impacts the barrier, and horizontal displacement terminates abruptly at $L(\theta) = d$.
+>
+>The total horizontal travel distance $L: (0, \pi/2) \to \mathbb{R}$ is defined piecewise:
+>$$L(\theta) = \begin{cases} d, & \text{if } y(d; \theta) < H \\ \frac{v_0^2 \sin(2\theta)}{g}, & \text{if } y(d; \theta) \ge H \end{cases} \tag{25}$$
+>
+>Because $y(d; \theta)$ is a continuous function of $\theta$, there exists a critical launch angle $\theta^* \in (0, \pi/2)$ such that $y(d; \theta^*) = H$. Evaluating the directional limits of horizontal range as $\theta \to \theta^*$:
+>$$\lim_{\theta \to \theta^{*-}} L(\theta) = d, \qquad \lim_{\theta \to \theta^{*+}} L(\theta) = \frac{v_0^2 \sin(2\theta^*)}{g} > d \tag{26}$$
+>
+>Because the left-hand limit is $d$ while the right-hand limit equals the unobstructed range $R(\theta^*) > d$, the mapping $L(\theta)$ undergoes a jump discontinuity of the first kind at $\theta = \theta^*$. A continuous parameter variation ($\theta$) produces a discontinuous state transition due to spatial boundary constraints.
 
-Analyzing continuity across the velocity domain:
-* For any $v_0 \ne 0$, choosing $\delta = |v_0| > 0$ keeps the sign of $v$ constant on $U_\delta(v_0)$, making $F_f(v)$ locally constant and hence continuous: $\lim_{v \to v_0} F_f(v) = F_f(v_0)$.
-* At $v = 0$ (the transition between static adhesion and kinetic sliding), evaluating the one-sided limits yields:
-$$\lim_{v \to 0^+} F_f(v) = -\mu_k F_N, \qquad \lim_{v \to 0^-} F_f(v) = +\mu_k F_N \tag{21}$$
+>[!example]- Example: The All-or-None Action Potential Threshold (Neurobiology)
+>In cellular electrophysiology, the generation of nerve impulses in an axon obeys the classical *all-or-none law*. Let $S \in [0, S_{\max}]$ represent the magnitude of an injected depolarizing current stimulus. Let $V_{\text{peak}}: [0, S_{\max}] \to \mathbb{R}$ denote the peak membrane potential reached by the neuron.
+>
+>Below a critical voltage threshold $S_{\text{th}} > 0$, the cell membrane behaves as a passive RC circuit, generating a sub-threshold graded potential:
+>$$V_{\text{peak}}(S) = V_{\text{rest}} + \alpha S, \quad 0 \le S < S_{\text{th}} \tag{27}$$
+>
+>where $V_{\text{rest}} \approx -70\text{ mV}$ is the resting potential and $\alpha > 0$ is the passive membrane sensitivity. 
+>
+>When the stimulus reaches or exceeds the threshold $S_{\text{th}}$, voltage-gated sodium channels open in a regenerative cascade, producing an action potential of fixed amplitude $V_{\text{spike}} \approx +40\text{ mV}$, invariant to further stimulus increases:
+>$$V_{\text{peak}}(S) = \begin{cases} V_{\text{rest}} + \alpha S, & 0 \le S < S_{\text{th}} \\ V_{\text{spike}}, & S \ge S_{\text{th}} \end{cases} \tag{28}$$
+>
+>Evaluating the directional limits at the biological threshold $S = S_{\text{th}}$:
+>$$\lim_{S \to S_{\text{th}}^-} V_{\text{peak}}(S) = V_{\text{rest}} + \alpha S_{\text{th}} \approx -55\text{ mV} \tag{29}$$
+>
+>$$\lim_{S \to S_{\text{th}}^+} V_{\text{peak}}(S) = V_{\text{spike}} \approx +40\text{ mV} \tag{30}$$
+>
+>Because $V_{\text{peak}}(S_{\text{th}}) = V_{\text{spike}} = \lim_{S \to S_{\text{th}}^+} V_{\text{peak}}(S)$, the biological response is strictly right-continuous, but exhibits a jump discontinuity of the first kind with jump amplitude:
+>
+>$$\Delta V_{\text{peak}}(S_{\text{th}}) = +40\text{ mV} - (-55\text{ mV}) = +95\text{ mV} \ne 0 \tag{31}$$
+>
+>This functional discontinuity acts as a vital biological filter: the metric jump ensures that continuous microscopic biochemical noise is extinguished, while true physiological signals trigger reliable digital spikes.
 
-The directional limits are finite real numbers but fail to agree. The force mapping exhibits a jump discontinuity of the first kind at $v = 0$ with jump amplitude:
-$$\Delta F_f(0) = \lim_{v \to 0^+} F_f(v) - \lim_{v \to 0^-} F_f(v) = -2\mu_k F_N \ne 0 \tag{22}$$
-
-This finite dislocation explains the mechanical instability known as "stick-slip" chatter (such as the squeal of railway wheels or brake chatter), which arises directly from the jump discontinuity of $F_f(v)$ at the zero-velocity boundary.
-
-### Physics: Projectile Motion and Geometric Obstacle Truncation
-Consider a projectile launched in a uniform gravitational field from an origin $(0, 0)$ with fixed initial speed $v_0$ and launch angle $\theta \in (0, \pi/2)$. Kinematic trajectory equations define the elevation $y$ as a function of horizontal distance $x$:
-$$y(x; \theta) = x \tan\theta - \frac{g x^2}{2 v_0^2 \cos^2\theta} \tag{23}$$
-
-An impenetrable vertical wall of fixed height $H > 0$ is situated at a horizontal distance $x = d > 0$.
-
-If the projectile clears the wall ($y(d; \theta) \ge H$), its total horizontal flight distance is the unobstructed parabolic ground range:
-$$R(\theta) = \frac{v_0^2 \sin(2\theta)}{g} \tag{24}$$
-
-where $R(\theta) > d$. If the projectile's altitude at $x = d$ satisfies $y(d; \theta) < H$, the trajectory impacts the barrier, and horizontal displacement terminates abruptly at $L(\theta) = d$.
-
-The total horizontal travel distance $L: (0, \pi/2) \to \mathbb{R}$ is defined piecewise:
-$$L(\theta) = \begin{cases} d, & \text{if } y(d; \theta) < H \\ \frac{v_0^2 \sin(2\theta)}{g}, & \text{if } y(d; \theta) \ge H \end{cases} \tag{25}$$
-
-Because $y(d; \theta)$ is a continuous function of $\theta$, there exists a critical launch angle $\theta^* \in (0, \pi/2)$ such that $y(d; \theta^*) = H$. Evaluating the directional limits of horizontal range as $\theta \to \theta^*$:
-$$\lim_{\theta \to \theta^{*-}} L(\theta) = d, \qquad \lim_{\theta \to \theta^{*+}} L(\theta) = \frac{v_0^2 \sin(2\theta^*)}{g} > d \tag{26}$$
-
-Because the left-hand limit is $d$ while the right-hand limit equals the unobstructed range $R(\theta^*) > d$, the mapping $L(\theta)$ undergoes a jump discontinuity of the first kind at $\theta = \theta^*$. A continuous parameter variation ($\theta$) produces a discontinuous state transition due to spatial boundary constraints.
-
-### Neurobiology: The All-or-None Action Potential Threshold
-In cellular electrophysiology, the generation of nerve impulses in an axon obeys the classical *all-or-none law*. Let $S \in [0, S_{\max}]$ represent the magnitude of an injected depolarizing current stimulus. Let $V_{\text{peak}}: [0, S_{\max}] \to \mathbb{R}$ denote the peak membrane potential reached by the neuron.
-
-Below a critical voltage threshold $S_{\text{th}} > 0$, the cell membrane behaves as a passive RC circuit, generating a sub-threshold graded potential:
-$$V_{\text{peak}}(S) = V_{\text{rest}} + \alpha S, \quad 0 \le S < S_{\text{th}} \tag{27}$$
-
-where $V_{\text{rest}} \approx -70\text{ mV}$ is the resting potential and $\alpha > 0$ is the passive membrane sensitivity. 
-
-When the stimulus reaches or exceeds the threshold $S_{\text{th}}$, voltage-gated sodium channels open in a regenerative cascade, producing an action potential of fixed amplitude $V_{\text{spike}} \approx +40\text{ mV}$, invariant to further stimulus increases:
-$$V_{\text{peak}}(S) = \begin{cases} V_{\text{rest}} + \alpha S, & 0 \le S < S_{\text{th}} \\ V_{\text{spike}}, & S \ge S_{\text{th}} \end{cases} \tag{28}$$
-
-Evaluating the directional limits at the biological threshold $S = S_{\text{th}}$:
-$$\lim_{S \to S_{\text{th}}^-} V_{\text{peak}}(S) = V_{\text{rest}} + \alpha S_{\text{th}} \approx -55\text{ mV} \tag{29}$$
-
-$$\lim_{S \to S_{\text{th}}^+} V_{\text{peak}}(S) = V_{\text{spike}} \approx +40\text{ mV} \tag{30}$$
-
-Because $V_{\text{peak}}(S_{\text{th}}) = V_{\text{spike}} = \lim_{S \to S_{\text{th}}^+} V_{\text{peak}}(S)$, the biological response is strictly right-continuous, but exhibits a jump discontinuity of the first kind with jump amplitude:
-
-$$\Delta V_{\text{peak}}(S_{\text{th}}) = +40\text{ mV} - (-55\text{ mV}) = +95\text{ mV} \ne 0 \tag{31}$$
-
-This functional discontinuity acts as a vital biological filter: the metric jump ensures that continuous microscopic biochemical noise is extinguished, while true physiological signals trigger reliable digital spikes.
-
-### Chemical Thermodynamics: Phase Transitions and Density Discontinuities
-In physical chemistry, the macroscopic state of pure water ($\text{H}_2\text{O}$) at standard atmospheric pressure ($P = 1\text{ atm}$) is parameterized by its thermodynamic temperature $T \in \mathbb{R}_{>0}$. Consider the mass density function $\rho: (T_{\min}, T_{\max}) \to \mathbb{R}_{>0}$ across the normal melting point $T_m = 273.15\text{ K}$ ($0^\circ\text{C}$).
-* For $T < T_m$, the substance exists in the solid phase (ice $I_h$), forming an open hexagonal crystal lattice:
-$$\lim_{T \to T_m^-} \rho(T) = \rho_{\text{ice}}(T_m) \approx 0.9167\text{ g/cm}^3 \tag{32}$$
-
-* For $T > T_m$, the crystal structure collapses into a fluid phase, enabling tighter molecular packing:
-$$\lim_{T \to T_m^+} \rho(T) = \rho_{\text{liquid}}(T_m) \approx 0.9998\text{ g/cm}^3 \tag{33}$$
-
-Defining the density at the coexistence equilibrium point $T_m$ as $\rho(T_m)$, the temperature-density state mapping is governed by:
-$$\rho(T) = \begin{cases} \rho_{\text{ice}}(T), & T < T_m \\ \rho(T_m), & T = T_m \\ \rho_{\text{liquid}}(T), & T > T_m \end{cases} \tag{34}$$
-
-In thermodynamic classification (*Paul Ehrenfest* taxonomy), a first-order phase transition is characterized by a finite step change in primary thermodynamic state variables:
-$$\Delta \rho(T_m) = \lim_{T \to T_m^+} \rho(T) - \lim_{T \to T_m^-} \rho(T) \approx 0.9998 - 0.9167 = 0.0831\text{ g/cm}^3 \ne 0 \tag{35}$$
-
-Because the directional limits exist finitely but do not coincide, the temperature-density mapping exhibits a jump discontinuity of the first kind at $T = T_m$. Phase transitions in matter are physical manifestations of functional jump discontinuities, formalized entirely through directional limits without requiring differential equations of state.
+>[!example]- Example: Phase Transitions and Density Discontinuities (Chemical Thermodynamics)
+>In physical chemistry, the macroscopic state of pure water ($\text{H}_2\text{O}$) at standard atmospheric pressure ($P = 1\text{ atm}$) is parameterized by its thermodynamic temperature $T \in \mathbb{R}_{>0}$. Consider the mass density function $\rho: (T_{\min}, T_{\max}) \to \mathbb{R}_{>0}$ across the normal melting point $T_m = 273.15\text{ K}$ ($0^\circ\text{C}$).
+>* For $T < T_m$, the substance exists in the solid phase (ice $I_h$), forming an open hexagonal crystal lattice:
+>$$\lim_{T \to T_m^-} \rho(T) = \rho_{\text{ice}}(T_m) \approx 0.9167\text{ g/cm}^3 \tag{32}$$
+>
+>* For $T > T_m$, the crystal structure collapses into a fluid phase, enabling tighter molecular packing:
+>$$\lim_{T \to T_m^+} \rho(T) = \rho_{\text{liquid}}(T_m) \approx 0.9998\text{ g/cm}^3 \tag{33}$$
+>
+>Defining the density at the coexistence equilibrium point $T_m$ as $\rho(T_m)$, the temperature-density state mapping is governed by:
+>$$\rho(T) = \begin{cases} \rho_{\text{ice}}(T), & T < T_m \\ \rho(T_m), & T = T_m \\ \rho_{\text{liquid}}(T), & T > T_m \end{cases} \tag{34}$$
+>
+>In thermodynamic classification (*Paul Ehrenfest* taxonomy), a first-order phase transition is characterized by a finite step change in primary thermodynamic state variables:
+>$$\Delta \rho(T_m) = \lim_{T \to T_m^+} \rho(T) - \lim_{T \to T_m^-} \rho(T) \approx 0.9998 - 0.9167 = 0.0831\text{ g/cm}^3 \ne 0 \tag{35}$$
+>
+>Because the directional limits exist finitely but do not coincide, the temperature-density mapping exhibits a jump discontinuity of the first kind at $T = T_m$. Phase transitions in matter are physical manifestations of functional jump discontinuities, formalized entirely through directional limits without requiring differential equations of state.

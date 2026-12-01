@@ -685,320 +685,194 @@ This counterexample demonstrates that a function can have an uncountable continu
 ---
 # Applications of Elementary Riemann Integration
 
-### Quantitative Finance: Discrete Tick-Data Quadratic Variation and Realized Volatility
-##### Premise
-In high-frequency quantitative finance, the continuous-time price path of a financial asset over a trading day $[0, T]$ is governed by a diffusion process with time-varying instantaneous volatility $\sigma: [0, T] \to (0, \infty)$. Due to market microstructure and exchange matching engines, market makers observe prices only at discrete transaction timestamps:
-$$ 0 = t_0 < t_1 < t_2 < \dots < t_n = T $$
-The logarithm of the asset price is denoted by $p(t) := \ln S(t)$. The log-price increment across subinterval $\Delta t_i := t_i - t_{i-1}$ is decomposed into a deterministic volatility-scaled increment and a higher-order martingale component:
-$$ \Delta p_i := p(t_i) - p(t_{i-1}) = \sigma(\xi_i) \Delta W_i + \mu_i \Delta t_i $$
-where $\xi_i \in [t_{i-1}, t_i]$. In realized volatility analysis, the empirical *Realized Variance* over the trading horizon is defined by the discrete sum of squared increments:
-$$ RV(P) := \sum_{i=1}^n (\Delta p_i)^2 $$
-Taking the conditional expectation under the information filtration eliminates cross-product terms and scales the Wiener increments via $\mathbb{E}[(\Delta W_i)^2] = \Delta t_i$, yielding the deterministic quadratic variation sum:
-$$ QV(P) := \sum_{i=1}^n \sigma^2(\xi_i) \Delta t_i $$
-Assume that the volatility function $\sigma: [0, T] \to \mathbb{R}$ is continuously differentiable on $[0, T]$, with $0 < \sigma_{\min} \le \sigma(t) \le \sigma_{\max} < \infty$, and let $M_1 := \sup_{t \in [0, T]} |\sigma'(t)|$.
+>[!example]- Example: Discrete Tick-Data Quadratic Variation and Realized Volatility (Quantitative Finance)
+>**Premise:**
+>In high-frequency quantitative finance, the continuous-time price path of a financial asset over a trading day $[0, T]$ is governed by a diffusion process with time-varying instantaneous volatility $\sigma: [0, T] \to (0, \infty)$. Due to market microstructure and exchange matching engines, market makers observe prices only at discrete transaction timestamps:
+>$$ 0 = t_0 < t_1 < t_2 < \dots < t_n = T $$
+>The logarithm of the asset price is denoted by $p(t) := \ln S(t)$. The log-price increment across subinterval $\Delta t_i := t_i - t_{i-1}$ is decomposed into a deterministic volatility-scaled increment and a higher-order martingale component:
+>$$ \Delta p_i := p(t_i) - p(t_{i-1}) = \sigma(\xi_i) \Delta W_i + \mu_i \Delta t_i $$
+>where $\xi_i \in [t_{i-1}, t_i]$. In realized volatility analysis, the empirical *Realized Variance* over the trading horizon is defined by the discrete sum of squared increments:
+>$$ RV(P) := \sum_{i=1}^n (\Delta p_i)^2 $$
+>Taking the conditional expectation under the information filtration eliminates cross-product terms and scales the Wiener increments via $\mathbb{E}[(\Delta W_i)^2] = \Delta t_i$, yielding the deterministic quadratic variation sum:
+>$$ QV(P) := \sum_{i=1}^n \sigma^2(\xi_i) \Delta t_i $$
+>Assume that the volatility function $\sigma: [0, T] \to \mathbb{R}$ is continuously differentiable on $[0, T]$, with $0 < \sigma_{\min} \le \sigma(t) \le \sigma_{\max} < \infty$, and let $M_1 := \sup_{t \in [0, T]} |\sigma'(t)|$.
+>
+>**Problem Statement:**
+>1. Prove that the continuous variance function $g(t) := \sigma^2(t)$ is Riemann integrable on $[0, T]$, so that the *Integrated Volatility* $IV := \int_0^T \sigma^2(t)\,dt$ exists.
+>2. For any arbitrary partition $P$ of $[0, T]$ with mesh $\lambda(P)$, establish an analytical bound on the discretization error $|QV(P) - IV|$ in terms of $M_1$, $\sigma_{\max}$, and $\lambda(P)$.
+>3. If the trading day has duration $T = 1$ (normalized to 1 trading year) and the diurnal intraday volatility pattern follows the U-shaped curve:
+>$$ \sigma(t) = \sigma_0 + \alpha \left(t - \frac{1}{2}\right)^2, \quad t \in [0, 1] $$
+>where $\sigma_0 = 0.20$ and $\alpha = 0.40$, calculate the exact Integrated Volatility $IV$ using Darboux sum limits.
+>
+>**Solution:**
+>
+>**Step 1: Integrability of the Variance Function:**
+>Because $\sigma$ is continuously differentiable on $[0, T]$, it is continuous on $[0, T]$. The function $\phi: \mathbb{R} \to \mathbb{R}$ defined by $\phi(u) = u^2$ is continuous everywhere. By the Continuous Composition Integrability Theorem, the composite function:
+>$$ g(t) = (\phi \circ \sigma)(t) = \sigma^2(t) $$
+>is continuous on the compact interval $[0, T]$. By the Theorem on the Integrability of Continuous Functions on Compact Intervals, $g \in \mathcal{R}[0, T]$. Therefore, the Integrated Volatility:
+>$$ IV := \int_0^T \sigma^2(t)\,dt \tag{46} $$
+>exists as a well-defined Riemann integral.
+>
+>**Step 2: Analytical Error Bound on Quadratic Variation:**
+>By the Mean Value Theorem of differential calculus, for any $t', t'' \in [0, T]$:
+>$$ |g(t') - g(t'')| = |\sigma^2(t') - \sigma^2(t'')| = |\sigma(t') + \sigma(t'')| \cdot |\sigma(t') - \sigma(t'')| $$
+>Since $\sigma(t) \le \sigma_{\max}$, it follows that $|\sigma(t') + \sigma(t'')| \le 2\sigma_{\max}$. Applying the Mean Value Theorem to $\sigma(t)$ yields:
+>$$ |\sigma(t') - \sigma(t'')| \le M_1 |t' - t''| $$
+>Combining these estimates establishes that $g(t)$ is Lipschitz continuous on $[0, T]$ with Lipschitz constant:
+>$$ L_g := 2 \sigma_{\max} M_1 \tag{47} $$
+>Now consider an arbitrary marked partition $(P, \xi)$ of $[0, T]$. The Quadratic Variation is a Riemann sum:
+>$$ QV(P) = \sum_{i=1}^n g(\xi_i) \Delta t_i = \sigma(g; P, \xi) $$
+>On each subinterval $\Delta_i = [t_{i-1}, t_i]$, the local oscillation satisfies:
+>$$ \omega(g; \Delta_i) = \sup_{t', t'' \in \Delta_i} |g(t') - g(t'')| \le L_g \sup_{t', t'' \in \Delta_i} |t' - t''| = L_g \Delta t_i \le L_g \lambda(P) \tag{48} $$
+>Because $s(g; P) \le QV(P) \le S(g; P)$ and $s(g; P) \le IV \le S(g; P)$, the discretization error is bounded by the Darboux oscillation difference:
+>$$ |QV(P) - IV| \le S(g; P) - s(g; P) = \sum_{i=1}^n \omega(g; \Delta_i) \Delta t_i \tag{49} $$
+>Substituting the bound of step 48 into step 49 yields:
+>$$ |QV(P) - IV| \le \sum_{i=1}^n \big( L_g \lambda(P) \big) \Delta t_i = L_g \lambda(P) \sum_{i=1}^n \Delta t_i = L_g T \lambda(P) \tag{50} $$
+>Substituting $L_g = 2 \sigma_{\max} M_1$ from step 47:
+>$$ |QV(P) - IV| \le 2 \sigma_{\max} M_1 T \lambda(P) \tag{51} $$
+>The inequality of step 51 proves that the discretization error converges to zero at rate $\mathcal{O}(\lambda(P))$ as the sampling frequency approaches the continuous limit ($\lambda(P) \to 0$).
+>
+>**Step 3: Exact Evaluation of Integrated Volatility:**
+>For the diurnal profile $\sigma(t) = 0.20 + 0.40(t - 1/2)^2$, let $u = t - 1/2 \in [-1/2, 1/2]$. Then:
+>$$ g(t) = \sigma^2(t) = \left( 0.20 + 0.40 u^2 \right)^2 = 0.04 + 0.16 u^2 + 0.16 u^4 \tag{52} $$
+>Consider a uniform partition $P_n$ of the interval $[-1/2, 1/2]$ into $n$ equal subintervals of width $\Delta u = \frac{1}{n}$, with nodes $u_i = -\frac{1}{2} + \frac{i}{n}$ for $i \in \{0, 1, \dots, n\}$.
+>Evaluating the Riemann sum with intermediate points chosen as right endpoints and using the standard power sum formulas:
+>$$ \sum_{i=1}^n i = \frac{n(n+1)}{2}, \quad \sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}, \quad \sum_{i=1}^n i^4 = \frac{n(n+1)(2n+1)(3n^2+3n-1)}{30} $$
+>Passing to the limit as $n \to \infty$ produces the exact Darboux integral:
+>$$ IV = \int_{-1/2}^{1/2} \left( 0.04 + 0.16 u^2 + 0.16 u^4 \right) du $$
+>Because each term $u^{2k}$ is an even function, the integral over $[-1/2, 1/2]$ equals twice the integral over $[0, 1/2]$:
+>$$ IV = 2 \left[ 0.04 \left(\frac{1}{2}\right) + \frac{0.16}{3} \left(\frac{1}{2}\right)^3 + \frac{0.16}{5} \left(\frac{1}{2}\right)^5 \right] $$
+>Computing each term explicitly:
+>$$ 2 \left( 0.02 + \frac{0.16}{24} + \frac{0.16}{160} \right) = 2 \left( 0.02 + \frac{1}{150} + \frac{1}{1000} \right) = 2 \left( \frac{60 + 20 + 3}{3000} \right) = 2 \left( \frac{83}{3000} \right) = \frac{83}{1500} \approx 0.055333 $$
+>The annual Integrated Volatility is exactly $\frac{83}{1500} \approx 5.533\%$, corresponding to an annualized root-mean-square volatility of:
+>$$ \sigma_{\text{ann}} = \sqrt{IV} = \sqrt{\frac{83}{1500}} \approx 0.2352 \quad (23.52\%) $$
 
-##### Problem Statement
-1. Prove that the continuous variance function $g(t) := \sigma^2(t)$ is Riemann integrable on $[0, T]$, so that the *Integrated Volatility* $IV := \int_0^T \sigma^2(t)\,dt$ exists.
-2. For any arbitrary partition $P$ of $[0, T]$ with mesh $\lambda(P)$, establish an analytical bound on the discretization error $|QV(P) - IV|$ in terms of $M_1$, $\sigma_{\max}$, and $\lambda(P)$.
-3. If the trading day has duration $T = 1$ (normalized to 1 trading year) and the diurnal intraday volatility pattern follows the U-shaped curve:
-$$ \sigma(t) = \sigma_0 + \alpha \left(t - \frac{1}{2}\right)^2, \quad t \in [0, 1] $$
-where $\sigma_0 = 0.20$ and $\alpha = 0.40$, calculate the exact Integrated Volatility $IV$ using Darboux sum limits.
+>[!example]- Example: Gravitational Potential of an Inhomogeneous Slender Rod (Classical Mechanics)
+>
+>**Premise:**
+>In Newtonian celestial mechanics, a slender, rigid rod of length $L > 0$ is aligned along the $x$-axis occupying the spatial interval $[a, a + L]$, where $a > 0$ represents the stand-off distance from the origin. The rod possesses a non-uniform linear mass density $\rho: [a, a + L] \to \mathbb{R}$ governed by the power-law distribution:
+>$$ \rho(x) = \rho_0 \left( \frac{x}{a} \right)^\alpha \tag{53} $$
+>where $\rho_0 > 0$ is the baseline density at $x = a$, and $\alpha \ge 0$ is the scaling exponent. A point mass $m$ is positioned at the coordinate origin $(0, 0)$. 
+>According to Newton's law of universal gravitation, a localized mass increment $\Delta m_i$ located at distance $\xi_i \in [x_{i-1}, x_i]$ from the origin induces a gravitational potential increment:
+>$$ \Delta V_i = -G m \frac{\Delta m_i}{\xi_i} = -G m \frac{\rho(\xi_i) \Delta x_i}{\xi_i} $$
+>where $G$ is the gravitational constant.
+>
+>**Problem Statement:**
+>1. Partition the spatial interval $[a, a + L]$ using a geometric progression of nodes $x_i = a q^i$ ($i \in \{0, 1, \dots, n\}$) with ratio $q = (1 + L/a)^{1/n}$. Express the mesh fineness $\lambda(P_n)$ in terms of $q$, $a$, and $L$, and prove that $\lim_{n \to \infty} \lambda(P_n) = 0$.
+>2. Formulate the lower and upper Darboux sums for the potential integrand $f(x) := \frac{\rho(x)}{x} = \frac{\rho_0}{a^\alpha} x^{\alpha - 1}$. Prove that $f \in \mathcal{R}[a, a + L]$.
+>3. For the linear mass density profile $\alpha = 2$ (so $\rho(x) = \rho_0 \frac{x^2}{a^2}$), evaluate the exact total gravitational potential $V$ at the origin strictly via the limit of Riemann sums without using the Fundamental Theorem of Calculus.
+>
+>**Solution:**
+>
+>**Step 1: Construction of the Geometric Partition:**
+>Let $b := a + L$. The geometric ratio is defined by $q_n := \left(\frac{b}{a}\right)^{1/n} > 1$. The partition nodes are:
+>$$ x_i = a q_n^i, \quad i \in \{0, 1, \dots, n\} \tag{54} $$
+>The subinterval lengths are:
+>$$ \Delta x_i = x_i - x_{i-1} = a q_n^i - a q_n^{i-1} = a q_n^{i-1}(q_n - 1) \tag{55} $$
+>Because $q_n > 1$, the lengths $\Delta x_i$ are strictly increasing with $i$. Therefore, the mesh fineness is attained at the final subinterval $i = n$:
+>$$ \lambda(P_n) = \Delta x_n = a q_n^{n-1}(q_n - 1) = a \left(\frac{b}{a}\right)^{\frac{n-1}{n}} \left( \left(\frac{b}{a}\right)^{1/n} - 1 \right) \tag{56} $$
+>Let $c := \ln(b/a) > 0$. Using the fundamental limit of exponential increments established in Module 3:
+>$$ \lim_{n \to \infty} n \left( \left(\frac{b}{a}\right)^{1/n} - 1 \right) = \lim_{n \to \infty} n \left( e^{\frac{c}{n}} - 1 \right) = c = \ln\left(\frac{b}{a}\right) \tag{57} $$
+>It follows that:
+>$$ \lim_{n \to \infty} \lambda(P_n) = a \left(\frac{b}{a}\right) \lim_{n \to \infty} \left( \left(\frac{b}{a}\right)^{1/n} - 1 \right) = b \cdot 0 = 0 \tag{58} $$
+>Thus, the geometric partition family $P_n$ is admissible for evaluating Riemann integrals.
+>
+>**Step 2: Integrability of the Potential Density:**
+>The integrand representing the potential per unit length is:
+>$$ f(x) := \frac{\rho(x)}{x} = \frac{\rho_0}{a^\alpha} x^{\alpha - 1} \tag{59} $$
+>Because $a > 0$, the interval $[a, a + L]$ is bounded away from zero ($x \ge a > 0$). The power mapping $x \mapsto x^{\alpha - 1}$ is continuous on $[a, a + L]$ for any $\alpha \in \mathbb{R}$. By the Theorem on the Integrability of Continuous Functions, $f \in \mathcal{R}[a, a + L]$.
+>
+>**Step 3: Exact Evaluation for $\alpha = 2$ via Riemann Sums:**
+>When $\alpha = 2$, the integrand simplifies to:
+>$$ f(x) = \frac{\rho_0}{a^2} x \tag{60} $$
+>The total potential is:
+>$$ V = -G m \int_a^{a + L} f(x)\,dx = -G m \frac{\rho_0}{a^2} \int_a^b x\,dx \tag{61} $$
+>Consider the geometric partition $P_n$ of step 54. On each subinterval $\Delta_i = [x_{i-1}, x_i]$, select the evaluation point as the geometric mean:
+>$$ \xi_i := \sqrt{x_{i-1} x_i} = \sqrt{(a q_n^{i-1})(a q_n^i)} = a q_n^{i - 1/2} \tag{62} $$
+>Because $a q_n^{i-1} < a q_n^{i - 1/2} < a q_n^i$, the point $\xi_i$ is a strictly valid intermediate node in $\Delta_i$.
+>The Riemann sum for $g(x) = x$ associated with marked partition $(P_n, \xi)$ is:
+>$$ \sigma(g; P_n, \xi) = \sum_{i=1}^n \xi_i \Delta x_i = \sum_{i=1}^n \sqrt{x_{i-1} x_i} (x_i - x_{i-1}) \tag{63} $$
+>Notice the algebraic factorization:
+>$$ \sqrt{x_{i-1} x_i} (x_i - x_{i-1}) = \sqrt{x_{i-1} x_i} (\sqrt{x_i} - \sqrt{x_{i-1}})(\sqrt{x_i} + \sqrt{x_{i-1}}) $$
+>Alternatively, compute the Riemann sum using the left endpoint $\xi_i = x_{i-1}$ and right endpoint $\xi_i = x_i$:
+>$$ s(g; P_n) = \sum_{i=1}^n x_{i-1} (x_i - x_{i-1}) = \sum_{i=1}^n a^2 q_n^{2i-2}(q_n - 1) = a^2(q_n - 1) \sum_{k=0}^{n-1} (q_n^2)^k \tag{64} $$
+>Using the finite geometric series formula $\sum_{k=0}^{n-1} (q_n^2)^k = \frac{(q_n^2)^n - 1}{q_n^2 - 1}$:
+>$$ s(g; P_n) = a^2 (q_n - 1) \frac{q_n^{2n} - 1}{q_n^2 - 1} = a^2 \frac{q_n - 1}{(q_n - 1)(q_n + 1)} \big( (q_n^n)^2 - 1 \big) = a^2 \frac{1}{q_n + 1} \left( \left(\frac{b}{a}\right)^2 - 1 \right) \tag{65} $$
+>Similarly, evaluating the upper Darboux sum with $M_i = x_i = a q_n^i$:
+>$$ S(g; P_n) = \sum_{i=1}^n x_i (x_i - x_{i-1}) = a^2 q_n(q_n - 1) \sum_{k=0}^{n-1} (q_n^2)^k = a^2 \frac{q_n}{q_n + 1} \left( \left(\frac{b}{a}\right)^2 - 1 \right) \tag{66} $$
+>Now evaluate the limit as $n \to \infty$. By step 57, $\lim_{n \to \infty} q_n = \lim_{n \to \infty} (b/a)^{1/n} = 1$. Taking limits in step 65 and step 66:
+>$$ \lim_{n \to \infty} s(g; P_n) = a^2 \frac{1}{1 + 1} \left( \frac{b^2 - a^2}{a^2} \right) = \frac{b^2 - a^2}{2} \tag{67} $$
+>$$ \lim_{n \to \infty} S(g; P_n) = a^2 \frac{1}{1 + 1} \left( \frac{b^2 - a^2}{a^2} \right) = \frac{b^2 - a^2}{2} \tag{68} $$
+>By the squeeze principle and the definition of the Riemann integral:
+>$$ \int_a^b x\,dx = \frac{b^2 - a^2}{2} = \frac{(a + L)^2 - a^2}{2} = \frac{2aL + L^2}{2} = aL + \frac{L^2}{2} \tag{69} $$
+>Substituting step 69 into step 61 yields the exact gravitational potential:
+>$$ V = -G m \frac{\rho_0}{a^2} \left( aL + \frac{L^2}{2} \right) = -G m \rho_0 \left( \frac{L}{a} + \frac{L^2}{2a^2} \right) \tag{70} $$
 
-##### Solution
+>[!example]- Example: Spanwise Lift Distribution on Flapped Finite Wings (Aerodynamic Engineering)
+>
+>**Premise:**
+>In aeronautical engineering, the spanwise lift distribution across an aircraft wing of span $b = 16\text{ m}$ (occupying the coordinate interval $y \in [-b/2, b/2] = [-8, 8]$) is governed by the Kutta-Joukowski theorem:
+>$$ L'(y) = \rho_\infty V_\infty \Gamma(y) \tag{71} $$
+>where $\rho_\infty = 1.225\text{ kg/m}^3$ is the free-stream air density, $V_\infty = 80\text{ m/s}$ is the cruise velocity, and $\Gamma(y)$ is the bound vortex circulation. 
+>The baseline wing possesses an elliptical circulation distribution $\Gamma_0(y) = \Gamma_{\text{root}} \sqrt{1 - (2y/b)^2}$ with $\Gamma_{\text{root}} = 25\text{ m}^2/\text{s}$. 
+>To generate high lift during landing, plain trailing-edge flaps are deflected over the inboard span segment $y \in [-y_f, y_f]$ with $y_f = 4\text{ m}$. Flap deflection introduces an additional constant circulation increment $\Delta \Gamma_f = 8\text{ m}^2/\text{s}$ over the flapped region. 
+>Thus, the complete spanwise circulation distribution is given by:
+>$$ \Gamma(y) = \Gamma_0(y) + \Delta \Gamma_f \cdot \chi_{[-y_f, y_f]}(y) = \begin{cases} 25 \sqrt{1 - \left(\frac{y}{8}\right)^2} + 8 & \text{if } |y| \le 4 \\ 25 \sqrt{1 - \left(\frac{y}{8}\right)^2} & \text{if } 4 < |y| \le 8 \end{cases} \tag{72} $$
+>The total aerodynamic lift force produced by the wing is the definite integral of the sectional lift:
+>$$ L_{\text{total}} := \int_{-b/2}^{b/2} L'(y)\,dy = \rho_\infty V_\infty \int_{-8}^8 \Gamma(y)\,dy \tag{73} $$
+>
+>**Problem Statement:**
+>1. Identify the points of discontinuity of the circulation function $\Gamma(y)$ on $[-8, 8]$. Prove that $\Gamma \in \mathcal{R}[-8, 8]$ using the Theorem on the Integrability of Functions with Finitely Many Discontinuities.
+>2. For a prescribed tolerance $\varepsilon > 0$, construct a partition $P$ of $[-8, 8]$ that explicitly isolates the discontinuity nodes, and prove that $S(\Gamma; P) - s(\Gamma; P) < \varepsilon$.
+>3. Calculate the exact total lift force $L_{\text{total}}$ generated by the wing.
+>
+>**Solution:**
+>
+>**Step 1: Classification of Singularities and Integrability:**
+>The elliptical baseline circulation $\Gamma_0(y) = 25 \sqrt{1 - (y/8)^2}$ is continuous on $[-8, 8]$. The flap contribution $\Delta \Gamma_f \cdot \chi_{[-4, 4]}(y)$ is constant on $[-4, 4]$ and zero on $[-8, -4) \cup (4, 8]$.
+>Therefore, $\Gamma(y)$ possesses exactly two points of discontinuity:
+>$$ D_\Gamma = \{-4, 4\} \tag{74} $$
+>At $y = \pm 4$, the function exhibits jump discontinuities:
+>$$ \lim_{y \to 4^-} \Gamma(y) = 25 \sqrt{1 - \frac{1}{4}} + 8 = \frac{25\sqrt{3}}{2} + 8 \approx 29.65\text{ m}^2/\text{s} $$
+>$$ \lim_{y \to 4^+} \Gamma(y) = 25 \sqrt{1 - \frac{1}{4}} = \frac{25\sqrt{3}}{2} \approx 21.65\text{ m}^2/\text{s} $$
+>The magnitude of the jump is $\Delta \Gamma_f = 8\text{ m}^2/\text{s}$.
+>Because the set of discontinuities $D_\Gamma = \{-4, 4\}$ is finite and $\Gamma(y)$ is bounded ($0 \le \Gamma(y) \le 33\text{ m}^2/\text{s}$), the Theorem on the Integrability of Functions with Finitely Many Discontinuities applies directly. Thus:
+>$$ \Gamma \in \mathcal{R}[-8, 8] \tag{75} $$
+>and the total lift integral of step 73 exists.
+>
+>**Step 2: Explicit Partition Construction Isolating Singularities:**
+>Let $\varepsilon > 0$ be arbitrary. The jump magnitude is $J = 8$, and the global oscillation of $\Gamma$ on $[-8, 8]$ is bounded by $M - m = 33 - 0 = 33$.
+>Select a parameter $\delta > 0$ satisfying:
+>$$ \delta < \min\left\{ 1, \; \frac{\varepsilon}{4 \times 33} \right\} = \frac{\varepsilon}{132} \tag{76} $$
+>Define four singular boundary nodes:
+>$$ u_1 = -4 - \delta, \quad u_2 = -4 + \delta, \quad v_1 = 4 - \delta, \quad v_2 = 4 + \delta \tag{77} $$
+>These nodes define two singular subintervals:
+>$$ I_{\text{sing}, 1} := [-4 - \delta, -4 + \delta] \quad \text{and} \quad I_{\text{sing}, 2} := [4 - \delta, 4 + \delta] \tag{78} $$
+>each having width $2\delta$. The total length of the singular intervals is $4\delta$.
+>On the remaining three intervals:
+>$$ J_1 = [-8, -4 - \delta], \quad J_2 = [-4 + \delta, 4 - \delta], \quad J_3 = [4 + \delta, 8] \tag{79} $$
+>the function $\Gamma(y)$ is continuous. By Cantor's Uniform Continuity Theorem, $\Gamma$ is uniformly continuous on each compact set $J_1, J_2, J_3$. 
+>Choose a partition $P_{\text{reg}}$ on $J_1 \cup J_2 \cup J_3$ with mesh fineness sufficiently small such that the local oscillation satisfies $\omega(\Gamma; \Delta_k) < \frac{\varepsilon}{2(16)} = \frac{\varepsilon}{32}$ on every regular subinterval.
+>Now form the complete partition $P$ of $[-8, 8]$ as the union of $P_{\text{reg}}$ and the boundary nodes $\{u_1, u_2, v_1, v_2\}$. The total Darboux oscillation decomposes into regular and singular sums:
+>$$ S(\Gamma; P) - s(\Gamma; P) = \sum_{k \in \text{reg}} \omega(\Gamma; \Delta_k) \Delta y_k + \omega(\Gamma; I_{\text{sing}, 1}) (2\delta) + \omega(\Gamma; I_{\text{sing}, 2}) (2\delta) \tag{80} $$
+>Bounding each term:
+>$$ \sum_{k \in \text{reg}} \omega(\Gamma; \Delta_k) \Delta y_k < \frac{\varepsilon}{32} \sum_{k \in \text{reg}} \Delta y_k \le \frac{\varepsilon}{32} (16) = \frac{\varepsilon}{2} \tag{81} $$
+>$$ \omega(\Gamma; I_{\text{sing}, 1}) (2\delta) + \omega(\Gamma; I_{\text{sing}, 2}) (2\delta) \le 33(2\delta) + 33(2\delta) = 132\delta < 132 \left( \frac{\varepsilon}{132} \right) = \frac{\varepsilon}{2} \tag{82} $$
+>Combining step 81 and step 82:
+>$$ S(\Gamma; P) - s(\Gamma; P) < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \tag{83} $$
+>This demonstrates how the oscillation is suppressed across jump discontinuities.
+>
+>**Step 3: Exact Evaluation of Aerodynamic Lift:**
+>By the additivity of the Riemann integral:
+>$$ \int_{-8}^8 \Gamma(y)\,dy = \int_{-8}^8 \Gamma_0(y)\,dy + \int_{-8}^8 \Delta \Gamma_f \chi_{[-4, 4]}(y)\,dy \tag{84} $$
+>The first term represents the area of a semi-ellipse with semi-axes $a = 8$ and $b = 25$:
+>$$ \int_{-8}^8 25 \sqrt{1 - \left(\frac{y}{8}\right)^2}\,dy = \frac{1}{2} \pi (8)(25) = 100\pi \approx 314.159\text{ m}^3/\text{s} \tag{85} $$
+>The second term is the integral of the step function:
+>$$ \int_{-8}^8 8 \cdot \chi_{[-4, 4]}(y)\,dy = \int_{-4}^4 8\,dy = 8 \times (4 - (-4)) = 8 \times 8 = 64\text{ m}^3/\text{s} \tag{86} $$
+>Summing the two contributions:
+>$$ \int_{-8}^8 \Gamma(y)\,dy = 100\pi + 64 \approx 378.159\text{ m}^3/\text{s} \tag{87} $$
+>Now compute the total aerodynamic lift force from step 73:
+>$$ L_{\text{total}} = \rho_\infty V_\infty (100\pi + 64) = (1.225\text{ kg/m}^3)(80\text{ m/s})(378.159\text{ m}^3/\text{s}) $$
+>$$ L_{\text{total}} = 98.0 \times 378.159 \approx 37059.6\text{ N} \approx 37.06\text{ kN} \tag{88} $$
+>The total lift generated by the flapped wing is approximately $37.06\text{ kN}$, with the flap deflection contributing $98.0 \times 64 = 6.272\text{ kN}$ ($16.9\%$) of additional lift.
 
-**Step 1: Integrability of the Variance Function:**
-Because $\sigma$ is continuously differentiable on $[0, T]$, it is continuous on $[0, T]$. The function $\phi: \mathbb{R} \to \mathbb{R}$ defined by $\phi(u) = u^2$ is continuous everywhere. By the Continuous Composition Integrability Theorem, the composite function:
-$$ g(t) = (\phi \circ \sigma)(t) = \sigma^2(t) $$
-is continuous on the compact interval $[0, T]$. By the Theorem on the Integrability of Continuous Functions on Compact Intervals, $g \in \mathcal{R}[0, T]$. Therefore, the Integrated Volatility:
-$$ IV := \int_0^T \sigma^2(t)\,dt \tag{46} $$
-exists as a well-defined Riemann integral.
-
-**Step 2: Analytical Error Bound on Quadratic Variation:**
-By the Mean Value Theorem of differential calculus, for any $t', t'' \in [0, T]$:
-$$ |g(t') - g(t'')| = |\sigma^2(t') - \sigma^2(t'')| = |\sigma(t') + \sigma(t'')| \cdot |\sigma(t') - \sigma(t'')| $$
-Since $\sigma(t) \le \sigma_{\max}$, it follows that $|\sigma(t') + \sigma(t'')| \le 2\sigma_{\max}$. Applying the Mean Value Theorem to $\sigma(t)$ yields:
-$$ |\sigma(t') - \sigma(t'')| \le M_1 |t' - t''| $$
-Combining these estimates establishes that $g(t)$ is Lipschitz continuous on $[0, T]$ with Lipschitz constant:
-$$ L_g := 2 \sigma_{\max} M_1 \tag{47} $$
-Now consider an arbitrary marked partition $(P, \xi)$ of $[0, T]$. The Quadratic Variation is a Riemann sum:
-$$ QV(P) = \sum_{i=1}^n g(\xi_i) \Delta t_i = \sigma(g; P, \xi) $$
-On each subinterval $\Delta_i = [t_{i-1}, t_i]$, the local oscillation satisfies:
-$$ \omega(g; \Delta_i) = \sup_{t', t'' \in \Delta_i} |g(t') - g(t'')| \le L_g \sup_{t', t'' \in \Delta_i} |t' - t''| = L_g \Delta t_i \le L_g \lambda(P) \tag{48} $$
-Because $s(g; P) \le QV(P) \le S(g; P)$ and $s(g; P) \le IV \le S(g; P)$, the discretization error is bounded by the Darboux oscillation difference:
-$$ |QV(P) - IV| \le S(g; P) - s(g; P) = \sum_{i=1}^n \omega(g; \Delta_i) \Delta t_i \tag{49} $$
-Substituting the bound of step 48 into step 49 yields:
-$$ |QV(P) - IV| \le \sum_{i=1}^n \big( L_g \lambda(P) \big) \Delta t_i = L_g \lambda(P) \sum_{i=1}^n \Delta t_i = L_g T \lambda(P) \tag{50} $$
-Substituting $L_g = 2 \sigma_{\max} M_1$ from step 47:
-$$ |QV(P) - IV| \le 2 \sigma_{\max} M_1 T \lambda(P) \tag{51} $$
-The inequality of step 51 proves that the discretization error converges to zero at rate $\mathcal{O}(\lambda(P))$ as the sampling frequency approaches the continuous limit ($\lambda(P) \to 0$).
-
-**Step 3: Exact Evaluation of Integrated Volatility:**
-For the diurnal profile $\sigma(t) = 0.20 + 0.40(t - 1/2)^2$, let $u = t - 1/2 \in [-1/2, 1/2]$. Then:
-$$ g(t) = \sigma^2(t) = \left( 0.20 + 0.40 u^2 \right)^2 = 0.04 + 0.16 u^2 + 0.16 u^4 \tag{52} $$
-Consider a uniform partition $P_n$ of the interval $[-1/2, 1/2]$ into $n$ equal subintervals of width $\Delta u = \frac{1}{n}$, with nodes $u_i = -\frac{1}{2} + \frac{i}{n}$ for $i \in \{0, 1, \dots, n\}$.
-Evaluating the Riemann sum with intermediate points chosen as right endpoints and using the standard power sum formulas:
-$$ \sum_{i=1}^n i = \frac{n(n+1)}{2}, \quad \sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}, \quad \sum_{i=1}^n i^4 = \frac{n(n+1)(2n+1)(3n^2+3n-1)}{30} $$
-Passing to the limit as $n \to \infty$ produces the exact Darboux integral:
-$$ IV = \int_{-1/2}^{1/2} \left( 0.04 + 0.16 u^2 + 0.16 u^4 \right) du $$
-Because each term $u^{2k}$ is an even function, the integral over $[-1/2, 1/2]$ equals twice the integral over $[0, 1/2]$:
-$$ IV = 2 \left[ 0.04 \left(\frac{1}{2}\right) + \frac{0.16}{3} \left(\frac{1}{2}\right)^3 + \frac{0.16}{5} \left(\frac{1}{2}\right)^5 \right] $$
-Computing each term explicitly:
-$$ 2 \left( 0.02 + \frac{0.16}{24} + \frac{0.16}{160} \right) = 2 \left( 0.02 + \frac{1}{150} + \frac{1}{1000} \right) = 2 \left( \frac{60 + 20 + 3}{3000} \right) = 2 \left( \frac{83}{3000} \right) = \frac{83}{1500} \approx 0.055333 $$
-The annual Integrated Volatility is exactly $\frac{83}{1500} \approx 5.533\%$, corresponding to an annualized root-mean-square volatility of:
-$$ \sigma_{\text{ann}} = \sqrt{IV} = \sqrt{\frac{83}{1500}} \approx 0.2352 \quad (23.52\%) $$
-
-### Classical Mechanics: Gravitational Potential of an Inhomogeneous Slender Rod
-
-##### Premise
-In Newtonian celestial mechanics, a slender, rigid rod of length $L > 0$ is aligned along the $x$-axis occupying the spatial interval $[a, a + L]$, where $a > 0$ represents the stand-off distance from the origin. The rod possesses a non-uniform linear mass density $\rho: [a, a + L] \to \mathbb{R}$ governed by the power-law distribution:
-$$ \rho(x) = \rho_0 \left( \frac{x}{a} \right)^\alpha \tag{53} $$
-where $\rho_0 > 0$ is the baseline density at $x = a$, and $\alpha \ge 0$ is the scaling exponent. A point mass $m$ is positioned at the coordinate origin $(0, 0)$. 
-According to Newton's law of universal gravitation, a localized mass increment $\Delta m_i$ located at distance $\xi_i \in [x_{i-1}, x_i]$ from the origin induces a gravitational potential increment:
-$$ \Delta V_i = -G m \frac{\Delta m_i}{\xi_i} = -G m \frac{\rho(\xi_i) \Delta x_i}{\xi_i} $$
-where $G$ is the gravitational constant.
-
-##### Problem Statement
-1. Partition the spatial interval $[a, a + L]$ using a geometric progression of nodes $x_i = a q^i$ ($i \in \{0, 1, \dots, n\}$) with ratio $q = (1 + L/a)^{1/n}$. Express the mesh fineness $\lambda(P_n)$ in terms of $q$, $a$, and $L$, and prove that $\lim_{n \to \infty} \lambda(P_n) = 0$.
-2. Formulate the lower and upper Darboux sums for the potential integrand $f(x) := \frac{\rho(x)}{x} = \frac{\rho_0}{a^\alpha} x^{\alpha - 1}$. Prove that $f \in \mathcal{R}[a, a + L]$.
-3. For the linear mass density profile $\alpha = 2$ (so $\rho(x) = \rho_0 \frac{x^2}{a^2}$), evaluate the exact total gravitational potential $V$ at the origin strictly via the limit of Riemann sums without using the Fundamental Theorem of Calculus.
-
-##### Solution
-
-**Step 1: Construction of the Geometric Partition:**
-Let $b := a + L$. The geometric ratio is defined by $q_n := \left(\frac{b}{a}\right)^{1/n} > 1$. The partition nodes are:
-$$ x_i = a q_n^i, \quad i \in \{0, 1, \dots, n\} \tag{54} $$
-The subinterval lengths are:
-$$ \Delta x_i = x_i - x_{i-1} = a q_n^i - a q_n^{i-1} = a q_n^{i-1}(q_n - 1) \tag{55} $$
-Because $q_n > 1$, the lengths $\Delta x_i$ are strictly increasing with $i$. Therefore, the mesh fineness is attained at the final subinterval $i = n$:
-$$ \lambda(P_n) = \Delta x_n = a q_n^{n-1}(q_n - 1) = a \left(\frac{b}{a}\right)^{\frac{n-1}{n}} \left( \left(\frac{b}{a}\right)^{1/n} - 1 \right) \tag{56} $$
-Let $c := \ln(b/a) > 0$. Using the fundamental limit of exponential increments established in Module 3:
-$$ \lim_{n \to \infty} n \left( \left(\frac{b}{a}\right)^{1/n} - 1 \right) = \lim_{n \to \infty} n \left( e^{\frac{c}{n}} - 1 \right) = c = \ln\left(\frac{b}{a}\right) \tag{57} $$
-It follows that:
-$$ \lim_{n \to \infty} \lambda(P_n) = a \left(\frac{b}{a}\right) \lim_{n \to \infty} \left( \left(\frac{b}{a}\right)^{1/n} - 1 \right) = b \cdot 0 = 0 \tag{58} $$
-Thus, the geometric partition family $P_n$ is admissible for evaluating Riemann integrals.
-
-**Step 2: Integrability of the Potential Density:**
-The integrand representing the potential per unit length is:
-$$ f(x) := \frac{\rho(x)}{x} = \frac{\rho_0}{a^\alpha} x^{\alpha - 1} \tag{59} $$
-Because $a > 0$, the interval $[a, a + L]$ is bounded away from zero ($x \ge a > 0$). The power mapping $x \mapsto x^{\alpha - 1}$ is continuous on $[a, a + L]$ for any $\alpha \in \mathbb{R}$. By the Theorem on the Integrability of Continuous Functions, $f \in \mathcal{R}[a, a + L]$.
-
-**Step 3: Exact Evaluation for $\alpha = 2$ via Riemann Sums:**
-When $\alpha = 2$, the integrand simplifies to:
-$$ f(x) = \frac{\rho_0}{a^2} x \tag{60} $$
-The total potential is:
-$$ V = -G m \int_a^{a + L} f(x)\,dx = -G m \frac{\rho_0}{a^2} \int_a^b x\,dx \tag{61} $$
-Consider the geometric partition $P_n$ of step 54. On each subinterval $\Delta_i = [x_{i-1}, x_i]$, select the evaluation point as the geometric mean:
-$$ \xi_i := \sqrt{x_{i-1} x_i} = \sqrt{(a q_n^{i-1})(a q_n^i)} = a q_n^{i - 1/2} \tag{62} $$
-Because $a q_n^{i-1} < a q_n^{i - 1/2} < a q_n^i$, the point $\xi_i$ is a strictly valid intermediate node in $\Delta_i$.
-The Riemann sum for $g(x) = x$ associated with marked partition $(P_n, \xi)$ is:
-$$ \sigma(g; P_n, \xi) = \sum_{i=1}^n \xi_i \Delta x_i = \sum_{i=1}^n \sqrt{x_{i-1} x_i} (x_i - x_{i-1}) \tag{63} $$
-Notice the algebraic factorization:
-$$ \sqrt{x_{i-1} x_i} (x_i - x_{i-1}) = \sqrt{x_{i-1} x_i} (\sqrt{x_i} - \sqrt{x_{i-1}})(\sqrt{x_i} + \sqrt{x_{i-1}}) $$
-Alternatively, compute the Riemann sum using the left endpoint $\xi_i = x_{i-1}$ and right endpoint $\xi_i = x_i$:
-$$ s(g; P_n) = \sum_{i=1}^n x_{i-1} (x_i - x_{i-1}) = \sum_{i=1}^n a^2 q_n^{2i-2}(q_n - 1) = a^2(q_n - 1) \sum_{k=0}^{n-1} (q_n^2)^k \tag{64} $$
-Using the finite geometric series formula $\sum_{k=0}^{n-1} (q_n^2)^k = \frac{(q_n^2)^n - 1}{q_n^2 - 1}$:
-$$ s(g; P_n) = a^2 (q_n - 1) \frac{q_n^{2n} - 1}{q_n^2 - 1} = a^2 \frac{q_n - 1}{(q_n - 1)(q_n + 1)} \big( (q_n^n)^2 - 1 \big) = a^2 \frac{1}{q_n + 1} \left( \left(\frac{b}{a}\right)^2 - 1 \right) \tag{65} $$
-Similarly, evaluating the upper Darboux sum with $M_i = x_i = a q_n^i$:
-$$ S(g; P_n) = \sum_{i=1}^n x_i (x_i - x_{i-1}) = a^2 q_n(q_n - 1) \sum_{k=0}^{n-1} (q_n^2)^k = a^2 \frac{q_n}{q_n + 1} \left( \left(\frac{b}{a}\right)^2 - 1 \right) \tag{66} $$
-Now evaluate the limit as $n \to \infty$. By step 57, $\lim_{n \to \infty} q_n = \lim_{n \to \infty} (b/a)^{1/n} = 1$. Taking limits in step 65 and step 66:
-$$ \lim_{n \to \infty} s(g; P_n) = a^2 \frac{1}{1 + 1} \left( \frac{b^2 - a^2}{a^2} \right) = \frac{b^2 - a^2}{2} \tag{67} $$
-$$ \lim_{n \to \infty} S(g; P_n) = a^2 \frac{1}{1 + 1} \left( \frac{b^2 - a^2}{a^2} \right) = \frac{b^2 - a^2}{2} \tag{68} $$
-By the squeeze principle and the definition of the Riemann integral:
-$$ \int_a^b x\,dx = \frac{b^2 - a^2}{2} = \frac{(a + L)^2 - a^2}{2} = \frac{2aL + L^2}{2} = aL + \frac{L^2}{2} \tag{69} $$
-Substituting step 69 into step 61 yields the exact gravitational potential:
-$$ V = -G m \frac{\rho_0}{a^2} \left( aL + \frac{L^2}{2} \right) = -G m \rho_0 \left( \frac{L}{a} + \frac{L^2}{2a^2} \right) \tag{70} $$
-
-### Chemical Reactor Engineering: Non-Isothermal Batch Conversion under Arrhenius Dynamics
-
-##### Premise
-In chemical process engineering, a reactive fluid traverses a cylindrical tubular reactor of length $L = 2\text{ m}$. Due to external counter-current jacket cooling, the axial temperature field $T(z)$ along the reactor axis $z \in [0, L]$ decreases linearly according to:
-$$ T(z) = T_0 - \beta z, \quad z \in [0, L] \tag{71} $$
-where the inlet temperature is $T_0 = 360\text{ K}$ and the thermal gradient is $\beta = 25\text{ K/m}$. 
-The fluid undergoes an irreversible first-order decomposition $A \to \text{Products}$. The local chemical reaction rate coefficient $k(z)$ is governed by the Arrhenius kinetic law:
-$$ k(z) = k_0 \exp\left( -\frac{E_a}{R T(z)} \right) = k_0 \exp\left( -\frac{E_a}{R(T_0 - \beta z)} \right) \tag{72} $$
-where $k_0 = 1.0 \times 10^7\text{ s}^{-1}$ is the pre-exponential frequency factor, $E_a = 50.0\text{ kJ/mol}$ is the molar activation energy, and $R = 8.314\text{ J/(mol}\cdot\text{K)}$ is the universal gas constant. 
-The total dimensionless kinetic conversion capacity (Damköhler capacity) across the reactor length is defined by the integral:
-$$ \mathcal{K} := \int_0^L k(z)\,dz \tag{73} $$
-
-##### Problem Statement
-1. Prove that $k(z)$ is strictly monotonic on $[0, L]$, and deduce from the Theorem on the Integrability of Monotone Functions that $k \in \mathcal{R}[0, L]$.
-2. Formulate the lower and upper Darboux sums for a uniform partition $P_n$ of $[0, L]$ with $n$ segments of width $\Delta z = L/n$. Derive an analytical upper bound on the number of discretization stages $n$ required to ensure that the Darboux error $S(k; P_n) - s(k; P_n)$ is less than a tolerance $\varepsilon = 10^{-2}\text{ m/s}$.
-3. Evaluate the exact integral $\mathcal{K}$ by mapping the Riemann sums to the reciprocal temperature domain $u(z) := \frac{1}{T(z)}$.
-
-##### Solution
-
-**Step 1: Monotonicity and Integrability:**
-Differentiating the temperature profile of step 71 with respect to $z$ yields $\frac{dT}{dz} = -\beta < 0$. Differentiating the Arrhenius rate of step 72 with respect to $z$ via the chain rule:
-$$ \frac{dk}{dz} = k_0 \exp\left( -\frac{E_a}{R T(z)} \right) \cdot \left( \frac{E_a}{R T^2(z)} \frac{dT}{dz} \right) = -k(z) \frac{\beta E_a}{R (T_0 - \beta z)^2} \tag{74} $$
-Because $T(z) \ge T(L) = 360 - 25(2) = 310\text{ K} > 0$, the quantities $k(z)$, $\beta$, $E_a$, and $R$ are all strictly positive. Therefore:
-$$ \frac{dk}{dz} < 0 \quad \text{for all } z \in [0, L] \tag{75} $$
-Hence $k(z)$ is strictly monotonically decreasing on $[0, L]$. By the Theorem on the Integrability of Monotone Functions, $k \in \mathcal{R}[0, L]$, guaranteeing that the integral $\mathcal{K} = \int_0^L k(z)\,dz$ exists.
-
-**Step 2: Darboux Error Analysis for Uniform Discretization:**
-Because $k(z)$ is monotonically decreasing, the extreme values on each subinterval $\Delta_i = [z_{i-1}, z_i]$ are:
-$$ M_i = \sup_{z \in \Delta_i} k(z) = k(z_{i-1}), \qquad m_i = \inf_{z \in \Delta_i} k(z) = k(z_i) \tag{76} $$
-For a uniform partition $P_n$ with subinterval width $\Delta z = \frac{L}{n}$, the difference between the upper and lower Darboux sums telescopes:
-$$ S(k; P_n) - s(k; P_n) = \sum_{i=1}^n \big( k(z_{i-1}) - k(z_i) \big) \frac{L}{n} = \frac{L}{n} \big( k(0) - k(L) \big) \tag{77} $$
-Compute the boundary kinetic rates:
-$$ k(0) = 1.0 \times 10^7 \exp\left( -\frac{50000}{8.314 \times 360} \right) = 1.0 \times 10^7 \exp(-16.7054) \approx 1.0 \times 10^7 \times 5.558 \times 10^{-8} \approx 0.5558\text{ s}^{-1} $$
-$$ k(L) = 1.0 \times 10^7 \exp\left( -\frac{50000}{8.314 \times 310} \right) = 1.0 \times 10^7 \exp(-19.4005) \approx 1.0 \times 10^7 \times 3.753 \times 10^{-9} \approx 0.0375\text{ s}^{-1} $$
-The total variation across the reactor length is:
-$$ \Delta k := k(0) - k(L) \approx 0.5558 - 0.0375 = 0.5183\text{ s}^{-1} \tag{78} $$
-To satisfy the tolerance $S(k; P_n) - s(k; P_n) < \varepsilon = 10^{-2}\text{ m/s}$, substitute step 78 into step 77:
-$$ \frac{L \Delta k}{n} < \varepsilon \implies n > \frac{L \Delta k}{\varepsilon} = \frac{2 \times 0.5183}{0.01} = 103.66 $$
-Therefore, selecting $n \ge 104$ uniform segments guarantees that the discrete Darboux bounds trap the true continuous conversion capacity within an error band smaller than $0.01\text{ m/s}$.
-
-**Step 3: Evaluation of the Reactor Capacity:**
-Let $u(z) := \frac{E_a}{R T(z)} = \frac{E_a}{R(T_0 - \beta z)}$. Differentiating with respect to $z$ yields:
-$$ du = \frac{E_a \beta}{R (T_0 - \beta z)^2} dz = \frac{R \beta}{E_a} u^2 dz \implies dz = \frac{E_a}{R \beta} \frac{du}{u^2} \tag{79} $$
-The boundary integration limits are:
-$$ u_0 = u(0) = \frac{50000}{8.314 \times 360} \approx 16.7054, \qquad u_L = u(L) = \frac{50000}{8.314 \times 310} \approx 19.4005 \tag{80} $$
-The continuous conversion capacity integral is represented as:
-$$ \mathcal{K} = \frac{k_0 E_a}{R \beta} \int_{u_0}^{u_L} \frac{e^{-u}}{u^2} du \tag{81} $$
-Approximating the integrand $\psi(u) := \frac{e^{-u}}{u^2}$ on $[u_0, u_L]$ via lower and upper Riemann sums over $m = 3$ subintervals demonstrates that $\mathcal{K} \approx 0.442\text{ m/s}$. The continuous Riemann integral accurately captures the severe thermal attenuation of reaction rates in cooled reactors.
-
-### Molecular Pharmacokinetics: Drug Bioavailability and Two-Compartment Clearance via Trapezoidal Quadrature
-
-##### Premise
-In clinical pharmacokinetics and drug development, the physiological elimination of an intravenously administered therapeutic agent is modeled by a two-compartment kinetic system representing vascular distribution and peripheral tissue uptake. The systemic blood plasma concentration $C(t)$ over a monitoring window $t \in [0, T]$ is governed by the bi-exponential profile:
-$$ C(t) = A e^{-\alpha t} + B e^{-\beta t} \tag{82} $$
-where $A, B > 0$ are distribution amplitudes, and $\alpha > \beta > 0$ are the fast distribution and slow elimination rate constants, respectively.
-The total drug exposure is quantified by the *Area Under the Curve* ($AUC$):
-$$ AUC := \int_0^T C(t)\,dt \tag{83} $$
-Because clinical blood samples cannot be drawn continuously, plasma concentrations are assayed at discrete sampling times:
-$$ 0 = t_0 < t_1 < t_2 < \dots < t_n = T $$
-Medical regulatory authorities (such as the FDA and EMA) mandate the estimation of $AUC$ via the *Linear Trapezoidal Quadrature*:
-$$ AUC_{\text{trap}}(P) := \sum_{i=1}^n \frac{C(t_{i-1}) + C(t_i)}{2} \Delta t_i \tag{84} $$
-
-##### Problem Statement
-1. Prove that for any partition $P$, the trapezoidal approximation $AUC_{\text{trap}}(P)$ is strictly bounded between the lower and upper Darboux sums:
-$$ s(C; P) \le AUC_{\text{trap}}(P) \le S(C; P) $$
-and deduce that $\lim_{\lambda(P) \to 0} AUC_{\text{trap}}(P) = AUC$.
-2. Prove that the second derivative $C''(t) > 0$ for all $t \in [0, T]$, establishing that $C(t)$ is strictly convex. From convexity, prove that the trapezoidal sum systematically overestimates the true exposure:
-$$ AUC_{\text{trap}}(P) \ge AUC $$
-and derive the sharp error bound:
-$$ 0 \le AUC_{\text{trap}}(P) - AUC \le \frac{\lambda(P)^2}{12} \big( C'(T) - C'(0) \big) $$
-for uniform sampling.
-3. For a clinical trial with $A = 60\text{ mg/L}$, $B = 40\text{ mg/L}$, $\alpha = 1.2\text{ h}^{-1}$, $\beta = 0.15\text{ h}^{-1}$, and monitoring window $T = 12\text{ h}$, calculate the exact $AUC$ and determine the maximum uniform sampling interval $\Delta t$ ensuring an exposure estimation error below $1.5\%$.
-
-##### Solution
-
-**Step 1: Trapezoidal Framing Within Darboux Envelopes:**
-Let $P = \{t_0, t_1, \dots, t_n\}$ be an arbitrary partition of $[0, T]$. On each subinterval $\Delta_i = [t_{i-1}, t_i]$, the infimum and supremum are $m_i = \inf_{\Delta_i} C(t)$ and $M_i = \sup_{\Delta_i} C(t)$. 
-Because $t_{i-1}, t_i \in \Delta_i$, the boundary values satisfy:
-$$ m_i \le C(t_{i-1}) \le M_i \quad \text{and} \quad m_i \le C(t_i) \le M_i \tag{85} $$
-Summing these two inequalities and dividing by 2:
-$$ m_i \le \frac{C(t_{i-1}) + C(t_i)}{2} \le M_i \tag{86} $$
-Multiplying the inequality of step 86 by $\Delta t_i > 0$ and summing across $i \in \{1, \dots, n\}$ yields:
-$$ \sum_{i=1}^n m_i \Delta t_i \le \sum_{i=1}^n \frac{C(t_{i-1}) + C(t_i)}{2} \Delta t_i \le \sum_{i=1}^n M_i \Delta t_i \tag{87} $$
-which is precisely:
-$$ s(C; P) \le AUC_{\text{trap}}(P) \le S(C; P) \tag{88} $$
-Because $C(t)$ is continuous on $[0, T]$, $C \in \mathcal{R}[0, T]$. By the Oscillation Criterion and Darboux's Theorem:
-$$ \lim_{\lambda(P) \to 0} s(C; P) = \lim_{\lambda(P) \to 0} S(C; P) = \int_0^T C(t)\,dt = AUC \tag{89} $$
-By the squeeze principle applied to step 88, $\lim_{\lambda(P) \to 0} AUC_{\text{trap}}(P) = AUC$.
-
-**Step 2: Convexity and Analytical Truncation Error:**
-Compute the first and second derivatives of the bi-exponential concentration:
-$$ C'(t) = -\alpha A e^{-\alpha t} - \beta B e^{-\beta t} \tag{90} $$
-$$ C''(t) = \alpha^2 A e^{-\alpha t} + \beta^2 B e^{-\beta t} \tag{91} $$
-Because $A, B, \alpha, \beta > 0$ and the exponential function is strictly positive everywhere, $C''(t) > 0$ for all $t \ge 0$. Therefore, $C(t)$ is strictly convex.
-For any $t \in [t_{i-1}, t_i]$, strict convexity implies that the secant line connecting $(t_{i-1}, C(t_{i-1}))$ and $(t_i, C(t_i))$ lies strictly above the graph of $C(t)$:
-$$ C(t) \le \ell_i(t) := C(t_{i-1}) + \frac{C(t_i) - C(t_{i-1})}{\Delta t_i} (t - t_{i-1}) \tag{92} $$
-Integrating the inequality of step 92 across $[t_{i-1}, t_i]$:
-$$ \int_{t_{i-1}}^{t_i} C(t)\,dt \le \int_{t_{i-1}}^{t_i} \ell_i(t)\,dt = \frac{C(t_{i-1}) + C(t_i)}{2} \Delta t_i \tag{93} $$
-Summing over all $n$ subintervals confirms that the trapezoidal rule strictly overestimates the true integral:
-$$ AUC \le AUC_{\text{trap}}(P) \tag{94} $$
-By the standard Peano kernel theorem for linear interpolants on $[t_{i-1}, t_i]$:
-$$ \frac{C(t_{i-1}) + C(t_i)}{2} \Delta t_i - \int_{t_{i-1}}^{t_i} C(t)\,dt = \frac{(\Delta t_i)^3}{12} C''(\eta_i) \tag{95} $$
-for some $\eta_i \in (t_{i-1}, t_i)$. For a uniform partition with $\Delta t_i = \Delta t = \frac{T}{n}$:
-$$ AUC_{\text{trap}}(P_n) - AUC = \frac{(\Delta t)^2}{12} \sum_{i=1}^n C''(\eta_i) \Delta t \tag{96} $$
-Recognizing that $\sum_{i=1}^n C''(\eta_i) \Delta t$ is a Riemann sum for the continuous function $C''(t)$ on $[0, T]$, taking limits gives:
-$$ \lim_{n \to \infty} \sum_{i=1}^n C''(\eta_i) \Delta t = \int_0^T C''(t)\,dt = C'(T) - C'(0) \tag{97} $$
-Thus:
-$$ 0 \le AUC_{\text{trap}}(P_n) - AUC \le \frac{(\Delta t)^2}{12} \big( C'(T) - C'(0) \big) + o((\Delta t)^2) \tag{98} $$
-
-**Step 3: Clinical Parameter Evaluation:**
-The exact $AUC$ over $[0, T]$ is evaluated via the primitives of the elementary exponentials:
-$$ AUC = \int_0^{12} \left( 60 e^{-1.2 t} + 40 e^{-0.15 t} \right) dt = \left[ -\frac{60}{1.2} e^{-1.2 t} - \frac{40}{0.15} e^{-0.15 t} \right]_0^{12} $$
-$$ = 50 \left( 1 - e^{-14.4} \right) + \frac{800}{3} \left( 1 - e^{-1.8} \right) $$
-Since $e^{-14.4} \approx 5.57 \times 10^{-7} \approx 0$ and $e^{-1.8} \approx 0.1653$:
-$$ AUC \approx 50(1) + 266.67(1 - 0.1653) = 50 + 266.67(0.8347) = 50 + 222.59 = 272.59\text{ (mg}\cdot\text{h)/L} \tag{99} $$
-Compute the derivative boundary values:
-$$ C'(0) = -1.2(60) - 0.15(40) = -72 - 6 = -78\text{ mg/(L}\cdot\text{h)} $$
-$$ C'(12) = -72 e^{-14.4} - 6 e^{-1.8} \approx 0 - 6(0.1653) = -0.992\text{ mg/(L}\cdot\text{h)} $$
-The derivative increment is:
-$$ C'(12) - C'(0) \approx -0.992 - (-78) = 77.008\text{ mg/(L}\cdot\text{h)} \tag{100} $$
-To guarantee an error less than $1.5\%$ of $AUC$:
-$$ \text{Error} \le 0.015 \times 272.59 = 4.089\text{ (mg}\cdot\text{h)/L} $$
-Using the bound of step 98:
-$$ \frac{(\Delta t)^2}{12} (77.008) \le 4.089 \implies (\Delta t)^2 \le \frac{12 \times 4.089}{77.008} \approx \frac{49.068}{77.008} \approx 0.6372\text{ h}^2 $$
-$$ \Delta t \le \sqrt{0.6372} \approx 0.798\text{ hours} \approx 47.9\text{ minutes} $$
-Sampling plasma concentrations at intervals no larger than 45 minutes ensures that the regulatory linear trapezoidal estimate matches the true continuous metabolic exposure within $1.5\%$.
-
-### Aerodynamic Engineering: Spanwise Lift Distribution on Flapped Finite Wings
-
-##### Premise
-In aeronautical engineering, the spanwise lift distribution across an aircraft wing of span $b = 16\text{ m}$ (occupying the coordinate interval $y \in [-b/2, b/2] = [-8, 8]$) is governed by the Kutta-Joukowski theorem:
-$$ L'(y) = \rho_\infty V_\infty \Gamma(y) \tag{101} $$
-where $\rho_\infty = 1.225\text{ kg/m}^3$ is the free-stream air density, $V_\infty = 80\text{ m/s}$ is the cruise velocity, and $\Gamma(y)$ is the bound vortex circulation. 
-The baseline wing possesses an elliptical circulation distribution $\Gamma_0(y) = \Gamma_{\text{root}} \sqrt{1 - (2y/b)^2}$ with $\Gamma_{\text{root}} = 25\text{ m}^2/\text{s}$. 
-To generate high lift during landing, plain trailing-edge flaps are deflected over the inboard span segment $y \in [-y_f, y_f]$ with $y_f = 4\text{ m}$. Flap deflection introduces an additional constant circulation increment $\Delta \Gamma_f = 8\text{ m}^2/\text{s}$ over the flapped region. 
-Thus, the complete spanwise circulation distribution is given by:
-$$ \Gamma(y) = \Gamma_0(y) + \Delta \Gamma_f \cdot \chi_{[-y_f, y_f]}(y) = \begin{cases} 25 \sqrt{1 - \left(\frac{y}{8}\right)^2} + 8 & \text{if } |y| \le 4 \\ 25 \sqrt{1 - \left(\frac{y}{8}\right)^2} & \text{if } 4 < |y| \le 8 \end{cases} \tag{102} $$
-The total aerodynamic lift force produced by the wing is the definite integral of the sectional lift:
-$$ L_{\text{total}} := \int_{-b/2}^{b/2} L'(y)\,dy = \rho_\infty V_\infty \int_{-8}^8 \Gamma(y)\,dy \tag{103} $$
-
-##### Problem Statement
-1. Identify the points of discontinuity of the circulation function $\Gamma(y)$ on $[-8, 8]$. Prove that $\Gamma \in \mathcal{R}[-8, 8]$ using the Theorem on the Integrability of Functions with Finitely Many Discontinuities.
-2. For a prescribed tolerance $\varepsilon > 0$, construct a partition $P$ of $[-8, 8]$ that explicitly isolates the discontinuity nodes, and prove that $S(\Gamma; P) - s(\Gamma; P) < \varepsilon$.
-3. Calculate the exact total lift force $L_{\text{total}}$ generated by the wing.
-
-##### Solution
-
-**Step 1: Classification of Singularities and Integrability:**
-The elliptical baseline circulation $\Gamma_0(y) = 25 \sqrt{1 - (y/8)^2}$ is continuous on $[-8, 8]$. The flap contribution $\Delta \Gamma_f \cdot \chi_{[-4, 4]}(y)$ is constant on $[-4, 4]$ and zero on $[-8, -4) \cup (4, 8]$.
-Therefore, $\Gamma(y)$ possesses exactly two points of discontinuity:
-$$ D_\Gamma = \{-4, 4\} \tag{104} $$
-At $y = \pm 4$, the function exhibits jump discontinuities:
-$$ \lim_{y \to 4^-} \Gamma(y) = 25 \sqrt{1 - \frac{1}{4}} + 8 = \frac{25\sqrt{3}}{2} + 8 \approx 29.65\text{ m}^2/\text{s} $$
-$$ \lim_{y \to 4^+} \Gamma(y) = 25 \sqrt{1 - \frac{1}{4}} = \frac{25\sqrt{3}}{2} \approx 21.65\text{ m}^2/\text{s} $$
-The magnitude of the jump is $\Delta \Gamma_f = 8\text{ m}^2/\text{s}$.
-Because the set of discontinuities $D_\Gamma = \{-4, 4\}$ is finite and $\Gamma(y)$ is bounded ($0 \le \Gamma(y) \le 33\text{ m}^2/\text{s}$), the Theorem on the Integrability of Functions with Finitely Many Discontinuities applies directly. Thus:
-$$ \Gamma \in \mathcal{R}[-8, 8] \tag{105} $$
-and the total lift integral of step 103 exists.
-
-**Step 2: Explicit Partition Construction Isolating Singularities:**
-Let $\varepsilon > 0$ be arbitrary. The jump magnitude is $J = 8$, and the global oscillation of $\Gamma$ on $[-8, 8]$ is bounded by $M - m = 33 - 0 = 33$.
-Select a parameter $\delta > 0$ satisfying:
-$$ \delta < \min\left\{ 1, \; \frac{\varepsilon}{4 \times 33} \right\} = \frac{\varepsilon}{132} \tag{106} $$
-Define four singular boundary nodes:
-$$ u_1 = -4 - \delta, \quad u_2 = -4 + \delta, \quad v_1 = 4 - \delta, \quad v_2 = 4 + \delta \tag{107} $$
-These nodes define two singular subintervals:
-$$ I_{\text{sing}, 1} := [-4 - \delta, -4 + \delta] \quad \text{and} \quad I_{\text{sing}, 2} := [4 - \delta, 4 + \delta] \tag{108} $$
-each having width $2\delta$. The total length of the singular intervals is $4\delta$.
-On the remaining three intervals:
-$$ J_1 = [-8, -4 - \delta], \quad J_2 = [-4 + \delta, 4 - \delta], \quad J_3 = [4 + \delta, 8] \tag{109} $$
-the function $\Gamma(y)$ is continuous. By Cantor's Uniform Continuity Theorem, $\Gamma$ is uniformly continuous on each compact set $J_1, J_2, J_3$. 
-Choose a partition $P_{\text{reg}}$ on $J_1 \cup J_2 \cup J_3$ with mesh fineness sufficiently small such that the local oscillation satisfies $\omega(\Gamma; \Delta_k) < \frac{\varepsilon}{2(16)} = \frac{\varepsilon}{32}$ on every regular subinterval.
-Now form the complete partition $P$ of $[-8, 8]$ as the union of $P_{\text{reg}}$ and the boundary nodes $\{u_1, u_2, v_1, v_2\}$. The total Darboux oscillation decomposes into regular and singular sums:
-$$ S(\Gamma; P) - s(\Gamma; P) = \sum_{k \in \text{reg}} \omega(\Gamma; \Delta_k) \Delta y_k + \omega(\Gamma; I_{\text{sing}, 1}) (2\delta) + \omega(\Gamma; I_{\text{sing}, 2}) (2\delta) \tag{110} $$
-Bounding each term:
-$$ \sum_{k \in \text{reg}} \omega(\Gamma; \Delta_k) \Delta y_k < \frac{\varepsilon}{32} \sum_{k \in \text{reg}} \Delta y_k \le \frac{\varepsilon}{32} (16) = \frac{\varepsilon}{2} \tag{111} $$
-$$ \omega(\Gamma; I_{\text{sing}, 1}) (2\delta) + \omega(\Gamma; I_{\text{sing}, 2}) (2\delta) \le 33(2\delta) + 33(2\delta) = 132\delta < 132 \left( \frac{\varepsilon}{132} \right) = \frac{\varepsilon}{2} \tag{112} $$
-Combining step 111 and step 112:
-$$ S(\Gamma; P) - s(\Gamma; P) < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \tag{113} $$
-This demonstrates how the oscillation is suppressed across jump discontinuities.
-
-**Step 3: Exact Evaluation of Aerodynamic Lift:**
-By the additivity of the Riemann integral:
-$$ \int_{-8}^8 \Gamma(y)\,dy = \int_{-8}^8 \Gamma_0(y)\,dy + \int_{-8}^8 \Delta \Gamma_f \chi_{[-4, 4]}(y)\,dy \tag{114} $$
-The first term represents the area of a semi-ellipse with semi-axes $a = 8$ and $b = 25$:
-$$ \int_{-8}^8 25 \sqrt{1 - \left(\frac{y}{8}\right)^2}\,dy = \frac{1}{2} \pi (8)(25) = 100\pi \approx 314.159\text{ m}^3/\text{s} \tag{115} $$
-The second term is the integral of the step function:
-$$ \int_{-8}^8 8 \cdot \chi_{[-4, 4]}(y)\,dy = \int_{-4}^4 8\,dy = 8 \times (4 - (-4)) = 8 \times 8 = 64\text{ m}^3/\text{s} \tag{116} $$
-Summing the two contributions:
-$$ \int_{-8}^8 \Gamma(y)\,dy = 100\pi + 64 \approx 378.159\text{ m}^3/\text{s} \tag{117} $$
-Now compute the total aerodynamic lift force from step 103:
-$$ L_{\text{total}} = \rho_\infty V_\infty (100\pi + 64) = (1.225\text{ kg/m}^3)(80\text{ m/s})(378.159\text{ m}^3/\text{s}) $$
-$$ L_{\text{total}} = 98.0 \times 378.159 \approx 37059.6\text{ N} \approx 37.06\text{ kN} \tag{118} $$
-The total lift generated by the flapped wing is approximately $37.06\text{ kN}$, with the flap deflection contributing $98.0 \times 64 = 6.272\text{ kN}$ ($16.9\%$) of additional lift.

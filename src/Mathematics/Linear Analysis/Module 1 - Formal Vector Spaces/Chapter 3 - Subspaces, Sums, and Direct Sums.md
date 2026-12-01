@@ -344,220 +344,216 @@ write "$x = 1.5$" at (1.5, 0.3) in gray, right
 #  Applications of Subspaces, Sums, and Direct Sums
 The criteria for subspaces, intersections, subspace sums, and direct-sum decompositions govern constrained state spaces and unique component separation across chemical engineering, structural mechanics, classical physics, aerodynamics, and robotics.
 
-### Chemical Engineering: Elemental Conservation Subspaces and Feed Constraints
+>[!example]- Example: Elemental Conservation Subspaces and Feed Constraints (Chemical Engineering)
+>**Premise:**
+>Consider a closed gas-phase chemical reactor tracking molar changes of four species arranged in the fixed tuple $(\text{CH}_4, \text{H}_2\text{O}, \text{CO}, \text{H}_2)$ as a state vector $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ (in moles). Conservation of carbon ($\text{C}$), oxygen ($\text{O}$), and hydrogen ($\text{H}$) atoms restricts admissible reaction-change vectors to subsets satisfying the homogeneous atomic balance equations:
+>$$
+>\begin{gather}
+>U_{\text{C}} := \{x \in \mathbb{R}^4 : x_1 + x_3 = 0\}, \quad U_{\text{O}} := \{x \in \mathbb{R}^4 : x_2 + x_3 = 0\}, \quad U_{\text{H}} := \{x \in \mathbb{R}^4 : 4x_1 + 2x_2 + 2x_4 = 0\} \tag{8}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Verify via *Theorem: Subspace Criterion* that $U_{\text{H}}$ (and identically $U_{\text{C}}$ and $U_{\text{O}}$) is a subspace of $\mathbb{R}^4$.
+>2. Formulate the simultaneous conservation space $U := U_{\text{C}} \cap U_{\text{O}} \cap U_{\text{H}}$ using *Proposition: Arbitrary Intersections of Subspaces*, and verify closure concretely using the steam-reforming vector $\nu = (-1, -1, 1, 3)$, an isotopic scaled shift $w = (-2.5, -2.5, 2.5, 7.5)$, and their linear combination $2\nu - w$.
+>3. For an open reactor injecting methane and steam at a fixed combined molar feed $b \in \mathbb{R}$, determine for which values of $b$ the constrained state set $W_b := \{x \in \mathbb{R}^4 : x_1 + x_2 = b\}$ forms a subspace of $\mathbb{R}^4$, testing both $b = 0$ and $b = 5.0\text{ mol}$.
+>
+>**Solution:**
+>
+>**Step 1: Subspace Verification via the Subspace Criterion:**
+>Test $U_{\text{H}}$ against *Theorem: Subspace Criterion*:
+>- *Additive Identity:* Substituting $0_{\mathbb{R}^4} = (0, 0, 0, 0)$ gives $4(0) + 2(0) + 2(0) = 0$, so $0_{\mathbb{R}^4} \in U_{\text{H}}$.
+>- *Closure under Addition:* If $u = (u_1, u_2, u_3, u_4) \in U_{\text{H}}$ and $w = (w_1, w_2, w_3, w_4) \in U_{\text{H}}$, then $(u + w)_k = u_k + w_k$ satisfies:
+>$$
+>\begin{gather}
+>4(u_1 + w_1) + 2(u_2 + w_2) + 2(u_4 + w_4) = (4u_1 + 2u_2 + 2u_4) + (4w_1 + 2w_2 + 2w_4) = 0 + 0 = 0 \tag{9}
+>\end{gather}
+>$$
+>Hence $u + w \in U_{\text{H}}$.
+>- *Closure under Scalar Multiplication:* For any scalar $a \in \mathbb{R}$ and $u \in U_{\text{H}}$, scaling yields:
+>$$
+>\begin{gather}
+>4(au_1) + 2(au_2) + 2(au_4) = a(4u_1 + 2u_2 + 2u_4) = a \cdot 0 = 0 \tag{10}
+>\end{gather}
+>$$
+>Hence $au \in U_{\text{H}}$, so $U_{\text{H}}$ is a subspace of $\mathbb{R}^4$. Identical checks confirm that $U_{\text{C}}$ and $U_{\text{O}}$ are subspaces of $\mathbb{R}^4$.
+>
+>**Step 2: Simultaneous Stoichiometric Conservation via Subspace Intersection:**
+>Any chemically valid closed-reactor change must conserve $\text{C}$, $\text{O}$, and $\text{H}$ simultaneously, lying in $U := U_{\text{C}} \cap U_{\text{O}} \cap U_{\text{H}}$. By *Proposition: Arbitrary Intersections of Subspaces*, $U$ is automatically a subspace of $\mathbb{R}^4$ without re-checking the axioms. Verify this concretely on the steam-reforming vector $\nu = (-1, -1, 1, 3)$ and an isotopic scaled shift $w = (-2.5, -2.5, 2.5, 7.5)$: both satisfy step 8, and their combination $2\nu - w = (0.5, 0.5, -0.5, -1.5)$ also lies in $U$ ($0.5 - 0.5 = 0$, $0.5 - 0.5 = 0$, and $4(0.5) + 2(0.5) + 2(-1.5) = 0$).
+>
+>**Step 3: Non-Subspace Behavior under a Nonzero External Feed Constraint:**
+>Suppose an open reactor injects methane and steam at a fixed combined molar feed $b \in \mathbb{R}$, restricting states to:
+>$$
+>\begin{gather}
+>W_b := \{x \in \mathbb{R}^4 : x_1 + x_2 = b\} \tag{11}
+>\end{gather}
+>$$
+>If $b = 0$, the exact verification of steps 9 and 10 proves $W_0$ is a subspace of $\mathbb{R}^4$. If $b \neq 0$ (for example, $b = 5.0\text{ mol}$), then $0_{\mathbb{R}^4} = (0, 0, 0, 0)$ satisfies $0 + 0 = 0 \neq b$, violating item 1 of *Theorem: Subspace Criterion*. Furthermore, taking $u = (3.0, 2.0, 0, 0) \in W_5$ and $w = (1.0, 4.0, 0, 0) \in W_5$ gives $u + w = (4.0, 6.0, 0, 0)$ with first-two-coordinate sum $4.0 + 6.0 = 10.0 \neq 5.0$, violating additive closure. Thus step 11 defines a subspace of $\mathbb{R}^4$ if and only if $b = 0$.
 
-##### Premise
-Consider a closed gas-phase chemical reactor tracking molar changes of four species arranged in the fixed tuple $(\text{CH}_4, \text{H}_2\text{O}, \text{CO}, \text{H}_2)$ as a state vector $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ (in moles). Conservation of carbon ($\text{C}$), oxygen ($\text{O}$), and hydrogen ($\text{H}$) atoms restricts admissible reaction-change vectors to subsets satisfying the homogeneous atomic balance equations:
-$$
-\begin{gather}
-U_{\text{C}} := \{x \in \mathbb{R}^4 : x_1 + x_3 = 0\}, \quad U_{\text{O}} := \{x \in \mathbb{R}^4 : x_2 + x_3 = 0\}, \quad U_{\text{H}} := \{x \in \mathbb{R}^4 : 4x_1 + 2x_2 + 2x_4 = 0\} \tag{8}
-\end{gather}
-$$
+>[!example]- Example: Clamped and Multi-Pier Beam Deflection Subspaces (Structural Engineering)
+>**Premise:**
+>In small-deflection Euler–Bernoulli beam analysis along a bridge deck of length $L = 10\text{ m}$, transverse deflection profiles form elements of the space $C([0, 10])$ of continuous real-valued functions on $[0, 10]$. By *Theorem: Subspace Criterion* and [[Proof of Preservation of Continuity under Algebraic Field Operations]], $C([0, 10])$ is a subspace of $\mathbb{R}^{[0, 10]}$.
+>
+>Consider the endpoint support sets and intermediate pier support sets indexed by $x_\alpha \in (0, 10)$:
+>$$
+>\begin{align}
+>U_0 &:= \{w \in C([0, 10]) : w(0) = 0\}, \qquad U_{10} := \{w \in C([0, 10]) : w(10) = 0\}, \\[2mm]
+>U_\alpha &:= \{w \in C([0, 10]) : w(x_\alpha) = 0\} \tag{12}
+>\end{align}
+>$$
+>
+>**Problem Statement:**
+>1. Verify via *Theorem: Subspace Criterion* that every individual support set $U_s := \{w \in C([0, 10]) : w(s) = 0\}$ for $s \in [0, 10]$ is a subspace of $C([0, 10])$ and of $\mathbb{R}^{[0, 10]}$.
+>2. Formulate the space $U_{\text{bridge}}$ of admissible deflections compatible with endpoint pins and rigid piers at every point in an arbitrary nonempty subset $P \subseteq (0, 10)$ (including $P = \{2.5, 5.0, 7.5\}$ or $P = [4.0, 6.0]$), prove that $U_{\text{bridge}}$ is a subspace of $C([0, 10])$, and verify superposition explicitly for $P = \{5.0\}$ using $w_1(x) = \sin\!\left(\frac{\pi x}{5}\right)$ and $w_2(x) = x(x - 5)(10 - x)$ via $3w_1 - 0.1w_2$.
+>3. Determine whether the admissible deflection set $S_\delta := \{w \in C([0, 10]) : w(10) = -0.02\}$ under a right-abutment vertical settlement $\delta = -0.02\text{ m}$ forms a subspace of $C([0, 10])$.
+>
+>**Solution:**
+>
+>**Step 1: Verification of Individual Support Subspaces:**
+>For any fixed support coordinate $s \in [0, 10]$, let $U_s := \{w \in C([0, 10]) : w(s) = 0\}$.
+>- The zero deflection $0_{C([0, 10])}(x) := 0$ satisfies $0_{C([0, 10])}(s) = 0$, so $0_{C([0, 10])} \in U_s$.
+>- If $w_1, w_2 \in U_s$ and $a \in \mathbb{R}$, pointwise addition and scalar multiplication give $(w_1 + w_2)(s) = w_1(s) + w_2(s) = 0 + 0 = 0$ and $(aw_1)(s) = a w_1(s) = a \cdot 0 = 0$. Because $C([0, 10])$ is closed under addition and scalar multiplication, $w_1 + w_2, aw_1 \in U_s$.
+>- By *Theorem: Subspace Criterion*, every $U_s$ in step 12 is a subspace of $C([0, 10])$ (and therefore of $\mathbb{R}^{[0, 10]}$).
+>
+>**Step 2: Arbitrary Pier Constraints via Subspace Intersection:**
+>Suppose the bridge rests on rigid piers at every point in an arbitrary nonempty subset $P \subseteq (0, 10)$ (for instance $P = \{2.5, 5.0, 7.5\}$, or even an infinite continuous foundation bed $P = [4.0, 6.0]$). All deflections compatible with both endpoint pins and every pier in $P$ form the intersection:
+>$$
+>\begin{gather}
+>U_{\text{bridge}} := U_0 \cap U_{10} \cap \bigcap_{s \in P} U_s \tag{13}
+>\end{gather}
+>$$
+>By *Proposition: Arbitrary Intersections of Subspaces*, step 13 is guaranteed to be a subspace of $C([0, 10])$ regardless of whether $P$ is finite or infinite. For $P = \{5.0\}$, verify explicitly that the two distinct continuous modes $w_1(x) = \sin\!\left(\frac{\pi x}{5}\right)$ and $w_2(x) = x(x - 5)(10 - x)$ both satisfy $w_k(0) = w_k(5) = w_k(10) = 0$, and their scaled superposition $(3w_1 - 0.1 w_2)(x)$ vanishes at $x \in \{0, 5, 10\}$ while remaining continuous on $[0, 10]$.
+>
+>**Step 3: Failure under Differential Foundation Settlement:**
+>If the right abutment experiences a nonzero vertical settlement $\delta = -0.02\text{ m}$, the admissible deflections lie in $S_\delta := \{w \in C([0, 10]) : w(10) = -0.02\}$. Because $0_{C([0, 10])}(10) = 0 \neq -0.02$, the zero function is excluded and $S_\delta$ is not a subspace of $C([0, 10])$.
 
-##### Problem Statement
-1. Verify via *Theorem: Subspace Criterion* that $U_{\text{H}}$ (and identically $U_{\text{C}}$ and $U_{\text{O}}$) is a subspace of $\mathbb{R}^4$.
-2. Formulate the simultaneous conservation space $U := U_{\text{C}} \cap U_{\text{O}} \cap U_{\text{H}}$ using *Proposition: Arbitrary Intersections of Subspaces*, and verify closure concretely using the steam-reforming vector $\nu = (-1, -1, 1, 3)$, an isotopic scaled shift $w = (-2.5, -2.5, 2.5, 7.5)$, and their linear combination $2\nu - w$.
-3. For an open reactor injecting methane and steam at a fixed combined molar feed $b \in \mathbb{R}$, determine for which values of $b$ the constrained state set $W_b := \{x \in \mathbb{R}^4 : x_1 + x_2 = b\}$ forms a subspace of $\mathbb{R}^4$, testing both $b = 0$ and $b = 5.0\text{ mol}$.
+>[!example]- Example: Homogeneous versus Forced Harmonic Oscillator Solution Sets (Classical Physics)
+>**Premise:**
+>Consider an undamped mechanical harmonic oscillator of natural angular frequency $\omega > 0$ governed on $\mathbb{R}$ by the second-order differential equation $y''(t) + \omega^2 y(t) = F_0$, where $y : \mathbb{R} \to \mathbb{R}$ is the displacement and $F_0 \in \mathbb{R}$ is a constant external driving acceleration. Let $C^2(\mathbb{R}) \subseteq \mathbb{R}^{\mathbb{R}}$ denote the set of all twice-differentiable real-valued functions on $\mathbb{R}$.
+>
+>**Problem Statement:**
+>1. Prove via *Theorem: Subspace Criterion* and [[Proof of The Linearity of Differentiation]] that $C^2(\mathbb{R})$ is a subspace of $\mathbb{R}^{\mathbb{R}}$.
+>2. For the unforced system ($F_0 = 0$), prove that $U_{\text{hom}} := \{y \in C^2(\mathbb{R}) : y''(t) + \omega^2 y(t) = 0 \text{ for all } t \in \mathbb{R}\}$ is a subspace of $C^2(\mathbb{R})$ and of $\mathbb{R}^{\mathbb{R}}$, and verify superposition for the concrete modes $y_1(t) = 3\cos(\omega t)$ and $y_2(t) = -4\sin(\omega t)$.
+>3. For the forced system with $F_0 = 10\text{ m/s}^2$ and $\omega = 2\text{ rad/s}$, determine whether $U_{\text{forced}} := \{y \in C^2(\mathbb{R}) : y''(t) + 4y(t) = 10 \text{ for all } t \in \mathbb{R}\}$ is a subspace using the zero function and the static equilibrium offset $y_p(t) := 2.5$, and show that the difference $y_a - y_b$ of any two forced solutions $y_a, y_b \in U_{\text{forced}}$ lies in $U_{\text{hom}}$.
+>
+>**Solution:**
+>
+>**Step 1: Ambient Subspace $C^2(\mathbb{R})$:**
+>The identically zero function $0_{\mathbb{R}^{\mathbb{R}}}$ is twice differentiable with $0'' = 0$. If $y_1, y_2 \in C^2(\mathbb{R})$ and $a \in \mathbb{R}$, applying [[Proof of The Linearity of Differentiation]] once establishes that $y_1 + y_2$ and $ay_1$ are differentiable with $(y_1 + y_2)' = y_1' + y_2'$ and $(ay_1)' = a y_1'$. Applying [[Proof of The Linearity of Differentiation]] a second time establishes that $y_1' + y_2'$ and $ay_1'$ are differentiable with:
+>$$
+>\begin{gather}
+>(y_1 + y_2)'' = y_1'' + y_2'', \qquad (ay_1)'' = a y_1'' \tag{14}
+>\end{gather}
+>$$
+>By *Theorem: Subspace Criterion*, $C^2(\mathbb{R})$ is a subspace of $\mathbb{R}^{\mathbb{R}}$.
+>
+>**Step 2: Homogeneous Solution Set ($F_0 = 0$):**
+>Define the unforced solution set $U_{\text{hom}} := \{y \in C^2(\mathbb{R}) : y''(t) + \omega^2 y(t) = 0 \text{ for all } t \in \mathbb{R}\}$.
+>- *Zero Solution:* $0_{\mathbb{R}^{\mathbb{R}}}''(t) + \omega^2 \cdot 0 = 0$, so $0_{\mathbb{R}^{\mathbb{R}}} \in U_{\text{hom}}$.
+>- *Superposition:* For any $y_1, y_2 \in U_{\text{hom}}$ and $a \in \mathbb{R}$, substituting step 14 yields:
+>$$
+>\begin{align}
+>(y_1 + y_2)''(t) + \omega^2 (y_1 + y_2)(t) &= \big(y_1''(t) + \omega^2 y_1(t)\big) + \big(y_2''(t) + \omega^2 y_2(t)\big) = 0 + 0 = 0 \\[2mm]
+>(ay_1)''(t) + \omega^2 (ay_1)(t) &= a\big(y_1''(t) + \omega^2 y_1(t)\big) = a \cdot 0 = 0 \tag{15}
+>\end{align}
+>$$
+>Thus $U_{\text{hom}}$ is a subspace of $C^2(\mathbb{R})$ and of $\mathbb{R}^{\mathbb{R}}$ by *Theorem: Subspace Criterion*. For concrete modes $y_1(t) = 3\cos(\omega t)$ and $y_2(t) = -4\sin(\omega t)$ with $y_1'' = -\omega^2 y_1$ and $y_2'' = -\omega^2 y_2$, step 15 guarantees that $c_1 y_1 + c_2 y_2 \in U_{\text{hom}}$ for all $c_1, c_2 \in \mathbb{R}$.
+>
+>**Step 3: Forced Solution Set ($F_0 \neq 0$):**
+>Now set $F_0 = 10\text{ m/s}^2$ and $\omega = 2\text{ rad/s}$, defining $U_{\text{forced}} := \{y \in C^2(\mathbb{R}) : y''(t) + 4y(t) = 10 \text{ for all } t \in \mathbb{R}\}$.
+>- The zero displacement satisfies $0'' + 4(0) = 0 \neq 10$, so $0_{\mathbb{R}^{\mathbb{R}}} \notin U_{\text{forced}}$.
+>- Although the static equilibrium offset $y_p(t) := 2.5$ belongs to $U_{\text{forced}}$ ($0 + 4(2.5) = 10$), doubling it produces $(2y_p)'' + 4(2y_p) = 20 \neq 10$, showing $2y_p \notin U_{\text{forced}}$.
+>- Nevertheless, for any two forced solutions $y_a, y_b \in U_{\text{forced}}$, their difference $y_a - y_b$ satisfies $(y_a - y_b)'' + 4(y_a - y_b) = 10 - 10 = 0$ by step 14, placing $y_a - y_b$ strictly inside the homogeneous subspace $U_{\text{hom}}$.
 
-##### Solution
+>[!example]- Example: Even-Odd Parity Direct-Sum Decomposition of an Asymmetric Pressure Profile (Aerodynamics)
+>**Premise:**
+>In subsonic airfoil testing, an asymmetric surface pressure perturbation across a reference symmetry axis $x \in \mathbb{R}$ is modeled by the continuous profile $p \in \mathbb{R}^{\mathbb{R}}$ defined for all $x \in \mathbb{R}$ by:
+>$$
+>\begin{gather}
+>p(x) := e^{-x^2}\big(3.0 + 4.0 x - 1.0 x^2 + 2.0 x^3\big) \tag{16}
+>\end{gather}
+>$$
+>Because $p(-x) = e^{-x^2}(3.0 - 4.0 x - 1.0 x^2 - 2.0 x^3) \neq \pm p(x)$ (for instance, $p(1) = 8e^{-1}$ while $p(-1) = -4e^{-1}$), $p$ belongs neither to the even subspace $V_e$ nor to the odd subspace $V_o$.
+>
+>**Problem Statement:**
+>1. Apply *Proposition: Parity Direct-Sum Decomposition of Real-Valued Functions* to extract the unique even component $p_e \in V_e$ and odd component $p_o \in V_o$ such that $p = p_e + p_o$.
+>2. Verify the parity conditions $p_e(-x) = p_e(x)$ and $p_o(-x) = -p_o(x)$, confirm that $p_e + p_o$ reconstructs $p$ in step 16 identically, and check the values at the stations $x = \pm 1$.
+>3. Prove uniqueness of the decomposition against any alternative pair $\tilde{p}_e \in V_e$ and $\tilde{p}_o \in V_o$ satisfying $p = \tilde{p}_e + \tilde{p}_o$ via *Theorem: Intersection Criterion for Direct Sums of Two Subspaces*.
+>
+>**Solution:**
+>
+>**Step 1: Extracting the Unique Even and Odd Components:**
+>By *Proposition: Parity Direct-Sum Decomposition of Real-Valued Functions*, $\mathbb{R}^{\mathbb{R}} = V_e \oplus V_o$, so $p$ decomposes uniquely into $p = p_e + p_o$ with $p_e \in V_e$ and $p_o \in V_o$ via:
+>$$
+>\begin{align}
+>p_e(x) &= \frac{1}{2}\big(p(x) + p(-x)\big) = \frac{1}{2}e^{-x^2}\Big[(3.0 + 4.0x - x^2 + 2.0x^3) + (3.0 - 4.0x - x^2 - 2.0x^3)\Big] \\[2mm]
+>&= e^{-x^2}(3.0 - x^2) \tag{17}
+>\end{align}
+>$$
+>and:
+>$$
+>\begin{align}
+>p_o(x) &= \frac{1}{2}\big(p(x) - p(-x)\big) = \frac{1}{2}e^{-x^2}\Big[(3.0 + 4.0x - x^2 + 2.0x^3) - (3.0 - 4.0x - x^2 - 2.0x^3)\Big] \\[2mm]
+>&= e^{-x^2}(4.0x + 2.0x^3) \tag{18}
+>\end{align}
+>$$
+>
+>**Step 2: Parity and Reconstruction Verification:**
+>Evaluating steps 17 and 18 at $-x$ confirms $p_e(-x) = e^{-x^2}(3.0 - (-x)^2) = p_e(x)$ (hence $p_e \in V_e$) and $p_o(-x) = e^{-x^2}(-4.0x - 2.0x^3) = -p_o(x)$ (hence $p_o \in V_o$). Adding step 17 and step 18 recovers step 16 identically:
+>$$
+>\begin{gather}
+>(p_e + p_o)(x) = e^{-x^2}(3.0 - x^2 + 4.0x + 2.0x^3) = p(x) \tag{19}
+>\end{gather}
+>$$
+>At the stations $x = \pm 1$, $p_e(\pm 1) = 2e^{-1}$, $p_o(1) = 6e^{-1}$, and $p_o(-1) = -6e^{-1}$, checking $p_e(1) + p_o(1) = 8e^{-1} = p(1)$ and $p_e(-1) + p_o(-1) = -4e^{-1} = p(-1)$.
+>
+>**Step 3: Uniqueness via Intersection Criterion:**
+>Suppose an alternative aerodynamic post-processing algorithm claims a second decomposition $p = \tilde{p}_e + \tilde{p}_o$ with $\tilde{p}_e \in V_e$ and $\tilde{p}_o \in V_o$. Subtracting from step 19 yields $p_e - \tilde{p}_e = \tilde{p}_o - p_o$. Because $V_e$ and $V_o$ are subspaces, the left side belongs to $V_e$ and the right side belongs to $V_o$, forcing both into $V_e \cap V_o$. Since any function that is simultaneously even and odd satisfies $h(x) = h(-x) = -h(x)$ and hence $2h(x) = 0$ for all $x \in \mathbb{R}$, $V_e \cap V_o = \{0_{\mathbb{R}^{\mathbb{R}}}\}$. By *Theorem: Intersection Criterion for Direct Sums of Two Subspaces*, $\tilde{p}_e = p_e$ and $\tilde{p}_o = p_o$ identically on $\mathbb{R}$.
 
-**Step 1: Subspace Verification via the Subspace Criterion:**
-Test $U_{\text{H}}$ against *Theorem: Subspace Criterion*:
-- *Additive Identity:* Substituting $0_{\mathbb{R}^4} = (0, 0, 0, 0)$ gives $4(0) + 2(0) + 2(0) = 0$, so $0_{\mathbb{R}^4} \in U_{\text{H}}$.
-- *Closure under Addition:* If $u = (u_1, u_2, u_3, u_4) \in U_{\text{H}}$ and $w = (w_1, w_2, w_3, w_4) \in U_{\text{H}}$, then $(u + w)_k = u_k + w_k$ satisfies:
-$$
-\begin{gather}
-4(u_1 + w_1) + 2(u_2 + w_2) + 2(u_4 + w_4) = (4u_1 + 2u_2 + 2u_4) + (4w_1 + 2w_2 + 2w_4) = 0 + 0 = 0 \tag{9}
-\end{gather}
-$$
-Hence $u + w \in U_{\text{H}}$.
-- *Closure under Scalar Multiplication:* For any scalar $a \in \mathbb{R}$ and $u \in U_{\text{H}}$, scaling yields:
-$$
-\begin{gather}
-4(au_1) + 2(au_2) + 2(au_4) = a(4u_1 + 2u_2 + 2u_4) = a \cdot 0 = 0 \tag{10}
-\end{gather}
-$$
-Hence $au \in U_{\text{H}}$, so $U_{\text{H}}$ is a subspace of $\mathbb{R}^4$. Identical checks confirm that $U_{\text{C}}$ and $U_{\text{O}}$ are subspaces of $\mathbb{R}^4$.
+>[!example]- Example: Cartesian Gantry Direct Sum versus Over-Actuated Three-Subspace Sum (Robotics)
+>**Premise:**
+>Consider an automated assembly robot positioning a tool head at displacements $(x, y, z) \in \mathbb{R}^3$ (in meters).
+>
+>**Problem Statement:**
+>1. For a standard 3-axis Cartesian gantry with three perpendicular linear rails aligned along the coordinate subspaces $V_x, V_y, V_z \subseteq \mathbb{R}^3$, write out $V_x, V_y, V_z$ and prove via *Theorem: Zero-Representation Criterion for Direct Sums* that $\mathbb{R}^3 = V_x \oplus V_y \oplus V_z$, ensuring a unique actuator command triple for every end-effector pose.
+>2. For an over-actuated gantry combining a planar $xy$-stage $U_1$, a vertical hoist $U_2$, and an auxiliary tilted guide rail $U_3$ aligned along $(t, t, 2t)$ for $t \in \mathbb{R}$, formulate $U_1, U_2, U_3$, verify that $U_1 + U_2 + U_3 = \mathbb{R}^3$, and compute all three pairwise intersections $U_1 \cap U_2$, $U_1 \cap U_3$, and $U_2 \cap U_3$.
+>3. Apply *Theorem: Zero-Representation Criterion for Direct Sums* to determine whether $U_1 + U_2 + U_3$ is a direct sum, and exhibit multiple distinct actuator realizations for the target displacement $p = (2.0, 3.0, 4.0) \in \mathbb{R}^3$.
+>
+>**Solution:**
+>
+>**Step 1: Standard 3-Axis Cartesian Gantry ($\mathbb{R}^3 = V_x \oplus V_y \oplus V_z$):**
+>Three perpendicular linear rails align with the coordinate subspaces:
+>$$
+>\begin{gather}
+>V_x := \{(x, 0, 0) : x \in \mathbb{R}\}, \quad V_y := \{(0, y, 0) : y \in \mathbb{R}\}, \quad V_z := \{(0, 0, z) : z \in \mathbb{R}\} \tag{20}
+>\end{gather}
+>$$
+>Every target displacement $(x, y, z) \in \mathbb{R}^3$ lies in $V_x + V_y + V_z$ via $(x, y, z) = (x, 0, 0) + (0, y, 0) + (0, 0, z)$. To test whether step 20 forms a direct sum, apply *Theorem: Zero-Representation Criterion for Direct Sums* to $0_{\mathbb{R}^3} = v_x + v_y + v_z$ with $v_x = (x, 0, 0) \in V_x$, $v_y = (0, y, 0) \in V_y$, and $v_z = (0, 0, z) \in V_z$:
+>$$
+>\begin{gather}
+>(0, 0, 0) = (x, 0, 0) + (0, y, 0) + (0, 0, z) = (x, y, z) \tag{21}
+>\end{gather}
+>$$
+>Equality of lists in step 21 forces $x = 0$, $y = 0$, and $z = 0$, so $v_x = v_y = v_z = 0_{\mathbb{R}^3}$. Thus $\mathbb{R}^3 = V_x \oplus V_y \oplus V_z$, ensuring that every end-effector pose corresponds to a unique actuator command triple.
+>
+>**Step 2: Over-Actuated Gantry with Trivial Pairwise Intersections:**
+>Suppose instead that a planar $xy$-stage $U_1$, a vertical hoist $U_2$, and an auxiliary tilted guide rail $U_3$ act together on the tool head:
+>$$
+>\begin{gather}
+>U_1 := \{(x, y, 0) : x, y \in \mathbb{R}\}, \quad U_2 := \{(0, 0, z) : z \in \mathbb{R}\}, \quad U_3 := \{(t, t, 2t) : t \in \mathbb{R}\} \tag{22}
+>\end{gather}
+>$$
+>Every target $(x, y, z) \in \mathbb{R}^3$ is reachable as $(x, y, 0) + (0, 0, z) + (0, 0, 0) \in U_1 + U_2 + U_3$, so $U_1 + U_2 + U_3 = \mathbb{R}^3$. Furthermore, testing all three pairwise intersections of step 22 reveals:
+>- *Intersection $U_1 \cap U_2$:* $(x, y, 0) = (0, 0, z) \implies x = y = z = 0$, so $U_1 \cap U_2 = \{0_{\mathbb{R}^3}\}$.
+>- *Intersection $U_1 \cap U_3$:* $(x, y, 0) = (t, t, 2t) \implies 2t = 0 \implies t = 0 \implies x = y = 0$, so $U_1 \cap U_3 = \{0_{\mathbb{R}^3}\}$.
+>- *Intersection $U_2 \cap U_3$:* $(0, 0, z) = (t, t, 2t) \implies t = 0 \implies z = 0$, so $U_2 \cap U_3 = \{0_{\mathbb{R}^3}\}$.
+>
+>**Step 3: Non-Unique Command Representation and Internal Null-Motion Circulation:**
+>Despite trivial pairwise intersections, $U_1 + U_2 + U_3$ is *not* a direct sum. Applying *Theorem: Zero-Representation Criterion for Direct Sums*, the zero displacement $0_{\mathbb{R}^3}$ admits a nontrivial decomposition across step 22:
+>$$
+>\begin{gather}
+>(0, 0, 0) = (-1.0, -1.0, 0) + (0, 0, -2.0) + (1.0, 1.0, 2.0) \tag{23}
+>\end{gather}
+>$$
+>where $(-1.0, -1.0, 0) \in U_1$, $(0, 0, -2.0) \in U_2$, and $(1.0, 1.0, 2.0) \in U_3$. Consequently, a target displacement such as $p = (2.0, 3.0, 4.0) \in \mathbb{R}^3$ admits infinitely many distinct actuator realizations—including both $(2.0, 3.0, 0) + (0, 0, 4.0) + (0, 0, 0)$ and $(1.0, 2.0, 0) + (0, 0, 2.0) + (1.0, 1.0, 2.0)$—illustrating physically how step 23 creates internal actuator antagonism without moving the tool head.
 
-**Step 2: Simultaneous Stoichiometric Conservation via Subspace Intersection:**
-Any chemically valid closed-reactor change must conserve $\text{C}$, $\text{O}$, and $\text{H}$ simultaneously, lying in $U := U_{\text{C}} \cap U_{\text{O}} \cap U_{\text{H}}$. By *Proposition: Arbitrary Intersections of Subspaces*, $U$ is automatically a subspace of $\mathbb{R}^4$ without re-checking the axioms. Verify this concretely on the steam-reforming vector $\nu = (-1, -1, 1, 3)$ and an isotopic scaled shift $w = (-2.5, -2.5, 2.5, 7.5)$: both satisfy step 8, and their combination $2\nu - w = (0.5, 0.5, -0.5, -1.5)$ also lies in $U$ ($0.5 - 0.5 = 0$, $0.5 - 0.5 = 0$, and $4(0.5) + 2(0.5) + 2(-1.5) = 0$).
-
-**Step 3: Non-Subspace Behavior under a Nonzero External Feed Constraint:**
-Suppose an open reactor injects methane and steam at a fixed combined molar feed $b \in \mathbb{R}$, restricting states to:
-$$
-\begin{gather}
-W_b := \{x \in \mathbb{R}^4 : x_1 + x_2 = b\} \tag{11}
-\end{gather}
-$$
-If $b = 0$, the exact verification of steps 9 and 10 proves $W_0$ is a subspace of $\mathbb{R}^4$. If $b \neq 0$ (for example, $b = 5.0\text{ mol}$), then $0_{\mathbb{R}^4} = (0, 0, 0, 0)$ satisfies $0 + 0 = 0 \neq b$, violating item 1 of *Theorem: Subspace Criterion*. Furthermore, taking $u = (3.0, 2.0, 0, 0) \in W_5$ and $w = (1.0, 4.0, 0, 0) \in W_5$ gives $u + w = (4.0, 6.0, 0, 0)$ with first-two-coordinate sum $4.0 + 6.0 = 10.0 \neq 5.0$, violating additive closure. Thus step 11 defines a subspace of $\mathbb{R}^4$ if and only if $b = 0$.
-
-### Structural Engineering: Clamped and Multi-Pier Beam Deflection Subspaces
-
-##### Premise
-In small-deflection Euler–Bernoulli beam analysis along a bridge deck of length $L = 10\text{ m}$, transverse deflection profiles form elements of the space $C([0, 10])$ of continuous real-valued functions on $[0, 10]$. By *Theorem: Subspace Criterion* and [[Proof of Preservation of Continuity under Algebraic Field Operations]], $C([0, 10])$ is a subspace of $\mathbb{R}^{[0, 10]}$.
-
-Consider the endpoint support sets and intermediate pier support sets indexed by $x_\alpha \in (0, 10)$:
-$$
-\begin{align}
-U_0 &:= \{w \in C([0, 10]) : w(0) = 0\}, \qquad U_{10} := \{w \in C([0, 10]) : w(10) = 0\}, \\[2mm]
-U_\alpha &:= \{w \in C([0, 10]) : w(x_\alpha) = 0\} \tag{12}
-\end{align}
-$$
-
-##### Problem Statement
-1. Verify via *Theorem: Subspace Criterion* that every individual support set $U_s := \{w \in C([0, 10]) : w(s) = 0\}$ for $s \in [0, 10]$ is a subspace of $C([0, 10])$ and of $\mathbb{R}^{[0, 10]}$.
-2. Formulate the space $U_{\text{bridge}}$ of admissible deflections compatible with endpoint pins and rigid piers at every point in an arbitrary nonempty subset $P \subseteq (0, 10)$ (including $P = \{2.5, 5.0, 7.5\}$ or $P = [4.0, 6.0]$), prove that $U_{\text{bridge}}$ is a subspace of $C([0, 10])$, and verify superposition explicitly for $P = \{5.0\}$ using $w_1(x) = \sin\!\left(\frac{\pi x}{5}\right)$ and $w_2(x) = x(x - 5)(10 - x)$ via $3w_1 - 0.1w_2$.
-3. Determine whether the admissible deflection set $S_\delta := \{w \in C([0, 10]) : w(10) = -0.02\}$ under a right-abutment vertical settlement $\delta = -0.02\text{ m}$ forms a subspace of $C([0, 10])$.
-
-##### Solution
-
-**Step 1: Verification of Individual Support Subspaces:**
-For any fixed support coordinate $s \in [0, 10]$, let $U_s := \{w \in C([0, 10]) : w(s) = 0\}$.
-- The zero deflection $0_{C([0, 10])}(x) := 0$ satisfies $0_{C([0, 10])}(s) = 0$, so $0_{C([0, 10])} \in U_s$.
-- If $w_1, w_2 \in U_s$ and $a \in \mathbb{R}$, pointwise addition and scalar multiplication give $(w_1 + w_2)(s) = w_1(s) + w_2(s) = 0 + 0 = 0$ and $(aw_1)(s) = a w_1(s) = a \cdot 0 = 0$. Because $C([0, 10])$ is closed under addition and scalar multiplication, $w_1 + w_2, aw_1 \in U_s$.
-- By *Theorem: Subspace Criterion*, every $U_s$ in step 12 is a subspace of $C([0, 10])$ (and therefore of $\mathbb{R}^{[0, 10]}$).
-
-**Step 2: Arbitrary Pier Constraints via Subspace Intersection:**
-Suppose the bridge rests on rigid piers at every point in an arbitrary nonempty subset $P \subseteq (0, 10)$ (for instance $P = \{2.5, 5.0, 7.5\}$, or even an infinite continuous foundation bed $P = [4.0, 6.0]$). All deflections compatible with both endpoint pins and every pier in $P$ form the intersection:
-$$
-\begin{gather}
-U_{\text{bridge}} := U_0 \cap U_{10} \cap \bigcap_{s \in P} U_s \tag{13}
-\end{gather}
-$$
-By *Proposition: Arbitrary Intersections of Subspaces*, step 13 is guaranteed to be a subspace of $C([0, 10])$ regardless of whether $P$ is finite or infinite. For $P = \{5.0\}$, verify explicitly that the two distinct continuous modes $w_1(x) = \sin\!\left(\frac{\pi x}{5}\right)$ and $w_2(x) = x(x - 5)(10 - x)$ both satisfy $w_k(0) = w_k(5) = w_k(10) = 0$, and their scaled superposition $(3w_1 - 0.1 w_2)(x)$ vanishes at $x \in \{0, 5, 10\}$ while remaining continuous on $[0, 10]$.
-
-**Step 3: Failure under Differential Foundation Settlement:**
-If the right abutment experiences a nonzero vertical settlement $\delta = -0.02\text{ m}$, the admissible deflections lie in $S_\delta := \{w \in C([0, 10]) : w(10) = -0.02\}$. Because $0_{C([0, 10])}(10) = 0 \neq -0.02$, the zero function is excluded and $S_\delta$ is not a subspace of $C([0, 10])$.
-
-### Classical Physics: Homogeneous versus Forced Harmonic Oscillator Solution Sets
-
-##### Premise
-Consider an undamped mechanical harmonic oscillator of natural angular frequency $\omega > 0$ governed on $\mathbb{R}$ by the second-order differential equation $y''(t) + \omega^2 y(t) = F_0$, where $y : \mathbb{R} \to \mathbb{R}$ is the displacement and $F_0 \in \mathbb{R}$ is a constant external driving acceleration. Let $C^2(\mathbb{R}) \subseteq \mathbb{R}^{\mathbb{R}}$ denote the set of all twice-differentiable real-valued functions on $\mathbb{R}$.
-
-##### Problem Statement
-1. Prove via *Theorem: Subspace Criterion* and [[Proof of The Linearity of Differentiation]] that $C^2(\mathbb{R})$ is a subspace of $\mathbb{R}^{\mathbb{R}}$.
-2. For the unforced system ($F_0 = 0$), prove that $U_{\text{hom}} := \{y \in C^2(\mathbb{R}) : y''(t) + \omega^2 y(t) = 0 \text{ for all } t \in \mathbb{R}\}$ is a subspace of $C^2(\mathbb{R})$ and of $\mathbb{R}^{\mathbb{R}}$, and verify superposition for the concrete modes $y_1(t) = 3\cos(\omega t)$ and $y_2(t) = -4\sin(\omega t)$.
-3. For the forced system with $F_0 = 10\text{ m/s}^2$ and $\omega = 2\text{ rad/s}$, determine whether $U_{\text{forced}} := \{y \in C^2(\mathbb{R}) : y''(t) + 4y(t) = 10 \text{ for all } t \in \mathbb{R}\}$ is a subspace using the zero function and the static equilibrium offset $y_p(t) := 2.5$, and show that the difference $y_a - y_b$ of any two forced solutions $y_a, y_b \in U_{\text{forced}}$ lies in $U_{\text{hom}}$.
-
-##### Solution
-
-**Step 1: Ambient Subspace $C^2(\mathbb{R})$:**
-The identically zero function $0_{\mathbb{R}^{\mathbb{R}}}$ is twice differentiable with $0'' = 0$. If $y_1, y_2 \in C^2(\mathbb{R})$ and $a \in \mathbb{R}$, applying [[Proof of The Linearity of Differentiation]] once establishes that $y_1 + y_2$ and $ay_1$ are differentiable with $(y_1 + y_2)' = y_1' + y_2'$ and $(ay_1)' = a y_1'$. Applying [[Proof of The Linearity of Differentiation]] a second time establishes that $y_1' + y_2'$ and $ay_1'$ are differentiable with:
-$$
-\begin{gather}
-(y_1 + y_2)'' = y_1'' + y_2'', \qquad (ay_1)'' = a y_1'' \tag{14}
-\end{gather}
-$$
-By *Theorem: Subspace Criterion*, $C^2(\mathbb{R})$ is a subspace of $\mathbb{R}^{\mathbb{R}}$.
-
-**Step 2: Homogeneous Solution Set ($F_0 = 0$):**
-Define the unforced solution set $U_{\text{hom}} := \{y \in C^2(\mathbb{R}) : y''(t) + \omega^2 y(t) = 0 \text{ for all } t \in \mathbb{R}\}$.
-- *Zero Solution:* $0_{\mathbb{R}^{\mathbb{R}}}''(t) + \omega^2 \cdot 0 = 0$, so $0_{\mathbb{R}^{\mathbb{R}}} \in U_{\text{hom}}$.
-- *Superposition:* For any $y_1, y_2 \in U_{\text{hom}}$ and $a \in \mathbb{R}$, substituting step 14 yields:
-$$
-\begin{align}
-(y_1 + y_2)''(t) + \omega^2 (y_1 + y_2)(t) &= \big(y_1''(t) + \omega^2 y_1(t)\big) + \big(y_2''(t) + \omega^2 y_2(t)\big) = 0 + 0 = 0 \\[2mm]
-(ay_1)''(t) + \omega^2 (ay_1)(t) &= a\big(y_1''(t) + \omega^2 y_1(t)\big) = a \cdot 0 = 0 \tag{15}
-\end{align}
-$$
-Thus $U_{\text{hom}}$ is a subspace of $C^2(\mathbb{R})$ and of $\mathbb{R}^{\mathbb{R}}$ by *Theorem: Subspace Criterion*. For concrete modes $y_1(t) = 3\cos(\omega t)$ and $y_2(t) = -4\sin(\omega t)$ with $y_1'' = -\omega^2 y_1$ and $y_2'' = -\omega^2 y_2$, step 15 guarantees that $c_1 y_1 + c_2 y_2 \in U_{\text{hom}}$ for all $c_1, c_2 \in \mathbb{R}$.
-
-**Step 3: Forced Solution Set ($F_0 \neq 0$):**
-Now set $F_0 = 10\text{ m/s}^2$ and $\omega = 2\text{ rad/s}$, defining $U_{\text{forced}} := \{y \in C^2(\mathbb{R}) : y''(t) + 4y(t) = 10 \text{ for all } t \in \mathbb{R}\}$.
-- The zero displacement satisfies $0'' + 4(0) = 0 \neq 10$, so $0_{\mathbb{R}^{\mathbb{R}}} \notin U_{\text{forced}}$.
-- Although the static equilibrium offset $y_p(t) := 2.5$ belongs to $U_{\text{forced}}$ ($0 + 4(2.5) = 10$), doubling it produces $(2y_p)'' + 4(2y_p) = 20 \neq 10$, showing $2y_p \notin U_{\text{forced}}$.
-- Nevertheless, for any two forced solutions $y_a, y_b \in U_{\text{forced}}$, their difference $y_a - y_b$ satisfies $(y_a - y_b)'' + 4(y_a - y_b) = 10 - 10 = 0$ by step 14, placing $y_a - y_b$ strictly inside the homogeneous subspace $U_{\text{hom}}$.
-
-### Aerodynamics: Even-Odd Parity Direct-Sum Decomposition of an Asymmetric Pressure Profile
-
-##### Premise
-In subsonic airfoil testing, an asymmetric surface pressure perturbation across a reference symmetry axis $x \in \mathbb{R}$ is modeled by the continuous profile $p \in \mathbb{R}^{\mathbb{R}}$ defined for all $x \in \mathbb{R}$ by:
-$$
-\begin{gather}
-p(x) := e^{-x^2}\big(3.0 + 4.0 x - 1.0 x^2 + 2.0 x^3\big) \tag{16}
-\end{gather}
-$$
-Because $p(-x) = e^{-x^2}(3.0 - 4.0 x - 1.0 x^2 - 2.0 x^3) \neq \pm p(x)$ (for instance, $p(1) = 8e^{-1}$ while $p(-1) = -4e^{-1}$), $p$ belongs neither to the even subspace $V_e$ nor to the odd subspace $V_o$.
-
-##### Problem Statement
-1. Apply *Proposition: Parity Direct-Sum Decomposition of Real-Valued Functions* to extract the unique even component $p_e \in V_e$ and odd component $p_o \in V_o$ such that $p = p_e + p_o$.
-2. Verify the parity conditions $p_e(-x) = p_e(x)$ and $p_o(-x) = -p_o(x)$, confirm that $p_e + p_o$ reconstructs $p$ in step 16 identically, and check the values at the stations $x = \pm 1$.
-3. Prove uniqueness of the decomposition against any alternative pair $\tilde{p}_e \in V_e$ and $\tilde{p}_o \in V_o$ satisfying $p = \tilde{p}_e + \tilde{p}_o$ via *Theorem: Intersection Criterion for Direct Sums of Two Subspaces*.
-
-##### Solution
-
-**Step 1: Extracting the Unique Even and Odd Components:**
-By *Proposition: Parity Direct-Sum Decomposition of Real-Valued Functions*, $\mathbb{R}^{\mathbb{R}} = V_e \oplus V_o$, so $p$ decomposes uniquely into $p = p_e + p_o$ with $p_e \in V_e$ and $p_o \in V_o$ via:
-$$
-\begin{align}
-p_e(x) &= \frac{1}{2}\big(p(x) + p(-x)\big) = \frac{1}{2}e^{-x^2}\Big[(3.0 + 4.0x - x^2 + 2.0x^3) + (3.0 - 4.0x - x^2 - 2.0x^3)\Big] \\[2mm]
-&= e^{-x^2}(3.0 - x^2) \tag{17}
-\end{align}
-$$
-and:
-$$
-\begin{align}
-p_o(x) &= \frac{1}{2}\big(p(x) - p(-x)\big) = \frac{1}{2}e^{-x^2}\Big[(3.0 + 4.0x - x^2 + 2.0x^3) - (3.0 - 4.0x - x^2 - 2.0x^3)\Big] \\[2mm]
-&= e^{-x^2}(4.0x + 2.0x^3) \tag{18}
-\end{align}
-$$
-
-**Step 2: Parity and Reconstruction Verification:**
-Evaluating steps 17 and 18 at $-x$ confirms $p_e(-x) = e^{-x^2}(3.0 - (-x)^2) = p_e(x)$ (hence $p_e \in V_e$) and $p_o(-x) = e^{-x^2}(-4.0x - 2.0x^3) = -p_o(x)$ (hence $p_o \in V_o$). Adding step 17 and step 18 recovers step 16 identically:
-$$
-\begin{gather}
-(p_e + p_o)(x) = e^{-x^2}(3.0 - x^2 + 4.0x + 2.0x^3) = p(x) \tag{19}
-\end{gather}
-$$
-At the stations $x = \pm 1$, $p_e(\pm 1) = 2e^{-1}$, $p_o(1) = 6e^{-1}$, and $p_o(-1) = -6e^{-1}$, checking $p_e(1) + p_o(1) = 8e^{-1} = p(1)$ and $p_e(-1) + p_o(-1) = -4e^{-1} = p(-1)$.
-
-**Step 3: Uniqueness via Intersection Criterion:**
-Suppose an alternative aerodynamic post-processing algorithm claims a second decomposition $p = \tilde{p}_e + \tilde{p}_o$ with $\tilde{p}_e \in V_e$ and $\tilde{p}_o \in V_o$. Subtracting from step 19 yields $p_e - \tilde{p}_e = \tilde{p}_o - p_o$. Because $V_e$ and $V_o$ are subspaces, the left side belongs to $V_e$ and the right side belongs to $V_o$, forcing both into $V_e \cap V_o$. Since any function that is simultaneously even and odd satisfies $h(x) = h(-x) = -h(x)$ and hence $2h(x) = 0$ for all $x \in \mathbb{R}$, $V_e \cap V_o = \{0_{\mathbb{R}^{\mathbb{R}}}\}$. By *Theorem: Intersection Criterion for Direct Sums of Two Subspaces*, $\tilde{p}_e = p_e$ and $\tilde{p}_o = p_o$ identically on $\mathbb{R}$.
-
-### Robotics: Cartesian Gantry Direct Sum versus Over-Actuated Three-Subspace Sum
-
-##### Premise
-Consider an automated assembly robot positioning a tool head at displacements $(x, y, z) \in \mathbb{R}^3$ (in meters).
-
-##### Problem Statement
-1. For a standard 3-axis Cartesian gantry with three perpendicular linear rails aligned along the coordinate subspaces $V_x, V_y, V_z \subseteq \mathbb{R}^3$, write out $V_x, V_y, V_z$ and prove via *Theorem: Zero-Representation Criterion for Direct Sums* that $\mathbb{R}^3 = V_x \oplus V_y \oplus V_z$, ensuring a unique actuator command triple for every end-effector pose.
-2. For an over-actuated gantry combining a planar $xy$-stage $U_1$, a vertical hoist $U_2$, and an auxiliary tilted guide rail $U_3$ aligned along $(t, t, 2t)$ for $t \in \mathbb{R}$, formulate $U_1, U_2, U_3$, verify that $U_1 + U_2 + U_3 = \mathbb{R}^3$, and compute all three pairwise intersections $U_1 \cap U_2$, $U_1 \cap U_3$, and $U_2 \cap U_3$.
-3. Apply *Theorem: Zero-Representation Criterion for Direct Sums* to determine whether $U_1 + U_2 + U_3$ is a direct sum, and exhibit multiple distinct actuator realizations for the target displacement $p = (2.0, 3.0, 4.0) \in \mathbb{R}^3$.
-
-##### Solution
-
-**Step 1: Standard 3-Axis Cartesian Gantry ($\mathbb{R}^3 = V_x \oplus V_y \oplus V_z$):**
-Three perpendicular linear rails align with the coordinate subspaces:
-$$
-\begin{gather}
-V_x := \{(x, 0, 0) : x \in \mathbb{R}\}, \quad V_y := \{(0, y, 0) : y \in \mathbb{R}\}, \quad V_z := \{(0, 0, z) : z \in \mathbb{R}\} \tag{20}
-\end{gather}
-$$
-Every target displacement $(x, y, z) \in \mathbb{R}^3$ lies in $V_x + V_y + V_z$ via $(x, y, z) = (x, 0, 0) + (0, y, 0) + (0, 0, z)$. To test whether step 20 forms a direct sum, apply *Theorem: Zero-Representation Criterion for Direct Sums* to $0_{\mathbb{R}^3} = v_x + v_y + v_z$ with $v_x = (x, 0, 0) \in V_x$, $v_y = (0, y, 0) \in V_y$, and $v_z = (0, 0, z) \in V_z$:
-$$
-\begin{gather}
-(0, 0, 0) = (x, 0, 0) + (0, y, 0) + (0, 0, z) = (x, y, z) \tag{21}
-\end{gather}
-$$
-Equality of lists in step 21 forces $x = 0$, $y = 0$, and $z = 0$, so $v_x = v_y = v_z = 0_{\mathbb{R}^3}$. Thus $\mathbb{R}^3 = V_x \oplus V_y \oplus V_z$, ensuring that every end-effector pose corresponds to a unique actuator command triple.
-
-**Step 2: Over-Actuated Gantry with Trivial Pairwise Intersections:**
-Suppose instead that a planar $xy$-stage $U_1$, a vertical hoist $U_2$, and an auxiliary tilted guide rail $U_3$ act together on the tool head:
-$$
-\begin{gather}
-U_1 := \{(x, y, 0) : x, y \in \mathbb{R}\}, \quad U_2 := \{(0, 0, z) : z \in \mathbb{R}\}, \quad U_3 := \{(t, t, 2t) : t \in \mathbb{R}\} \tag{22}
-\end{gather}
-$$
-Every target $(x, y, z) \in \mathbb{R}^3$ is reachable as $(x, y, 0) + (0, 0, z) + (0, 0, 0) \in U_1 + U_2 + U_3$, so $U_1 + U_2 + U_3 = \mathbb{R}^3$. Furthermore, testing all three pairwise intersections of step 22 reveals:
-- *Intersection $U_1 \cap U_2$:* $(x, y, 0) = (0, 0, z) \implies x = y = z = 0$, so $U_1 \cap U_2 = \{0_{\mathbb{R}^3}\}$.
-- *Intersection $U_1 \cap U_3$:* $(x, y, 0) = (t, t, 2t) \implies 2t = 0 \implies t = 0 \implies x = y = 0$, so $U_1 \cap U_3 = \{0_{\mathbb{R}^3}\}$.
-- *Intersection $U_2 \cap U_3$:* $(0, 0, z) = (t, t, 2t) \implies t = 0 \implies z = 0$, so $U_2 \cap U_3 = \{0_{\mathbb{R}^3}\}$.
-
-**Step 3: Non-Unique Command Representation and Internal Null-Motion Circulation:**
-Despite trivial pairwise intersections, $U_1 + U_2 + U_3$ is *not* a direct sum. Applying *Theorem: Zero-Representation Criterion for Direct Sums*, the zero displacement $0_{\mathbb{R}^3}$ admits a nontrivial decomposition across step 22:
-$$
-\begin{gather}
-(0, 0, 0) = (-1.0, -1.0, 0) + (0, 0, -2.0) + (1.0, 1.0, 2.0) \tag{23}
-\end{gather}
-$$
-where $(-1.0, -1.0, 0) \in U_1$, $(0, 0, -2.0) \in U_2$, and $(1.0, 1.0, 2.0) \in U_3$. Consequently, a target displacement such as $p = (2.0, 3.0, 4.0) \in \mathbb{R}^3$ admits infinitely many distinct actuator realizations—including both $(2.0, 3.0, 0) + (0, 0, 4.0) + (0, 0, 0)$ and $(1.0, 2.0, 0) + (0, 0, 2.0) + (1.0, 1.0, 2.0)$—illustrating physically how step 23 creates internal actuator antagonism without moving the tool head.

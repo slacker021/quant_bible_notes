@@ -350,300 +350,302 @@ $$
 
 ---
 # Applications of  Vector Spaces
+
 The concepts of basis reduction, basis extension, unique coordinate representation, complementary subspaces, partial-sum transformations, direct-sum basis concatenation, and complexification govern concrete modeling problems across materials engineering, electrical engineering, aerospace telemetry, classical mechanics, and electromagnetism.
 
-### Materials Engineering: Crystallographic Lattice Directions in Hexagonal Coordinates
+>[!example]- Example: Crystallographic Lattice Directions in Hexagonal Coordinates (Materials Engineering)
+>
+>**Premise:**
+>In a planar hexagonal crystal lattice modeled in $\mathbb{R}^2$, atomic glide hops occur along four cataloged nearest-neighbor and next-nearest-neighbor displacement vectors:
+>$$
+>\begin{gather}
+>j_1 := (1, 0), \qquad j_2 := (2, 0), \qquad j_3 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right), \qquad j_4 := \left(\frac{3}{2}, \frac{\sqrt{3}}{2}\right) \tag{11}
+>\end{gather}
+>$$
+>A lattice dislocation exhibits the planar Burgers vector $b := (4, 2\sqrt{3}) \in \mathbb{R}^2$. When modeling spatial crystal stacking in $\mathbb{R}^3$, basal vectors in $\mathbb{R}^2$ embed into the horizontal plane via $(x_1, x_2) \mapsto (x_1, x_2, 0)$.
+>
+>**Problem Statement:**
+>1. Verify that $j_1, j_2, j_3, j_4$ in step 11 spans $\mathbb{R}^2$, and apply *Theorem: Spanning-List Reduction to a Basis* sequentially to reduce step 11 to a minimal crystallographic basis of $\mathbb{R}^2$.
+>2. Using *Theorem: Unique Representation Criterion for a Basis*, determine the unique crystallographic coordinates $(c_1, c_2)$ of the Burgers vector $b = (4, 2\sqrt{3})$ relative to the reduced basis from item 1.
+>3. Embed the surviving basis vectors into $\mathbb{R}^3$ as $\tilde{j}_1 := (1, 0, 0)$ and $\tilde{j}_3 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right)$, confirm linear independence, and execute the construction of *Theorem: Extension of a Linearly Independent List to a Basis* against the standard basis $e_1, e_2, e_3$ of $\mathbb{R}^3$ to obtain a full spatial crystal basis.
+>
+>**Solution:**
+>
+>**Step 1: Spanning Verification and Sequential Basis Reduction in $\mathbb{R}^2$:**
+>Any target displacement $(x_1, x_2) \in \mathbb{R}^2$ can be written using $j_1$ and $j_3$ alone:
+>$$
+>\begin{gather}
+>\left(x_1 - \frac{x_2}{\sqrt{3}}\right)(1, 0) + \frac{2x_2}{\sqrt{3}}\left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = (x_1, x_2) \tag{12}
+>\end{gather}
+>$$
+>Hence $j_1, j_2, j_3, j_4$ spans $\mathbb{R}^2$. Initialize $B$ as the list $j_1, j_2, j_3, j_4$ and apply the sequential pruning rule of [[Proof that Every Spanning List Contains a Basis]]:
+>- *Inspection of $j_1$:* Because $j_1 = (1, 0) \neq (0, 0)$, retain $j_1$.
+>- *Inspection of $j_2$:* Because $j_2 = (2, 0) = 2j_1 \in \operatorname{span}(j_1)$, delete $j_2$.
+>- *Inspection of $j_3$:* Every vector in $\operatorname{span}(j_1)$ has second coordinate $0$, whereas $j_3$ has second coordinate $\frac{\sqrt{3}}{2} \neq 0$; thus $j_3 \notin \operatorname{span}(j_1)$, so retain $j_3$.
+>- *Inspection of $j_4$:* Direct addition gives $j_4 = (1, 0) + \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = j_1 + j_3 \in \operatorname{span}(j_1, j_3)$, so delete $j_4$.
+>
+>The surviving list $j_1, j_3$ is a basis of $\mathbb{R}^2$.
+>
+>**Step 2: Unique Burgers Vector Coordinates:**
+>Because $j_1, j_3$ is a basis of $\mathbb{R}^2$, *Theorem: Unique Representation Criterion for a Basis* guarantees a unique pair $(c_1, c_2) \in \mathbb{R}^2$ such that $b = c_1 j_1 + c_2 j_3$. Evaluating step 12 at $(x_1, x_2) = (4, 2\sqrt{3})$ gives:
+>$$
+>\begin{gather}
+>c_2 = \frac{2(2\sqrt{3})}{\sqrt{3}} = 4, \qquad c_1 = 4 - \frac{2\sqrt{3}}{\sqrt{3}} = 2 \tag{13}
+>\end{gather}
+>$$
+>Direct verification confirms $2(1, 0) + 4\left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = (4, 2\sqrt{3}) = b$. Thus $(2, 4)$ in step 13 is the unique crystallographic coordinate tuple of $b$ in the basis $j_1, j_3$.
+>
+>**Step 3: Spatial Stacking Extension in $\mathbb{R}^3$:**
+>Consider $\tilde{j}_1 = (1, 0, 0)$ and $\tilde{j}_3 = \left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right)$ in $\mathbb{R}^3$. Because neither vector is a scalar multiple of the other, $\tilde{j}_1, \tilde{j}_3$ is linearly independent in $\mathbb{R}^3$. Adjoining the standard basis of $\mathbb{R}^3$ produces the spanning list $\tilde{j}_1, \tilde{j}_3, e_1, e_2, e_3$. Executing the reduction scan preserves $\tilde{j}_1$ and $\tilde{j}_3$ and evaluates the remaining three vectors:
+>- *Testing $e_1 = (1, 0, 0)$:* Since $e_1 = \tilde{j}_1 \in \operatorname{span}(\tilde{j}_1, \tilde{j}_3)$, delete $e_1$.
+>- *Testing $e_2 = (0, 1, 0)$:* Step 12 with $(x_1, x_2) = (0, 1)$ gives $e_2 = -\frac{1}{\sqrt{3}}\tilde{j}_1 + \frac{2}{\sqrt{3}}\tilde{j}_3 \in \operatorname{span}(\tilde{j}_1, \tilde{j}_3)$, so delete $e_2$.
+>- *Testing $e_3 = (0, 0, 1)$:* Every vector in $\operatorname{span}(\tilde{j}_1, \tilde{j}_3)$ has third coordinate $0$, whereas $e_3$ has third coordinate $1 \neq 0$; thus $e_3 \notin \operatorname{span}(\tilde{j}_1, \tilde{j}_3)$, so retain $e_3$.
+>
+>Therefore $\tilde{j}_1, \tilde{j}_3, e_3$ extends the basal basis to a basis of $\mathbb{R}^3$.
 
-##### Premise
-In a planar hexagonal crystal lattice modeled in $\mathbb{R}^2$, atomic glide hops occur along four cataloged nearest-neighbor and next-nearest-neighbor displacement vectors:
-$$
-\begin{gather}
-j_1 := (1, 0), \qquad j_2 := (2, 0), \qquad j_3 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right), \qquad j_4 := \left(\frac{3}{2}, \frac{\sqrt{3}}{2}\right) \tag{11}
-\end{gather}
-$$
-A lattice dislocation exhibits the planar Burgers vector $b := (4, 2\sqrt{3}) \in \mathbb{R}^2$. When modeling spatial crystal stacking in $\mathbb{R}^3$, basal vectors in $\mathbb{R}^2$ embed into the horizontal plane via $(x_1, x_2) \mapsto (x_1, x_2, 0)$.
+>[!example]- Example: Kirchhoff Current-Conservation Subspace Reduction (Electrical Engineering)
+>
+>**Premise:**
+>In a four-branch resistive network, branch currents $I = (I_1, I_2, I_3, I_4) \in \mathbb{R}^4$ (in amperes) satisfying Kirchhoff's current law at two internal nodes form the conservation set:
+>$$
+>\begin{gather}
+>U := \big\{(I_1, I_2, I_3, I_4) \in \mathbb{R}^4 : I_1 - I_2 + I_3 = 0 \text{ and } I_2 + I_3 - I_4 = 0\big\} \tag{14}
+>\end{gather}
+>$$
+>An automated circuit analyzer proposes four candidate mesh-current vectors inside $U$:
+>$$
+>\begin{gather}
+>c_1 := (1, 1, 0, 1), \quad c_2 := (2, 1, -1, 0), \quad c_3 := (0, 1, 1, 2), \quad c_4 := (-1, 0, 1, 1) \tag{15}
+>\end{gather}
+>$$
+>Under an insulation fault, sensor readings record the non-conserving branch current vector $I_{\text{meas}} := (5, 3, -1, 4) \in \mathbb{R}^4$.
+>
+>**Problem Statement:**
+>1. Verify via *Theorem: Subspace Criterion* that $U$ in step 14 is a subspace of $\mathbb{R}^4$, confirm that $c_1, c_2, c_3, c_4$ in step 15 spans $U$, and apply *Theorem: Spanning-List Reduction to a Basis* to prune step 15 to a basis of $U$.
+>2. Apply *Theorem: Extension of a Linearly Independent List to a Basis* to the reduced basis from item 1 together with the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$ to construct a basis of $\mathbb{R}^4$.
+>3. Form a complementary fault-leakage subspace $W \subseteq \mathbb{R}^4$ satisfying $\mathbb{R}^4 = U \oplus W$ via *Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces*, and compute the unique decomposition $I_{\text{meas}} = I_U + I_W$ ($I_U \in U$, $I_W \in W$) and its unique basis coordinates.
+>
+>**Solution:**
+>
+>**Step 1: Subspace Verification, Spanning, and Mesh-Current Reduction:**
+>The zero vector $(0, 0, 0, 0)$ satisfies both equations of step 14, and because each equation is linear and homogeneous, closure under addition and scalar multiplication holds directly by *Theorem: Subspace Criterion*. Every $I = (I_1, I_2, I_3, I_4) \in U$ satisfies $I_1 = I_2 - I_3$ and $I_4 = I_2 + I_3$. Direct evaluation verifies $c_1, c_2, c_3, c_4 \in U$, and any $I \in U$ satisfies:
+>$$
+>\begin{gather}
+>(I_2 + I_3)c_1 - I_3 c_2 = (I_2 + I_3)(1, 1, 0, 1) - I_3(2, 1, -1, 0) = (I_2 - I_3, I_2, I_3, I_2 + I_3) = I \tag{16}
+>\end{gather}
+>$$
+>Thus step 16 confirms that $c_1, c_2, c_3, c_4$ spans $U$. Applying the reduction scan to step 15:
+>- Retain $c_1 \neq (0, 0, 0, 0)$.
+>- Retain $c_2 \notin \operatorname{span}(c_1)$ (the fourth entry of $c_2$ is $0$ whereas $c_1$ has fourth entry $1$, forcing any scalar multiple $a c_1 = c_2$ to have $a = 0$ and contradicting $c_2 \neq 0_{\mathbb{R}^4}$).
+>- Delete $c_3$, because $c_3 = (0, 1, 1, 2) = 2(1, 1, 0, 1) - (2, 1, -1, 0) = 2c_1 - c_2 \in \operatorname{span}(c_1, c_2)$.
+>- Delete $c_4$, because $c_4 = (-1, 0, 1, 1) = (1, 1, 0, 1) - (2, 1, -1, 0) = c_1 - c_2 \in \operatorname{span}(c_1, c_2)$.
+>
+>Hence $c_1, c_2$ is a basis of $U$.
+>
+>**Step 2: Extension to a Basis of $\mathbb{R}^4$:**
+>Form the spanning list $c_1, c_2, e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$ and run the sequential reduction scan past the linearly independent pair $c_1, c_2$:
+>- *Testing $e_1 = (1, 0, 0, 0)$:* Setting $a_1 c_1 + a_2 c_2 = (a_1 + 2a_2, a_1 + a_2, -a_2, a_1) = (1, 0, 0, 0)$ forces $a_1 = 0$ (fourth coordinate) and $a_2 = 0$ (third coordinate), contradicting the first coordinate $1$. Thus $e_1 \notin \operatorname{span}(c_1, c_2)$; retain $e_1$.
+>- *Testing $e_2 = (0, 1, 0, 0)$:* Setting $a_1 c_1 + a_2 c_2 + b_1 e_1 = (a_1 + 2a_2 + b_1, a_1 + a_2, -a_2, a_1) = (0, 1, 0, 0)$ forces $a_1 = 0$ and $a_2 = 0$, giving second coordinate $0 \neq 1$. Thus $e_2 \notin \operatorname{span}(c_1, c_2, e_1)$; retain $e_2$.
+>- *Testing $e_3 = (0, 0, 1, 0)$:* Direct computation gives $-c_2 + 2e_1 + e_2 = (-2 + 2, -1 + 1, 1, 0) = (0, 0, 1, 0)$, so $e_3 \in \operatorname{span}(c_1, c_2, e_1, e_2)$; delete $e_3$.
+>- *Testing $e_4 = (0, 0, 0, 1)$:* Direct computation gives $c_1 - e_1 - e_2 = (1 - 1, 1 - 1, 0, 1) = (0, 0, 0, 1)$, so $e_4 \in \operatorname{span}(c_1, c_2, e_1, e_2)$; delete $e_4$.
+>
+>The resulting list $c_1, c_2, e_1, e_2$ is a basis of $\mathbb{R}^4$.
+>
+>**Step 3: Complementary Fault Subspace and Unique Decomposition:**
+>Define $W := \operatorname{span}(e_1, e_2) = \{(s, t, 0, 0) : s, t \in \mathbb{R}\}$. By the proof construction of *Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces*, $\mathbb{R}^4 = U \oplus W$ (indeed, any $(s, t, 0, 0) \in U \cap W$ satisfies $s - t + 0 = 0$ and $t + 0 - 0 = 0$, forcing $s = t = 0$). Writing $I_{\text{meas}} = (5, 3, -1, 4)$ in the extended basis $c_1, c_2, e_1, e_2$ gives:
+>$$
+>\begin{gather}
+>(a_1 + 2a_2 + b_1,\; a_1 + a_2 + b_2,\; -a_2,\; a_1) = (5, 3, -1, 4) \tag{17}
+>\end{gather}
+>$$
+>Matching the fourth and third coordinates of step 17 yields $a_1 = 4$ and $a_2 = 1$; substituting into the second and first coordinates gives $b_2 = 3 - 4 - 1 = -2$ and $b_1 = 5 - 4 - 2(1) = -1$. Consequently:
+>$$
+>\begin{gather}
+>I_U = 4c_1 + c_2 = (6, 5, -1, 4) \in U, \qquad I_W = -e_1 - 2e_2 = (-1, -2, 0, 0) \in W \tag{18}
+>\end{gather}
+>$$
+>By *Theorem: Unique Representation Criterion for a Basis*, $(4, 1, -1, -2)$ are the unique basis coordinates of $I_{\text{meas}}$, and step 18 uniquely isolates the conserved circulating current $I_U$ from the fault leakage $I_W$.
 
-##### Problem Statement
-1. Verify that $j_1, j_2, j_3, j_4$ in step 11 spans $\mathbb{R}^2$, and apply *Theorem: Spanning-List Reduction to a Basis* sequentially to reduce step 11 to a minimal crystallographic basis of $\mathbb{R}^2$.
-2. Using *Theorem: Unique Representation Criterion for a Basis*, determine the unique crystallographic coordinates $(c_1, c_2)$ of the Burgers vector $b = (4, 2\sqrt{3})$ relative to the reduced basis from item 1.
-3. Embed the surviving basis vectors into $\mathbb{R}^3$ as $\tilde{j}_1 := (1, 0, 0)$ and $\tilde{j}_3 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right)$, confirm linear independence, and execute the construction of *Theorem: Extension of a Linearly Independent List to a Basis* against the standard basis $e_1, e_2, e_3$ of $\mathbb{R}^3$ to obtain a full spatial crystal basis.
+>[!example]- Example: Lagrange Interpolation Basis for Thermal Sensor Calibration (Aerospace Telemetry)
+>
+>**Premise:**
+>Three surface thermocouples mounted along a thermal protection tile at normalized coordinates $z_0 = -1$, $z_1 = 0$, and $z_2 = 1$ calibrate a quadratic temperature profile $T \in \mathcal{P}_2(\mathbb{R})$ (in kelvin). Define the three cardinal Lagrange polynomials $\ell_0, \ell_1, \ell_2 \in \mathcal{P}_2(\mathbb{R})$ for all $z \in \mathbb{R}$ by:
+>$$
+>\begin{gather}
+>\ell_0(z) := \frac{1}{2}z(z - 1) = \frac{1}{2}z^2 - \frac{1}{2}z, \quad \ell_1(z) := 1 - z^2, \quad \ell_2(z) := \frac{1}{2}z(z + 1) = \frac{1}{2}z^2 + \frac{1}{2}z \tag{19}
+>\end{gather}
+>$$
+>Flight telemetry records the three station temperatures $T(-1) = 120\text{ K}$, $T(0) = 160\text{ K}$, and $T(1) = 240\text{ K}$.
+>
+>**Problem Statement:**
+>1. Prove directly via *Theorem: Unique Representation Criterion for a Basis* that $\ell_0, \ell_1, \ell_2$ in step 19 is a basis of $\mathcal{P}_2(\mathbb{R})$.
+>2. Determine the unique calibration polynomial $T \in \mathcal{P}_2(\mathbb{R})$ matching the telemetry readings, and express $T$ in both the Lagrange basis $\ell_0, \ell_1, \ell_2$ and the standard monomial basis $1, z, z^2$.
+>3. Define the cumulative partial-sum polynomials $w_1 := \ell_0$, $w_2 := \ell_0 + \ell_1$, and $w_3 := \ell_0 + \ell_1 + \ell_2$. Invoke *Corollary: Basis Preservation under Partial-Sum Transformations* to prove that $w_1, w_2, w_3$ is a basis of $\mathcal{P}_2(\mathbb{R})$, simplify $w_3(z)$ explicitly, and find the unique coordinates $(d_1, d_2, d_3)$ of $T$ in the basis $w_1, w_2, w_3$.
+>
+>**Solution:**
+>
+>**Step 1: Basis Verification via the Unique Representation Criterion:**
+>Direct evaluation of step 19 at $z_0 = -1$, $z_1 = 0$, and $z_2 = 1$ gives $\ell_j(z_k) = 1$ when $j = k$ and $\ell_j(z_k) = 0$ when $j \neq k$. Suppose any polynomial $p(z) = a_0 + a_1 z + a_2 z^2 \in \mathcal{P}_2(\mathbb{R})$ admits a representation $p = c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2$. Evaluating both sides at $z = -1, 0, 1$ forces:
+>$$
+>\begin{gather}
+>c_0 = p(-1), \qquad c_1 = p(0), \qquad c_2 = p(1) \tag{20}
+>\end{gather}
+>$$
+>proving that at most one scalar triple $(c_0, c_1, c_2)$ can represent $p$. Conversely, substituting $p(-1) = a_0 - a_1 + a_2$, $p(0) = a_0$, and $p(1) = a_0 + a_1 + a_2$ into $p(-1)\ell_0(z) + p(0)\ell_1(z) + p(1)\ell_2(z)$ yields:
+>$$
+>\begin{align}
+>(a_0 - a_1 + a_2)\left(\frac{1}{2}z^2 - \frac{1}{2}z\right) + a_0(1 - z^2) + (a_0 + a_1 + a_2)\left(\frac{1}{2}z^2 + \frac{1}{2}z\right) &= a_0 + a_1 z + a_2 z^2 = p(z) \tag{21}
+>\end{align}
+>$$
+>Because step 20 and step 21 show that every $p \in \mathcal{P}_2(\mathbb{R})$ has one and only one representation as a linear combination of $\ell_0, \ell_1, \ell_2$, *Theorem: Unique Representation Criterion for a Basis* establishes that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$.
+>
+>**Step 2: Unique Telemetry Reconstruction:**
+>Substituting the measured temperatures $T(-1) = 120$, $T(0) = 160$, and $T(1) = 240$ into step 20 gives the unique Lagrange-basis expansion:
+>$$
+>\begin{gather}
+>T(z) = 120 \ell_0(z) + 160 \ell_1(z) + 240 \ell_2(z) \tag{22}
+>\end{gather}
+>$$
+>Expanding step 22 using step 19 converts $T$ into the standard basis $1, z, z^2$:
+>$$
+>\begin{gather}
+>T(z) = 120\left(\frac{1}{2}z^2 - \frac{1}{2}z\right) + 160(1 - z^2) + 240\left(\frac{1}{2}z^2 + \frac{1}{2}z\right) = 160 + 60z + 20z^2 \tag{23}
+>\end{gather}
+>$$
+>Evaluating step 23 confirms $T(-1) = 120$, $T(0) = 160$, and $T(1) = 240$.
+>
+>**Step 3: Partial-Sum Basis Transformation:**
+>Because $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$, *Corollary: Basis Preservation under Partial-Sum Transformations* proves immediately that $w_1 = \ell_0$, $w_2 = \ell_0 + \ell_1$, and $w_3 = \ell_0 + \ell_1 + \ell_2$ form a basis of $\mathcal{P}_2(\mathbb{R})$. Adding the three formulas in step 19 gives:
+>$$
+>\begin{gather}
+>w_3(z) = \left(\frac{1}{2}z^2 - \frac{1}{2}z\right) + (1 - z^2) + \left(\frac{1}{2}z^2 + \frac{1}{2}z\right) = 1 \tag{24}
+>\end{gather}
+>$$
+>For $T = d_1 w_1 + d_2 w_2 + d_3 w_3 = (d_1 + d_2 + d_3)\ell_0 + (d_2 + d_3)\ell_1 + d_3 \ell_2$, equating coefficients against step 22 via uniqueness in the basis $\ell_0, \ell_1, \ell_2$ yields $d_3 = 240$, $d_2 = 160 - 240 = -80$, and $d_1 = 120 - 160 = -40$. Thus $T = -40 w_1 - 80 w_2 + 240 w_3$, encoding the consecutive station temperature differences $T(-1) - T(0) = -40\text{ K}$ and $T(0) - T(1) = -80\text{ K}$ alongside the uniform thermal baseline $240 w_3(z) = 240\text{ K}$ of step 24.
 
-##### Solution
+>[!example]- Example: Coupled Mechanical Modes and Non-Unique Complementary Subspaces (Classical Mechanics)
+>
+>**Premise:**
+>Three identical coupled masses translating along a linear track have instantaneous coordinate displacements $x = (x_1, x_2, x_3) \in \mathbb{R}^3$. Uniform rigid-body translation spans the subspace:
+>$$
+>\begin{gather}
+>U := \operatorname{span}((1, 1, 1)) = \big\{(c, c, c) : c \in \mathbb{R}\big\} \subseteq \mathbb{R}^3 \tag{25}
+>\end{gather}
+>$$
+>To separate rigid-body motion from internal distortion, compare two alternative complementary subspaces:
+>$$
+>\begin{gather}
+>W_1 := \big\{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_1 + x_2 + x_3 = 0\big\}, \qquad W_2 := \big\{(0, x_2, x_3) \in \mathbb{R}^3 : x_2, x_3 \in \mathbb{R}\big\} \tag{26}
+>\end{gather}
+>$$
+>At a given instant, the system occupies the displacement state $x = (2, 5, 8) \in \mathbb{R}^3$.
+>
+>**Problem Statement:**
+>1. Exhibit a basis of $U$ in step 25, a basis of $W_1$, and a basis of $W_2$ in step 26, and verify that $W_1 \neq W_2$.
+>2. Prove via *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* that both $\mathbb{R}^3 = U \oplus W_1$ and $\mathbb{R}^3 = U \oplus W_2$ hold.
+>3. Apply *Proposition: Concatenation of Bases for Direct Sums* to construct two resulting bases $B_1$ and $B_2$ of $\mathbb{R}^3$, and compare the unique decompositions of $x = (2, 5, 8)$ across $U \oplus W_1$ and $U \oplus W_2$.
+>
+>**Solution:**
+>
+>**Step 1: Modal Subspace Bases and Non-Equality of $W_1$ and $W_2$:**
+>Because $(1, 1, 1) \neq (0, 0, 0)$, the single-vector list $u_1 := (1, 1, 1)$ is linearly independent and spans $U$ in step 25, forming a basis of $U$. From item 6 of *Example: Bases and Non-Bases in $\mathbb{F}^n$, Subspaces, and $\mathcal{P}_m(\mathbb{F})$*, the list $w_1 := (1, -1, 0), w_2 := (1, 0, -1)$ is a basis of the zero-sum vibrational subspace $W_1$. For $W_2$ in step 26, every $(0, x_2, x_3) \in W_2$ equals $x_2(0, 1, 0) + x_3(0, 0, 1)$ and $a_2(0, 1, 0) + a_3(0, 0, 1) = (0, 0, 0)$ forces $a_2 = a_3 = 0$, so $e_2 := (0, 1, 0), e_3 := (0, 0, 1)$ is a basis of $W_2$. Because $w_1 = (1, -1, 0) \in W_1$ has first coordinate $1 \neq 0$, $w_1 \notin W_2$, proving $W_1 \neq W_2$.
+>
+>**Step 2: Direct-Sum Proofs for Both Complements:**
+>Apply *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* to both pairs:
+>- *Pair $(U, W_1)$:* For any $(x_1, x_2, x_3) \in \mathbb{R}^3$, setting $c := \frac{x_1 + x_2 + x_3}{3}$ decomposes:
+>$$
+>\begin{gather}
+>(x_1, x_2, x_3) = (c, c, c) + (x_1 - c, x_2 - c, x_3 - c) \tag{27}
+>\end{gather}
+>$$
+>where $(c, c, c) \in U$ and $(x_1 - c) + (x_2 - c) + (x_3 - c) = 0$, placing the second term in $W_1$. If $(c, c, c) \in U \cap W_1$, then $c + c + c = 3c = 0$, forcing $c = 0$ and hence $U \cap W_1 = \{0_{\mathbb{R}^3}\}$. Thus $\mathbb{R}^3 = U \oplus W_1$.
+>- *Pair $(U, W_2)$:* Every $(x_1, x_2, x_3) \in \mathbb{R}^3$ decomposes as:
+>$$
+>\begin{gather}
+>(x_1, x_2, x_3) = (x_1, x_1, x_1) + (0, x_2 - x_1, x_3 - x_1) \in U + W_2 \tag{28}
+>\end{gather}
+>$$
+>If $(c, c, c) \in U \cap W_2$, membership in $W_2$ forces the first coordinate $c = 0$, giving $U \cap W_2 = \{0_{\mathbb{R}^3}\}$. Thus $\mathbb{R}^3 = U \oplus W_2$.
+>
+>**Step 3: Concatenated Bases and Distinct Rigid-Body Projections:**
+>By *Proposition: Concatenation of Bases for Direct Sums*, concatenating the bases of $U$ with those of $W_1$ and $W_2$ certifies both:
+>- $B_1$: $(1, 1, 1),\, (1, -1, 0),\, (1, 0, -1)$
+>- $B_2$: $(1, 1, 1),\, (0, 1, 0),\, (0, 0, 1)$
+>
+>as bases of $\mathbb{R}^3$. Evaluating step 27 at $x = (2, 5, 8)$ yields $c = \frac{2 + 5 + 8}{3} = 5$, giving:
+>$$
+>\begin{gather}
+>(2, 5, 8) = (5, 5, 5) + (-3, 0, 3) = 5(1, 1, 1) + 0(1, -1, 0) - 3(1, 0, -1) \tag{29}
+>\end{gather}
+>$$
+>Evaluating step 28 at $x = (2, 5, 8)$ yields $x_1 = 2$, giving:
+>$$
+>\begin{gather}
+>(2, 5, 8) = (2, 2, 2) + (0, 3, 6) = 2(1, 1, 1) + 3(0, 1, 0) + 6(0, 0, 1) \tag{30}
+>\end{gather}
+>$$
+>Comparing step 29 and step 30 demonstrates that even though $U$ is fixed, its assigned rigid-body amplitude shifts from $5$ (center-of-mass translation relative to $W_1$) to $2$ (anchor-mass translation relative to $W_2$) because the complementary subspace is not unique.
 
-**Step 1: Spanning Verification and Sequential Basis Reduction in $\mathbb{R}^2$:**
-Any target displacement $(x_1, x_2) \in \mathbb{R}^2$ can be written using $j_1$ and $j_3$ alone:
-$$
-\begin{gather}
-\left(x_1 - \frac{x_2}{\sqrt{3}}\right)(1, 0) + \frac{2x_2}{\sqrt{3}}\left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = (x_1, x_2) \tag{12}
-\end{gather}
-$$
-Hence $j_1, j_2, j_3, j_4$ spans $\mathbb{R}^2$. Initialize $B$ as the list $j_1, j_2, j_3, j_4$ and apply the sequential pruning rule of [[Proof that Every Spanning List Contains a Basis]]:
-- *Inspection of $j_1$:* Because $j_1 = (1, 0) \neq (0, 0)$, retain $j_1$.
-- *Inspection of $j_2$:* Because $j_2 = (2, 0) = 2j_1 \in \operatorname{span}(j_1)$, delete $j_2$.
-- *Inspection of $j_3$:* Every vector in $\operatorname{span}(j_1)$ has second coordinate $0$, whereas $j_3$ has second coordinate $\frac{\sqrt{3}}{2} \neq 0$; thus $j_3 \notin \operatorname{span}(j_1)$, so retain $j_3$.
-- *Inspection of $j_4$:* Direct addition gives $j_4 = (1, 0) + \left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = j_1 + j_3 \in \operatorname{span}(j_1, j_3)$, so delete $j_4$.
+>[!example]- Example: Complexified Harmonic Polarization Phasors (Electromagnetism and Optics)
+>
+>**Premise:**
+>Monochromatic plane-wave electric fields transverse to the propagation axis have real instantaneous transverse amplitudes in $V := \mathbb{R}^2$ and harmonic complex phasor representations in the complexification $(\mathbb{R}^2)_{\mathbb{C}}$ defined in [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]], whose elements are written $u + iv$ ($u, v \in \mathbb{R}^2$) with zero vector $0_{\mathbb{R}^2} + i0_{\mathbb{R}^2}$ and complex scalar multiplication $(a + bi)(u + iv) = (au - bv) + i(av + bu)$.
+>
+>Consider the diagonal real linear-polarization vectors $p_1 := (1, 1)$ and $p_2 := (1, -1)$ in $\mathbb{R}^2$, the standard vectors $e_1 := (1, 0)$ and $e_2 := (0, 1)$ in $\mathbb{R}^2$, and the concrete elliptically polarized phasor:
+>$$
+>\begin{gather}
+>E := (3, 1) + i(-1, 5) \in (\mathbb{R}^2)_{\mathbb{C}} \tag{31}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Prove that $p_1, p_2$ is a basis of $\mathbb{R}^2$ (as a real vector space), and apply *Proposition: Basis Preservation under Complexification* to conclude that $\tilde{p}_1 := p_1 + i0_{\mathbb{R}^2}$ and $\tilde{p}_2 := p_2 + i0_{\mathbb{R}^2}$ form a basis of $(\mathbb{R}^2)_{\mathbb{C}}$ (as a complex vector space).
+>2. Find the unique complex coordinates $(z_1, z_2) \in \mathbb{C}^2$ representing the phasor $E$ in step 31 relative to the complexified basis $\tilde{p}_1, \tilde{p}_2$.
+>3. Define the helical polarization vectors $c_+ := e_1 + i e_2 = (1, 0) + i(0, 1)$ and $c_- := e_1 + i(-e_2) = (1, 0) + i(0, -1)$ and the complex subspaces $V_+ := \operatorname{span}(c_+)$ and $V_- := \operatorname{span}(c_-)$ of $(\mathbb{R}^2)_{\mathbb{C}}$. Prove that $(\mathbb{R}^2)_{\mathbb{C}} = V_+ \oplus V_-$, deduce via *Proposition: Concatenation of Bases for Direct Sums* that $c_+, c_-$ is a basis of $(\mathbb{R}^2)_{\mathbb{C}}$, and decompose $E$ in step 31 uniquely across $V_+ \oplus V_-$.
+>
+>**Solution:**
+>
+>**Step 1: Real Diagonal Basis and Complexified Lift:**
+>Every $(x_1, x_2) \in \mathbb{R}^2$ expands as $\frac{x_1 + x_2}{2}(1, 1) + \frac{x_1 - x_2}{2}(1, -1)$, so $p_1, p_2$ spans $\mathbb{R}^2$. Because $(1, -1)$ is not a real scalar multiple of $(1, 1)$, $p_1, p_2$ is linearly independent and hence a basis of $\mathbb{R}^2$. By *Proposition: Basis Preservation under Complexification*, the embedded real-slice vectors:
+>$$
+>\begin{gather}
+>\tilde{p}_1 := (1, 1) + i(0, 0), \qquad \tilde{p}_2 := (1, -1) + i(0, 0) \tag{32}
+>\end{gather}
+>$$
+>form a basis of $(\mathbb{R}^2)_{\mathbb{C}}$ as a complex vector space.
+>
+>**Step 2: Unique Diagonal Phasor Coordinates:**
+>Write $z_1 = a_1 + b_1 i$ and $z_2 = a_2 + b_2 i$ with $a_1, b_1, a_2, b_2 \in \mathbb{R}$. By the complexification multiplication rule on step 32, $(a_k + b_k i)(p_k + i0_{\mathbb{R}^2}) = (a_k p_k) + i(b_k p_k)$, so $z_1 \tilde{p}_1 + z_2 \tilde{p}_2 = E$ becomes:
+>$$
+>\begin{gather}
+>\big(a_1(1, 1) + a_2(1, -1)\big) + i\big(b_1(1, 1) + b_2(1, -1)\big) = (3, 1) + i(-1, 5) \tag{33}
+>\end{gather}
+>$$
+>Equating real and imaginary channels in step 33 gives $a_1 + a_2 = 3$, $a_1 - a_2 = 1$ (forcing $a_1 = 2$, $a_2 = 1$) and $b_1 + b_2 = -1$, $b_1 - b_2 = 5$ (forcing $b_1 = 2$, $b_2 = -3$). By *Theorem: Unique Representation Criterion for a Basis*, the unique complex coordinates of $E$ in $\tilde{p}_1, \tilde{p}_2$ are $z_1 = 2 + 2i$ and $z_2 = 1 - 3i$, giving:
+>$$
+>\begin{gather}
+>E = (2 + 2i)\tilde{p}_1 + (1 - 3i)\tilde{p}_2 \tag{34}
+>\end{gather}
+>$$
+>
+>**Step 3: Helical Direct Sum and Concatenated Basis Decomposition:**
+>For any $u + iv = (u_1, u_2) + i(v_1, v_2) \in (\mathbb{R}^2)_{\mathbb{C}}$ and complex scalars $z_+ = \alpha_+ + \beta_+ i$, $z_- = \alpha_- + \beta_- i$ ($\alpha_\pm, \beta_\pm \in \mathbb{R}$), expanding $z_+ c_+ + z_- c_-$ yields:
+>$$
+>\begin{align}
+>z_+ c_+ + z_- c_- &= \big((\alpha_+ + \alpha_-,\, -\beta_+ + \beta_-)\big) + i\big((\beta_+ + \beta_-,\, \alpha_+ - \alpha_-)\big) \tag{35}
+>\end{align}
+>$$
+>Equating step 35 to $(u_1, u_2) + i(v_1, v_2)$ determines $\alpha_\pm$ and $\beta_\pm$ uniquely for every $u + iv \in (\mathbb{R}^2)_{\mathbb{C}}$:
+>$$
+>\begin{gather}
+>\alpha_+ = \frac{u_1 + v_2}{2}, \quad \alpha_- = \frac{u_1 - v_2}{2}, \quad \beta_+ = \frac{v_1 - u_2}{2}, \quad \beta_- = \frac{v_1 + u_2}{2} \tag{36}
+>\end{gather}
+>$$
+>Because step 36 generates every element of $(\mathbb{R}^2)_{\mathbb{C}}$ as a sum in $V_+ + V_-$ and forces $z_+ = z_- = 0$ when $u + iv = 0_{\mathbb{R}^2} + i0_{\mathbb{R}^2}$, *Theorem: Zero-Representation Criterion for Direct Sums* in [[Chapter 3 - Subspaces, Sums, and Direct Sums]] proves $(\mathbb{R}^2)_{\mathbb{C}} = V_+ \oplus V_-$. Since $c_+$ is a nonzero vector spanning $V_+$ and $c_-$ is a nonzero vector spanning $V_-$, $c_+$ is a basis of $V_+$ and $c_-$ is a basis of $V_-$, so *Proposition: Concatenation of Bases for Direct Sums* confirms that $c_+, c_-$ is a basis of $(\mathbb{R}^2)_{\mathbb{C}}$. Finally, evaluating step 36 on $E = (3, 1) + i(-1, 5)$ produces $\alpha_+ = 4$, $\beta_+ = -1$, $\alpha_- = -1$, and $\beta_- = 0$, giving the unique helical decomposition:
+>$$
+>\begin{gather}
+>E = (4 - i)c_+ + (-1)c_- = \big((4, 1) + i(-1, 4)\big) + \big((-1, 0) + i(0, 1)\big) \tag{37}
+>\end{gather}
+>$$
+>comparing step 37 directly with step 34 while separating $E$ into its left-circular and right-circular polarization modes in $V_+ \oplus V_-$.
 
-The surviving list $j_1, j_3$ is a basis of $\mathbb{R}^2$.
-
-**Step 2: Unique Burgers Vector Coordinates:**
-Because $j_1, j_3$ is a basis of $\mathbb{R}^2$, *Theorem: Unique Representation Criterion for a Basis* guarantees a unique pair $(c_1, c_2) \in \mathbb{R}^2$ such that $b = c_1 j_1 + c_2 j_3$. Evaluating step 12 at $(x_1, x_2) = (4, 2\sqrt{3})$ gives:
-$$
-\begin{gather}
-c_2 = \frac{2(2\sqrt{3})}{\sqrt{3}} = 4, \qquad c_1 = 4 - \frac{2\sqrt{3}}{\sqrt{3}} = 2 \tag{13}
-\end{gather}
-$$
-Direct verification confirms $2(1, 0) + 4\left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = (4, 2\sqrt{3}) = b$. Thus $(2, 4)$ in step 13 is the unique crystallographic coordinate tuple of $b$ in the basis $j_1, j_3$.
-
-**Step 3: Spatial Stacking Extension in $\mathbb{R}^3$:**
-Consider $\tilde{j}_1 = (1, 0, 0)$ and $\tilde{j}_3 = \left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right)$ in $\mathbb{R}^3$. Because neither vector is a scalar multiple of the other, $\tilde{j}_1, \tilde{j}_3$ is linearly independent in $\mathbb{R}^3$. Adjoining the standard basis of $\mathbb{R}^3$ produces the spanning list $\tilde{j}_1, \tilde{j}_3, e_1, e_2, e_3$. Executing the reduction scan preserves $\tilde{j}_1$ and $\tilde{j}_3$ and evaluates the remaining three vectors:
-- *Testing $e_1 = (1, 0, 0)$:* Since $e_1 = \tilde{j}_1 \in \operatorname{span}(\tilde{j}_1, \tilde{j}_3)$, delete $e_1$.
-- *Testing $e_2 = (0, 1, 0)$:* Step 12 with $(x_1, x_2) = (0, 1)$ gives $e_2 = -\frac{1}{\sqrt{3}}\tilde{j}_1 + \frac{2}{\sqrt{3}}\tilde{j}_3 \in \operatorname{span}(\tilde{j}_1, \tilde{j}_3)$, so delete $e_2$.
-- *Testing $e_3 = (0, 0, 1)$:* Every vector in $\operatorname{span}(\tilde{j}_1, \tilde{j}_3)$ has third coordinate $0$, whereas $e_3$ has third coordinate $1 \neq 0$; thus $e_3 \notin \operatorname{span}(\tilde{j}_1, \tilde{j}_3)$, so retain $e_3$.
-
-Therefore $\tilde{j}_1, \tilde{j}_3, e_3$ extends the basal basis to a basis of $\mathbb{R}^3$.
-
-### Electrical Engineering: Kirchhoff Current-Conservation Subspace Reduction
-
-##### Premise
-In a four-branch resistive network, branch currents $I = (I_1, I_2, I_3, I_4) \in \mathbb{R}^4$ (in amperes) satisfying Kirchhoff's current law at two internal nodes form the conservation set:
-$$
-\begin{gather}
-U := \big\{(I_1, I_2, I_3, I_4) \in \mathbb{R}^4 : I_1 - I_2 + I_3 = 0 \text{ and } I_2 + I_3 - I_4 = 0\big\} \tag{14}
-\end{gather}
-$$
-An automated circuit analyzer proposes four candidate mesh-current vectors inside $U$:
-$$
-\begin{gather}
-c_1 := (1, 1, 0, 1), \quad c_2 := (2, 1, -1, 0), \quad c_3 := (0, 1, 1, 2), \quad c_4 := (-1, 0, 1, 1) \tag{15}
-\end{gather}
-$$
-Under an insulation fault, sensor readings record the non-conserving branch current vector $I_{\text{meas}} := (5, 3, -1, 4) \in \mathbb{R}^4$.
-
-##### Problem Statement
-1. Verify via *Theorem: Subspace Criterion* that $U$ in step 14 is a subspace of $\mathbb{R}^4$, confirm that $c_1, c_2, c_3, c_4$ in step 15 spans $U$, and apply *Theorem: Spanning-List Reduction to a Basis* to prune step 15 to a basis of $U$.
-2. Apply *Theorem: Extension of a Linearly Independent List to a Basis* to the reduced basis from item 1 together with the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$ to construct a basis of $\mathbb{R}^4$.
-3. Form a complementary fault-leakage subspace $W \subseteq \mathbb{R}^4$ satisfying $\mathbb{R}^4 = U \oplus W$ via *Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces*, and compute the unique decomposition $I_{\text{meas}} = I_U + I_W$ ($I_U \in U$, $I_W \in W$) and its unique basis coordinates.
-
-##### Solution
-
-**Step 1: Subspace Verification, Spanning, and Mesh-Current Reduction:**
-The zero vector $(0, 0, 0, 0)$ satisfies both equations of step 14, and because each equation is linear and homogeneous, closure under addition and scalar multiplication holds directly by *Theorem: Subspace Criterion*. Every $I = (I_1, I_2, I_3, I_4) \in U$ satisfies $I_1 = I_2 - I_3$ and $I_4 = I_2 + I_3$. Direct evaluation verifies $c_1, c_2, c_3, c_4 \in U$, and any $I \in U$ satisfies:
-$$
-\begin{gather}
-(I_2 + I_3)c_1 - I_3 c_2 = (I_2 + I_3)(1, 1, 0, 1) - I_3(2, 1, -1, 0) = (I_2 - I_3, I_2, I_3, I_2 + I_3) = I \tag{16}
-\end{gather}
-$$
-Thus step 16 confirms that $c_1, c_2, c_3, c_4$ spans $U$. Applying the reduction scan to step 15:
-- Retain $c_1 \neq (0, 0, 0, 0)$.
-- Retain $c_2 \notin \operatorname{span}(c_1)$ (the fourth entry of $c_2$ is $0$ whereas $c_1$ has fourth entry $1$, forcing any scalar multiple $a c_1 = c_2$ to have $a = 0$ and contradicting $c_2 \neq 0_{\mathbb{R}^4}$).
-- Delete $c_3$, because $c_3 = (0, 1, 1, 2) = 2(1, 1, 0, 1) - (2, 1, -1, 0) = 2c_1 - c_2 \in \operatorname{span}(c_1, c_2)$.
-- Delete $c_4$, because $c_4 = (-1, 0, 1, 1) = (1, 1, 0, 1) - (2, 1, -1, 0) = c_1 - c_2 \in \operatorname{span}(c_1, c_2)$.
-
-Hence $c_1, c_2$ is a basis of $U$.
-
-**Step 2: Extension to a Basis of $\mathbb{R}^4$:**
-Form the spanning list $c_1, c_2, e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$ and run the sequential reduction scan past the linearly independent pair $c_1, c_2$:
-- *Testing $e_1 = (1, 0, 0, 0)$:* Setting $a_1 c_1 + a_2 c_2 = (a_1 + 2a_2, a_1 + a_2, -a_2, a_1) = (1, 0, 0, 0)$ forces $a_1 = 0$ (fourth coordinate) and $a_2 = 0$ (third coordinate), contradicting the first coordinate $1$. Thus $e_1 \notin \operatorname{span}(c_1, c_2)$; retain $e_1$.
-- *Testing $e_2 = (0, 1, 0, 0)$:* Setting $a_1 c_1 + a_2 c_2 + b_1 e_1 = (a_1 + 2a_2 + b_1, a_1 + a_2, -a_2, a_1) = (0, 1, 0, 0)$ forces $a_1 = 0$ and $a_2 = 0$, giving second coordinate $0 \neq 1$. Thus $e_2 \notin \operatorname{span}(c_1, c_2, e_1)$; retain $e_2$.
-- *Testing $e_3 = (0, 0, 1, 0)$:* Direct computation gives $-c_2 + 2e_1 + e_2 = (-2 + 2, -1 + 1, 1, 0) = (0, 0, 1, 0)$, so $e_3 \in \operatorname{span}(c_1, c_2, e_1, e_2)$; delete $e_3$.
-- *Testing $e_4 = (0, 0, 0, 1)$:* Direct computation gives $c_1 - e_1 - e_2 = (1 - 1, 1 - 1, 0, 1) = (0, 0, 0, 1)$, so $e_4 \in \operatorname{span}(c_1, c_2, e_1, e_2)$; delete $e_4$.
-
-The resulting list $c_1, c_2, e_1, e_2$ is a basis of $\mathbb{R}^4$.
-
-**Step 3: Complementary Fault Subspace and Unique Decomposition:**
-Define $W := \operatorname{span}(e_1, e_2) = \{(s, t, 0, 0) : s, t \in \mathbb{R}\}$. By the proof construction of *Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces*, $\mathbb{R}^4 = U \oplus W$ (indeed, any $(s, t, 0, 0) \in U \cap W$ satisfies $s - t + 0 = 0$ and $t + 0 - 0 = 0$, forcing $s = t = 0$). Writing $I_{\text{meas}} = (5, 3, -1, 4)$ in the extended basis $c_1, c_2, e_1, e_2$ gives:
-$$
-\begin{gather}
-(a_1 + 2a_2 + b_1,\; a_1 + a_2 + b_2,\; -a_2,\; a_1) = (5, 3, -1, 4) \tag{17}
-\end{gather}
-$$
-Matching the fourth and third coordinates of step 17 yields $a_1 = 4$ and $a_2 = 1$; substituting into the second and first coordinates gives $b_2 = 3 - 4 - 1 = -2$ and $b_1 = 5 - 4 - 2(1) = -1$. Consequently:
-$$
-\begin{gather}
-I_U = 4c_1 + c_2 = (6, 5, -1, 4) \in U, \qquad I_W = -e_1 - 2e_2 = (-1, -2, 0, 0) \in W \tag{18}
-\end{gather}
-$$
-By *Theorem: Unique Representation Criterion for a Basis*, $(4, 1, -1, -2)$ are the unique basis coordinates of $I_{\text{meas}}$, and step 18 uniquely isolates the conserved circulating current $I_U$ from the fault leakage $I_W$.
-
-### Aerospace Telemetry: Lagrange Interpolation Basis for Thermal Sensor Calibration
-
-##### Premise
-Three surface thermocouples mounted along a thermal protection tile at normalized coordinates $z_0 = -1$, $z_1 = 0$, and $z_2 = 1$ calibrate a quadratic temperature profile $T \in \mathcal{P}_2(\mathbb{R})$ (in kelvin). Define the three cardinal Lagrange polynomials $\ell_0, \ell_1, \ell_2 \in \mathcal{P}_2(\mathbb{R})$ for all $z \in \mathbb{R}$ by:
-$$
-\begin{gather}
-\ell_0(z) := \frac{1}{2}z(z - 1) = \frac{1}{2}z^2 - \frac{1}{2}z, \quad \ell_1(z) := 1 - z^2, \quad \ell_2(z) := \frac{1}{2}z(z + 1) = \frac{1}{2}z^2 + \frac{1}{2}z \tag{19}
-\end{gather}
-$$
-Flight telemetry records the three station temperatures $T(-1) = 120\text{ K}$, $T(0) = 160\text{ K}$, and $T(1) = 240\text{ K}$.
-
-##### Problem Statement
-1. Prove directly via *Theorem: Unique Representation Criterion for a Basis* that $\ell_0, \ell_1, \ell_2$ in step 19 is a basis of $\mathcal{P}_2(\mathbb{R})$.
-2. Determine the unique calibration polynomial $T \in \mathcal{P}_2(\mathbb{R})$ matching the telemetry readings, and express $T$ in both the Lagrange basis $\ell_0, \ell_1, \ell_2$ and the standard monomial basis $1, z, z^2$.
-3. Define the cumulative partial-sum polynomials $w_1 := \ell_0$, $w_2 := \ell_0 + \ell_1$, and $w_3 := \ell_0 + \ell_1 + \ell_2$. Invoke *Corollary: Basis Preservation under Partial-Sum Transformations* to prove that $w_1, w_2, w_3$ is a basis of $\mathcal{P}_2(\mathbb{R})$, simplify $w_3(z)$ explicitly, and find the unique coordinates $(d_1, d_2, d_3)$ of $T$ in the basis $w_1, w_2, w_3$.
-
-##### Solution
-
-**Step 1: Basis Verification via the Unique Representation Criterion:**
-Direct evaluation of step 19 at $z_0 = -1$, $z_1 = 0$, and $z_2 = 1$ gives $\ell_j(z_k) = 1$ when $j = k$ and $\ell_j(z_k) = 0$ when $j \neq k$. Suppose any polynomial $p(z) = a_0 + a_1 z + a_2 z^2 \in \mathcal{P}_2(\mathbb{R})$ admits a representation $p = c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2$. Evaluating both sides at $z = -1, 0, 1$ forces:
-$$
-\begin{gather}
-c_0 = p(-1), \qquad c_1 = p(0), \qquad c_2 = p(1) \tag{20}
-\end{gather}
-$$
-proving that at most one scalar triple $(c_0, c_1, c_2)$ can represent $p$. Conversely, substituting $p(-1) = a_0 - a_1 + a_2$, $p(0) = a_0$, and $p(1) = a_0 + a_1 + a_2$ into $p(-1)\ell_0(z) + p(0)\ell_1(z) + p(1)\ell_2(z)$ yields:
-$$
-\begin{align}
-(a_0 - a_1 + a_2)\left(\frac{1}{2}z^2 - \frac{1}{2}z\right) + a_0(1 - z^2) + (a_0 + a_1 + a_2)\left(\frac{1}{2}z^2 + \frac{1}{2}z\right) &= a_0 + a_1 z + a_2 z^2 = p(z) \tag{21}
-\end{align}
-$$
-Because step 20 and step 21 show that every $p \in \mathcal{P}_2(\mathbb{R})$ has one and only one representation as a linear combination of $\ell_0, \ell_1, \ell_2$, *Theorem: Unique Representation Criterion for a Basis* establishes that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$.
-
-**Step 2: Unique Telemetry Reconstruction:**
-Substituting the measured temperatures $T(-1) = 120$, $T(0) = 160$, and $T(1) = 240$ into step 20 gives the unique Lagrange-basis expansion:
-$$
-\begin{gather}
-T(z) = 120 \ell_0(z) + 160 \ell_1(z) + 240 \ell_2(z) \tag{22}
-\end{gather}
-$$
-Expanding step 22 using step 19 converts $T$ into the standard basis $1, z, z^2$:
-$$
-\begin{gather}
-T(z) = 120\left(\frac{1}{2}z^2 - \frac{1}{2}z\right) + 160(1 - z^2) + 240\left(\frac{1}{2}z^2 + \frac{1}{2}z\right) = 160 + 60z + 20z^2 \tag{23}
-\end{gather}
-$$
-Evaluating step 23 confirms $T(-1) = 120$, $T(0) = 160$, and $T(1) = 240$.
-
-**Step 3: Partial-Sum Basis Transformation:**
-Because $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$, *Corollary: Basis Preservation under Partial-Sum Transformations* proves immediately that $w_1 = \ell_0$, $w_2 = \ell_0 + \ell_1$, and $w_3 = \ell_0 + \ell_1 + \ell_2$ form a basis of $\mathcal{P}_2(\mathbb{R})$. Adding the three formulas in step 19 gives:
-$$
-\begin{gather}
-w_3(z) = \left(\frac{1}{2}z^2 - \frac{1}{2}z\right) + (1 - z^2) + \left(\frac{1}{2}z^2 + \frac{1}{2}z\right) = 1 \tag{24}
-\end{gather}
-$$
-For $T = d_1 w_1 + d_2 w_2 + d_3 w_3 = (d_1 + d_2 + d_3)\ell_0 + (d_2 + d_3)\ell_1 + d_3 \ell_2$, equating coefficients against step 22 via uniqueness in the basis $\ell_0, \ell_1, \ell_2$ yields $d_3 = 240$, $d_2 = 160 - 240 = -80$, and $d_1 = 120 - 160 = -40$. Thus $T = -40 w_1 - 80 w_2 + 240 w_3$, encoding the consecutive station temperature differences $T(-1) - T(0) = -40\text{ K}$ and $T(0) - T(1) = -80\text{ K}$ alongside the uniform thermal baseline $240 w_3(z) = 240\text{ K}$ of step 24.
-
-### Classical Mechanics: Coupled Mechanical Modes and Non-Unique Complementary Subspaces
-
-##### Premise
-Three identical coupled masses translating along a linear track have instantaneous coordinate displacements $x = (x_1, x_2, x_3) \in \mathbb{R}^3$. Uniform rigid-body translation spans the subspace:
-$$
-\begin{gather}
-U := \operatorname{span}((1, 1, 1)) = \big\{(c, c, c) : c \in \mathbb{R}\big\} \subseteq \mathbb{R}^3 \tag{25}
-\end{gather}
-$$
-To separate rigid-body motion from internal distortion, compare two alternative complementary subspaces:
-$$
-\begin{gather}
-W_1 := \big\{(x_1, x_2, x_3) \in \mathbb{R}^3 : x_1 + x_2 + x_3 = 0\big\}, \qquad W_2 := \big\{(0, x_2, x_3) \in \mathbb{R}^3 : x_2, x_3 \in \mathbb{R}\big\} \tag{26}
-\end{gather}
-$$
-At a given instant, the system occupies the displacement state $x = (2, 5, 8) \in \mathbb{R}^3$.
-
-##### Problem Statement
-1. Exhibit a basis of $U$ in step 25, a basis of $W_1$, and a basis of $W_2$ in step 26, and verify that $W_1 \neq W_2$.
-2. Prove via *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* that both $\mathbb{R}^3 = U \oplus W_1$ and $\mathbb{R}^3 = U \oplus W_2$ hold.
-3. Apply *Proposition: Concatenation of Bases for Direct Sums* to construct two resulting bases $B_1$ and $B_2$ of $\mathbb{R}^3$, and compare the unique decompositions of $x = (2, 5, 8)$ across $U \oplus W_1$ and $U \oplus W_2$.
-
-##### Solution
-
-**Step 1: Modal Subspace Bases and Non-Equality of $W_1$ and $W_2$:**
-Because $(1, 1, 1) \neq (0, 0, 0)$, the single-vector list $u_1 := (1, 1, 1)$ is linearly independent and spans $U$ in step 25, forming a basis of $U$. From item 6 of *Example: Bases and Non-Bases in $\mathbb{F}^n$, Subspaces, and $\mathcal{P}_m(\mathbb{F})$*, the list $w_1 := (1, -1, 0), w_2 := (1, 0, -1)$ is a basis of the zero-sum vibrational subspace $W_1$. For $W_2$ in step 26, every $(0, x_2, x_3) \in W_2$ equals $x_2(0, 1, 0) + x_3(0, 0, 1)$ and $a_2(0, 1, 0) + a_3(0, 0, 1) = (0, 0, 0)$ forces $a_2 = a_3 = 0$, so $e_2 := (0, 1, 0), e_3 := (0, 0, 1)$ is a basis of $W_2$. Because $w_1 = (1, -1, 0) \in W_1$ has first coordinate $1 \neq 0$, $w_1 \notin W_2$, proving $W_1 \neq W_2$.
-
-**Step 2: Direct-Sum Proofs for Both Complements:**
-Apply *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* to both pairs:
-- *Pair $(U, W_1)$:* For any $(x_1, x_2, x_3) \in \mathbb{R}^3$, setting $c := \frac{x_1 + x_2 + x_3}{3}$ decomposes:
-$$
-\begin{gather}
-(x_1, x_2, x_3) = (c, c, c) + (x_1 - c, x_2 - c, x_3 - c) \tag{27}
-\end{gather}
-$$
-where $(c, c, c) \in U$ and $(x_1 - c) + (x_2 - c) + (x_3 - c) = 0$, placing the second term in $W_1$. If $(c, c, c) \in U \cap W_1$, then $c + c + c = 3c = 0$, forcing $c = 0$ and hence $U \cap W_1 = \{0_{\mathbb{R}^3}\}$. Thus $\mathbb{R}^3 = U \oplus W_1$.
-- *Pair $(U, W_2)$:* Every $(x_1, x_2, x_3) \in \mathbb{R}^3$ decomposes as:
-$$
-\begin{gather}
-(x_1, x_2, x_3) = (x_1, x_1, x_1) + (0, x_2 - x_1, x_3 - x_1) \in U + W_2 \tag{28}
-\end{gather}
-$$
-If $(c, c, c) \in U \cap W_2$, membership in $W_2$ forces the first coordinate $c = 0$, giving $U \cap W_2 = \{0_{\mathbb{R}^3}\}$. Thus $\mathbb{R}^3 = U \oplus W_2$.
-
-**Step 3: Concatenated Bases and Distinct Rigid-Body Projections:**
-By *Proposition: Concatenation of Bases for Direct Sums*, concatenating the bases of $U$ with those of $W_1$ and $W_2$ certifies both:
-- $B_1$: $(1, 1, 1),\, (1, -1, 0),\, (1, 0, -1)$
-- $B_2$: $(1, 1, 1),\, (0, 1, 0),\, (0, 0, 1)$
-
-as bases of $\mathbb{R}^3$. Evaluating step 27 at $x = (2, 5, 8)$ yields $c = \frac{2 + 5 + 8}{3} = 5$, giving:
-$$
-\begin{gather}
-(2, 5, 8) = (5, 5, 5) + (-3, 0, 3) = 5(1, 1, 1) + 0(1, -1, 0) - 3(1, 0, -1) \tag{29}
-\end{gather}
-$$
-Evaluating step 28 at $x = (2, 5, 8)$ yields $x_1 = 2$, giving:
-$$
-\begin{gather}
-(2, 5, 8) = (2, 2, 2) + (0, 3, 6) = 2(1, 1, 1) + 3(0, 1, 0) + 6(0, 0, 1) \tag{30}
-\end{gather}
-$$
-Comparing step 29 and step 30 demonstrates that even though $U$ is fixed, its assigned rigid-body amplitude shifts from $5$ (center-of-mass translation relative to $W_1$) to $2$ (anchor-mass translation relative to $W_2$) because the complementary subspace is not unique.
-
-### Electromagnetism and Optics: Complexified Harmonic Polarization Phasors
-
-##### Premise
-Monochromatic plane-wave electric fields transverse to the propagation axis have real instantaneous transverse amplitudes in $V := \mathbb{R}^2$ and harmonic complex phasor representations in the complexification $(\mathbb{R}^2)_{\mathbb{C}}$ defined in [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]], whose elements are written $u + iv$ ($u, v \in \mathbb{R}^2$) with zero vector $0_{\mathbb{R}^2} + i0_{\mathbb{R}^2}$ and complex scalar multiplication $(a + bi)(u + iv) = (au - bv) + i(av + bu)$.
-
-Consider the diagonal real linear-polarization vectors $p_1 := (1, 1)$ and $p_2 := (1, -1)$ in $\mathbb{R}^2$, the standard vectors $e_1 := (1, 0)$ and $e_2 := (0, 1)$ in $\mathbb{R}^2$, and the concrete elliptically polarized phasor:
-$$
-\begin{gather}
-E := (3, 1) + i(-1, 5) \in (\mathbb{R}^2)_{\mathbb{C}} \tag{31}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Prove that $p_1, p_2$ is a basis of $\mathbb{R}^2$ (as a real vector space), and apply *Proposition: Basis Preservation under Complexification* to conclude that $\tilde{p}_1 := p_1 + i0_{\mathbb{R}^2}$ and $\tilde{p}_2 := p_2 + i0_{\mathbb{R}^2}$ form a basis of $(\mathbb{R}^2)_{\mathbb{C}}$ (as a complex vector space).
-2. Find the unique complex coordinates $(z_1, z_2) \in \mathbb{C}^2$ representing the phasor $E$ in step 31 relative to the complexified basis $\tilde{p}_1, \tilde{p}_2$.
-3. Define the helical polarization vectors $c_+ := e_1 + i e_2 = (1, 0) + i(0, 1)$ and $c_- := e_1 + i(-e_2) = (1, 0) + i(0, -1)$ and the complex subspaces $V_+ := \operatorname{span}(c_+)$ and $V_- := \operatorname{span}(c_-)$ of $(\mathbb{R}^2)_{\mathbb{C}}$. Prove that $(\mathbb{R}^2)_{\mathbb{C}} = V_+ \oplus V_-$, deduce via *Proposition: Concatenation of Bases for Direct Sums* that $c_+, c_-$ is a basis of $(\mathbb{R}^2)_{\mathbb{C}}$, and decompose $E$ in step 31 uniquely across $V_+ \oplus V_-$.
-
-##### Solution
-
-**Step 1: Real Diagonal Basis and Complexified Lift:**
-Every $(x_1, x_2) \in \mathbb{R}^2$ expands as $\frac{x_1 + x_2}{2}(1, 1) + \frac{x_1 - x_2}{2}(1, -1)$, so $p_1, p_2$ spans $\mathbb{R}^2$. Because $(1, -1)$ is not a real scalar multiple of $(1, 1)$, $p_1, p_2$ is linearly independent and hence a basis of $\mathbb{R}^2$. By *Proposition: Basis Preservation under Complexification*, the embedded real-slice vectors:
-$$
-\begin{gather}
-\tilde{p}_1 := (1, 1) + i(0, 0), \qquad \tilde{p}_2 := (1, -1) + i(0, 0) \tag{32}
-\end{gather}
-$$
-form a basis of $(\mathbb{R}^2)_{\mathbb{C}}$ as a complex vector space.
-
-**Step 2: Unique Diagonal Phasor Coordinates:**
-Write $z_1 = a_1 + b_1 i$ and $z_2 = a_2 + b_2 i$ with $a_1, b_1, a_2, b_2 \in \mathbb{R}$. By the complexification multiplication rule on step 32, $(a_k + b_k i)(p_k + i0_{\mathbb{R}^2}) = (a_k p_k) + i(b_k p_k)$, so $z_1 \tilde{p}_1 + z_2 \tilde{p}_2 = E$ becomes:
-$$
-\begin{gather}
-\big(a_1(1, 1) + a_2(1, -1)\big) + i\big(b_1(1, 1) + b_2(1, -1)\big) = (3, 1) + i(-1, 5) \tag{33}
-\end{gather}
-$$
-Equating real and imaginary channels in step 33 gives $a_1 + a_2 = 3$, $a_1 - a_2 = 1$ (forcing $a_1 = 2$, $a_2 = 1$) and $b_1 + b_2 = -1$, $b_1 - b_2 = 5$ (forcing $b_1 = 2$, $b_2 = -3$). By *Theorem: Unique Representation Criterion for a Basis*, the unique complex coordinates of $E$ in $\tilde{p}_1, \tilde{p}_2$ are $z_1 = 2 + 2i$ and $z_2 = 1 - 3i$, giving:
-$$
-\begin{gather}
-E = (2 + 2i)\tilde{p}_1 + (1 - 3i)\tilde{p}_2 \tag{34}
-\end{gather}
-$$
-
-**Step 3: Helical Direct Sum and Concatenated Basis Decomposition:**
-For any $u + iv = (u_1, u_2) + i(v_1, v_2) \in (\mathbb{R}^2)_{\mathbb{C}}$ and complex scalars $z_+ = \alpha_+ + \beta_+ i$, $z_- = \alpha_- + \beta_- i$ ($\alpha_\pm, \beta_\pm \in \mathbb{R}$), expanding $z_+ c_+ + z_- c_-$ yields:
-$$
-\begin{align}
-z_+ c_+ + z_- c_- &= \big((\alpha_+ + \alpha_-,\, -\beta_+ + \beta_-)\big) + i\big((\beta_+ + \beta_-,\, \alpha_+ - \alpha_-)\big) \tag{35}
-\end{align}
-$$
-Equating step 35 to $(u_1, u_2) + i(v_1, v_2)$ determines $\alpha_\pm$ and $\beta_\pm$ uniquely for every $u + iv \in (\mathbb{R}^2)_{\mathbb{C}}$:
-$$
-\begin{gather}
-\alpha_+ = \frac{u_1 + v_2}{2}, \quad \alpha_- = \frac{u_1 - v_2}{2}, \quad \beta_+ = \frac{v_1 - u_2}{2}, \quad \beta_- = \frac{v_1 + u_2}{2} \tag{36}
-\end{gather}
-$$
-Because step 36 generates every element of $(\mathbb{R}^2)_{\mathbb{C}}$ as a sum in $V_+ + V_-$ and forces $z_+ = z_- = 0$ when $u + iv = 0_{\mathbb{R}^2} + i0_{\mathbb{R}^2}$, *Theorem: Zero-Representation Criterion for Direct Sums* in [[Chapter 3 - Subspaces, Sums, and Direct Sums]] proves $(\mathbb{R}^2)_{\mathbb{C}} = V_+ \oplus V_-$. Since $c_+$ is a nonzero vector spanning $V_+$ and $c_-$ is a nonzero vector spanning $V_-$, $c_+$ is a basis of $V_+$ and $c_-$ is a basis of $V_-$, so *Proposition: Concatenation of Bases for Direct Sums* confirms that $c_+, c_-$ is a basis of $(\mathbb{R}^2)_{\mathbb{C}}$. Finally, evaluating step 36 on $E = (3, 1) + i(-1, 5)$ produces $\alpha_+ = 4$, $\beta_+ = -1$, $\alpha_- = -1$, and $\beta_- = 0$, giving the unique helical decomposition:
-$$
-\begin{gather}
-E = (4 - i)c_+ + (-1)c_- = \big((4, 1) + i(-1, 4)\big) + \big((-1, 0) + i(0, 1)\big) \tag{37}
-\end{gather}
-$$
-comparing step 37 directly with step 34 while separating $E$ into its left-circular and right-circular polarization modes in $V_+ \oplus V_-$.

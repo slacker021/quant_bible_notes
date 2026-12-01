@@ -516,298 +516,302 @@ $$
 ---
 # Applied Examples
 
-### Numerical Analysis: Lagrange Dual Basis and Exact Quadrature on $\mathcal{P}_2(\mathbb{R})$
+>[!example]- Example: Lagrange Dual Basis and Exact Quadrature on $\mathcal{P}_2(\mathbb{R})$ (Numerical Analysis)
+>
+>**Premise:**
+>In polynomial numerical integration over the normalized interval $[0, 1]$, a function $p \in \mathcal{P}_2(\mathbb{R})$ is sampled at the three equispaced nodes $x_0 := 0$, $x_1 := \tfrac{1}{2}$, and $x_2 := 1$. Define the three Lagrange basis polynomials in $\mathcal{P}_2(\mathbb{R})$:
+>$$
+>\begin{align}
+>\ell_0(x) &:= 2(x - \tfrac{1}{2})(x - 1) = 2x^2 - 3x + 1, \\[2mm]
+>\ell_1(x) &:= -4x(x - 1) = -4x^2 + 4x, \\[2mm]
+>\ell_2(x) &:= 2x(x - \tfrac{1}{2}) = 2x^2 - x, \tag{8}
+>\end{align}
+>$$
+>and define the three point-evaluation functionals $\varphi_0, \varphi_1, \varphi_2 \in (\mathcal{P}_2(\mathbb{R}))'$ and the definite-integral functional $\psi \in (\mathcal{P}_2(\mathbb{R}))'$ by:
+>$$
+>\begin{gather}
+>\varphi_j(p) := p(x_j) \quad (j \in \{0, 1, 2\}), \qquad \psi(p) := \int_0^1 p(x)\,dx. \tag{9}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Verify that $\ell_0, \ell_1, \ell_2$ in step 8 is a basis of $\mathcal{P}_2(\mathbb{R})$, and prove that $\varphi_0, \varphi_1, \varphi_2$ in step 9 is its dual basis in $(\mathcal{P}_2(\mathbb{R}))'$.
+>2. Apply *Proposition: Coordinate Extraction and Dual-Basis Expansion* to reconstruct the Lagrange interpolation formula for an arbitrary $p \in \mathcal{P}_2(\mathbb{R})$ and to expand $\psi$ in the dual basis $\varphi_0, \varphi_1, \varphi_2$, thereby deriving Simpson's quadrature rule on $[0, 1]$.
+>3. Verify the resulting dual-basis quadrature expansion explicitly on $p(x) := 3x^2 - 2x + 5$.
+>
+>**Solution:**
+>
+>**Step 1: Basis Verification and Dual Basis Identification:**
+>Direct evaluation of step 8 at $x_0 = 0$, $x_1 = \tfrac{1}{2}$, and $x_2 = 1$ yields:
+>$$
+>\begin{gather}
+>\varphi_j(\ell_k) = \ell_k(x_j) = \begin{cases} 1 & \text{if } j = k, \\ 0 & \text{if } j \neq k \end{cases} \qquad (0 \le j, k \le 2). \tag{10}
+>\end{gather}
+>$$
+>Suppose $c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2 = 0_{\mathcal{P}_2(\mathbb{R})}$ for scalars $c_0, c_1, c_2 \in \mathbb{R}$. Applying $\varphi_j$ to both sides and using step 10 isolates $c_j = 0$ for each $j \in \{0, 1, 2\}$. Because $\dim \mathcal{P}_2(\mathbb{R}) = 3$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$. Consequently, step 10 matches *Definition: Dual Basis*, proving that $\varphi_0, \varphi_1, \varphi_2$ is the dual basis of $\ell_0, \ell_1, \ell_2$ (and hence a basis of $(\mathcal{P}_2(\mathbb{R}))'$ by *Theorem: The Dual Basis Is a Basis of the Dual Space*).
+>
+>**Step 2: Lagrange Interpolation and Dual-Basis Derivation of Simpson's Rule:**
+>Applying item 1 of *Proposition: Coordinate Extraction and Dual-Basis Expansion* to any $p \in \mathcal{P}_2(\mathbb{R})$ gives the Lagrange interpolation identity:
+>$$
+>\begin{gather}
+>p = \varphi_0(p)\ell_0 + \varphi_1(p)\ell_1 + \varphi_2(p)\ell_2 = p(0)\ell_0 + p(\tfrac{1}{2})\ell_1 + p(1)\ell_2. \tag{11}
+>\end{gather}
+>$$
+>Applying item 2 of *Proposition: Coordinate Extraction and Dual-Basis Expansion* to the integral functional $\psi \in (\mathcal{P}_2(\mathbb{R}))'$ gives:
+>$$
+>\begin{gather}
+>\psi = \psi(\ell_0)\varphi_0 + \psi(\ell_1)\varphi_1 + \psi(\ell_2)\varphi_2. \tag{12}
+>\end{gather}
+>$$
+>Integrating the polynomials in step 8 over $[0, 1]$ computes the three dual-basis coordinates:
+>$$
+>\begin{align}
+>\psi(\ell_0) &= \int_0^1 (2x^2 - 3x + 1)\,dx = \left[\frac{2}{3}x^3 - \frac{3}{2}x^2 + x\right]_0^1 = \frac{1}{6}, \\[2mm]
+>\psi(\ell_1) &= \int_0^1 (-4x^2 + 4x)\,dx = \left[-\frac{4}{3}x^3 + 2x^2\right]_0^1 = \frac{2}{3} = \frac{4}{6}, \\[2mm]
+>\psi(\ell_2) &= \int_0^1 (2x^2 - x)\,dx = \left[\frac{2}{3}x^3 - \frac{1}{2}x^2\right]_0^1 = \frac{1}{6}. \tag{13}
+>\end{align}
+>$$
+>Substituting step 13 into step 12 produces $\psi = \frac{1}{6}\varphi_0 + \frac{4}{6}\varphi_1 + \frac{1}{6}\varphi_2$; evaluating both sides on any $p \in \mathcal{P}_2(\mathbb{R})$ yields Simpson's quadrature rule:
+>$$
+>\begin{gather}
+>\int_0^1 p(x)\,dx = \frac{1}{6}\Big(p(0) + 4p(\tfrac{1}{2}) + p(1)\Big). \tag{14}
+>\end{gather}
+>$$
+>
+>**Step 3: Explicit Verification on $p(x) = 3x^2 - 2x + 5$:**
+>Evaluating $\psi(p)$ directly gives $\int_0^1 (3x^2 - 2x + 5)\,dx = [x^3 - x^2 + 5x]_0^1 = 5$. Evaluating the nodal samples $p(0) = 5$, $p(\tfrac{1}{2}) = \frac{3}{4} - 1 + 5 = \frac{19}{4}$, and $p(1) = 6$ in step 14 gives $\frac{1}{6}\big(5 + 4(\tfrac{19}{4}) + 6\big) = \frac{30}{6} = 5$, matching step 11 and step 14 identically.
+>
+>---
 
-##### Premise
-In polynomial numerical integration over the normalized interval $[0, 1]$, a function $p \in \mathcal{P}_2(\mathbb{R})$ is sampled at the three equispaced nodes $x_0 := 0$, $x_1 := \tfrac{1}{2}$, and $x_2 := 1$. Define the three Lagrange basis polynomials in $\mathcal{P}_2(\mathbb{R})$:
-$$
-\begin{align}
-\ell_0(x) &:= 2(x - \tfrac{1}{2})(x - 1) = 2x^2 - 3x + 1, \\[2mm]
-\ell_1(x) &:= -4x(x - 1) = -4x^2 + 4x, \\[2mm]
-\ell_2(x) &:= 2x(x - \tfrac{1}{2}) = 2x^2 - x, \tag{8}
-\end{align}
-$$
-and define the three point-evaluation functionals $\varphi_0, \varphi_1, \varphi_2 \in (\mathcal{P}_2(\mathbb{R}))'$ and the definite-integral functional $\psi \in (\mathcal{P}_2(\mathbb{R}))'$ by:
-$$
-\begin{gather}
-\varphi_j(p) := p(x_j) \quad (j \in \{0, 1, 2\}), \qquad \psi(p) := \int_0^1 p(x)\,dx. \tag{9}
-\end{gather}
-$$
+>[!example]- Example: Virtual Work, Generalized Forces, and Constraint Annihilators (Classical Mechanics)
+>
+>**Premise:**
+>In analytical mechanics of a constrained four-coordinate linkage, instantaneous virtual displacements live in $V := \mathbb{R}^4$, written $\delta q = (\delta q_1, \delta q_2, \delta q_3, \delta q_4) \in \mathbb{R}^4$. Generalized forces act as linear functionals $F \in V'$ returning the virtual work $\delta W = F(\delta q)$. Let $\varphi_1, \varphi_2, \varphi_3, \varphi_4 \in V'$ denote the dual basis of the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$. Rigid mechanical couplings restrict admissible virtual displacements to the subspace $U \subseteq \mathbb{R}^4$ defined by two linear constraints:
+>$$
+>\begin{gather}
+>U := \big\{\delta q \in \mathbb{R}^4 : \delta q_1 + 2\delta q_2 - \delta q_3 = 0 \text{ and } \delta q_2 + \delta q_3 - 2\delta q_4 = 0\big\}. \tag{15}
+>\end{gather}
+>$$
+>By the Principle of Virtual Work, ideal constraint forces $F_c \in V'$ perform zero virtual work on every admissible virtual displacement—that is, $F_c \in U^0$. Consider two candidate generalized force functionals in $V'$:
+>$$
+>\begin{gather}
+>F_1 := 2\varphi_1 + 3\varphi_2 - 3\varphi_3 + 2\varphi_4, \qquad F_2 := 3\varphi_1 + 5\varphi_2 - 2\varphi_3 + 4\varphi_4. \tag{16}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Find an explicit basis and dimension of $U$ in step 15, and invoke *Theorem: Dimension of the Annihilator* to determine $\dim U^0$.
+>2. Exhibit an explicit basis of $U^0$ in terms of $\varphi_1, \varphi_2, \varphi_3, \varphi_4$, and confirm agreement with item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*.
+>3. Determine which of $F_1$ and $F_2$ in step 16 belongs to $U^0$ (and can therefore be balanced in static equilibrium by an ideal constraint force $F_c = -F \in U^0$).
+>
+>**Solution:**
+>
+>**Step 1: Basis and Dimension of $U$ and $\dim U^0$:**
+>Solving the two constraint equations in step 15 for $\delta q_2$ and $\delta q_1$ in terms of free parameters $\delta q_3, \delta q_4 \in \mathbb{R}$ gives $\delta q_2 = -\delta q_3 + 2\delta q_4$ and $\delta q_1 = -2\delta q_2 + \delta q_3 = 3\delta q_3 - 4\delta q_4$. Hence every $\delta q \in U$ expands uniquely as:
+>$$
+>\begin{gather}
+>\delta q = \delta q_3 (3, -1, 1, 0) + \delta q_4 (-4, 2, 0, 1). \tag{17}
+>\end{gather}
+>$$
+>Setting $u_1 := (3, -1, 1, 0)$ and $u_2 := (-4, 2, 0, 1)$, step 17 shows that $u_1, u_2$ spans $U$, and examining the third and fourth coordinates shows that $a_1 u_1 + a_2 u_2 = 0_{\mathbb{R}^4}$ forces $a_1 = a_2 = 0$. Thus $u_1, u_2$ is a basis of $U$ with $\dim U = 2$. By *Theorem: Dimension of the Annihilator*,
+>$$
+>\begin{gather}
+>\dim U^0 = \dim \mathbb{R}^4 - \dim U = 4 - 2 = 2. \tag{18}
+>\end{gather}
+>$$
+>
+>**Step 2: Basis of the Annihilator $U^0$:**
+>Define the two constraint functionals $\beta_1 := \varphi_1 + 2\varphi_2 - \varphi_3$ and $\beta_2 := \varphi_2 + \varphi_3 - 2\varphi_4$ in $V'$. By step 15, $U = \operatorname{null} \beta_1 \cap \operatorname{null} \beta_2$, so both $\beta_1 \in U^0$ and $\beta_2 \in U^0$. Because $\beta_1$ has coefficient $1$ on $\varphi_1$ while $\beta_2$ has coefficient $0$ on $\varphi_1$ and $-2$ on $\varphi_4$, neither is a scalar multiple of the other, making $\beta_1, \beta_2$ linearly independent in $U^0$. Since $\dim U^0 = 2$ by step 18, *Theorem: Linearly Independent List of Full Dimension Is a Basis* certifies that $\beta_1, \beta_2$ is a basis of $U^0$, matching $U^0 = (\operatorname{null} \beta_1 \cap \operatorname{null} \beta_2)^0 = \operatorname{span}(\beta_1, \beta_2)$ from item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*.
+>
+>**Step 3: Static Equilibrium Classification of $F_1$ and $F_2$:**
+>By step 17, a functional $F \in V'$ belongs to $U^0$ if and only if $F(u_1) = 0$ and $F(u_2) = 0$. Evaluating step 16 on $u_1 = (3, -1, 1, 0)$ and $u_2 = (-4, 2, 0, 1)$ gives:
+>$$
+>\begin{align}
+>F_1(u_1) &= 2(3) + 3(-1) - 3(1) + 2(0) = 0, \qquad F_1(u_2) = 2(-4) + 3(2) - 3(0) + 2(1) = 0, \\[2mm]
+>F_2(u_1) &= 3(3) + 5(-1) - 2(1) + 4(0) = 2 \neq 0. \tag{19}
+>\end{align}
+>$$
+>Step 19 shows that $F_1 \in U^0$ (explicitly $F_1 = 2\beta_1 - \beta_2$), so $F_c := -F_1 \in U^0$ holds the linkage in static equilibrium. By contrast, $F_2 \notin U^0$ performs nonzero virtual work along the admissible displacement $u_1$ and cannot be balanced by any ideal constraint force.
+>
+>---
 
-##### Problem Statement
-1. Verify that $\ell_0, \ell_1, \ell_2$ in step 8 is a basis of $\mathcal{P}_2(\mathbb{R})$, and prove that $\varphi_0, \varphi_1, \varphi_2$ in step 9 is its dual basis in $(\mathcal{P}_2(\mathbb{R}))'$.
-2. Apply *Proposition: Coordinate Extraction and Dual-Basis Expansion* to reconstruct the Lagrange interpolation formula for an arbitrary $p \in \mathcal{P}_2(\mathbb{R})$ and to expand $\psi$ in the dual basis $\varphi_0, \varphi_1, \varphi_2$, thereby deriving Simpson's quadrature rule on $[0, 1]$.
-3. Verify the resulting dual-basis quadrature expansion explicitly on $p(x) := 3x^2 - 2x + 5$.
+>[!example]- Example: Pullback of Intensive Measurement Functionals and Matrix Transpose (Continuum Mechanics)
+>
+>**Premise:**
+>In a linearized constitutive model of a solid specimen, $V := \mathbb{R}^3$ parameterizes internal state increments relative to the standard basis $e_1, e_2, e_3$ (with dual basis $\varphi_1, \varphi_2, \varphi_3 \in V'$), and $W := \mathbb{R}^2$ parameterizes macroscopic response increments relative to the symmetric–antisymmetric sensor basis $w_1 := (1, 1)$, $w_2 := (1, -1)$ of $\mathbb{R}^2$. The forward response map $T \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ is given in standard coordinates by:
+>$$
+>\begin{gather}
+>T(x_1, x_2, x_3) := (2x_1 + x_2 - x_3,\; 4x_1 - 3x_2 + 5x_3). \tag{20}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Compute the dual basis $\psi_1, \psi_2 \in W'$ of $(w_1, w_2)$ explicitly as functions of $(y_1, y_2) \in \mathbb{R}^2$, and compute the matrix $\mathcal{M}(T) := \mathcal{M}(T, (e_1, e_2, e_3), (w_1, w_2))$.
+>2. Compute the pullback functionals $T'(\psi_1), T'(\psi_2) \in V'$ directly from *Definition: Dual Map*, write $\mathcal{M}(T') := \mathcal{M}(T', (\psi_1, \psi_2), (\varphi_1, \varphi_2, \varphi_3))$, and verify *Theorem: Matrix of the Dual Map Is the Transpose*.
+>3. Use *Theorem: Null Space and Nullity of the Dual Map*, *Corollary: Duality Between Surjectivity of $T$ and Injectivity of $T'$*, and *Theorem: Range and Rank of the Dual Map* to determine $\operatorname{null} T'$, $\operatorname{range} T'$, and $\operatorname{null} T$.
+>
+>**Solution:**
+>
+>**Step 1: Dual Basis of $(w_1, w_2)$ and Matrix $\mathcal{M}(T)$:**
+>Imposing $\psi_j(w_k) = \delta_{j, k}$ on $\psi_j(y_1, y_2) = a_j y_1 + b_j y_2$ yields $a_1 + b_1 = 1$, $a_1 - b_1 = 0$ and $a_2 + b_2 = 0$, $a_2 - b_2 = 1$, giving:
+>$$
+>\begin{gather}
+>\psi_1(y_1, y_2) = \frac{1}{2}(y_1 + y_2), \qquad \psi_2(y_1, y_2) = \frac{1}{2}(y_1 - y_2). \tag{21}
+>\end{gather}
+>$$
+>Applying *Proposition: Coordinate Extraction and Dual-Basis Expansion* with step 21 to the basis images $Te_1 = (2, 4)$, $Te_2 = (1, -3)$, and $Te_3 = (-1, 5)$ from step 20 yields:
+>$$
+>\begin{align}
+>Te_1 &= 3 w_1 - 1 w_2, \qquad Te_2 = -1 w_1 + 2 w_2, \qquad Te_3 = 2 w_1 - 3 w_2, \tag{22}
+>\end{align}
+>$$
+>so recording the coefficients of step 22 into columns gives:
+>$$
+>\begin{gather}
+>\mathcal{M}(T) = \begin{pmatrix} 3 & -1 & 2 \\ -1 & 2 & -3 \end{pmatrix} \in \mathbb{R}^{2, 3}. \tag{23}
+>\end{gather}
+>$$
+>
+>**Step 2: Pullback Functionals and Transpose Verification:**
+>Using *Definition: Dual Map* ($T'(\psi) = \psi \circ T$) together with step 20 and step 21 produces:
+>$$
+>\begin{align}
+>\big(T'(\psi_1)\big)(x_1, x_2, x_3) &= \frac{1}{2}\big((2x_1 + x_2 - x_3) + (4x_1 - 3x_2 + 5x_3)\big) = 3x_1 - x_2 + 2x_3 = 3\varphi_1 - \varphi_2 + 2\varphi_3, \\[2mm]
+>\big(T'(\psi_2)\big)(x_1, x_2, x_3) &= \frac{1}{2}\big((2x_1 + x_2 - x_3) - (4x_1 - 3x_2 + 5x_3)\big) = -x_1 + 2x_2 - 3x_3 = -\varphi_1 + 2\varphi_2 - 3\varphi_3. \tag{24}
+>\end{align}
+>$$
+>Writing the expansions from step 24 as the columns of $\mathcal{M}(T')$ with respect to $(\psi_1, \psi_2)$ and $(\varphi_1, \varphi_2, \varphi_3)$ gives:
+>$$
+>\begin{gather}
+>\mathcal{M}(T') = \begin{pmatrix} 3 & -1 \\ -1 & 2 \\ 2 & -3 \end{pmatrix} = \big(\mathcal{M}(T)\big)^{\mathrm{t}}, \tag{25}
+>\end{gather}
+>$$
+>verifying *Theorem: Matrix of the Dual Map Is the Transpose* between step 23 and step 25.
+>
+>**Step 3: Dual Subspace Identification:**
+>Because the first two columns $(3, -1)^{\mathrm{t}}$ and $(-1, 2)^{\mathrm{t}}$ of step 23 are not scalar multiples of each other, $\dim \operatorname{range} T = 2 = \dim \mathbb{R}^2$, so $T$ is surjective. By *Theorem: Null Space and Nullity of the Dual Map* and *Corollary: Duality Between Surjectivity of $T$ and Injectivity of $T'$*, $T'$ is injective and $\operatorname{null} T' = (\operatorname{range} T)^0 = (\mathbb{R}^2)^0 = \{0_{W'}\}$.
+>
+>By *Theorem: Range and Rank of the Dual Map*, $\dim \operatorname{range} T' = \dim \operatorname{range} T = 2$ and $\operatorname{range} T' = (\operatorname{null} T)^0 = \operatorname{span}(T'(\psi_1), T'(\psi_2))$, while $\dim \operatorname{null} T = 3 - 2 = 1$. Testing $(x_1, x_2, x_3) = (-1, 7, 5)$ against step 24 gives $3(-1) - 7 + 2(5) = 0$ and $-(-1) + 2(7) - 3(5) = 0$; hence $\operatorname{null} T = \operatorname{span}((-1, 7, 5))$, confirming $\operatorname{range} T' = (\operatorname{null} T)^0$.
+>
+>---
 
-##### Solution
+>[!example]- Example: Annihilator of Unobservable States and Sensor Null Hyperplanes (Control Theory and Observability)
+>
+>**Premise:**
+>In a linear state-space diagnostic system, internal perturbation vectors live in $V := \mathbb{R}^4$. An initial sensor suite deploys three linear measurement functionals $\varphi_1, \varphi_2, \varphi_3 \in V'$ defined for $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ by:
+>$$
+>\begin{gather}
+>\varphi_1(x) := x_1 + x_2 + x_4, \qquad \varphi_2(x) := 2x_1 - x_2 + x_3, \qquad \varphi_3(x) := 3x_1 + x_3 + x_4. \tag{26}
+>\end{gather}
+>$$
+>An unobservable state is one that reads zero across all deployed sensors, forming the subspace $U_{\text{unobs}} := \operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_3$. Later, an engineer replaces $\varphi_3$ with a fourth sensor $\varphi_4 \in V'$ and introduces a composite health indicator $\beta \in V'$:
+>$$
+>\begin{gather}
+>\varphi_4(x) := x_2 + 2x_3 - x_4, \qquad \beta(x) := 4x_2 + x_3 + x_4. \tag{27}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Using item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*, determine $(U_{\text{unobs}})^0$ and $\dim(U_{\text{unobs}})^0$ for step 26, deduce $\dim U_{\text{unobs}}$ via *Theorem: Dimension of the Annihilator*, and apply item 2 of *Proposition: Dual Evaluation-Map Criteria for Spanning and Linear Independence* to classify injectivity and surjectivity of $\Gamma_{V'} : \mathbb{R}^4 \to \mathbb{R}^3$ given by $\Gamma_{V'}(x) := (\varphi_1(x), \varphi_2(x), \varphi_3(x))$.
+>2. Prove that $\varphi_1, \varphi_2, \varphi_4$ is linearly independent in $V'$, invoke item 2 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes* to compute $\dim(\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4)$, and use item 1 of that proposition to determine whether $\beta$ in step 27 vanishes on every state in $\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4$.
+>
+>**Solution:**
+>
+>**Step 1: Unobservable Subspace Dimension and Sensor Evaluation Map for $(\varphi_1, \varphi_2, \varphi_3)$:**
+>Inspecting step 26 reveals the linear dependence $\varphi_3 = \varphi_1 + \varphi_2$. By *Lemma: The Linear Dependence Lemma* in [[Chapter 1 - Span and Linear Independence]], $\operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = \operatorname{span}(\varphi_1, \varphi_2)$. Because $\varphi_1$ and $\varphi_2$ are not scalar multiples of each other, $\dim \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = 2$. Invoking item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes* yields:
+>$$
+>\begin{gather}
+>(U_{\text{unobs}})^0 = (\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_3)^0 = \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = \operatorname{span}(\varphi_1, \varphi_2), \tag{28}
+>\end{gather}
+>$$
+>so $\dim(U_{\text{unobs}})^0 = 2$. By *Theorem: Dimension of the Annihilator*,
+>$$
+>\begin{gather}
+>\dim U_{\text{unobs}} = \dim \mathbb{R}^4 - \dim(U_{\text{unobs}})^0 = 4 - 2 = 2. \tag{29}
+>\end{gather}
+>$$
+>Because $\varphi_1, \varphi_2, \varphi_3$ neither spans $V'$ ($\dim \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = 2 < 4 = \dim V'$) nor is linearly independent, item 2 of *Proposition: Dual Evaluation-Map Criteria for Spanning and Linear Independence* certifies that $\Gamma_{V'}$ is neither injective nor surjective—confirming step 29 that a two-dimensional space of internal perturbations escapes detection while redundant measurements prevent arbitrary output tuples in $\mathbb{R}^3$.
+>
+>**Step 2: Linear Independence of $(\varphi_1, \varphi_2, \varphi_4)$ and Indicator Containment:**
+>Suppose scalars $c_1, c_2, c_4 \in \mathbb{R}$ satisfy $c_1 \varphi_1 + c_2 \varphi_2 + c_4 \varphi_4 = 0_{V'}$. Evaluating on $e_1 = (1, 0, 0, 0)$, $e_3 = (0, 0, 1, 0)$, and $e_4 = (0, 0, 0, 1)$ via step 26 and step 27 gives:
+>$$
+>\begin{gather}
+>c_1 + 2c_2 = 0, \qquad c_2 + 2c_4 = 0, \qquad c_1 - c_4 = 0. \tag{30}
+>\end{gather}
+>$$
+>Substituting $c_1 = c_4$ and $c_2 = -2c_4$ into the first equation of step 30 forces $-3c_4 = 0$, whence $c_1 = c_2 = c_4 = 0$. Thus $\varphi_1, \varphi_2, \varphi_4$ is linearly independent in $V'$. By item 2 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*,
+>$$
+>\begin{gather}
+>\dim(\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4) = 4 - 3 = 1. \tag{31}
+>\end{gather}
+>$$
+>By item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*, $\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4 \subseteq \operatorname{null} \beta$ holds if and only if $\beta \in \operatorname{span}(\varphi_1, \varphi_2, \varphi_4)$. Computing directly from step 26 and step 27 gives:
+>$$
+>\begin{gather}
+>(2\varphi_1 - \varphi_2 + \varphi_4)(x) = 2(x_1 + x_2 + x_4) - (2x_1 - x_2 + x_3) + (x_2 + 2x_3 - x_4) = 4x_2 + x_3 + x_4 = \beta(x). \tag{32}
+>\end{gather}
+>$$
+>Step 32 proves $\beta \in \operatorname{span}(\varphi_1, \varphi_2, \varphi_4)$, guaranteeing that $\beta$ vanishes identically on the one-dimensional unobservable line of step 31 (spanned, for instance, by $(-4, -3, 5, 7)$).
+>
+>---
 
-**Step 1: Basis Verification and Dual Basis Identification:**
-Direct evaluation of step 8 at $x_0 = 0$, $x_1 = \tfrac{1}{2}$, and $x_2 = 1$ yields:
-$$
-\begin{gather}
-\varphi_j(\ell_k) = \ell_k(x_j) = \begin{cases} 1 & \text{if } j = k, \\ 0 & \text{if } j \neq k \end{cases} \qquad (0 \le j, k \le 2). \tag{10}
-\end{gather}
-$$
-Suppose $c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2 = 0_{\mathcal{P}_2(\mathbb{R})}$ for scalars $c_0, c_1, c_2 \in \mathbb{R}$. Applying $\varphi_j$ to both sides and using step 10 isolates $c_j = 0$ for each $j \in \{0, 1, 2\}$. Because $\dim \mathcal{P}_2(\mathbb{R}) = 3$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$. Consequently, step 10 matches *Definition: Dual Basis*, proving that $\varphi_0, \varphi_1, \varphi_2$ is the dual basis of $\ell_0, \ell_1, \ell_2$ (and hence a basis of $(\mathcal{P}_2(\mathbb{R}))'$ by *Theorem: The Dual Basis Is a Basis of the Dual Space*).
-
-**Step 2: Lagrange Interpolation and Dual-Basis Derivation of Simpson's Rule:**
-Applying item 1 of *Proposition: Coordinate Extraction and Dual-Basis Expansion* to any $p \in \mathcal{P}_2(\mathbb{R})$ gives the Lagrange interpolation identity:
-$$
-\begin{gather}
-p = \varphi_0(p)\ell_0 + \varphi_1(p)\ell_1 + \varphi_2(p)\ell_2 = p(0)\ell_0 + p(\tfrac{1}{2})\ell_1 + p(1)\ell_2. \tag{11}
-\end{gather}
-$$
-Applying item 2 of *Proposition: Coordinate Extraction and Dual-Basis Expansion* to the integral functional $\psi \in (\mathcal{P}_2(\mathbb{R}))'$ gives:
-$$
-\begin{gather}
-\psi = \psi(\ell_0)\varphi_0 + \psi(\ell_1)\varphi_1 + \psi(\ell_2)\varphi_2. \tag{12}
-\end{gather}
-$$
-Integrating the polynomials in step 8 over $[0, 1]$ computes the three dual-basis coordinates:
-$$
-\begin{align}
-\psi(\ell_0) &= \int_0^1 (2x^2 - 3x + 1)\,dx = \left[\frac{2}{3}x^3 - \frac{3}{2}x^2 + x\right]_0^1 = \frac{1}{6}, \\[2mm]
-\psi(\ell_1) &= \int_0^1 (-4x^2 + 4x)\,dx = \left[-\frac{4}{3}x^3 + 2x^2\right]_0^1 = \frac{2}{3} = \frac{4}{6}, \\[2mm]
-\psi(\ell_2) &= \int_0^1 (2x^2 - x)\,dx = \left[\frac{2}{3}x^3 - \frac{1}{2}x^2\right]_0^1 = \frac{1}{6}. \tag{13}
-\end{align}
-$$
-Substituting step 13 into step 12 produces $\psi = \frac{1}{6}\varphi_0 + \frac{4}{6}\varphi_1 + \frac{1}{6}\varphi_2$; evaluating both sides on any $p \in \mathcal{P}_2(\mathbb{R})$ yields Simpson's quadrature rule:
-$$
-\begin{gather}
-\int_0^1 p(x)\,dx = \frac{1}{6}\Big(p(0) + 4p(\tfrac{1}{2}) + p(1)\Big). \tag{14}
-\end{gather}
-$$
-
-**Step 3: Explicit Verification on $p(x) = 3x^2 - 2x + 5$:**
-Evaluating $\psi(p)$ directly gives $\int_0^1 (3x^2 - 2x + 5)\,dx = [x^3 - x^2 + 5x]_0^1 = 5$. Evaluating the nodal samples $p(0) = 5$, $p(\tfrac{1}{2}) = \frac{3}{4} - 1 + 5 = \frac{19}{4}$, and $p(1) = 6$ in step 14 gives $\frac{1}{6}\big(5 + 4(\tfrac{19}{4}) + 6\big) = \frac{30}{6} = 5$, matching step 11 and step 14 identically.
-
----
-### Classical Mechanics: Virtual Work, Generalized Forces, and Constraint Annihilators
-
-##### Premise
-In analytical mechanics of a constrained four-coordinate linkage, instantaneous virtual displacements live in $V := \mathbb{R}^4$, written $\delta q = (\delta q_1, \delta q_2, \delta q_3, \delta q_4) \in \mathbb{R}^4$. Generalized forces act as linear functionals $F \in V'$ returning the virtual work $\delta W = F(\delta q)$. Let $\varphi_1, \varphi_2, \varphi_3, \varphi_4 \in V'$ denote the dual basis of the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$. Rigid mechanical couplings restrict admissible virtual displacements to the subspace $U \subseteq \mathbb{R}^4$ defined by two linear constraints:
-$$
-\begin{gather}
-U := \big\{\delta q \in \mathbb{R}^4 : \delta q_1 + 2\delta q_2 - \delta q_3 = 0 \text{ and } \delta q_2 + \delta q_3 - 2\delta q_4 = 0\big\}. \tag{15}
-\end{gather}
-$$
-By the Principle of Virtual Work, ideal constraint forces $F_c \in V'$ perform zero virtual work on every admissible virtual displacement—that is, $F_c \in U^0$. Consider two candidate generalized force functionals in $V'$:
-$$
-\begin{gather}
-F_1 := 2\varphi_1 + 3\varphi_2 - 3\varphi_3 + 2\varphi_4, \qquad F_2 := 3\varphi_1 + 5\varphi_2 - 2\varphi_3 + 4\varphi_4. \tag{16}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Find an explicit basis and dimension of $U$ in step 15, and invoke *Theorem: Dimension of the Annihilator* to determine $\dim U^0$.
-2. Exhibit an explicit basis of $U^0$ in terms of $\varphi_1, \varphi_2, \varphi_3, \varphi_4$, and confirm agreement with item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*.
-3. Determine which of $F_1$ and $F_2$ in step 16 belongs to $U^0$ (and can therefore be balanced in static equilibrium by an ideal constraint force $F_c = -F \in U^0$).
-
-##### Solution
-
-**Step 1: Basis and Dimension of $U$ and $\dim U^0$:**
-Solving the two constraint equations in step 15 for $\delta q_2$ and $\delta q_1$ in terms of free parameters $\delta q_3, \delta q_4 \in \mathbb{R}$ gives $\delta q_2 = -\delta q_3 + 2\delta q_4$ and $\delta q_1 = -2\delta q_2 + \delta q_3 = 3\delta q_3 - 4\delta q_4$. Hence every $\delta q \in U$ expands uniquely as:
-$$
-\begin{gather}
-\delta q = \delta q_3 (3, -1, 1, 0) + \delta q_4 (-4, 2, 0, 1). \tag{17}
-\end{gather}
-$$
-Setting $u_1 := (3, -1, 1, 0)$ and $u_2 := (-4, 2, 0, 1)$, step 17 shows that $u_1, u_2$ spans $U$, and examining the third and fourth coordinates shows that $a_1 u_1 + a_2 u_2 = 0_{\mathbb{R}^4}$ forces $a_1 = a_2 = 0$. Thus $u_1, u_2$ is a basis of $U$ with $\dim U = 2$. By *Theorem: Dimension of the Annihilator*,
-$$
-\begin{gather}
-\dim U^0 = \dim \mathbb{R}^4 - \dim U = 4 - 2 = 2. \tag{18}
-\end{gather}
-$$
-
-**Step 2: Basis of the Annihilator $U^0$:**
-Define the two constraint functionals $\beta_1 := \varphi_1 + 2\varphi_2 - \varphi_3$ and $\beta_2 := \varphi_2 + \varphi_3 - 2\varphi_4$ in $V'$. By step 15, $U = \operatorname{null} \beta_1 \cap \operatorname{null} \beta_2$, so both $\beta_1 \in U^0$ and $\beta_2 \in U^0$. Because $\beta_1$ has coefficient $1$ on $\varphi_1$ while $\beta_2$ has coefficient $0$ on $\varphi_1$ and $-2$ on $\varphi_4$, neither is a scalar multiple of the other, making $\beta_1, \beta_2$ linearly independent in $U^0$. Since $\dim U^0 = 2$ by step 18, *Theorem: Linearly Independent List of Full Dimension Is a Basis* certifies that $\beta_1, \beta_2$ is a basis of $U^0$, matching $U^0 = (\operatorname{null} \beta_1 \cap \operatorname{null} \beta_2)^0 = \operatorname{span}(\beta_1, \beta_2)$ from item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*.
-
-**Step 3: Static Equilibrium Classification of $F_1$ and $F_2$:**
-By step 17, a functional $F \in V'$ belongs to $U^0$ if and only if $F(u_1) = 0$ and $F(u_2) = 0$. Evaluating step 16 on $u_1 = (3, -1, 1, 0)$ and $u_2 = (-4, 2, 0, 1)$ gives:
-$$
-\begin{align}
-F_1(u_1) &= 2(3) + 3(-1) - 3(1) + 2(0) = 0, \qquad F_1(u_2) = 2(-4) + 3(2) - 3(0) + 2(1) = 0, \\[2mm]
-F_2(u_1) &= 3(3) + 5(-1) - 2(1) + 4(0) = 2 \neq 0. \tag{19}
-\end{align}
-$$
-Step 19 shows that $F_1 \in U^0$ (explicitly $F_1 = 2\beta_1 - \beta_2$), so $F_c := -F_1 \in U^0$ holds the linkage in static equilibrium. By contrast, $F_2 \notin U^0$ performs nonzero virtual work along the admissible displacement $u_1$ and cannot be balanced by any ideal constraint force.
-
----
-### Continuum Mechanics: Pullback of Intensive Measurement Functionals and Matrix Transpose
-
-##### Premise
-In a linearized constitutive model of a solid specimen, $V := \mathbb{R}^3$ parameterizes internal state increments relative to the standard basis $e_1, e_2, e_3$ (with dual basis $\varphi_1, \varphi_2, \varphi_3 \in V'$), and $W := \mathbb{R}^2$ parameterizes macroscopic response increments relative to the symmetric–antisymmetric sensor basis $w_1 := (1, 1)$, $w_2 := (1, -1)$ of $\mathbb{R}^2$. The forward response map $T \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ is given in standard coordinates by:
-$$
-\begin{gather}
-T(x_1, x_2, x_3) := (2x_1 + x_2 - x_3,\; 4x_1 - 3x_2 + 5x_3). \tag{20}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Compute the dual basis $\psi_1, \psi_2 \in W'$ of $(w_1, w_2)$ explicitly as functions of $(y_1, y_2) \in \mathbb{R}^2$, and compute the matrix $\mathcal{M}(T) := \mathcal{M}(T, (e_1, e_2, e_3), (w_1, w_2))$.
-2. Compute the pullback functionals $T'(\psi_1), T'(\psi_2) \in V'$ directly from *Definition: Dual Map*, write $\mathcal{M}(T') := \mathcal{M}(T', (\psi_1, \psi_2), (\varphi_1, \varphi_2, \varphi_3))$, and verify *Theorem: Matrix of the Dual Map Is the Transpose*.
-3. Use *Theorem: Null Space and Nullity of the Dual Map*, *Corollary: Duality Between Surjectivity of $T$ and Injectivity of $T'$*, and *Theorem: Range and Rank of the Dual Map* to determine $\operatorname{null} T'$, $\operatorname{range} T'$, and $\operatorname{null} T$.
-
-##### Solution
-
-**Step 1: Dual Basis of $(w_1, w_2)$ and Matrix $\mathcal{M}(T)$:**
-Imposing $\psi_j(w_k) = \delta_{j, k}$ on $\psi_j(y_1, y_2) = a_j y_1 + b_j y_2$ yields $a_1 + b_1 = 1$, $a_1 - b_1 = 0$ and $a_2 + b_2 = 0$, $a_2 - b_2 = 1$, giving:
-$$
-\begin{gather}
-\psi_1(y_1, y_2) = \frac{1}{2}(y_1 + y_2), \qquad \psi_2(y_1, y_2) = \frac{1}{2}(y_1 - y_2). \tag{21}
-\end{gather}
-$$
-Applying *Proposition: Coordinate Extraction and Dual-Basis Expansion* with step 21 to the basis images $Te_1 = (2, 4)$, $Te_2 = (1, -3)$, and $Te_3 = (-1, 5)$ from step 20 yields:
-$$
-\begin{align}
-Te_1 &= 3 w_1 - 1 w_2, \qquad Te_2 = -1 w_1 + 2 w_2, \qquad Te_3 = 2 w_1 - 3 w_2, \tag{22}
-\end{align}
-$$
-so recording the coefficients of step 22 into columns gives:
-$$
-\begin{gather}
-\mathcal{M}(T) = \begin{pmatrix} 3 & -1 & 2 \\ -1 & 2 & -3 \end{pmatrix} \in \mathbb{R}^{2, 3}. \tag{23}
-\end{gather}
-$$
-
-**Step 2: Pullback Functionals and Transpose Verification:**
-Using *Definition: Dual Map* ($T'(\psi) = \psi \circ T$) together with step 20 and step 21 produces:
-$$
-\begin{align}
-\big(T'(\psi_1)\big)(x_1, x_2, x_3) &= \frac{1}{2}\big((2x_1 + x_2 - x_3) + (4x_1 - 3x_2 + 5x_3)\big) = 3x_1 - x_2 + 2x_3 = 3\varphi_1 - \varphi_2 + 2\varphi_3, \\[2mm]
-\big(T'(\psi_2)\big)(x_1, x_2, x_3) &= \frac{1}{2}\big((2x_1 + x_2 - x_3) - (4x_1 - 3x_2 + 5x_3)\big) = -x_1 + 2x_2 - 3x_3 = -\varphi_1 + 2\varphi_2 - 3\varphi_3. \tag{24}
-\end{align}
-$$
-Writing the expansions from step 24 as the columns of $\mathcal{M}(T')$ with respect to $(\psi_1, \psi_2)$ and $(\varphi_1, \varphi_2, \varphi_3)$ gives:
-$$
-\begin{gather}
-\mathcal{M}(T') = \begin{pmatrix} 3 & -1 \\ -1 & 2 \\ 2 & -3 \end{pmatrix} = \big(\mathcal{M}(T)\big)^{\mathrm{t}}, \tag{25}
-\end{gather}
-$$
-verifying *Theorem: Matrix of the Dual Map Is the Transpose* between step 23 and step 25.
-
-**Step 3: Dual Subspace Identification:**
-Because the first two columns $(3, -1)^{\mathrm{t}}$ and $(-1, 2)^{\mathrm{t}}$ of step 23 are not scalar multiples of each other, $\dim \operatorname{range} T = 2 = \dim \mathbb{R}^2$, so $T$ is surjective. By *Theorem: Null Space and Nullity of the Dual Map* and *Corollary: Duality Between Surjectivity of $T$ and Injectivity of $T'$*, $T'$ is injective and $\operatorname{null} T' = (\operatorname{range} T)^0 = (\mathbb{R}^2)^0 = \{0_{W'}\}$.
-
-By *Theorem: Range and Rank of the Dual Map*, $\dim \operatorname{range} T' = \dim \operatorname{range} T = 2$ and $\operatorname{range} T' = (\operatorname{null} T)^0 = \operatorname{span}(T'(\psi_1), T'(\psi_2))$, while $\dim \operatorname{null} T = 3 - 2 = 1$. Testing $(x_1, x_2, x_3) = (-1, 7, 5)$ against step 24 gives $3(-1) - 7 + 2(5) = 0$ and $-(-1) + 2(7) - 3(5) = 0$; hence $\operatorname{null} T = \operatorname{span}((-1, 7, 5))$, confirming $\operatorname{range} T' = (\operatorname{null} T)^0$.
-
----
-### Control Theory and Observability: Annihilator of Unobservable States and Sensor Null Hyperplanes
-
-##### Premise
-In a linear state-space diagnostic system, internal perturbation vectors live in $V := \mathbb{R}^4$. An initial sensor suite deploys three linear measurement functionals $\varphi_1, \varphi_2, \varphi_3 \in V'$ defined for $x = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ by:
-$$
-\begin{gather}
-\varphi_1(x) := x_1 + x_2 + x_4, \qquad \varphi_2(x) := 2x_1 - x_2 + x_3, \qquad \varphi_3(x) := 3x_1 + x_3 + x_4. \tag{26}
-\end{gather}
-$$
-An unobservable state is one that reads zero across all deployed sensors, forming the subspace $U_{\text{unobs}} := \operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_3$. Later, an engineer replaces $\varphi_3$ with a fourth sensor $\varphi_4 \in V'$ and introduces a composite health indicator $\beta \in V'$:
-$$
-\begin{gather}
-\varphi_4(x) := x_2 + 2x_3 - x_4, \qquad \beta(x) := 4x_2 + x_3 + x_4. \tag{27}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Using item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*, determine $(U_{\text{unobs}})^0$ and $\dim(U_{\text{unobs}})^0$ for step 26, deduce $\dim U_{\text{unobs}}$ via *Theorem: Dimension of the Annihilator*, and apply item 2 of *Proposition: Dual Evaluation-Map Criteria for Spanning and Linear Independence* to classify injectivity and surjectivity of $\Gamma_{V'} : \mathbb{R}^4 \to \mathbb{R}^3$ given by $\Gamma_{V'}(x) := (\varphi_1(x), \varphi_2(x), \varphi_3(x))$.
-2. Prove that $\varphi_1, \varphi_2, \varphi_4$ is linearly independent in $V'$, invoke item 2 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes* to compute $\dim(\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4)$, and use item 1 of that proposition to determine whether $\beta$ in step 27 vanishes on every state in $\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4$.
-
-##### Solution
-
-**Step 1: Unobservable Subspace Dimension and Sensor Evaluation Map for $(\varphi_1, \varphi_2, \varphi_3)$:**
-Inspecting step 26 reveals the linear dependence $\varphi_3 = \varphi_1 + \varphi_2$. By *Lemma: The Linear Dependence Lemma* in [[Chapter 1 - Span and Linear Independence]], $\operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = \operatorname{span}(\varphi_1, \varphi_2)$. Because $\varphi_1$ and $\varphi_2$ are not scalar multiples of each other, $\dim \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = 2$. Invoking item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes* yields:
-$$
-\begin{gather}
-(U_{\text{unobs}})^0 = (\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_3)^0 = \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = \operatorname{span}(\varphi_1, \varphi_2), \tag{28}
-\end{gather}
-$$
-so $\dim(U_{\text{unobs}})^0 = 2$. By *Theorem: Dimension of the Annihilator*,
-$$
-\begin{gather}
-\dim U_{\text{unobs}} = \dim \mathbb{R}^4 - \dim(U_{\text{unobs}})^0 = 4 - 2 = 2. \tag{29}
-\end{gather}
-$$
-Because $\varphi_1, \varphi_2, \varphi_3$ neither spans $V'$ ($\dim \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = 2 < 4 = \dim V'$) nor is linearly independent, item 2 of *Proposition: Dual Evaluation-Map Criteria for Spanning and Linear Independence* certifies that $\Gamma_{V'}$ is neither injective nor surjective—confirming step 29 that a two-dimensional space of internal perturbations escapes detection while redundant measurements prevent arbitrary output tuples in $\mathbb{R}^3$.
-
-**Step 2: Linear Independence of $(\varphi_1, \varphi_2, \varphi_4)$ and Indicator Containment:**
-Suppose scalars $c_1, c_2, c_4 \in \mathbb{R}$ satisfy $c_1 \varphi_1 + c_2 \varphi_2 + c_4 \varphi_4 = 0_{V'}$. Evaluating on $e_1 = (1, 0, 0, 0)$, $e_3 = (0, 0, 1, 0)$, and $e_4 = (0, 0, 0, 1)$ via step 26 and step 27 gives:
-$$
-\begin{gather}
-c_1 + 2c_2 = 0, \qquad c_2 + 2c_4 = 0, \qquad c_1 - c_4 = 0. \tag{30}
-\end{gather}
-$$
-Substituting $c_1 = c_4$ and $c_2 = -2c_4$ into the first equation of step 30 forces $-3c_4 = 0$, whence $c_1 = c_2 = c_4 = 0$. Thus $\varphi_1, \varphi_2, \varphi_4$ is linearly independent in $V'$. By item 2 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*,
-$$
-\begin{gather}
-\dim(\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4) = 4 - 3 = 1. \tag{31}
-\end{gather}
-$$
-By item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*, $\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4 \subseteq \operatorname{null} \beta$ holds if and only if $\beta \in \operatorname{span}(\varphi_1, \varphi_2, \varphi_4)$. Computing directly from step 26 and step 27 gives:
-$$
-\begin{gather}
-(2\varphi_1 - \varphi_2 + \varphi_4)(x) = 2(x_1 + x_2 + x_4) - (2x_1 - x_2 + x_3) + (x_2 + 2x_3 - x_4) = 4x_2 + x_3 + x_4 = \beta(x). \tag{32}
-\end{gather}
-$$
-Step 32 proves $\beta \in \operatorname{span}(\varphi_1, \varphi_2, \varphi_4)$, guaranteeing that $\beta$ vanishes identically on the one-dimensional unobservable line of step 31 (spanned, for instance, by $(-4, -3, 5, 7)$).
-
----
-### Mathematical Physics: Canonical Double-Dual Isomorphism and Naturality on $\mathcal{P}_2(\mathbb{R})$
-
-##### Premise
-Let $V := \mathcal{P}_2(\mathbb{R})$ and define the first-order differential operator $T \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ by:
-$$
-\begin{gather}
-(Tp)(x) := p'(x) + 2p(x). \tag{33}
-\end{gather}
-$$
-Equip the dual space $V'$ with three physical sampling functionals $\varphi_1, \varphi_2, \varphi_3 \in V'$ defined for all $p \in \mathcal{P}_2(\mathbb{R})$ by:
-$$
-\begin{gather}
-\varphi_1(p) := p(0), \qquad \varphi_2(p) := p'(1), \qquad \varphi_3(p) := \int_0^1 p(x)\,dx. \tag{34}
-\end{gather}
-$$
-
-##### Problem Statement
-1. Prove that $\varphi_1, \varphi_2, \varphi_3$ in step 34 is a basis of $V'$, exhibit its unique pre-dual basis $q_1, q_2, q_3$ of $V$ guaranteed by *Proposition: Existence of a Pre-Dual Basis*, and explain how the natural evaluation isomorphism $\Lambda : V \to V''$ recovers $p \in \mathcal{P}_2(\mathbb{R})$ directly from $(\Lambda p)(\varphi_k)$ ($k \in \{1, 2, 3\}$).
-2. Compute the dual-map functionals $T'(\varphi_1), T'(\varphi_2), T'(\varphi_3) \in V'$ acting on an arbitrary polynomial $p(x) = a_0 + a_1 x + a_2 x^2 \in \mathcal{P}_2(\mathbb{R})$.
-3. Verify the naturality identity $T'' \circ \Lambda = \Lambda \circ T$ from *Theorem: Natural Isomorphism Between a Finite-Dimensional Space and Its Double Dual* explicitly on $\varphi_1, \varphi_2, \varphi_3$ for the test polynomial $p(x) := 1 - 3x + 6x^2$.
-
-##### Solution
-
-**Step 1: Dual-Space Basis, Pre-Dual Basis, and Double-Dual Recovery:**
-Suppose $c_1 \varphi_1 + c_2 \varphi_2 + c_3 \varphi_3 = 0_{V'}$. Evaluating on $1$, $x$, and $x^2$ using step 34 gives:
-$$
-\begin{gather}
-c_1 + c_3 = 0, \qquad c_2 + \frac{1}{2}c_3 = 0, \qquad 2c_2 + \frac{1}{3}c_3 = 0. \tag{35}
-\end{gather}
-$$
-Substituting $c_2 = -\tfrac{1}{2}c_3$ into the third equation of step 35 yields $-\tfrac{2}{3}c_3 = 0$, forcing $c_3 = c_2 = c_1 = 0$. Because $\dim V' = \dim \mathcal{P}_2(\mathbb{R}) = 3$ (*Proposition: Dichotomy of Linear Functionals and Dimension of the Dual Space*), *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $\varphi_1, \varphi_2, \varphi_3$ is a basis of $V'$.
-
-Solving $\varphi_j(q_k) = \delta_{j, k}$ for $q_k(x) = a_0 + a_1 x + a_2 x^2$ produces the unique pre-dual basis guaranteed by *Proposition: Existence of a Pre-Dual Basis*:
-$$
-\begin{gather}
-q_1(x) = 1 - 3x + \frac{3}{2}x^2, \qquad q_2(x) = -\frac{1}{2}x + \frac{3}{4}x^2, \qquad q_3(x) = 3x - \frac{3}{2}x^2. \tag{36}
-\end{gather}
-$$
-Because $\Lambda : V \to V''$ is an isomorphism (*Theorem: Natural Isomorphism Between a Finite-Dimensional Space and Its Double Dual*) and $\varphi_1, \varphi_2, \varphi_3$ spans $V'$, specifying the values $(\Lambda p)(\varphi_k) = \varphi_k(p)$ determines $\Lambda p \in V''$ uniquely and hence recovers $p = \varphi_1(p) q_1 + \varphi_2(p) q_2 + \varphi_3(p) q_3$ via step 36.
-
-**Step 2: Action of $T'$ on the Basis Functionals:**
-For $p(x) = a_0 + a_1 x + a_2 x^2$, step 33 gives $(Tp)(x) = (a_1 + 2a_0) + (2a_2 + 2a_1)x + 2a_2 x^2$. Evaluating $T'(\varphi_k)(p) = \varphi_k(Tp)$ via step 34 yields:
-$$
-\begin{align}
-\big(T'(\varphi_1)\big)(p) &= (Tp)(0) = 2a_0 + a_1, \\[2mm]
-\big(T'(\varphi_2)\big)(p) &= (Tp)'(1) = (2a_2 + 2a_1) + 4a_2 = 2a_1 + 6a_2, \\[2mm]
-\big(T'(\varphi_3)\big)(p) &= \int_0^1 \big(p'(x) + 2p(x)\big)\,dx = p(1) - p(0) + 2\int_0^1 p(x)\,dx = 2a_0 + 2a_1 + \frac{5}{3}a_2. \tag{37}
-\end{align}
-$$
-
-**Step 3: Verification of Naturality $T'' \circ \Lambda = \Lambda \circ T$:**
-For $p(x) = 1 - 3x + 6x^2$ ($a_0 = 1$, $a_1 = -3$, $a_2 = 6$), step 33 gives $(Tp)(x) = (-3 + 12x) + 2(1 - 3x + 6x^2) = -1 + 6x + 12x^2$. By *Definition: Dual Map* applied to $T'$, $\big(T''(\Lambda p)\big)(\varphi_k) = \big((\Lambda p) \circ T'\big)(\varphi_k) = (\Lambda p)(T'(\varphi_k)) = (T'(\varphi_k))(p)$. Using step 37 on the left-hand side and step 34 on $Tp$ on the right-hand side gives:
-$$
-\begin{align}
-\big((T'' \circ \Lambda)(p)\big)(\varphi_1) &= 2(1) + (-3) = -1, \qquad &\big((\Lambda \circ T)(p)\big)(\varphi_1) &= (Tp)(0) = -1, \\[2mm]
-\big((T'' \circ \Lambda)(p)\big)(\varphi_2) &= 2(-3) + 6(6) = 30, \qquad &\big((\Lambda \circ T)(p)\big)(\varphi_2) &= (Tp)'(1) = 6 + 24 = 30, \\[2mm]
-\big((T'' \circ \Lambda)(p)\big)(\varphi_3) &= 2(1) + 2(-3) + \frac{5}{3}(6) = 6, \qquad &\big((\Lambda \circ T)(p)\big)(\varphi_3) &= \int_0^1 (-1 + 6x + 12x^2)\,dx = 6. \tag{38}
-\end{align}
-$$
-Because both $T''(\Lambda p)$ and $\Lambda(Tp)$ agree on the basis $\varphi_1, \varphi_2, \varphi_3$ of $V'$ in step 38, they are identical elements of $V''$, confirming $(T'' \circ \Lambda)(p) = (\Lambda \circ T)(p)$.
+>[!example]- Example: Canonical Double-Dual Isomorphism and Naturality on $\mathcal{P}_2(\mathbb{R})$ (Mathematical Physics)
+>
+>**Premise:**
+>Let $V := \mathcal{P}_2(\mathbb{R})$ and define the first-order differential operator $T \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ by:
+>$$
+>\begin{gather}
+>(Tp)(x) := p'(x) + 2p(x). \tag{33}
+>\end{gather}
+>$$
+>Equip the dual space $V'$ with three physical sampling functionals $\varphi_1, \varphi_2, \varphi_3 \in V'$ defined for all $p \in \mathcal{P}_2(\mathbb{R})$ by:
+>$$
+>\begin{gather}
+>\varphi_1(p) := p(0), \qquad \varphi_2(p) := p'(1), \qquad \varphi_3(p) := \int_0^1 p(x)\,dx. \tag{34}
+>\end{gather}
+>$$
+>
+>**Problem Statement:**
+>1. Prove that $\varphi_1, \varphi_2, \varphi_3$ in step 34 is a basis of $V'$, exhibit its unique pre-dual basis $q_1, q_2, q_3$ of $V$ guaranteed by *Proposition: Existence of a Pre-Dual Basis*, and explain how the natural evaluation isomorphism $\Lambda : V \to V''$ recovers $p \in \mathcal{P}_2(\mathbb{R})$ directly from $(\Lambda p)(\varphi_k)$ ($k \in \{1, 2, 3\}$).
+>2. Compute the dual-map functionals $T'(\varphi_1), T'(\varphi_2), T'(\varphi_3) \in V'$ acting on an arbitrary polynomial $p(x) = a_0 + a_1 x + a_2 x^2 \in \mathcal{P}_2(\mathbb{R})$.
+>3. Verify the naturality identity $T'' \circ \Lambda = \Lambda \circ T$ from *Theorem: Natural Isomorphism Between a Finite-Dimensional Space and Its Double Dual* explicitly on $\varphi_1, \varphi_2, \varphi_3$ for the test polynomial $p(x) := 1 - 3x + 6x^2$.
+>
+>**Solution:**
+>
+>**Step 1: Dual-Space Basis, Pre-Dual Basis, and Double-Dual Recovery:**
+>Suppose $c_1 \varphi_1 + c_2 \varphi_2 + c_3 \varphi_3 = 0_{V'}$. Evaluating on $1$, $x$, and $x^2$ using step 34 gives:
+>$$
+>\begin{gather}
+>c_1 + c_3 = 0, \qquad c_2 + \frac{1}{2}c_3 = 0, \qquad 2c_2 + \frac{1}{3}c_3 = 0. \tag{35}
+>\end{gather}
+>$$
+>Substituting $c_2 = -\tfrac{1}{2}c_3$ into the third equation of step 35 yields $-\tfrac{2}{3}c_3 = 0$, forcing $c_3 = c_2 = c_1 = 0$. Because $\dim V' = \dim \mathcal{P}_2(\mathbb{R}) = 3$ (*Proposition: Dichotomy of Linear Functionals and Dimension of the Dual Space*), *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $\varphi_1, \varphi_2, \varphi_3$ is a basis of $V'$.
+>
+>Solving $\varphi_j(q_k) = \delta_{j, k}$ for $q_k(x) = a_0 + a_1 x + a_2 x^2$ produces the unique pre-dual basis guaranteed by *Proposition: Existence of a Pre-Dual Basis*:
+>$$
+>\begin{gather}
+>q_1(x) = 1 - 3x + \frac{3}{2}x^2, \qquad q_2(x) = -\frac{1}{2}x + \frac{3}{4}x^2, \qquad q_3(x) = 3x - \frac{3}{2}x^2. \tag{36}
+>\end{gather}
+>$$
+>Because $\Lambda : V \to V''$ is an isomorphism (*Theorem: Natural Isomorphism Between a Finite-Dimensional Space and Its Double Dual*) and $\varphi_1, \varphi_2, \varphi_3$ spans $V'$, specifying the values $(\Lambda p)(\varphi_k) = \varphi_k(p)$ determines $\Lambda p \in V''$ uniquely and hence recovers $p = \varphi_1(p) q_1 + \varphi_2(p) q_2 + \varphi_3(p) q_3$ via step 36.
+>
+>**Step 2: Action of $T'$ on the Basis Functionals:**
+>For $p(x) = a_0 + a_1 x + a_2 x^2$, step 33 gives $(Tp)(x) = (a_1 + 2a_0) + (2a_2 + 2a_1)x + 2a_2 x^2$. Evaluating $T'(\varphi_k)(p) = \varphi_k(Tp)$ via step 34 yields:
+>$$
+>\begin{align}
+>\big(T'(\varphi_1)\big)(p) &= (Tp)(0) = 2a_0 + a_1, \\[2mm]
+>\big(T'(\varphi_2)\big)(p) &= (Tp)'(1) = (2a_2 + 2a_1) + 4a_2 = 2a_1 + 6a_2, \\[2mm]
+>\big(T'(\varphi_3)\big)(p) &= \int_0^1 \big(p'(x) + 2p(x)\big)\,dx = p(1) - p(0) + 2\int_0^1 p(x)\,dx = 2a_0 + 2a_1 + \frac{5}{3}a_2. \tag{37}
+>\end{align}
+>$$
+>
+>**Step 3: Verification of Naturality $T'' \circ \Lambda = \Lambda \circ T$:**
+>For $p(x) = 1 - 3x + 6x^2$ ($a_0 = 1$, $a_1 = -3$, $a_2 = 6$), step 33 gives $(Tp)(x) = (-3 + 12x) + 2(1 - 3x + 6x^2) = -1 + 6x + 12x^2$. By *Definition: Dual Map* applied to $T'$, $\big(T''(\Lambda p)\big)(\varphi_k) = \big((\Lambda p) \circ T'\big)(\varphi_k) = (\Lambda p)(T'(\varphi_k)) = (T'(\varphi_k))(p)$. Using step 37 on the left-hand side and step 34 on $Tp$ on the right-hand side gives:
+>$$
+>\begin{align}
+>\big((T'' \circ \Lambda)(p)\big)(\varphi_1) &= 2(1) + (-3) = -1, \qquad &\big((\Lambda \circ T)(p)\big)(\varphi_1) &= (Tp)(0) = -1, \\[2mm]
+>\big((T'' \circ \Lambda)(p)\big)(\varphi_2) &= 2(-3) + 6(6) = 30, \qquad &\big((\Lambda \circ T)(p)\big)(\varphi_2) &= (Tp)'(1) = 6 + 24 = 30, \\[2mm]
+>\big((T'' \circ \Lambda)(p)\big)(\varphi_3) &= 2(1) + 2(-3) + \frac{5}{3}(6) = 6, \qquad &\big((\Lambda \circ T)(p)\big)(\varphi_3) &= \int_0^1 (-1 + 6x + 12x^2)\,dx = 6. \tag{38}
+>\end{align}
+>$$
+>Because both $T''(\Lambda p)$ and $\Lambda(Tp)$ agree on the basis $\varphi_1, \varphi_2, \varphi_3$ of $V'$ in step 38, they are identical elements of $V''$, confirming $(T'' \circ \Lambda)(p) = (\Lambda \circ T)(p)$.
