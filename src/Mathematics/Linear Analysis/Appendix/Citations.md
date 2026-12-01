@@ -10,6 +10,7 @@ dg-publish: true
 - *Grant Sanderson* (2016): *The Essence of Linear Algebra*. *3Blue1Brown* 
 - *Gilbert Strang* (2010): *18.06A*. *MIT OpenCourseWare*
 - *Jim Hefferson* (2021): *Linear Algebra: Fourth Edition*. *Leanpub* 
+- *Vladimir Antonovich Zorich* (2015): *Mathematical Analysis: Second Edition*. *Universitext*. *Springer Nature*.
 
 ---
 # Module-Specific Secondary Sources
@@ -118,3 +119,31 @@ dg-publish: true
 - **Formal Differentiation & Repeated-Root Criterion** · [Multiple Root](https://mathworld.wolfram.com/MultipleRoot.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Characterizes root multiplicity via vanishing formal derivatives and the coprimality criterion $\gcd(p, p') = 1$ for distinct roots.
 - **Bézout's Identity for Coprime Polynomials** · [Bézout's Identity / Euclidean Domain](https://proofwiki.org/wiki/B%C3%A9zout%27s_Identity/Euclidean_Domain) (*ProofWiki*) — `[Alternative Proof]` Establishes $rp + sq = 1$ for coprime polynomials via Euclidean-domain ideal theory, complementing the linear-map isomorphism proof.
 - **Conjugate-Pair Symmetry & Irreducible Factorization over $\mathbb{R}$** · [Polynomial Factorization](https://mathworld.wolfram.com/PolynomialFactorization.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Further Reading]` Contrasts complete linear factorization over $\mathbb{C}$ with unique factorization into linear and irreducible quadratic factors over $\mathbb{R}$.
+
+### Module 5
+
+##### [[Chapter 1 - Invariant Subspaces|Chapter 1: Invariant Subspaces]]
+- **Invariant Subspaces & Operator Restrictions** · [Invariant Subspace](https://mathworld.wolfram.com/InvariantSubspace.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes $T$-invariant subspaces, operator restrictions $T|_U$, and lattice properties across finite- and infinite-dimensional spaces.
+- **Invariant Subspace Lattice & Quotient Operators** · [Invariant Subspace](https://en.wikipedia.org/wiki/Invariant_subspace) (*Wikipedia*) — `[Context]` Connects invariant subspaces to block-triangular reductions, quotient operators $T/U$, and shift-operator behavior in infinite dimensions.
+- **Eigenvalues, Eigenvectors & Linear Independence** · [Eigenvalue](https://mathworld.wolfram.com/Eigenvalue.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Summarizes eigenvalues, eigenvectors, and spectral invariance under similarity transformations $S^{-1}TS$.
+
+##### [[Chapter 2 - The Minimal Polynomial|Chapter 2: The Minimal Polynomial]]
+- **Minimal Polynomial of an Operator and Matrix** · [Matrix Minimal Polynomial](https://mathworld.wolfram.com/MatrixMinimalPolynomial.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes the unique monic annihilating polynomial $p_T$ of smallest degree and its zero set coinciding with $\sigma(T)$.
+- **Ideal Structure & Spectral Properties of Minimal Polynomials** · [Minimal Polynomial (Linear Algebra)](https://en.wikipedia.org/wiki/Minimal_polynomial_(linear_algebra)) (*Wikipedia*) — `[Deeper Rigor]` Details polynomial divisibility $q(T) = 0 \iff p_T \mid q$, similarity invariance, and divisibility under invariant restrictions.
+- **Krylov Subspaces & Cyclic Orbits** · [Krylov Subspace](https://en.wikipedia.org/wiki/Krylov_subspace) (*Wikipedia*) — `[Context]` Develops the nested span $\mathcal{K}_m(T, v) = \operatorname{span}(v, Tv, \dots, T^{m-1}v)$ and its stabilization for computing minimal polynomials.
+- **Companion Matrices & Polynomial Realization** · [Companion Matrix](https://mathworld.wolfram.com/CompanionMatrix.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Constructs the Frobenius companion matrix realizing any monic polynomial as the minimal polynomial of an operator on $\mathbb{F}^n$.
+
+##### [[Chapter 3 - Upper-Triangular Matrices|Chapter 3: Upper-Triangular Matrices]]
+- **Upper-Triangular Matrices & Subalgebra Closure** · [Upper Triangular Matrix](https://mathworld.wolfram.com/UpperTriangularMatrix.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Defines upper- and lower-triangular matrices and summarizes algebraic closure under sums, products, and inversion.
+- **Complex Triangularizability & Invariant Flags** · [Schur Decomposition](https://en.wikipedia.org/wiki/Schur_decomposition) (*Wikipedia*) — `[Further Reading]` Contextualizes complex upper-triangularizability via complete invariant flags and matrix similarity reductions to upper-triangular form.
+
+##### [[Chapter 4 - Diagonalizable Operators|Chapter 4: Diagonalizable Operators]]
+- **Diagonalizable Matrices & Eigenbasis Criterion** · [Diagonalizable Matrix](https://mathworld.wolfram.com/DiagonalizableMatrix.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Summarizes matrix similarity to a diagonal matrix and equivalence with possessing a full basis of eigenvectors.
+- **Eigendecomposition & Spectral Projections** · [Eigendecomposition of a Matrix](https://en.wikipedia.org/wiki/Eigendecomposition_of_a_matrix) (*Wikipedia*) — `[Intuition]` Connects eigenspace direct sums $V = \bigoplus E(\lambda_k, T)$ to idempotent spectral projections and high-power computation $T^N$.
+- **Gershgorin Disk Localization Theorem** · [Gershgorin Circle Theorem](https://mathworld.wolfram.com/GershgorinCircleTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes eigenvalue containment within row and column Gershgorin disks centered at the main diagonal entries.
+- **Strict Diagonal Dominance & Invertibility** · [Diagonally Dominant Matrix](https://en.wikipedia.org/wiki/Diagonally_dominant_matrix) (*Wikipedia*) — `[Deeper Rigor]` Presents the Levy–Desplanques theorem ensuring nonsingularity of strictly diagonally dominant matrices via Gershgorin disk exclusion of zero.
+
+##### [[Chapter 5 - Commuting Operators|Chapter 5: Commuting Operators]]
+- **Commutator Bracket & Algebraic Laws** · [Commutator](https://mathworld.wolfram.com/Commutator.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Defines $[S, T] = ST - TS$ and its bilinear, antisymmetric, Leibniz derivation, and Jacobi identities.
+- **Simultaneous Diagonalizability of Commuting Operators** · [Diagonalizable Matrix — Simultaneous Diagonalizability](https://en.wikipedia.org/wiki/Diagonalizable_matrix#Simultaneous_diagonalizability) (*Wikipedia*) — `[Deeper Rigor]` Establishes equivalence between pairwise commutativity and sharing a common eigenbasis for diagonalizable pairs and families.
+- **Simultaneous Triangularizability & Gershgorin Context** · [Gershgorin Circle Theorem](https://en.wikipedia.org/wiki/Gershgorin_circle_theorem) (*Wikipedia*) — `[Further Reading]` Surveys spectral localization and algebraic invariants of upper-triangular and commuting operator families.

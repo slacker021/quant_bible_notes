@@ -4,7 +4,7 @@ dg-publish: true
 # Non-Module-Specific
 
 ### Primary Source
-*Vladimir Antonovich Zorich* (2015): *Mathematical Analysis: Second Edition*. *Universitext*. *Springer*.
+*Vladimir Antonovich Zorich* (2015): *Mathematical Analysis: Second Edition*. *Universitext*.*Springer Nature*.
 ### Secondary Sources
 - *Joel Anderson* (2025-2026): *Intro to Real Analysis*. *YouTube*
 - *Casey Rodriguez* (Fall 2020): *18.100A. MIT OpenCourseWare*
