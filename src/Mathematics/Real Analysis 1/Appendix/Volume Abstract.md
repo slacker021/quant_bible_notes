@@ -53,9 +53,9 @@ Rather than preparing the reader for a timed examination, this volume is designe
 	- [[Chapter 2 - Linearity, Additivity, and Monotonicity of the Integral|Linearity, additivity, and monotonicity of the integral]]
 	- [[Chapter 3 - The Integral and the Derivative|The relationship between the integral and the derivative]]
 	- [[Chapter 4 - Improper Integrals|Improper integrals]]
-7. **Module 7: Multivariate Functions** *(Forthcoming)*
-	- The space $\mathbb{R}^{m}$ and the most important classes of its subsets
-	- Limits and continuity of multivariate functions
+7. **Module 7: Multivariate Functions**
+	- [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|Basics of multivariate functions]]
+	- [[Chapter 2 - Limits and Continuity of Functions of Several Variables|Limits and continuity of multivariate functions]]
 8. **Module 8: Multivariate Differentiation** *(Forthcoming)*
 	- Linear structure on $\mathbb{R}^{m}$
 	- The differential of a multivariate function
