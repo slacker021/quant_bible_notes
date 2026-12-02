@@ -56,7 +56,7 @@ $$
 title $\text{Basis-Annotated Matrix Schematic for } \mathcal{M}(T, (v_1, \dots, v_n), (w_1, \dots, w_m))$
 xlabel $x_1$
 ylabel $x_2$
-show x from 0.0 to 11.5 and y from 0.0 to 6.5
+show x from 0.761 to 12.261 and y from -0.158 to 6.342
 axes on the edges
 equal scale
 size 12 x 8
@@ -70,30 +70,30 @@ draw a segment from (6.2, 0.95) to (7.6, 0.95) in orange, dashed
 draw a segment from (7.6, 0.95) to (7.6, 4.65) in orange, dashed
 draw a segment from (7.6, 4.65) to (6.2, 4.65) in orange, dashed
 draw a segment from (6.2, 4.65) to (6.2, 0.95) in orange, dashed
-draw a segment from (3.85, 2.05) to (10.0, 2.05) in red, dashed
-draw a segment from (3.85, 2.75) to (10.0, 2.75) in red, dashed
-write "$\\mathcal{M}(T) =$" at (1.55, 2.8) in black, left
+draw a line from (3.85, 2.35) to (10.0, 2.35) in red, dashed
+draw a line from (3.85, 3.35) to (10.0, 3.35) in red, dashed
+write "$\\mathcal{M}(T) =$" at (2.4, 2.8), left
 write "$\\text{Domain Basis of } V$" at (6.9, 5.9) in teal, above
-write "$v_1$" at (4.4, 5.25) in teal, above
-write "$\\cdots$" at (5.5, 5.25) in black, above
-write "$v_k$" at (6.9, 5.25) in orange, above
-write "$\\cdots$" at (8.3, 5.25) in black, above
-write "$v_n$" at (9.4, 5.25) in teal, above
-write "$w_1$" at (2.7, 4.15) in green, left
-write "$\\vdots$" at (2.7, 3.25) in black, left
-write "$w_j$" at (2.7, 2.35) in red, left
-write "$\\vdots$" at (2.7, 1.55) in black, left
-write "$w_m$" at (2.7, 1.1) in green, left
-write "$A_{1,1}$" at (4.4, 4.15) in teal, above
+write "$v_1$" at (4.4, 4.7) in teal
+write "$\\cdots$" at (5.4, 3.8)
+write "$v_k$" at (6.95, 4.8) in orange
+write "$\\cdots$" at (8.35, 1)
+write "$v_n$" at (9.35, 4.75) in teal
+write "$w_1$" at (3.2, 4.4) in green, left
+write "$\\vdots$" at (4.4, 2.8), left
+write "$w_j$" at (3.15, 2.8) in red, left
+write "$\\vdots$" at (9.4, 2.8), left
+write "$w_m$" at (3.2, 1.5) in green, left
+write "$A_{1,1}$" at (4.4, 3.85) in teal
 write "$A_{m,1}$" at (4.4, 1.1) in teal, above
-write "$A_{1,k}$" at (6.9, 4.15) in orange, above
+write "$A_{1,k}$" at (6.85, 4) in orange
 write "$\\vdots$" at (6.9, 3.25) in orange, above
-write "$A_{j,k}$" at (6.9, 2.25) in red, above
+write "$A_{j,k}$" at (6.9, 2.5) in red
 write "$\\vdots$" at (6.9, 1.55) in orange, above
 write "$A_{m,k}$" at (6.9, 1.1) in orange, above
-write "$A_{1,n}$" at (9.4, 4.15) in teal, above
+write "$A_{1,n}$" at (9.4, 3.85) in teal
 write "$A_{m,n}$" at (9.4, 1.1) in teal, above
-write "$Tv_k = A_{1,k} w_1 + \\cdots + A_{m,k} w_m$" at (6.9, 0.25) in orange, above
+write "$Tv_k = A_{1,k} w_1 + \\cdots + A_{m,k} w_m$" at (7.05, 0) in orange
 ```
 
 >[!example]- Example: Standard-Basis Matrices of Coordinate and Differentiation Maps
@@ -405,18 +405,18 @@ draw a segment from (7.6, 3.35) to (7.6, 2.25) in green, very thick
 draw an arrow from (7.5, 5.1) to (6.65, 4.85) in red, dashed
 draw an arrow from (7.9, 4.95) to (7.35, 3.45) in red, dashed
 write "$A$" at (2.7, 2.7) in teal, above
-write "$m$" at (0.55, 2.7) in teal, left
-write "$n$" at (2.7, 4.55) in teal, above
+write "$m$" at (0.7, 2.7) in teal, left
+write "$n$" at (2.7, 4.35) in teal
 write "$m \\times n$" at (2.7, 0.5) in teal, above
-write "$=$" at (5.25, 2.7) in black, above
+write "$=$" at (5.15, 3.25)
 write "$C$" at (6.45, 2.7) in orange, above
-write "$m$" at (5.7, 2.7) in orange, left
+write "$m$" at (5.8, 2.9) in orange, left
 write "$c$" at (6.45, 4.55) in orange, above
 write "$m \\times c$" at (6.45, 0.5) in orange, above
 write "$R$" at (9.5, 2.7) in green, above
-write "$c$" at (7.38, 2.7) in green, left
+write "$c$" at (7.55, 2.9) in green, left
 write "$n$" at (9.5, 3.5) in green, above
-write "$c \\times n$" at (9.5, 0.5) in green, above
+write "$c \\times n$" at (9.6, 1.55) in green
 write "$\\text{rank bottleneck } c \\le \\min\\{m, n\\}$" at (9.2, 5.1) in red, above
 ```
 
@@ -493,7 +493,7 @@ $$
 >*Proposition: Square-Matrix Rank and Injectivity Equivalences* connects operator injectivity directly to matrix rank: an operator $T \in \mathcal{L}(V)$ on an $n$-dimensional space is injective if and only if its square matrix representation $M \in \mathbb{F}^{n, n}$ has $\operatorname{rank} M = n$. Whenever $\operatorname{rank} M < n$, both the columns fail to span $\mathbb{F}^{n, 1}$ and the rows fail to span $\mathbb{F}^{1, n}$, signaling a nonzero null space $\operatorname{null} T \neq \{0_V\}$ by *Theorem: Null-Space Criterion for Injectivity* in [[Chapter 2 - Null Spaces and Ranges]].
 
 ---
-# Applied Examples
+# Applications of Matrices
 
 >[!example]- Example: Differential Velocity Matrix Across Non-Standard Joint and Twist Bases (Robotics and Kinematics)
 >

@@ -90,44 +90,46 @@ $$
 >[!info]+ Remark: Isometries versus Unitary Operators in Finite and Infinite Dimensions
 >On a finite-dimensional inner product space $V$, every isometry $S \in \mathcal{L}(V)$ is injective and therefore automatically invertible by [[Chapter 4 - Invertibility and Isomorphisms]]. Hence, for operators on finite-dimensional spaces, the terms *isometry* and *unitary operator* coincide. The word *invertible* is retained in the definition for consistency with infinite-dimensional Hilbert spaces, where an isometry need not be surjective: for instance, the unilateral right shift $(z_1, z_2, \dots) \mapsto (0, z_1, z_2, \dots)$ on $\ell^2$ is an isometry that is not surjective and therefore not unitary.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.0, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (5.0, 5.2) {Isometry vs. Unitary Action on Orthonormal Frames};
-
-  % Top row: Isometry S : V -> W (dim W > dim V)
-  \draw[teal, fill=teal!6, rounded corners=4pt] (0, 2.7) rectangle (3.2, 4.7);
-  \node[teal, font=\bfseries] at (1.6, 4.4) {$V$ ($\dim V = 2$)};
-  \draw[->, teal, line width=1.2pt] (0.8, 3.1) -- (2.0, 3.1) node[right, font=\small] {$e_1$};
-  \draw[->, teal, line width=1.2pt] (0.8, 3.1) -- (0.8, 4.1) node[above, font=\small] {$e_2$};
-
-  \draw[->, orange, line width=1.3pt] (3.4, 3.7) -- (5.4, 3.7) node[midway, above, font=\bfseries] {$S \in \mathcal{L}(V, W)$};
-  \node[orange, font=\small] at (4.4, 3.35) {Isometry ($S^*S = I_V$)};
-
-  \draw[orange, fill=orange!6, rounded corners=4pt] (5.6, 2.7) rectangle (9.8, 4.7);
-  \node[orange, font=\bfseries] at (7.7, 4.4) {$W$ ($\dim W = 3$)};
-  \draw[->, orange, line width=1.2pt] (6.5, 3.0) -- (7.6, 3.0) node[right, font=\small] {$Se_1$};
-  \draw[->, orange, line width=1.2pt] (6.5, 3.0) -- (6.5, 4.0) node[above, font=\small] {$Se_2$};
-  \draw[->, purple, dashed, line width=1.1pt] (6.5, 3.0) -- (5.95, 3.55) node[left, font=\small] {$(\operatorname{range} S)^\perp$};
-  \node[purple, font=\small] at (8.7, 3.4) {Orthonormal list};
-
-  % Bottom row: Unitary operator U : V -> V
-  \draw[teal, fill=teal!6, rounded corners=4pt] (0, 0.2) rectangle (3.2, 2.2);
-  \node[teal, font=\bfseries] at (1.6, 1.9) {$V$ ($\dim V = 2$)};
-  \draw[->, teal, line width=1.2pt] (0.8, 0.6) -- (2.0, 0.6) node[right, font=\small] {$e_1$};
-  \draw[->, teal, line width=1.2pt] (0.8, 0.6) -- (0.8, 1.6) node[above, font=\small] {$e_2$};
-
-  \draw[->, green!60!black, line width=1.3pt] (3.4, 1.2) -- (5.4, 1.2) node[midway, above, font=\bfseries] {$U \in \mathcal{L}(V)$};
-  \node[green!60!black, font=\small] at (4.4, 0.85) {Unitary ($U^*U = UU^* = I$)};
-
-  \draw[green!60!black, fill=green!6, rounded corners=4pt] (5.6, 0.2) rectangle (9.8, 2.2);
-  \node[green!60!black, font=\bfseries] at (7.7, 1.9) {$V$ ($\dim V = 2$)};
-  \draw[->, green!60!black, line width=1.2pt] (6.9, 0.6) -- (7.85, 1.35) node[right, font=\small] {$Ue_1$};
-  \draw[->, green!60!black, line width=1.2pt] (6.9, 0.6) -- (6.15, 1.55) node[left, font=\small] {$Ue_2$};
-  \node[green!60!black, font=\small] at (8.75, 0.85) {Orthonormal basis};
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Isometry vs. Unitary Action on Orthonormal Frames}$
+show x from -0.3 to 11.0 and y from 0.0 to 5.0
+no axes
+equal scale
+size 12 x 7
+draw a rectangle from (0.0, 2.7) to (3.2, 4.7) in teal, thick, not filled
+write "$V \\; (\\dim V = 2)$" at (1.6, 4.25) in teal, above
+draw an arrow from (0.8, 3.0) to (2.0, 3.0) in teal, very thick
+draw an arrow from (0.8, 3.0) to (0.8, 4.0) in teal, very thick
+write "$e_1$" at (2.05, 3.0) in teal, right
+write "$e_2$" at (0.75, 3.85) in teal, left
+draw an arrow from (3.4, 3.7) to (5.8, 3.7) in orange, very thick
+write "$S \\in \\mathcal{L}(V, W)$" at (4.6, 3.8) in orange, above
+write "$\\text{Isometry } (S^*S = I_V)$" at (4.6, 3.6) in orange, below
+draw a rectangle from (6.0, 2.7) to (10.8, 4.7) in orange, thick, not filled
+write "$W \\; (\\dim W = 3)$" at (8.6, 4.25) in orange, above
+draw an arrow from (7.6, 3.0) to (8.7, 3.0) in orange, very thick
+draw an arrow from (7.6, 3.0) to (7.6, 3.95) in orange, very thick
+write "$Se_1$" at (8.75, 3.0) in orange, right
+write "$Se_2$" at (7.65, 3.85) in orange, right
+draw an arrow from (7.6, 3.0) to (6.9, 3.6) in purple, thick, dashed
+write "$(\\operatorname{range} S)^\\perp$" at (6.85, 3.65) in purple, above
+write "$\\text{Orthonormal list}$" at (9.6, 3.8) in purple, below
+draw a rectangle from (0.0, 0.2) to (3.2, 2.2) in teal, thick, not filled
+write "$V \\; (\\dim V = 2)$" at (1.6, 1.75) in teal, above
+draw an arrow from (0.8, 0.5) to (2.0, 0.5) in teal, very thick
+draw an arrow from (0.8, 0.5) to (0.8, 1.5) in teal, very thick
+write "$e_1$" at (2.05, 0.5) in teal, right
+write "$e_2$" at (0.75, 1.35) in teal, left
+draw an arrow from (3.4, 1.2) to (5.8, 1.2) in green, very thick
+write "$U \\in \\mathcal{L}(V)$" at (4.6, 1.3) in green, above
+write "$\\text{Unitary } (U^*U = UU^* = I)$" at (4.6, 1.1) in green, below
+draw a rectangle from (6.0, 0.2) to (10.8, 2.2) in green, thick, not filled
+write "$V \\; (\\dim V = 2)$" at (8.4, 1.75) in green, above
+draw an arrow from (7.5, 0.5) to (8.45, 1.25) in green, very thick
+draw an arrow from (7.5, 0.5) to (6.75, 1.45) in green, very thick
+write "$Ue_1$" at (8.5, 1.25) in green, right
+write "$Ue_2$" at (6.7, 1.45) in green, left
+write "$\\text{Orthonormal basis}$" at (9.6, 0.75) in green, above
 ```
 
 ##### Canonical Illustration: Planar Rotation on $\mathbb{F}^2$ (Axler 7.52)
@@ -264,45 +266,46 @@ $$
 >[!danger]+ Intuition: Stereographic Correspondence Between $i\mathbb{R}$ and $S^1 \setminus \{1\}$
 >The scalar fractional linear map $\phi(z) = (z + 1)(z - 1)^{-1}$ satisfies $\phi(\phi(z)) = z$ and sends pure imaginary numbers $z = i\omega$ ($\omega \in \mathbb{R}$) to points on $S^1 \setminus \{1\}$ because $|i\omega + 1| = |i\omega - 1| = \sqrt{\omega^2 + 1}$. Lifting $\phi$ to operators converts the linear subspace of skew-adjoint generators into the curved group of unitary operators without requiring exponential series.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.05, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (4.5, 4.7) {Cayley Transform Stereographic Correspondence ($i\mathbb{R} \to S^1 \setminus \{1\}$)};
-
-  % Left Panel: Imaginary Axis iR
-  \draw[->, gray, thin] (0.5, 2.0) -- (3.1, 2.0) node[right, font=\small] {$\operatorname{Re} z$};
-  \draw[->, teal, line width=1.6pt] (1.8, 0.2) -- (1.8, 4.0) node[above, font=\bfseries] {$i\mathbb{R}$ (Skew-Adjoint)};
-
-  % Points on iR
-  \fill[teal] (1.8, 2.0) circle (2.5pt) node[below left, font=\small] {$0$};
-  \fill[purple] (1.8, 3.0) circle (2.5pt) node[left, font=\small] {$i$};
-  \fill[brown] (1.8, 1.0) circle (2.5pt) node[left, font=\small] {$-i$};
-  \fill[green!60!black] (1.8, 3.55) circle (2.5pt) node[left, font=\small] {$i\omega$};
-
-  % Right Panel: Unit Circle S^1 \ {1}
-  \draw[->, gray, thin] (5.3, 2.0) -- (8.8, 2.0) node[right, font=\small] {$\operatorname{Re} w$};
-  \draw[->, gray, thin] (7.0, 0.2) -- (7.0, 4.0) node[above, font=\small] {$\operatorname{Im} w$};
-  \draw[orange, line width=1.6pt] (7.0, 2.0) circle (1.35);
-  \node[orange, font=\bfseries] at (7.0, 4.3) {$S^1 \setminus \{1\}$ (Unitary)};
-
-  % Punctured point 1
-  \fill[white] (8.35, 2.0) circle (3.2pt);
-  \draw[red, line width=1.3pt] (8.35, 2.0) circle (3.2pt);
-  \node[red, font=\small, above right] at (8.35, 2.0) {$1$ (excluded)};
-
-  % Mapped points on S^1
-  \fill[teal] (5.65, 2.0) circle (2.5pt) node[above left, font=\small] {$-1$};
-  \fill[purple] (7.0, 0.65) circle (2.5pt) node[below left, font=\small] {$-i$};
-  \fill[brown] (7.0, 3.35) circle (2.5pt) node[above left, font=\small] {$i$};
-  \fill[green!60!black] (8.05, 1.15) circle (2.5pt) node[below right, font=\small] {$\frac{i\omega+1}{i\omega-1}$};
-
-  % Mapping arrows
-  \draw[->, teal, dashed, bend left=15] (1.9, 2.05) to node[midway, above, font=\small] {$0 \mapsto -1$} (5.55, 2.05);
-  \draw[->, purple, dashed, bend right=18] (1.9, 2.95) to node[midway, above, font=\small] {$i \mapsto -i$} (6.9, 0.72);
-  \draw[->, brown, dashed, bend left=22] (1.9, 1.05) to node[midway, above, font=\small] {$-i \mapsto i$} (6.9, 3.3);
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Cayley Transform Stereographic Correspondence } (i\mathbb{R} \to S^1 \setminus \{1\})$
+show x from -0.2 to 10.6 and y from -0.2 to 4.9
+no axes
+equal scale
+size 12 x 7
+draw an arrow from (0.4, 2.1) to (3.5, 2.1) in gray, thin
+write "$\\operatorname{Re} z$" at (3.55, 2.1) in gray, right
+draw an arrow from (2.0, 0.2) to (2.0, 4.1) in teal, very thick
+write "$i\\mathbb{R} \\; (\\text{Skew-Adjoint})$" at (2.0, 4.2) in teal, above
+mark (2.0, 2.1), in teal, large
+mark (2.0, 3.1), in purple, large
+mark (2.0, 1.1), in brown, large
+mark (2.0, 3.65), in green, large
+write "$0$" at (1.88, 1.95) in teal, left
+write "$i$" at (1.88, 3.1) in purple, left
+write "$-i$" at (1.88, 1.1) in brown, left
+write "$i\\omega$" at (1.88, 3.65) in green, left
+draw an arrow from (5.8, 2.1) to (9.8, 2.1) in gray, thin
+write "$\\operatorname{Re} w$" at (9.85, 2.1) in gray, right
+draw an arrow from (7.8, 0.2) to (7.8, 4.1) in gray, thin
+write "$\\operatorname{Im} w$" at (7.8, 4.15) in gray, above
+plot unitcircle(t) = (7.8 + 1.4*cos(t), 2.1 + 1.4*sin(t)), from t = 0 to 6.283185, in orange, very thick
+write "$S^1 \\setminus \\{1\\} \\; (\\text{Unitary})$" at (8.95, 3.3) in orange, right
+mark (9.2, 2.1), in red, large
+write "$1 \\; (\\text{excluded})$" at (9.3, 1.85) in red, right
+mark (6.4, 2.1), in teal, large
+write "$-1$" at (6.32, 2.25) in teal, left
+mark (7.8, 0.7), in purple, large
+write "$-i$" at (7.7, 0.55) in purple, left
+mark (7.8, 3.5), in brown, large
+write "$i$" at (7.7, 3.65) in brown, left
+mark (8.377, 0.824), in green, large
+write "$\\frac{i\\omega + 1}{i\\omega - 1}$" at (8.5, 0.75) in green, right
+draw an arrow from (2.15, 2.1) to (6.25, 2.1) in teal, thick, dashed
+write "$0 \\mapsto -1$" at (3.5, 2.18) in teal, above
+draw an arrow from (2.15, 3.05) to (7.65, 0.75) in purple, thick, dashed
+write "$i \\mapsto -i$" at (6.5, 1.23) in purple, below
+draw an arrow from (2.15, 1.15) to (7.65, 3.45) in brown, thick, dashed
+write "$-i \\mapsto i$" at (6.5, 2.97) in brown, above
 ```
 
 >[!example]- Example: Unitary 4-Point Discrete Fourier Transform ($\mathcal{F}_4$) on $\mathbb{C}^4$

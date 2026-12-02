@@ -94,10 +94,10 @@ mark (0.5, 0.75), in orange, large
 mark (0.5, 1.0), in teal, large
 mark (0.5, 1.75), in green, large
 mark (0.5, 2.0), in red, large
-write "$f(x)$" at (0.12, 0.78) in teal, left
+write "$f(x)$" at (0.15, 0.9) in teal, left
 write "$g(x)$" at (0.85, 0.98) in orange, right
-write "$(f + g)(x)$" at (0.82, 1.88) in green, above
-write "$2f(x)$" at (0.20, 1.72) in red, left
+write "$(f + g)(x)$" at (0.615, 1.49) in green
+write "$2f(x)$" at (0.17, 1.7) in red, left
 write "$x = 0.5$" at (0.5, 0.1) in gray, right
 ```
 
@@ -246,7 +246,6 @@ $$
 
 ---
 # Applications of Vectors
-The six vector space axioms and their elementary arithmetic consequences unify superposition, cancellation, and complex phase extension across thermodynamics, signal processing, fluid mechanics, optics, and acoustics.
 
 >[!example]- Example: Steady-State Thermal Profile Superposition (Thermodynamics)
 >**Premise:**

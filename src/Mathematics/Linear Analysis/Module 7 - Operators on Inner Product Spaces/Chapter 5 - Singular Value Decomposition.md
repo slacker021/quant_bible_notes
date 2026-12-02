@@ -142,51 +142,46 @@ $$
 >[!danger]+ Intuition: Orthogonal Rotation, Coordinatewise Scaling, and Orthogonal Embedding
 >The expansion $Tv = \sum_{k=1}^m s_k \langle v, e_k \rangle f_k$ shows that any linear map $T$ acts in three elementary stages: first, project $v$ onto the orthonormal input directions $(e_1, \dots, e_m)$ in $V$ (discarding components in $\operatorname{null} T$); second, scale the $k$-th coordinate by the nonnegative factor $s_k$; third, map the scaled coordinates onto the orthonormal output directions $(f_1, \dots, f_m)$ in $W$. Geometrically, the image under $T$ of the unit sphere in $V$ is a hyperellipse (possibly degenerate) in $W$ whose semi-axes have lengths $s_1, \dots, s_m$ aligned with $f_1, \dots, f_m$.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.0, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (6.0, 4.9) {Geometric Pipeline of the Singular Value Decomposition};
-
-  % Panel 1: Unit circle in V
-  \draw[teal, fill=teal!5, rounded corners=4pt] (0, 0.3) rectangle (3.4, 4.3);
-  \node[teal, font=\bfseries] at (1.7, 4.0) {Domain $V$ ($\dim V = 2$)};
-  \draw[teal!50, thin, ->] (0.3, 2.1) -- (3.1, 2.1);
-  \draw[teal!50, thin, ->] (1.7, 0.7) -- (1.7, 3.5);
-  \draw[teal, line width=1.1pt] (1.7, 2.1) circle (1.05);
-  \draw[->, orange, line width=1.3pt] (1.7, 2.1) -- (2.44, 2.84) node[above right, font=\small] {$e_1$};
-  \draw[->, purple, line width=1.3pt] (1.7, 2.1) -- (0.96, 2.84) node[above left, font=\small] {$e_2$};
-  \node[teal, font=\small] at (1.7, 0.55) {Unit circle $\|v\| = 1$};
-
-  % Arrow 1
-  \draw[->, brown, line width=1.3pt] (3.55, 2.3) -- (4.45, 2.3) node[midway, above, font=\small] {$\langle v, e_k \rangle$};
-
-  % Panel 2: Axis scaling by s_1, s_2
-  \draw[orange, fill=orange!5, rounded corners=4pt] (4.6, 0.3) rectangle (7.8, 4.3);
-  \node[orange, font=\bfseries] at (6.2, 4.0) {Scaling by $s_1, s_2$};
-  \draw[orange!50, thin, ->] (4.9, 2.1) -- (7.5, 2.1);
-  \draw[orange!50, thin, ->] (6.2, 0.7) -- (6.2, 3.5);
-  \draw[orange, line width=1.1pt] (6.2, 2.1) ellipse (1.15 and 0.55);
-  \draw[->, orange, line width=1.3pt] (6.2, 2.1) -- (7.35, 2.1) node[above, font=\small] {$s_1$};
-  \draw[->, purple, line width=1.3pt] (6.2, 2.1) -- (6.2, 2.65) node[right, font=\small] {$s_2$};
-  \node[orange, font=\small] at (6.2, 0.55) {Semi-axes $s_1 \ge s_2$};
-
-  % Arrow 2
-  \draw[->, brown, line width=1.3pt] (7.95, 2.3) -- (8.85, 2.3) node[midway, above, font=\small] {$\sum s_k \langle v, e_k \rangle f_k$};
-
-  % Panel 3: Rotated ellipse in W
-  \draw[green, fill=green!5, rounded corners=4pt] (9.0, 0.3) rectangle (12.4, 4.3);
-  \node[green, font=\bfseries] at (10.7, 4.0) {Codomain $W$};
-  \draw[green!50, thin, ->] (9.3, 2.1) -- (12.1, 2.1);
-  \draw[green!50, thin, ->] (10.7, 0.7) -- (10.7, 3.5);
-  \begin{scope}[shift={(10.7, 2.1)}, rotate=-25]
-    \draw[green, line width=1.1pt] (0, 0) ellipse (1.15 and 0.55);
-    \draw[->, orange, line width=1.3pt] (0, 0) -- (1.15, 0) node[right, font=\small] {$s_1 f_1$};
-    \draw[->, purple, line width=1.3pt] (0, 0) -- (0, 0.55) node[above, font=\small] {$s_2 f_2$};
-  \end{scope}
-  \node[green, font=\small] at (10.7, 0.55) {Image ellipse $T(S_V)$};
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Geometric Pipeline of the Singular Value Decomposition}$
+show x from -0.2 to 12.6 and y from 0.0 to 4.6
+no axes
+equal scale
+size 12 x 5
+draw a rectangle from (0.0, 0.3) to (3.4, 4.3) in teal, thick, not filled
+write "$\\text{Domain } V \\ (\\dim V = 2)$" at (1.7, 3.85) in teal, above
+draw an arrow from (0.3, 2.1) to (3.1, 2.1) in gray, thin
+draw an arrow from (1.7, 0.7) to (1.7, 3.5) in gray, thin
+plot unitcircle(t) = (1.7 + 1.05*cos(t), 2.1 + 1.05*sin(t)), from t = 0 to 6.283185, in teal, very thick
+draw an arrow from (1.7, 2.1) to (2.4425, 2.8425) in orange, very thick
+write "$e_1$" at (2.48, 2.88) in orange, right
+draw an arrow from (1.7, 2.1) to (0.9575, 2.8425) in purple, very thick
+write "$e_2$" at (0.92, 2.88) in purple, left
+write "$\\text{Unit circle } \\|v\\| = 1$" at (1.7, 0.42) in teal, above
+draw an arrow from (3.55, 2.3) to (4.45, 2.3) in brown, very thick
+write "$\\langle v, e_k \\rangle$" at (4.0, 2.45) in brown, above
+draw a rectangle from (4.6, 0.3) to (7.8, 4.3) in orange, thick, not filled
+write "$\\text{Scaling by } s_1, s_2$" at (6.2, 3.85) in orange, above
+draw an arrow from (4.9, 2.1) to (7.5, 2.1) in gray, thin
+draw an arrow from (6.2, 0.7) to (6.2, 3.5) in gray, thin
+plot scaledellipse(t) = (6.2 + 1.15*cos(t), 2.1 + 0.55*sin(t)), from t = 0 to 6.283185, in orange, very thick
+draw an arrow from (6.2, 2.1) to (7.35, 2.1) in orange, very thick
+write "$s_1$" at (6.85, 2.0) in orange, below
+draw an arrow from (6.2, 2.1) to (6.2, 2.65) in purple, very thick
+write "$s_2$" at (6.2, 2.7) in purple, above
+write "$\\text{Semi-axes } s_1 \\ge s_2$" at (6.2, 0.42) in orange, above
+draw an arrow from (7.95, 2.3) to (8.85, 2.3) in brown, very thick
+write "$\\sum s_k \\langle v, e_k \\rangle f_k$" at (8.4, 2.45) in brown, above
+draw a rectangle from (9.0, 0.3) to (12.4, 4.3) in green, thick, not filled
+write "$\\text{Codomain } W$" at (10.7, 3.85) in green, above
+draw an arrow from (9.3, 2.1) to (12.1, 2.1) in gray, thin
+draw an arrow from (10.7, 0.7) to (10.7, 3.5) in gray, thin
+plot imageellipse(t) = (10.7 + 1.042254*cos(t) + 0.232440*sin(t), 2.1 - 0.486011*cos(t) + 0.498469*sin(t)), from t = 0 to 6.283185, in green, very thick
+draw an arrow from (10.7, 2.1) to (11.7423, 1.6140) in orange, very thick
+write "$s_1 f_1$" at (11.65, 1.50) in orange, below
+draw an arrow from (10.7, 2.1) to (10.9324, 2.5985) in purple, very thick
+write "$s_2 f_2$" at (10.95, 2.65) in purple, above
+write "$\\text{Image ellipse } T(S_V)$" at (10.7, 0.42) in green, above
 ```
 
 Extending $(e_1, \dots, e_m)$ to an orthonormal basis $(e_1, \dots, e_n)$ of $V$ and $(f_1, \dots, f_m)$ to an orthonormal basis $(f_1, \dots, f_M)$ of $W$ ([[Chapter 2 - Orthonormal Bases]]), the SVD formula yields $Te_k = s_k f_k$ for $1 \le k \le m$ and $Te_k = 0$ for $m < k \le n$. Thus the matrix of $T$ with respect to these orthonormal bases has entries
@@ -312,86 +307,59 @@ $$
 >[!danger]+ Intuition: Column-Space Compression vs. Unitary Equivalence
 >In the reduced SVD $A = BDC^*$, the columns of $B$ form an orthonormal basis of $\operatorname{range} A \subseteq \mathbb{F}^M$ and the columns of $C$ form an orthonormal basis of $(\operatorname{null} A)^\perp \subseteq \mathbb{F}^n$, discarding all zero singular directions. In the full SVD $A = U\Sigma V^*$, $B$ and $C$ are padded with orthonormal bases of $\operatorname{null} A^*$ and $\operatorname{null} A$ respectively to form square unitary matrices $U$ and $V$ ([[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]]), while $\Sigma$ is padded with zeros to size $M \times n$.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.0, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (6.0, 5.6) {Reduced ($BDC^*$) vs. Full ($U\Sigma V^*$) Matrix SVD Block Anatomy};
-
-  % Top Row: Reduced SVD A = B D C*
-  \node[teal, font=\bfseries, anchor=west] at (0.1, 4.85) {Reduced SVD ($m = \operatorname{rank} A \le \min\{M, n\}$):};
-
-  % A (M x n)
-  \draw[teal, fill=teal!8] (0.2, 3.2) rectangle (1.6, 4.4);
-  \node[teal, font=\bfseries] at (0.9, 3.8) {$A$};
-  \node[teal, font=\small] at (0.9, 2.95) {$M \times n$};
-
-  \node[font=\bfseries] at (1.95, 3.8) {$=$};
-
-  % B (M x m)
-  \draw[orange, fill=orange!10] (2.3, 3.2) rectangle (3.1, 4.4);
-  \node[orange, font=\bfseries] at (2.7, 3.8) {$B$};
-  \node[orange, font=\small] at (2.7, 2.95) {$M \times m$};
-
-  % D (m x m)
-  \draw[green, fill=green!10] (3.35, 3.6) rectangle (4.15, 4.4);
-  \draw[green, line width=1.4pt] (3.4, 4.35) -- (4.1, 3.65);
-  \node[green, font=\bfseries] at (3.75, 4.0) {$D$};
-  \node[green, font=\small] at (3.75, 3.35) {$m \times m$};
-
-  % C* (m x n)
-  \draw[purple, fill=purple!10] (4.4, 3.6) rectangle (5.8, 4.4);
-  \node[purple, font=\bfseries] at (5.1, 4.0) {$C^*$};
-  \node[purple, font=\small] at (5.1, 3.35) {$m \times n$};
-
-  % Storage note on top right
-  \draw[brown, fill=brown!6, rounded corners=3pt] (6.3, 3.15) rectangle (11.9, 4.45);
-  \node[brown, font=\bfseries] at (9.1, 4.1) {Low-Rank Compression};
-  \node[font=\small] at (9.1, 3.7) {Full matrix $A$: $Mn$ entries};
-  \node[font=\small] at (9.1, 3.38) {Reduced $B, D, C$: $m(M + m + n)$ entries};
-
-  % Bottom Row: Full SVD A = U Sigma V*
-  \node[teal, font=\bfseries, anchor=west] at (0.1, 2.3) {Full SVD (Unitary $U$ and $V$):};
-
-  % A (M x n)
-  \draw[teal, fill=teal!8] (0.2, 0.5) rectangle (1.6, 1.7);
-  \node[teal, font=\bfseries] at (0.9, 1.1) {$A$};
-  \node[teal, font=\small] at (0.9, 0.25) {$M \times n$};
-
-  \node[font=\bfseries] at (1.95, 1.1) {$=$};
-
-  % U = [B | B_perp] (M x M)
-  \draw[orange, fill=orange!10] (2.3, 0.5) rectangle (3.1, 1.7);
-  \draw[orange, fill=orange!3, dashed] (3.1, 0.5) rectangle (3.5, 1.7);
-  \node[orange, font=\bfseries] at (2.7, 1.1) {$B$};
-  \node[orange, font=\small] at (3.3, 1.1) {$B_\perp$};
-  \node[orange, font=\small] at (2.9, 0.25) {$U$ ($M \times M$)};
-
-  % Sigma (M x n)
-  \draw[green, fill=green!10] (3.75, 0.9) rectangle (4.55, 1.7);
-  \draw[green, line width=1.4pt] (3.8, 1.65) -- (4.5, 0.95);
-  \draw[green, fill=green!3, dashed] (4.55, 0.9) rectangle (5.15, 1.7);
-  \draw[green, fill=green!3, dashed] (3.75, 0.5) rectangle (5.15, 0.9);
-  \node[green, font=\bfseries] at (4.15, 1.3) {$D$};
-  \node[green, font=\small] at (4.85, 1.3) {$0$};
-  \node[green, font=\small] at (4.45, 0.7) {$0$};
-  \node[green, font=\small] at (4.45, 0.25) {$\Sigma$ ($M \times n$)};
-
-  % V* = [C* ; C_perp*] (n x n)
-  \draw[purple, fill=purple!10] (5.4, 0.9) rectangle (6.8, 1.7);
-  \draw[purple, fill=purple!3, dashed] (5.4, 0.3) rectangle (6.8, 0.9);
-  \node[purple, font=\bfseries] at (6.1, 1.3) {$C^*$};
-  \node[purple, font=\small] at (6.1, 0.6) {$C_\perp^*$};
-  \node[purple, font=\small] at (6.1, 0.05) {$V^*$ ($n \times n$)};
-
-  % Legend
-  \draw[brown, fill=brown!6, rounded corners=3pt] (7.2, 0.35) rectangle (11.9, 1.8);
-  \node[brown, font=\bfseries] at (9.55, 1.5) {Subspace Roles};
-  \node[font=\small] at (9.55, 1.15) {$\operatorname{col}(B) = \operatorname{range} A$, $\operatorname{col}(B_\perp) = \operatorname{null} A^*$};
-  \node[font=\small] at (9.55, 0.8) {$\operatorname{col}(C) = (\operatorname{null} A)^\perp$, $\operatorname{col}(C_\perp) = \operatorname{null} A$};
-  \node[font=\small] at (9.55, 0.48) {Note: $B$ and $C$ need not be square.};
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Reduced } (BDC^*) \text{ vs. Full } (U\Sigma V^*) \text{ Matrix SVD Block Anatomy}$
+show x from 0.0 to 12.2 and y from -0.2 to 5.4
+no axes
+equal scale
+size 12 x 6
+write "$\\text{Reduced SVD } (m = \\operatorname{rank} A \\le \\min\\{M, n\\}):$" at (0.1, 4.7) in teal, right
+draw a rectangle from (0.2, 3.2) to (1.6, 4.4) in teal, thick, not filled
+write "$A$" at (0.9, 3.65) in teal, above
+write "$M \\times n$" at (0.9, 2.75) in teal, above
+write "$=$" at (1.95, 3.65) in black, above
+draw a rectangle from (2.3, 3.2) to (3.1, 4.4) in orange, thick, not filled
+write "$B$" at (2.7, 3.65) in orange, above
+write "$M \\times m$" at (2.7, 2.75) in orange, above
+draw a rectangle from (3.35, 3.6) to (4.15, 4.4) in green, thick, not filled
+draw a segment from (3.4, 4.35) to (4.1, 3.65) in green, very thick
+write "$D$" at (3.75, 3.85) in green, above
+write "$m \\times m$" at (3.75, 3.15) in green, above
+draw a rectangle from (4.4, 3.6) to (5.8, 4.4) in purple, thick, not filled
+write "$C^*$" at (5.1, 3.85) in purple, above
+write "$m \\times n$" at (5.1, 3.15) in purple, above
+draw a rectangle from (6.3, 3.15) to (11.9, 4.45) in brown, thick, not filled
+write "$\\text{Low-Rank Compression}$" at (9.1, 4.0) in brown, above
+write "$\\text{Full matrix } A\\text{: } Mn \\text{ entries}$" at (9.1, 3.6) in black, above
+write "$\\text{Reduced } B, D, C\\text{: } m(M + m + n) \\text{ entries}$" at (9.1, 3.22) in black, above
+write "$\\text{Full SVD (Unitary } U \\text{ and } V\\text{):}$" at (0.1, 2.15) in teal, right
+draw a rectangle from (0.2, 0.5) to (1.6, 1.7) in teal, thick, not filled
+write "$A$" at (0.9, 0.95) in teal, above
+write "$M \\times n$" at (0.9, 0.05) in teal, above
+write "$=$" at (1.95, 0.95) in black, above
+draw a rectangle from (2.3, 0.5) to (3.1, 1.7) in orange, thick, not filled
+draw a rectangle from (3.1, 0.5) to (3.5, 1.7) in orange, dashed
+write "$B$" at (2.7, 0.95) in orange, above
+write "$B_\\perp$" at (3.3, 0.95) in orange, above
+write "$U \\ (M \\times M)$" at (2.9, 0.05) in orange, above
+draw a rectangle from (3.75, 0.9) to (4.55, 1.7) in green, thick, not filled
+draw a segment from (3.8, 1.65) to (4.5, 0.95) in green, very thick
+draw a rectangle from (4.55, 0.9) to (5.15, 1.7) in green, dashed
+draw a rectangle from (3.75, 0.5) to (5.15, 0.9) in green, dashed
+write "$D$" at (4.15, 1.15) in green, above
+write "$0$" at (4.85, 1.15) in green, above
+write "$0$" at (4.45, 0.55) in green, above
+write "$\\Sigma \\ (M \\times n)$" at (4.45, 0.05) in green, above
+draw a rectangle from (5.4, 0.9) to (6.8, 1.7) in purple, thick, not filled
+draw a rectangle from (5.4, 0.3) to (6.8, 0.9) in purple, dashed
+write "$C^*$" at (6.1, 1.15) in purple, above
+write "$C_\\perp^*$" at (6.1, 0.45) in purple, above
+write "$V^* \\ (n \\times n)$" at (6.1, -0.15) in purple, above
+draw a rectangle from (7.2, 0.3) to (11.9, 1.8) in brown, thick, not filled
+write "$\\text{Subspace Roles}$" at (9.55, 1.42) in brown, above
+write "$\\operatorname{col}(B) = \\operatorname{range} A,\\ \\operatorname{col}(B_\\perp) = \\operatorname{null} A^*$" at (9.55, 1.05) in black, above
+write "$\\operatorname{col}(C) = (\\operatorname{null} A)^\\perp,\\ \\operatorname{col}(C_\\perp) = \\operatorname{null} A$" at (9.55, 0.7) in black, above
+write "$\\text{Note: } B \\text{ and } C \\text{ need not be square.}$" at (9.55, 0.36) in black, above
 ```
 
 >[!info]+ Remark: Storage Efficiency of the Reduced SVD
@@ -450,7 +418,7 @@ $$
 >Right multiplication $T_2 S_2$ unitarily rotates the input orthonormal basis, and left multiplication $S_1 T_2$ unitarily rotates the output orthonormal basis, leaving all stretching factors unchanged. Conversely, if $T_1$ and $T_2$ share the same singular values, the unitary operators mapping the singular bases of $T_2$ to those of $T_1$ intertwine $T_2$ and $T_1$.
 
 ---
-# Worked Examples and Applications
+# Applications of Singular Value Decompositions
 
 >[!example]- Example: Medical Imaging / Computed Tomography — SVD of a Rank-Deficient X-Ray Projection Operator on $\mathbb{R}^4 \to \mathbb{R}^3$
 >In a simplified $2 \times 2$ computed tomography (CT) slice, let $v = (x_1, x_2, x_3, x_4) \in \mathbb{R}^4$ represent the attenuation coefficients of four voxels, and let $T \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^3)$ record three X-ray line integrals:

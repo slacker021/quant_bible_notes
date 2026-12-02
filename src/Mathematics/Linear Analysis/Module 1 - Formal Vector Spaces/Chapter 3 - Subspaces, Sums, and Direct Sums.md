@@ -70,11 +70,11 @@ mark (2.0, 1.0), in teal, large
 mark (-1.5, 1.2), in green, large
 mark (0.5, 2.2), in red, large
 write "$U_1$" at (3.6, 1.95) in teal, above
-write "$U_2$" at (-2.1, 1.8) in green, left
+write "$U_2$" at (-2.45, 2.4) in green, left
 write "$u$" at (2.05, 0.85) in teal, below
 write "$w$" at (-1.6, 1.05) in green, left
-write "$u + w \\notin U_1 \\cup U_2$" at (0.6, 2.35) in red, above
-write "$A \\; (0 \\notin A)$" at (3.1, -0.3) in orange, below
+write "$u + w \\notin U_1 \\cup U_2$" at (1.25, 2.2) in red
+write "$A \\; (0 \\notin A)$" at (3.05, -0.25) in orange, below
 ```
 
 >[!warning]+ Warning: Independence of Subspace Conditions and Scalar-Field Dependence
@@ -259,12 +259,12 @@ mark (-1.0, 2.0), in orange, large
 write "$L_1$" at (3.85, 0.15) in teal, above
 write "$L_2$" at (1.55, 2.8) in orange, right
 write "$L_3$" at (-1.45, 2.6) in purple, left
-write "$u$" at (1.3, -0.25) in teal, below
+write "$u$" at (1.55, 0.05) in teal, below
 write "$w$" at (0.65, 1.2) in orange, right
 write "$v = u + w$" at (3.25, 2.15) in green, above
-write "$v_1$" at (-1.1, -0.25) in teal, below
+write "$v_1$" at (-1.4, 0.15) in teal, below
 write "$v_2$" at (-1.75, 1.05) in orange, left
-write "$v_3$" at (-0.35, 1.15) in purple, right
+write "$v_3$" at (-0.85, 0.75) in purple, right
 ```
 
 When only two subspaces $U$ and $W$ are combined, *Theorem: Zero-Representation Criterion for Direct Sums* simplifies even further to a pure set-intersection test:
@@ -342,7 +342,6 @@ write "$x = 1.5$" at (1.5, 0.3) in gray, right
 
 ---
 #  Applications of Subspaces, Sums, and Direct Sums
-The criteria for subspaces, intersections, subspace sums, and direct-sum decompositions govern constrained state spaces and unique component separation across chemical engineering, structural mechanics, classical physics, aerodynamics, and robotics.
 
 >[!example]- Example: Elemental Conservation Subspaces and Feed Constraints (Chemical Engineering)
 >**Premise:**

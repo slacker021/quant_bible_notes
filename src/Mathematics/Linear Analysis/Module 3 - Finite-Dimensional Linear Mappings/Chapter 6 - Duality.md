@@ -172,17 +172,17 @@ mark (7.6, 2.3), in orange, large
 mark (11.1, 2.3), in green, large
 write "$V$" at (0.9, 4.7) in teal, left
 write "$W$" at (5.4, 4.7) in orange, right
-write "$\\mathbb{F}$" at (3.15, 0.9) in green, below
+write "$\\mathbb{F}$" at (3.15, 1.3) in green, below
 write "$T$" at (3.15, 4.95) in teal, above
 write "$\\varphi$" at (4.55, 2.95) in orange, right
-write "$T'(\\varphi) = \\varphi \\circ T$" at (1.75, 2.95) in green, left
+write "$T'(\\varphi) = \\varphi \\circ T$" at (2.6, 2.2) in green, left
 write "$W'$" at (7.25, 4.7) in red, left
-write "$V'$" at (11.45, 4.7) in red, right
+write "$V'$" at (10.7, 4.3) in red, right
 write "$T'$" at (9.35, 4.95) in red, above
 write "$\\varphi$" at (7.3, 2.3) in orange, left
-write "$\\varphi \\circ T$" at (11.4, 2.3) in green, right
+write "$\\varphi \\circ T$" at (10.5, 2) in green, right
 write "$\\text{pullback } \\varphi \\mapsto \\varphi \\circ T$" at (9.35, 1.75) in orange, below
-write "$\\text{Arrow reversal: } V \\xrightarrow{T} W \\text{ induces } W' \\xrightarrow{T'} V'$" at (9.35, 0.7) in red, below
+write "$\\text{Arrow reversal: } V \\xrightarrow{T} W \\text{ induces } W' \\xrightarrow{T'} V'$" at (7.25, 0.7) in red, below
 ```
 
 >[!warning]+ Warning: Contravariant Arrow Reversal and Prime Notation Collision
@@ -415,20 +415,20 @@ draw an arrow from (2.55, 3.7) to (2.55, 2.9) in teal, very thick
 draw an arrow from (9.65, 2.9) to (9.65, 3.7) in red, very thick
 draw a segment from (4.6, 4.95) to (7.6, 4.95) in purple, dashed
 draw a segment from (4.6, 1.65) to (7.6, 1.65) in purple, dashed
-write "$V$" at (1.0, 5.75) in teal, above
+write "$V$" at (1.0, 6.1) in teal
 write "$\\operatorname{null} T \\subseteq V$" at (2.55, 4.75) in teal, above
-write "$W$" at (1.0, 2.45) in orange, above
+write "$W$" at (0.8, 2.8) in orange
 write "$\\operatorname{range} T \\subseteq W$" at (2.55, 1.45) in orange, above
-write "$V'$" at (11.2, 5.75) in green, above
+write "$V'$" at (8, 6.1) in green
 write "$(\\operatorname{null} T)^0 = \\operatorname{range} T'$" at (9.65, 4.75) in green, above
-write "$W'$" at (11.2, 2.45) in red, above
+write "$W'$" at (7.95, 2.75) in red
 write "$(\\operatorname{range} T)^0 = \\operatorname{null} T'$" at (9.65, 1.45) in red, above
-write "$T$" at (2.25, 3.3) in teal, left
+write "$T$" at (3.3, 3.3) in teal, left
 write "$T'$" at (9.95, 3.3) in red, right
 write "$\\text{annihilator}$" at (6.1, 5.15) in purple, above
-write "$T \\text{ inj.} \\iff T' \\text{ surj.}$" at (6.1, 4.25) in purple, above
+write "$T \\text{ inj.} \\iff T' \\text{ surj.}$" at (5.95, 6.1) in purple
 write "$\\text{annihilator}$" at (6.1, 1.85) in purple, above
-write "$T \\text{ surj.} \\iff T' \\text{ inj.}$" at (6.1, 0.95) in purple, above
+write "$T \\text{ surj.} \\iff T' \\text{ inj.}$" at (5.9, 2.85) in purple
 ```
 
 >[!danger]+ Intuition: Exact Subspace Correspondence Between $T$ and $T'$
@@ -514,7 +514,7 @@ $$
 >2. **Basis-Free Natural Isomorphisms ($V \cong V''$, $V'/U^0 \cong U'$, and $(V/U)' \cong U^0$):** By contrast, the maps $\Lambda : V \to V''$, $\widetilde{i'} : V'/U^0 \to U'$, and $\pi' : (V/U)' \to U^0$ are defined *intrinsically* without choosing any basis of $V$, $U$, or $V'$. Moreover, $\Lambda$ obeys the naturality square $T'' \circ \Lambda = \Lambda \circ T$ for all $T \in \mathcal{L}(V)$, and the quotient dual isomorphism $(V/U)' \cong U^0$ holds even for infinite-dimensional vector spaces.
 
 ---
-# Applied Examples
+# Applications Involving Duality
 
 >[!example]- Example: Lagrange Dual Basis and Exact Quadrature on $\mathcal{P}_2(\mathbb{R})$ (Numerical Analysis)
 >

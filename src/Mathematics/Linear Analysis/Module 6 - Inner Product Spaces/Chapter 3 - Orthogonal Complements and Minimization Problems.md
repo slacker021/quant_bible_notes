@@ -195,7 +195,7 @@ $$
 title $\text{Oblique Idempotent } P(x_1, x_2) = (x_1 - 2x_2, 0) \text{ vs. Orthogonal Projection } P_U(x_1, x_2) = (x_1, 0)$
 xlabel $x_1$
 ylabel $x_2$
-show x from -3.6 to 2.6 and y from -2.5 to 2.7
+show x from -3.422 to 2.778 and y from -2.511 to 2.689
 axes in the middle
 equal scale
 size 12 x 8
@@ -213,12 +213,12 @@ mark (1.0, 2.0), in blue, large
 mark (1.0, 0.0), in green, large
 mark (-3.0, 0.0), in red, large
 write "$v = (1, 2), \\; \\|v\\| = \\sqrt{5}$" at (1.05, 2.18) in blue, right
-write "$P_U v = (1, 0)$" at (1.12, -0.32) in green, right
-write "$\\|P_U v\\| = 1 \\le \\|v\\|$" at (1.12, -0.68) in green, right
+write "$P_U v = (1, 0)$" at (1.05, -0.6) in green, right
+write "$\\|P_U v\\| = 1 \\le \\|v\\|$" at (0.85, -1.05) in green, right
 write "$Pv = (-3, 0), \\; \\|Pv\\| = 3 > \\|v\\|$" at (-2.1, -0.42) in red, below
 write "$U = \\operatorname{range} P$" at (2.1, 0.18) in teal, above
-write "$\\operatorname{null} P = \\operatorname{span}((2, 1))$" at (-1.45, 1.32) in orange, left
-write "$\\text{Circle of radius } \\|v\\|$" at (-1.7, -1.85) in gray, left
+write "$\\operatorname{null} P = \\operatorname{span}((2, 1))$" at (-2, 1.05) in orange, left
+write "$\\text{Circle of radius } \\|v\\|$" at (-1.5, -2.1) in gray, left
 ```
 
 In [[Chapter 1 - Invariant Subspaces]], a subspace $U \subseteq V$ was defined to be invariant under $T \in \mathcal{L}(V)$ when $T(U) \subseteq U$. Orthogonal projections express both single-subspace invariance and simultaneous invariance of $(U, U^\perp)$ purely through operator algebra:
@@ -293,7 +293,7 @@ mark (0.0, 2.6), in purple, large
 write "$v$" at (1.15, 1.45) in blue, left
 write "$P_U v$" at (1.35, -0.35) in green, below
 write "$u \\in U$" at (4.6, -0.35) in orange, below
-write "$w = v - P_U v \\in U^\\perp$" at (-0.1, 2.65) in purple, left
+write "$w = v - P_U v \\in U^\\perp$" at (2.1, 2.75) in purple, left
 write "$v - P_U v$" at (2.52, 1.4) in purple, left
 write "$P_U v - u$" at (3.6, -0.35) in orange, below
 write "$v - u$" at (3.75, 1.45) in red, right
@@ -407,26 +407,26 @@ draw a segment from (12.0, 3.1) to (12.0, 5.6) in blue, very thick
 draw a segment from (12.0, 5.6) to (8.0, 5.6) in blue, very thick
 draw a segment from (8.0, 5.6) to (8.0, 3.1) in blue, very thick
 write "$V = (\\operatorname{null} T)^\\perp \\oplus \\operatorname{null} T$" at (2.6, 5.95) in teal, above
-write "$W = \\operatorname{range} T \\oplus (\\operatorname{range} T)^\\perp$" at (10.0, 5.95) in blue, above
-write "$(\\operatorname{null} T)^\\perp$" at (1.6, 5.05) in teal, above
+write "$W = \\operatorname{range} T \\oplus (\\operatorname{range} T)^\\perp$" at (9.8, 5.95) in blue
+write "$(\\operatorname{null} T)^\\perp$" at (1.5, 4.8) in teal
 write "$\\operatorname{null} T$" at (1.6, 1.95) in gray, below
-write "$\\operatorname{range} T$" at (9.1, 5.05) in blue, above
-write "$(\\operatorname{range} T)^\\perp$" at (9.1, 1.95) in red, below
+write "$\\operatorname{range} T$" at (8.85, 4.8) in blue
+write "$(\\operatorname{range} T)^\\perp$" at (9, 3.15) in red, below
 mark (2.6, 4.15), in teal, large
 mark (10.3, 4.15), in blue, large
 mark (10.3, 1.95), in red, large
 write "$T^\\dagger w$" at (2.35, 4.15) in teal, left
-write "$P_{\\operatorname{range} T} w$" at (10.55, 4.15) in blue, right
-write "$w \\in W$" at (10.55, 1.95) in red, right
+write "$P_{\\operatorname{range} T} w$" at (9.5, 4.6) in blue, right
+write "$w \\in W$" at (10.4, 1.3) in red, right
 draw an arrow from (10.3, 2.15) to (10.3, 3.95) in red, very thick
-write "$P_{\\operatorname{range} T}$" at (10.55, 3.05) in red, right
+write "$P_{\\operatorname{range} T}$" at (9.6, 1.75) in red, right
 draw an arrow from (4.75, 4.65) to (7.85, 4.65) in teal, very thick
 draw an arrow from (7.85, 4.15) to (4.75, 4.15) in blue, very thick
-write "$T|_{(\\operatorname{null} T)^\\perp} \\text{ (iso.)}$" at (6.3, 4.88) in teal, above
-write "$(T|_{(\\operatorname{null} T)^\\perp})^{-1}$" at (6.3, 3.65) in blue, below
+write "$T|_{(\\operatorname{null} T)^\\perp} \\text{ (iso.)}$" at (6.5, 4.88) in teal
+write "$(T|_{(\\operatorname{null} T)^\\perp})^{-1}$" at (6.2, 4) in blue, below
 draw an arrow from (4.75, 1.85) to (7.85, 3.45) in gray, dashed
-write "$T(\\operatorname{null} T) = \\{0_W\\}$" at (6.3, 2.15) in gray, below
-write "$T^\\dagger\\big((\\operatorname{range} T)^\\perp\\big) = \\{0_V\\}$" at (6.3, 0.35) in red, above
+write "$T(\\operatorname{null} T) = \\{0_W\\}$" at (6.4, 1.95) in gray, below
+write "$T^\\dagger\\big((\\operatorname{range} T)^\\perp\\big) = \\{0_V\\}$" at (6.45, 0.05) in red
 ```
 
 Just like ordinary inverses, $T^\dagger$ obeys clean composition, null-range, involution, and reflexive identities—and whenever $T$ is already an orthogonal projection, $P_U^\dagger = P_U$:

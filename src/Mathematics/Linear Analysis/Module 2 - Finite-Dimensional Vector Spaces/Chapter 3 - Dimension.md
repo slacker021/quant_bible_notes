@@ -353,9 +353,7 @@ write "$\\dim(V_1 + V_2 + V_3) = 2 \\neq 3$" at (-0.6, 1.1) in red, left
 ```
 
 ---
-# High-Level Applied Examples
-
-Dimension invariance, one-sided basis verification, Bernstein polynomial parameterizations, Grassmann's formula, intersection surplus bounds, and hyperplane intersections govern constrained state spaces across chemical engineering, aeronautical engineering, civil engineering, systems biology, and mechatronics.
+# Applications of Dimensions
 
 >[!example]- Example: Thermodynamic Degree-of-Freedom Counting in Multi-Component Reaction Subspaces (Chemical Engineering)
 >

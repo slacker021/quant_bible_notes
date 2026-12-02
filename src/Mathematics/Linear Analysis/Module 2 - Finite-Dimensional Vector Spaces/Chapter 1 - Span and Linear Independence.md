@@ -82,7 +82,7 @@ mark (2.0, 1.0), in teal, large
 mark (-1.0, 1.5), in orange, large
 mark (1.0, 2.5), in green, large
 write "$v_1$" at (2.1, 0.85) in teal, below
-write "$\\operatorname{span}(v_1)$" at (3.2, 1.85) in teal, above
+write "$\\operatorname{span}(v_1)$" at (2.35, 1.65) in teal
 write "$v_2 \\notin \\operatorname{span}(v_1)$" at (-1.15, 1.65) in orange, left
 write "$v_1 + v_2$" at (1.15, 2.65) in green, above
 write "$\\operatorname{span}(v_1, v_2) = \\mathbb{R}^2$" at (-2.6, -1.6) in green, right
@@ -436,8 +436,6 @@ $$
 
 ---
 # Applications of Vector Spans and Linear Independence
-
-The algebraic machinery of span, linear independence, sequential pruning, and capacity bounds resolves concrete problems across chemical stoichiometry, structural statics, acoustics, continuum fluid mechanics, and discrete-time control theory.
 
 >[!example]- Example: Atomic-Species Stoichiometry in Combustion Reactions (Physical Chemistry)
 >

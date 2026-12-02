@@ -175,13 +175,13 @@ write "$V \\text{ (Domain)}$" at (1.5, 5.1) in black, above
 write "$W \\text{ (Codomain)}$" at (9.2, 5.1) in purple, above
 write "$0_V$" at (2.55, 1.05) in black, left
 write "$\\operatorname{null} T$" at (1.2, 1.55) in teal, above
-write "$U$" at (3.7, 4.65) in orange, right
+write "$U$" at (3.3, 5.3) in orange, right
 write "$v_0 \\in \\operatorname{null} T$" at (4.3, 0.85) in teal, below
 write "$u \\in U$" at (2.85, 3.4) in orange, left
-write "$v = u + v_0$" at (4.6, 4.0) in green, above
+write "$v = u + v_0$" at (4.7, 3.9) in green
 write "$0_W = T v_0$" at (8.2, 1.35) in black, below
-write "$\\operatorname{range} T$" at (10.6, 4.25) in green, right
-write "$Tv = Tu$" at (10.2, 3.2) in green, below
+write "$\\operatorname{range} T$" at (9, 4.1) in green, right
+write "$Tv = Tu$" at (10.2, 2.85) in green, below
 ```
 
 Notice in the diagram above that any complementary subspace $U \subseteq V$ satisfying $V = \operatorname{null} T \oplus U$ (such as the span of the extended basis vectors $v_1, \dots, v_n$ in [[Proof of the Fundamental Theorem of Linear Maps]]) captures the entirety of $\operatorname{range} T$ without losing injectivity on $U$:
@@ -194,7 +194,7 @@ $$
 $$
 (see [[Proof of Complementary-Subspace Restriction onto the Range]])
 
-*Theorem: The Fundamental Theorem of Linear Maps* takes finite-dimensionality of $V$ as a hypothesis and deduces finite-dimensionality of $\operatorname{range} T$. Conversely, knowing that both $\operatorname{null} T$ and $\operatorname{range} T$ are finite-dimensional for even a single linear map $T \in \mathcal{L}(V, W)$ forces the domain $V$ itself to be finite-dimensional:
+The Fundamental Theorem of Linear Maps takes finite-dimensionality of $V$ as a hypothesis and deduces finite-dimensionality of $\operatorname{range} T$. Conversely, knowing that both $\operatorname{null} T$ and $\operatorname{range} T$ are finite-dimensional for even a single linear map $T \in \mathcal{L}(V, W)$ forces the domain $V$ itself to be finite-dimensional:
 $$
 \begin{gather}
 \textbf{Proposition: Finite-Dimensionality Criterion from Null Space and Range} \\[5mm]
@@ -404,12 +404,12 @@ mark (0.0, 0.0), in black, small
 mark (3.0, 1.0), in teal, large
 mark (1.2, 2.0), in orange, large
 mark (4.2, 3.0), in green, large
-write "$\\operatorname{range} P$" at (4.8, 1.95) in teal, above
+write "$\\operatorname{range} P$" at (4.45, 2) in teal
 write "$\\operatorname{null} P$" at (2.25, 3.8) in orange, left
-write "$Pv$" at (2.8, 0.72) in teal, below
-write "$v - Pv$" at (0.85, 2.15) in orange, left
-write "$v = (v - Pv) + Pv$" at (4.25, 3.15) in green, above
-write "$P$" at (3.9, 1.85) in purple, right
+write "$Pv$" at (3.05, 0.95) in teal, below
+write "$v - Pv$" at (1.25, 2.35) in orange, left
+write "$v = (v - Pv) + Pv$" at (3.4, 3) in green
+write "$P$" at (2.95, 1.75) in purple, right
 ```
 
 A linear map $\varphi \in \mathcal{L}(V, \mathbb{F})$ taking values in the one-dimensional scalar field $\mathbb{F}$ is called a *linear functional* on $V$. Whenever $\varphi$ is nonzero, its range equals $\mathbb{F}$ (of dimension $1$), so choosing any single vector $u \in V$ outside $\operatorname{null} \varphi$ splits $V$ into $\operatorname{null} \varphi$ plus a one-dimensional complement, even without assuming $V$ is finite-dimensional:
@@ -464,7 +464,7 @@ $$
 >Viewing $u + iv \in V_{\mathbb{C}}$ as a two-channel quadrature pair $(u, v)$, the complexified map $T_{\mathbb{C}}$ simply applies $T$ independently to the real channel $u$ and the imaginary channel $v$. Because the two channels separate uniquely, $T_{\mathbb{C}}(u + iv) = 0_{W_{\mathbb{C}}}$ holds if and only if $Tu = 0_W$ and $Tv = 0_W$ simultaneously—forcing $\operatorname{null} T_{\mathbb{C}} = \{u + iv : u, v \in \operatorname{null} T\}$. Likewise, hitting $w_1 + iw_2 \in W_{\mathbb{C}}$ amounts to hitting $w_1$ and $w_2$ independently in $W$. Consequently, complexifying a real linear map neither creates spurious annihilated modes nor blocks reachable states.
 
 ---
-# Applied Examples
+# Applications of Null Spaces
 
 >[!example]- Example: Static Equilibrium Operator of a Pin-Jointed Planar Truss (Structural Civil Engineering)
 >

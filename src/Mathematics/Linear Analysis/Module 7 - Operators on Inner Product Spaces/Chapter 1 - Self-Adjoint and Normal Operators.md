@@ -98,56 +98,34 @@ $$
 $$
 (see [[Proof of Four Fundamental Subspace Relations for the Adjoint]])
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.0, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (4.5, 4.6) {Adjoint Fundamental Subspace Duality};
-
-  % Domain V (Left Box)
-  \draw[teal, fill=teal!6, rounded corners=4pt] (0, 0) rectangle (3.4, 3.8);
-  \node[teal, font=\bfseries] at (1.7, 3.45) {Domain $V$};
-
-  % Subspaces in V
-  \draw[orange, fill=orange!12, rounded corners=3pt] (0.35, 2.05) rectangle (3.05, 3.05);
-  \node[orange, font=\bfseries] at (1.7, 2.55) {$\operatorname{range} T^* = (\operatorname{null} T)^\perp$};
-
-  \draw[purple, fill=purple!12, rounded corners=3pt] (0.35, 0.35) rectangle (3.05, 1.35);
-  \node[purple, font=\bfseries] at (1.7, 0.85) {$\operatorname{null} T = (\operatorname{range} T^*)^\perp$};
-
-  % Orthogonality symbol in V
-  \node[teal, font=\bfseries] at (1.7, 1.7) {$\perp \quad (\oplus)$};
-
-  % Codomain W (Right Box)
-  \draw[teal, fill=teal!6, rounded corners=4pt] (5.6, 0) rectangle (9.0, 3.8);
-  \node[teal, font=\bfseries] at (7.3, 3.45) {Codomain $W$};
-
-  % Subspaces in W
-  \draw[green!60!black, fill=green!12, rounded corners=3pt] (5.95, 2.05) rectangle (8.65, 3.05);
-  \node[green!60!black, font=\bfseries] at (7.3, 2.55) {$\operatorname{range} T = (\operatorname{null} T^*)^\perp$};
-
-  \draw[red, fill=red!12, rounded corners=3pt] (5.95, 0.35) rectangle (8.65, 1.35);
-  \node[red, font=\bfseries] at (7.3, 0.85) {$\operatorname{null} T^* = (\operatorname{range} T)^\perp$};
-
-  % Orthogonality symbol in W
-  \node[teal, font=\bfseries] at (7.3, 1.7) {$\perp \quad (\oplus)$};
-
-  % Forward map T
-  \draw[->, orange, line width=1.2pt] (3.15, 2.75) -- (5.85, 2.75);
-  \node[orange, font=\bfseries] at (4.5, 3.05) {$T$};
-
-  % Backward map T*
-  \draw[->, green!60!black, line width=1.2pt] (5.85, 2.35) -- (3.15, 2.35);
-  \node[green!60!black, font=\bfseries] at (4.5, 2.05) {$T^*$};
-
-  % Zero mappings
-  \draw[->, purple, dashed] (3.15, 0.85) -- (5.85, 2.15);
-  \node[purple, font=\bfseries] at (4.5, 1.2) {$T(\operatorname{null} T) = \{0_W\}$};
-
-  \draw[->, red, dashed] (5.85, 0.85) -- (3.15, 2.15);
-  \node[red, font=\bfseries] at (4.5, 0.45) {$T^*(\operatorname{null} T^*) = \{0_V\}$};
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Adjoint Fundamental Subspace Duality}$
+show x from -0.2 to 12.2 and y from -0.1 to 5.4
+no axes
+equal scale
+size 12 x 6
+draw a rectangle from (0.0, 0.2) to (4.2, 5.2) in teal, thick
+draw a rectangle from (0.3, 2.8) to (3.9, 4.4) in orange, thick
+draw a rectangle from (0.3, 0.5) to (3.9, 2.0) in purple, thick
+draw a rectangle from (7.8, 0.2) to (12.0, 5.2) in teal, thick
+draw a rectangle from (8.1, 2.8) to (11.7, 4.4) in green, thick
+draw a rectangle from (8.1, 0.5) to (11.7, 2.0) in red, thick
+draw an arrow from (4.3, 4.2) to (7.7, 4.2) in orange, very thick
+draw an arrow from (7.7, 3.5) to (4.3, 3.5) in green, very thick
+draw an arrow from (4.3, 1.65) to (7.7, 2.9) in purple, dashed
+draw an arrow from (7.7, 0.85) to (4.3, 2.9) in red, dashed
+write "$\\text{Domain } V$" at (2.1, 4.85) in teal, center
+write "$\\operatorname{range} T^* = (\\operatorname{null} T)^\\perp$" at (2.1, 3.6) in orange, center
+write "$\\perp \\quad (\\oplus)$" at (2.1, 2.4) in teal, center
+write "$\\operatorname{null} T = (\\operatorname{range} T^*)^\\perp$" at (2.1, 1.25) in purple, center
+write "$\\text{Codomain } W$" at (9.9, 4.85) in teal, center
+write "$\\operatorname{range} T = (\\operatorname{null} T^*)^\\perp$" at (9.9, 3.6) in green, center
+write "$\\perp \\quad (\\oplus)$" at (9.9, 2.25) in teal, center
+write "$\\operatorname{null} T^* = (\\operatorname{range} T)^\\perp$" at (9.8, 1.25) in red, center
+write "$T$" at (6.0, 4.35) in orange, above
+write "$T^*$" at (6.0, 3.35) in green, below
+write "$T(\\operatorname{null} T) = \\{0_W\\}$" at (9.7, 2.5) in purple
+write "$T^*(\\operatorname{null} T^*) = \\{0_V\\}$" at (6.0, 0.95) in red, below
 ```
 
 >[!danger]+ Intuition: Orthogonal Splitting of Domain and Codomain
@@ -410,36 +388,25 @@ $$
 $$
 so $TT^* = T^*T$ and $T$ is normal.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.0, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (4.5, 5.2) {Operator-Class Inclusion Hierarchy in $\mathcal{L}(V)$ ($\mathbb{F} = \mathbb{C}$)};
-
-  % Outer set L(V)
-  \draw[brown, fill=brown!6, rounded corners=8pt] (0, 0) rectangle (9.0, 4.6);
-  \node[brown, font=\bfseries] at (4.5, 4.25) {All Linear Operators $\mathcal{L}(V)$};
-
-  % Normal Operators
-  \draw[teal, fill=teal!8, rounded corners=6pt] (0.55, 0.4) rectangle (8.45, 3.85);
-  \node[teal, font=\bfseries] at (4.5, 3.45) {Normal Operators ($T T^* = T^* T$)};
-
-  % Self-Adjoint Operators
-  \draw[orange, fill=orange!12, rounded corners=5pt] (1.0, 0.8) rectangle (4.2, 2.9);
-  \node[orange, font=\bfseries] at (2.6, 2.35) {Self-Adjoint};
-  \node[orange] at (2.6, 1.85) {$T^* = T$};
-  \node[orange, font=\small] at (2.6, 1.25) {Real eigenvalues};
-
-  % Skew-Adjoint Operators
-  \draw[purple, fill=purple!12, rounded corners=5pt] (4.8, 0.8) rectangle (8.0, 2.9);
-  \node[purple, font=\bfseries] at (6.4, 2.35) {Skew-Adjoint};
-  \node[purple] at (6.4, 1.85) {$T^* = -T$};
-  \node[purple, font=\small] at (6.4, 1.25) {Imaginary eigenvalues};
-
-  % Zero Operator note at intersection
-  \node[red, font=\bfseries] at (4.5, 0.58) {Intersection: $\{0\}$};
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Operator-Class Inclusion Hierarchy in } \mathcal{L}(V) \; (\mathbb{F} = \mathbb{C})$
+show x from -0.2 to 9.2 and y from -0.2 to 4.9
+no axes
+equal scale
+size 12 x 7
+draw a rectangle from (0.0, 0.0) to (9.0, 4.7) in brown, thick
+draw a rectangle from (0.5, 0.35) to (8.5, 3.9) in teal, thick
+draw a rectangle from (0.95, 0.9) to (4.2, 3.0) in orange, thick
+draw a rectangle from (4.8, 0.9) to (8.05, 3.0) in purple, thick
+write "$\\text{All Linear Operators } \\mathcal{L}(V)$" at (4.5, 4.3) in brown, center
+write "$\\text{Normal Operators } (TT^* = T^*T)$" at (4.5, 3.5) in teal, center
+write "$\\text{Self-Adjoint}$" at (2.575, 2.5) in orange, center
+write "$T^* = T$" at (2.575, 1.95) in orange, center
+write "$\\text{Real eigenvalues}$" at (2.575, 1.35) in orange, center
+write "$\\text{Skew-Adjoint}$" at (6.425, 2.5) in purple, center
+write "$T^* = -T$" at (6.425, 1.95) in purple, center
+write "$\\text{Imaginary eigenvalues}$" at (6.425, 1.35) in purple, center
+write "$\\text{Intersection: } \\{0\\}$" at (4.5, 0.62) in red, center
 ```
 
 >[!warning]+ Warning: The Set of Normal Operators Is Not a Subspace (Axler Ex. 7A.18)
@@ -588,7 +555,7 @@ $$
 (see [[Proof of Characterization of Orthogonal Projections via Self-Adjoint and Normal Idempotents]])
 
 ---
-# Cross-Disciplinary Worked Applications
+# Applications of Self-Adjoint Operators
 
 >[!example]- Example: Adjoint of the First-Order Periodic Finite-Difference Operator on $\mathbb{R}^4$ (Structural Engineering / PDE Discretization)
 >In finite-difference discretizations of one-dimensional periodic structural rings or advection-diffusion equations, nodal displacements are represented on $\mathbb{R}^4$ with the standard Euclidean inner product. Define the forward finite-difference operator $D_+ \in \mathcal{L}(\mathbb{R}^4)$ (with unit grid spacing) by
@@ -669,9 +636,3 @@ $$
 >$$
 >By *Theorem: Norm-Equality Characterization of Normal Operators*, $T_2$ is not normal.
 
----
-# Synthesis and Key Takeaways
-- **Basis-Free Adjoint Duality:** Every $T \in \mathcal{L}(V, W)$ between finite-dimensional inner product spaces has a unique linear adjoint $T^* \in \mathcal{L}(W, V)$ satisfying $\langle Tv, w \rangle = \langle v, T^*w \rangle$, which reduces to the conjugate transpose $\mathcal{M}(T)^*$ in orthonormal bases and pairs orthogonal complements via $\operatorname{null} T^* = (\operatorname{range} T)^\perp$ and $\operatorname{range} T^* = (\operatorname{null} T)^\perp$.
-- **Self-Adjoint Operators Mirror Real Numbers:** Self-adjoint operators ($T = T^*$) possess exclusively real eigenvalues, satisfy $\langle Tv, v \rangle = 0 \iff T = 0$ over both $\mathbb{R}$ and $\mathbb{C}$, and over $\mathbb{C}$ are completely characterized by having real quadratic forms $\langle Tv, v \rangle \in \mathbb{R}$.
-- **Normal Operators Govern Orthogonal Eigenspaces:** Normal operators ($TT^* = T^*T$) preserve action norms under adjoints ($\|Tv\| = \|T^*v\|$), share null spaces, ranges, and eigenvectors (with conjugate eigenvalues) with $T^*$, have orthogonal eigenvectors for distinct eigenvalues, and decompose into commuting self-adjoint real and imaginary parts over $\mathbb{C}$.
-- **Projection Bridge:** Among idempotent operators ($P^2 = P$), self-adjointness and normality are both equivalent to being an orthogonal projection $P_U$.

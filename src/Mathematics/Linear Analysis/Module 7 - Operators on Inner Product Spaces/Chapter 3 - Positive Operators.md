@@ -208,47 +208,27 @@ $$
 >[!danger]+ Intuition: Pointed Convex Cone and Monotone Quadratic Forms
 >In the space of self-adjoint operators, $\mathcal{S}_+(V)$ behaves like the nonnegative orthant $[0, \infty)^n$: it is closed under positive scaling and addition, and it contains no entire line because $T \in \mathcal{S}_+(V)$ and $-T \in \mathcal{S}_+(V)$ force $T = 0$ (antisymmetry of the Loewner order). Congruence $T \mapsto A^* T A$ preserves positivity because $\langle A^* T A w, w \rangle = \langle T(Aw), Aw \rangle \ge 0$, pulling back the quadratic form of $T$ along $A$. Finally, $S \preceq T$ means $\langle Sv, v \rangle \le \langle Tv, v \rangle$ for all $v \in V$, which compares the Rayleigh quotients of $S$ and $T$ ([[Chapter 2 - The Spectral Theorem]]) across every direction.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.05, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (3.2, 4.9) {Cone of Positive Operators and Loewner Order ($\mathcal{S}_+(V)$)};
-
-  % Main positive cone S_+(V) centered at origin (0.8, 0.8)
-  \fill[teal!12] (0.8, 0.8) -- (5.8, 3.6) -- (4.8, 0.4) -- cycle;
-  \draw[teal, line width=1.4pt] (0.8, 0.8) -- (5.8, 3.6);
-  \draw[teal, line width=1.4pt] (0.8, 0.8) -- (4.8, 0.4);
-  \node[teal, font=\bfseries] at (5.3, 1.9) {$\mathcal{S}_+(V)$};
-
-  % Origin 0
-  \fill[black] (0.8, 0.8) circle (2.5pt);
-  \node[font=\bfseries, below left] at (0.8, 0.8) {$0$};
-
-  % Interior operator S (invertible positive)
-  \fill[orange] (2.6, 1.45) circle (2.8pt);
-  \node[orange, font=\bfseries, below right] at (2.6, 1.45) {$S \succ 0$};
-
-  % Shifted cone S + S_+(V) = {T : S <= T}
-  \fill[orange!15] (2.6, 1.45) -- (5.9, 3.3) -- (5.2, 1.2) -- cycle;
-  \draw[orange, dashed, line width=1.2pt] (2.6, 1.45) -- (5.9, 3.3);
-  \draw[orange, dashed, line width=1.2pt] (2.6, 1.45) -- (5.2, 1.2);
-
-  % Operator T inside shifted cone S + S_+(V)
-  \fill[purple] (4.3, 2.05) circle (2.8pt);
-  \node[purple, font=\bfseries, above] at (4.3, 2.15) {$T$};
-
-  % Difference vector T - S in S_+(V)
-  \draw[purple, ->, line width=1.3pt] (2.6, 1.45) -- (4.24, 2.03);
-  \node[purple, font=\bfseries, below] at (3.65, 1.65) {$T - S \succeq 0$};
-
-  % Boundary operator (singular positive)
-  \fill[brown] (3.3, 2.2) circle (2.5pt);
-  \node[brown, font=\bfseries, above left] at (3.3, 2.2) {$\partial\mathcal{S}_+(V)$ (singular)};
-
-  % Annotation for Loewner order
-  \node[font=\bfseries, draw=teal!60, fill=white, rounded corners, inner sep=4pt] at (2.8, 4.15) {$S \preceq T \iff T - S \in \mathcal{S}_+(V)$};
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Cone of Positive Operators and Loewner Order } (\mathcal{S}_+(V))$
+show x from -0.2 to 7.2 and y from 0.0 to 4.8
+no axes
+equal scale
+size 12 x 8
+draw a segment from (0.8, 0.8) to (6.2, 3.8) in teal, very thick
+draw a segment from (0.8, 0.8) to (5.4, 0.3) in teal, very thick
+draw a segment from (2.6, 1.45) to (6.1, 3.4) in orange, dashed
+draw a segment from (2.6, 1.45) to (5.6, 1.12) in orange, dashed
+draw an arrow from (2.6, 1.45) to (4.35, 2.03) in purple, very thick
+mark (0.8, 0.8), in black, large
+mark (2.6, 1.45), in orange, large
+mark (4.4, 2.05), in purple, large
+write "$0$" at (0.65, 0.65) in black, left
+write "$\\mathcal{S}_+(V)$" at (5.8, 2.1) in teal, right
+write "$S \\succ 0$" at (2.55, 1.25) in orange, below
+write "$S + \\mathcal{S}_+(V)$" at (5.6, 0.9) in orange, right
+write "$T$" at (4.6, 1.95) in purple
+write "$T - S \\succeq 0$" at (4.25, 1.8) in purple, below
+write "$S \\preceq T \\iff T - S \\in \\mathcal{S}_+(V)$" at (3.5, 4.2) in teal
 ```
 
 ### Commutativity of Positive Products and Powers
@@ -281,42 +261,42 @@ $$
 >[!danger]+ Intuition: Jordan Splitting Across Spectral Half-Lines
 >Grouping the nonnegative eigenvalues of $T$ into $A := \sum_{\lambda > 0} \lambda P_{E(\lambda, T)}$ and the magnitudes of the negative eigenvalues into $B := \sum_{\lambda < 0} |\lambda| P_{E(\lambda, T)}$ isolates the upward-curving and downward-curving subspaces of $T$ onto mutually orthogonal ranges. Because $\operatorname{range} A \perp \operatorname{range} B$, their compositions $AB$ and $BA$ vanish identically, while their sum $A + B = \sum_{\lambda \neq 0} |\lambda| P_{E(\lambda, T)}$ equals the operator modulus $\sqrt{T^*T} = \sqrt{T^2}$.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.05, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (3.2, 4.7) {Jordan Positive-Part Splitting of a Self-Adjoint Operator ($T = A - B$)};
-
-  % Orthogonal subspaces V_+ and V_-
-  \draw[teal, dashed, line width=1.1pt] (-0.3, 0.8) -- (6.5, 0.8);
-  \node[teal, font=\bfseries, right] at (6.5, 0.8) {$V_+ = \bigoplus_{\lambda > 0} E(\lambda, T)$};
-
-  \draw[orange, dashed, line width=1.1pt] (1.0, -0.3) -- (1.0, 4.2);
-  \node[orange, font=\bfseries, above] at (1.0, 4.2) {$V_- = \bigoplus_{\lambda < 0} E(\lambda, T)$};
-
-  % Right angle marker
-  \draw[gray] (1.28, 0.8) -- (1.28, 1.08) -- (1.0, 1.08);
-
-  % Original vector v = v_+ + v_-
-  \draw[green!70!black, ->, line width=1.5pt] (1.0, 0.8) -- (3.0, 2.3) node[above right, font=\bfseries] {$v$};
-  \draw[gray, dotted] (3.0, 0.8) -- (3.0, 2.3) -- (1.0, 2.3);
-
-  % Positive part Av (along V_+)
-  \draw[teal, ->, line width=1.6pt] (1.0, 0.8) -- (4.8, 0.8) node[below, font=\bfseries] {$Av$};
-
-  % Negative part Bv (along V_-) and -Bv
-  \draw[orange, ->, line width=1.4pt] (1.0, 0.8) -- (1.0, 3.3) node[left, font=\bfseries] {$Bv$};
-  \draw[red, ->, line width=1.4pt] (1.0, 0.8) -- (1.0, -0.9) node[left, font=\bfseries] {$-Bv$};
-
-  % Resulting Tv = Av - Bv
-  \draw[purple, ->, line width=1.8pt] (1.0, 0.8) -- (4.8, -0.9) node[right, font=\bfseries] {$Tv = Av - Bv$};
-  \draw[purple!70, dotted] (4.8, 0.8) -- (4.8, -0.9) -- (1.0, -0.9);
-
-  % Modulus |T|v = Av + Bv
-  \draw[brown, ->, line width=1.5pt] (1.0, 0.8) -- (4.8, 3.3) node[above right, font=\bfseries] {$\sqrt{T^*T}v = Av + Bv$};
-  \draw[brown!70, dotted] (4.8, 0.8) -- (4.8, 3.3) -- (1.0, 3.3);
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Jordan Positive-Part Splitting of a Self-Adjoint Operator } (T = A - B)$
+show x from -1.8 to 6.8 and y from -2.4 to 4.2
+no axes
+equal scale
+size 12 x 8
+draw a line from (-1.2, 0.0) to (5.2, 0.0) in teal, dashed
+draw a line from (0.0, -2.1) to (0.0, 3.6) in orange, dashed
+draw a segment from (0.28, 0.0) to (0.28, 0.28) in gray, thin
+draw a segment from (0.28, 0.28) to (0.0, 0.28) in gray, thin
+draw a segment from (2.0, 0.0) to (2.0, 1.5) in gray, dashed
+draw a segment from (0.0, 1.5) to (2.0, 1.5) in gray, dashed
+draw a segment from (3.8, 0.0) to (3.8, -1.7) in purple, dashed
+draw a segment from (0.0, -1.7) to (3.8, -1.7) in purple, dashed
+draw a segment from (3.8, 0.0) to (3.8, 2.5) in brown, dashed
+draw a segment from (0.0, 2.5) to (3.8, 2.5) in brown, dashed
+draw an arrow from (0.0, 0.0) to (2.0, 1.5) in green, very thick
+draw an arrow from (0.0, 0.0) to (3.8, 0.0) in teal, very thick
+draw an arrow from (0.0, 0.0) to (0.0, 2.5) in orange, very thick
+draw an arrow from (0.0, 0.0) to (0.0, -1.7) in red, very thick
+draw an arrow from (0.0, 0.0) to (3.8, -1.7) in purple, very thick
+draw an arrow from (0.0, 0.0) to (3.8, 2.5) in brown, very thick
+mark (2.0, 1.5), in green, large
+mark (3.8, 0.0), in teal, large
+mark (0.0, 2.5), in orange, large
+mark (0.0, -1.7), in red, large
+mark (3.8, -1.7), in purple, large
+mark (3.8, 2.5), in brown, large
+write "$V_+ = \\bigoplus_{\\lambda > 0} E(\\lambda, T)$" at (3.7, 0.5) in teal, right, small
+write "$V_- = \\bigoplus_{\\lambda < 0} E(\\lambda, T)$" at (0.1, 3.55) in orange
+write "$v$" at (2.05, 1.55) in green, above
+write "$Av$" at (2.8, -0.15) in teal, below
+write "$Bv$" at (-0.15, 2.35) in orange, left
+write "$-Bv$" at (-0.15, -1.55) in red, left
+write "$Tv = Av - Bv$" at (3.95, -1.7) in purple, right
+write "$\\sqrt{T^*T}v = Av + Bv$" at (2.15, 2.75) in brown, right
 ```
 
 ---
@@ -370,7 +350,7 @@ $$
 >Under the spectral formula $T^\dagger = \sum_{\lambda \neq 0} \lambda^{-1} P_{E(\lambda, T)}$ ([[Chapter 2 - The Spectral Theorem]]), $T^\dagger$ shares the exact same orthogonal eigenspace projections as $T$ when $T$ is self-adjoint, replacing each nonzero eigenvalue $\lambda$ with $\lambda^{-1}$ and keeping $0$ fixed. Because $\lambda > 0 \iff \lambda^{-1} > 0$, all eigenvalues of $T^\dagger$ are nonnegative if and only if all eigenvalues of $T$ are nonnegative.
 
 ---
-# Scientific, Engineering, and Quantitative Applications
+# Applications of Positive Operators
 
 >[!question]+ Application: Positive Operators Across Physics, Statistics, Control, and Finance
 >Positive operators form the structural core of quadratic energy functionals in continuum mechanics, quantum density matrices and fidelity metrics in quantum information science, covariance kernels and Mahalanobis metrics in geostatistics, Lyapunov stability certificates in control theory, and positive-semidefinite covariance repair in quantitative finance.

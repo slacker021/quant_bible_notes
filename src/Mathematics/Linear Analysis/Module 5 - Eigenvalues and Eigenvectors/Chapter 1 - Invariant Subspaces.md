@@ -97,9 +97,9 @@ mark (2.6, 1.3), in green, large
 mark (-1.2, 2.0), in orange, large
 mark (-2.0, -1.2), in red, large
 write "$v$" at (1.35, 0.45) in teal, below
-write "$Tv = \\lambda v \\in \\operatorname{span}(v)$" at (2.45, 1.55) in green, above
-write "$w$" at (-1.3, 2.15) in orange, left
-write "$Rw = (-w_2, w_1) \\notin \\operatorname{span}(w)$" at (-1.85, -1.45) in red, below
+write "$Tv = \\lambda v \\in \\operatorname{span}(v)$" at (1.45, 1.45) in green
+write "$w$" at (-1, 2.3) in orange, left
+write "$Rw = (-w_2, w_1) \\notin \\operatorname{span}(w)$" at (-2.65, -1.45) in red, below
 ```
 
 ### Equivalent Conditions and Spectral Upper Bounds in Finite Dimensions

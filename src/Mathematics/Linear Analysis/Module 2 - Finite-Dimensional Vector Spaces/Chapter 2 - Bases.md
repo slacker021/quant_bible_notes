@@ -349,9 +349,7 @@ $$
 >Combining *Proposition: Concatenation of Bases for Direct Sums* with *Proposition: Basis Preservation under Complexification* turns structural decompositions into immediate coordinate bases. When a multi-body mechanical system or multi-channel signal space splits into decoupled direct-sum modes $V = V_1 \oplus \cdots \oplus V_m$, concatenating modal bases of each $V_k$ yields a global basis of $V$ automatically; when a real spatial configuration space $V$ is lifted to harmonic phasors in $V_{\mathbb{C}}$, the embedded real basis $v_1 + i0_V, \dots, v_n + i0_V$ spans every complexified state uniquely without requiring new spatial modes.
 
 ---
-# Applications of  Vector Spaces
-
-The concepts of basis reduction, basis extension, unique coordinate representation, complementary subspaces, partial-sum transformations, direct-sum basis concatenation, and complexification govern concrete modeling problems across materials engineering, electrical engineering, aerospace telemetry, classical mechanics, and electromagnetism.
+# Applications of Vector Spaces
 
 >[!example]- Example: Crystallographic Lattice Directions in Hexagonal Coordinates (Materials Engineering)
 >

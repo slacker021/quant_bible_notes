@@ -534,7 +534,7 @@ $$
 (see [[Proof of Basis-Invariance Characterization of Scalar Operators]])
 
 ---
-# Applied Examples
+# Applications of Invertibility and Isomorphisms
 
 >[!example]- Example: Change-of-Basis Transformation of a Planar Strain-Rate Operator (Solid Mechanics)
 >

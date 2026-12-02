@@ -194,14 +194,14 @@ mark (3.0, 3.7), in teal, large
 mark (9.0, 3.7), in orange, large
 mark (6.0, 1.6), in green, large
 write "$p_{T|_U} \\, p_{T/U}$" at (6.0, 6.2) in purple, above
-write "$p_{T|_U}$" at (2.4, 3.7) in teal, left
-write "$p_{T/U}$" at (9.6, 3.7) in orange, right
-write "$p_T$" at (6.0, 1.15) in green, below
-write "$\\text{divides}$" at (4.1, 4.95) in teal, left
-write "$\\text{divides}$" at (7.9, 4.95) in orange, right
-write "$\\text{divides}$" at (4.1, 2.35) in green, left
-write "$\\text{divides}$" at (7.9, 2.35) in green, right
-write "$p_T \\mid p_{T|_U} p_{T/U} \\implies \\sigma(T) = \\sigma(T|_U) \\cup \\sigma(T/U)$" at (6.0, 0.45) in black, below
+write "$p_{T|_U}$" at (2.8, 3.7) in teal, left
+write "$p_{T/U}$" at (9.15, 3.7) in orange, right
+write "$p_T$" at (6.0, 1.65) in green, below
+write "$\\text{divides}$" at (4.45, 5.1) in teal, left
+write "$\\text{divides}$" at (7.3, 5.2) in orange, right
+write "$\\text{divides}$" at (4.45, 2.35) in green, left
+write "$\\text{divides}$" at (7.5, 2.35) in green, right
+write "$p_T \\mid p_{T|_U} p_{T/U} \\implies \\sigma(T) = \\sigma(T|_U) \\cup \\sigma(T/U)$" at (5.95, 0.95), below
 ```
 
 Just as similarity, duality, and complexification preserve spectral structure in [[Chapter 1 - Invariant Subspaces]], each of these transformations leaves the minimal polynomial completely invariant:
@@ -328,7 +328,7 @@ $$
 (see [[Proof of Existence of Low-Dimensional Invariant Subspaces]])
 
 ---
-# Worked Examples Across Physics, Engineering, Chemistry, Computing, and Economics
+# Applications of the Minimal Polynomial
 
 >[!example]- Example: Spatial Rigid-Body Rotation Axis and Minimal Polynomial (Physics — Kinematics)
 >In rigid-body kinematics, a $90^\circ$ counterclockwise rotation around the unit axis $\hat{u} = \frac{1}{3}(1, 2, 2)$ acts on spatial displacement vectors $x = (x_1, x_2, x_3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ via the operator $R \in \mathcal{L}(\mathbb{R}^{3, 1})$ defined by $Rx := Ax$, where:

@@ -442,36 +442,34 @@ $$
 >[!danger]+ Intuition: Principal Axes as SVD Output Directions
 >Every vector $v \in B$ has coordinates $\langle v, e_j \rangle$ satisfying $\sum_{j=1}^n |\langle v, e_j \rangle|^2 < 1$. Applying $T$ scales the $j$-th coordinate by $s_j$ along $f_j$, so $\langle Tv, f_j \rangle = s_j \langle v, e_j \rangle$, which turns the unit-ball condition into $\sum_{j=1}^n |\langle Tv, f_j \rangle|^2 / s_j^2 < 1$. Any general ellipsoid $\mathcal{E}$ is itself the image $S(B)$ of $B$ under a positive invertible operator $S$, so $T(\mathcal{E}) = (TS)(B)$ is again an ellipsoid by (a) applied to $TS$.
 
-```tikz
-\begin{tikzpicture}[scale=1.05]
-  % Centered title
-  \node[font=\bfseries] at (4.4, 2.75) {Image of the Open Unit Ball Under an Invertible Operator};
-
-  % Left panel: Domain B in R^2
-  \draw[->, gray] (-1.8, 0) -- (1.8, 0);
-  \draw[->, gray] (0, -1.8) -- (0, 1.8);
-  \fill[teal!10] (0,0) circle (1.2);
-  \draw[dashed, teal!80, thick] (0,0) circle (1.2);
-  \draw[->, teal, very thick] (0,0) -- (0.8485, 0.8485) node[above right, font=\bfseries] {$e_1$};
-  \draw[->, orange, very thick] (0,0) -- (-0.8485, 0.8485) node[above left, font=\bfseries] {$e_2$};
-  \node[teal!80!black, font=\bfseries] at (-0.95, -1.45) {$B \subset V$};
-
-  % Mapping arrow T
-  \draw[->, purple, very thick, bend left=22] (1.6, 0.9) to node[above, font=\bfseries] {$T$} (4.2, 0.9);
-
-  % Right panel: Codomain E(s1 f1, s2 f2)
-  \begin{scope}[shift={(6.8, 0)}]
-    \draw[->, gray] (-2.4, 0) -- (2.4, 0);
-    \draw[->, gray] (0, -2.0) -- (0, 2.0);
-    \begin{scope}[rotate=25]
-      \fill[purple!10] (0,0) ellipse (2.1 and 0.95);
-      \draw[dashed, purple!80, thick] (0,0) ellipse (2.1 and 0.95);
-      \draw[->, teal, very thick] (0,0) -- (2.1, 0) node[right, font=\bfseries] {$s_1 f_1$};
-      \draw[->, orange, very thick] (0,0) -- (0, 0.95) node[above, font=\bfseries] {$s_2 f_2$};
-    \end{scope}
-    \node[purple!80!black, font=\bfseries] at (0, -1.65) {$T(B) = \mathcal{E}(s_1 f_1, s_2 f_2)$};
-  \end{scope}
-\end{tikzpicture}
+```easy-tikz
+title $\text{Image of the Open Unit Ball Under an Invertible Operator}$
+show x from 0.0 to 12.2 and y from 0.0 to 5.0
+no axes
+equal scale
+size 12 x 6
+draw an arrow from (0.4, 2.6) to (4.0, 2.6) in gray, thin
+draw an arrow from (2.2, 0.8) to (2.2, 4.4) in gray, thin
+plot unitball(t) = (2.2 + 1.2*cos(t), 2.6 + 1.2*sin(t)), from t = 0 to 6.283185, in teal, thick, dashed
+draw an arrow from (2.2, 2.6) to (3.0485, 3.4485) in teal, very thick
+draw an arrow from (2.2, 2.6) to (1.3515, 3.4485) in orange, very thick
+mark (3.0485, 3.4485), in teal, large
+mark (1.3515, 3.4485), in orange, large
+write "$e_1$" at (3.1, 3.5) in teal, right
+write "$e_2$" at (1.3, 3.5) in orange, left
+write "$B \\subset V$" at (2.2, 0.55) in teal, below
+draw an arrow from (4.1, 3.3) to (6.2, 3.3) in purple, very thick
+write "$T$" at (5.15, 3.45) in purple, above
+draw an arrow from (6.4, 2.6) to (11.6, 2.6) in gray, thin
+draw an arrow from (9.0, 0.6) to (9.0, 4.6) in gray, thin
+plot ellipsoid(t) = (9.0 + 1.903246*cos(t) - 0.401487*sin(t), 2.6 + 0.887498*cos(t) + 0.860992*sin(t)), from t = 0 to 6.283185, in purple, thick, dashed
+draw an arrow from (9.0, 2.6) to (10.9032, 3.4875) in teal, very thick
+draw an arrow from (9.0, 2.6) to (8.5985, 3.4610) in orange, very thick
+mark (10.9032, 3.4875), in teal, large
+mark (8.5985, 3.4610), in orange, large
+write "$s_1 f_1$" at (10.98, 3.52) in teal, right
+write "$s_2 f_2$" at (8.52, 3.55) in orange, above
+write "$T(B) = \\mathcal{E}(s_1 f_1, s_2 f_2)$" at (9.0, 0.55) in purple, below
 ```
 
 ### Parallelepipeds and SVD-Aligned Boxes
@@ -511,42 +509,42 @@ $$
 >[!danger]+ Intuition: Preserving Orthogonality Along Singular Bases
 >Linearity of $T$ distributes across the affine sum $u + \sum_{j=1}^n a_j v_j$, immediately establishing (a). When the edges are chosen as $r_j e_j$ along the right singular basis of $T$, $T(r_j e_j) = r_j s_j f_j$ preserves mutual orthogonality because $f_1, \dots, f_n$ is orthonormal, turning an orthogonal box in the domain into an orthogonal box in the codomain with edge lengths scaled by $s_1, \dots, s_n$.
 
-```tikz
-\begin{tikzpicture}[scale=1.0]
-  % Centered title
-  \node[font=\bfseries] at (4.5, 3.1) {SVD-Aligned Orthogonal Box Mapping};
-
-  % Left panel: u + Pi(r1 e1, r2 e2)
-  \draw[->, gray] (-0.5, 0) -- (3.0, 0);
-  \draw[->, gray] (0, -0.5) -- (0, 2.6);
-  \coordinate (U) at (0.8, 0.7);
-  \coordinate (E1) at (1.1, 0.55);
-  \coordinate (E2) at (-0.4, 0.8);
-  \fill[teal!12] (U) -- ($(U)+(E1)$) -- ($(U)+(E1)+(E2)$) -- ($(U)+(E2)$) -- cycle;
-  \draw[dashed, teal!70] ($(U)+(E1)$) -- ($(U)+(E1)+(E2)$) -- ($(U)+(E2)$);
-  \draw[->, brown, very thick] (0,0) -- (U) node[midway, below right, font=\bfseries] {$u$};
-  \draw[->, teal, very thick] (U) -- ($(U)+(E1)$) node[below right, font=\bfseries] {$r_1 e_1$};
-  \draw[->, orange, very thick] (U) -- ($(U)+(E2)$) node[above left, font=\bfseries] {$r_2 e_2$};
-  \node[teal!80!black, font=\bfseries] at (1.4, -0.35) {$u + \Pi(r_1 e_1, r_2 e_2)$};
-
-  % Mapping arrow T
-  \draw[->, purple, very thick, bend left=20] (2.7, 1.8) to node[above, font=\bfseries] {$T$} (5.1, 1.8);
-
-  % Right panel: Tu + Pi(r1 s1 f1, r2 s2 f2)
-  \begin{scope}[shift={(5.4, 0)}]
-    \draw[->, gray] (-0.5, 0) -- (4.0, 0);
-    \draw[->, gray] (0, -0.5) -- (0, 2.6);
-    \coordinate (TU) at (0.9, 0.5);
-    \coordinate (F1) at (2.0, 0.6);
-    \coordinate (F2) at (-0.36, 1.2);
-    \fill[purple!12] (TU) -- ($(TU)+(F1)$) -- ($(TU)+(F1)+(F2)$) -- ($(TU)+(F2)$) -- cycle;
-    \draw[dashed, purple!70] ($(TU)+(F1)$) -- ($(TU)+(F1)+(F2)$) -- ($(TU)+(F2)$);
-    \draw[->, brown, very thick] (0,0) -- (TU) node[midway, below, font=\bfseries] {$Tu$};
-    \draw[->, teal, very thick] (TU) -- ($(TU)+(F1)$) node[below right, font=\bfseries] {$r_1 s_1 f_1$};
-    \draw[->, orange, very thick] (TU) -- ($(TU)+(F2)$) node[above left, font=\bfseries] {$r_2 s_2 f_2$};
-    \node[purple!80!black, font=\bfseries] at (1.9, -0.35) {$Tu + \Pi(r_1 s_1 f_1, r_2 s_2 f_2)$};
-  \end{scope}
-\end{tikzpicture}
+```easy-tikz
+title $\text{SVD-Aligned Orthogonal Box Mapping}$
+show x from 0.0 to 11.0 and y from 0.0 to 4.2
+no axes
+equal scale
+size 12 x 5
+draw an arrow from (0.3, 1.0) to (3.8, 1.0) in gray, thin
+draw an arrow from (0.8, 0.5) to (0.8, 3.8) in gray, thin
+draw an arrow from (0.8, 1.0) to (1.6, 1.7) in brown, very thick
+draw an arrow from (1.6, 1.7) to (2.7, 2.25) in teal, very thick
+draw an arrow from (1.6, 1.7) to (1.2, 2.5) in orange, very thick
+draw a segment from (2.7, 2.25) to (2.3, 3.05) in teal, dashed
+draw a segment from (1.2, 2.5) to (2.3, 3.05) in orange, dashed
+mark (1.6, 1.7), in brown, large
+mark (2.7, 2.25), in teal, large
+mark (1.2, 2.5), in orange, large
+write "$u$" at (1.25, 1.3) in brown, below
+write "$r_1 e_1$" at (2.75, 2.15) in teal, right
+write "$r_2 e_2$" at (1.15, 2.55) in orange, left
+write "$u + \\Pi(r_1 e_1, r_2 e_2)$" at (2.1, 0.45) in teal, below
+draw an arrow from (3.5, 2.8) to (5.6, 2.8) in purple, very thick
+write "$T$" at (4.55, 2.95) in purple, above
+draw an arrow from (5.7, 1.0) to (10.5, 1.0) in gray, thin
+draw an arrow from (6.2, 0.5) to (6.2, 3.8) in gray, thin
+draw an arrow from (6.2, 1.0) to (7.1, 1.5) in brown, very thick
+draw an arrow from (7.1, 1.5) to (9.1, 2.1) in teal, very thick
+draw an arrow from (7.1, 1.5) to (6.74, 2.7) in orange, very thick
+draw a segment from (9.1, 2.1) to (8.74, 3.3) in teal, dashed
+draw a segment from (6.74, 2.7) to (8.74, 3.3) in orange, dashed
+mark (7.1, 1.5), in brown, large
+mark (9.1, 2.1), in teal, large
+mark (6.74, 2.7), in orange, large
+write "$Tu$" at (6.7, 1.2) in brown, below
+write "$r_1 s_1 f_1$" at (9.15, 2.0) in teal, right
+write "$r_2 s_2 f_2$" at (6.68, 2.75) in orange, left
+write "$Tu + \\Pi(r_1 s_1 f_1, r_2 s_2 f_2)$" at (8.2, 0.45) in purple, below
 ```
 
 >[!example]- Example: Astrophysics — Phase-Space Ellipsoid and SVD-Aligned Box Mapping under a State-Transition Operator
@@ -625,69 +623,43 @@ $$
 >[!danger]+ Intuition: Diagonal Reduction on an Orthonormal Eigenbasis
 >Because $T$ is normal on a complex inner product space, $T$ is represented by a diagonal matrix $\operatorname{diag}(\lambda_1, \dots, \lambda_n)$ with respect to an orthonormal eigenbasis, and $T^*$ is represented by $\operatorname{diag}(\overline{\lambda_1}, \dots, \overline{\lambda_n})$. Every algebraic relation between $T$ and $T^*$—such as $T^* = T$, $T^* = -T$, $T^2 = T$, or $T^*T = I$—reduces entrywise to the corresponding scalar equation $\overline{\lambda_j} = \lambda_j$, $\overline{\lambda_j} = -\lambda_j$, $\lambda_j^2 = \lambda_j$, or $|\lambda_j|^2 = 1$. For (g), $\|T\|_{\mathrm{op}}$ equals the largest singular value of $T$, which for a complex normal operator is $\max_j |\lambda_j|$.
 
-```tikz
-\begin{tikzpicture}[scale=0.85]
-  % Centered title
-  \node[font=\bfseries] at (6.0, 4.35) {Spectral Classification Regions in $\mathbb{C}$ for Normal Operators};
-
-  % Panel 1: Invertible C\{0}
-  \begin{scope}[shift={(0, 2.2)}]
-    \fill[teal!12] (-1.2, -1.2) rectangle (1.2, 1.2);
-    \draw[->, gray] (-1.2, 0) -- (1.2, 0);
-    \draw[->, gray] (0, -1.2) -- (0, 1.2);
-    \draw[teal, fill=white, thick] (0,0) circle (0.1);
-    \node[teal!80!black, font=\bfseries] at (0, -1.55) {\small Invertible: $\mathbb{C}\setminus\{0\}$};
-  \end{scope}
-
-  % Panel 2: Self-adjoint R
-  \begin{scope}[shift={(3.8, 2.2)}]
-    \draw[->, gray] (-1.2, 0) -- (1.2, 0);
-    \draw[->, gray] (0, -1.2) -- (0, 1.2);
-    \draw[orange, ultra thick] (-1.15, 0) -- (1.15, 0);
-    \node[orange!80!black, font=\bfseries] at (0, -1.55) {\small Self-adjoint: $\mathbb{R}$};
-  \end{scope}
-
-  % Panel 3: Skew Re(lambda)=0
-  \begin{scope}[shift={(7.6, 2.2)}]
-    \draw[->, gray] (-1.2, 0) -- (1.2, 0);
-    \draw[->, gray] (0, -1.2) -- (0, 1.2);
-    \draw[purple, ultra thick] (0, -1.15) -- (0, 1.15);
-    \node[purple!80!black, font=\bfseries] at (0, -1.55) {\small Skew: $\operatorname{Re}\lambda = 0$};
-  \end{scope}
-
-  % Panel 4: Orthogonal projection {0, 1}
-  \begin{scope}[shift={(11.4, 2.2)}]
-    \draw[->, gray] (-1.2, 0) -- (1.2, 0);
-    \draw[->, gray] (0, -1.2) -- (0, 1.2);
-    \fill[red] (0, 0) circle (0.09) node[above left, font=\bfseries] {\tiny $0$};
-    \fill[red] (0.85, 0) circle (0.09) node[above, font=\bfseries] {\tiny $1$};
-    \node[red!80!black, font=\bfseries] at (0, -1.55) {\small Projection: $\{0, 1\}$};
-  \end{scope}
-
-  % Panel 5: Positive [0, inf)
-  \begin{scope}[shift={(1.9, -1.3)}]
-    \draw[->, gray] (-1.2, 0) -- (1.2, 0);
-    \draw[->, gray] (0, -1.2) -- (0, 1.2);
-    \draw[green!70!black, ultra thick] (0, 0) -- (1.15, 0);
-    \fill[green!70!black] (0, 0) circle (0.08);
-    \node[green!60!black, font=\bfseries] at (0, -1.55) {\small Positive: $[0, \infty)$};
-  \end{scope}
-
-  % Panel 6: Unitary |lambda|=1
-  \begin{scope}[shift={(5.7, -1.3)}]
-    \draw[->, gray] (-1.2, 0) -- (1.2, 0);
-    \draw[->, gray] (0, -1.2) -- (0, 1.2);
-    \draw[pink!80!red, ultra thick] (0, 0) circle (0.85);
-    \node[pink!70!red, font=\bfseries] at (0, -1.55) {\small Unitary: $|\lambda| = 1$};
-  \end{scope}
-
-  % Panel 7: Contraction ||T||_op < 1
-  \begin{scope}[shift={(9.5, -1.3)}]
-    \fill[brown!18] (0, 0) circle (0.85);
-    \draw[->, gray] (-1.2, 0) -- (1.2, 0);
-    \draw[->, gray] (0, -1.2) -- (0, 1.2);
-    \draw[dashed, brown!80!black, thick] (0, 0) circle (0.85);
-    \node[brown!80!black, font=\bfseries] at (0, -1.55) {\small $\|T\|_{\mathrm{op}} < 1$: $|\lambda| < 1$};
-  \end{scope}
-\end{tikzpicture}
+```easy-tikz
+title $\text{Spectral Classification Regions in } \mathbb{C} \text{ for Normal Operators}$
+show x from 0.0 to 15.0 and y from 0.0 to 7.2
+no axes
+equal scale
+size 14 x 7
+draw a rectangle from (0.6, 4.0) to (3.0, 6.4) in teal, dashed
+draw an arrow from (0.6, 5.2) to (3.0, 5.2) in gray, thin
+draw an arrow from (1.8, 4.0) to (1.8, 6.4) in gray, thin
+plot hole(t) = (1.8 + 0.12*cos(t), 5.2 + 0.12*sin(t)), from t = 0 to 6.283185, in teal, thick
+write "$\\text{Invertible: } \\mathbb{C}\\setminus\\{0\\}$" at (1.8, 3.85) in teal, below
+draw an arrow from (4.2, 5.2) to (6.6, 5.2) in gray, thin
+draw an arrow from (5.4, 4.0) to (5.4, 6.4) in gray, thin
+draw a segment from (4.25, 5.2) to (6.55, 5.2) in orange, very thick
+write "$\\text{Self-adjoint: } \\mathbb{R}$" at (5.4, 3.85) in orange, below
+draw an arrow from (7.8, 5.2) to (10.2, 5.2) in gray, thin
+draw an arrow from (9.0, 4.0) to (9.0, 6.4) in gray, thin
+draw a segment from (9.0, 4.05) to (9.0, 6.35) in purple, very thick
+write "$\\text{Skew: } \\operatorname{Re}\\lambda = 0$" at (9.0, 3.85) in purple, below
+draw an arrow from (11.4, 5.2) to (13.8, 5.2) in gray, thin
+draw an arrow from (12.6, 4.0) to (12.6, 6.4) in gray, thin
+mark (12.6, 5.2), in red, large
+mark (13.45, 5.2), in red, large
+write "$0$" at (12.52, 5.32) in red, left
+write "$1$" at (13.45, 5.32) in red, above
+write "$\\text{Projection: } \\{0, 1\\}$" at (12.6, 3.85) in red, below
+draw an arrow from (2.4, 1.9) to (4.8, 1.9) in gray, thin
+draw an arrow from (3.6, 0.7) to (3.6, 3.1) in gray, thin
+draw a segment from (3.6, 1.9) to (4.75, 1.9) in green, very thick
+mark (3.6, 1.9), in green, large
+write "$\\text{Positive: } [0, \\infty)$" at (3.6, 0.55) in green, below
+draw an arrow from (6.0, 1.9) to (8.4, 1.9) in gray, thin
+draw an arrow from (7.2, 0.7) to (7.2, 3.1) in gray, thin
+plot unitary(t) = (7.2 + 0.85*cos(t), 1.9 + 0.85*sin(t)), from t = 0 to 6.283185, in magenta, very thick
+write "$\\text{Unitary: } |\\lambda| = 1$" at (7.2, 0.55) in magenta, below
+draw an arrow from (9.6, 1.9) to (12.0, 1.9) in gray, thin
+draw an arrow from (10.8, 0.7) to (10.8, 3.1) in gray, thin
+plot contraction(t) = (10.8 + 0.85*cos(t), 1.9 + 0.85*sin(t)), from t = 0 to 6.283185, in brown, thick, dashed
+write "$\\|T\\|_{\\mathrm{op}} < 1\\text{: } |\\lambda| < 1$" at (10.8, 0.55) in brown, below
 ```

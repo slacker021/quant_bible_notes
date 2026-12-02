@@ -131,12 +131,12 @@ mark (7.9, 3.0), in orange, large
 mark (10.9, 3.45), in green, large
 write "$V \\text{ (Domain)}$" at (2.8, 4.6) in black, above
 write "$W \\text{ (Codomain)}$" at (8.9, 4.6) in black, above
-write "$0_V$" at (1.0, 1.0) in black, left
-write "$0_W$" at (7.0, 0.9) in black, left
+write "$0_V$" at (1.25, 0.9), left
+write "$0_W$" at (7.2, 0.8), left
 write "$v_1$" at (2.3, 1.25) in teal, below
 write "$v_2$" at (1.5, 2.3) in orange, left
 write "$v = c_1 v_1 + c_2 v_2$" at (3.2, 3.8) in green, above
-write "$T$" at (5.1, 2.5) in red
+write "$T$" at (5.25, 2.7) in red
 write "$w_1 = T v_1$" at (8.4, 1.05) in teal, below
 write "$w_2 = T v_2$" at (7.5, 2.3) in orange, left
 write "$Tv = c_1 w_1 + c_2 w_2$" at (9.4, 3.65) in green, above
@@ -363,7 +363,7 @@ $$
 >In a space $V$ with $\dim V \ge 2$, *Lemma: The Linear Map Lemma* allows the construction of highly selective operators $S \in \mathcal{L}(V)$ that isolate a single basis vector $v_j$ and send it to any chosen target $v_k$ while annihilating all other basis vectors. If an operator $T$ fails to be a scalar multiple of $I_V$, it either maps some vector $v$ outside $\operatorname{span}(v)$ or scales two basis vectors by unequal factors; in either case, a custom basis-isolating operator $S$ exposes $ST \neq TS$. By the exact same mechanism, once a two-sided ideal $\mathcal{E}$ contains even a single nonzero operator $E$ (sending some $v_0$ to a nonzero vector $Ev_0$), composing $E$ on the left and right with basis-isolating operators manufactures every elementary basis-to-basis map $E_{j, k}$ inside $\mathcal{E}$; summing scalar multiples of these elementary maps reconstructs all of $\mathcal{L}(V)$.
 
 ---
-# Applied Examples
+# Applications of Vector Spaces
 
 >[!example]- Example: Linearized Phase-Space Evolution of a Coupled Two-Mass Harmonic Oscillator (Classical Mechanics)
 >

@@ -158,24 +158,30 @@ $$
 title $\text{Division Algorithm as a Graded-Degree Basis Split of } \mathcal{P}_n(\mathbb{F})$
 xlabel $\text{Degree Index } k$
 ylabel $\text{Basis Structure}$
-show x from -0.5 to 10.5 and y from -0.5 to 4.2
+show x from -0.978 to 10.021 and y from -0.912 to 3.788
 axes on the edges
 size 12 x 8
-draw a rectangle from (0.2, 1.0) to (4.3, 2.8) in teal, thick
-draw a rectangle from (4.7, 1.0) to (9.8, 2.8) in orange, thick
 draw a line from (4.5, 0.3) to (4.5, 3.5) in red, dashed
 mark (1.0, 1.9), in teal, large
-mark (2.2, 1.9), in teal, large
-mark (3.6, 1.9), in teal, large
+mark (2.25, 1.9) in teal, large
+mark (3.45, 1.9) in teal, large
 mark (5.5, 1.9), in orange, large
-mark (7.2, 1.9), in orange, large
-mark (9.0, 1.9), in orange, large
-write "$1, \\; z, \\; \\dots, \\; z^{m-1}$" at (2.25, 2.35) in teal, center
-write "$s, \\; zs, \\; \\dots, \\; z^{n-m}s$" at (7.25, 2.35) in orange, center
+mark (6.8, 1.9) in orange, large
+mark (8.05, 1.9) in orange, large
+draw a line from (0.2, 1.0) to (4.3, 1.0) in teal
+draw a line from (0.2, 2.8) to (4.3, 2.8) in teal
+draw a line from (0.2, 1) to (0.2, 2.8) in teal
+draw a line from (4.3, 1) to (4.3, 2.8) in teal
+draw a line from (4.7, 1.0) to (8.8, 1.0) in orange
+draw a line from (4.7, 2.8) to (8.8, 2.8) in orange
+draw a line from (4.7, 1) to (4.7, 2.8) in orange
+draw a line from (8.8, 1) to (8.8, 2.8) in orange
+write "$1, \\; z, \\; \\dots, \\; z^{m-1}$" at (2.25, 2.47) in teal, center
+write "$s, \\; zs, \\; \\dots, \\; z^{n-m}s$" at (6.7, 2.4) in orange, center
 write "$r \\in \\mathcal{P}_{m-1}(\\mathbb{F})$" at (2.25, 1.35) in teal, center
-write "$sq \\in \\operatorname{span}(s, \\dots, z^{n-m}s)$" at (7.25, 1.35) in orange, center
-write "$\\deg = m \\text{ Boundary}$" at (4.5, 3.7) in red, center
-write "$\\mathcal{P}_n(\\mathbb{F}) = \\mathcal{P}_{m-1}(\\mathbb{F}) \\oplus \\{sq : q \\in \\mathcal{P}_{n-m}(\\mathbb{F})\\}$" at (4.4, 0) in green, center
+write "$sq \\in \\operatorname{span}(s, \\dots, z^{n-m}s)$" at (6.7, 1.35) in orange, center
+write "$\\deg = m \\text{ Boundary}$" at (4.5, 3.85) in red, center
+write "$\\mathcal{P}_n(\\mathbb{F}) = \\mathcal{P}_{m-1}(\\mathbb{F}) \\oplus \\{sq : q \\in \\mathcal{P}_{n-m}(\\mathbb{F})\\}$" at (4.6, 0) in green, center
 ```
 
 Specializing *Theorem: Division Algorithm for Polynomials* to a degree-one divisor $s(z) = z - \lambda$ forces $\deg r < 1$, making the remainder $r$ a constant equal to $p(\lambda)$:
@@ -287,7 +293,7 @@ mark (2.0, 12.0), in red, large
 write "$(-1, 0)$" at (-1.0, 2.2) in orange, center
 write "$(0, 1)$" at (0.0, 3.1) in orange, center
 write "$(1, 4)$" at (1.0, 6.4) in orange, center
-write "$(2, 21)$" at (2.0, 23.0) in orange, center
+write "$(2, 21)$" at (2.37, 20.8) in orange, center
 write "$p(z) = 2z^3 + z^2 + 1$" at (1.8, 17.7) in teal, left
 write "$\\text{Discrepant } 5\\text{th point falsifies } \\mathcal{P}_3(\\mathbb{R})$" at (0.1, 12) in red, center
 ```
@@ -537,7 +543,7 @@ plot two(x) = x^2 - 2*x - 1, from x = -1.2 to 3.2, in teal, very thick
 mark (-0.414, 0.0), in teal, large
 mark (2.414, 0.0), in teal, large
 mark (1.0, 0.0), in orange, large
-write "$b^2 < 4c \\text{ (irreducible over } \\mathbb{R}\\text{)}$" at (1.05, 2.75) in red, center
+write "$b^2 < 4c \\text{ (irreducible over } \\mathbb{R}\\text{)}$" at (0.98, 2.75) in red, center
 write "$b^2 = 4c \\text{ (double real root)}$" at (-0.17, -0.4) in orange, right
 write "$b^2 > 4c \\text{ (two real roots)}$" at (-2.2, -1.2) in teal, right
 ```

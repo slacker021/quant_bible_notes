@@ -444,18 +444,18 @@ mark (9.5, 4.1), in purple, large
 mark (9.5, 2.2), in red, large
 write "$v$" at (2.25, 4.1) in teal, left
 write "$\\lambda v$" at (2.25, 2.2) in orange, left
-write "$\\varphi_v = \\langle \\cdot, v \\rangle$" at (9.75, 4.1) in purple, right
-write "$\\varphi_{\\lambda v} = \\overline{\\lambda}\\,\\varphi_v$" at (9.75, 2.2) in red, right
+write "$\\varphi_v = \\langle \\cdot, v \\rangle$" at (9.5, 4.1) in purple, right
+write "$\\varphi_{\\lambda v} = \\overline{\\lambda}\\,\\varphi_v$" at (8.7, 1.7) in red, right
 draw an arrow from (2.7, 4.1) to (9.3, 4.1) in blue, very thick
 draw an arrow from (9.3, 3.85) to (2.7, 3.85) in blue, dashed
 draw an arrow from (2.7, 2.2) to (9.3, 2.2) in orange, very thick
 draw an arrow from (2.5, 3.9) to (2.5, 2.4) in orange, thick
 draw an arrow from (9.5, 3.9) to (9.5, 2.4) in red, thick
-write "$v \\mapsto \\langle \\cdot, v \\rangle$" at (6.0, 4.35) in blue, above
-write "$\\varphi \\mapsto \\sum_{k=1}^n \\overline{\\varphi(e_k)}\\,e_k$" at (6.0, 3.25) in blue, below
-write "$\\text{Scale by } \\lambda$" at (2.25, 3.15) in orange, left
-write "$\\text{Scale by } \\overline{\\lambda}$" at (9.75, 3.15) in red, right
-write "$\\mathbb{F} = \\mathbb{R}: \\; \\overline{\\lambda} = \\lambda \\text{ (Linear)} \\qquad | \\qquad \\mathbb{F} = \\mathbb{C}: \\; \\overline{\\lambda} \\neq \\lambda \\text{ (Conjugate-Linear)}$" at (6.0, 0.35) in black, above
+write "$v \\mapsto \\langle \\cdot, v \\rangle$" at (6.0, 4.15) in blue
+write "$\\varphi \\mapsto \\sum_{k=1}^n \\overline{\\varphi(e_k)}\\,e_k$" at (5.95, 3.5) in blue, below
+write "$\\text{Scale by } \\lambda$" at (2.55, 3.1) in orange, left
+write "$\\text{Scale by } \\overline{\\lambda}$" at (9.45, 3.15) in red, right
+write "$\\mathbb{F} = \\mathbb{R}: \\; \\overline{\\lambda} = \\lambda \\text{ (Linear)} \\qquad | \\qquad \\mathbb{F} = \\mathbb{C}: \\; \\overline{\\lambda} \\neq \\lambda \\text{ (Conjugate-Linear)}$" at (6.0, 0.15)
 ```
 
 >[!danger]+ Intuition: Rebuilding an Abstract Measurement Functional as a Single Probe Vector

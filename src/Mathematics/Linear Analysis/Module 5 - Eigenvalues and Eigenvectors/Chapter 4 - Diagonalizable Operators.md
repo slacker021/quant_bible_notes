@@ -111,12 +111,12 @@ mark (4.2, 1.4), in teal, large
 mark (1.05, 2.1), in orange, large
 mark (5.25, 3.5), in purple, large
 write "$E(\\lambda_1, T)$" at (5.9, 2.25) in teal, above
-write "$E(\\lambda_2, T)$" at (1.95, 4.2) in orange, right
-write "$v_1$" at (2.0, 0.35) in teal, below
-write "$\\lambda_1 v_1$" at (4.2, 1.05) in teal, below
-write "$v_2$" at (0.35, 1.45) in orange, left
-write "$\\lambda_2 v_2$" at (0.65, 2.25) in orange, left
-write "$v = v_1 + v_2$" at (2.85, 2.25) in green, above
+write "$E(\\lambda_2, T)$" at (2.15, 4.2) in orange, right
+write "$v_1$" at (2.15, 0.7) in teal, below
+write "$\\lambda_1 v_1$" at (4.3, 1.3) in teal, below
+write "$v_2$" at (0.6, 1.45) in orange, left
+write "$\\lambda_2 v_2$" at (0.9, 2.25) in orange, left
+write "$v = v_1 + v_2$" at (3.45, 1.45) in green
 write "$Tv = \\lambda_1 v_1 + \\lambda_2 v_2$" at (5.1, 3.7) in purple, above
 ```
 
@@ -300,7 +300,7 @@ $$
 title $\text{Gershgorin Disks in } \mathbb{C} \text{ Enclosing } \sigma(T) \text{ and Bounded Away from } 0$
 xlabel $\operatorname{Re}(z)$
 ylabel $\operatorname{Im}(z)$
-show x from -1.0 to 8.2 and y from -3.3 to 3.8
+show x from -0.955 to 8.245 and y from -3.452 to 3.648
 axes in the middle
 equal scale
 size 12 x 8
@@ -323,17 +323,17 @@ mark (4.5, -1.2), in green, large
 write "$0 \\notin \\bigcup D_j$" at (-0.15, -0.4) in red, left
 write "$A_{1,1}$" at (2.45, 1.2) in teal, below
 write "$D_1$" at (2.5, 2.95) in teal, above
-write "$A_{2,2}$" at (5.75, 0.7) in orange, below
+write "$A_{2,2}$" at (5.9, 1.9) in orange, below
 write "$D_2$" at (5.8, 2.75) in orange, above
 write "$A_{3,3}$" at (4.15, -1.9) in purple, below
-write "$D_3$" at (4.2, -2.95) in purple, below
-write "$\\lambda_1$" at (1.95, 2.05) in green, left
-write "$\\lambda_2$" at (6.25, 0.35) in green, right
-write "$\\lambda_3$" at (4.6, -1.05) in green, right
+write "$D_3$" at (4.2, -2.75) in purple, below
+write "$\\lambda_1$" at (2.55, 2.2) in green, left
+write "$\\lambda_2$" at (5.35, 0.5) in green, right
+write "$\\lambda_3$" at (4.2, -0.9) in green, right
 ```
 
 ---
-# Worked Examples Across Physics, Biology, Computing, Engineering, and Finance
+# Applications of Diagonalizable Operators
 
 >[!example]- Example: Optical Polarization Cavity Evolution via Oblique Eigenbasis Diagonalization (Physics — Optics)
 >In polarization optics, passing a monochromatic electric-field vector $(E_x, E_y) \in \mathbb{R}^2$ through a tilted partial polarizer–retarder stack inside a ring cavity transforms the field once per round trip via the linear Jones operator $T \in \mathcal{L}(\mathbb{R}^2)$ given by:

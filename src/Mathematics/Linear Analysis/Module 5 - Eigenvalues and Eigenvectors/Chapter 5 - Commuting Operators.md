@@ -206,8 +206,8 @@ mark (0.5, 5.3), in teal, large
 mark (0.5, 3.6), in orange, large
 mark (0.5, 1.9), in purple, large
 write "$V_1 = \\operatorname{span}(v_1)$" at (2.5, 5.65) in teal, above
-write "$V_k = \\operatorname{span}(v_1, \\dots, v_k)$" at (2.5, 3.95) in orange, above
-write "$V_n = \\operatorname{span}(v_1, \\dots, v_n)$" at (2.5, 2.25) in purple, above
+write "$V_k = \\operatorname{span}(v_1, \\dots, v_k)$" at (2.5, 3.7) in orange
+write "$V_n = \\operatorname{span}(v_1, \\dots, v_n)$" at (2.5, 2) in purple
 write "$S(V_k) \\subseteq V_k,\\; T(V_k) \\subseteq V_k$" at (2.5, 0.75) in black, above
 draw an arrow from (2.5, 5.2) to (2.5, 4.35) in teal, dashed
 draw an arrow from (2.5, 3.5) to (2.5, 2.65) in orange, dashed
@@ -239,10 +239,10 @@ draw a segment from (7.0, 2.6) to (7.25, 2.6) in purple, very thick
 draw a segment from (9.35, 2.6) to (9.6, 2.6) in purple, very thick
 draw a segment from (7.0, 0.6) to (7.25, 0.6) in purple, very thick
 draw a segment from (9.35, 0.6) to (9.6, 0.6) in purple, very thick
-draw a segment from (7.4, 2.2) to (9.2, 0.9) in purple, dashed
-write "$\\alpha_k + \\beta_k,\\; \\alpha_k \\beta_k$" at (8.3, 1.45) in purple, above
+draw a line from (7.25, 2) to (9.05, 0.7) in purple, dashed
+write "$\\alpha_k + \\beta_k,\\; \\alpha_k \\beta_k$" at (8.4, 1.75) in purple, small
 write "$0$" at (7.55, 0.9) in purple, above
-write "$\\mathcal{M}(S+T),\\; \\mathcal{M}(ST)$" at (10.0, 1.35) in purple, right
+write "$\\mathcal{M}(S+T),\\; \\mathcal{M}(ST)$" at (9.5, 1.5) in purple, right
 ```
 
 >[!info]+ Remark: Strict Inclusion in Spectral Sum and Product Sets
@@ -266,7 +266,7 @@ $$
 >3. **Diagonal Plus Upper-Triangular Matrices Need Not Commute:** In *Proposition: Mixed Diagonal and Upper-Triangular Canonical Form*, the basis making $S$ diagonal and $T$ upper triangular must be chosen specifically from the commutativity hypothesis $ST = TS$. In general, a diagonal matrix $D$ and an upper-triangular matrix $U$ of the same size need not commute: for $D := \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ and $U := \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $[D, U] = DU - UD = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} - \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix} \neq 0_{\mathbb{F}^{2, 2}}$.
 
 ---
-# Worked Examples Across Physics, Engineering, Chemistry, Computing, and Finance
+# Applications of Commuting Operators
 
 >[!example]- Example: Composite Discrete Quantum Observable Algebra and Non-Commuting Obstruction (Physics)
 >Consider a finite-dimensional complex state space $V = \mathbb{C}^4$ representing two coupled two-level discrete sites, equipped with two linear observable operators $S, T \in \mathcal{L}(\mathbb{C}^4)$ and a third shift observable $R \in \mathcal{L}(\mathbb{C}^4)$ defined by:

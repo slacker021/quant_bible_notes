@@ -72,7 +72,7 @@ $$
 title $\text{Nested } T\text{-Invariant Flag Mapped onto Upper-Triangular Matrix Sparsity}$
 xlabel $x_1$
 ylabel $x_2$
-show x from 0.0 to 12.5 and y from 0.0 to 6.8
+show x from -0.516 to 11.984 and y from -0.464 to 6.336
 axes on the edges
 equal scale
 size 12 x 8
@@ -85,9 +85,9 @@ mark (0.6, 3.8), in green, large
 mark (0.6, 2.2), in orange, large
 mark (0.6, 0.7), in purple, large
 write "$V_1 = \\operatorname{span}(v_1)$" at (2.7, 5.75) in teal, above
-write "$V_2 = \\operatorname{span}(v_1, v_2)$" at (2.7, 4.15) in green, above
-write "$V_k = \\operatorname{span}(v_1, \\dots, v_k)$" at (2.7, 2.55) in orange, above
-write "$V_n = \\operatorname{span}(v_1, \\dots, v_n)$" at (2.7, 1.05) in purple, above
+write "$V_2 = \\operatorname{span}(v_1, v_2)$" at (2.7, 3.9) in green
+write "$V_k = \\operatorname{span}(v_1, \\dots, v_k)$" at (2.7, 2.25) in orange
+write "$V_n = \\operatorname{span}(v_1, \\dots, v_n)$" at (2.7, 0.75) in purple
 draw an arrow from (2.7, 5.3) to (2.7, 4.55) in teal, dashed
 draw an arrow from (2.7, 3.7) to (2.7, 2.95) in green, dashed
 draw an arrow from (2.7, 2.1) to (2.7, 1.45) in orange, dashed
@@ -187,15 +187,15 @@ size 12 x 8
 draw an arrow from (2.8, 3.6) to (6.2, 5.2) in teal, very thick
 draw an arrow from (2.8, 2.8) to (6.2, 1.2) in red, very thick
 mark (2.1, 3.2), in black, large
-mark (7.2, 5.4), in teal, large
-mark (7.2, 1.0), in red, large
-write "$B = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$" at (1.5, 4.1) in black, above
-write "$\\sigma(B) = \\{1, -1\\}$" at (1.5, 2.15) in black, below
-write "$C^{-1}BC = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$" at (9.6, 5.55) in teal, above
-write "$\\text{Same } T \\text{ in basis } ((1,1), (1,-1))$" at (9.6, 4.75) in teal, below
-write "$EB = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$" at (9.6, 1.2) in red, above
-write "$\\text{New operator } E\\circ T \\text{ with } \\sigma = \\{1\\}$" at (9.6, 0.45) in red, below
-write "$\\text{Similarity (Basis Change)}$" at (4.4, 4.85) in teal, above
+mark (6.5, 5.3) in teal, large
+mark (6.6, 1.05), large
+write "$B = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$" at (1.45, 3.5)
+write "$\\sigma(B) = \\{1, -1\\}$" at (1.5, 2.8), below
+write "$C^{-1}BC = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$" at (8.2, 5.1) in teal
+write "$\\text{Same } T \\text{ in basis } ((1,1), (1,-1))$" at (8.75, 5.1) in teal, below
+write "$EB = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$" at (7.75, 0.9) in red
+write "$\\text{New operator } E\\circ T \\text{ with } \\sigma = \\{1\\}$" at (9, 0.9) in red, below
+write "$\\text{Similarity (Basis Change)}$" at (3.8, 5.2) in teal
 write "$\\text{Row Swap } E$" at (4.4, 1.55) in red, below
 ```
 
@@ -327,7 +327,7 @@ $$
 (see [[Proof of Existence, Uniqueness, and Divisibility of Local Minimal Polynomials]])
 
 ---
-# Worked Examples Across Physics, Engineering, Biology, and Finance
+# Applications of Upper-Triangular Matrices
 
 >[!example]- Example: Second-Order Differential Operator on Cubic Polynomials (Physics — Wave Mechanics)
 >In one-dimensional wave and transport mechanics, the linear differential operator $T \in \mathcal{L}\big(\mathcal{P}_3(\mathbb{R})\big)$ acting on univariate cubic polynomials $p \in \mathcal{P}_3(\mathbb{R})$ is defined by:

@@ -177,13 +177,13 @@ mark (-0.5, 1.5), in orange, large
 mark (1.5, 2.5), in green, large
 mark (2.0, 1.0), in teal, large
 mark (1.6, -1.2), in purple, large
-write "$U = 0 + U$" at (3.5, 1.95) in teal, above
-write "$v_1 + U = w_1 + U$" at (-2.1, 0.95) in orange, above
+write "$U = 0 + U$" at (2.35, 1.65) in teal
+write "$v_1 + U = w_1 + U$" at (-2.3, 1.15) in orange
 write "$v_2 + U$" at (3.4, -0.55) in purple, below
 write "$v_1$" at (-0.42, 0.85) in orange, left
 write "$w_1$" at (1.05, 1.45) in green, right
-write "$w_1 - v_1 \\in U$" at (2.08, 0.82) in teal, right
-write "$v_2$" at (1.05, -0.95) in purple, below
+write "$w_1 - v_1 \\in U$" at (1.1, 0.35) in teal, right
+write "$v_2$" at (0.85, -0.7) in purple, below
 ```
 
 Notice in the preceding diagram that distinct vectors $v_1$ and $w_1$ generate the *exact same* translate whenever their difference $w_1 - v_1$ lies along $U$. More generally, any two translates of the same subspace $U$ are either completely identical or completely disjoint:
@@ -331,19 +331,19 @@ size 12 x 8
 draw an arrow from (3.0, 5.2) to (9.0, 5.2) in teal, very thick
 draw an arrow from (2.7, 4.6) to (5.4, 1.9) in orange, very thick
 draw an arrow from (6.6, 1.9) to (9.3, 4.6) in green, very thick
-draw a segment from (4.5, 3.8) to (7.5, 3.8) in purple, dashed
+draw a line from (4.5, 3.4) to (7.5, 3.4) in purple, dashed
 mark (2.2, 5.2), in teal, large
 mark (9.8, 5.2), in orange, large
 mark (6.0, 1.4), in green, large
 write "$V$" at (1.8, 5.2) in teal, left
-write "$v \\in V$" at (2.2, 5.65) in black, above
+write "$v \\in V$" at (2.1, 5.5)
 write "$W$" at (10.2, 5.2) in orange, right
 write "$Tv = \\widetilde{T}(v + \\operatorname{null} T)$" at (9.8, 5.65) in black, above
-write "$V / \\operatorname{null} T$" at (6.0, 0.95) in green, below
-write "$v + \\operatorname{null} T$" at (6.0, 0.45) in black, below
+write "$V / \\operatorname{null} T$" at (6.0, 1.25) in green, below
+write "$v + \\operatorname{null} T$" at (5.95, 0.7), below
 write "$T \\text{ (maps onto } \\operatorname{range} T\\text{)}$" at (6.0, 5.45) in teal, above
-write "$\\pi \\text{ (surjective)}$" at (3.7, 3.05) in orange, left
-write "$\\widetilde{T} \\text{ (injective, } V/\\operatorname{null} T \\cong \\operatorname{range} T\\text{)}$" at (8.3, 3.05) in green, right
+write "$\\pi \\text{ (surjective)}$" at (3.9, 3.05) in orange, left
+write "$\\widetilde{T} \\text{ (injective, } V/\\operatorname{null} T \\cong \\operatorname{range} T\\text{)}$" at (6.4, 1.55) in green, right
 write "$T = \\widetilde{T} \\circ \\pi$" at (6.0, 4.0) in purple, above
 ```
 
@@ -401,7 +401,7 @@ $$
 (see [[Proof of Codimension-One Characterization of Hyperplanes]])
 
 ---
-# Applied Examples
+# Applications Involving the Products and Quotients of Vector Spaces
 
 >[!example]- Example: Thermomechanical Product State Space and Coupled Sensor Decomposition (Multiphysics Engineering)
 >

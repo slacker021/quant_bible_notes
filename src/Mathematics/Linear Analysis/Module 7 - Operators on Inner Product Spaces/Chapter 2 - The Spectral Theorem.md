@@ -152,42 +152,38 @@ $$
 >[!danger]+ Intuition: Decomposition into Independent Eigen-Channels
 >The identity $I = \sum_{k=1}^m P_{E(\lambda_k, T)}$ splits every vector $v \in V$ into pairwise orthogonal components $v_k := P_{E(\lambda_k, T)}v \in E(\lambda_k, T)$. The operator $T$ acts on each component $v_k$ solely by scalar multiplication by $\lambda_k$, without mixing distinct eigenspaces. Consequently, polynomial functions $p(T)$ act independently on each channel via $p(\lambda_k)$.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.05, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (2.8, 4.9) {Spectral Resolution of a Vector and Operator Action};
-
-  % Eigenspace axes (orthogonal)
-  \draw[teal, dashed] (-0.5, 0) -- (6.2, 0);
-  \node[teal, font=\bfseries, right] at (6.2, 0) {$E(\lambda_1, T)$};
-
-  \draw[orange, dashed] (0, -0.5) -- (0, 4.4);
-  \node[orange, font=\bfseries, above] at (0, 4.4) {$E(\lambda_2, T)$};
-
-  % Projections of v
-  \draw[teal, ->, line width=1.4pt] (0, 0) -- (2.8, 0) node[midway, below, font=\bfseries] {$P_{E(\lambda_1, T)}v$};
-  \draw[orange, ->, line width=1.4pt] (0, 0) -- (0, 2.2) node[midway, left, font=\bfseries] {$P_{E(\lambda_2, T)}v$};
-
-  % Dashed rectangle for v
-  \draw[gray, dotted, thick] (2.8, 0) -- (2.8, 2.2) -- (0, 2.2);
-  % Right angle marker
-  \draw[gray] (0.25, 0) -- (0.25, 0.25) -- (0, 0.25);
-
-  % Vector v
-  \draw[green!70!black, ->, line width=1.6pt] (0, 0) -- (2.8, 2.2) node[above right, font=\bfseries] {$v = P_{E(\lambda_1, T)}v + P_{E(\lambda_2, T)}v$};
-
-  % Scaled projections for Tv (lambda_1 = 1.8, lambda_2 = 1.6)
-  \draw[teal, ->, line width=1.2pt] (2.8, 0) -- (5.04, 0) node[below, font=\bfseries] {$\lambda_1 P_{E(\lambda_1, T)}v$};
-  \draw[orange, ->, line width=1.2pt] (0, 2.2) -- (0, 3.52) node[left, font=\bfseries] {$\lambda_2 P_{E(\lambda_2, T)}v$};
-
-  % Dashed rectangle for Tv
-  \draw[purple!70, dotted, thick] (5.04, 0) -- (5.04, 3.52) -- (0, 3.52);
-
-  % Vector Tv
-  \draw[purple, ->, line width=1.8pt] (0, 0) -- (5.04, 3.52) node[above right, font=\bfseries] {$Tv = \lambda_1 P_{E(\lambda_1, T)}v + \lambda_2 P_{E(\lambda_2, T)}v$};
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Spectral Resolution of a Vector and Operator Action}$
+xlabel $x_1$
+ylabel $x_2$
+show x from -2.2 to 6.8 and y from -0.9 to 4.4
+axes in the middle
+equal scale
+size 12 x 8
+draw a line from (-0.5, 0.0) to (6.2, 0.0) in teal, dashed
+draw a line from (0.0, -0.5) to (0.0, 4.1) in orange, dashed
+draw an arrow from (0.0, 0.0) to (2.8, 0.0) in teal, very thick
+draw an arrow from (0.0, 0.0) to (0.0, 2.2) in orange, very thick
+draw a segment from (0.25, 0.0) to (0.25, 0.25) in gray, thin
+draw a segment from (0.25, 0.25) to (0.0, 0.25) in gray, thin
+draw a segment from (2.8, 0.0) to (2.8, 2.2) in gray, dashed
+draw a segment from (0.0, 2.2) to (2.8, 2.2) in gray, dashed
+draw an arrow from (0.0, 0.0) to (2.8, 2.2) in green, very thick
+draw an arrow from (2.8, 0.0) to (5.04, 0.0) in teal, thick
+draw an arrow from (0.0, 2.2) to (0.0, 3.52) in orange, thick
+draw a segment from (5.04, 0.0) to (5.04, 3.52) in purple, dashed
+draw a segment from (0.0, 3.52) to (5.04, 3.52) in purple, dashed
+draw an arrow from (0.0, 0.0) to (5.04, 3.52) in purple, very thick
+mark (2.8, 2.2), in green, large
+mark (5.04, 3.52), in purple, large
+write "$E(\\lambda_1, T)$" at (5.9, 0.2) in teal, above
+write "$E(\\lambda_2, T)$" at (0.12, 4.0) in orange, right
+write "$P_{E(\\lambda_1, T)}v$" at (1.4, -0.25) in teal, below
+write "$\\lambda_1 P_{E(\\lambda_1, T)}v$" at (4.1, -0.25) in teal, below
+write "$P_{E(\\lambda_2, T)}v$" at (-0.12, 1.1) in orange, left
+write "$\\lambda_2 P_{E(\\lambda_2, T)}v$" at (-0.12, 2.95) in orange, left
+write "$v = P_{E(\\lambda_1, T)}v + P_{E(\\lambda_2, T)}v$" at (3.4, 2.65) in green, left
+write "$Tv = \\lambda_1 P_{E(\\lambda_1, T)}v + \\lambda_2 P_{E(\\lambda_2, T)}v$" at (5.8, 3.95) in purple, left
 ```
 
 ### Spectral Characterizations of Complex Normal Operator Subclasses
@@ -288,40 +284,26 @@ $$
 >[!danger]+ Intuition: Weighted Averages of Eigenvalues
 >Expanding a unit vector $v = \sum_{k=1}^n c_k e_k$ in an orthonormal eigenbasis $(e_1, \dots, e_n)$ of $T$ gives $\sum_{k=1}^n |c_k|^2 = 1$. Then $R_T(v) = \sum_{k=1}^n \lambda_k |c_k|^2$ is a convex combination of the eigenvalues, trapping it between $\lambda_{\min}$ and $\lambda_{\max}$. Similarly, $\|Tv - \lambda v\|^2 = \sum_{k=1}^n |\lambda_k - \lambda|^2 |c_k|^2 \ge (\min_k |\lambda_k - \lambda|)^2$, so a small residual forces at least one eigenvalue $\lambda'$ to lie inside the open disk of radius $\epsilon$ centered at $\lambda$.
 
-```tikz
-\begin{document}
-\begin{tikzpicture}[scale=1.05, >=stealth, thick]
-  % Centered Top Title
-  \node[font=\bfseries] at (2.5, 4.4) {Spectral Residual Localization Disk};
-
-  % Coordinate axes for C
-  \draw[gray, ->] (-0.8, 1.8) -- (6.2, 1.8) node[right, font=\bfseries] {$\operatorname{Re} z$};
-  \draw[gray, ->] (0, -0.4) -- (0, 4.0) node[above, font=\bfseries] {$\operatorname{Im} z$};
-
-  % Open disk D(lambda, epsilon)
-  \fill[orange!12] (2.6, 2.2) circle (1.55);
-  \draw[orange, dashed, line width=1.3pt] (2.6, 2.2) circle (1.55);
-
-  % Center lambda
-  \fill[orange] (2.6, 2.2) circle (2.5pt);
-  \node[orange, font=\bfseries, below left] at (2.6, 2.2) {$\lambda$};
-
-  % Radius epsilon
-  \draw[brown, <->] (2.6, 2.2) -- (3.95, 2.98) node[midway, above left, font=\bfseries] {$\epsilon = \|Tv - \lambda v\|$};
-
-  % Captured true eigenvalue lambda' inside disk
-  \fill[teal] (3.3, 1.65) circle (3pt);
-  \node[teal, font=\bfseries, below right] at (3.3, 1.65) {$\lambda' \in \sigma(T)$};
-  \draw[teal, dotted, line width=1.1pt] (2.6, 2.2) -- (3.3, 1.65);
-
-  % Other eigenvalues outside disk
-  \fill[purple] (5.1, 2.9) circle (2.8pt);
-  \node[purple, font=\bfseries, above] at (5.1, 2.9) {$\lambda_2 \in \sigma(T)$};
-
-  \fill[purple] (0.7, 0.7) circle (2.8pt);
-  \node[purple, font=\bfseries, below] at (0.7, 0.7) {$\lambda_3 \in \sigma(T)$};
-\end{tikzpicture}
-\end{document}
+```easy-tikz
+title $\text{Spectral Residual Localization Disk}$
+xlabel $\operatorname{Re} z$
+ylabel $\operatorname{Im} z$
+show x from -0.6 to 6.2 and y from -1.8 to 2.4
+axes in the middle
+equal scale
+size 12 x 8
+plot disk(t) = (2.6 + 1.55*cos(t), 0.4 + 1.55*sin(t)), from t = 0 to 6.283185, in orange, dashed
+draw a double arrow from (2.6, 0.4) to (3.94, 1.18) in brown, thick
+draw a segment from (2.6, 0.4) to (3.3, -0.15) in teal, dashed
+mark (2.6, 0.4), in orange, large
+mark (3.3, -0.15), in teal, large
+mark (5.1, 1.1), in purple, large
+mark (0.7, -1.1), in purple, large
+write "$\\lambda$" at (2.48, 0.35) in orange, left
+write "$\\epsilon = \\|Tv - \\lambda v\\|$" at (2.95, 1.05) in brown
+write "$\\lambda' \\in \\sigma(T)$" at (2.42, -0.45) in teal, right
+write "$\\lambda_2 \\in \\sigma(T)$" at (5.1, 1.22) in purple, above
+write "$\\lambda_3 \\in \\sigma(T)$" at (0.8, -1.12) in purple, below
 ```
 
 >[!warning]+ Warning: Failure of Residual Localization for Non-Normal Operators
@@ -345,7 +327,7 @@ $$
 >Because an orthonormally diagonalizable operator scales each eigen-channel $E(\lambda, T)$ by $\lambda$, its pseudoinverse simply rescales every active channel ($\lambda \neq 0$) by $\lambda^{-1}$ while leaving the null channel $E(0, T)$ mapped to $0_V$.
 
 ---
-# Scientific, Engineering, and Quantitative Applications
+# Applications of the Spectral Theorem
 
 >[!question]+ Application: Spectral Structure Across the Sciences
 >The Real and Complex Spectral Theorems provide the mathematical backbone for principal-axis transformations in rigid-body mechanics, simultaneous observable measurement in quantum mechanics, normal-mode decoupling in molecular vibrations, spectral clustering on graphs, and principal component factor decomposition in quantitative finance.

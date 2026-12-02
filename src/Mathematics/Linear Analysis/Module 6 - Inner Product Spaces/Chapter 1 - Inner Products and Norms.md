@@ -440,9 +440,9 @@ draw a segment from (0.0, -1.0) to (1.0, 0.0) in orange, very thick
 mark (1.0, 0.0), in black, large
 mark (0.0, 1.0), in black, large
 mark (1.0, 1.0), in red, large
-write "$\\ell^\\infty \\text{ unit sphere } (\\max\\{|x_1|, |x_2|\\} = 1)$" at (1.05, 1.08) in red, right
-write "$\\ell^2 \\text{ unit sphere } (x_1^2 + x_2^2 = 1)$" at (-0.75, 0.85) in teal, left
-write "$\\ell^1 \\text{ unit sphere } (|x_1| + |x_2| = 1)$" at (0.55, -0.58) in orange, right
+write "$\\ell^\\infty \\text{ unit sphere } (\\max\\{|x_1|, |x_2|\\} = 1)$" at (0.05, 1.13) in red, right
+write "$\\ell^2 \\text{ unit sphere } (x_1^2 + x_2^2 = 1)$" at (-0.75, 1.15) in teal, left
+write "$\\ell^1 \\text{ unit sphere } (|x_1| + |x_2| = 1)$" at (0.22, -1.15) in orange, right
 ```
 
 >[!example]- Example: Failure of the Parallelogram Law for the Tresca ($\ell^\infty$) Yield Norm versus the von Mises ($\ell^2$) Distortion-Energy Norm (Materials Science / Elasticity)
