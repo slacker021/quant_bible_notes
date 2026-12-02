@@ -167,3 +167,36 @@ dg-publish: true
 - **Orthogonal Projection Operators** · [Orthogonal Projection](https://en.wikipedia.org/wiki/Orthogonal_projection) (*Wikipedia*) — `[Intuition]` Contrasts orthogonal and oblique idempotent projections and illustrates minimum-distance approximation onto subspaces.
 - **Moore–Penrose Pseudoinverse** · [Moore-Penrose Matrix Inverse](https://mathworld.wolfram.com/Moore-PenroseMatrixInverse.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Summarizes the unique pseudoinverse, its four characterizing Penrose equations, and its role in minimum-norm least-squares solutions.
 - **Geometric & Least-Squares Properties of the Pseudoinverse** · [Moore–Penrose Inverse](https://en.wikipedia.org/wiki/Moore%E2%80%93Penrose_inverse) (*Wikipedia*) — `[Further Reading]` Connects the abstract operator definition $T^\dagger = (T|_{(\operatorname{null} T)^\perp})^{-1} P_{\operatorname{range} T}$ to full-rank factorizations and least-squares optimization.
+
+### Module 7
+
+##### [[Chapter 1 - Self-Adjoint and Normal Operators|Chapter 1: Self-Adjoint and Normal Operators]]
+- **Self-Adjoint Operators & Hermitian Matrices** · [Self-Adjoint](https://mathworld.wolfram.com/Self-Adjoint.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes self-adjointness $T = T^*$ across finite-dimensional Hermitian matrices and infinite-dimensional Hilbert space operators.
+- **Normal Matrices & Adjoint Commutativity** · [Normal Matrix](https://mathworld.wolfram.com/NormalMatrix.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Summarizes the defining commutation law $A^*A = AA^*$ and its equivalence with unitary diagonalizability over $\mathbb{C}$.
+- **Adjoint vs. Transpose & Dual Maps** · [Hermitian Adjoint](https://en.wikipedia.org/wiki/Hermitian_adjoint) (*Wikipedia*) — `[Context]` Clarifies the relation between the Riesz-induced adjoint $T^*$, the algebraic dual map $T'$, and matrix conjugate transposition $A^*$.
+
+##### [[Chapter 2 - The Spectral Theorem|Chapter 2: The Spectral Theorem]]
+- **Real & Complex Spectral Theorems** · [Spectral Theorem](https://mathworld.wolfram.com/SpectralTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` States the finite-dimensional and infinite-dimensional spectral theorems for self-adjoint and normal operators.
+- **Spectral Resolution & Orthogonal Eigenspaces** · [Spectral Theorem](https://en.wikipedia.org/wiki/Spectral_theorem) (*Wikipedia*) — `[Context]` Connects orthonormal eigenbases to spectral projection decompositions $T = \sum \lambda_j P_j$ and functional calculus.
+- **Fuglede's Commutation Theorem** · [Fuglede's Theorem](https://en.wikipedia.org/wiki/Fuglede%27s_theorem) (*Wikipedia*) — `[Further Reading]` Extends the finite-dimensional normal commutation result ($ST = TS \implies ST^* = T^*S$) to bounded operators on Hilbert spaces.
+- **Variational Eigenvalue Characterization** · [Min-Max Theorem](https://en.wikipedia.org/wiki/Min-max_theorem) (*Wikipedia*) — `[Deeper Rigor]` Establishes the Courant–Fischer–Weyl min-max principle expressing eigenvalues of self-adjoint operators via Rayleigh quotients.
+
+##### [[Chapter 3 - Positive Operators|Chapter 3: Positive Operators]]
+- **Positive Definite & Positive Semidefinite Matrices** · [Positive Definite Matrix](https://mathworld.wolfram.com/PositiveDefiniteMatrix.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Summarizes quadratic-form, eigenvalue, and Gram-factorization criteria for positive definite and semidefinite operators.
+- **Loewner Partial Order & Operator Cone** · [Definite Matrix — Loewner Order](https://en.wikipedia.org/wiki/Definite_matrix#Further_properties) (*Wikipedia*) — `[Further Reading]` Develops the convex-cone geometry and Loewner partial order $S \preceq T$ induced by positive semidefinite operators.
+- **Operator Square Roots** · [Square Root of a Matrix](https://en.wikipedia.org/wiki/Square_root_of_a_matrix) (*Wikipedia*) — `[Intuition]` Contrasts the uniqueness of the positive square root $\sqrt{T}$ with the non-uniqueness of general self-adjoint and non-self-adjoint square roots.
+
+##### [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|Chapter 4: Isometries, Unitary Operators, and Matrix Factorization]]
+- **Unitary Matrices & Orthonormal Columns/Rows** · [Unitary Matrix](https://mathworld.wolfram.com/UnitaryMatrix.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Summarizes equivalent column, row, inverse-adjoint, and norm-preservation characterizations of unitary matrices.
+- **QR Factorization** · [QR Decomposition](https://mathworld.wolfram.com/QRDecomposition.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Details $A = QR$ construction via Gram–Schmidt and its role in solving linear systems and eigenvalue algorithms.
+- **Cholesky Factorization** · [Cholesky Decomposition](https://mathworld.wolfram.com/CholeskyDecomposition.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formulates the unique triangular factorization $B = R^*R$ of positive definite matrices and its computational properties.
+- **Cayley Transform** · [Cayley Transform](https://en.wikipedia.org/wiki/Cayley_transform) (*Wikipedia*) — `[Further Reading]` Connects the operator bijection $B \mapsto (I - B)(I + B)^{-1}$ between skew-adjoint and unitary operators to Möbius transformations on $\mathbb{C}$.
+
+##### [[Chapter 5 - Singular Value Decomposition|Chapter 5: Singular Value Decomposition]]
+- **Singular Value Decomposition (Linear Maps & Matrices)** · [Singular Value Decomposition](https://mathworld.wolfram.com/SingularValueDecomposition.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Presents the full and reduced matrix SVD $A = U\Sigma V^*$, singular-value extraction from $A^*A$, and fundamental subspace bases.
+- **Geometric Interpretation & Schmidt Pairs** · [Singular Value Decomposition](https://en.wikipedia.org/wiki/Singular_value_decomposition) (*Wikipedia*) — `[Intuition]` Visualizes the three-step rotate–scale–rotate geometry of SVD and links it to the Moore–Penrose pseudoinverse and Hilbert–Schmidt norm.
+
+##### [[Chapter 6 - Consequences of Singular Value Decomposition|Chapter 6: Consequences of Singular Value Decomposition]]
+- **Operator Norm & $C^*$-Identity** · [Operator Norm](https://mathworld.wolfram.com/OperatorNorm.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Formalizes the induced operator norm $\|T\|_{\mathrm{op}}$, submultiplicativity, and its equality with the largest singular value.
+- **Best Low-Rank Approximation** · [Low-Rank Approximation (Eckart–Young–Mirsky Theorem)](https://en.wikipedia.org/wiki/Low-rank_approximation) (*Wikipedia*) — `[Deeper Rigor]` Proves optimality of truncated SVD for rank-$k$ approximation under the spectral (operator) and Frobenius norms.
+- **Polar Decomposition & Nearest Unitary Operator** · [Polar Decomposition](https://en.wikipedia.org/wiki/Polar_decomposition) (*Wikipedia*) — `[Context]` Connects $T = S\sqrt{T^*T}$ to the complex polar form $z = e^{i\theta}|z|$, continuum mechanics strain–rotation splitting, and the orthogonal Procrustes problem.
