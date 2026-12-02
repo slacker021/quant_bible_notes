@@ -1,0 +1,47 @@
+---
+dg-publish: true
+---
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$ ([[Chapter 1 - Scalar Fields and Coordinate Spaces]]), let $V$ be a finite-dimensional inner product space over $\mathbb{F}$ with dimension $n := \dim V \ge 0$, unique additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), inner product $\langle \cdot, \cdot \rangle$, and induced norm $\|\cdot\|$ ([[Chapter 1 - Inner Products and Norms]]), and let $e_1, \dots, e_m$ ($m \ge 0$) be an orthonormal list of vectors in $V$ ([[Chapter 2 - Orthonormal Bases]]). Taking $V = \mathbb{F}^3$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with the Euclidean inner product ([[Chapter 1 - Inner Products and Norms]]) and $m = 1$ with $e_1 := (1_{\mathbb{F}}, 0_{\mathbb{F}}, 0_{\mathbb{F}})$—which has $\|e_1\| = 1$ and extends to the standard orthonormal basis $(1_{\mathbb{F}}, 0_{\mathbb{F}}, 0_{\mathbb{F}}), (0_{\mathbb{F}}, 1_{\mathbb{F}}, 0_{\mathbb{F}}), (0_{\mathbb{F}}, 0_{\mathbb{F}}, 1_{\mathbb{F}})$ of $\mathbb{F}^3$—supplies an explicit non-degenerate **Non-Vacuity Witness** satisfying all hypotheses.
+
+---
+### Boundary Cases ($\dim V = 0$ or $m = 0$)
+1. **Zero-Dimensional Space ($\dim V = 0$):** Here $V = \{0_V\}$ ([[Proof of Uniqueness of Basis Classification]]). Because $\|0_V\| = 0 \neq 1$ ([[Proof of Elementary Properties of the Induced Norm]]), no vector in $V$ has norm $1$, so the only orthonormal list in $V$ is the empty list $()$ ($m = 0$). The empty list is vacuously orthonormal and is a basis of $\{0_V\}$, hence already an orthonormal basis of $V$ ([[Chapter 2 - Orthonormal Bases]]).
+2. **Empty Orthonormal List in Positive Dimension ($\dim V = n \ge 1$ and $m = 0$):** By [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces]], $V$ possesses an orthonormal basis $u_1, \dots, u_n$, which extends the empty list $()$.
+
+Assume henceforth that $n := \dim V \ge 1$ and $m \ge 1$.
+
+---
+### Basis Extension and Gram–Schmidt Preservation ($n \ge 1$, $m \ge 1$)
+By [[Proof of Linear Independence of Orthonormal Lists]], the orthonormal list $e_1, \dots, e_m$ is linearly independent in $V$. Applying [[Proof that Every Linearly Independent List Extends to a Basis]] yields $r := n - m \ge 0$ vectors $v_1, \dots, v_r \in V$ (the appended sublist being empty if $m = n$) such that the concatenated list
+$$
+\begin{gather}
+w_1, \dots, w_n := e_1, \dots, e_m, v_1, \dots, v_r \tag{1}
+\end{gather}
+$$
+is a basis of $V$, and in particular is linearly independent of length $n$ ([[Chapter 2 - Bases]]).
+
+- **Subcase $r = 0$ ($m = n$):** The list $e_1, \dots, e_m$ is already an orthonormal list of length $n = \dim V$, so [[Proof of Full-Length Orthonormal Lists Are Orthonormal Bases]] establishes that $e_1, \dots, e_m$ is an orthonormal basis of $V$.
+- **Subcase $r \ge 1$ ($m < n$):** Apply [[Proof of the Gram-Schmidt Procedure]] to the linearly independent list $w_1, \dots, w_n$ in step 1 to construct auxiliary orthogonal vectors $f_1, \dots, f_n \in V$ and an orthonormal list $\tilde{e}_1, \dots, \tilde{e}_n$ in $V$ defined inductively by $f_1 := w_1$,
+$$
+\begin{gather}
+f_k := w_k - \sum_{j=1}^{k-1} \frac{\langle w_k, f_j \rangle}{\|f_j\|^2} f_j \quad (2 \le k \le n), \qquad \tilde{e}_k := \frac{f_k}{\|f_k\|} \quad (1 \le k \le n). \tag{2}
+\end{gather}
+$$
+  Prove by strong induction on $k \in \{1, \dots, m\}$ that $f_k = e_k$ and $\tilde{e}_k = e_k$:
+  - *Base Case ($k = 1$):* By step 1 and step 2, $f_1 = w_1 = e_1$. Because $e_1, \dots, e_m$ is orthonormal, $\|f_1\| = \|e_1\| = 1$, whence $\tilde{e}_1 = f_1 / \|f_1\| = e_1$.
+  - *Inductive Step ($2 \le k \le m$):* Assume $f_j = e_j$ for all $j \in \{1, \dots, k-1\}$. Then $\|f_j\|^2 = \|e_j\|^2 = 1$, and orthonormality of $e_1, \dots, e_m$ ([[Chapter 2 - Orthonormal Bases]]) yields $\langle w_k, f_j \rangle = \langle e_k, e_j \rangle = 0_{\mathbb{F}}$ for every $j \in \{1, \dots, k-1\}$. Substituting these values into step 2 produces
+$$
+\begin{gather}
+f_k = e_k - \sum_{j=1}^{k-1} \frac{0_{\mathbb{F}}}{1} e_j = e_k, \tag{3}
+\end{gather}
+$$
+    and since $\|f_k\| = \|e_k\| = 1$, step 2 gives $\tilde{e}_k = f_k / \|f_k\| = e_k$, closing the induction.
+
+Consequently, $\tilde{e}_j = e_j$ for every $j \in \{1, \dots, m\}$, so the Gram–Schmidt output is the orthonormal list
+$$
+\begin{gather}
+e_1, \dots, e_m, \tilde{e}_{m+1}, \dots, \tilde{e}_n \tag{4}
+\end{gather}
+$$
+of length $n = \dim V$ in $V$. By [[Proof of Full-Length Orthonormal Lists Are Orthonormal Bases]], the list in step 4 is an orthonormal basis of $V$ extending $e_1, \dots, e_m$.
+$$\textbf{Q.E.D.}$$

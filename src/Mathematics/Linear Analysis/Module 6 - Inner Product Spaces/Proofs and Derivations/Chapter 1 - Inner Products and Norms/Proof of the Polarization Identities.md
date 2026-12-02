@@ -1,0 +1,53 @@
+---
+dg-publish: true
+---
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$ ([[Chapter 1 - Scalar Fields and Coordinate Spaces]]), and let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with unique additive identity $0_V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), inner product $\langle \cdot, \cdot \rangle$, and induced norm $\|x\| := \sqrt{\langle x, x \rangle}$ ([[Chapter 1 - Inner Products and Norms]]). Let $u, v \in V$ be arbitrary vectors. Taking $V = \mathbb{R}^2$ with the Euclidean inner product and $u = (2, 1)$, $v = (1, 0)$ yields $\frac{1}{4}(\|u + v\|^2 - \|u - v\|^2) = \frac{1}{4}(10 - 2) = 2 = \langle u, v \rangle$, while taking $V = \mathbb{C}^2$ with the Euclidean inner product and $u = (1, 1)$, $v = (i, 1)$ yields $\frac{1}{4}(\|(1 + i, 2)\|^2 - \|(1 - i, 0)\|^2 + i\|(0, 1 + i)\|^2 - i\|(2, 1 - i)\|^2) = \frac{1}{4}(6 - 2 + 2i - 6i) = 1 - i = \langle u, v \rangle$ ([[Proof of Algebraic Properties of Fn]], [[Chapter 1 - Inner Products and Norms]]); these supply explicit **Non-Vacuity Witnesses** for both scalar fields. (In the boundary case $V = \{0_V\}$, all norms and inner products vanish, so both identities reduce to $0_{\mathbb{F}} = 0_{\mathbb{F}}$.)
+
+---
+### Part 1 (Real Polarization Identity, $\mathbb{F} = \mathbb{R}$)
+Suppose $\mathbb{F} = \mathbb{R}$. Because every real number equals its complex conjugate, conjugate symmetry of the inner product simplifies to $\langle v, u \rangle = \langle u, v \rangle$ ([[Chapter 1 - Inner Products and Norms]]). Expanding $\|u + v\|^2$ and $\|u - v\|^2$ by additivity in both slots and homogeneity gives
+$$
+\begin{align}
+\|u + v\|^2 &= \langle u + v, u + v \rangle = \|u\|^2 + \langle u, v \rangle + \langle v, u \rangle + \|v\|^2 = \|u\|^2 + 2\langle u, v \rangle + \|v\|^2, \tag{1} \\[2mm]
+\|u - v\|^2 &= \langle u - v, u - v \rangle = \|u\|^2 - \langle u, v \rangle - \langle v, u \rangle + \|v\|^2 = \|u\|^2 - 2\langle u, v \rangle + \|v\|^2. \tag{2}
+\end{align}
+$$
+Subtracting equation 2 from equation 1 cancels $\|u\|^2$ and $\|v\|^2$, leaving
+$$
+\|u + v\|^2 - \|u - v\|^2 = 4\langle u, v \rangle.
+$$
+Dividing by $4$ yields the real polarization identity:
+$$
+\langle u, v \rangle = \frac{1}{4}\bigl(\|u + v\|^2 - \|u - v\|^2\bigr).
+$$
+
+---
+### Part 2 (Complex Polarization Identity, $\mathbb{F} = \mathbb{C}$)
+Suppose $\mathbb{F} = \mathbb{C}$. Expanding $\|u + v\|^2$ and $\|u - v\|^2$ via additivity in both slots and homogeneity ([[Chapter 1 - Inner Products and Norms]]) gives
+$$
+\begin{align}
+\|u + v\|^2 &= \langle u + v, u + v \rangle = \|u\|^2 + \langle u, v \rangle + \langle v, u \rangle + \|v\|^2, \tag{3} \\[2mm]
+\|u - v\|^2 &= \langle u - v, u - v \rangle = \|u\|^2 - \langle u, v \rangle - \langle v, u \rangle + \|v\|^2. \tag{4}
+\end{align}
+$$
+Subtracting equation 4 from equation 3 yields
+$$
+\|u + v\|^2 - \|u - v\|^2 = 2\bigl(\langle u, v \rangle + \langle v, u \rangle\bigr). \tag{5}
+$$
+Next, replace $v$ by $iv$ in equation 5. Using homogeneity in the first slot and conjugate homogeneity in the second slot ($\langle u, iv \rangle = \overline{i}\langle u, v \rangle = -i\langle u, v \rangle$ and $\langle iv, u \rangle = i\langle v, u \rangle$, by [[Chapter 1 - Inner Products and Norms]] and [[Proof of Algebraic and Modulus Identities for Complex Conjugation]]), equation 5 becomes
+$$
+\|u + iv\|^2 - \|u - iv\|^2 = 2\bigl(\langle u, iv \rangle + \langle iv, u \rangle\bigr) = 2\bigl(-i\langle u, v \rangle + i\langle v, u \rangle\bigr). \tag{6}
+$$
+Multiplying equation 6 by $i$ and using $i^2 = -1$ gives
+$$
+i\|u + iv\|^2 - i\|u - iv\|^2 = 2\bigl(\langle u, v \rangle - \langle v, u \rangle\bigr). \tag{7}
+$$
+Adding equation 5 and equation 7 cancels $\langle v, u \rangle$, producing
+$$
+\|u + v\|^2 - \|u - v\|^2 + i\|u + iv\|^2 - i\|u - iv\|^2 = 4\langle u, v \rangle.
+$$
+Dividing by $4$ establishes the complex polarization identity:
+$$
+\langle u, v \rangle = \frac{1}{4}\bigl(\|u + v\|^2 - \|u - v\|^2 + i\|u + iv\|^2 - i\|u - iv\|^2\bigr).
+$$
+$$\textbf{Q.E.D.}$$
