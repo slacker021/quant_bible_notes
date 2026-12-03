@@ -2,7 +2,6 @@
 dg-publish: true
 ---
 # Limits of Multivariate Mappings
-Having established the metric topology of $\mathbb{R}^m$ in [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|Chapter 1]], the theory of limits developed in [[Chapter 2 - Limits of Functions|Module 3]] for real-valued functions extends naturally to mappings $f : X \to \mathbb{R}^n$ ($n \in \mathbb{N}$), where $X$ is an arbitrary set and, in the primary multivariate setting, a subset $E \subseteq \mathbb{R}^m$.
 
 ### Limits Over Filter Bases and Coordinatewise Convergence
 Recall from [[Chapter 2 - Limits of Functions|Module 3, Chapter 2]] that a *filter base* $\mathcal{B}$ in a set $X$ is a non-empty family of non-empty subsets of $X$ directed downward by inclusion: for any $B_1, B_2 \in \mathcal{B}$, there exists $B_3 \in \mathcal{B}$ such that $B_3 \subseteq B_1 \cap B_2$.

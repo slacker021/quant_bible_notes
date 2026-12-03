@@ -248,3 +248,39 @@ dg-publish: true
 - **Heine–Cantor Uniform Continuity on Compact Sets** · [Heine–Cantor Theorem](https://en.wikipedia.org/wiki/Heine%E2%80%93Cantor_theorem) (*Wikipedia*) — `[Alternative Proof]` Presents both open-cover and sequential proofs of uniform continuity for continuous mappings on compact metric spaces.
 - **Extreme Value Theorem in Higher Dimensions** · [Extreme Value Theorem](https://en.wikipedia.org/wiki/Extreme_value_theorem) (*Wikipedia*) — `[Deeper Rigor]` Generalizes Weierstrass attainment of global maxima and minima to real-valued continuous functions on arbitrary compact spaces.
 - **Path-Connectedness vs. Topological Connectedness** · [Connected Space](https://en.wikipedia.org/wiki/Connected_space) (*Wikipedia*) — `[Context]` Distinguishes path-connectedness from general topological connectedness and explains why the two coincide on open domains in $\mathbb{R}^m$.
+
+### Module 8
+
+##### [[Chapter 1 - The Linear Structure on R^m|Chapter 1: The Linear Structure on R^m]]
+- **Einstein Summation Convention** · [Einstein Notation](https://en.wikipedia.org/wiki/Einstein_notation) (*Wikipedia*) — `[Context]` Summarizes index-contraction rules, free vs. dummy indices, and coordinate-transformation conventions in $\mathbb{R}^m$.
+- **Norm Equivalence in Finite Dimensions** · [Norm (Mathematics): Equivalence](https://en.wikipedia.org/wiki/Norm_(mathematics)#Equivalence) (*Wikipedia*) — `[Deeper Rigor]` Documents topological equivalence of all norms on finite-dimensional real vector spaces and unit-sphere compactness proofs.
+- **Operator Norm & Matrix Bounds** · [Operator Norm](https://mathworld.wolfram.com/OperatorNorm.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Standard reference for induced operator norms, submultiplicativity, and sharp Lipschitz constants of linear maps.
+
+##### [[Chapter 2 - The Differential of a Function of Several Variables|Chapter 2: The Differential of a Function of Several Variables]]
+- **Total & Fréchet Differentiability** · [Fréchet Derivative](https://en.wikipedia.org/wiki/Fr%C3%A9chet_derivative) (*Wikipedia*) — `[Deeper Rigor]` Formalizes the differential as a bounded linear approximation and connects multivariate differentiability in $\mathbb{R}^m$ to Banach spaces.
+- **Total Differential Concept** · [Total Derivative](https://mathworld.wolfram.com/TotalDerivative.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Contrasts total differentiability with coordinatewise partial differentiation.
+- **Jacobian Matrix** · [Jacobian](https://mathworld.wolfram.com/Jacobian.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Reference for the $n \times m$ Jacobi matrix representation of linear differentials and its determinant when $m = n$.
+- **Partial Derivatives & Counterexamples** · [4.3: Partial Derivatives (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives) (*OpenStax*) — `[Intuition]` Provides geometric cross-section intuition for partial derivatives and why partial existence fails to imply continuity.
+
+##### [[Chapter 3 - The Basic Laws of Differentiation|Chapter 3: The Basic Laws of Differentiation]]
+- **Multivariate Chain Rule** · [4.5: The Chain Rule (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule) (*OpenStax*) — `[Intuition]` Visualizes dependency trees and variable-composition rules for multivariable scalar and composite mappings.
+- **Directional Derivatives & Gradient** · [4.6: Directional Derivatives and the Gradient (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) (*OpenStax*) — `[Intuition]` Illustrates directional rates of change, steepest-ascent alignment, and level-set orthogonality of the gradient.
+- **Homogeneous Functions & Euler's Theorem** · [Homogeneous Function](https://en.wikipedia.org/wiki/Homogeneous_function) (*Wikipedia*) — `[Further Reading]` Covers positive vs. absolute homogeneity, Euler's differential identity, and scaling-domain subtleties.
+- **Dimensional Analysis & Scaling Covariance** · [Buckingham π Theorem](https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem) (*Wikipedia*) — `[Context]` Formalizes dimensional reduction of scaling-covariant physical laws into dimensionless $\Pi$-groups.
+
+##### [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables|Chapter 4: The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]]
+- **Symmetry of Mixed Partials (Clairaut–Schwarz)** · [Symmetry of Second Derivatives](https://en.wikipedia.org/wiki/Symmetry_of_second_derivatives) (*Wikipedia*) — `[Deeper Rigor]` Presents Schwarz's asymmetric theorem alongside Peano's counterexample when second partials lack continuity.
+- **Sylvester's Leading Principal Minor Criterion** · [Sylvester's Criterion](https://mathworld.wolfram.com/SylvestersCriterion.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Reference for positive-definiteness characterization via leading principal minors of symmetric matrices.
+- **Hessian Matrix & Quadratic Form** · [Hessian](https://mathworld.wolfram.com/Hessian.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Standard reference for the second-derivative Hessian matrix and its role in local curvature classification.
+- **Multivariate Local Extrema** · [4.7: Maxima/Minima Problems (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems) (*OpenStax*) — `[Intuition]` Introduces critical points, second-derivative saddle geometry, and boundary vs. interior extrema.
+
+##### [[Chapter 5 - The Implicit Function Theorem|Chapter 5: The Implicit Function Theorem]]
+- **Implicit Function Theorem & Contraction Alternative** · [Implicit Function Theorem](https://en.wikipedia.org/wiki/Implicit_function_theorem) (*Wikipedia*) — `[Alternative Proof]` Contrasts elementary inductive proofs with the Banach fixed-point proof in Banach spaces (paralleling Zorich Appendix F).
+- **Implicit Relation Solvability** · [Implicit Function Theorem](https://mathworld.wolfram.com/ImplicitFunctionTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Summarizes Jacobian non-singularity conditions and implicit differentiation formulas.
+- **Implicit Function Theorem & Morse Theory Interface** · [A Comment on the Combination of the Implicit Function Theorem and the Morse Lemma](https://arxiv.org/abs/2212.01250) (*arXiv*) — `[Further Reading]` Examines structural interactions between local implicit solvability and nondegenerate Hessian reductions.
+
+##### [[Chapter 6 - Some Corollaries of the Implicit Function Theorem|Chapter 6: Some Corollaries of the Implicit Function Theorem]]
+- **Inverse Function Theorem** · [Inverse Function Theorem](https://en.wikipedia.org/wiki/Inverse_function_theorem) (*Wikipedia*) — `[Alternative Proof]` Covers local diffeomorphisms, Jacobian invertibility, and direct proofs independent of or dual to the Implicit Function Theorem.
+- **Local Invertibility Reference** · [Inverse Function Theorem](https://mathworld.wolfram.com/InverseFunctionTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Concise reference for local diffeomorphism existence and derivative inversion $(f^{-1})'(y) = [f'(x)]^{-1}$.
+- **Constant Rank Theorem** · [Constant Rank Theorem](https://en.wikipedia.org/wiki/Constant_rank_theorem) (*Wikipedia*) — `[Deeper Rigor]` Formalizes canonical local normal forms for smooth mappings of constant Jacobian rank.
+- **Morse's Lemma & Critical Point Index** · [Morse Theory](https://en.wikipedia.org/wiki/Morse_theory) (*Wikipedia*) — `[Further Reading]` Contextualizes Morse's Lemma, nondegenerate critical point isolation, and invariance of the Morse index.

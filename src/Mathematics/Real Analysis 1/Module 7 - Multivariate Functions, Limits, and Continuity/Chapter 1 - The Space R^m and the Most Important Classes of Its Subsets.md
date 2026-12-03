@@ -2,11 +2,10 @@
 dg-publish: true
 ---
 # The Space $\mathbb{R}^m$ and Euclidean Metric Geometry
-The analytical apparatus developed across [[Chapter 1 - Basic Properties of Real Numbers|Module 2]] through [[Chapter 4 - Improper Integrals|Module 6]] governed scalar-valued functions of a single real variable $x \in \mathbb{R}$. However, physical, biological, engineering, and economic systems rarely depend on a single isolated parameter. The thermodynamic volume of an ideal gas depends jointly on mass, absolute temperature, and pressure; the mechanical state of an $N$-particle ensemble depends on $3N$ spatial coordinates and $3N$ momentum components; and the valuation of a multi-asset derivative depends simultaneously on a vector of underlying asset prices. Formalizing such multi-factor dependencies requires replacing the real line $\mathbb{R}$ with the finite-dimensional coordinate space $\mathbb{R}^m$, equipping it with a rigorous notion of distance, and classifying the geometric and topological subsets on which multivariate functions are defined.
+Up until this point, only functions of a single real-numbered variable were considered. However, many phenomena are dependent on more than a single real-numbered variable within their parameters. To account for this, a functional mapping can be extended to include an arbitrary number of variables in their inputs. Like univariate functions, the combined result of the input maps to one output. 
 
 ### The Set $\mathbb{R}^m$ and the Euclidean Metric
-Recall from [[Chapter 1 - Formal Vector Fields|Linear Analysis, Module 1]] that the $m$-fold Cartesian product of $\mathbb{R}$ consists of all ordered $m$-tuples of real numbers. Endowing this coordinate set with the standard Euclidean distance transforms it into a geometric space suitable for limit operations.
-
+Recall from [[Chapter 1 - Scalar Fields and Coordinate Spaces|Linear Analysis]] that the $m$-fold Cartesian product of $\mathbb{R}$ consists of all ordered $m$-tuples of real numbers. Endowing this coordinate set with the standard Euclidean distance transforms it into a geometric space suitable for limit operations: 
 $$
 \begin{gather}
 \textbf{Definition: The Euclidean Coordinate Space } \mathbb{R}^m \textbf{ and Euclidean Distance} \\[5mm]

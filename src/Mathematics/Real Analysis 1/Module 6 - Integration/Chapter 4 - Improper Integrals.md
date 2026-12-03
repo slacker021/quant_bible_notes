@@ -2,11 +2,7 @@
 dg-publish: true
 ---
 # The Exhaustion of Domains and Singular Integrands: Foundations of Improper Integration
-The classical Riemann integral developed in [[Chapter 1 - Definition of the Integral and Description of the Set of Integrable Functions|Chapter 1]], [[Chapter 2 - Linearity, Additivity, and Monotonicity of the Integral|Chapter 2]], and [[Chapter 3 - The Integral and the Derivative|Chapter 3]] was formulated upon two structural hypotheses:
-1. **Compactness of the Integration Domain:** The set over which the summation process operates is a closed, bounded interval $[a, b] \subset \mathbb{R}$ of finite Euclidean length $|b - a| < \infty$.
-2. **Uniform Boundedness of the Integrand:** The mapping $f: [a, b] \to \mathbb{R}$ admits finite bounds, satisfying $\sup_{x \in [a, b]} |f(x)| < \infty$.
-
-The theory of *improper integrals* extends the reach of integral calculus beyond these two classical boundaries, with the improper integral not as a new variety of summation, but as a *topological exhaustion process*. The Riemann integral across an expanding or contracting compact subdomain where classical real analysis holds unconditionally is first computed, before being passed to the analytical limit as the subdomain exhausts the original singular domain.
+The theory of *improper integrals* extends the reach of integral calculus beyond the compactness of the integration domain—as well as the uniform boundness of the integrand. two classical boundaries, with the improper integral not as a new variety of summation, but as a *topological exhaustion process*. The Riemann integral across an expanding or contracting compact subdomain where classical real analysis holds unconditionally is first computed, before being passed to the analytical limit as the subdomain exhausts the original singular domain.
 
 ### Improper Integrals of the First Kind: Unbounded Domains
 The first extension addresses situations where the integrand remains bounded on every compact subinterval, but the domain of integration extends indefinitely to infinity: 

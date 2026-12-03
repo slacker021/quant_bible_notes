@@ -2,9 +2,6 @@
 dg-publish: true
 ---
 # Linear Space Structure of Integrable Functions
-The analytical machinery established in [[Chapter 1 - Definition of the Integral and Description of the Set of Integrable Functions|Chapter 1]] defined the definite Riemann integral as the unique real limit of Riemann sums over tagged partitions as the mesh fineness vanishes. That construction settled the foundational question of integrability and identified broad functional classes—continuous functions, monotone functions, and bounded functions with negligible discontinuity sets—belonging to the integrable family $\mathcal{R}[a, b]$. 
-
-With the existence of the integral established, the operational and algebraic architecture of integration must now be analyzed. Rather than viewing the integral merely as an isolated numerical calculation associated with an individual integrand, modern real analysis conceives of integration as an operator acting upon functional spaces. The family of integrable functions $\mathcal{R}[a, b]$ possesses rich geometric and algebraic structures: it forms an infinite-dimensional real vector space, closed under linear combinations and pointwise products, upon which the definite integral operates as a continuous, positive, linear functional.
 
 ### The Algebra of Riemann Integrable Functions
 Let $[a, b] \subset \mathbb{R}$ be a non-degenerate compact interval with $a < b$. The space of all real-valued functions defined on $[a, b]$ is denoted by $\mathbb{R}^{[a, b]}$. Under the standard operations of pointwise function addition:
