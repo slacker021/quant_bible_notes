@@ -19,7 +19,7 @@ $$
 b_n^i - a_n^i = \frac{b^i - a^i}{2^{n-1}}. \tag{2}
 $$
 
-For each fixed $i \in \{1, \dots, m\}$, $([a_n^i, b_n^i])_{n=1}^\infty$ is a nested sequence of closed bounded intervals in $\mathbb{R}$ whose lengths satisfy $\lim_{n \to \infty} (b_n^i - a_n^i) = \lim_{n \to \infty} 2^{-(n-1)}(b^i - a^i) = 0$ by step 2. By `Lemma: The Cauchy-Cantor Principle of Nested Intervals` (`Module 2, Chapter 3`), there exists a unique point $\xi^i \in \bigcap_{n=1}^\infty [a_n^i, b_n^i]$ for each $i \in \{1, \dots, m\}$. Defining $\xi = (\xi^1, \dots, \xi^m) \in \mathbb{R}^m$, it follows from step 1 that
+For each fixed $i \in \{1, \dots, m\}$, $([a_n^i, b_n^i])_{n=1}^\infty$ is a nested sequence of closed bounded intervals in $\mathbb{R}$ whose lengths satisfy $\lim_{n \to \infty} (b_n^i - a_n^i) = \lim_{n \to \infty} 2^{-(n-1)}(b^i - a^i) = 0$ by step 2. By The Cauchy-Cantor Principle of Nested Intervals (`Module 2, Chapter 3`), there exists a unique point $\xi^i \in \bigcap_{n=1}^\infty [a_n^i, b_n^i]$ for each $i \in \{1, \dots, m\}$. Defining $\xi = (\xi^1, \dots, \xi^m) \in \mathbb{R}^m$, it follows from step 1 that
 $$
 \xi \in \bigcap_{n=1}^\infty I_n \subseteq I. \tag{3}
 $$
@@ -42,5 +42,4 @@ $$
 Step 6 shows that the single set $G \in \mathcal{U}$ covers $I_N$, so $\{G\}$ is a finite subcover of $I_N$ from $\mathcal{U}$. This contradicts the construction of $I_N$ in step 1 as admitting no finite subcover from $\mathcal{U}$.
 
 Therefore, every open cover $\mathcal{U}$ of $I$ admits a finite subcover, and $I$ is compact.
-
 $$\textbf{Q.E.D.}$$

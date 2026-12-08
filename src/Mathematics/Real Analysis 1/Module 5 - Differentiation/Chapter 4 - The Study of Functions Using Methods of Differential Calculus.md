@@ -31,7 +31,7 @@ $$
 (see [[Proof of Differential Criteria for Interval Monotonicity]])
 
 >[!info]+ Remark: Asymmetry Between Strict Positivity and Strict Monotonicity
->There is an essential structural asymmetry within the monotonicity theorem: while $f'(x) \ge 0$ is both necessary and sufficient for non-decreasing behavior, the condition $f'(x) > 0$ is sufficient, but strictly *not necessary*, for strict monotonicity. 
+>There is an essential structural asymmetry within the monotonicity theorem: while $f'(x) \ge 0$ is both necessary and sufficient for non-decreasing behavior, the condition $f'(x) > 0$ is sufficient, but strictly not necessary, for strict monotonicity. 
 >
 >Consider the canonical cubic monomial $f(x) = x^3$ on $\mathbb{R}$. For any pair $x_1 < x_2$, the strict inequality $x_1^3 < x_2^3$ holds, demonstrating that $f$ is strictly increasing across the real line. Nevertheless, its derivative $f'(x) = 3x^2$ vanishes at the origin: $f'(0) = 0$. The vanishing of the derivative at isolated points does not disrupt the global strict ordering of functional values.
 
@@ -70,7 +70,7 @@ $$
 
 ---
 # Extremal Topologies and Higher-Order Classification
-In [[Chapter 3 - The Basic Theorems of Differential Calculus#Fermat's Interior Extremum Lemma|Chapter 3]], Fermat's lemma established that if an interior point $x_0 \in (a, b)$ is a local extremum of a differentiable function, the derivative must vanish: $f'(x_0) = 0$. However, as demonstrated by the cubic monomial $f(x) = x^3$, the condition $f'(x_0) = 0$ is merely necessary, not sufficient. Differential calculus must therefore formulate constructive sufficient criteria to identify and classify extrema.
+[[Chapter 3 - The Basic Theorems of Differential Calculus|Fermat's lemma]] established that if an interior point $x_0 \in (a, b)$ is a local extremum of a differentiable function, the derivative must vanish: $f'(x_0) = 0$. However, as demonstrated by the cubic monomial $f(x) = x^3$, the condition $f'(x_0) = 0$ is merely necessary, not sufficient. Differential calculus must therefore formulate constructive sufficient criteria to identify and classify extrema.
 
 ### First-Derivative Sign Alternation
 The connection between the derivative's sign and functional monotonicity provides an immediate sufficient criterion for local extrema:
@@ -200,7 +200,7 @@ $$
 >```
 
 ### Classical Algebraic Inequalities via Differential Optimization
-The extremum criteria enable the derivation of fundamental inequalities that underpin classical analysis. Consider the parameterized real power function on the positive ray $(0, \infty)$:
+The extremum criteria enable the derivation of fundamental inequalities that underpin classical real analysis. Consider the parameterized real power function on the positive ray $(0, \infty)$:
 $$
 \begin{gather}
 \textbf{Theorem: The Generalized Power-Bernoulli Differential Inequality} \\[5mm]
@@ -264,7 +264,7 @@ $$
 The study of a curve requires understanding not only whether it rises or falls, but the nature of its curvature: does the trajectory bend upwards, holding water like a basin, or arch downwards like an umbrella? This geometric property is formalized through the concept of *convexity*.
 
 ### The Geometric Definition of Convexity
-Let $(a, b) \subset \mathbb{R}$ be an open interval. A real-valued function $f: (a, b) \to \mathbb{R}$ is termed *convex* (or *convex downward*) if the secant chord connecting any two points on its graph lies nowhere below the graph itself:
+Let $(a, b) \subset \mathbb{R}$ be an open interval. A real-valued function $f: (a, b) \to \mathbb{R}$ is *convex* if the secant chord connecting any two points on its graph lies nowhere below the graph itself:
 $$
 \begin{gather}
 \textbf{Definition: Convex and Strictly Convex Functions} \\[5mm]
@@ -275,7 +275,7 @@ f(\alpha_1 x_1 + \alpha_2 x_2) \le \alpha_1 f(x_1) + \alpha_2 f(x_2) \\[3.5mm]
 \end{gather}
 $$
 
-If the reversed inequality holds, $f$ is termed *concave* (or *convex upward*). The geometric substance of the definition of convexity states that the *epigraph* of the function:
+If the reversed inequality holds, $f$ is *concave*. The geometric substance of the definition of convexity states that the *epigraph* of the function:
 $$
 \begin{gather}
 \operatorname{epi}(f) := \{(x, y) \in \mathbb{R}^2 \mid x \in (a, b), \ y \ge f(x)\} \tag{12}
@@ -365,7 +365,7 @@ $$
 (see [[Proof of Supporting Tangent Characterization of Convexity]])
 
 ### Inflection Points and Convexity Inversion
-A point at which a curve transitions from one direction of convexity to the opposite is called an *inflection point*:
+A point at which a curve transitions from one direction of convexity to the opposite is an *inflection point*:
 $$
 \begin{gather}
 \textbf{Definition: Point of Inflection} \\[5mm]
@@ -417,7 +417,7 @@ write "$\\text{Inflexional Tangent } y = x$" at (0.1, -0.13) in orange, right
 ```
 
 ### Jensen's Generalized Convex Inequality
-The fundamental definition of convexity extends by mathematical induction from two weights to arbitrary finite convex combinations:
+The fundamental definition of convexity extends by [[Proof that Induction Works|induction]] from two weights to arbitrary finite convex combinations:
 $$
 \begin{gather}
 \textbf{Theorem: Jensen's Generalized Convex Inequality} \\[5mm]
@@ -547,7 +547,7 @@ $$
 
 ---
 # Indeterminate Forms and L'Hôpital's Asymptotic Rules
-Evaluating limits of ratios where both numerator and denominator simultaneously vanish or diverge is a recurring challenge in analysis. While Taylor polynomials resolve such limits near regular points, *L'Hôpital's rule* provides a universal criterion based on Cauchy's Mean Value Theorem.
+Evaluating limits of ratios where both numerator and denominator simultaneously vanish or diverge is a recurring challenge in classical real analysis. While Taylor polynomials resolve such limits near regular points, *L'Hôpital's rule* provides a universal criterion based on Cauchy's Mean Value Theorem.
 
 ### The General Ratio Limit Theorem
 $$

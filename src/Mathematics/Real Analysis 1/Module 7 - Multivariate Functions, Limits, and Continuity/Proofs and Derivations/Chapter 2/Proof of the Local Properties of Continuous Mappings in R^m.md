@@ -3,7 +3,8 @@ dg-publish: true
 ---
 Let $E \subseteq \mathbb{R}^m$ and $a \in E$. For $r > 0$, denote $B_E(a; r) := \{x \in E \mid d(x, a) < r\}$, and for any mapping $f : E \to \mathbb{R}^n$ let $\omega(f; A) := \sup_{x', x'' \in A} d(f(x'), f(x''))$ for $\emptyset \neq A \subseteq E$ and $\omega(f; a) := \inf_{r > 0} \omega(f; B_E(a; r))$.
 
-# Part 1: Oscillation Characterization of Continuity
+# Part 1
+### Forward Direction
 First, suppose $f : E \to \mathbb{R}^n$ is continuous at $a$, and let $\varepsilon > 0$ be given. Then there exists $\delta > 0$ such that for all $x \in E$,
 $$
 \begin{gather}
@@ -24,6 +25,7 @@ $$
 $$
 Since $\varepsilon > 0$ is arbitrary, step 3 forces $\omega(f; a) = 0$.
 
+### Backward Direction
 Conversely, suppose $\omega(f; a) = 0$, and let $\varepsilon > 0$ be given. By the definition of the infimum, there exists $\delta > 0$ such that $\omega(f; B_E(a; \delta)) < \varepsilon$. (Note that $r \mapsto \omega(f; B_E(a; r))$ is non-decreasing, so $\omega(f; B_E(a; r)) < \varepsilon$ for all $0 < r \le \delta$ as well.) Since $a \in B_E(a; \delta)$, for every $x \in B_E(a; \delta)$:
 $$
 \begin{gather}
@@ -33,7 +35,7 @@ $$
 Step 4 shows that $d(x, a) < \delta$ with $x \in E$ implies $d(f(x), f(a)) < \varepsilon$, so $f$ is continuous at $a$.
 
 ---
-# Part 2: Local Boundedness
+# Part 2
 Suppose $f : E \to \mathbb{R}^n$ is continuous at $a$. Applying the $\varepsilon$–$\delta$ definition of continuity at $a$ with $\varepsilon = 1$ yields $\delta > 0$ such that for every $x \in B_E(a; \delta)$,
 $$
 \begin{gather}
@@ -49,7 +51,7 @@ $$
 Setting $M := 1 + d(f(a), 0)$ gives $d(f(x), 0) < M$ for all $x \in B_E(a; \delta)$, so $f$ is bounded on $B_E(a; \delta)$.
 
 ---
-# Part 3: Continuity of Composition
+# Part 3
 Let $X \subseteq \mathbb{R}^m$, $Y \subseteq \mathbb{R}^n$, $f : X \to \mathbb{R}^n$ with $f(X) \subseteq Y$, and $g : Y \to \mathbb{R}^k$. Suppose $f$ is continuous at $x_0 \in X$ and $g$ is continuous at $y_0 := f(x_0) \in Y$. Let $\varepsilon > 0$ be given. By continuity of $g$ at $y_0$, there exists $\eta > 0$ such that for all $y \in Y$,
 $$
 \begin{gather}
@@ -71,7 +73,7 @@ $$
 Thus $g \circ f$ is continuous at $x_0$.
 
 ---
-# Part 4: Local Sign Preservation
+# Part 4
 Let $f : E \to \mathbb{R}$ be continuous at $a \in E$ with $f(a) \neq 0$.
 
 If $f(a) > 0$, set $\varepsilon := f(a)/2 > 0$. By continuity of $f$ at $a$, there exists $\delta > 0$ such that for all $x \in B_E(a; \delta)$, $|f(x) - f(a)| < f(a)/2$, whence:
@@ -89,7 +91,7 @@ $$
 In both cases, $f$ preserves the sign of $f(a)$ on $B_E(a; \delta)$ and satisfies $|f(x)| > |f(a)|/2 > 0$ for all $x \in B_E(a; \delta)$.
 
 ---
-# Part 5: Algebra of Scalar Continuous Functions
+# Part 5
 Let $f, g : E \to \mathbb{R}$ be continuous at $a \in E$, and let $\alpha, \beta \in \mathbb{R}$.
 
 For any $x \in E$, the triangle inequality gives:

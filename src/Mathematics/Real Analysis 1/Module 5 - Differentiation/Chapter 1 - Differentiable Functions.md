@@ -2,10 +2,10 @@
 dg-publish: true
 ---
 # Local Linear Approximation
-The foundational concepts of real analysis established in preceding modules govern how mathematical mappings behave under spatial transformations. In [[Chapter 1 - Basic Definition of Continuity|Module 4]], continuity emerged as the mathematical formulation of proximity preservation: a mapping is continuous if it maps sufficiently close points in a domain to arbitrarily close points in a codomain. Yet, while continuity guarantees stability, it remains qualitatively blind to direction, rate, and dynamical momentum. A continuous curve may turn violently, fracture into infinite directional oscillations, or present vertical precipices that defy physical realization.
+The foundational concepts of real analysis established in preceding modules govern how mathematical mappings behave under spatial transformations. Yet, while continuity guarantees stability, it remains qualitatively blind to direction, rate, and dynamical momentum. A continuous curve may turn violently, fracture into infinite directional oscillations, or present vertical precipices that defy physical realization.
 
 ### Fundamental Application: Rates of Change
-To model rates of change—velocity *vectors*, elastic deformations, marginal pricing dynamics, and other phenomena across the quantitative sciences—real analysis requires a structure that is strictly more refined than topological proximity: The principle of *local linear approximation*. 
+To accurately model rates of change, Real Analysis requires a structure that is strictly more refined than topological proximity: The principle of *local linear approximation*. 
 
 The differential calculus of a single real variable addresses a fundamental question: Given a non-linear mapping $f: E \to \mathbb{R}$, under what circumstances can its behavior in an immediate neighborhood of an anchor point $x_0$ be replaced by a simple affine function $x \mapsto c_0 + c_1(x - x_0)$ such that the resulting error vanishes faster than the displacement $x - x_0$? The investigation of this question yields the twin concepts of the *derivative* and the *differential*. 
 
@@ -13,7 +13,7 @@ The differential calculus of a single real variable addresses a fundamental ques
 # Historical Context: The Kepler Problem
 
 ### Kinematics and the Velocity Vector
-Although real analysis follows the tradition of abstract mathematical inquiry that is independent of empirical observation in the real world, the historical and conceptual origin of differential calculus resides in kinematics. Consider a point particle of mass $m$ traversing a curvilinear trajectory in a *Euclidean* plane, whose spatial coordinates at time $t$ are governed by the continuous *parametric* equations:
+The historical and conceptual origin of differential calculus resides in kinematics. Consider a point particle of mass $m$ traversing a curvilinear trajectory in a *Euclidean* plane, whose spatial coordinates at time $t$ are governed by the continuous *parametric* equations:
 $$
 \begin{gather}
 \vec{r}(t) = \big(x(t), y(t)\big) \tag{1}
@@ -36,7 +36,7 @@ $$
 As the sampling window $\Delta t$ approaches zero, the chordal vector of step 3 tends toward a limiting vector that is tangent to the spatial trajectory. The operation of determining the instantaneous velocity of a vector mapping reduces to evaluating the limiting rates of change of its scalar component functions. Thus, the theory of limiting rates of change for scalar mappings of a single real variable must first be constructed. 
 
 ### The Hierarchy of Local Polynomial Approximations
-The central ambition of differential calculus is the approximation of complex functions by elementary polynomials. Let $E \subseteq \mathbb{R}$, let $f: E \to \mathbb{R}$, and consider an accumulation point $x_0 \in E \cap E'$. 
+Let $E \subseteq \mathbb{R}$, let $f: E \to \mathbb{R}$, and consider an accumulation point $x_0 \in E \cap E'$. 
 
 The zeroth-order approximation problem seeks a constant function $P_0(x) := c_0$ that best reproduces the value of $f(x)$ near $x_0$, meaning the approximation error is an infinitesimal of order higher than a constant as $x \to x_0$:
 $$
@@ -44,7 +44,7 @@ $$
 f(x) - c_0 = o(1) \quad \text{as } E \ni x \to x_0 \tag{4}
 \end{gather}
 $$
-By virtue of the [[Chapter 2 - Limits of Functions#Asymptotic Comparison and Landau Notation|Landau asymptotic notation]] established in Module 3, the condition of step 4 is equivalent to $\lim_{E \ni x \to x_0} (f(x) - c_0) = 0$, which forces $c_0 = \lim_{E \ni x \to x_0} f(x)$. If $f$ is continuous at $x_0$, this constant is uniquely determined as:
+By virtue of [[Chapter 2 - Limits of Functions#Asymptotic Comparison and Landau Notation|Landau asymptotic notation]], the condition of step 4 is equivalent to $\lim_{E \ni x \to x_0} (f(x) - c_0) = 0$, which forces $c_0 = \lim_{E \ni x \to x_0} f(x)$. If $f$ is continuous at $x_0$, this constant is uniquely determined as:
 $$
 \begin{gather}
 c_0 = f(x_0) \tag{5}
@@ -67,7 +67,7 @@ $$
 Whenever the limit of step 7 exists as a finite real number, the affine polynomial $P_1(x) = f(x_0) + c_1(x - x_0)$ provides the unique best linear approximation to $f$ near $x_0$. This linear term constitutes the differential, and its slope is the derivative.
 
 >[!danger]+ Intuition: The Microscope Principle
->The operational meaning of differentiability can be conceptualized through an analytical microscope centered at the graph point $(x_0, f(x_0))$. If an observer progressively increases the magnification power of the lens, the field of view compresses to an infinitesimal neighborhood $(x_0 - \delta, x_0 + \delta)$. 
+>The operational meaning of differentiability can be conceptualized through an analytical microscope centered at the graph point $(x_0, f(x_0))$. Progressively increasing the magnification power of the lens compresses the field of view to an infinitesimal neighborhood $(x_0 - \delta, x_0 + \delta)$. 
 >
 >For a generic continuous function, increasing magnification may reveal persistent jaggedness, corners, or self-similar oscillations. However, for a *differentiable* function, the curvature relaxes under high magnification: the graph sheds its non-linear deviations and becomes indistinguishable from a straight line. Differentiability is the mathematical guarantee that sufficiently small spatial scales are locally flat.
 
@@ -75,9 +75,9 @@ Whenever the limit of step 7 exists as a finite real number, the affine polynomi
 # Pointwise Differentiability and the Differential
 
 ### Domain Topology and the Necessity of Accumulation Points
-In [[Chapter 1 - Basic Definition of Continuity#The Isolated Point Phenomenon|Module 4]], it was demonstrated that continuity holds vacuously at every isolated point $a \in E \setminus E'$ of a domain, because a sufficiently small neighborhood contains no other domain points to contradict the proximity condition. 
+ [[Chapter 1 - Basic Definition of Continuity|Continuity holds vacuously]] at every isolated point $a \in E \setminus E'$ of a domain, because a sufficiently small neighborhood contains no other domain points to contradict the proximity condition. 
 
-For differentiability, such vacuous behavior is intolerable. Constructing a rate of change requires forming a difference quotient, which in turn requires evaluating the function at points $x \in E$ distinct from $x_0$. Consequently, differentiability is defined strictly at points $x_0 \in E$ that are *accumulation points* (limit points) of $E$:
+For differentiability, such vacuous behavior is intolerable. Constructing a rate of change requires forming a difference quotient, which in turn requires evaluating the function at points $x \in E$ distinct from $x_0$. Consequently, differentiability is defined strictly at points $x_0 \in E$ that are *accumulation points*—limit points—of $E$:
 $$
 \begin{gather}
 x_0 \in E \cap E' \tag{8}
@@ -179,7 +179,6 @@ $$
 \frac{df(x_0)}{dx} = A(x_0) \tag{17}
 \end{gather}
 $$
-The Leibniz notation $\frac{df}{dx}$ is thus revealed not as an informal heuristic fraction of infinitesimals, but as the rigorous ratio of two linear functionals defined on the displacement space.
 
 >[!warning]+ Warning: The Functional Nature of Differentials
 >It is a common pedagogical error to confuse the differential $df(x_0)$ with a specific numerical value. The differential $df(x_0)$ is an operator: it accepts an argument $h$ and produces the linear estimate of the functional change. 
@@ -240,7 +239,7 @@ The auxiliary function $\psi(x)$ acts as a *continuous local secant slope*. For 
 >[!info]+ Remark: Elegance of Carathéodory's Theorem
 >The Carathéodory criterion converts an analytical limit problem into an exact algebraic factorization:
 >$$f(x) - f(x_0) = \psi(x)(x - x_0) \tag{18}$$
->Because $\psi$ is continuous at $x_0$, all limit operations can be executed via the basic algebra of continuous functions established in [[Chapter 2 - Properties of Continuous Functions|Module 4, Chapter 2]]. When composing functions $g(f(x))$, the linear factor factorizes through without ever encountering a zero-division trap. 
+>Because $\psi$ is continuous at $x_0$, all limit operations can be executed via the [[Chapter 2 - Properties of Continuous Functions|basic algebra of continuous functions]]. When composing functions $g(f(x))$, the linear factor factorizes through without ever encountering a zero-division trap. 
 >
 >The equation of step 18 is also referred to as *point-slope* form. 
 
@@ -437,10 +436,9 @@ $$
 Whether a particle's trajectory is parametrized as $(x(t), y(t))$ or transformed under a rotated Cartesian basis $(x', y')$, the resulting geometric tangent vector aligns with the identical physical direction.
 
 ---
-# Some Important Derivatives
-With the basic properties of derivatives having been explored, certain derivatives command so much precedence such that they deserve to be generalized. These derivatives act as components of more complicated derivatives, with the latter being so complicated that it is impractical and tedious to have those be generalized. 
+#  Some Useful Derivates
 
-It was in [[Chapter 2 - Limits of Functions|second chapter of the third module]] that the three fundamental trigonometric identities were defined and explored. These three fundamental trigonometric identities can be "flipped" to reveal their reciprocals: 
+The [[Chapter 2 - Limits of Functions|three fundamental trigonometric identities]] can be "flipped" to reveal their reciprocals: 
 $$
 \begin{gather}
 \textbf{Definition: Reciprocal Trigonometric Functions and Identities} \\[5mm]

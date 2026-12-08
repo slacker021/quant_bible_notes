@@ -6,7 +6,7 @@ Let $V$ be a finite-dimensional vector space over $\mathbb{C}$ ([[Chapter 1 - Fo
 For each $j \in \{1, \dots, r\}$, $\operatorname{null} q_j(T)$ is a $T$-invariant subspace of $V$ by [[Proof of Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials]]. When $r = 1$, $q_1(T) = q(T) = 0_{\mathcal{L}(V)}$ gives $\operatorname{null} q_1(T) = V$, and taking $e_1(z) := 1$ yields $P_1 = I_V$, establishing all conclusions directly. Assume henceforth that $r \ge 2$.
 
 ---
-### Part 1: Direct-Sum Decomposition by Induction on $r$
+# Part 1
 Proceed by induction on $r \ge 2$. For the base case $r = 2$, $q(z) = q_1(z) q_2(z)$ with $q_1, q_2$ coprime. By [[Proof of Bezout's Identity for Coprime Complex Polynomials]], there exist $a, b \in \mathcal{P}(\mathbb{C})$ such that $a(z) q_1(z) + b(z) q_2(z) = 1$. By [[Proof of Algebraic Properties of Operator Polynomial Evaluation]],
 $$
 \begin{gather}
@@ -35,7 +35,7 @@ V = \operatorname{null} q_1(T) \oplus \operatorname{null} q_2(T) \oplus \cdots \
 $$
 
 ---
-### Part 2: Polynomial Spectral Projections
+# Part 2
 For each $j \in \{1, \dots, r\}$, define $h_j(z) := \prod_{i \neq j} q_i(z) \in \mathcal{P}(\mathbb{C})$, so $q(z) = q_j(z) h_j(z)$. Because $q_j$ is coprime to each $q_i$ for $i \neq j$, [[Proof of Unique Linear Factorization of Complex Polynomials]] ensures that $q_j$ and $h_j$ are coprime. By [[Proof of Bezout's Identity for Coprime Complex Polynomials]], there exist $a_j, b_j \in \mathcal{P}(\mathbb{C})$ such that $a_j(z) q_j(z) + b_j(z) h_j(z) = 1$. Define $e_j(z) := b_j(z) h_j(z) \in \mathcal{P}(\mathbb{C})$ and $P_j := e_j(T) = b_j(T) h_j(T) \in \mathcal{L}(V)$. By [[Proof of Algebraic Properties of Operator Polynomial Evaluation]],
 $$
 \begin{gather}

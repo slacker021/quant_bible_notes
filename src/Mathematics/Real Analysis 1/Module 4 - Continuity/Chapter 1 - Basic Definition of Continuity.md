@@ -2,9 +2,9 @@
 dg-publish: true
 ---
 # Foundations of Continuity and Discontinuity
-Mathematical models across the quantitative sciences rely fundamentally on the preservation of proximity. When an econometrician perturbs a risk factor, an engineer alters an external load, a neurobiologist measures an incoming sensory stimulus, or an options market maker hedges an inventory position, the validity of the underlying model depends upon whether a sufficiently small adjustment in the input guarantees a controlled, bounded change in the output state. The rigorous formulation of this stability property is *continuity*.
+Mathematical models rely fundamentally on the preservation of proximity, where the validity of the underlying model depends upon whether a sufficiently small adjustment in the input guarantees a controlled, bounded change in the output state. The rigorous formulation of this stability property is *continuity*.
 
-In classical analysis, continuity is not an innate property of physical space, nor is it merely the absence of visual breaks in a drawn curve. Rather, it is a precise metric and topological regularity condition governing how mappings interact with domain topologies, accumulation points, and neighborhood filter bases. 
+In classical reala analysis, continuity is not an innate property of physical space, nor is it merely the absence of visual breaks in a drawn curve. Rather, it is a precise metric and topological regularity condition governing how mappings interact with domain topologies, accumulation points, and neighborhood filter bases. 
 
 ---
 # Pointwise Continuity
@@ -76,7 +76,7 @@ $$\begin{gather}
 
 Because an isolated point $a \in E$ admits an open radius $\delta_0 > 0$ such that $(a - \delta_0, a + \delta_0) \cap E = \{a\}$, the antecedent $|x - a| < \delta_0$ for $x \in E$ forces $x = a$. The consequent $|f(a) - f(a)| = 0 < \varepsilon$ is satisfied unconditionally for every $\varepsilon > 0$. 
 
-Consequently, continuity at an isolated point carries zero analytical information regarding the functional behavior of $f$; it is a purely topological artifact of domain isolation. The substantive mathematical theory of continuity resides entirely at accumulation points $a \in E \cap E'$: 
+Consequently, continuity at an isolated point carries zero analytical information regarding the functional behavior of $f$; it is a purely topological artifact of domain isolation. The substantive theory of continuity resides entirely at accumulation points $a \in E \cap E'$: 
 $$\begin{gather}
 \textbf{Theorem: Commutation of Continuous Mappings with Accumulation Limits} \\[5mm]
 \text{Let } E \subseteq \mathbb{R}, \text{ let } f: E \to \mathbb{R}, \text{ and let } a \in E \cap E'. \\[2mm]
@@ -100,7 +100,7 @@ $$\begin{gather}
 \text{1. Cauchy Metric Bound:} \quad &\forall \varepsilon > 0, \ \exists \delta > 0, \ \forall x \in E \ \big(|x - a| < \delta \implies |f(x) - f(a)| < \varepsilon\big). \\[2mm]
 \text{2. Topological Neighborhoods:} \quad &\forall V(f(a)), \ \exists U(a) \quad \text{such that} \quad f(U(a) \cap E) \subseteq V(f(a)). \\[2mm]
 \text{3. Heine Sequential Sampler:} \quad &\forall \{x_n\}_{n=1}^\infty \subseteq E, \ \left(\lim_{n \to \infty} x_n = a \implies \lim_{n \to \infty} f(x_n) = f(a)\right). \\[2mm]
-\text{4. Filter Base Limit:} \quad &\lim_{\mathcal{B}_a} f(x) = f(a), \ \text{where } \mathcal{B}_a := \{U(a) \cap E \mid U(a) \text{ is an open neighborhood of } a\}. \\[2mm]
+\text{4. Filter Base Limit:} \quad &\lim_{\mathcal{B}_a} f(x) = f(a), \ \text{where } \mathcal{B}_a := \{U(a) \cap E \mid U(a) \text{ is an open} \\ \text{neighborhood of } a\}. \\[2mm]
 \text{5. Cauchy Local Oscillation:} \quad &\omega(f; a) := \lim_{\delta \to 0^+} \omega(f; U_\delta(a) \cap E) = 0.
 \end{align}
 \end{gather}$$
@@ -139,7 +139,7 @@ draw an arrow from (0.3, 5.3) to (-2.9, -1.6) in green, thick, labelled "$(5) \\
 ### Analysis of the Five Pillars
 1. **The Cauchy Metric Formulation:** Serves as the computational baseline. By explicitly constructing $\delta$ as a functional dependent on both the location $a$ and the error bound $\varepsilon$ (i.e., $\delta = \delta(\varepsilon; a)$), the analyst obtains concrete control over bounds.
 2. **The Topological Neighborhood Formulation:** Decouples continuity from distance metrics. It establishes that continuity is fundamentally about the preservation of open sets, providing the direct foundation for modern geometry and general topology.
-3. **The Heine Sequential Criterion:** Translates the static geometry of metric intervals into dynamic temporal processes. A mapping is continuous if and only if it preserves the limits of all converging sequences. This forms the analytical bridge connecting discrete numerical schemes, Monte Carlo approximations, and tree models to continuous-time limits.
+3. **The Heine Sequential Criterion:** Translates the static geometry of metric intervals into dynamic temporal processes. A mapping is continuous if and only if it preserves the limits of all converging sequences. 
 4. **The Filter Base Formulation:** Provides a coordinate-free limit concept over the system of non-punctured neighborhoods $\mathcal{B}_a := \{U(a) \cap E\}$. Unlike punctured limit bases, retaining the anchor point $a$ inside every filter element ensures that the limit over the base coincides with the functional value $f(a)$.
 5. **The Cauchy Oscillation Criterion:** Measures the internal dispersion of the function. For any non-empty set $X \subseteq E$, the oscillation is defined as:
 $$\omega(f; X) := \sup_{x_1, x_2 \in X} |f(x_1) - f(x_2)| = \sup_{x \in X} f(x) - \inf_{x \in X} f(x) \tag{2}$$
@@ -159,7 +159,7 @@ Moving from pointwise continuity to continuity on entire domains requires examin
 $$\begin{gather}
 \textbf{Definition: Relative Open and Closed Subsets} \\[5mm]
 \text{Let } E \subseteq \mathbb{R}. \text{ A subset } U \subseteq E \text{ is \textit{relatively open} in } E \text{ if there exists an open set } G \subseteq \mathbb{R} \\[2mm]
-\text{such that } U = G \cap E. \text{ Similarly, } K \subseteq E \text{ is \textit{relatively closed} in } E \text{ if } K = F \cap E \text{ for some closed } F \subseteq \mathbb{R}.
+\text{such that } U = G \cap E. \\[2mm] \text{ Similarly, } K \subseteq E \text{ is \textit{relatively closed} in } E \text{ if } K = F \cap E \text{ for some closed } F \subseteq \mathbb{R}.
 \end{gather}$$
 
 $$\begin{gather}
@@ -337,7 +337,7 @@ $$
 
 ---
 # The Pathological Gallery (Classical Counterexamples)
-Counterexamples in analysis serve as formal boundary tests for analytical concepts. The following classical constructions illustrate the edge behaviors of functional continuity.
+Counterexamples in real analysis serve as formal boundary tests for analytical concepts. The following classical constructions illustrate the edge behaviors of functional continuity.
 
 ### 1. The Dirichlet Function: Nowhere Continuous
 Consider the indicator function of the rational field within the real numbers:
@@ -352,7 +352,7 @@ $$\begin{gather}
 ##### Analytical Assessment 
 By the density of both the rational numbers $\mathbb{Q}$ and the irrational numbers $\mathbb{R} \setminus \mathbb{Q}$, every open interval $(a - \delta, a + \delta)$, regardless of how small $\delta > 0$ is chosen, contains points mapping to $1$ and points mapping to $0$. Choosing an error tolerance $\varepsilon_0 = \frac{1}{2}$ guarantees that the Cauchy metric condition fails for every point $a \in \mathbb{R}$. 
 
-Furthermore, because every directional half-interval $(a - \delta, a)$ and $(a, a + \delta)$ contains dense subsets of both rational and irrational numbers, neither the left-hand nor the right-hand functional limit exists. This renders every point an essential discontinuity of the second kind. The total breakdown of continuity across $\mathbb{R}$ causes standard Riemann integration to fail, establishing the necessity for Lebesgue measure theory.
+Furthermore, because every directional half-interval $(a - \delta, a)$ and $(a, a + \delta)$ contains dense subsets of both rational and irrational numbers, neither the left-hand nor the right-hand functional limit exists. This renders every point an essential discontinuity of the second kind.
 
 ### 2. Thomae’s Function: Rational Discontinuity, Irrational Continuity
 Consider the function $R: (0, 1) \to \mathbb{R}$, introduced by *Carl Johannes Thomae*, defined by:

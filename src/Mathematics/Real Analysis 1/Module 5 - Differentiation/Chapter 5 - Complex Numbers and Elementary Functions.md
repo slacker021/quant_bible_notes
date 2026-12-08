@@ -6,7 +6,7 @@ dg-publish: true
 ### Construction of the Field of Complex Numbers
 The structural progression of real analysis begins with the continuum of real numbers $\mathbb{R}$, constructed as the unique complete ordered field. While the real field provides a rigorous foundation for the topology of metric spaces and the calculus of real-valued functions, it exhibits an algebraic deficiency: the polynomial equation $x^2 + 1 = 0$ admits no solution within $\mathbb{R}$. The pursuit of algebraic closure necessitates an extension of the real line into a two-dimensional continuum: *complex* numbers, which is usually explored in greater detail in *complex analysis*. 
 
-Historically, quantities whose squares are negative were regarded with suspicion, designated by René Descartes as *imaginary*. However, rigorous real analysis abandons mystical interpretations in favor of structural definitions. The field of complex numbers $\mathbb{C}$ is constructed rigorously as the Cartesian product $\mathbb{R}^2 := \mathbb{R} \times \mathbb{R}$, equipped with binary operations that extend the arithmetic of the real line while preserving the field axioms: 
+Historically, quantities whose squares are negative were regarded with suspicion, designated by René Descartes as *imaginary*. However, rigorous real analysis abandons mystical interpretations in favor of structural definitions. The field of complex numbers $\mathbb{C}$ is constructed as the Cartesian product $\mathbb{R}^2 := \mathbb{R} \times \mathbb{R}$, equipped with binary operations that extend the arithmetic of the real line while preserving the field axioms: 
 $$
 \begin{gather}
 \textbf{Definition: The Field of Complex Numbers} \\[5mm]
@@ -18,7 +18,7 @@ $$
 $$
 (see [[Proof of Algebraic and Metric Completeness of C]])
 
-Under these operations, the additive identity is $(0, 0)$, and the multiplicative identity is $(1, 0)$. The additive inverse of $(x, y)$ is $(-x, -y)$. For every non-zero element $(x, y) \neq (0, 0)$, the real value $x^2 + y^2$ is strictly positive, and the multiplicative inverse is given by:
+Under these operations, the additive identity is $(0, 0)$ and multiplicative identity is $(1, 0)$. The additive inverse of $(x, y)$ is $(-x, -y)$. For every non-zero element $(x, y) \neq (0, 0)$, the real value $x^2 + y^2$ is strictly positive, and the multiplicative inverse is given by:
 $$
 \begin{gather}
 (x, y)^{-1} = \left( \frac{x}{x^2 + y^2}, -\frac{y}{x^2 + y^2} \right) \tag{1}
@@ -73,7 +73,7 @@ $$
 >Unlike the real continuum $\mathbb{R}$, the field $\mathbb{C}$ cannot be endowed with the structure of an ordered field. In any ordered field, the square of every non-zero element must be positive ($a^2 > 0$). In $\mathbb{C}$, if an order compatible with the field operations existed, the identity $1 = 1^2 > 0$ and the definition $i^2 = -1$ would force $-1 > 0$, yielding the contradiction $0 = 1 + (-1) > 0$. Thus, total order relations must be abandoned in favor of metric and topological structures.
 
 ### Convergence in the Complex Plane
-To establish analysis on $\mathbb{C}$, the field is endowed with the standard *Euclidean modulus* (or absolute value). For any $z = x + iy \in \mathbb{C}$, the modulus $|z|$ is defined as the non-negative real square root:
+To establish analysis on $\mathbb{C}$, the field is endowed with the standard *Euclidean modulus*or absolute value. For any $z = x + iy \in \mathbb{C}$, the modulus $|z|$ is defined as the non-negative real square root:
 $$
 \begin{gather}
 |z| := \sqrt{z \overline{z}} = \sqrt{x^2 + y^2} \tag{9}
@@ -119,7 +119,7 @@ $$
 
 The geometry of complex arithmetic is visualized in the complex Argand plane:
 ```easy-tikz
-title $\text{Geometric Representation of Complex Arithmetic in the Argand Plane}$
+title $\text{Complex Arithmetic in the Argand Plane}$
 xlabel $\operatorname{Re}(z)$
 ylabel $\operatorname{Im}(z)$
 show x from -1.0 to 6.5 and y from -2.0 to 4.5
@@ -140,10 +140,9 @@ write "$z_1 = x_1 + i y_1$" at (3.7, 1.0) in cyan, right
 write "$z_2 = x_2 + i y_2$" at (1.3, 3.4) in orange, left
 write "$z_1 + z_2$" at (5.1, 4.6) in green, right
 write "$\\overline{z}_1 = x_1 - i y_1$" at (3.7, -1.2) in red, right
-write "$\\text{Parallelogram Addition Rule}$" at (2.2, 4.8) in gray, center
-
+write "$\text{Parallelogram Addition Rule}$" at (0.95, 4.3) in gray, center
 ```
-The geometric representation illustrates that complex addition conforms to the vector addition parallelogram law in $\mathbb{R}^2$, while conjugation corresponds to specular reflection across the horizontal real axis.
+The representation illustrates that complex addition conforms to the vector addition parallelogram law in $\mathbb{R}^2$, while conjugation corresponds to specular reflection across the horizontal real axis.
 
 >[!danger]+ Intuition: The Field with Spatial Vision
 >The real number line confines analytical movement to a one-dimensional rail: a point can only move left or right. Singularities or obstacles completely sever connectedness. In contrast, the complex continuum equips numbers with two-dimensional spatial vision. Algebraic obstructions that appear impassable on the real axis (such as $x^2 + 1 = 0$) are resolved by stepping orthogonally into the imaginary dimension. The complex plane transforms arithmetic into geometry and geometry into algebraic analysis.
@@ -251,9 +250,8 @@ z_1 z_2 = (r_1 e^{i\theta_1})(r_2 e^{i\theta_2}) = (r_1 r_2) e^{i(\theta_1 + \th
 $$
 Thus, multiplication by a complex number $z = r e^{i\theta}$ corresponds geometrically to a spiral dilation: scaling by $r$ combined with a counterclockwise rotation through an angle $\theta$.
 
-The unit circle and complex rotation are visualized below:
 ```easy-tikz
-title $\text{Euler's Identity and Polar Rotation on the Complex Unit Circle}$
+title $\text{Euler's Identity \& Polar Rotation on the Complex Unit Circle}$
 xlabel $\operatorname{Re}(z)$
 ylabel $\operatorname{Im}(z)$
 show x from -1.6 to 1.6 and y from -1.4 to 1.4
@@ -273,7 +271,6 @@ write "$\\sin(\\theta)$" at (0.75, 0.35) in green, right
 write "$e^{i\\pi} = -1$" at (-1.05, 0.2) in red, left
 write "$1$" at (1.1, 0.1) in cyan, right
 write "$\\mathbb{S}^1 \\subset \\mathbb{C}$" at (0.0, 1.15) in cyan, center
-
 ```
 
 >[!info]+ Remark: Euler's Gem
@@ -334,7 +331,7 @@ $$
 $$
 (see [[Proof of D'Alembert Ratio Test for Complex Series]])
 
-A central theorem of analysis is that a power series defines an infinitely differentiable function within its open disk of convergence, and its derivative can be computed by differentiating the series term-by-term. Crucially, term-by-term differentiation preserves the radius of convergence identically: 
+A central theorem of real analysis is that a power series defines an infinitely differentiable function within its open disk of convergence, and its derivative can be computed by differentiating the series term-by-term. Crucially, term-by-term differentiation preserves the radius of convergence identically: 
 $$
 \begin{gather}
 \textbf{Proposition: Cauchy-Hadamard Derivative Invariance} \\[5mm]

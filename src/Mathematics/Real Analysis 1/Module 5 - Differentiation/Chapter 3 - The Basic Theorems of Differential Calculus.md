@@ -1,11 +1,11 @@
----
+﻿---
 dg-publish: true
 ---
 # Finite Increments and Local Polynomial Approximations
-In [[Chapter 1 - Differentiable Functions|Chapter 1]], differentiability was formulated through the geometry of local linear approximation: a mapping is differentiable at an anchor point if its functional variation decomposes into a continuous linear transformation and a residual that vanishes strictly faster than the perturbation of the argument. In [[Chapter 2 - The Basic Rules of Differentiation|Chapter 2]], the algebraic infrastructure of differentiation was developed, establishing operational formulas for combinations, products, compositions, inverses, and higher-order jets. Yet, despite their computational utility, those results remain strictly pointwise and local. A difference quotient evaluated at an isolated point $x_0$ yields information only within an arbitrarily small neighborhood of that point. Pointwise derivatives alone cannot determine whether a function increases globally across an interval, whether it assumes an extremal value, or how closely a higher-order polynomial tracks the global trajectory of the curve.
+Up until this point, only the differential of a function at a specific point was considered. However, the difference quotient evaluated at an isolated point $x_0$ yields information only within an arbitrarily small neighborhood of that point. Pointwise derivatives alone cannot determine whether a function increases globally across an interval, whether it assumes an extremal value, or how closely a higher-order polynomial tracks the global trajectory of the curve.
 
 ### From Pointwise Rates to Global Functional Deformation
-Consider a real-valued mapping $f: [a, b] \to \mathbb{R}$. If one only knows that $f'(x) > 0$ at a single anchor point $x_0 \in (a, b)$, one may deduce that $f(x) > f(x_0)$ in an immediate right-sided neighborhood and $f(x) < f(x_0)$ in an immediate left-sided neighborhood. However, this pointwise condition contains no information regarding the global ordering of values: $f$ could plummet precipitously outside that immediate neighborhood. 
+Consider a real-valued mapping $f: [a, b] \to \mathbb{R}$. If it is only known that $f'(x) > 0$ at a single anchor point $x_0 \in (a, b)$, it may be deduced that $f(x) > f(x_0)$ in an immediate right-sided neighborhood and $f(x) < f(x_0)$ in an immediate left-sided neighborhood. However, this pointwise condition contains no information regarding the global ordering of values: $f$ could plummet precipitously outside that immediate neighborhood. 
 
 To bridge this gap, real analysis establishes the *theorems on finite increments*. These theorems reveal that under suitable topological conditions, the macroscopic chord slope across a finite interval:
 $$
@@ -16,9 +16,7 @@ $$
 is not merely an arbitrary average, but is realized identically as the instantaneous tangent slope $f'(\xi)$ at some intermediate interior point $\xi \in (a, b)$. Consequently, knowing that a derivative is non-negative everywhere on an interval guarantees that the functional increment $f(b) - f(a)$ cannot be negative, welding local direction to global monotonicity.
 
 ### The Topological Foundations: Compactness, Extremal Values, and Differentiability
-The transition from local rates to global increments cannot occur within a purely algebraic framework. It demands the full topological machinery of the real continuum developed in [[Chapter 1 - Basic Properties of Real Numbers|Module 2]] and [[Chapter 2 - Properties of Continuous Functions|Module 4]]. 
-
-Specifically, the finite-increment theorems depend essentially on the [[Chapter 2 - Properties of Continuous Functions#The Second Weierstrass Theorem: Attainment of Extrema|Second Weierstrass Theorem]]: every continuous real-valued function defined on a compact interval $[a, b] \subset \mathbb{R}$ is bounded and attains its global maximum and minimum values. If a function attains an extremum at an interior point where a tangent line exists, the geometric inclination of that tangent line must be horizontal. This coupling between compactness, extremal attainment, and differential smoothness provides the structural engine for the entirety of classical differential analysis.
+The finite-increment theorems depend essentially on the [[Chapter 2 - Properties of Continuous Functions#The Second Weierstrass Theorem: Attainment of Extrema|Second Weierstrass Theorem]]: every continuous real-valued function defined on a compact interval $[a, b] \subset \mathbb{R}$ is bounded and attains its global maximum and minimum values. If a function attains an extremum at an interior point where a tangent line exists, the geometric inclination of that tangent line must be horizontal. This coupling between compactness, extremal attainment, and differential smoothness provides the structural engine for the entirety of classical differential calculus.
 
 ---
 # Extremal Topologies and Stationary Points
@@ -80,7 +78,7 @@ f'(x_0) = 0
 $$
 (see [[Proof of Fermat's Interior Extremum Lemma]])
 
-In the language of differentials established in [[Chapter 1 - Differentiable Functions#The Differential Operator|Chapter 1]], Fermat's lemma asserts that at an interior extremum, the differential 1-form vanishes:
+In the [[Chapter 1 - Differentiable Functions|language of differentials]], Fermat's lemma asserts that at an interior extremum, the differential 1-form vanishes:
 $$
 \begin{gather}
 df(x_0; h) = 0 \cdot h \equiv 0 \tag{3}
@@ -235,10 +233,8 @@ $$
 $$
 (see [[Proof of the Monotonicity Criterion for Differentiable Functions]])
 
-The proof follows directly from step 4: for any two points $x_1 < x_2$ in the interval, $f(x_2) - f(x_1) = f'(\xi)(x_2 - x_1)$ for some $\xi \in (x_1, x_2)$. Because $(x_2 - x_1) > 0$, the algebraic sign of $f(x_2) - f(x_1)$ is identical to the algebraic sign of $f'(\xi)$.
-
 ### The Rigid Constancy Identity and Uniqueness of Primitives
-A fundamental question of analysis is whether a rate of change of zero forces absolute immobility:
+A fundamental question of real analysis is whether a rate of change of zero forces absolute immobility:
 $$
 \begin{gather}
 \textbf{Corollary: Characterization of Constant Functions} \\[5mm]
@@ -293,9 +289,7 @@ Notice that setting $g(x) = x$ in step 11 immediately recovers Lagrange's Mean V
 Geometrically, consider the planar parametric curve $\vec{r}(t) = (g(t), f(t))$ for $t \in [a, b]$. The secant vector connecting the endpoints is $\Delta \vec{r} = (g(b) - g(a), f(b) - f(a))$. Cauchy's theorem asserts that there exists an interior parameter $\xi \in (a, b)$ such that the instantaneous tangent velocity vector $\vec{r}'(\xi) = (g'(\xi), f'(\xi))$ is collinear with the secant vector $\Delta \vec{r}$.
 
 ### The Darboux Intermediate-Value Property of Derivatives
-In [[Chapter 2 - Properties of Continuous Functions#The Generalized Darboux Intermediate-Value Property|Module 4]], it was proven that every continuous function satisfies the intermediate-value property. In [[Chapter 2 - The Basic Rules of Differentiation#Pathological Class D^1 \setminus C^1: Differentiability Without Derivative Continuity|Chapter 2]], the pathological mapping $f(x) = x^2 \sin(1/x)$ demonstrated that a derivative $f'(x)$ can be wildly discontinuous. This raises a fundamental structural question: Can a derivative experience an arbitrary jump discontinuity?
-
-Gaston Darboux proved in 1875 that the answer is negative: *all* derivatives—continuous or not—satisfy the intermediate-value property:
+Gaston Darboux proved in 1875 that all derivatives—continuous or not—satisfy the intermediate-value property:
 $$
 \begin{gather}
 \textbf{Darboux's Intermediate-Value Theorem for Derivatives: } \\[5mm]
@@ -335,13 +329,13 @@ $$
 # Taylor's Formula and Higher-Order Residual Control
 
 ### The Jet Approximation Problem Beyond Affine Bounds
-In Chapter 1, the differential $df(x_0; h) = f'(x_0)h$ was constructed as the unique linear map solving the first-order approximation problem:
+The differential $df(x_0; h) = f'(x_0)h$ [[Chapter 1 - Differentiable Functions|was constructed]] as the unique linear map solving the first-order approximation problem:
 $$
 \begin{gather}
 f(x) - \big(f(x_0) + f'(x_0)(x - x_0)\big) = o(x - x_0) \quad \text{as } x \to x_0 \tag{13}
 \end{gather}
 $$
-When investigating higher-order dynamical sensitivities—such as mechanical curvature, acceleration gradients, and financial convexity—an affine approximation becomes insufficient. One seeks a polynomial of degree $n$:
+When investigating higher-order dynamical sensitivities, an affine approximation becomes insufficient. A polynomial of degree $n$ must be constructed:
 $$
 \begin{gather}
 P_n(x_0; x) := c_0 + c_1(x - x_0) + c_2(x - x_0)^2 + \dots + c_n(x - x_0)^n \tag{14}
@@ -502,7 +496,7 @@ $$
 (see [[Proof of the Parity Invariance of Taylor Expansions]])
 
 ### Higher-Order Finite Differences and Derivative Representation
-The finite differences of order $k$ introduced in numerical calculus are connected to continuum derivatives via the mean value theorem:
+The finite differences of order $k$  are connected to continuum derivatives via the mean value theorem:
 $$
 \begin{gather}
 \textbf{Proposition: Finite Differences and Differential Representation} \\[5mm]
@@ -533,13 +527,12 @@ $$
 
 Notice that when $p = 1$ (a single node $x_1 = x_0$ of multiplicity $n$), Hermite's formula reproduces Taylor's formula with the Lagrange form of the remainder. When all $n_i = 1$ (distinct interpolation nodes), it reproduces the classical Lagrange interpolation error formula.
 
-
 ---
 # Canonical Maclaurin Expansions of Elementary Non-Logarithmic Systems
 When the expansion anchor is the origin $x_0 = 0$, the Taylor formula is customarily termed the *Maclaurin formula*. 
 
 ##### 1. Circular Trigonometric Systems ($\sin x$ and $\cos x$)
-In Chapter 2, the derivatives of the circular sine and cosine were determined to be periodic of period 4:
+The [[Chapter 2 - The Basic Rules of Differentiation|derivatives of the circular sine and cosine]] were determined to be periodic of period 4:
 $$
 \begin{gather}
 \sin^{(k)}(x) = \sin\left(x + k\frac{\pi}{2}\right), \quad \cos^{(k)}(x) = \cos\left(x + k\frac{\pi}{2}\right) \tag{24}
@@ -691,7 +684,7 @@ write "$\\text{Plateau of Non-Strict Extrema } y = 4$" at (2.45, 4.25) in brown,
 ```
 ### The Secant-Tangent Parallelism of Lagrange's Theorem
 ```easy-tikz
-title $\text{Lagrange's Finite-Increment Theorem: Parallel Chord and Tangent}$
+title $\text{Finite-Increment Theorem: Parallel Chord and Tangent}$
 xlabel $x$
 ylabel $y$
 show x from 0.0 to 7.5 and y from 0.0 to 6.0
@@ -711,12 +704,11 @@ write "$b$" at (6.5, 0.4) in gray, center
 write "$\\xi$" at (3.1, 0.4) in gray, center
 write "$\\text{Secant Slope: } \\frac{f(b) - f(a)}{b - a}$" at (4.05, 3.6) in orange, right
 write "$\\text{Parallel Tangent: } f'(\\xi)$" at (2.2, 4.0) in green, left
-
 ```
 
 ### Cauchy's Parametric Plane Curve Tangency
 ```easy-tikz
-title $\text{Cauchy's Theorem: Plane Parametric Chord and Velocity Alignment}$
+title $\text{Plane Parametric Chord and Velocity Alignment}$
 xlabel $x(t)$
 ylabel $y(t)$
 show x from 0.0 to 7.0 and y from 0.0 to 6.0
@@ -757,48 +749,25 @@ write "$P_3(x) = x - \\frac{x^3}{6} + \\frac{x^5}{120}$" at (-4, -1.3) in purple
 ---
 # Applications of the Basic Theorems of Differential Calculus
 
->[!example]- Example: Non-Linear Delta-Gamma Tracking Error Bounds via Lagrange Remainder (Quantitative Finance)
->In financial derivatives engineering, the market value of a portfolio of European options written on a underlying spot asset $S$ is modeled by a non-linear mapping $V(S)$. When an asset moves from its initial spot price $S_0$ by a finite displacement $h = \Delta S$ over a short rebalancing interval $[S_0 - \epsilon, S_0 + \epsilon]$, the portfolio manager constructs a *delta-gamma neutral hedge*. 
->
->The hedge eliminates the linear sensitivity $\Delta := V'(S_0)$ and the quadratic curvature sensitivity $\Gamma := V''(S_0)$ by taking offsetting positions in the underlying asset and liquid exchange-traded benchmark options. The unhedged residual financial exposure—termed the *tracking error*—is given by:
->$$
->\begin{gather}
->\varepsilon(h) := V(S_0 + h) - \left(V(S_0) + \Delta h + \frac{1}{2}\Gamma h^2\right) \tag{43}
->\end{gather}
->$$
->Under the classical Black–Scholes framework, the value function for an options portfolio is $C^\infty$ on $(0, \infty)$. Applying Taylor's theorem with the Lagrange form of the remainder of order $n = 2$ on the compact price interval $[S_0 - \epsilon, S_0 + \epsilon]$, there exists an intermediate spot price $\xi \in (S_0 - |h|, S_0 + |h|)$ such that:
->$$
->\begin{gather}
->\varepsilon(h) = \frac{V'''(\xi)}{3!} h^3 = \frac{1}{6} V'''(\xi) h^3 \tag{44}
->\end{gather}
->$$
->The third derivative of an option value with respect to the underlying asset is known as *speed* ($\text{Speed} := \frac{\partial^3 V}{\partial S^3} = \frac{\partial \Gamma}{\partial S}$). Let $M_3 := \sup_{S \in [S_0 - \epsilon, S_0 + \epsilon]} |V'''(S)|$ denote the maximum speed over the shock horizon. By virtue of the Lagrange remainder of step 44, the worst-case financial tracking error satisfies the rigorous deterministic bound:
->$$
->\begin{gather}
->|\varepsilon(h)| \le \frac{M_3}{6} |h|^3 \tag{45}
->\end{gather}
->$$
->The cubic decay of step 45 proves why delta-gamma hedging provides exceptional stability during normal volatility regimes: halving the asset displacement $h$ compresses the unhedged risk exposure by an entire factor of eight.
-
 >[!example]- Example: Potential Energy Stationary States and Equilibrium Stability via Fermat's Lemma (Classical Mechanics)
 >Consider a conservative one-dimensional mechanical system consisting of a rigid pendulum arm of length $L$ and mass $m$ attached to a non-linear torsional spring. When the arm is deflected by an inclination angle $\theta \in (-\pi, \pi)$ from the downward vertical, the net potential energy of the system is the sum of gravitational potential energy and elastic deformation energy:
 >$$
 >\begin{gather}
->V(\theta) := -mgL \cos(\theta) + \frac{1}{2}\kappa \theta^2 + \frac{1}{4}\beta \theta^4 \tag{46}
+>V(\theta) := -mgL \cos(\theta) + \frac{1}{2}\kappa \theta^2 + \frac{1}{4}\beta \theta^4 \tag{43}
 >\end{gather}
 >$$
 >where $\kappa > 0$ is the linear torsional stiffness and $\beta > 0$ represents the hardening non-linear elastic modulus. The system configuration space is the open interval $(-\pi, \pi)$.
 >
->According to the principle of virtual work, a static equilibrium configuration is one where the net generalized force $Q(\theta) := -V'(\theta)$ vanishes identically. Differentiating step 46:
+>According to the principle of virtual work, a static equilibrium configuration is one where the net generalized force $Q(\theta) := -V'(\theta)$ vanishes identically. Differentiating step 43:
 >$$
 >\begin{gather}
->V'(\theta) = mgL \sin(\theta) + \kappa \theta + \beta \theta^3 \tag{47}
+>V'(\theta) = mgL \sin(\theta) + \kappa \theta + \beta \theta^3 \tag{44}
 >\end{gather}
 >$$
 >By Fermat's Interior Extremum Lemma, any local minimum of $V(\theta)$ must occur at an interior stationary point $V'(\theta_0) = 0$. Because $\theta = 0$ yields $\sin(0) = 0$, $\theta_0 = 0$ is always a stationary point. Evaluating the second derivative:
 >$$
 >\begin{gather}
->V''(\theta) = mgL \cos(\theta) + \kappa + 3\beta \theta^2 \implies V''(0) = mgL + \kappa > 0 \tag{48}
+>V''(\theta) = mgL \cos(\theta) + \kappa + 3\beta \theta^2 \implies V''(0) = mgL + \kappa > 0 \tag{45}
 >\end{gather}
 >$$
 >Because $V''(0) > 0$, the downward vertical state $\theta = 0$ is a strict interior local minimum.
@@ -806,13 +775,13 @@ write "$P_3(x) = x - \\frac{x^3}{6} + \\frac{x^5}{120}$" at (-4, -1.3) in purple
 >Now suppose the system is inverted, such that the pendulum arm is balanced near the upward vertical $\phi := \theta - \pi \in (-\frac{\pi}{2}, \frac{\pi}{2})$, giving the inverted potential:
 >$$
 >\begin{gather}
->\widetilde{V}(\phi) := mgL \cos(\phi) + \frac{1}{2}\kappa \phi^2 + \frac{1}{4}\beta \phi^4 \tag{49}
+>\widetilde{V}(\phi) := mgL \cos(\phi) + \frac{1}{2}\kappa \phi^2 + \frac{1}{4}\beta \phi^4 \tag{46}
 >\end{gather}
 >$$
 >The first derivative is $\widetilde{V}'(\phi) = -mgL \sin(\phi) + \kappa \phi + \beta \phi^3$. Evaluating the curvature at the upward vertical $\phi = 0$:
 >$$
 >\begin{gather}
->\widetilde{V}''(0) = -mgL + \kappa \tag{50}
+>\widetilde{V}''(0) = -mgL + \kappa \tag{47}
 >\end{gather}
 >$$
 >- Case 1: If $\kappa > mgL$, $\widetilde{V}''(0) > 0$; the upward equilibrium is a strict local minimum and remains unconditionally stable.
@@ -824,54 +793,54 @@ write "$P_3(x) = x - \\frac{x^3}{6} + \\frac{x^5}{120}$" at (-4, -1.3) in purple
 >Suppose that during a gust encounter, the angle of attack shifts from $\alpha_1$ to $\alpha_2$. The macroscopic ratio of total lift variation to total moment variation is:
 >$$
 >\begin{gather}
->\frac{\Delta C_L}{\Delta C_m} = \frac{C_L(\alpha_2) - C_L(\alpha_1)}{C_m(\alpha_2) - C_m(\alpha_1)} \tag{51}
+>\frac{\Delta C_L}{\Delta C_m} = \frac{C_L(\alpha_2) - C_L(\alpha_1)}{C_m(\alpha_2) - C_m(\alpha_1)} \tag{48}
 >\end{gather}
 >$$
 >Both $C_L(\alpha)$ and $C_m(\alpha)$ are smooth functions on $[\alpha_1, \alpha_2]$. Provided that the pitch control surface prevents moment stagnation ($C_m'(\alpha) \neq 0$), Cauchy's Generalized Finite-Increment Theorem guarantees the existence of an intermediate angle of attack $\alpha^* \in (\alpha_1, \alpha_2)$ such that:
 >$$
 >\begin{gather}
->\frac{C_L(\alpha_2) - C_L(\alpha_1)}{C_m(\alpha_2) - C_m(\alpha_1)} = \frac{C_L'(\alpha^*)}{C_m'(\alpha^*)} \tag{52}
+>\frac{C_L(\alpha_2) - C_L(\alpha_1)}{C_m(\alpha_2) - C_m(\alpha_1)} = \frac{C_L'(\alpha^*)}{C_m'(\alpha^*)} \tag{49}
 >\end{gather}
 >$$
 >In aerodynamics, the ratio of derivatives $\frac{dC_m}{dC_L} = \frac{C_m'(\alpha)}{C_L'(\alpha)}$ defines the *static margin*:
 >$$
 >\begin{gather}
->K_n := -\frac{C_m'(\alpha)}{C_L'(\alpha)} = \frac{x_{np} - x_{cg}}{\bar{c}} \tag{53}
+>K_n := -\frac{C_m'(\alpha)}{C_L'(\alpha)} = \frac{x_{np} - x_{cg}}{\bar{c}} \tag{50}
 >\end{gather}
 >$$
 >where $x_{np}$ is the neutral point of the aircraft, $x_{cg}$ is the center of gravity, and $\bar{c}$ is the mean aerodynamic chord. 
 >
->Cauchy's theorem of step 52 proves that the macroscopic aerodynamic load shift experienced across an entire gust excursion is governed identically by the local static margin evaluated at an instantaneous intermediate angle of attack $\alpha^*$. Consequently, if the instantaneous static margin $K_n(\alpha)$ remains strictly positive throughout $(\alpha_1, \alpha_2)$, the total flight excursion cannot suffer a catastrophic uncommanded pitch divergence.
+>Cauchy's theorem of step 49 proves that the macroscopic aerodynamic load shift experienced across an entire gust excursion is governed identically by the local static margin evaluated at an instantaneous intermediate angle of attack $\alpha^*$. Consequently, if the instantaneous static margin $K_n(\alpha)$ remains strictly positive throughout $(\alpha_1, \alpha_2)$, the total flight excursion cannot suffer a catastrophic uncommanded pitch divergence.
 
 >[!example]- Example: Maximum Reaction Velocity in Autocatalytic Batch Processes via Rolle's Theorem (Chemical Kinetics)
 >In chemical reactor engineering, consider an isothermal liquid-phase batch reactor carrying out a second-order autocatalytic reaction of the form:
 >$$
 >\begin{gather}
->A + B \xrightarrow{k} 2B \tag{54}
+>A + B \xrightarrow{k} 2B \tag{51}
 >\end{gather}
 >$$
 >Let $C_{A0}$ and $C_{B0}$ denote the initial concentrations of reactant $A$ and catalyst product $B$ at time $t = 0$. The reaction extent is parametrized by the fractional conversion of the limiting reactant $X \in [0, 1]$, such that the instantaneous concentrations are:
 >$$
 >\begin{gather}
->C_A(X) = C_{A0}(1 - X), \quad C_B(X) = C_{B0} + C_{A0}X \tag{55}
+>C_A(X) = C_{A0}(1 - X), \quad C_B(X) = C_{B0} + C_{A0}X \tag{52}
 >\end{gather}
 >$$
 >According to the law of mass action, the reaction rate $R(X)$ (in moles per unit volume per second) is:
 >$$
 >\begin{gather}
->R(X) := k C_A(X) C_B(X) = k C_{A0}^2 (1 - X)\left(\frac{C_{B0}}{C_{A0}} + X\right) \tag{56}
+>R(X) := k C_A(X) C_B(X) = k C_{A0}^2 (1 - X)\left(\frac{C_{B0}}{C_{A0}} + X\right) \tag{53}
 >\end{gather}
 >$$
 >Defining the initial concentration ratio $\theta_B := \frac{C_{B0}}{C_{A0}} > 0$ and the rate constant factor $K := k C_{A0}^2$, the rate function becomes:
 >$$
 >\begin{gather}
->R(X) = K(1 - X)(\theta_B + X) = K\big(\theta_B + (1 - \theta_B)X - X^2\big) \tag{57}
+>R(X) = K(1 - X)(\theta_B + X) = K\big(\theta_B + (1 - \theta_B)X - X^2\big) \tag{54}
 >\end{gather}
 >$$
 >Consider the case where pure reactant $A$ is seeded with an infinitesimal trace of catalyst such that $\theta_B \to 0$. The rate function satisfies boundary conditions:
 >$$
 >\begin{gather}
->R(0) = 0 \quad \text{and} \quad R(1) = 0 \tag{58}
+>R(0) = 0 \quad \text{and} \quad R(1) = 0 \tag{55}
 >\end{gather}
 >$$
 >Because $R(X)$ is continuous on the compact interval $[0, 1]$, differentiable on $(0, 1)$, and satisfies $R(0) = R(1) = 0$, all hypotheses of Rolle's Theorem are fulfilled on $[0, 1]$. 
@@ -879,13 +848,13 @@ write "$P_3(x) = x - \\frac{x^3}{6} + \\frac{x^5}{120}$" at (-4, -1.3) in purple
 >Therefore, there exists at least one interior conversion level $X^* \in (0, 1)$ where the derivative vanishes:
 >$$
 >\begin{gather}
->R'(X^*) = 0 \tag{59}
+>R'(X^*) = 0 \tag{56}
 >\end{gather}
 >$$
->Differentiating step 57:
+>Differentiating step 54:
 >$$
 >\begin{gather}
->R'(X) = K\big((1 - \theta_B) - 2X\big) = 0 \implies X^* = \frac{1 - \theta_B}{2} \tag{60}
+>R'(X) = K\big((1 - \theta_B) - 2X\big) = 0 \implies X^* = \frac{1 - \theta_B}{2} \tag{57}
 >\end{gather}
 >$$
 >For trace seeding ($\theta_B \ll 1$), the peak reaction rate occurs precisely at the midpoint conversion $X^* \approx 0.5$. Because $R''(X) = -2K < 0$, this stationary point is a global maximum. Rolle's theorem proves that every autocatalytic process must experience an internal maximum reaction rate without needing to integrate the underlying non-linear rate equation.
@@ -894,7 +863,7 @@ write "$P_3(x) = x - \\frac{x^3}{6} + \\frac{x^5}{120}$" at (-4, -1.3) in purple
 >In quantitative pharmacokinetics and physiological scaling, the basal metabolic clearance rate $Cl(M)$ of a therapeutic drug across mammalian species scales with total body mass $M$ according to Kleiber's allometric power law:
 >$$
 >\begin{gather}
->Cl(M) := \kappa M^{3/4} \tag{61}
+>Cl(M) := \kappa M^{3/4} \tag{58}
 >\end{gather}
 >$$
 >where $\kappa > 0$ is a compound-specific clearance constant and the exponent $3/4$ is a rational number.
@@ -904,37 +873,37 @@ write "$P_3(x) = x - \\frac{x^3}{6} + \\frac{x^5}{120}$" at (-4, -1.3) in purple
 >Because $Cl(M)$ is continuous on $[M_1, M_2]$ and differentiable on $(M_1, M_2)$, Lagrange's Finite-Increment Theorem guarantees that there exists an intermediate physiological mass $M^* \in (M_1, M_2)$ such that:
 >$$
 >\begin{gather}
->Cl(M_2) - Cl(M_1) = Cl'(M^*)(M_2 - M_1) \tag{62}
+>Cl(M_2) - Cl(M_1) = Cl'(M^*)(M_2 - M_1) \tag{59}
 >\end{gather}
 >$$
 >Computing the derivative using the power rule for rational exponents established in Chapter 2:
 >$$
 >\begin{gather}
->Cl'(M) = \frac{3}{4}\kappa M^{-1/4} = \frac{3\kappa}{4 M^{1/4}} \tag{63}
+>Cl'(M) = \frac{3}{4}\kappa M^{-1/4} = \frac{3\kappa}{4 M^{1/4}} \tag{60}
 >\end{gather}
 >$$
->Substituting step 63 into step 62:
+>Substituting step 60 into step 59:
 >$$
 >\begin{gather}
->\Delta Cl = \frac{3\kappa}{4 (M^*)^{1/4}} (M_2 - M_1) \tag{64}
+>\Delta Cl = \frac{3\kappa}{4 (M^*)^{1/4}} (M_2 - M_1) \tag{61}
 >\end{gather}
 >$$
 >Because $M \mapsto M^{-1/4}$ is strictly decreasing on $(0, \infty)$, the intermediate derivative is strictly bounded by the endpoints:
 >$$
 >\begin{gather}
->\frac{3\kappa}{4 M_2^{1/4}} < Cl'(M^*) < \frac{3\kappa}{4 M_1^{1/4}} \tag{65}
+>\frac{3\kappa}{4 M_2^{1/4}} < Cl'(M^*) < \frac{3\kappa}{4 M_1^{1/4}} \tag{62}
 >\end{gather}
 >$$
 >Multiplying by $(M_2 - M_1)$ yields rigorous deterministic upper and lower bounds for the total clearance increase:
 >$$
 >\begin{gather}
->\frac{3\kappa (M_2 - M_1)}{4 M_2^{1/4}} < \Delta Cl < \frac{3\kappa (M_2 - M_1)}{4 M_1^{1/4}} \tag{66}
+>\frac{3\kappa (M_2 - M_1)}{4 M_2^{1/4}} < \Delta Cl < \frac{3\kappa (M_2 - M_1)}{4 M_1^{1/4}} \tag{63}
 >\end{gather}
 >$$
 >For $M_1 = 16\text{ kg}$ ($M_1^{1/4} = 2$) and $M_2 = 81\text{ kg}$ ($M_2^{1/4} = 3$), with mass displacement $M_2 - M_1 = 65\text{ kg}$:
 >$$
 >\begin{gather}
->\frac{3\kappa (65)}{4 \times 3} = 16.25 \kappa < \Delta Cl < \frac{3\kappa (65)}{4 \times 2} = 24.375 \kappa \tag{67}
+>\frac{3\kappa (65)}{4 \times 3} = 16.25 \kappa < \Delta Cl < \frac{3\kappa (65)}{4 \times 2} = 24.375 \kappa \tag{64}
 >\end{gather}
 >$$
->The exact variation is $Cl(81) - Cl(16) = \kappa (81^{3/4} - 16^{3/4}) = \kappa(27 - 8) = 19\kappa$, which lies strictly within the analytical bounds of step 67. The intermediate mass $M^*$ is found by solving $\frac{3\kappa}{4(M^*)^{1/4}} \times 65 = 19\kappa$, which yields $(M^*)^{1/4} = \frac{195}{76} \approx 2.5657 \implies M^* \approx 43.33\text{ kg}$, demonstrating that the effective sensitivity point is skewed toward the lower mass boundary.
+>The exact variation is $Cl(81) - Cl(16) = \kappa (81^{3/4} - 16^{3/4}) = \kappa(27 - 8) = 19\kappa$, which lies strictly within the analytical bounds of step 64. The intermediate mass $M^*$ is found by solving $\frac{3\kappa}{4(M^*)^{1/4}} \times 65 = 19\kappa$, which yields $(M^*)^{1/4} = \frac{195}{76} \approx 2.5657 \implies M^* \approx 43.33\text{ kg}$, demonstrating that the effective sensitivity point is skewed toward the lower mass boundary.

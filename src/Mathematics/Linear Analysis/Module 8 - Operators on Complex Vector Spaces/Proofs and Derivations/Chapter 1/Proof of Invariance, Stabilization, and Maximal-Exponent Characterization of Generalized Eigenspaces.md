@@ -10,7 +10,7 @@ $$
 Taking $V = \mathbb{F}^2$ ($n = 2$) over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2) := (\lambda x_1 + x_2, \lambda x_2)$—where $E(\lambda, T) = \operatorname{span}((1_{\mathbb{F}}, 0_{\mathbb{F}})) \subsetneq G(\lambda, T) = \operatorname{null}(T - \lambda I_V)^2 = \mathbb{F}^2$—supplies an explicit non-degenerate witness satisfying the hypotheses of all three parts simultaneously.
 
 ---
-### Part 1 (Stabilization and Subspace Structure)
+# Part 1
 First consider the boundary case $n = 0$, so $V = \{0_V\}$ ([[Chapter 3 - Dimension]]). Because $(T - \lambda I_V)^k 0_V = 0_V$ for every $k \ge 1$ (Proposition 1 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]]) and $(T - \lambda I_V)^0 = I_V$ ([[Proof of Exponent Laws for Linear Operators]]), every term in step 1 equals $\{0_V\}$, whence $G(\lambda, T) = \{0_V\} = \operatorname{null}(T - \lambda I_V)^0$, which is a subspace of $V$.
 
 Assume henceforth that $n \ge 1$. Because $S := T - \lambda I_V \in \mathcal{L}(V)$ ([[Chapter 1 - Vector Space of Linear Maps]]), [[Proof of Increasing Chain of Null Spaces of Operator Powers]] applied to $S$ yields
@@ -28,7 +28,7 @@ $$
 By [[Proof that the Null Space Is a Subspace]] applied to $(T - \lambda I_V)^n \in \mathcal{L}(V)$, step 3 establishes that $G(\lambda, T)$ is a subspace of $V$.
 
 ---
-### Part 2 (Invariance under $T$ and Operator Polynomials)
+# Part 2
 Define the polynomial $p \in \mathcal{P}(\mathbb{F})$ ([[Chapter 1 - Polynomials and Factorization]]) by $p(z) := (z - \lambda)^n$. By definition of operator polynomial evaluation ([[Proof of Algebraic Properties of Operator Polynomial Evaluation]]), $p(T) = (T - \lambda I_V)^n$. By step 3 of Part 1 (and the $n = 0$ case, where $p(T) = I_V$ and $\operatorname{null} I_V = \{0_V\} = G(\lambda, T)$),
 $$
 \begin{gather}
@@ -38,7 +38,7 @@ $$
 Applying Part 1 of [[Proof of Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials]] to $p \in \mathcal{P}(\mathbb{F})$ shows that $\operatorname{null} p(T)$ is invariant under $q(T)$ for every $q \in \mathcal{P}(\mathbb{F})$, and in particular under $T$ (taking $q(z) := z$). By step 4, $G(\lambda, T)$ is invariant under $T$ and under $q(T)$ for every $q \in \mathcal{P}(\mathbb{F})$.
 
 ---
-### Part 3 (Maximal-Exponent Characterization and Eigenvalue Equivalence)
+# Part 3
 By step 3 of Part 1 (together with the $n = 0$ case), $v \in G(\lambda, T)$ if and only if $(T - \lambda I_V)^n v = 0_V$. Because $G(\lambda, T)$ is $T$-invariant (Part 2) and $I_V$-invariant, it is $(T - \lambda I_V)$-invariant, so $(T - \lambda I_V)|_{G(\lambda, T)} \in \mathcal{L}(G(\lambda, T))$ (Part 1 of [[Proof of Canonical Invariant Subspaces of a Linear Operator]]). For every $v \in G(\lambda, T)$,
 $$
 \begin{gather}

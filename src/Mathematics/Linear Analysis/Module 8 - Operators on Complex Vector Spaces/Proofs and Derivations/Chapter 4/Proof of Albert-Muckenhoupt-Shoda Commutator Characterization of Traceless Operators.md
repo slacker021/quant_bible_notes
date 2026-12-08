@@ -4,7 +4,7 @@ dg-publish: true
 Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional vector space over $\mathbb{F}$ with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]) and dimension $n := \dim V \ge 0$ ([[Chapter 3 - Dimension]]), and let $T \in \mathcal{L}(V)$ be a linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]). For $A, B \in \mathcal{L}(V)$, denote their commutator by $[A, B] := AB - BA$. Taking $V = \mathbb{F}^2$ ($n = 2$) over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2) := (x_2, x_1)$—which satisfies $\operatorname{tr} T = 0_{\mathbb{F}}$ and $T = [A, B]$ for $A(x_1, x_2) := (x_1, 2x_2)$ and $B(x_1, x_2) := (-x_2, x_1)$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Step 1 (Sufficiency: Every Commutator is Traceless)
+# Part 1
 Assume that $T = [A, B] = AB - BA$ for some $A, B \in \mathcal{L}(V)$. By linearity of the trace and the cyclicity identity $\operatorname{tr}(AB) = \operatorname{tr}(BA)$,
 $$
 \begin{gather}
@@ -13,7 +13,7 @@ $$
 This establishes sufficiency for every $n \ge 0$.
 
 ---
-### Step 2 (Boundary Cases for Necessity: $n = 0$ and $n = 1$)
+# Part 2
 Assume now that $\operatorname{tr} T = 0_{\mathbb{F}}$.
 
 - **Case $n = 0$:** Here $V = \{0_V\}$ ([[Chapter 3 - Dimension]]), so $\mathcal{L}(V) = \{0_{\mathcal{L}(V)}\}$ and $T = 0_{\mathcal{L}(V)} = [0_{\mathcal{L}(V)}, 0_{\mathcal{L}(V)}]$.
@@ -22,7 +22,7 @@ Assume now that $\operatorname{tr} T = 0_{\mathbb{F}}$.
 Assume henceforth that $n \ge 2$.
 
 ---
-### Step 3 (Basis with Zero Diagonal for Traceless Operators)
+# Part 3
 It is established by induction on $n \ge 1$ that for any finite-dimensional vector space $V$ of dimension $n \ge 1$ over $\mathbb{F}$ and any $T \in \mathcal{L}(V)$ with $\operatorname{tr} T = 0_{\mathbb{F}}$, there exists a basis $\mathcal{B}$ of $V$ such that every diagonal entry of $\mathcal{M}(T, \mathcal{B})$ equals $0_{\mathbb{F}}$.
 
 For the base case $n = 1$, Step 2 shows $T = 0_{\mathcal{L}(V)}$, so every basis $\mathcal{B}$ gives $\mathcal{M}(T, \mathcal{B}) = (0_{\mathbb{F}})$.
@@ -48,7 +48,7 @@ $$
 This completes the induction.
 
 ---
-### Step 4 (Explicit Commutator Construction for Zero-Diagonal Matrices)
+# Part 4
 Let $\mathcal{B} = (u_1, \dots, u_n)$ be a basis of $V$ supplied by Step 3, so $M := \mathcal{M}(T, \mathcal{B}) \in \mathbb{F}^{n \times n}$ satisfies $M_{j,j} = 0_{\mathbb{F}}$ for all $j \in \{1, \dots, n\}$. Define matrices $A_0, B_0 \in \mathbb{F}^{n \times n}$ by
 $$
 \begin{gather}

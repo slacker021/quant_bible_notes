@@ -1,10 +1,10 @@
 ---
 dg-publish: true
 ---
-Let $m \in \mathbb{N}$, let $G \subseteq \mathbb{R}^m$ be a non-empty convex open subset (so $(1 - t)u + t v \in G$ for all $u, v \in G$ and $t \in [0, 1]$), and let $f : G \to \mathbb{R}$ be a real-valued function. Note first that $G$ is a domain in $\mathbb{R}^m$ (`Definition: Path-Connected Set and Domain in R^m` in [[Chapter 2 - Limits and Continuity of Functions of Several Variables]]): for any $u, v \in G$, the straight-line mapping $\Gamma(t) := (1 - t)u + t v$ ($t \in [0, 1]$) is continuous in each coordinate ([[Proof of the Coordinatewise Characterization of Continuity in R^n]], [[Proof of the Local Properties of Continuous Mappings in R^m]]) and takes values in $G$ by convexity.
+Let $m \in \mathbb{N}$, let $G \subseteq \mathbb{R}^m$ be a non-empty convex open subset (so $(1 - t)u + t v \in G$ for all $u, v \in G$ and $t \in [0, 1]$), and let $f : G \to \mathbb{R}$ be a real-valued function. Note first that $G$ is a [[Chapter 2 - Limits and Continuity of Functions of Several Variables|domain in $\mathbb{R}^m$]]: for any $u, v \in G$, the straight-line mapping $\Gamma(t) := (1 - t)u + t v$ ($t \in [0, 1]$) is [[Proof of the Coordinatewise Characterization of Continuity in R^n|continuous in each coordinate]] and [[Proof of the Local Properties of Continuous Mappings in R^m|thus continuous]], and takes values in $G$ by convexity.
 
 ---
-# Part 1: Global Positive Homogeneity on Convex Sets
+# Proposition 1
 Assume that $f$ is locally positively homogeneous of degree $p \in \mathbb{R}$ on $G$. Fix an arbitrary point $x \in G$ and an arbitrary positive scalar $\lambda > 0$ satisfying $\lambda x \in G$. Three exhaustive cases determine $f(\lambda x)$:
 
 - **Case 1 ($\lambda = 1$):** Directly, $\lambda x = x$ and $1^p = 1$, whence $f(1 \cdot x) = f(x) = 1^p f(x)$.
@@ -17,7 +17,7 @@ Assume that $f$ is locally positively homogeneous of degree $p \in \mathbb{R}$ o
   $$
   Define $\varphi : [a, b] \to \mathbb{R}$ by $\varphi(t) := t^{-p} f(t x)$ (well-defined because $t \ge a > 0$ and $t x \in G$ by step 1).
 
-  First establish that $\varphi$ is locally constant on $[a, b]$. Fix an arbitrary $t_0 \in [a, b]$. Because $t_0 x \in G$, local positive homogeneity provides an open neighborhood $U(t_0 x) \subseteq G$ of $t_0 x$ on which $f|_{U(t_0 x)}$ is positively homogeneous of degree $p$. By `Definition: Open and Closed Subsets of R^m` ([[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets]]), there exists $r_0 > 0$ with $B(t_0 x; r_0) \subseteq U(t_0 x)$. Because $x \neq 0$, $\|x\|_2 > 0$, so $\delta_0 := r_0 / \|x\|_2 > 0$ is well-defined. For every $t \in [a, b]$ satisfying $|t - t_0| < \delta_0$, one has:
+  First establish that $\varphi$ is locally constant on $[a, b]$. Fix an arbitrary $t_0 \in [a, b]$. Because $t_0 x \in G$, local positive homogeneity provides an open neighborhood $U(t_0 x) \subseteq G$ of $t_0 x$ on which $f|_{U(t_0 x)}$ is positively homogeneous of degree $p$. By [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|the definition of open subsets of $\mathbb{R}^m$]], there exists $r_0 > 0$ with $B(t_0 x; r_0) \subseteq U(t_0 x)$. Because $x \neq 0$, $\|x\|_2 > 0$, so $\delta_0 := r_0 / \|x\|_2 > 0$ is well-defined. For every $t \in [a, b]$ satisfying $|t - t_0| < \delta_0$, one has:
   $$
   \begin{gather}
   d(t x, t_0 x) = \|(t - t_0)x\|_2 = |t - t_0|\,\|x\|_2 < \delta_0 \|x\|_2 = r_0, \tag{2}
@@ -30,13 +30,13 @@ Assume that $f$ is locally positively homogeneous of degree $p \in \mathbb{R}$ o
   \end{gather}
   $$
 
-  Next deduce via completeness of $\mathbb{R}$ ([[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers]], [[Chapter 1 - Basic Properties of Real Numbers]]) that $\varphi$ is globally constant on $[a, b]$. Define:
+  Next deduce via [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|completeness]] of [[Chapter 1 - Basic Properties of Real Numbers|$\mathbb{R}$]] that $\varphi$ is globally constant on $[a, b]$. Define:
   $$
   \begin{gather}
   S := \bigl\{s \in [a, b] \;\big|\; \varphi(t) = \varphi(a) \text{ for all } t \in [a, s]\bigr\}. \tag{4}
   \end{gather}
   $$
-  Because $a \in S$ (the interval $[a, a] = \{a\}$ satisfies $\varphi(a) = \varphi(a)$) and $S$ is bounded above by $b$, [[Proof of Least Upper Bound Principle]] guarantees that $s_* := \sup S \in [a, b]$ exists. Applying step 3 at $t_0 := s_* \in [a, b]$ yields $\delta_* > 0$ such that $\varphi(t) = \varphi(s_*)$ for all $t \in [a, b] \cap (s_* - \delta_*, s_* + \delta_*)$. Because $s_* - \delta_* < s_* = \sup S$, there exists $s_1 \in S$ with $s_* - \delta_* < s_1 \le s_*$. Then $s_1 \in [a, b] \cap (s_* - \delta_*, s_* + \delta_*)$, forcing $\varphi(s_*) = \varphi(s_1) = \varphi(a)$, and for every $t \in [a, s_*]$, either $t \le s_1$ (giving $\varphi(t) = \varphi(a)$ by step 4 for $s_1$) or $s_1 < t \le s_*$ (giving $\varphi(t) = \varphi(s_*) = \varphi(a)$); hence $s_* \in S$. If $s_* < b$, setting $s_2 := \min(b, s_* + \delta_*/2) \in (s_*, b]$ satisfies $\varphi(t) = \varphi(s_*) = \varphi(a)$ for all $t \in [s_*, s_2] \subseteq [a, b] \cap (s_* - \delta_*, s_* + \delta_*)$ and therefore for all $t \in [a, s_2]$, yielding $s_2 \in S$ with $s_2 > s_*$ and contradicting $s_* = \sup S$. Consequently $s_* = b \in S$. Because $\{1, \lambda\} = \{a, b\} \subseteq [a, b]$, step 4 gives $\varphi(\lambda) = \varphi(1)$, i.e.:
+  Because $a \in S$ (the interval $[a, a] = \{a\}$ satisfies $\varphi(a) = \varphi(a)$) and $S$ is bounded above by $b$, the [[Proof of Least Upper Bound Principle|Least Upper Bound Principle]] guarantees that $s_* := \sup S \in [a, b]$ exists. Applying step 3 at $t_0 := s_* \in [a, b]$ yields $\delta_* > 0$ such that $\varphi(t) = \varphi(s_*)$ for all $t \in [a, b] \cap (s_* - \delta_*, s_* + \delta_*)$. Because $s_* - \delta_* < s_* = \sup S$, there exists $s_1 \in S$ with $s_* - \delta_* < s_1 \le s_*$. Then $s_1 \in [a, b] \cap (s_* - \delta_*, s_* + \delta_*)$, forcing $\varphi(s_*) = \varphi(s_1) = \varphi(a)$, and for every $t \in [a, s_*]$, either $t \le s_1$ (giving $\varphi(t) = \varphi(a)$ by step 4 for $s_1$) or $s_1 < t \le s_*$ (giving $\varphi(t) = \varphi(s_*) = \varphi(a)$); hence $s_* \in S$. If $s_* < b$, setting $s_2 := \min(b, s_* + \delta_*/2) \in (s_*, b]$ satisfies $\varphi(t) = \varphi(s_*) = \varphi(a)$ for all $t \in [s_*, s_2] \subseteq [a, b] \cap (s_* - \delta_*, s_* + \delta_*)$ and therefore for all $t \in [a, s_2]$, yielding $s_2 \in S$ with $s_2 > s_*$ and contradicting $s_* = \sup S$. Consequently $s_* = b \in S$. Because $\{1, \lambda\} = \{a, b\} \subseteq [a, b]$, step 4 gives $\varphi(\lambda) = \varphi(1)$, i.e.:
   $$
   \begin{gather}
   \lambda^{-p} f(\lambda x) = 1^{-p} f(x) = f(x) \implies f(\lambda x) = \lambda^p f(x). \tag{5}
@@ -46,7 +46,7 @@ Assume that $f$ is locally positively homogeneous of degree $p \in \mathbb{R}$ o
 In all three cases, $f(\lambda x) = \lambda^p f(x)$, proving that $f$ is globally positively homogeneous of degree $p$ on $G$.
 
 ---
-# Part 2: Global Integer and Absolute Homogeneity
+# Proposition 2
 Assume now that $f$ is locally homogeneous of integer degree $k \in \mathbb{Z}$ (respectively, locally absolutely homogeneous of degree $p \in \mathbb{R}$) on $G$. Whenever $f|_{U(x_0)}$ is homogeneous of degree $k \in \mathbb{Z}$ (resp. absolutely homogeneous of degree $p \in \mathbb{R}$) on an open neighborhood $U(x_0) \subseteq G$, restricting to positive scalars $\lambda > 0$ gives $|\lambda|^p = \lambda^p$ (and $\lambda^k$ in the integer case), so $f$ is locally positively homogeneous of degree $k$ (resp. $p$) on $G$. By Part 1, $f$ is globally positively homogeneous of degree $k$ (resp. $p$) on $G$:
 $$
 \begin{gather}
@@ -85,5 +85,4 @@ Now let $x \in G$ and $\lambda \in \mathbb{R}$ satisfy $\lambda x \in G$, where 
 - **Case C ($\lambda = 0$, with $k \in \mathbb{N}$ or $p > 0$):** Here $0 = 0 \cdot x \in G$. Selecting $U(0) \subseteq G$ as in Case B and applying local homogeneity at $0 \in U(0)$ with $2 \cdot 0 = 0 \in U(0)$ yields $f(0) = 2^k f(0)$ (resp. $2^p f(0)$). Because $k \ge 1$ (resp. $p > 0$), $2^k \neq 1$ (resp. $2^p \neq 1$), forcing $f(0) = 0$. Therefore $f(0 \cdot x) = f(0) = 0 = 0^k f(x)$ (resp. $|0|^p f(x)$).
 
 Thus $f$ is globally homogeneous of degree $k$ (resp. globally absolutely homogeneous of degree $p$) on $G$.
-
 $$\textbf{Q.E.D.}$$

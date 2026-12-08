@@ -8,7 +8,7 @@ If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]), so $S = T = 0_{\math
 The equivalence of the three conditions—(i) $S$ and $T$ are similar, (ii) $\dim\operatorname{null}(S - \lambda I_V)^k = \dim\operatorname{null}(T - \lambda I_V)^k$ for all $\lambda \in \mathbb{C}$ and all integers $k \ge 1$, and (iii) $S$ and $T$ have the same Jordan canonical form up to block permutation—is established cyclically.
 
 ---
-### Step 1 ((i) $\implies$ (ii): Similarity Preserves Shifted-Power Nullities)
+# Part 1
 Assume that $S$ and $T$ are similar, so there exists an invertible operator $P \in \mathcal{L}(V)$ ([[Chapter 4 - Invertibility and Isomorphisms]]) such that $S = P T P^{-1}$. Fix $\lambda \in \mathbb{C}$ and an integer $k \ge 1$. By linearity of $P$ and $P I_V P^{-1} = I_V$,
 $$
 \begin{gather}
@@ -29,7 +29,7 @@ $$
 $$
 
 ---
-### Step 2 ((ii) $\implies$ (iii): Identical Shifted-Power Nullities Imply Identical Jordan Forms)
+# Part 2
 Assume that $\dim\operatorname{null}(S - \lambda I_V)^k = \dim\operatorname{null}(T - \lambda I_V)^k$ for all $\lambda \in \mathbb{C}$ and all integers $k \ge 1$; the equality also holds at $k = 0$ since $(S - \lambda I_V)^0 = (T - \lambda I_V)^0 = I_V$ has nullity $0$. By [[Proof of Existence of a Jordan Basis and Jordan Canonical Form over C]], $S$ and $T$ admit Jordan bases $\mathcal{B}_S$ and $\mathcal{B}_T$ of $V$, respectively. Applying [[Proof of Weyr-Ferrers Counting Formula for Jordan Block Sizes]] to both $S$ and $T$ yields, for every $\lambda \in \mathbb{C}$ and every integer $k \ge 1$,
 $$
 \begin{gather}
@@ -40,7 +40,7 @@ $$
 By the block-bijection argument of [[Proof of Uniqueness of the Jordan Canonical Form up to Block Permutation]], step 4 implies that $\mathcal{M}(S, \mathcal{B}_S)$ and $\mathcal{M}(T, \mathcal{B}_T)$ consist of the exact same Jordan blocks up to a permutation of the diagonal blocks.
 
 ---
-### Step 3 ((iii) $\implies$ (i): Identical Jordan Forms Imply Similarity)
+# Part 3
 Assume that $S$ and $T$ admit Jordan bases $\mathcal{B}_S$ and $\mathcal{B}_T$ of $V$ whose Jordan canonical form matrices $\mathcal{M}(S, \mathcal{B}_S)$ and $\mathcal{M}(T, \mathcal{B}_T)$ differ at most by a permutation of diagonal Jordan blocks. Reordering the Jordan chains in $\mathcal{B}_S$ according to this block permutation produces a permuted basis $\widetilde{\mathcal{B}}_S = (\tilde{u}_1, \dots, \tilde{u}_n)$ of $V$ ([[Chapter 3 - Dimension]]) while permuting the diagonal blocks of $\mathcal{M}(S, \mathcal{B}_S)$ to match $\mathcal{M}(T, \mathcal{B}_T)$:
 $$
 \begin{gather}

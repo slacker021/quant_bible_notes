@@ -4,6 +4,7 @@ dg-publish: true
 Let $m \in \mathbb{N}$ with $m \ge 1$, and let $x_1 = (x_1^1, \dots, x_1^m)$, $x_2 = (x_2^1, \dots, x_2^m)$, and $x_3 = (x_3^1, \dots, x_3^m)$ be arbitrary points in $\mathbb{R}^m$. Define the Euclidean distance function $d : \mathbb{R}^m \times \mathbb{R}^m \to \mathbb{R}$ by
 $$d(x_1, x_2) := \sqrt{\sum_{i=1}^m (x_1^i - x_2^i)^2}. \tag{1}$$
 
+---
 # Part 1
 
 1. **Non-negativity:** For every $i \in \{1, \dots, m\}$, $(x_1^i - x_2^i)^2 \ge 0$, so the finite sum $\sum_{i=1}^m (x_1^i - x_2^i)^2$ is non-negative. By definition of the principal square root on $[0, \infty)$, $d(x_1, x_2) \ge 0$.
@@ -23,7 +24,6 @@ Because both $d(x_1, x_3) \ge 0$ and $d(x_1, x_2) + d(x_2, x_3) \ge 0$, taking t
 $$d(x_1, x_3) \le d(x_1, x_2) + d(x_2, x_3). \tag{6}$$
 
 ---
-
 # Part 2
 
 Let $i \in \{1, \dots, m\}$ be arbitrary. Because $(x_1^j - x_2^j)^2 \ge 0$ for every $j \in \{1, \dots, m\}$, omitting the terms with $j \neq i$ yields

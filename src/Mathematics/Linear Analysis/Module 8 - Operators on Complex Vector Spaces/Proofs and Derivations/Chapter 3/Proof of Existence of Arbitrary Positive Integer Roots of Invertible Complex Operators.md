@@ -4,11 +4,11 @@ dg-publish: true
 Let $V$ be a finite-dimensional vector space over the complex field $\mathbb{C}$ ([[Chapter 1 - Formal Vector Fields]]) with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]) and dimension $n := \dim V \ge 0$ ([[Chapter 3 - Dimension]]), let $T \in \mathcal{L}(V)$ be an invertible linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 4 - Invertibility and Isomorphisms]]), and let $k \in \mathbb{Z}_{\ge 1}$ be a positive integer. Taking $V = \mathbb{C}^2$ ($n = 2$) over $\mathbb{C}$ ([[Proof of Algebraic Properties of Fn]]) with $k = 3$ and $T(z_1, z_2) := (8z_1 + z_2, 8z_2)$—where $T$ is invertible with unique eigenvalue $8 \neq 0_{\mathbb{C}}$, and $S(z_1, z_2) := (2z_1 + \frac{1}{12}z_2, 2z_2)$ satisfies $S^3 = T$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Boundary Cases ($n = 0$ or $k = 1$)
+# Part 1
 If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]) and $\mathcal{L}(V) = \{0_{\mathcal{L}(V)}\}$ with $T = I_V = 0_{\mathcal{L}(V)}$, so $S := I_V$ satisfies $S^k = I_V = T$. If $k = 1$, then $S := T \in \mathcal{L}(V)$ satisfies $S^1 = T$. Assume henceforth that $n \ge 1$ and $k \ge 2$.
 
 ---
-### Generalized Binomial $k$-th Roots of Unipotent Perturbations
+# Part 2
 Let $W$ be any finite-dimensional complex vector space with $\dim W = d \ge 1$, and let $M \in \mathcal{L}(W)$ be a nilpotent operator on $W$, so $M^d = 0_{\mathcal{L}(W)}$ by [[Proof of Dimension Bound on Nilpotency Index]]. Define $M^0 := I_W$, and define the generalized binomial coefficients $c_r^{(k)} \in \mathbb{Q} \subseteq \mathbb{C}$ for $r \ge 0$ by
 $$
 \begin{gather}
@@ -49,7 +49,7 @@ $$
 $$
 
 ---
-### Generalized Eigenspace Decomposition and Global Assembly
+# Part 3
 By [[Proof of Existence of Eigenvalues on Finite-Dimensional Complex Vector Spaces]] and [[Proof of Finite-Dimensional Upper Bound on Distinct Eigenvalues]], $T$ possesses finitely many distinct eigenvalues $\lambda_1, \dots, \lambda_m \in \mathbb{C}$ ($m \ge 1$). Because $T$ is invertible, $\ker T = \{0_V\}$ ([[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 2 - Null Spaces and Ranges]]), so $\lambda_j \neq 0_{\mathbb{C}}$ for every $j \in \{1, \dots, m\}$. By [[Proof of Generalized Eigenspace Decomposition on Complex Vector Spaces]],
 $$
 \begin{gather}

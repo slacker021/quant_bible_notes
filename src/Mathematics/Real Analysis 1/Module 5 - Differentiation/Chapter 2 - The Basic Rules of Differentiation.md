@@ -1,10 +1,10 @@
 ---
 dg-publish: true
 ---
-# Algebraic Infrastructure of Differentiation
-In [[Chapter 1 - Differentiable Functions|Chapter 1]], differentiability was formulated through the lens of local linear approximation: a real-valued mapping is differentiable at an anchor point if its local increment decomposes into a continuous linear transformation and a remainder term that decays strictly faster than the perturbation of the argument. While the difference quotient provides the formal definition of this property, evaluating limits of incremental ratios for every composite, rational, or transcendental mapping encountered in the quantitative sciences is computationally prohibitive and structurally inefficient.
+# Algebraic Differentiation
+[[Chapter 1 - Differentiable Functions|Differentiability was formulated through the lens of local linear approximation]]: a real-valued mapping is differentiable at an anchor point if its local increment decomposes into a continuous linear transformation and a remainder term that decays strictly faster than the perturbation of the argument. While the difference quotient provides the formal definition of this property, evaluating limits of incremental ratios for every composite, rational, or transcendental mappingis computationally prohibitive and  inefficient.
 
-The calculus of differentiation overcomes this limitation by recognizing that the differential operator respects the algebraic structures of the underlying function spaces. When endowed with pointwise addition and multiplication, the collection of differentiable functions constitutes an associative and commutative algebra over the real field $\mathbb{R}$. This chapter establishes the operational machinery that permits the derivative of an arbitrarily complex mapping to be determined systematically from its constituent elementary components.
+The calculus of differentiation overcomes this limitation by recognizing that the differential operator respects the algebraic structures of the underlying function spaces. When endowed with pointwise addition and multiplication, the collection of differentiable functions constitutes an associative and commutative algebra over the real field $\mathbb{R}$. 
 
 ### Linearity of the Differential Operator
 Let $E \subseteq \mathbb{R}$ be a non-empty subset, and let $x_0 \in E \cap E'$ be an accumulation point of $E$. The simplest algebraic operations on real-valued functions are pointwise addition and scalar multiplication. The differential operator acts as a continuous linear map from the vector space of differentiable functions into $\mathbb{R}$: 
@@ -44,7 +44,6 @@ $$
 \end{gather}
 $$
 Dividing by the scalar displacement $h$ and appealing to the continuity of $g$ at $x_0$ yields the celebrated formula discovered by Gottfried Wilhelm Leibniz:
-
 $$
 \begin{gather}
 \textbf{Theorem: The Leibniz Product Rule} \\[5mm]
@@ -64,14 +63,14 @@ d(fg)(x_0) = g(x_0) \, df(x_0) + f(x_0) \, dg(x_0) \tag{4}
 $$
 The equation of step 4 reveals that the differential operator acts on the ring of functions as a formal *derivation*—an algebraic mapping satisfying the Leibniz condition.
 
->[!example]- Example: Monomial Differentiation via Mathematical Induction
+>[!example]- Example: Monomial Differentiation via Induction
 >Let $n \in \mathbb{N}$ and consider the power monomial $f_n(x) := x^n$. For $n = 1$, the derivative is $f_1'(x) = 1 = 1 \cdot x^0$. Assuming the induction hypothesis holds for $n = k$, such that $(x^k)' = k x^{k-1}$, the product rule applied to $x^{k+1} = x \cdot x^k$ yields:
 >$$
 >\begin{gather}
 >(x^{k+1})' = (x)' x^k + x (x^k)' = 1 \cdot x^k + x \big(k x^{k-1}\big) = (k + 1)x^k \tag{5}
 >\end{gather}
 >$$
->By the principle of mathematical induction, the power rule holds for all positive integers:
+>By the [[Proof that Induction Works|principle of induction]], the power rule holds for all positive integers:
 >$$
 >\begin{gather}
 >\frac{d}{dx} x^n = n x^{n-1}, \quad \forall n \in \mathbb{N} \tag{6}
@@ -226,7 +225,7 @@ $$
 >At $x_0 = 0$, $f$ is continuous only at 0 and discontinuous everywhere else; its inverse is likewise discontinuous everywhere except at 0. Even if a mapping is constructed to be differentiable at a single point with non-zero slope, any topological tearing that renders $f^{-1}$ discontinuous along approaching sequences destroys the convergence of the inverse derivative quotient.
 
 ##### Extension of the Power Rule to Rational Exponents
-With the Inverse Function Theorem established, the power rule can be rigorously extended from integers to all rational numbers $r = p/q \in \mathbb{Q}$, with $p \in \mathbb{Z}$ and $q \in \mathbb{N}$:
+With the Inverse Function Theorem established, the power rule can be rigorously extended from integers to all rational numbers $r = p/q \in \mathbb{Q}$, with $p \in \mathbb{Z}$ and $q \in \mathbb{N}$. 
 
 Let $y = f(x) = x^{1/q}$ on $(0, \infty)$. The inverse mapping is $x = g(y) = y^q$. By virtue of the integer power rule, $g'(y) = q y^{q-1} \neq 0$ on $(0, \infty)$. Invoking the Inverse Function Theorem:
 $$
@@ -244,7 +243,7 @@ Thus, the power rule $\frac{d}{dx} x^r = r x^{r-1}$ is valid for all rational ex
 
 ---
 # The Twelve Transcendental Systems
-In quantitative analysis, functional modeling relies heavily on circular and hyperbolic geometries. To ensure complete clarity, the six fundamental hyperbolic functions, the six inverse circular functions, and the six inverse hyperbolic functions are systematically defined, accompanied by their governing algebraic identities and derivative formulas.
+Functional modeling relies heavily on circular and hyperbolic geometries. To ensure complete clarity, the six fundamental hyperbolic functions, the six inverse circular functions, and the six inverse hyperbolic functions are systematically defined, accompanied by their governing algebraic identities and derivative formulas.
 
 ### The Six Fundamental Hyperbolic Functions
 Hyperbolic functions arise naturally as the symmetric and antisymmetric components of the natural exponential mapping $\exp(x) = e^x$: 
@@ -348,9 +347,6 @@ $$
 \end{align}
 $$
 
->[!info]+ Remark: Purely Functional Definition of the Inverse Hyperbolic Mappings
->In the deductive curriculum of *The Quant's Bible*, integral-dependent transcendental primitives are introduced exclusively after the construction of the Riemann integral in [[Module 6 - Integration]]. Consequently, the inverse hyperbolic functions are defined strictly and self-containedly as the functional inverses of their bijective restrictions. Their derivatives are derived purely algebraically via the Inverse Function Theorem and the fundamental Pythagorean identity $\cosh^2(y) - \sinh^2(y) = 1$, preserving strict modular independence without premature circular dependencies.
-
 ##### Algebraic Identities of the Inverse Hyperbolic Functions
 Through purely algebraic and functional manipulations, the inverse hyperbolic functions satisfy structural reciprocal relations analogous to their circular counterparts:
 $$
@@ -379,7 +375,7 @@ $$
 (see [[Proof of Derivatives of the Inverse Hyperbolic Functions]])
 
 ### Master Catalog of Elementary Derivatives (Part 2)
-Continuing from the first part of the catalog established in [[Chapter 1 - Differentiable Functions|Chapter 1]], the operational rules and structural theorems established throughout this chapter yield the derivative formulas for the remaining fundamental elementary, hyperbolic, and inverse transcendental functions on their respective domains:
+Continuing from the [[Chapter 1 - Differentiable Functions|first part of the catalog]], the operational rules and structural theorems established throughout this chapter yield the derivative formulas for the remaining fundamental elementary, hyperbolic, and inverse transcendental functions on their respective domains:
 $$
 \begin{gather}
 \textbf{Theorem: Master Catalog of Elementary Derivatives (Part 2)} \\[5mm]
@@ -453,9 +449,8 @@ $$
 (see [[Proof of Conservation of Total Mechanical Energy in Gravitational Systems]])
 
 ---
-
 # Higher-Order Derivatives and Differential Regularity
-A single derivative provides the best linear approximation to a mapping near an anchor point. To construct higher-order polynomial approximations (such as Taylor series) and examine geometric curvature, the process of differentiation must be iterated.
+A single derivative provides the best linear approximation to a mapping near an anchor point. To construct higher-order polynomial approximations and examine geometric curvature, the process of differentiation must be iterated.
 
 ### Successive Derivatives and Higher-Order Differentials
 Let $f: E \to \mathbb{R}$ be differentiable on an open interval $E \subseteq \mathbb{R}$. The derivative $f': E \to \mathbb{R}$ is itself a real-valued mapping. If $f'$ is differentiable at an anchor point $x_0 \in E$, its derivative is termed the *second derivative* of $f$ at $x_0$:
@@ -507,7 +502,6 @@ $$
 
 ##### The Inversion Duality Identity for Higher Derivatives
 A non-trivial application of the Leibniz formula emerges when examining the behavior of smooth functions under modular coordinate inversion $x \mapsto \frac{1}{x}$:
-
 $$
 \begin{gather}
 \textbf{Proposition: The Inversion Duality Formula} \\[5mm]

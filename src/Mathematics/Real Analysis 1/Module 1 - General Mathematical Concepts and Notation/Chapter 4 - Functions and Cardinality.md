@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # Functional Relations
-In the mathematical sciences, a special category of binary relation plays an indispensable role: the *functional relation*, universally designated as a *function* or *mapping*. A function is a binary relation from a source set to a target set that satisfies an explicit unique-existence constraint on its coordinate pairs. Building directly upon the relational architecture established in [[Chapter 3 - Cartesian Products and Relations|Chapter 3]], functions are formalized within [[Chapter 2 - Naive Set Theory|axiomatic set theory]] as follows:
+In the mathematical sciences, a special category of binary relation plays an indispensable role: the *functional relation*, universally designated as a *function* or *mapping*. A function is a binary [[Chapter 3 - Cartesian Products and Relations|relation]] from a source set to a target set that satisfies an explicit unique-existence constraint on its coordinate pairs: 
 $$
 \begin{gather}
 \textbf{Definition: Function (Mapping)} \\[5mm]
@@ -28,8 +28,8 @@ For any coordinate pair $(x, y) \in f$, the unique element $y \in Y$ is designat
 >The key thing to remember is that the mapping between an input and output is governed by some sort of property or condition. 
 
 For any mapping $f: X \to Y$:
-1. The set $X$ is designated the **domain** of the function, denoted $\operatorname{dom}(f) = X$.
-2. The set $Y$ is designated the **codomain** of the function, denoted $\operatorname{codom}(f) = Y$.
+1. The set $X$ is designated the *domain* of the function, denoted $\operatorname{dom}(f) = X$.
+2. The set $Y$ is designated the *codomain* of the function, denoted $\operatorname{codom}(f) = Y$.
 
 The codomain represents the space of all possible target values. It is critical to recognize that not every element in the codomain is necessarily mapped to by an element in the domain. The actual set of outputs produced by the mapping forms a validated subset of the codomain, termed the *range* or *image*:
 $$
@@ -107,14 +107,14 @@ f^{-1}(y) = x \iff f(x) = y \tag{3}
 $$
 
 >[!warning]+ Warning: Inverse Function versus Preimage Operator
->The notation $f^{-1}$ carries two distinct mathematical meanings that must never be conflated:
+>The notation $f^{-1}$ carries two distinct meanings that must never be conflated:
 >1. The **preimage operator** $f^{-1}: \mathcal{P}(Y) \to \mathcal{P}(X)$ maps subsets of the codomain to subsets of the domain. It is universally well-defined for *every* function, requiring no special properties of $f$.
 >2. The **inverse mapping** $f^{-1}: Y \to X$ is an actual pointwise function that exists if and only if $f$ is a bijection.
 
 >[!danger]+ Intuition: Inverse Functions
 >The inverse of a function, [[Proof of the Existence of Inverse Mappings|assuming it exists]], effectively reverses the original mapping—meaning that the range of the original function serves as the domain of the inverse, while the domain of the original function serves as the range of the inverse. 
 >
->Returning to the meat grinder analogy, suppose that engineers construct a hypothetical reversal machine capable of reassembling ground meat back into the exact cut of whole meat from which it originated. Such a reversal machine exists if and only if every distinct input cut produces a distinct ground output (injectivity) and every target state in the output bin comes from an actual cut (surjectivity).
+>Returning to the meat grinder analogy, suppose that engineers construct a hypothetical reversal machine capable of reassembling ground meat back into the exact cut of whole meat from which it originated. Such a reversal machine exists if and only if every distinct input cut produces a distinct ground output—injectivity—and every target state in the output bin comes from an actual cut—surjectivity.
 
 >[!example]- Example: Set-Theoretic and Structural Mappings
 >1. **Set Complementation as a Bijective Involution:** For an ambient set $M$, the complementation operator $C_M: \mathcal{P}(M) \to \mathcal{P}(M)$ assigning $A \mapsto M \setminus A$ satisfies the [[Proof of Elementary Lemma of Set Complementation|double complementation identity]] $C_M(C_M(A)) = A$. Because every subset $B \in \mathcal{P}(M)$ is the image of $A = C_M(B)$ and distinct subsets possess distinct complements, $C_M$ is a bijection that serves as its own inverse ($C_M^{-1} = C_M$).
@@ -176,12 +176,11 @@ $$
 $$
 
 ### Equipotence as an Equivalence Relation
-Let $\mathcal{S}$ be any family of sets. The equipotence relation $\sim$ is an equivalence relation on $\mathcal{S}$, satisfying the three defining conditions from [[Chapter 3 - Cartesian Products and Relations|Chapter 3]]:
+Let $\mathcal{S}$ be any family of sets. The equipotence relation $\sim$ is an equivalence relation on $\mathcal{S}$, satisfying the [[Chapter 3 - Cartesian Products and Relations|three defining conditions]]:
 - **Reflexivity:** For any set $X$, the *identity mapping* $\operatorname{id}_X: X \to X$ defined by $\operatorname{id}_X(x) := x$ is a bijection, establishing $X \sim X$.
 - **Symmetry:** If $X \sim Y$, there exists a bijection $f: X \to Y$. Its inverse $f^{-1}: Y \to X$ is also a bijection, establishing $Y \sim X$.
 - **Transitivity:** If $X \sim Y$ and $Y \sim Z$, there exist bijections $f: X \to Y$ and $g: Y \to Z$. The composite mapping $g \circ f: X \to Z$ is a bijection, establishing $X \sim Z$.
-
-Consequently, equipotence partitions any collection of sets into equivalence classes. Each equivalence class represents a distinct *cardinal number* (or *cardinality*).
+Consequently, equipotence partitions any collection of sets into equivalence classes. Each equivalence class represents a distinct *cardinal number* or *cardinality*.
 
 ### Cardinality Dominance and Cantor's Theorem
 Even when two sets are not equipotent, injective mappings establish a relative hierarchy of size between sets:

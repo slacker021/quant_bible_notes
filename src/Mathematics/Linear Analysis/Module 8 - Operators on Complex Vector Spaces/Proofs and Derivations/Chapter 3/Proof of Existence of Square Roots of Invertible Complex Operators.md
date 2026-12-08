@@ -4,11 +4,11 @@ dg-publish: true
 Let $V$ be a finite-dimensional vector space over the complex field $\mathbb{C}$ ([[Chapter 1 - Formal Vector Fields]]) with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]) and dimension $n := \dim V \ge 0$ ([[Chapter 3 - Dimension]]), and let $T \in \mathcal{L}(V)$ be an invertible linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 4 - Invertibility and Isomorphisms]]). Taking $V = \mathbb{C}^2$ ($n = 2$) over $\mathbb{C}$ ([[Proof of Algebraic Properties of Fn]]) with $T(z_1, z_2) := (4z_1 + z_2, 4z_2)$—which is invertible because $T - 0_{\mathcal{L}(V)}$ has only the nonzero eigenvalue $4$, and for which $S(z_1, z_2) := (2z_1 + \frac{1}{4}z_2, 2z_2)$ satisfies $S^2 = T$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Boundary Case ($n = 0$)
+# Part 1
 If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]) and $\mathcal{L}(V) = \{0_{\mathcal{L}(V)}\}$ with $T = I_V = 0_{\mathcal{L}(V)}$. Setting $S := I_V \in \mathcal{L}(V)$ satisfies $S^2 = I_V = T$.
 
 ---
-### Generalized Eigenspace Reduction and Local Square Roots ($n \ge 1$)
+# Part 2
 Assume henceforth that $n \ge 1$, so $V \neq \{0_V\}$. By [[Proof of Existence of Eigenvalues on Finite-Dimensional Complex Vector Spaces]] and [[Proof of Finite-Dimensional Upper Bound on Distinct Eigenvalues]], $T$ possesses finitely many distinct eigenvalues $\lambda_1, \dots, \lambda_m \in \mathbb{C}$ ($m \ge 1$). Because $T$ is invertible, $\ker T = \{0_V\}$ ([[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 2 - Null Spaces and Ranges]]), so $0_{\mathbb{C}}$ is not an eigenvalue of $T$; consequently, $\lambda_j \neq 0_{\mathbb{C}}$ for every $j \in \{1, \dots, m\}$.
 
 By [[Proof of Generalized Eigenspace Decomposition on Complex Vector Spaces]],
@@ -39,7 +39,7 @@ S_j^2 = \mu_j^2 U_j^2 = \lambda_j \left(I_{G(\lambda_j, T)} + \lambda_j^{-1} N_j
 $$
 
 ---
-### Direct-Sum Assembly
+# Part 3
 By step 1 and [[Proof of Zero-Representation Criterion for Direct Sums]], every $v \in V$ admits a unique decomposition $v = \sum_{j=1}^m v_j$ with $v_j \in G(\lambda_j, T)$ for $j \in \{1, \dots, m\}$. Define $S : V \to V$ by
 $$
 \begin{gather}

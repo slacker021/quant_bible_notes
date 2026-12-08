@@ -2,13 +2,13 @@
 dg-publish: true
 ---
 # The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers
-Having established the axiomatic foundation of the real numbers as a complete ordered field, the investigation turns toward isolating the fundamental number classes residing within $\mathbb{R}$. While the continuum of real numbers is uncountably infinite, a select hierarchy of subsets—the *natural numbers* $\mathbb{N}$, the *integers* $\mathbb{Z}$, and the *rational* numbers $\mathbb{Q}$—forms the structural scaffolding for discrete arithmetic, numerical computation, and continuous modeling. 
+Having established the axiomatic foundation of the real numbers as a [[Chapter 1 - Basic Properties of Real Numbers|complete ordered field]], the investigation turns toward isolating the fundamental number classes residing within $\mathbb{R}$. While the continuum of real numbers is uncountably infinite, a select hierarchy of subsets—the *natural numbers* $\mathbb{N}$, the *integers* $\mathbb{Z}$, and the *rational* numbers $\mathbb{Q}$—forms the foundation of discrete arithmetic, numerical computation, and continuous modeling. 
 
 Constructing these classes directly from the field and completeness axioms reveals how discrete counting structures and continuous geometries emerge from a single unified system.
 
 ---
-# The Natural Numbers and the Principle of Induction
-Within axiomatic set theory and analysis, the concept of an [[Chapter 2 - Naive Set Theory|inductive set]] captures the mechanics of sequential progression and discrete accumulation. In the context of the real field $\mathbb{R}$, an inductive set is a collection containing unity that is closed under the operation of adding the identity element $1$:
+# Natural Numbers and Induction
+Within axiomatic set theory and real analysis, the concept of an [[Chapter 2 - Naive Set Theory|inductive set]] captures the mechanics of sequential progression and discrete accumulation. In the context of the real field $\mathbb{R}$, an inductive set is a collection containing unity that is closed under the operation of adding the identity element $1$:
 $$
 \begin{gather}
 \textbf{Definition: Inductive Set} \\[5mm]
@@ -26,7 +26,7 @@ $$
 >\left( x \in \bigcap_{\alpha \in A} X_\alpha \right) \implies \left( \forall \alpha \in A, \, x \in X_\alpha \right) \implies \left( \forall \alpha \in A, \, (x + 1) \in X_\alpha \right) \implies \left( (x + 1) \in \bigcap_{\alpha \in A} X_\alpha \right) \tag{1}
 >$$
 
-To isolate the discrete counting numbers from the continuous expanse of $\mathbb{R}$, analysis extracts the minimal inductive core of the real line:
+To isolate the discrete counting numbers from the continuous expanse of $\mathbb{R}$,  the minimal inductive core of the real line is the natural numbers:
 $$
 \begin{gather}
 \textbf{Definition: The Set of Natural Numbers} \\[5mm]
@@ -146,7 +146,7 @@ $$
 (see [[Proof of Euclid's Lemma]])
 
 ### The Rational Numbers
-Because $\mathbb{Z} \setminus \{0\}$ lacks multiplicative inverses, division cannot be performed freely within the ring of integers. Constructing multiplicative inverses for all non-zero elements yields the field of rational numbers:
+Because $\mathbb{Z} \setminus \{0\}$ lacks multiplicative inverses, division cannot be performed freely within the ring of integers. Constructing multiplicative inverses for all non-zero elements yields rational numbers:
 $$
 \begin{gather}
 \textbf{Definition: The Set of Rational Numbers} \\[5mm]
@@ -177,8 +177,7 @@ By *Euclid*'s lemma, this canonical fractional form is unique.
 
 ---
 # Irrational Numbers
-Although $\mathbb{Q}$ is an ordered field, it fails to capture the entire geometric continuum of $\mathbb{R}$. There exist points on the real line that cannot be expressed as the ratio of two integers.
-
+Although $\mathbb{Q}$ is an ordered field, it fails to capture the entire geometric continuum of $\mathbb{R}$. There exist points on the real line that cannot be expressed as the ratio of two integers:
 $$
 \begin{gather}
 \textbf{Definition: The Set of Irrational Numbers} \\[5mm]
@@ -213,7 +212,7 @@ $$
 
 ---
 # The Principle of Archimedes
-How are the discrete subsets $\mathbb{N}$ and $\mathbb{Z}$ distributed across the continuous real line? The bridge connecting the order structure of the integers to the completeness of $\mathbb{R}$ is the *Principle of Archimedes* (named after *Archimedes of Syracuse*). 
+The bridge connecting the order structure of the integers to the completeness of $\mathbb{R}$ is the *Principle of Archimedes*: 
 $$
 \begin{align}
 & \textbf{Proposition: Bounding Properties of } \mathbb{N} \text{ and } \mathbb{Z} \\[5mm]
@@ -229,7 +228,6 @@ $$
 (see [[Proof of the Bounds in the Natural Numbers and Integers]])
 
 Because $\mathbb{Z}$ is unbounded in both directions and every bounded subset of $\mathbb{Z}$ achieves its extrema, any real number can be bracketed between consecutive integer multiples of an arbitrary positive step size $h$:
-
 $$
 \begin{gather}
 \textbf{Theorem: The Principle of Archimedes} \\[5mm]
@@ -276,7 +274,7 @@ $$
 # Geometric Interpretation and Computations
 
 ### The Real Line and Coordinate Geometry
-Modeling $\mathbb{R}$ as an unbroken straight line $\mathbb{L}$ establishes a bridge between continuous geometry and formal analysis. By the axioms of Euclidean geometry, there exists an order-preserving bijective mapping $f: \mathbb{L} \to \mathbb{R}$ that pairs each geometric point $P \in \mathbb{L}$ with a unique coordinate $x = f(P) \in \mathbb{R}$.
+Modeling $\mathbb{R}$ as an unbroken straight line $\mathbb{L}$ establishes a bridge between continuous geometry and formal real analysis. By the axioms of Euclidean geometry, there exists an order-preserving bijective mapping $f: \mathbb{L} \to \mathbb{R}$ that pairs each geometric point $P \in \mathbb{L}$ with a unique coordinate $x = f(P) \in \mathbb{R}$.
 
 Fixing an arbitrary reference point $P_0 \in \mathbb{L}$ as the origin ($f(P_0) = 0$) and a second distinct point $P_1 \in \mathbb{L}$ as the unit point ($f(P_1) = 1$) establishes a coordinate axis. Repeatedly applying the unit translation vector $\vec{T} = \vec{P_0 P_1}$ and its inverse generates the geometric lattice of integer coordinates $P_m$ corresponding to $m \in \mathbb{Z}$.
 
@@ -311,12 +309,6 @@ $$
 \end{gather}
 $$
 
->[!info]+ Remark: Alternative Reversed-Bracket Notation
->In French and *Nicolas Bourbaki* mathematical literature, open and half-open intervals are often denoted using reversed brackets:
->$$
->]a, b[ \, := (a, b), \qquad [a, b[ \, := [a, b), \qquad ]a, b] \, := (a, b] \tag{9}
->$$
->This repository adheres to standard international ISO notation $(a, b)$, reserving brackets exclusively for closed boundaries.
 
 $$
 \begin{gather}
@@ -356,7 +348,7 @@ $$
 
 ---
 # Errors in Computations
-In empirical sciences, numerical analysis, and quantitative finance, continuous real quantities cannot be represented with infinite precision; they are approximated by finite rational numbers or floating-point registers: 
+In practical applications, continuous real quantities cannot be represented with infinite precision. Instead, they are approximated by finite rational numbers or floating-point registers: 
 $$
 \begin{gather}
 \textbf{Definition: Absolute and Relative Error} \\[5mm]
@@ -366,7 +358,7 @@ $$
 \end{gather}
 $$
 
-Because the exact value $x$ is typically unknown, the exact errors $\Delta(\tilde{x})$ and $\delta(\tilde{x})$ are inaccessible. Instead, scientific routines establish known upper bounds $\Delta$ and $\delta$ such that
+Because the exact value $x$ is typically unknown, the exact errors $\Delta(\tilde{x})$ and $\delta(\tilde{x})$ are inaccessible. Instead, scientific routines establish known upper bounds $\Delta$ and $\delta$ such that: 
 $$
 \Delta(\tilde{x}) \le \Delta \quad \text{and} \quad \delta(\tilde{x}) \le \delta \tag{10}
 $$
@@ -410,9 +402,8 @@ $$
 >2. **Ill-Conditioned Division:** In step 13, dividing by an approximate divisor $\tilde{y}$ whose relative uncertainty approaches unity ($\delta(\tilde{y}) \to 1$) causes the error bound to diverge to infinity.
 
 ---
-# Application: Positional Computation Systems
-While the decimal system (base $10$) is standard for human computation, digital architectures operate in binary (base $2$), octal (base $8$), or hexadecimal (base $16$). The Principle of Archimedes guarantees that any positive real number can be represented and approximated to arbitrary precision in any natural base $q \in \mathbb{N} \setminus \{1\}$.
-
+# Application of the Positional Computation Systems
+While the decimal system (base $10$) is standard for human computation, digital architectures operate in binary (base $2$), octal (base $8$), or hexadecimal (base $16$). The Principle of Archimedes guarantees that any positive real number can be represented and approximated to arbitrary precision in any natural base $q \in \mathbb{N} \setminus \{1\}$: 
 $$
 \begin{gather}
 \textbf{Lemma: Base Order Bounds} \\[5mm]
@@ -432,11 +423,11 @@ $$
 $$
 
 ### The $q$-ary Digit Extraction Algorithm
-Applying the Principle of Archimedes to $x$ with step size $h = q^p$ determines a unique integer $\alpha_p \in \{1, 2, \dots, q - 1\}$ such that
+Applying the Principle of Archimedes to $x$ with step size $h = q^p$ determines a unique integer $\alpha_p \in \{1, 2, \dots, q - 1\}$ such that:
 $$
 \alpha_p q^p \le x < (\alpha_p + 1)q^p = \alpha_p q^p + q^p \tag{15}
 $$
-The remainder $x - \alpha_p q^p$ belongs to the interval $[0, q^p)$. Applying Archimedes' Principle to this remainder with step size $h = q^{p-1}$ uniquely determines $\alpha_{p-1} \in \{0, 1, \dots, q - 1\}$ such that
+The remainder $x - \alpha_p q^p$ belongs to the interval $[0, q^p)$. Applying Archimedes' Principle to this remainder with step size $h = q^{p-1}$ uniquely determines $\alpha_{p-1} \in \{0, 1, \dots, q - 1\}$ such that:
 $$
 \alpha_p q^p + \alpha_{p-1} q^{p-1} \le x < \alpha_p q^p + \alpha_{p-1} q^{p-1} + q^{p-1} \tag{16}
 $$
@@ -451,21 +442,21 @@ r_n \le x < r_n + \frac{1}{q^{n-p}} \tag{18}
 $$
 
 >[!info]+ Remark: Uniqueness of Positional Expansions and Exclusion of Infinite $(q-1)$ Tails
->By virtue of the strict upper inequality in step 18, the digit extraction algorithm can never produce an expansion terminating in an infinite sequence of maximum digits ($\alpha_{p-n} = q - 1$ for all $n > k$). If $\alpha_{p-j} = q - 1$ for all $j \in \{k + 1, \dots, n\}$, evaluating the telescoping finite sum yields
+>By virtue of the strict upper inequality in step 18, the digit extraction algorithm can never produce an expansion terminating in an infinite sequence of maximum digits ($\alpha_{p-n} = q - 1$ for all $n > k$). If $\alpha_{p-j} = q - 1$ for all $j \in \{k + 1, \dots, n\}$, evaluating the telescoping finite sum yields:
 >$$
 >r_n = r_k + \sum_{j=k+1}^n (q - 1)q^{p-j} = r_k + \frac{1}{q^{k-p}} - \frac{1}{q^{n-p}} \tag{19}
 >$$
->Substituting step 19 into step 18 would require
+>Substituting step 19 into step 18 would require:
 >$$
 >0 < r_k + \frac{1}{q^{k-p}} - x \le \frac{1}{q^{n-p}} \quad \forall n > k \tag{20}
 >$$
 >By Corollary 2 of Archimedes' Principle, no strictly positive quantity can remain bounded above by $q^{-(n-p)}$ for all $n > k$, which is a contradiction.
 >
->Conversely, if a formal $q$-ary digit sequence contains digits smaller than $q - 1$ at arbitrarily large ranks, the nested approximations satisfy
+>Conversely, if a formal $q$-ary digit sequence contains digits smaller than $q - 1$ at arbitrarily large ranks, the nested approximations satisfy:
 >$$
 >r_0 \le r_1 \le \dots \le r_n \le \dots < r_n + \frac{1}{q^{n-p}} \le \dots \le r_0 + \frac{1}{q^{-p}} \tag{21}
 >$$
->By the Completeness Axiom, the unique real number represented by the expansion is $x := \sup_{n} r_n = \inf_{n} (r_n + q^{-(n-p)})$.
+>By the Completeness Axiom, the unique real number represented by the expansion is: $x := \sup_{n} r_n = \inf_{n} (r_n + q^{-(n-p)})$.
 
 >[!question]+ Application: IEEE 754 Floating-Point Standard and Machine Epsilon
 >In modern digital microprocessors, floating-point numbers are represented in binary ($q = 2$) adhering to the IEEE 754 standard. A non-zero real number $x$ is stored in a normalized binary format:
@@ -492,8 +483,7 @@ $$
 $$
 (see [[Proof of Isomorphism and Categoricity in the Real Numbers]])
 
-This theorem establishes the categorical uniqueness of the real numbers: all analytical constructions of the continuum—whether via Dedekind cuts or Cauchy sequences of rationals—are structurally identical up to a unique isomorphism.
-
+This theorem establishes the categorical uniqueness of the real numbers: all analytical constructions of the continuum—whether via Dedekind cuts or Cauchy sequences of rationals—are structurally identical up to a unique isomorphism: 
 $$
 \begin{gather}
 \textbf{Theorem: Dedekind's Cut Principle and Completeness Equivalence} \\[5mm]

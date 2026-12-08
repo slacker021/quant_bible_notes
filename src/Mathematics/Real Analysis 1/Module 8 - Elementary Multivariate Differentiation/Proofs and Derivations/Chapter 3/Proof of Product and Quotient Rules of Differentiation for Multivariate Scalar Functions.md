@@ -1,15 +1,15 @@
 ---
 dg-publish: true
 ---
-Let $m \in \mathbb{N}$, let $E \subseteq \mathbb{R}^m$ be a non-empty subset, and let $x \in E \cap E'$ be a limit point of $E$. Let $f, g : E \to \mathbb{R}$ be real-valued functions differentiable at $x$ with differentials $L_f(x), L_g(x) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R})$. Equip $\mathbb{R}^m$ with its standard Euclidean norm $\|\cdot\|_2$ ([[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets]], [[Chapter 1 - The Linear Structure on R^m]]). Because $x \in E'$ is a limit point of $E$, the punctured displacement family $\mathcal{B}_{E - x}(0) := \{(E - x) \cap \mathring{B}(0; \delta) \mid \delta > 0\}$ is a filter base in $E - x := \{h \in \mathbb{R}^m \mid x + h \in E\}$ ([[Chapter 2 - Limits and Continuity of Functions of Several Variables]]).
+Let $m \in \mathbb{N}$, let $E \subseteq \mathbb{R}^m$ be a non-empty subset, and let $x \in E \cap E'$ be a limit point of $E$. Let $f, g : E \to \mathbb{R}$ be real-valued functions differentiable at $x$ with differentials $L_f(x), L_g(x) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R})$. Equip $\mathbb{R}^m$ with its [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|standard]] [[Chapter 1 - The Linear Structure on R^m|Euclidean norm]] $\|\cdot\|_2$. Because $x \in E'$ is a limit point of $E$, the punctured displacement family $\mathcal{B}_{E - x}(0) := \{(E - x) \cap \mathring{B}(0; \delta) \mid \delta > 0\}$ is a [[Chapter 2 - Limits and Continuity of Functions of Several Variables|filter base]] in $E - x := \{h \in \mathbb{R}^m \mid x + h \in E\}$.
 
-Denote the pointwise increments for $h \in E - x$ by $\Delta f(x; h) := f(x + h) - f(x)$ and $\Delta g(x; h) := g(x + h) - g(x)$. By differentiability of $f$ and $g$ at $x$ ([[Chapter 2 - The Differential of a Function of Several Variables]]), there exist remainders $\alpha_f(x; \cdot), \alpha_g(x; \cdot) : E - x \to \mathbb{R}$ such that:
+Denote the pointwise increments for $h \in E - x$ by $\Delta f(x; h) := f(x + h) - f(x)$ and $\Delta g(x; h) := g(x + h) - g(x)$. By [[Chapter 2 - The Differential of a Function of Several Variables|differentiability of $f$ and $g$ at $x$]], there exist remainders $\alpha_f(x; \cdot), \alpha_g(x; \cdot) : E - x \to \mathbb{R}$ such that:
 $$
 \begin{gather}
 \Delta f(x; h) = L_f(x)h + \alpha_f(x; h), \qquad \Delta g(x; h) = L_g(x)h + \alpha_g(x; h) \qquad (h \in E - x), \tag{1}
 \end{gather}
 $$
-where $\alpha_f(x; h) = o(\|h\|_2)$ and $\alpha_g(x; h) = o(\|h\|_2)$ over $\mathcal{B}_{E - x}(0)$. By Part 1 of [[Proof of Boundedness and Uniform Continuity of Linear Maps on R^m]], the operator norms $\|L_f(x)\|_{\mathrm{op}}, \|L_g(x)\|_{\mathrm{op}} \ge 0$ exist and satisfy $|L_f(x)h| \le \|L_f(x)\|_{\mathrm{op}}\,\|h\|_2$ and $|L_g(x)h| \le \|L_g(x)\|_{\mathrm{op}}\,\|h\|_2$ for all $h \in \mathbb{R}^m$. Applying the $\varepsilon$-formulation of vector little-$o$ ([[Chapter 1 - The Linear Structure on R^m]]) with tolerance $1 > 0$ yields radii $\delta_1, \delta_2 > 0$ such that $|\alpha_f(x; h)| \le \|h\|_2$ on $(E - x) \cap \mathring{B}(0; \delta_1)$ and $|\alpha_g(x; h)| \le \|h\|_2$ on $(E - x) \cap \mathring{B}(0; \delta_2)$. Setting $\delta_* := \min(\delta_1, \delta_2) > 0$, $C_f := \|L_f(x)\|_{\mathrm{op}} + 1 \ge 1$, and $C_g := \|L_g(x)\|_{\mathrm{op}} + 1 \ge 1$, the triangle inequality on step 1 yields, for every $h \in (E - x) \cap \mathring{B}(0; \delta_*)$:
+where $\alpha_f(x; h) = o(\|h\|_2)$ and $\alpha_g(x; h) = o(\|h\|_2)$ over $\mathcal{B}_{E - x}(0)$. By [[Proof of Boundedness and Uniform Continuity of Linear Maps on R^m|boundedness of linear maps on $\mathbb{R}^m$]], the operator norms $\|L_f(x)\|_{\mathrm{op}}, \|L_g(x)\|_{\mathrm{op}} \ge 0$ exist and satisfy $|L_f(x)h| \le \|L_f(x)\|_{\mathrm{op}}\,\|h\|_2$ and $|L_g(x)h| \le \|L_g(x)\|_{\mathrm{op}}\,\|h\|_2$ for all $h \in \mathbb{R}^m$. Applying the [[Chapter 1 - The Linear Structure on R^m|$\varepsilon$-formulation of vector little-$o$]] with tolerance $1 > 0$ yields radii $\delta_1, \delta_2 > 0$ such that $|\alpha_f(x; h)| \le \|h\|_2$ on $(E - x) \cap \mathring{B}(0; \delta_1)$ and $|\alpha_g(x; h)| \le \|h\|_2$ on $(E - x) \cap \mathring{B}(0; \delta_2)$. Setting $\delta_* := \min(\delta_1, \delta_2) > 0$, $C_f := \|L_f(x)\|_{\mathrm{op}} + 1 \ge 1$, and $C_g := \|L_g(x)\|_{\mathrm{op}} + 1 \ge 1$, the triangle inequality on step 1 yields, for every $h \in (E - x) \cap \mathring{B}(0; \delta_*)$:
 $$
 \begin{gather}
 |\Delta f(x; h)| \le C_f \|h\|_2, \qquad |\Delta g(x; h)| \le C_g \|h\|_2. \tag{2}
@@ -17,8 +17,8 @@ $$
 $$
 
 ---
-# Part 1: The Product Rule
-Because $\mathcal{L}(\mathbb{R}^m, \mathbb{R})$ is a real vector space ([[Proof of Vector Space Structure of the Space of Linear Maps]]), the linear functional
+# Part 1
+Because $\mathcal{L}(\mathbb{R}^m, \mathbb{R})$ is a [[Proof of Vector Space Structure of the Space of Linear Maps|real vector space]], the linear functional
 $$
 \begin{gather}
 L_\cdot(x) := g(x)L_f(x) + f(x)L_g(x) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R}) \tag{3}
@@ -47,7 +47,7 @@ $$
 &< \frac{|g(x)|}{|g(x)| + 1}\,\frac{\varepsilon}{3}\,\|h\|_2 + \frac{|f(x)|}{|f(x)| + 1}\,\frac{\varepsilon}{3}\,\|h\|_2 + \frac{\varepsilon}{3}\,\|h\|_2 \le \varepsilon\,\|h\|_2. \tag{6}
 \end{align}
 $$
-Hence $R_1(x; h) = o(\|h\|_2)$ over $\mathcal{B}_{E - x}(0)$, which together with step 3 and step 4 proves that $f \cdot g : E \to \mathbb{R}$ is differentiable at $x$ with differential $g(x)L_f(x) + f(x)L_g(x) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R})$. Whenever $x \in \operatorname{int}(E)$, [[Proof of Uniqueness and Jacobian Matrix Representation of the Multivariate Differential]] (and [[Proof of Partial Derivative Representation of the Differential of a Real-Valued Function]]) guarantees uniqueness of the differentials $df(x)$, $dg(x)$, and $d(f \cdot g)(x)$, yielding:
+Hence $R_1(x; h) = o(\|h\|_2)$ over $\mathcal{B}_{E - x}(0)$, which together with step 3 and step 4 proves that $f \cdot g : E \to \mathbb{R}$ is differentiable at $x$ with differential $g(x)L_f(x) + f(x)L_g(x) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R})$. Whenever $x \in \operatorname{int}(E)$, [[Proof of Uniqueness and Jacobian Matrix Representation of the Multivariate Differential|uniqueness of the multivariate differential]] and [[Proof of Partial Derivative Representation of the Differential of a Real-Valued Function|its partial derivative representation]] guarantee uniqueness of the differentials $df(x)$, $dg(x)$, and $d(f \cdot g)(x)$, yielding:
 $$
 \begin{gather}
 d(f \cdot g)(x) = g(x)\,df(x) + f(x)\,dg(x), \qquad (f \cdot g)'(x) = g(x)f'(x) + f(x)g'(x). \tag{7}
@@ -55,10 +55,10 @@ d(f \cdot g)(x) = g(x)\,df(x) + f(x)\,dg(x), \qquad (f \cdot g)'(x) = g(x)f'(x) 
 $$
 
 ---
-# Part 2: The Quotient Rule
-Assume additionally that $g(x) \neq 0$, and let $E_0 := \{y \in E \mid g(y) \neq 0\} = E \setminus g^{-1}(\{0\})$. Because $g$ is differentiable at $x$, [[Proof that Differentiability Implies Continuity of a Multivariate Mapping]] ensures that $g$ is continuous at $x$. Applying Part 4 (Local Sign Preservation) of [[Proof of the Local Properties of Continuous Mappings in R^m]] to $g$ at $x$ provides a radius $\delta_0 > 0$ such that every $y \in E \cap B(x; \delta_0)$ satisfies $|g(y)| > \frac{1}{2}|g(x)| > 0$. Consequently, $E \cap B(x; \delta_0) \subseteq E_0$ and $x \in E_0$. For any $\delta > 0$, setting $\tilde{\delta} := \min(\delta, \delta_0) > 0$ and invoking $x \in E'$ gives $E \cap \mathring{B}(x; \tilde{\delta}) \neq \emptyset$, and since $E \cap \mathring{B}(x; \tilde{\delta}) \subseteq E_0 \cap \mathring{B}(x; \delta)$, it follows that $x \in E_0 \cap E_0'$. Thus $\mathcal{B}_{E_0 - x}(0) := \{(E_0 - x) \cap \mathring{B}(0; \delta) \mid \delta > 0\}$ is a filter base in $E_0 - x$. Moreover, whenever $x \in \operatorname{int}(E)$, choosing $r > 0$ with $B(x; r) \subseteq E$ yields $B(x; \min(r, \delta_0)) \subseteq E \cap B(x; \delta_0) \subseteq E_0$, so $x \in \operatorname{int}(E_0)$ ([[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets]]).
+# Part 2
+Assume additionally that $g(x) \neq 0$, and let $E_0 := \{y \in E \mid g(y) \neq 0\} = E \setminus g^{-1}(\{0\})$. Because $g$ is differentiable at $x$, [[Proof that Differentiability Implies Continuity of a Multivariate Mapping|differentiability implies continuity]] ensures that $g$ is continuous at $x$. Applying [[Proof of the Local Properties of Continuous Mappings in R^m|local sign preservation for continuous mappings]] to $g$ at $x$ provides a radius $\delta_0 > 0$ such that every $y \in E \cap B(x; \delta_0)$ satisfies $|g(y)| > \frac{1}{2}|g(x)| > 0$. Consequently, $E \cap B(x; \delta_0) \subseteq E_0$ and $x \in E_0$. For any $\delta > 0$, setting $\tilde{\delta} := \min(\delta, \delta_0) > 0$ and invoking $x \in E'$ gives $E \cap \mathring{B}(x; \tilde{\delta}) \neq \emptyset$, and since $E \cap \mathring{B}(x; \tilde{\delta}) \subseteq E_0 \cap \mathring{B}(x; \delta)$, it follows that $x \in E_0 \cap E_0'$. Thus $\mathcal{B}_{E_0 - x}(0) := \{(E_0 - x) \cap \mathring{B}(0; \delta) \mid \delta > 0\}$ is a filter base in $E_0 - x$. Moreover, whenever $x \in \operatorname{int}(E)$, choosing $r > 0$ with $B(x; r) \subseteq E$ yields $B(x; \min(r, \delta_0)) \subseteq E \cap B(x; \delta_0) \subseteq E_0$, so [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|$x \in \operatorname{int}(E_0)$]].
 
-First establish the reciprocal rule for $\frac{1}{g} : E_0 \to \mathbb{R}$ at $x$. By [[Proof of Vector Space Structure of the Space of Linear Maps]], $-\frac{1}{g^2(x)} L_g(x) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R})$. For every $h \in E_0 - x$, both $g(x) \neq 0$ and $g(x + h) = g(x) + \Delta g(x; h) \neq 0$, so algebraic rearrangement together with step 1 yields:
+First establish the reciprocal rule for $\frac{1}{g} : E_0 \to \mathbb{R}$ at $x$. By the [[Proof of Vector Space Structure of the Space of Linear Maps|vector space structure of $\mathcal{L}(\mathbb{R}^m, \mathbb{R})$]], $-\frac{1}{g^2(x)} L_g(x) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R})$. For every $h \in E_0 - x$, both $g(x) \neq 0$ and $g(x + h) = g(x) + \Delta g(x; h) \neq 0$, so algebraic rearrangement together with step 1 yields:
 $$
 \begin{align}
 \frac{1}{g(x + h)} - \frac{1}{g(x)} &= -\frac{\Delta g(x; h)}{g(x)\,g(x + h)} \nonumber \\[2mm]
@@ -88,11 +88,10 @@ $$
 L_{f/g}(x) = \frac{1}{g(x)}\,L_f(x) + f(x)\left(-\frac{1}{g^2(x)}\,L_g(x)\right) = \frac{1}{g^2(x)}\bigl(g(x)L_f(x) - f(x)L_g(x)\bigr) \in \mathcal{L}(\mathbb{R}^m, \mathbb{R}). \tag{11}
 \end{gather}
 $$
-Whenever $x \in \operatorname{int}(E)$, it was verified above that $x \in \operatorname{int}(E_0)$, so uniqueness of differentials ([[Proof of Uniqueness and Jacobian Matrix Representation of the Multivariate Differential]], [[Proof of Partial Derivative Representation of the Differential of a Real-Valued Function]]) applied to step 11 yields:
+Whenever $x \in \operatorname{int}(E)$, it was verified above that $x \in \operatorname{int}(E_0)$, so [[Proof of Uniqueness and Jacobian Matrix Representation of the Multivariate Differential|uniqueness of differentials]] and [[Proof of Partial Derivative Representation of the Differential of a Real-Valued Function|partial derivative representation]] applied to step 11 yield:
 $$
 \begin{gather}
 d\!\left(\frac{f}{g}\right)(x) = \frac{g(x)\,df(x) - f(x)\,dg(x)}{g^2(x)}, \qquad \left(\frac{f}{g}\right)'(x) = \frac{1}{g^2(x)}\bigl(g(x)f'(x) - f(x)g'(x)\bigr). \tag{12}
 \end{gather}
 $$
-
 $$\textbf{Q.E.D.}$$

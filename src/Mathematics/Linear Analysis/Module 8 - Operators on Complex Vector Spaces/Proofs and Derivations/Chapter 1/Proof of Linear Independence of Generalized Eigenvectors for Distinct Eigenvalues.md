@@ -4,11 +4,11 @@ dg-publish: true
 Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), let $T \in \mathcal{L}(V)$ be a linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]), let $m \ge 1$ be a positive integer, let $\lambda_1, \dots, \lambda_m \in \mathbb{F}$ be pairwise distinct eigenvalues of $T$ ($\lambda_j \neq \lambda_k$ whenever $j \neq k$), and let $v_1, \dots, v_m \in V$ be corresponding nonzero generalized eigenvectors, meaning $v_k \in G(\lambda_k, T) \setminus \{0_V\}$ for every $k \in \{1, \dots, m\}$ (so for each $k$, there exists a positive integer $d_k \ge 1$ such that $(T - \lambda_k I_V)^{d_k} v_k = 0_V$). Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2) := (x_1, 2x_2)$, $\lambda_1 := 1_{\mathbb{F}}$, $\lambda_2 := 2$, $v_1 := (1_{\mathbb{F}}, 0_{\mathbb{F}}) \in G(1_{\mathbb{F}}, T) \setminus \{0_V\}$, and $v_2 := (0_{\mathbb{F}}, 1_{\mathbb{F}}) \in G(2, T) \setminus \{0_V\}$—where $v_1, v_2$ is linearly independent—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Base Case ($m = 1$)
+# Case 1
 If $m = 1$, then $v_1 \neq 0_V$ by hypothesis. By [[Proof of Elementary Characterizations of Linear Independence]], the singleton list $(v_1)$ is linearly independent in $V$.
 
 ---
-### General Case ($m \ge 2$)
+# Case 2
 Assume now that $m \ge 2$, and suppose for the sake of contradiction that $v_1, \dots, v_m$ is linearly dependent. By [[Chapter 1 - Span and Linear Independence]], there exist scalars $a_1, \dots, a_m \in \mathbb{F}$, not all equal to $0_{\mathbb{F}}$, such that:
 $$
 \begin{gather}

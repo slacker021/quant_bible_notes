@@ -6,12 +6,6 @@ Pointwise continuity, as formalized in classical real analysis, is a fundamental
 
 However, the primary power of continuous mappings across the mathematical sciences emerges when continuity is asserted across an entire geometric domain. When extended from a point to a connected or compact set, local stability undergoes an analytical phase transition, giving rise to macroscopic rigidity. 
 
-On connected domains, continuous functions are constrained by topological cohesion: they cannot traverse between two functional altitudes without passing through every intermediate altitude, giving rise to the Bolzano–Cauchy and *Jean-Gaston Darboux* theorems. 
-
-On compact domains, continuous functions are constrained by topological finiteness: they cannot escape to infinity, nor can they approach an extremal ceiling or floor without attaining it, giving rise to the celebrated Weierstrass theorems and Cantor's theorem on uniform continuity. 
-
-Finally, when combined with strict monotonicity, continuity guarantees topological homeomorphisms between intervals, ensuring the existence and continuity of inverse operators. This chapter establishes the rigorous mathematical machinery governing these local structures and global invariants.
-
 ---
 # Local Regularity and Functional Algebra
 
@@ -32,12 +26,12 @@ $$
 \begin{gather}
 \textbf{Lemma: Local Neighborhood Invariance of Sign} \\[5mm]
 \text{Let } E \subseteq \mathbb{R}, \text{ let } f: E \to \mathbb{R}, \text{ and let } a \in E. \\[2mm]
-\text{If } f \text{ is continuous at } a \text{ and } f(a) \ne 0, \text{ then } f \text{ preserves its sign on some relative neighborhood of } a.
+\text{If } f \text{ is continuous at } a \text{ and } f(a) \ne 0, \text{ then } f \text{ preserves its sign on } \\[2mm] \text{ some relative neighborhood of } a.
 \end{gather}
 $$
 (see [[Proof of Local Neighborhood Invariance of Sign]])
 
-The analytical essence of this lemma resides in selecting the metric error tolerance $\varepsilon_0 = \frac{|f(a)|}{2} > 0$. The resulting symmetric tolerance band $(f(a) - \varepsilon_0, f(a) + \varepsilon_0)$ is strictly bounded away from zero. 
+This lemma resides in selecting the metric error tolerance $\varepsilon_0 = \frac{|f(a)|}{2} > 0$, resulting in the symmetric tolerance band $(f(a) - \varepsilon_0, f(a) + \varepsilon_0)$ being strictly bounded away from zero. 
 
 Consequently, the functional values on the corresponding domain neighborhood cannot cross the zero axis, guaranteeing uniform polar stability.
 
@@ -82,7 +76,7 @@ $$
 \textbf{Definition: The Vector Space and Ring Structure of } C(E) \\[5mm]
 \text{Let } E \subseteq \mathbb{R}. \text{ The collection of all functions continuous at every point of } E, \\[2mm]
 \text{denoted by } C(E) := C(E; \mathbb{R}), \text{ forms an associative and commutative algebra over } \mathbb{R}\text{:} \\[3.5mm]
-\big(C(E), +, \cdot, \mathbb{R}\big) \text{ is a real vector space, a commutative ring, and a vector lattice (\textit{Frigyes Riesz} space).}
+\big(C(E), +, \cdot, \mathbb{R}\big) \text{ is a real vector space, a commutative ring, } \\[2mm] \text{and a vector lattice (\textit{Frigyes Riesz} space).}
 \end{gather}
 $$
 
@@ -137,7 +131,7 @@ $$
 
 The geometric structure of the root-trapping process via nested bisections is formalized below:
 ```easy-tikz
-title $\text{The Bolzano-Cauchy Bisection Root-Trapping Algorithm}$
+title $\text{Bolzano-Cauchy Bisection Root-Trapping Algorithm}$
 xlabel $x$
 ylabel $f(x)$
 show x from 0.014 to 10.514 and y from -3.861 to 3.739
@@ -448,7 +442,7 @@ Uniform continuity guarantees that image sequences cannot be torn apart.
 
 This enables the *Continuous Extension Theorem*: any uniformly continuous function defined on a dense subset $E \subset \mathbb{R}$ extends uniquely to a continuous function on the closure $\overline{E}$.
 
-### The Quantitative Modulus of Continuity
+### The  Modulus of Continuity
 To quantify the exact degree of uniform continuity, analysis introduces the modulus of continuity: 
 $$
 \begin{gather}
@@ -464,7 +458,7 @@ $$
 & \textbf{Proposition: Fundamental Properties of the Modulus of Continuity} \\[5mm]
 & \hspace{1.5in} \text{Let } E \subseteq \mathbb{R} \text{ and let } f: E \to \mathbb{R}. \\[2mm]
 & \hspace{1.5in} 1. \ \text{Monotonicity: } 0 < \delta_1 \le \delta_2 \implies \omega_f(\delta_1) \le \omega_f(\delta_2). \\[2mm]
-& \hspace{1.5in} 2. \ \text{Subadditivity on Intervals: If } E = I \text{ is an interval, } \forall \delta_1, \delta_2 > 0, \ \omega_f(\delta_1 + \delta_2) \le \omega_f(\delta_1) + \omega_f(\delta_2). \\[2mm]
+& \hspace{1.5in} 2. \ \text{Subadditivity on Intervals: If } E = I \text{ is an interval, } \\[2mm] & \hspace{1.5 in}\forall \delta_1, \delta_2 > 0, \ \omega_f(\delta_1 + \delta_2) \le \omega_f(\delta_1) + \omega_f(\delta_2). \\[2mm]
 & \hspace{1.5in} 3. \ \text{Uniform Criterion: } f \text{ is uniformly continuous on } E \iff \lim_{\delta \to 0^+} \omega_f(\delta) = 0.
 \end{align}
 $$
@@ -475,8 +469,8 @@ $$
 \begin{gather}
 \textbf{Definition: The Lipschitz and Hölder Regularity Hierarchy} \\[5mm]
 \text{Let } E \subseteq \mathbb{R}, \text{ let } f: E \to \mathbb{R}, \text{ and let } L > 0, \ \alpha \in (0, 1]. \\[3.5mm]
-\text{1. Lipschitz Continuity: } f \in C^{0, 1}(E) \iff \omega_f(\delta) \le L \delta \iff |f(x_1) - f(x_2)| \le L |x_1 - x_2|. \\[2mm]
-\text{2. Hölder Continuity of Exponent } \alpha\text{: } f \in C^{0, \alpha}(E) \iff \omega_f(\delta) \le L \delta^\alpha \iff |f(x_1) - f(x_2)| \le L |x_1 - x_2|^\alpha.
+\text{1. Lipschitz Continuity: } f \in C^{0, 1}(E) \iff \omega_f(\delta) \le L \delta \iff \\[2mm] |f(x_1) - f(x_2)| \le L |x_1 - x_2|. \\[2mm]
+\text{2. Hölder Continuity of Exponent } \alpha\text{: } f \in C^{0, \alpha}(E) \iff \omega_f(\delta) \le L \delta^\alpha \\[2mm] \iff |f(x_1) - f(x_2)| \le L |x_1 - x_2|^\alpha.
 \end{gather}
 $$
 
@@ -505,8 +499,10 @@ $$
 \end{gather}
 $$
 (see [[Proof of Strictly Monotonic Continuous Bijections]])
-For a general function, an interval image does not imply continuity (as shown by Darboux counterexamples). However, for a *strictly monotonic* function, any discontinuity must be a jump discontinuity of the first kind. 
-A jump discontinuity would excise an open gap from the codomain, preventing the image from forming an interval. Consequently, for strictly monotonic mappings on intervals, connectedness of the image is equivalent to continuity.
+
+>[!warning]+ Warning: Additional Rules on Continuity 
+> 1. For a general function, an interval image does not imply continuity (as shown by Darboux counterexamples). However, for a *strictly monotonic* function, any discontinuity must be a jump discontinuity of the first kind. 
+> 2. A jump discontinuity would excise an open gap from the codomain, preventing the image from forming an interval. Consequently, for strictly monotonic mappings on intervals, connectedness of the image is equivalent to continuity.
 
 ### Continuity of the Inverse Mapping
 A continuous injective mapping from an interval onto an interval possesses an inverse that is automatically continuous: 
@@ -522,7 +518,7 @@ $$
 
 The topological symmetry of the inverse mapping is visualized below:
 ```easy-tikz
-title $\text{Symmetry of Strictly Increasing Bijection \& Its Inverse}$
+title $\text{Strictly Increasing Bijection \& Its Inverse}$
 xlabel $x$
 ylabel $y$
 show x from -0.887 to 6.113 and y from -0.03 to 5.97

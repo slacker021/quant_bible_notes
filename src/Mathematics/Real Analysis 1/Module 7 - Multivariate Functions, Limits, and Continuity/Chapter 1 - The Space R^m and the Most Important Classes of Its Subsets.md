@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # The Space $\mathbb{R}^m$ and Euclidean Metric Geometry
-Up until this point, only functions of a single real-numbered variable were considered. However, many phenomena are dependent on more than a single real-numbered variable within their parameters. To account for this, a functional mapping can be extended to include an arbitrary number of variables in their inputs. Like univariate functions, the combined result of the input maps to one output. 
+Up until this point, only functions of a single real-numbered variable have been considered. However, many phenomena are dependent on more than a single real-numbered variable within their parameters. To account for this, a functional mapping can be extended to include an arbitrary number of variables in their inputs. 
 
 ### The Set $\mathbb{R}^m$ and the Euclidean Metric
 Recall from [[Chapter 1 - Scalar Fields and Coordinate Spaces|Linear Analysis]] that the $m$-fold Cartesian product of $\mathbb{R}$ consists of all ordered $m$-tuples of real numbers. Endowing this coordinate set with the standard Euclidean distance transforms it into a geometric space suitable for limit operations: 
@@ -19,13 +19,12 @@ d(x_1, x_2) := \sqrt{\sum_{i=1}^m (x_1^i - x_2^i)^2}.
 $$
 
 >[!info]+ Remark: Coordinate Index Notation Convention
->Throughout Module 7, coordinates of a point $x \in \mathbb{R}^m$ are denoted by superscripts $(x^1, \dots, x^m)$, whereas indices enumerating distinct points or sequences are denoted by subscripts, as in $x_k = (x_k^1, \dots, x_k^m)$. This convention prevents notational collisions between coordinate projections and sequence terms. In [[Chapter 1 - Formal Vector Fields|Linear Analysis]], where sequences of vectors are less central, coordinates are written with subscripts $(x_1, \dots, x_m)$, and the Euclidean distance $d(x_1, x_2)$ coincides identically with the induced Euclidean norm $\|x_1 - x_2\|_2$ established in [[Chapter 1 - Inner Products and Norms|Linear Analysis, Module 6]].
+>Throughout Module 7, coordinates of a point $x \in \mathbb{R}^m$ are denoted by superscripts $(x^1, \dots, x^m)$, whereas indices enumerating distinct points or sequences are denoted by subscripts, as in $x_k = (x_k^1, \dots, x_k^m)$. This convention prevents notational collisions between coordinate projections and sequence terms. In [[Chapter 1 - Formal Vector Fields|Linear Analysis]], where sequences of vectors are less central, coordinates are written with subscripts $(x_1, \dots, x_m)$, and the Euclidean distance $d(x_1, x_2)$ coincides identically with the [[Chapter 1 - Inner Products and Norms|induced Euclidean norm]] $\|x_1 - x_2\|_2$. 
 
 >[!danger]+ Intuition: Pythagoras Across Arbitrary Dimensions
 >In $\mathbb{R}^1$, the formula $d(x_1, x_2) = \sqrt{(x_1^1 - x_2^1)^2} = |x_1^1 - x_2^1|$ reduces to the absolute difference on the real line. In $\mathbb{R}^2$ and $\mathbb{R}^3$, $d(x_1, x_2)$ is the straight-line Pythagorean distance between two points. Extending the sum of squared coordinate differences to arbitrary $m \in \mathbb{N}$ preserves the essential geometric properties of straight-line separation even when visual intuition no longer applies directly.
 
-To establish that $d$ behaves as a genuine distance function, the abstract axioms of a metric space are introduced.
-
+To establish that $d$ behaves as a genuine distance function, the abstract axioms of a metric space are introduced: 
 $$
 \begin{gather}
 \textbf{Definition: Metric and Metric Space} \\[5mm]
@@ -58,7 +57,6 @@ The bilateral inequality of this proposition establishes a fundamental structura
 With a metric established on $\mathbb{R}^m$, neighborhoods of points and the fundamental topological classes of subsets can be constructed.
 
 ### Balls, Spheres, Open Sets, and Closed Sets
-
 $$
 \begin{gather}
 \textbf{Definition: Open Ball } (\delta\text{-Neighborhood})\textbf{, Closed Ball, and Sphere in } \mathbb{R}^m \\[5mm]
@@ -86,23 +84,21 @@ $$
 >[!danger]+ Intuition: Breathing Room Versus Boundary Containment
 >A set $G \subseteq \mathbb{R}^m$ is open if every point inside $G$ possesses positive "breathing room" in all directions simultaneously: one can step a small distance $\delta > 0$ along any trajectory from $x$ without exiting $G$. Conversely, a set $F$ is closed if every point outside $F$ can be surrounded by a small buffer ball completely disjoint from $F$, preventing points of $F$ from approaching an external point arbitrarily closely without containing it.
 
-Both $\mathbb{R}^m$ and the empty set $\emptyset$ are simultaneously open and closed: $\mathbb{R}^m$ contains every ball around every point, and $\emptyset$ satisfies the openness condition vacuously because it contains no points. The elementary metric spheres and balls fall cleanly into these classes.
-
+Both $\mathbb{R}^m$ and the empty set $\emptyset$ are simultaneously open and closed: $\mathbb{R}^m$ contains every ball around every point, and $\emptyset$ satisfies the openness condition vacuously because it contains no points. The elementary metric spheres and balls fall cleanly into these classes: 
 $$
 \begin{gather}
 \textbf{Proposition: Topological Classification of Euclidean Balls, Exteriors, and Spheres} \\[5mm]
 \text{Let } a \in \mathbb{R}^m \text{ and } r > 0. \text{ Then:} \\[2mm]
-1.\;\; \text{The open ball } B(a; r) \text{ and the exterior set } \{ x \in \mathbb{R}^m \mid d(a, x) > r \} \text{ are open in } \mathbb{R}^m. \\[2mm]
-2.\;\; \text{The closed ball } \overline{B}(a; r) \text{ and the sphere } S(a; r) \text{ are closed in } \mathbb{R}^m. \text{ (For } r = 0, \; \overline{B}(a; 0) = S(a; 0) = \{a\} \text{ is also closed.)}
+1.\;\; \text{The open ball } B(a; r) \text{ and the exterior set } \{ x \in \mathbb{R}^m \mid d(a, x) > r \} \\[2mm] \text{ are open in } \mathbb{R}^m. \\[2mm]
+2.\;\; \text{The closed ball } \overline{B}(a; r) \text{ and the sphere } S(a; r) \text{ are closed in } \mathbb{R}^m. \\[2mm] \text{ (For } r = 0, \; \overline{B}(a; 0) = S(a; 0) = \{a\} \text{ is also closed.)}
 \end{gather}
 $$
 (see [[Proof of the Topological Classification of Euclidean Balls, Exteriors, and Spheres]])
 
-Open and closed sets obey exact structural closure laws under set-theoretic unions and intersections, forming the axioms of the standard Euclidean topology on $\mathbb{R}^m$.
-
+Open and closed sets obey exact structural closure laws under set-theoretic unions and intersections, forming the axioms of the standard Euclidean topology on $\mathbb{R}^m$: 
 $$
 \begin{gather}
-\textbf{Proposition: Closure of Open and Closed Set Families under Unions and Intersections} \\[5mm]
+\textbf{Proposition: Closure of Open and Closed Set Families} \\[2mm] \textbf{ under Unions and Intersections} \\[5mm]
 1.\;\; \text{The union } \bigcup_{\alpha \in A} G_\alpha \text{ of any family } \{G_\alpha\}_{\alpha \in A} \text{ of open sets in } \mathbb{R}^m \text{ is open in } \mathbb{R}^m. \\[2mm]
 2.\;\; \text{The intersection } \bigcap_{i=1}^n G_i \text{ of finitely many open sets in } \mathbb{R}^m \text{ is open in } \mathbb{R}^m. \\[2mm]
 3.\;\; \text{The intersection } \bigcap_{\alpha \in A} F_\alpha \text{ of any family } \{F_\alpha\}_{\alpha \in A} \text{ of closed sets in } \mathbb{R}^m \text{ is closed in } \mathbb{R}^m. \\[2mm]
@@ -115,7 +111,6 @@ $$
 >Finiteness in parts 2 and 4 is indispensable. In $\mathbb{R}^m$, the countable intersection of open balls $\bigcap_{k=1}^\infty B(a; 1/k) = \{a\}$ is a closed singleton, not an open set. Dually, the countable union of closed balls $\bigcup_{k=1}^\infty \overline{B}(a; 1 - 1/(k+1)) = B(a; 1)$ is an open ball, not a closed set.
 
 ### Neighborhoods, Point Classification, and Closure
-
 $$
 \begin{gather}
 \textbf{Definition: Neighborhood, Interior, Exterior, and Boundary Points} \\[5mm]
@@ -129,7 +124,6 @@ $$
 \end{gather}
 $$
 
-Equivalently, $x \in \partial E$ if and only if every neighborhood $U$ of $x$ satisfies both $U \cap E \neq \emptyset$ and $U \cap (\mathbb{R}^m \setminus E) \neq \emptyset$. For any $r > 0$, the sphere $S(a; r)$ is the boundary of both $B(a; r)$ and $\overline{B}(a; r)$, whereas the sphere itself has $\operatorname{int}(S(a; r)) = \emptyset$ and $\partial S(a; r) = S(a; r)$. Similarly, the punctured space $\mathbb{R}^m \setminus \{a\}$ has $a$ as a boundary point and possesses no exterior points.
 
 ##### Visualization of Point Classification in $\mathbb{R}^2$
 ```easy-tikz
@@ -205,8 +199,7 @@ $$
 
 ---
 # Compactness in $\mathbb{R}^m$
-In [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|Module 2]] and [[Chapter 2 - Properties of Continuous Functions|Module 4]], closed bounded intervals $[a, b] \subset \mathbb{R}$ exhibited decisive structural properties via the Borel–Lebesgue and Bolzano–Weierstrass principles. Extending these properties to $\mathbb{R}^m$ isolates the class of *compact* subsets.
-
+Previously-established closed bounded intervals $[a, b] \subset \mathbb{R}$ exhibited decisive structural properties via the Borel–Lebesgue and Bolzano–Weierstrass principles. Extending these properties to $\mathbb{R}^m$ isolates the class of *compact* subsets: 
 ### Open Coverings, Blocks, and the Heine–Borel Theorem
 
 $$
@@ -221,8 +214,7 @@ $$
 >[!danger]+ Intuition: Finitary Localization from Infinite Covers
 >Compactness guarantees that any infinitely fine open-set covering of a set $K$ contains redundancy: finitely many open patches already suffice to cover $K$ entirely. In $\mathbb{R}^1$, the Borel–Lebesgue principle established that every closed bounded interval $[a, b]$ possesses this finite-subcover property.
 
-The natural $m$-dimensional generalization of a closed interval $[a, b]$ is a Cartesian product of closed intervals.
-
+The natural $m$-dimensional generalization of a closed interval $[a, b]$ is a Cartesian product of closed intervals: 
 $$
 \begin{gather}
 \textbf{Definition: Closed } m\text{-Dimensional Interval (Block) in } \mathbb{R}^m \\[5mm]
@@ -258,8 +250,7 @@ draw a circle at (3.25, 3.75) with radius 0.85, in purple, dashed
 draw a point at (3.25, 3.75) with label $\xi \in B(\xi; \delta) \subset G$, in purple
 ```
 
-Every compact subset of $\mathbb{R}^m$ is necessarily closed, and compactness passes downward to closed subsets.
-
+Every compact subset of $\mathbb{R}^m$ is necessarily closed, and compactness passes downward to closed subsets: 
 $$
 \begin{gather}
 \textbf{Proposition: Closedness of Compact Sets and Compactness of Closed Subsets} \\[5mm]
@@ -374,12 +365,11 @@ $$
 >3. **Explicit Open Cover Without Finite Subcover:** Consider the countable open cover $\{ B(0; n) \}_{n=1}^\infty$ of $\mathbb{R}^m$, which covers $\mathcal{W}_{\mathrm{unc}}$. For any finite subcollection $B(0; n_1), \dots, B(0; n_r)$, let $N := \max(n_1, \dots, n_r)$. The portfolio $w_{N+1} = (N + 1, -N, 0, \dots, 0) \in \mathcal{W}_{\mathrm{unc}}$ satisfies $d(0, w_{N+1}) > N + 1 > N$, so $w_{N+1} \notin \bigcup_{j=1}^r B(0; n_j)$.
 
 ### Nested Compact Sets, Sequential Compactness, and Set Separation
-In direct analogy with [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|Module 2]], open-cover compactness in $\mathbb{R}^m$ implies both the nested-intersection property and sequential compactness.
-
+Open-cover compactness in $\mathbb{R}^m$ implies both the nested-intersection property and sequential compactness: 
 $$
 \begin{gather}
-\textbf{Theorem: Cantor's Nested Compact Sets Theorem} \\[5mm]
-\text{Let } \{K_n\}_{n=1}^\infty \text{ be a sequence of non-empty compact subsets of } \mathbb{R}^m \text{ such that } K_1 \supseteq K_2 \supseteq \dots \supseteq K_n \supseteq \dots \\[2mm]
+\textbf{Cantor's Nested Compact Sets Theorem: } \\[5mm]
+\text{Let } \{K_n\}_{n=1}^\infty \text{ be a sequence of non-empty compact subsets of } \mathbb{R}^m \\[2mm] \text{ such that } K_1 \supseteq K_2 \supseteq \dots \supseteq K_n \supseteq \dots \\[2mm]
 \text{Then the intersection } \bigcap_{n=1}^\infty K_n \text{ is non-empty.} \\[2mm]
 \text{Moreover, if } \lim_{n \to \infty} d(K_n) = 0, \text{ then } \bigcap_{n=1}^\infty K_n \text{ consists of a single point.}
 \end{gather}
@@ -388,7 +378,7 @@ $$
 
 $$
 \begin{gather}
-\textbf{Theorem: The Bolzano–Weierstrass Theorem in } \mathbb{R}^m \\[5mm]
+\textbf{The Bolzano–Weierstrass Theorem in } \mathbb{R}^m: \\[5mm]
 \text{Every bounded sequence } \{x_k\}_{k=1}^\infty \text{ in } \mathbb{R}^m \text{ contains a convergent subsequence } \{x_{k_j}\}_{j=1}^\infty. \\[2mm]
 \text{Consequently, a subset } K \subseteq \mathbb{R}^m \text{ is compact if and only if every sequence in } K \\[2mm]
 \text{contains a subsequence converging to a point in } K.

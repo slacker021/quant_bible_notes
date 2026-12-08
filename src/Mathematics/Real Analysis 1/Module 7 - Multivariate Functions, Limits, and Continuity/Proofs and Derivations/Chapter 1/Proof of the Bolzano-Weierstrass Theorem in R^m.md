@@ -3,16 +3,17 @@ dg-publish: true
 ---
 Let $\{x_k\}_{k=1}^\infty$ be a sequence in $\mathbb{R}^m$ with $x_k = (x_k^1, \dots, x_k^m)$ for each $k \in \mathbb{N}$, and let $K \subseteq \mathbb{R}^m$ be an arbitrary subset.
 
-# Part 1: Convergent Subsequence of Any Bounded Sequence
-Suppose that $\{x_k\}_{k=1}^\infty$ is bounded in $\mathbb{R}^m$. Then there exists $R > 0$ such that $d(0, x_k) \le R$ for all $k \in \mathbb{N}$. By the Coordinate Equivalence inequality ([[Proof of the Metric Axioms and Coordinate Equivalence of the Euclidean Distance]]), for every coordinate index $i \in \{1, \dots, m\}$ and every $k \in \mathbb{N}$:
+---
+# Part 1
+Suppose that $\{x_k\}_{k=1}^\infty$ is bounded in $\mathbb{R}^m$. Then there exists $R > 0$ such that $d(0, x_k) \le R$ for all $k \in \mathbb{N}$. By the [[Proof of the Metric Axioms and Coordinate Equivalence of the Euclidean Distance|Coordinate Equivalence inequality]], for every coordinate index $i \in \{1, \dots, m\}$ and every $k \in \mathbb{N}$:
 $$
 \begin{gather}
 |x_k^i| = |x_k^i - 0| \le d(x_k, 0) \le R. \tag{1}
 \end{gather}
 $$
 Thus each coordinate sequence $\{x_k^i\}_{k=1}^\infty$ is bounded in $\mathbb{R}$. Nested subsequences are extracted inductively across $i = 1, \dots, m$:
-- For $i = 1$, because $\{x_k^1\}_{k=1}^\infty$ is bounded in $\mathbb{R}$, [[Proof of the Bolzano-Weierstrass Lemma|Lemma: Bolzano-Weierstrass for Sequences]] (Module 3, Chapter 1) yields a strictly increasing index sequence $\{k_j^{(1)}\}_{j=1}^\infty$ such that $\{x_{k_j^{(1)}}^1\}_{j=1}^\infty$ converges to some $a^1 \in \mathbb{R}$.
-- Inductively, suppose for some $i \in \{1, \dots, m - 1\}$ that a strictly increasing index sequence $\{k_j^{(i)}\}_{j=1}^\infty$ has been constructed such that for every $s \in \{1, \dots, i\}$, the subsequence $\{x_{k_j^{(i)}}^s\}_{j=1}^\infty$ converges to a limit $a^s \in \mathbb{R}$. By step 1, the $(i+1)$-th coordinate subsequence $\{x_{k_j^{(i)}}^{i+1}\}_{j=1}^\infty$ is bounded in $\mathbb{R}$. Applying [[Proof of the Bolzano-Weierstrass Lemma|Lemma: Bolzano-Weierstrass for Sequences]] again produces a subsequence $\{k_j^{(i+1)}\}_{j=1}^\infty$ of $\{k_j^{(i)}\}_{j=1}^\infty$ such that $\{x_{k_j^{(i+1)}}^{i+1}\}_{j=1}^\infty$ converges to some $a^{i+1} \in \mathbb{R}$. Because every subsequence of a convergent real sequence converges to the same limit, $\{x_{k_j^{(i+1)}}^s\}_{j=1}^\infty$ remains convergent to $a^s$ for all $s \in \{1, \dots, i\}$.
+- For $i = 1$, because $\{x_k^1\}_{k=1}^\infty$ is bounded in $\mathbb{R}$, the [[Proof of the Bolzano-Weierstrass Lemma|Bolzano-Weierstrass Lemma for Sequences]] yields a strictly increasing index sequence $\{k_j^{(1)}\}_{j=1}^\infty$ such that $\{x_{k_j^{(1)}}^1\}_{j=1}^\infty$ converges to some $a^1 \in \mathbb{R}$.
+- Inductively, suppose for some $i \in \{1, \dots, m - 1\}$ that a strictly increasing index sequence $\{k_j^{(i)}\}_{j=1}^\infty$ has been constructed such that for every $s \in \{1, \dots, i\}$, the subsequence $\{x_{k_j^{(i)}}^s\}_{j=1}^\infty$ converges to a limit $a^s \in \mathbb{R}$. By step 1, the $(i+1)$-th coordinate subsequence $\{x_{k_j^{(i)}}^{i+1}\}_{j=1}^\infty$ is bounded in $\mathbb{R}$. Applying the [[Proof of the Bolzano-Weierstrass Lemma|Bolzano-Weierstrass Lemma for Sequences]] again produces a subsequence $\{k_j^{(i+1)}\}_{j=1}^\infty$ of $\{k_j^{(i)}\}_{j=1}^\infty$ such that $\{x_{k_j^{(i+1)}}^{i+1}\}_{j=1}^\infty$ converges to some $a^{i+1} \in \mathbb{R}$. Because every subsequence of a convergent real sequence converges to the same limit, $\{x_{k_j^{(i+1)}}^s\}_{j=1}^\infty$ remains convergent to $a^s$ for all $s \in \{1, \dots, i\}$.
 
 After $m$ steps, set $k_j := k_j^{(m)}$ for each $j \in \mathbb{N}$ and define $a := (a^1, \dots, a^m) \in \mathbb{R}^m$. Then $\lim_{j \to \infty} |x_{k_j}^i - a^i| = 0$ for every $i \in \{1, \dots, m\}$. By the Coordinate Equivalence inequality:
 $$
@@ -23,12 +24,12 @@ $$
 Since the right-hand side of step 2 tends to $0$ as $j \to \infty$, the squeeze theorem gives $\lim_{j \to \infty} d(x_{k_j}, a) = 0$. Hence $\{x_{k_j}\}_{j=1}^\infty$ converges to $a$ in $\mathbb{R}^m$.
 
 ---
-# Part 2: Sequential Characterization of Compactness in $\mathbb{R}^m$
+# Part 2
 
-### ($\Rightarrow$) Compactness Implies Sequential Compactness
-Suppose that $K$ is compact in $\mathbb{R}^m$. By [[Proof of the Heine-Borel Characterization of Compactness in R^m]], $K$ is closed and bounded in $\mathbb{R}^m$. Let $\{x_k\}_{k=1}^\infty$ be any sequence in $K$. Because $K$ is bounded, $\{x_k\}$ is bounded in $\mathbb{R}^m$, so by Part 1 there exists a subsequence $\{x_{k_j}\}_{j=1}^\infty$ converging to some $a \in \mathbb{R}^m$. Every neighborhood of $a$ contains terms $x_{k_j} \in K$, so either $a \in K$ or $a$ is a limit point of $K$. Because $K$ is closed in $\mathbb{R}^m$, [[Proof of the Characterization of Closed Sets via Limit Points and Closure]] implies that $a \in K$.
+### Forward Direction
+Suppose that $K$ is compact in $\mathbb{R}^m$. By the [[Proof of the Heine-Borel Characterization of Compactness in R^m|Heine-Borel Characterization of Compactness in $\mathbb{R}^m$]], $K$ is closed and bounded in $\mathbb{R}^m$. Let $\{x_k\}_{k=1}^\infty$ be any sequence in $K$. Because $K$ is bounded, $\{x_k\}$ is bounded in $\mathbb{R}^m$, so by Part 1 there exists a subsequence $\{x_{k_j}\}_{j=1}^\infty$ converging to some $a \in \mathbb{R}^m$. Every neighborhood of $a$ contains terms $x_{k_j} \in K$, so either $a \in K$ or $a$ is a limit point of $K$. Because $K$ is closed in $\mathbb{R}^m$, the [[Proof of the Characterization of Closed Sets via Limit Points and Closure|characterization of closed sets via limit points]] implies that $a \in K$.
 
-### ($\Leftarrow$) Sequential Compactness Implies Compactness
+### Backward Direction
 Conversely, suppose that every sequence in $K$ contains a subsequence converging to a point in $K$.
 
 First, $K$ is bounded in $\mathbb{R}^m$. Suppose for contradiction that $K$ is unbounded. Then for each $k \in \mathbb{N}$, $K$ is not contained in $B(0; k)$, so there exists a point $x_k \in K$ satisfying:
@@ -51,7 +52,7 @@ $$
 0 \le d(a, b) \le d(a, x_{k_j}) + d(x_{k_j}, b) < \frac{1}{k_j} + d(x_{k_j}, b) \xrightarrow[j \to \infty]{} 0, \tag{5}
 \end{gather}
 $$
-so $d(a, b) = 0$, whence $a = b \in K$. Because $K$ contains all of its limit points, [[Proof of the Characterization of Closed Sets via Limit Points and Closure]] implies that $K$ is closed in $\mathbb{R}^m$.
+so $d(a, b) = 0$, whence $a = b \in K$. Because $K$ contains all of its limit points, the [[Proof of the Characterization of Closed Sets via Limit Points and Closure|characterization of closed sets via limit points]] implies that $K$ is closed in $\mathbb{R}^m$.
 
-Since $K$ is both closed and bounded in $\mathbb{R}^m$, [[Proof of the Heine-Borel Characterization of Compactness in R^m]] establishes that $K$ is compact in $\mathbb{R}^m$.
+Since $K$ is both closed and bounded in $\mathbb{R}^m$, the [[Proof of the Heine-Borel Characterization of Compactness in R^m|Heine-Borel Characterization of Compactness in $\mathbb{R}^m$]] establishes that $K$ is compact in $\mathbb{R}^m$.
 $$\textbf{Q.E.D.}$$

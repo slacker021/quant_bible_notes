@@ -1,8 +1,7 @@
 ---
 dg-publish: true
 ---
-
-# Part 1
+# Proposition 1
 
 Let $E \subseteq \mathbb{R}^m$ be an arbitrary subset, and let $\overline{E} = E \cup E'$ denote its closure, where $E'$ is the set of all limit points of $E$ in $\mathbb{R}^m$.
 
@@ -24,8 +23,7 @@ From step 2, $y \notin E$ (since $y \in B(y; \delta)$) and $(B(y; \delta) \setmi
 Because every $x \in \mathbb{R}^m \setminus \overline{E}$ has an open ball $B(x; r) \subseteq \mathbb{R}^m \setminus \overline{E}$, the set $\mathbb{R}^m \setminus \overline{E}$ is open in $\mathbb{R}^m$. By definition, $\overline{E}$ is closed in $\mathbb{R}^m$.
 
 ---
-
-# Part 2
+# Proposition 2
 
 Let $E \subseteq \mathbb{R}^m$ be an arbitrary subset, and let $\partial E$ denote its boundary, defined as the set of all points $x \in \mathbb{R}^m$ such that every open ball $B(x; r)$ with $r > 0$ contains at least one point of $E$ and at least one point of $\mathbb{R}^m \setminus E$.
 
@@ -40,11 +38,10 @@ $$
 \partial E = \overline{E} \cap \overline{\mathbb{R}^m \setminus E}. \tag{3}
 $$
 
-By Part 1, $\overline{E}$ is closed in $\mathbb{R}^m$, and applying Part 1 to the subset $\mathbb{R}^m \setminus E$ shows that $\overline{\mathbb{R}^m \setminus E}$ is also closed in $\mathbb{R}^m$. Because the intersection of closed subsets of $\mathbb{R}^m$ is closed, step 3 implies that $\partial E$ is closed in $\mathbb{R}^m$.
+By Proposition 1, $\overline{E}$ is closed in $\mathbb{R}^m$, and applying Proposition 1 to the subset $\mathbb{R}^m \setminus E$ shows that $\overline{\mathbb{R}^m \setminus E}$ is also closed in $\mathbb{R}^m$. Because the intersection of closed subsets of $\mathbb{R}^m$ is closed, step 3 implies that $\partial E$ is closed in $\mathbb{R}^m$.
 
 ---
-
-# Part 3
+# Proposition 3
 
 Let $G \subseteq \mathbb{R}^m$ be an open set and let $F \subseteq \mathbb{R}^m$ be a closed set.
 

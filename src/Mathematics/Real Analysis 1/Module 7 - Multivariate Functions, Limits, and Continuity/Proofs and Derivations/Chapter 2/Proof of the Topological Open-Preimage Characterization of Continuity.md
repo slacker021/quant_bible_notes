@@ -3,7 +3,8 @@ dg-publish: true
 ---
 Let $f : \mathbb{R}^m \to \mathbb{R}^n$ be a mapping.
 
-# Part 1: Continuity Implies Open Preimages of Open Sets
+---
+# Forward Direction
 Suppose $f$ is continuous at every point of $\mathbb{R}^m$, and let $V \subseteq \mathbb{R}^n$ be an open set. If $f^{-1}(V) = \emptyset$, then $f^{-1}(V)$ is open in $\mathbb{R}^m$.
 
 Assume now that $f^{-1}(V) \neq \emptyset$, and let $a \in f^{-1}(V)$ be arbitrary. Then $f(a) \in V$. Because $V$ is open in $\mathbb{R}^n$, there exists $\varepsilon > 0$ such that:
@@ -27,7 +28,7 @@ $$
 and therefore $B(a; \delta) \subseteq f^{-1}(V)$. Since every $a \in f^{-1}(V)$ is an interior point of $f^{-1}(V)$, the preimage $f^{-1}(V)$ is open in $\mathbb{R}^m$.
 
 ---
-# Part 2: Open Preimages of Open Sets Imply Continuity
+# Backward Direction
 Conversely, suppose that $f^{-1}(V)$ is open in $\mathbb{R}^m$ for every open set $V \subseteq \mathbb{R}^n$. Let $a \in \mathbb{R}^m$ and $\varepsilon > 0$ be arbitrary. Define:
 $$
 \begin{gather}

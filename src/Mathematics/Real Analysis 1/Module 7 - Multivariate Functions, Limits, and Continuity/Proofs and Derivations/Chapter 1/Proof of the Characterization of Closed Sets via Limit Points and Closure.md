@@ -3,7 +3,8 @@ dg-publish: true
 ---
 Let $m \in \mathbb{N}$ with $m \ge 1$, and let $F \subseteq \mathbb{R}^m$. A point $x \in \mathbb{R}^m$ is a limit point of $F$ if every neighborhood $U(x)$ of $x$ has infinite intersection with $F$ (equivalently, contains a point of $F$ distinct from $x$). Let $F'$ denote the set of all limit points of $F$, and let $\overline{F} := F \cup F'$ denote the closure of $F$. By definition, $F \subseteq \overline{F}$ holds for every $F \subseteq \mathbb{R}^m$.
 
-# Part 1
+---
+# Forward Direction
 
 Assume that $F$ is closed in $\mathbb{R}^m$, so that $\mathbb{R}^m \setminus F$ is open. Because $F \subseteq \overline{F}$ always holds, it suffices to prove $\overline{F} \subseteq F$, or equivalently that no point of $\mathbb{R}^m \setminus F$ belongs to $F'$.
 
@@ -13,9 +14,7 @@ Assume that $F$ is closed in $\mathbb{R}^m$, so that $\mathbb{R}^m \setminus F$ 
   By step 1, $U(x)$ contains no points of $F$, so $x \notin F'$. Since $x \notin F$ and $x \notin F'$, it follows that $x \notin F \cup F' = \overline{F}$. Because $x \in \mathbb{R}^m \setminus F$ was arbitrary, $\overline{F} \subseteq F$, and hence $F = \overline{F}$.
 
 ---
-
-# Part 2
-
+# Backward Direction
 Assume that $F = \overline{F}$, so that $F' \subseteq F$. To prove that $F$ is closed in $\mathbb{R}^m$, it suffices to show that $\mathbb{R}^m \setminus F$ is open.
 
 - **Case $F = \mathbb{R}^m$:** Here $\mathbb{R}^m \setminus F = \emptyset$, which is vacuously open, so $F$ is closed.
@@ -30,5 +29,4 @@ Assume that $F = \overline{F}$, so that $F' \subseteq F$. To prove that $F$ is c
     whence $B(x; \delta) \subseteq \mathbb{R}^m \setminus F$.
 
   In both subcases, there exists an open ball centered at $x$ contained in $\mathbb{R}^m \setminus F$. Because $x \in \mathbb{R}^m \setminus F$ was arbitrary, $\mathbb{R}^m \setminus F$ is open, and therefore $F$ is closed.
-
 $$\textbf{Q.E.D.}$$

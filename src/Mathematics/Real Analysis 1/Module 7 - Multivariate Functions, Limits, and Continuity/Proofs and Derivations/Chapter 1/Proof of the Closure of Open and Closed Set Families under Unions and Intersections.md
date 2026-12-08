@@ -3,7 +3,8 @@ dg-publish: true
 ---
 Let $m \in \mathbb{N}$ with $m \ge 1$. A subset $G \subseteq \mathbb{R}^m$ is open if for every $x \in G$ there exists $\delta > 0$ such that $B(x; \delta) \subseteq G$; in particular, $\emptyset$ is vacuously open and $\mathbb{R}^m$ is open. A subset $F \subseteq \mathbb{R}^m$ is closed if $\mathbb{R}^m \setminus F$ is open.
 
-# Part 1
+---
+# Proposition 1
 
 Let $\{G_\alpha\}_{\alpha \in A}$ be an arbitrary family of open subsets of $\mathbb{R}^m$, and define
 $$G := \bigcup_{\alpha \in A} G_\alpha. \tag{1}$$
@@ -13,8 +14,7 @@ $$G := \bigcup_{\alpha \in A} G_\alpha. \tag{1}$$
   Since $G_{\alpha_0} \subseteq \bigcup_{\alpha \in A} G_\alpha = G$, step 2 implies $B(x; \delta) \subseteq G$. Because $x \in G$ was arbitrary, $G$ is open.
 
 ---
-
-# Part 2
+# Proposition 2
 
 Let $n \in \mathbb{N}$ with $n \ge 1$, let $G_1, \dots, G_n$ be open subsets of $\mathbb{R}^m$, and define
 $$G := \bigcap_{i=1}^n G_i. \tag{3}$$
@@ -28,8 +28,7 @@ $$G := \bigcap_{i=1}^n G_i. \tag{3}$$
   Because $x \in G$ was arbitrary, $G$ is open.
 
 ---
-
-# Part 3
+# Proposition 3
 
 Let $\{F_\alpha\}_{\alpha \in A}$ be an arbitrary family of closed subsets of $\mathbb{R}^m$, and define
 $$F := \bigcap_{\alpha \in A} F_\alpha. \tag{7}$$
@@ -37,16 +36,15 @@ If $A = \emptyset$, the intersection within $\mathbb{R}^m$ is $F = \mathbb{R}^m$
 
 Assume $A \neq \emptyset$. For each $\alpha \in A$, the complement $G_\alpha := \mathbb{R}^m \setminus F_\alpha$ is open because $F_\alpha$ is closed. By De Morgan's law applied to step 7,
 $$\mathbb{R}^m \setminus F = \mathbb{R}^m \setminus \bigcap_{\alpha \in A} F_\alpha = \bigcup_{\alpha \in A} (\mathbb{R}^m \setminus F_\alpha) = \bigcup_{\alpha \in A} G_\alpha. \tag{8}$$
-By Part 1, the arbitrary union $\bigcup_{\alpha \in A} G_\alpha$ is open. Step 8 therefore shows that $\mathbb{R}^m \setminus F$ is open, so $F$ is closed.
+By Proposition 1, the arbitrary union $\bigcup_{\alpha \in A} G_\alpha$ is open. Step 8 therefore shows that $\mathbb{R}^m \setminus F$ is open, so $F$ is closed.
 
 ---
-
-# Part 4
+# Proposition 4
 
 Let $n \in \mathbb{N}$ with $n \ge 1$, let $F_1, \dots, F_n$ be closed subsets of $\mathbb{R}^m$, and define
 $$F := \bigcup_{i=1}^n F_i. \tag{9}$$
 For each $i \in \{1, \dots, n\}$, the complement $G_i := \mathbb{R}^m \setminus F_i$ is open because $F_i$ is closed. By De Morgan's law applied to step 9,
 $$\mathbb{R}^m \setminus F = \mathbb{R}^m \setminus \bigcup_{i=1}^n F_i = \bigcap_{i=1}^n (\mathbb{R}^m \setminus F_i) = \bigcap_{i=1}^n G_i. \tag{10}$$
-By Part 2, the finite intersection $\bigcap_{i=1}^n G_i$ is open. Step 10 therefore shows that $\mathbb{R}^m \setminus F$ is open, so $F$ is closed.
+By Proposition 2, the finite intersection $\bigcap_{i=1}^n G_i$ is open. Step 10 therefore shows that $\mathbb{R}^m \setminus F$ is open, so $F$ is closed.
 
 $$\textbf{Q.E.D.}$$

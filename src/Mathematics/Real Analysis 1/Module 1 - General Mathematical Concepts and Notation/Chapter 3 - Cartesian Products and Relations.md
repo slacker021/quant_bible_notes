@@ -36,7 +36,7 @@ X \times Y := \{(x, y) \mid x \in X \wedge y \in Y\} = \{z \mid \exists x \in X,
 \end{gather}
 $$
 
-The Cartesian product (named after *René Descartes*) is fundamentally non-commutative: $X \times Y \neq Y \times X$ in general. Commutative equality is preserved if and only if $(X = Y) \lor (X = \emptyset) \lor (Y = \emptyset)$. When a set is crossed with itself, the shorthand notation $X \times X =: X^2$ is deployed.
+The Cartesian product, named after *René Descartes*, is fundamentally non-commutative: $X \times Y \neq Y \times X$ in general. Commutative equality is preserved if and only if $(X = Y) \lor (X = \emptyset) \lor (Y = \emptyset)$. When a set is crossed with itself, the shorthand notation $X \times X =: X^2$ is deployed.
 
 >[!danger]+ Intuition: The Directional Encryption of Coordinates
 >In ordinary set theory, brackets signify unranked membership: $\{x, y\}$ is identical to $\{y, x\}$. To establish an ordered coordinate system without adding ad-hoc primitives to set theory, Kuratowski devised an internal encryption scheme: the first coordinate is distinguished by being placed inside a dedicated singleton set $\{x\}$, while both coordinates are placed inside the accompanying doubleton $\{x, y\}$. 
@@ -181,7 +181,7 @@ $$
 $$
 
 >[!info]+ Remark: The Power Set Inclusion Poset
->For any ambient set $M$ containing at least two distinct elements $a \neq b$, the power set $\mathcal{P}(M)$ equipped with the subset inclusion relation $\subseteq$ from [[Chapter 2 - Naive Set Theory|Chapter 2]] forms a canonical partial order $(\mathcal{P}(M), \subseteq)$:
+>For any ambient set $M$ containing at least two distinct elements $a \neq b$, the power set $\mathcal{P}(M)$ equipped with the [[Chapter 2 - Naive Set Theory|subset inclusion relation]] $\subseteq$ forms a canonical partial order $(\mathcal{P}(M), \subseteq)$:
 >- **Reflexivity:** $A \subseteq A$ for every $A \in \mathcal{P}(M)$.
 >- **Antisymmetry:** $(A \subseteq B) \wedge (B \subseteq A) \implies A = B$ by the Principle of Extensionality.
 >- **Transitivity:** $(A \subseteq B) \wedge (B \subseteq C) \implies A \subseteq C$.

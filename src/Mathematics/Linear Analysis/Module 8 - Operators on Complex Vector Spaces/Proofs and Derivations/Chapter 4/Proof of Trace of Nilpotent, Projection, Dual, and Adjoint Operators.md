@@ -6,7 +6,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapt
 If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]), so $\mathcal{L}(V) = \{0_{\mathcal{L}(V)}\}$ and $V' = \{0_{V'}\}$. Every operator on $\{0_V\}$ is both nilpotent and a projection of range dimension $0$, and its trace is the empty sum $0_{\mathbb{F}}$; hence $\operatorname{tr} N = 0_{\mathbb{F}}$, $\operatorname{tr} P = 0 = \dim\operatorname{range} P$, $\operatorname{tr}(T') = 0_{\mathbb{F}} = \operatorname{tr} T$, and $\operatorname{tr}(T^*) = 0_{\mathbb{F}} = \overline{\operatorname{tr} T}$. Assume henceforth that $n \ge 1$.
 
 ---
-### Part 1 (Trace of a Nilpotent Operator)
+# Proposition 1
 Suppose $N \in \mathcal{L}(V)$ is nilpotent ([[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]]). Because $n \ge 1$, [[Proof of Strictly Upper-Triangular Matrix Representation of a Nilpotent Operator]] yields a basis $\mathcal{B} = (v_1, \dots, v_n)$ of $V$ with respect to which the matrix $\mathcal{M}(N, \mathcal{B}) \in \mathbb{F}^{n \times n}$ ([[Chapter 3 - Matrices]]) is strictly upper-triangular; that is,
 $$
 \begin{gather}
@@ -19,7 +19,7 @@ $$
 \end{gather}
 
 ---
-### Part 2 (Trace of a Projection Operator)
+# Proposition 2
 Suppose $P \in \mathcal{L}(V)$ is a projection, meaning $P^2 = P$. For any $u \in \operatorname{range} P$, writing $u = P v$ for some $v \in V$ gives $P u = P^2 v = P v = u$. For any $v \in V$, the decomposition $v = P v + (v - P v)$ satisfies $P v \in \operatorname{range} P$ and $P(v - P v) = P v - P^2 v = 0_V$, so $v - P v \in \operatorname{null} P$; moreover, if $w \in \operatorname{range} P \cap \operatorname{null} P$, then $w = P w = 0_V$. Hence
 $$
 \begin{gather}
@@ -34,7 +34,7 @@ $$
 \end{gather}
 
 ---
-### Part 3 (Trace of a Dual Operator)
+# Proposition 3
 Let $T' \in \mathcal{L}(V')$ denote the dual map of $T$ on the dual space $V'$ ([[Chapter 6 - Duality]]). Fix any basis $\mathcal{B} = (v_1, \dots, v_n)$ of $V$, and let $\mathcal{B}' = (\varphi_1, \dots, \varphi_n)$ be the corresponding dual basis of $V'$ ([[Chapter 6 - Duality]]). By the matrix-transpose identity for dual maps in [[Chapter 6 - Duality]],
 $$
 \begin{gather}
@@ -47,7 +47,7 @@ $$
 \end{gather}
 
 ---
-### Part 4 (Trace of an Adjoint Operator)
+# Proposition 4
 Suppose $V$ is equipped with an inner product $\langle \cdot, \cdot \rangle$ over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ ([[Chapter 1 - Inner Products and Norms]]), and let $T^* \in \mathcal{L}(V)$ be the adjoint of $T$ ([[Chapter 1 - Self-Adjoint and Normal Operators]]). By [[Chapter 2 - Orthonormal Bases]], $V$ admits an orthonormal basis $\mathcal{E} = (e_1, \dots, e_n)$. By [[Chapter 1 - Self-Adjoint and Normal Operators]], the matrix of $T^*$ with respect to $\mathcal{E}$ is the conjugate transpose of $\mathcal{M}(T, \mathcal{E})$, so each diagonal entry satisfies
 $$
 \begin{gather}

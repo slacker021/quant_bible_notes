@@ -10,7 +10,7 @@ $$
 with the empty sum ($m = 0$) equal to $0_{\mathbb{C}}$; for a real operator $T \in \mathcal{L}(V)$, the *operator trace* is defined via complexification by $\operatorname{tr}(T) := \operatorname{tr}(T_{\mathbb{C}})$ ([[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]], [[Proof of Preservation of Linearity Injectivity and Surjectivity under Complexification]]). Taking $\mathbb{F} = \mathbb{C}$, $V = \mathbb{C}^2$ ($n = 2$), $T(z_1, z_2) := (z_1 + z_2, 2z_2)$, and the standard basis $\mathcal{B} = ((1, 0), (0, 1))$—where $\sigma(T) = \{1, 2\}$ with $d_1 = d_2 = 1$, giving $\operatorname{tr}(T) = 1 + 2 = 3 = \operatorname{tr}\!\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} = \operatorname{tr}(\mathcal{M}(T, \mathcal{B}))$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Part 1 (The Complex Case $\mathbb{F} = \mathbb{C}$)
+# Part 1
 Suppose first that $\mathbb{F} = \mathbb{C}$. If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]), $\mathcal{B} = ()$ is the empty basis, and $T$ has no eigenvalues ($m = 0$). By step 1 and the definition of the matrix trace on $\mathbb{C}^{0, 0}$ ([[Proof of Linearity and Cyclic Commutativity of the Matrix Trace]]), $\operatorname{tr}(T) = 0_{\mathbb{C}} = \operatorname{tr}(\mathcal{M}(T, \mathcal{B}))$.
 
 Assume now that $n \ge 1$. By [[Proof of Complex Upper- and Lower-Triangularizability]], there exists a basis $\mathcal{U}$ of $V$ such that the matrix $\mathcal{M}(T, \mathcal{U}) = (a_{j,k}) \in \mathbb{C}^{n, n}$ is upper-triangular. By [[Proof of Determination of Eigenvalues from an Upper-Triangular Matrix]], the spectrum of $T$ is $\sigma(T) = \{a_{1,1}, \dots, a_{n,n}\}$. Furthermore, by [[Proof of Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity]], for every $\lambda \in \mathbb{C}$ the number of indices $k \in \{1, \dots, n\}$ satisfying $a_{k,k} = \lambda$ equals $\dim G(\lambda, T)$. Partitioning the $n$ diagonal entries $a_{1,1}, \dots, a_{n,n}$ according to the distinct eigenvalues $\lambda_1, \dots, \lambda_m \in \mathbb{C}$ of $T$ and applying step 1 gives
@@ -33,7 +33,7 @@ $$
 $$
 
 ---
-### Part 2 (The Real Case $\mathbb{F} = \mathbb{R}$)
+# Part 2
 Suppose now that $\mathbb{F} = \mathbb{R}$. If $n = 0$, then $V = \{0_V\}$, $V_{\mathbb{C}} = \{0_{V_{\mathbb{C}}}\}$ ([[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]]), and $\mathcal{B} = ()$, so Part 1 applied to $T_{\mathbb{C}} \in \mathcal{L}(V_{\mathbb{C}})$ gives $\operatorname{tr}(T) = \operatorname{tr}(T_{\mathbb{C}}) = 0_{\mathbb{C}} = 0_{\mathbb{R}} = \operatorname{tr}(\mathcal{M}(T, \mathcal{B}))$.
 
 Assume now that $n \ge 1$. Let $V_{\mathbb{C}}$ be the complexification of $V$ and let $T_{\mathbb{C}} \in \mathcal{L}(V_{\mathbb{C}})$ be the complexification of $T$, defined by $T_{\mathbb{C}}(u + iv) := Tu + iTv$ for all $u, v \in V$ ([[Proof of Preservation of Linearity Injectivity and Surjectivity under Complexification]]). By [[Proof of Basis Preservation under Complexification]], the lifted tuple $\mathcal{B}_{\mathbb{C}} := (v_1 + i0_V, \dots, v_n + i0_V)$ is a basis of $V_{\mathbb{C}}$ over $\mathbb{C}$.

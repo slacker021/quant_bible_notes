@@ -6,11 +6,11 @@ Let $V$ be a finite-dimensional vector space over the complex field $\mathbb{C}$
 The proof proceeds by strong induction on $n := \dim V \ge 0$.
 
 ---
-### Base Case ($n = 0$)
+# Base Case
 If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]). Because $V$ contains no nonzero vectors, $T$ has no eigenvalues ($m = 0$), and the empty direct sum equals $\{0_V\} = V$.
 
 ---
-### Inductive Step ($n \ge 1$)
+# Inductive Step
 Assume that $n \ge 1$ and that every linear operator on any finite-dimensional complex vector space of dimension strictly less than $n$ decomposes its ambient space into the direct sum of its generalized eigenspaces. Because $V$ is a finite-dimensional complex vector space with $\dim V \ge 1$, [[Proof of Existence of Eigenvalues on Finite-Dimensional Complex Vector Spaces]] guarantees that $T$ possesses at least one eigenvalue $\lambda_1 \in \mathbb{C}$.
 
 Applying [[Proof of Fitting Direct-Sum Decomposition of a Finite-Dimensional Space]] to the operator $T - \lambda_1 I_V \in \mathcal{L}(V)$ yields

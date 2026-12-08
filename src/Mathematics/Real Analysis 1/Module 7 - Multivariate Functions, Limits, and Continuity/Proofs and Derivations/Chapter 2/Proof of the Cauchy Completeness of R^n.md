@@ -3,8 +3,9 @@ dg-publish: true
 ---
 Let $n \in \mathbb{N}$ and let $\{y_k\}_{k=1}^\infty$ be a sequence in $\mathbb{R}^n$, with $y_k = (y_k^1, \dots, y_k^n)$ for each $k \in \mathbb{N}$.
 
-# Part 1: Equivalence of the Cauchy Condition in $\mathbb{R}^n$ and Componentwise in $\mathbb{R}$
-Suppose first that $\{y_k\}_{k=1}^\infty$ is a Cauchy sequence in $\mathbb{R}^n$. Given $\varepsilon > 0$, there exists $N \in \mathbb{N}$ such that $d(y_{k_1}, y_{k_2}) < \varepsilon$ for all $k_1, k_2 > N$. By the Coordinate Equivalence inequality in $\mathbb{R}^n$ ([[Proof of the Metric Axioms and Coordinate Equivalence of the Euclidean Distance]]), for every $i \in \{1, \dots, n\}$ and all $k_1, k_2 > N$,
+---
+# Part 1
+Suppose first that $\{y_k\}_{k=1}^\infty$ is a Cauchy sequence in $\mathbb{R}^n$. Given $\varepsilon > 0$, there exists $N \in \mathbb{N}$ such that $d(y_{k_1}, y_{k_2}) < \varepsilon$ for all $k_1, k_2 > N$. By the [[Proof of the Metric Axioms and Coordinate Equivalence of the Euclidean Distance|Coordinate Equivalence inequality]] in $\mathbb{R}^n$, for every $i \in \{1, \dots, n\}$ and all $k_1, k_2 > N$,
 $$|y_{k_1}^i - y_{k_2}^i| \le d(y_{k_1}, y_{k_2}) < \varepsilon. \tag{1}$$
 Thus each coordinate sequence $\{y_k^i\}_{k=1}^\infty$ ($i = 1, \dots, n$) is a Cauchy sequence in $\mathbb{R}$.
 
@@ -15,7 +16,6 @@ $$d(y_{k_1}, y_{k_2}) \le \sqrt{n} \max_{1 \le i \le n} |y_{k_1}^i - y_{k_2}^i| 
 Hence $\{y_k\}_{k=1}^\infty$ is a Cauchy sequence in $\mathbb{R}^n$.
 
 ---
-# Part 2: Equivalence with Convergence in $\mathbb{R}^n$
-By the [[Proof of the Cauchy Criterion for Sequences|Theorem: Cauchy Criterion for Convergence]] (Module 3, Chapter 1), each real coordinate sequence $\{y_k^i\}_{k=1}^\infty$ is a Cauchy sequence in $\mathbb{R}$ if and only if $\{y_k^i\}_{k=1}^\infty$ converges to some $A^i \in \mathbb{R}$. Combining Part 1 with this one-dimensional criterion, $\{y_k\}_{k=1}^\infty$ is a Cauchy sequence in $\mathbb{R}^n$ if and only if there exists $A = (A^1, \dots, A^n) \in \mathbb{R}^n$ such that $\lim_{k \to \infty} y_k^i = A^i$ for every $i \in \{1, \dots, n\}$. Specializing [[Proof of the Coordinatewise Characterization of Convergence in R^n]] to the sequence filter base $\mathcal{B}(\mathbb{N}) = \{ \{k \in \mathbb{N} \mid k > N\} \mid N \in \mathbb{N} \}$ shows that $\lim_{k \to \infty} y_k^i = A^i$ for all $i \in \{1, \dots, n\}$ if and only if $\lim_{k \to \infty} y_k = A$ in $\mathbb{R}^n$. Therefore, $\{y_k\}_{k=1}^\infty$ converges to a point in $\mathbb{R}^n$ if and only if it is a Cauchy sequence in $\mathbb{R}^n$.
-
+# Part 2
+By the [[Proof of the Cauchy Criterion for Sequences|Cauchy Criterion for Convergence]], each real coordinate sequence $\{y_k^i\}_{k=1}^\infty$ is a Cauchy sequence in $\mathbb{R}$ if and only if $\{y_k^i\}_{k=1}^\infty$ converges to some $A^i \in \mathbb{R}$. Combining Part 1 with this one-dimensional criterion, $\{y_k\}_{k=1}^\infty$ is a Cauchy sequence in $\mathbb{R}^n$ if and only if there exists $A = (A^1, \dots, A^n) \in \mathbb{R}^n$ such that $\lim_{k \to \infty} y_k^i = A^i$ for every $i \in \{1, \dots, n\}$. Specializing the [[Proof of the Coordinatewise Characterization of Convergence in R^n|Coordinatewise Characterization of Convergence in $\mathbb{R}^n$]] to the sequence filter base $\mathcal{B}(\mathbb{N}) = \{ \{k \in \mathbb{N} \mid k > N\} \mid N \in \mathbb{N} \}$ shows that $\lim_{k \to \infty} y_k^i = A^i$ for all $i \in \{1, \dots, n\}$ if and only if $\lim_{k \to \infty} y_k = A$ in $\mathbb{R}^n$. Therefore, $\{y_k\}_{k=1}^\infty$ converges to a point in $\mathbb{R}^n$ if and only if it is a Cauchy sequence in $\mathbb{R}^n$.
 $$\textbf{Q.E.D.}$$

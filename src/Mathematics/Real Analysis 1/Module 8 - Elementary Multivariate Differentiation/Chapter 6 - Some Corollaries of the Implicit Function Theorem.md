@@ -2,11 +2,10 @@
 dg-publish: true
 ---
 # The Inverse Function Theorem and Local Coordinate Systems
-In [[Chapter 5 - The Implicit Function Theorem]], a nonlinear system $F(x, y) = 0$ is resolved locally for the dependent variables $y$ as a smooth function of $x$ whenever the partial Jacobi matrix $F'_y(x_0, y_0)$ is invertible. Specializing this principle to the explicit equation $f(x) - y = 0$ turns local implicit solvability into local invertibility of a mapping $f : G \subseteq \mathbb{R}^m \to \mathbb{R}^m$, revealing when nonlinear transformations act locally as genuine smooth changes of coordinates and when an incomplete list of scalar functions can be completed into a curvilinear coordinate system.
+[[Previously|Chapter 5 - The Implicit Function Theorem|]], a nonlinear system $F(x, y) = 0$ is resolved locally for the dependent variables $y$ as a smooth function of $x$ whenever the partial Jacobi matrix $F'_y(x_0, y_0)$ is invertible. Specializing this principle to the explicit equation $f(x) - y = 0$ turns local implicit solvability into local invertibility of a mapping $f : G \subseteq \mathbb{R}^m \to \mathbb{R}^m$, revealing when nonlinear transformations act locally as genuine smooth changes of coordinates and when an incomplete list of scalar functions can be completed into a curvilinear coordinate system.
 
 ### $C^p$-Diffeomorphisms and Homeomorphisms
-Before establishing sufficient conditions for local invertibility, it is essential to distinguish mappings whose inverse is merely continuous from mappings whose inverse preserves the full $C^p$ differential structure of [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]].
-
+Before establishing sufficient conditions for local invertibility, it is essential to distinguish mappings whose inverse is merely continuous from mappings whose inverse preserves the full $C^p$ differential structure of [[Chapter 4 - The Basic Facts of Multivariate Differentiation|the basic facts of multivariate differention]]: 
 $$
 \begin{align}
 & \textbf{Definition: } C^p\textbf{-Diffeomorphism and Homeomorphism} \\[5mm]
@@ -27,11 +26,10 @@ $$
 >A homeomorphism $f : U \to V$ bends and stretches an open region $U \subseteq \mathbb{R}^m$ continuously without tearing or gluing distinct points together, ensuring that nearby points correspond to nearby points in both directions. Requiring $f$ to be a smooth $C^p$-diffeomorphism ($p \ge 1$) imposes the stricter geometric requirement that no infinitesimal creases, cusps, or infinite-compression folds appear in either direction: every smooth curve in $U$ maps to a smooth curve in $V$ with matching tangent structure, and every smooth curve in $V$ pulls back smoothly to $U$.
 
 >[!info]+ Remark: Homeomorphisms Versus $C^p$-Diffeomorphisms
->By *Theorem: Derivative of an Inverse Mapping Between Euclidean Spaces* in [[Chapter 3 - The Basic Laws of Differentiation]], every $C^p$-diffeomorphism $f : U \to V$ of smoothness order $p \ge 1$ automatically has an invertible differential at every point $x \in U$: $\det J_f(x) \neq 0$ everywhere on $U$, and $J_{f^{-1}}(f(x)) = [J_f(x)]^{-1}$. Smoothness of $f$ together with bijectivity is nevertheless insufficient to guarantee smoothness of $f^{-1}$. The scalar cubic mapping $f : \mathbb{R} \to \mathbb{R}$ defined by $f(t) := t^3$ belongs to $C^\infty(\mathbb{R}, \mathbb{R})$ and is a global bijection whose inverse $f^{-1}(s) = s^{1/3}$ is continuous, making $f$ a $C^0$-homeomorphism; yet $f'(0) = 0$ prevents $f^{-1}$ from being differentiable at $s = 0$, so $f$ fails to be a $C^1$-diffeomorphism on any neighborhood of $0$.
+>By [[Chapter 3 - The Basic Laws of Multivariate Differentiation|Derivative of an Inverse Mapping Between Euclidean Spaces]], every $C^p$-diffeomorphism $f : U \to V$ of smoothness order $p \ge 1$ automatically has an invertible differential at every point $x \in U$: $\det J_f(x) \neq 0$ everywhere on $U$, and $J_{f^{-1}}(f(x)) = [J_f(x)]^{-1}$. Smoothness of $f$ together with bijectivity is nevertheless insufficient to guarantee smoothness of $f^{-1}$. The scalar cubic mapping $f : \mathbb{R} \to \mathbb{R}$ defined by $f(t) := t^3$ belongs to $C^\infty(\mathbb{R}, \mathbb{R})$ and is a global bijection whose inverse $f^{-1}(s) = s^{1/3}$ is continuous, making $f$ a $C^0$-homeomorphism; yet $f'(0) = 0$ prevents $f^{-1}$ from being differentiable at $s = 0$, so $f$ fails to be a $C^1$-diffeomorphism on any neighborhood of $0$.
 
 ### The Inverse Function Theorem in $\mathbb{R}^m$
-Viewing the relation $y = f(x)$ as the implicit equation $F(x, y) := f(x) - y = 0$ on $G \times \mathbb{R}^m$ identifies the partial Jacobi matrix $F'_x(x_0, y_0)$ with $J_f(x_0)$. Whenever $\det J_f(x_0) \neq 0$, *Theorem: The Implicit Function Theorem* in [[Chapter 5 - The Implicit Function Theorem]] produces a local inverse $g(y)$ on an open neighborhood $V(y_0)$, and applying the resulting interiority property to $g$ itself establishes that $U(x_0) := g(V(y_0))$ is open in $\mathbb{R}^m$, promoting invertible tangent linearization at a single point to a local $C^p$-diffeomorphism.
-
+Viewing the relation $y = f(x)$ as the implicit equation $F(x, y) := f(x) - y = 0$ on $G \times \mathbb{R}^m$ identifies the partial Jacobi matrix $F'_x(x_0, y_0)$ with $J_f(x_0)$. Whenever $\det J_f(x_0) \neq 0$, the [[Chapter 5 - The Implicit Function Theorem|Implicit Function Theorem]] produces a local inverse $g(y)$ on an open neighborhood $V(y_0)$, and applying the resulting interiority property to $g$ itself establishes that $U(x_0) := g(V(y_0))$ is open in $\mathbb{R}^m$, promoting invertible tangent linearization at a single point to a local $C^p$-diffeomorphism: 
 $$
 \begin{align}
 & \textbf{Theorem: The Inverse Function Theorem in } \mathbb{R}^m \\[5mm]
@@ -75,7 +73,7 @@ draw a point at (9.4, 1.15) with label $\text{Fold locus } \det J_f = 0 \text{ (
 ```
 
 >[!danger]+ Intuition: Local Invertibility from Invertible Tangent Linearization
->Near $x_0 \in G$, the Taylor approximation $f(x_0 + h) = f(x_0) + df(x_0)h + o(\|h\|_2)$ from [[Chapter 2 - The Differential of a Function of Several Variables]] asserts that $f$ behaves infinitesimally like the affine map $h \mapsto y_0 + df(x_0)h$. When $df(x_0)$ is invertible, that linear approximation maps small spheres around $0$ bijectively onto nondegenerate ellipsoids around $0$. Because $f$ is $C^p$ ($p \ge 1$), continuity of $J_f$ preserves invertibility throughout a neighborhood $U(x_0)$, preventing the $o(\|h\|_2)$ remainder from folding the image onto itself locally and guaranteeing that every nearby target $y \in V(y_0)$ has a unique nearby preimage $x = f^{-1}(y) \in U(x_0)$.
+>Near $x_0 \in G$, the [[Chapter 2 - The Differential of a Function of Several Variables|Taylor approximation]] $f(x_0 + h) = f(x_0) + df(x_0)h + o(\|h\|_2)$ from asserts that $f$ behaves infinitesimally like the affine map $h \mapsto y_0 + df(x_0)h$. When $df(x_0)$ is invertible, that linear approximation maps small spheres around $0$ bijectively onto nondegenerate ellipsoids around $0$. Because $f$ is $C^p$ ($p \ge 1$), continuity of $J_f$ preserves invertibility throughout a neighborhood $U(x_0)$, preventing the $o(\|h\|_2)$ remainder from folding the image onto itself locally and guaranteeing that every nearby target $y \in V(y_0)$ has a unique nearby preimage $x = f^{-1}(y) \in U(x_0)$.
 
 >[!warning]+ Warning: Local Invertibility Does Not Imply Global Injectivity
 >The condition $\det J_f(x) \neq 0$ throughout a domain $G \subseteq \mathbb{R}^m$ guarantees that $f$ is a *local* $C^p$-diffeomorphism around every point of $G$, not that $f$ is globally injective on $G$. Consider the planar exponential mapping $f : \mathbb{R}^2 \to \mathbb{R}^2 \setminus \{(0, 0)\}$ defined by:
@@ -93,8 +91,8 @@ draw a point at (9.4, 1.15) with label $\text{Fold locus } \det J_f = 0 \text{ (
 >f(\theta^1, \theta^2) := \bigl(4\cos\theta^1 + 3\cos(\theta^1 + \theta^2),\;\; 4\sin\theta^1 + 3\sin(\theta^1 + \theta^2)\bigr). \tag{2}
 >\end{gather}
 >$$
->1. Compute the Jacobi matrix $J_f(\theta^1, \theta^2)$ and its determinant $\det J_f(\theta^1, \theta^2)$, and identify the locus of singular configurations where *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$* fails.
->2. Evaluate step 2 at both the elbow-down configuration $\theta_+ := (0, \frac{\pi}{2})$ and the elbow-up configuration $\theta_- := (2\phi_0, -\frac{\pi}{2})$, where $\phi_0 := \arctan\frac{3}{4} \in (0, \frac{\pi}{2})$. Verify that both configurations reach the exact target $x_0 = (4, 3)\,\mathrm{m}$, certify local $C^\infty$-diffeomorphic invertibility around each configuration via *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$*, compute both inverse Jacobi matrices $J_{(f|_{U_\pm})^{-1}}(4, 3)$, and determine the joint-velocity commands $\dot{\theta}_\pm = J_{(f|_{U_\pm})^{-1}}(4, 3) v$ required for an upward end-effector velocity $v = (0, 0.4)\,\mathrm{m\cdot s^{-1}}$.
+>1. Compute the Jacobi matrix $J_f(\theta^1, \theta^2)$ and its determinant $\det J_f(\theta^1, \theta^2)$, and identify the locus of singular configurations where the Inverse Function Theorem in $\mathbb{R}^m$ fails.
+>2. Evaluate step 2 at both the elbow-down configuration $\theta_+ := (0, \frac{\pi}{2})$ and the elbow-up configuration $\theta_- := (2\phi_0, -\frac{\pi}{2})$, where $\phi_0 := \arctan\frac{3}{4} \in (0, \frac{\pi}{2})$. Verify that both configurations reach the exact target $x_0 = (4, 3)\,\mathrm{m}$, certify local $C^\infty$-diffeomorphic invertibility around each configuration via the Inverse Function Theorem in $\mathbb{R}^m$, compute both inverse Jacobi matrices $J_{(f|_{U_\pm})^{-1}}(4, 3)$, and determine the joint-velocity commands $\dot{\theta}_\pm = J_{(f|_{U_\pm})^{-1}}(4, 3) v$ required for an upward end-effector velocity $v = (0, 0.4)\,\mathrm{m\cdot s^{-1}}$.
 >3. Prove that on the open strip $\Omega := \mathbb{R} \times (0, \pi)$, $\det J_f(\theta) > 0$ holds at every point so $f$ is a local $C^\infty$-diffeomorphism everywhere on $\Omega$, yet $f|_\Omega$ fails to be globally injective, whereas restricting to $U_0 := (-\frac{\pi}{2}, \frac{\pi}{2}) \times (0, \pi)$ recovers global injectivity onto an open workspace domain.
 >
 >**Solution:**
@@ -111,7 +109,7 @@ draw a point at (9.4, 1.15) with label $\text{Fold locus } \det J_f = 0 \text{ (
 >\det J_f(\theta^1, \theta^2) = 12\bigl(\sin(\theta^1 + \theta^2)\cos\theta^1 - \cos(\theta^1 + \theta^2)\sin\theta^1\bigr) = 12\sin\theta^2. \tag{4}
 >\end{gather}
 >$$
->From step 4, $\det J_f(\theta^1, \theta^2) = 0$ precisely when $\theta^2 = k\pi$ ($k \in \mathbb{Z}$), corresponding geometrically to full radial extension ($\theta^2 = 0 \pmod{2\pi}$, $\|x\|_2 = L_1 + L_2 = 7\,\mathrm{m}$) and full retraction ($\theta^2 = \pi \pmod{2\pi}$, $\|x\|_2 = L_1 - L_2 = 1\,\mathrm{m}$). At those collinear fold boundaries, $J_f$ drops rank from $2$ to $1$ and *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$* does not apply.
+>From step 4, $\det J_f(\theta^1, \theta^2) = 0$ precisely when $\theta^2 = k\pi$ ($k \in \mathbb{Z}$), corresponding geometrically to full radial extension ($\theta^2 = 0 \pmod{2\pi}$, $\|x\|_2 = L_1 + L_2 = 7\,\mathrm{m}$) and full retraction ($\theta^2 = \pi \pmod{2\pi}$, $\|x\|_2 = L_1 - L_2 = 1\,\mathrm{m}$). At those collinear fold boundaries, $J_f$ drops rank from $2$ to $1$ and the Inverse Function Theorem in $\mathbb{R}^m$ does not apply.
 >
 >**Step 2: Local $C^\infty$-Diffeomorphisms and Inverse Jacobians at $x_0 = (4, 3)$:**
 >At $\theta_+ = (0, \frac{\pi}{2})$, step 2 gives $f(0, \frac{\pi}{2}) = (4\cos 0 + 3\cos\frac{\pi}{2},\; 4\sin 0 + 3\sin\frac{\pi}{2}) = (4, 3)$. At $\theta_- = (2\phi_0, -\frac{\pi}{2})$ with $\cos\phi_0 = \frac{4}{5}$ and $\sin\phi_0 = \frac{3}{5}$, double-angle identities yield $\cos(2\phi_0) = \frac{16 - 9}{25} = \frac{7}{25}$, $\sin(2\phi_0) = \frac{24}{25}$, $\cos(2\phi_0 - \frac{\pi}{2}) = \sin(2\phi_0) = \frac{24}{25}$, and $\sin(2\phi_0 - \frac{\pi}{2}) = -\cos(2\phi_0) = -\frac{7}{25}$. Evaluating step 2 at $\theta_-$ gives:
@@ -126,7 +124,7 @@ draw a point at (9.4, 1.15) with label $\text{Fold locus } \det J_f = 0 \text{ (
 >J_f(\theta_+) = \begin{pmatrix} -3 & -3 \\ 4 & 0 \end{pmatrix}, \quad \det J_f(\theta_+) = 12 > 0, \qquad J_f(\theta_-) = \begin{pmatrix} -3 & \frac{21}{25} \\[1mm] 4 & \frac{72}{25} \end{pmatrix}, \quad \det J_f(\theta_-) = -12 < 0. \tag{6}
 >\end{gather}
 >$$
->Because both determinants in step 6 are nonzero, *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$* provides open neighborhoods $U_+$ of $\theta_+$ and $U_-$ of $\theta_-$ and open neighborhoods $V_+, V_-$ of $(4, 3)$ on which $f|_{U_\pm} : U_\pm \to V_\pm$ are $C^\infty$-diffeomorphisms with opposite orientation signs and inverse Jacobi matrices:
+>Because both determinants in step 6 are nonzero, the Inverse Function Theorem in $\mathbb{R}^m$ provides open neighborhoods $U_+$ of $\theta_+$ and $U_-$ of $\theta_-$ and open neighborhoods $V_+, V_-$ of $(4, 3)$ on which $f|_{U_\pm} : U_\pm \to V_\pm$ are $C^\infty$-diffeomorphisms with opposite orientation signs and inverse Jacobi matrices:
 >$$
 >\begin{gather}
 >J_{(f|_{U_+})^{-1}}(4, 3) = \bigl[J_f(\theta_+)\bigr]^{-1} = \begin{pmatrix} 0 & \frac{1}{4} \\[1mm] -\frac{1}{3} & -\frac{1}{4} \end{pmatrix}, \qquad J_{(f|_{U_-})^{-1}}(4, 3) = \bigl[J_f(\theta_-)\bigr]^{-1} = \begin{pmatrix} -\frac{6}{25} & \frac{7}{100} \\[1mm] \frac{1}{3} & \frac{1}{4} \end{pmatrix}. \tag{7}
@@ -135,11 +133,10 @@ draw a point at (9.4, 1.15) with label $\text{Fold locus } \det J_f = 0 \text{ (
 >Multiplying step 7 by $v = (0, 0.4)^{\mathrm{t}}\,\mathrm{m\cdot s^{-1}}$ yields the instantaneous joint-velocity commands $\dot{\theta}_+ = (0.100, -0.100)^{\mathrm{t}}\,\mathrm{rad\cdot s^{-1}}$ (elbow-down opening) and $\dot{\theta}_- = (0.028, 0.100)^{\mathrm{t}}\,\mathrm{rad\cdot s^{-1}}$ (elbow-up closing).
 >
 >**Step 3: Everywhere Local Invertibility Without Global Injectivity on $\Omega$:**
->On the open strip $\Omega = \mathbb{R} \times (0, \pi)$, $\sin\theta^2 > 0$ everywhere, so step 4 guarantees $\det J_f(\theta) = 12\sin\theta^2 > 0$ at every point of $\Omega$. By *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$*, $f$ is a local $C^\infty$-diffeomorphism around every $\theta \in \Omega$ (and $f(\Omega)$ is open in $\mathbb{R}^2$). Nevertheless, $2\pi$-periodicity in $\theta^1$ gives $f(0, \frac{\pi}{2}) = f(2\pi, \frac{\pi}{2}) = (4, 3)$ with $(0, \frac{\pi}{2}) \neq (2\pi, \frac{\pi}{2})$ in $\Omega$, demonstrating that everywhere-nonzero Jacobian determinant does not ensure global injectivity. Moreover, on the full domain $\mathbb{R} \times (-\pi, \pi)$, step 5 shows that even points separated by the fold line $\theta^2 = 0$ map to $(4, 3)$. Restricting further to $U_0 = (-\frac{\pi}{2}, \frac{\pi}{2}) \times (0, \pi)$ keeps $\|x\|_2^2 = 25 + 24\cos\theta^2$ strictly decreasing in $\theta^2 \in (0, \pi)$ (uniquely recovering $\theta^2$) and limits the polar angle $\arg(x^1 + i x^2) = \theta^1 + \arctan\bigl(\frac{3\sin\theta^2}{4 + 3\cos\theta^2}\bigr)$ without $2\pi$-wraparound, making $f|_{U_0}$ a global $C^\infty$-diffeomorphism onto the open image $f(U_0)$.
+>On the open strip $\Omega = \mathbb{R} \times (0, \pi)$, $\sin\theta^2 > 0$ everywhere, so step 4 guarantees $\det J_f(\theta) = 12\sin\theta^2 > 0$ at every point of $\Omega$. By the Inverse Function Theorem in $\mathbb{R}^m$, $f$ is a local $C^\infty$-diffeomorphism around every $\theta \in \Omega$ (and $f(\Omega)$ is open in $\mathbb{R}^2$). Nevertheless, $2\pi$-periodicity in $\theta^1$ gives $f(0, \frac{\pi}{2}) = f(2\pi, \frac{\pi}{2}) = (4, 3)$ with $(0, \frac{\pi}{2}) \neq (2\pi, \frac{\pi}{2})$ in $\Omega$, demonstrating that everywhere-nonzero Jacobian determinant does not ensure global injectivity. Moreover, on the full domain $\mathbb{R} \times (-\pi, \pi)$, step 5 shows that even points separated by the fold line $\theta^2 = 0$ map to $(4, 3)$. Restricting further to $U_0 = (-\frac{\pi}{2}, \frac{\pi}{2}) \times (0, \pi)$ keeps $\|x\|_2^2 = 25 + 24\cos\theta^2$ strictly decreasing in $\theta^2 \in (0, \pi)$ (uniquely recovering $\theta^2$) and limits the polar angle $\arg(x^1 + i x^2) = \theta^1 + \arctan\bigl(\frac{3\sin\theta^2}{4 + 3\cos\theta^2}\bigr)$ without $2\pi$-wraparound, making $f|_{U_0}$ a global $C^\infty$-diffeomorphism onto the open image $f(U_0)$.
 
 ### Local Coordinate Completion and Curvilinear Coordinates
-When $k < m$ smooth scalar functions $f^1, \dots, f^k \in C^p(U, \mathbb{R})$ have linearly independent differentials $df^1(x_0), \dots, df^k(x_0)$ at $x_0$, the $k$-by-$m$ Jacobi matrix $J_f(x_0)$ contains an invertible $k$-by-$k$ submatrix. Retaining the remaining $m - k$ Cartesian coordinates completes $(f^1, \dots, f^k)$ to a genuine local $C^p$-diffeomorphism on a neighborhood of $x_0$, straightening the joint level set $\{f^1 = c_1, \dots, f^k = c_k\}$ into coordinate planes.
-
+When $k < m$ smooth scalar functions $f^1, \dots, f^k \in C^p(U, \mathbb{R})$ have linearly independent differentials $df^1(x_0), \dots, df^k(x_0)$ at $x_0$, the $k$-by-$m$ Jacobi matrix $J_f(x_0)$ contains an invertible $k$-by-$k$ submatrix. Retaining the remaining $m - k$ Cartesian coordinates completes $(f^1, \dots, f^k)$ to a genuine local $C^p$-diffeomorphism on a neighborhood of $x_0$, straightening the joint level set $\{f^1 = c_1, \dots, f^k = c_k\}$ into coordinate planes: 
 $$
 \begin{align}
 & \textbf{Lemma: Local Coordinate Completion of Full-Rank Smooth Systems} \\[5mm]
@@ -158,15 +155,14 @@ $$
 >[!info]+ Remark: Polar, Spherical, Hyperspherical Coordinates, and Local Level-Curve Rectification
 >Local coordinate completion unifies classical curvilinear coordinate systems and level-set flattening:
 >1. **Curvilinear coordinate charts:** On $\mathbb{R}^2 \setminus \{(0, 0)\}$, polar coordinates $(r, \varphi)$ satisfy $x^1 = r\cos\varphi$, $x^2 = r\sin\varphi$ with Jacobian determinant $r > 0$, providing local $C^\infty$-diffeomorphisms on every open sector of angular width under $2\pi$. In $\mathbb{R}^3$, spherical coordinates $(r, \theta, \varphi)$ satisfy $x^1 = r\sin\theta\cos\varphi$, $x^2 = r\sin\theta\sin\varphi$, $x^3 = r\cos\theta$ with Jacobian determinant $r^2\sin\theta \neq 0$ off the polar axis; inductively in $\mathbb{R}^m$, hyperspherical coordinates $(r, \theta_1, \dots, \theta_{m-2}, \varphi)$ have Jacobian determinant $r^{m-1}\sin^{m-2}\theta_1 \cdots \sin\theta_{m-2} \neq 0$ on $(0, \infty) \times (0, \pi)^{m-2} \times (-\pi, \pi)$.
->2. **Level-curve and level-surface rectification:** Whenever a scalar function $\phi \in C^p(U, \mathbb{R})$ satisfies $\nabla\phi(x_0) \neq 0$ ($k = 1$), *Lemma: Local Coordinate Completion of Full-Rank Smooth Systems* adjoins $m - 1$ Cartesian coordinates $x^{j_1}, \dots, x^{j_{m-1}}$ to form a $C^p$-diffeomorphism $\Phi(x) = (\phi(x), x^{j_1}, \dots, x^{j_{m-1}})$ sending the curved level set $\{\phi = c\}$ locally onto the flat coordinate hyperplane $\{u^1 = c\}$.
+>2. **Level-curve and level-surface rectification:** Whenever a scalar function $\phi \in C^p(U, \mathbb{R})$ satisfies $\nabla\phi(x_0) \neq 0$ ($k = 1$), Local Coordinate Completion of Full-Rank Smooth Systems adjoins $m - 1$ Cartesian coordinates $x^{j_1}, \dots, x^{j_{m-1}}$ to form a $C^p$-diffeomorphism $\Phi(x) = (\phi(x), x^{j_1}, \dots, x^{j_{m-1}})$ sending the curved level set $\{\phi = c\}$ locally onto the flat coordinate hyperplane $\{u^1 = c\}$.
 
 ---
 # Constant-Rank Mappings and Canonical Rectification
-When a mapping $f : U \subseteq \mathbb{R}^m \to \mathbb{R}^n$ connects spaces of unequal dimensions or fails to achieve full rank, the Inverse Function Theorem cannot apply directly. Yet the linear algebraic notion of rank extends pointwise to $f$ via its differential $df(x)$ in [[Chapter 2 - The Differential of a Function of Several Variables]], governing both local openness and whether $f$ can be straightened simultaneously in domain and codomain coordinates.
+When a mapping $f : U \subseteq \mathbb{R}^m \to \mathbb{R}^n$ connects spaces of unequal dimensions or fails to achieve full rank, the Inverse Function Theorem cannot apply directly. Yet the [[Chapter 2 - The Differential of a Function of Several Variables|linear algebraic notion of rank extends]] pointwise to $f$ via its differential $df(x)$ , governing both local openness and whether $f$ can be straightened simultaneously in domain and codomain coordinates.
 
 ### Rank of a Differentiable Mapping and Lower Semicontinuity
-For any differentiable mapping between Euclidean spaces, the rank of the linear operator $df(x)$ coincides with the matrix rank of the Jacobi matrix $J_f(x)$ and detects whether $f$ compresses dimensions or achieves maximal rank locally.
-
+For any differentiable mapping between Euclidean spaces, the rank of the linear operator $df(x)$ coincides with the matrix rank of the Jacobi matrix $J_f(x)$ and detects whether $f$ compresses dimensions or achieves maximal rank locally: 
 $$
 \begin{align}
 & \textbf{Definition: Rank of a Differentiable Mapping at a Point} \\[5mm]
@@ -181,8 +177,7 @@ $$
 \end{align}
 $$
 
-Because matrix rank $k_0 \ge 1$ is witnessed by at least one nonzero $k_0$-by-$k_0$ minor determinant, continuity of the first partial derivatives at $x_0$ preserves that nonzero minor on a whole open neighborhood of $x_0$. Consequently, the rank of a smooth mapping cannot drop near $x_0$, even though it can jump upward at points arbitrarily close to $x_0$.
-
+Because matrix rank $k_0 \ge 1$ is witnessed by at least one nonzero $k_0$-by-$k_0$ minor determinant, continuity of the first partial derivatives at $x_0$ preserves that nonzero minor on a whole open neighborhood of $x_0$. Consequently, the rank of a smooth mapping cannot drop near $x_0$, even though it can jump upward at points arbitrarily close to $x_0$: 
 $$
 \begin{align}
 & \textbf{Proposition: Lower Semicontinuity of the Rank of a Smooth Mapping} \\[5mm]
@@ -207,8 +202,7 @@ $$
 >2. **Critical points need not have locally constant rank:** At any singular point where $\operatorname{rank} f(x_0) < \min\{m, n\}$, the rank can strictly increase in every punctured neighborhood of $x_0$. For instance, $f(x^1, x^2) := \bigl(x^1,\, (x^2)^2\bigr)$ on $\mathbb{R}^2$ has Jacobi matrix $\operatorname{diag}(1, 2 x^2)$, so $\operatorname{rank} f(x^1, 0) = 1$ along the critical axis while $\operatorname{rank} f(x^1, x^2) = 2$ at all points with $x^2 \neq 0$; hence the critical locus $\{x \in G \mid \operatorname{rank} f(x) < \min\{m, n\}\}$ is closed in $G$ rather than open.
 
 ### The Constant Rank Theorem and Openness of Submersions
-Whenever a $C^p$ mapping $f : U \subseteq \mathbb{R}^m \to \mathbb{R}^n$ maintains constant rank $k$ throughout an open neighborhood of $x_0$, *Lemma: Local Coordinate Completion of Full-Rank Smooth Systems* rectifies the domain coordinates around $x_0$, after which the constant-rank constraint forces the remaining $n - k$ components of $f$ to depend solely on the first $k$ rectified coordinates, enabling a second diffeomorphism in the codomain that flattens $f$ into a canonical linear projection.
-
+Whenever a $C^p$ mapping $f : U \subseteq \mathbb{R}^m \to \mathbb{R}^n$ maintains constant rank $k$ throughout an open neighborhood of $x_0$, Local Coordinate Completion of Full-Rank Smooth Systems rectifies the domain coordinates around $x_0$, after which the constant-rank constraint forces the remaining $n - k$ components of $f$ to depend solely on the first $k$ rectified coordinates, enabling a second diffeomorphism in the codomain that flattens $f$ into a canonical linear projection: 
 $$
 \begin{align}
 & \textbf{Theorem: The Constant Rank Theorem} \\[5mm]
@@ -261,8 +255,7 @@ draw a point at (6.0, 2.05) with label $\psi \circ f \circ \phi^{-1} : (u^1,\dot
 >[!warning]+ Warning: Failure of Canonical Rectification When Rank Changes at a Point
 >The constant-rank assumption on an *open neighborhood* of $x_0$ is indispensable; knowing only $\operatorname{rank} f(x_0) = k$ at the single point $x_0$ does not permit canonical rectification. For instance, the smooth function $f : \mathbb{R} \to \mathbb{R}$ given by $f(x) := x^2$ satisfies $\operatorname{rank} f(0) = 0$ at $x_0 = 0$ and $\operatorname{rank} f(x) = 1$ for every $x \neq 0$. Every canonical rank-$0$ model is locally constant, whereas $f(x) = x^2$ maps every open neighborhood of $0$ onto a half-open interval $[0, \delta)$ rather than a single point $\{0\}$, so no local homeomorphism (and hence no $C^p$-diffeomorphism pair) can conjugate $x^2$ to a constant map near $0$. Even when $f$ is bijective—such as $f(x) := x^3$, which has rank $0$ at $0$ and rank $1$ for $x \neq 0$—every rank-$1$ linear model has nonzero derivative at $0$, whereas $(x^3)'(0) = 0$ prevents $f$ from being $C^1$-conjugate to the identity map.
 
-Specializing *Theorem: The Constant Rank Theorem* to a submersion ($k = n \le m$, guaranteed locally around any point where $\operatorname{rank} f(x_0) = n$ by *Proposition: Lower Semicontinuity of the Rank of a Smooth Mapping*) eliminates the trailing zero coordinates and shows that smooth submersions map open sets to open sets.
-
+Specializing the Constant Rank Theorem to a submersion ($k = n \le m$, guaranteed locally around any point where $\operatorname{rank} f(x_0) = n$ by Lower Semicontinuity of the Rank of a Smooth Mapping) eliminates the trailing zero coordinates and shows that smooth submersions map open sets to open sets: 
 $$
 \begin{align}
 & \textbf{Corollary: Local Openness of Smooth Submersions} \\[5mm]
@@ -285,9 +278,9 @@ $$
 >F(s^1, s^2, s^3) := \bigl(F^1(s),\; F^2(s)\bigr) := \left(\frac{6 s^1}{1 + s^1 + s^3},\;\; \frac{6 s^2}{1 + s^2 + s^3} + \frac{1}{2}\,F^1(s)\right). \tag{8}
 >\end{gather}
 >$$
->1. Compute the $2$-by-$3$ Jacobi matrix $J_F(s)$ everywhere on $U$, prove that $\operatorname{rank} F(s) = 2$ at every $s \in U$ (making $F$ a $C^\infty$-submersion on $U$), and invoke *Corollary: Local Openness of Smooth Submersions* to conclude that $F(U)$ is open in $\mathbb{R}^2$ and every operating state admits an open neighborhood of reachable target fluxes.
+>1. Compute the $2$-by-$3$ Jacobi matrix $J_F(s)$ everywhere on $U$, prove that $\operatorname{rank} F(s) = 2$ at every $s \in U$ (making $F$ a $C^\infty$-submersion on $U$), and invoke Local Openness of Smooth Submersions to conclude that $F(U)$ is open in $\mathbb{R}^2$ and every operating state admits an open neighborhood of reachable target fluxes.
 >2. Determine the *exact* global reachable flux image $F(U) \subset \mathbb{R}^2$ and verify directly that $F(U)$ is an open parallelogram in $\mathbb{R}^2$, as well as characterizing the $1$-dimensional constant-flux fiber $\{s \in U \mid F(s) = (2, 3)\}$ passing through the nominal state $s_0 = (1, 1, 1)$.
->3. Construct an explicit Constant-Rank rectification pair $(\phi, \psi)$ around $s_0 = (1, 1, 1)$ via [[Proof of the Constant Rank Theorem]] with $k = n = 2 < m = 3$, and compute the first-order substrate adjustment $\Delta s = (\Delta s^1, \Delta s^2, 0)$ (holding inhibitor $s^3 = 1$ fixed) achieving a desired flux shift $\Delta v = (0.06, -0.03)$, comparing it against the exact nonlinear solution on the rectified slice.
+>3. Construct an explicit Constant-Rank rectification pair $(\phi, \psi)$ around $s_0 = (1, 1, 1)$ via [[Proof of the Constant Rank Theorem|the Constant Rank Theorem]] with $k = n = 2 < m = 3$, and compute the first-order substrate adjustment $\Delta s = (\Delta s^1, \Delta s^2, 0)$ (holding inhibitor $s^3 = 1$ fixed) achieving a desired flux shift $\Delta v = (0.06, -0.03)$, comparing it against the exact nonlinear solution on the rectified slice.
 >
 >**Solution:**
 >**Step 1: Submersion Verification on $U = (0, \infty)^3$:**
@@ -303,7 +296,7 @@ $$
 >\det \frac{\partial(F^1, F^2)}{\partial(s^1, s^2)}(s) = \frac{36(1 + s^3)^2}{(1 + s^1 + s^3)^2 (1 + s^2 + s^3)^2} > 0 \qquad \text{for all } s \in U. \tag{10}
 >\end{gather}
 >$$
->Because step 10 is strictly positive everywhere on $U$, $\operatorname{rank} F(s) = 2$ for every $s \in U$. By *Corollary: Local Openness of Smooth Submersions*, $F$ is an open mapping: $F(G)$ is open in $\mathbb{R}^2$ for every open subset $G \subseteq U$, guaranteeing full two-dimensional local flux controllability around every operating point $s \in U$.
+>Because step 10 is strictly positive everywhere on $U$, $\operatorname{rank} F(s) = 2$ for every $s \in U$. By Local Openness of Smooth Submersions, $F$ is an open mapping: $F(G)$ is open in $\mathbb{R}^2$ for every open subset $G \subseteq U$, guaranteeing full two-dimensional local flux controllability around every operating point $s \in U$.
 >
 >**Step 2: Exact Open Reachable Flux Image $F(U)$ and Constant-Flux Fiber:**
 >Fix any target flux vector $v = (v^1, v^2) \in \mathbb{R}^2$, and set $w^2 := v^2 - \frac{1}{2} v^1$. Solving $F(s) = v$ in step 8 with $s^3 > 0$ as a free parameter is algebraically equivalent to:
@@ -318,10 +311,10 @@ $$
 >F(U) = \left\{(v^1, v^2) \in \mathbb{R}^2 \;\middle|\; 0 < v^1 < 6,\;\; \frac{1}{2} v^1 < v^2 < 6 + \frac{1}{2} v^1\right\}. \tag{12}
 >\end{gather}
 >$$
->Defined by four strict linear inequalities in step 12, $F(U)$ is an open parallelogram in $\mathbb{R}^2$, confirming Part 2 of *Corollary: Local Openness of Smooth Submersions*. At the nominal operating state $s_0 = (1, 1, 1) \in U$, step 8 evaluates to $v_0 = F(1, 1, 1) = (2, 3) \in F(U)$, and step 11 parameterizes the entire $1$-dimensional iso-flux fiber explicitly as $\{(s^1, s^2, s^3) \in U \mid s^1 = \frac{1 + s^3}{2},\; s^2 = \frac{1 + s^3}{2},\; s^3 > 0\}$.
+>Defined by four strict linear inequalities in step 12, $F(U)$ is an open parallelogram in $\mathbb{R}^2$, confirming Part 2 of Local Openness of Smooth Submersions. At the nominal operating state $s_0 = (1, 1, 1) \in U$, step 8 evaluates to $v_0 = F(1, 1, 1) = (2, 3) \in F(U)$, and step 11 parameterizes the entire $1$-dimensional iso-flux fiber explicitly as $\{(s^1, s^2, s^3) \in U \mid s^1 = \frac{1 + s^3}{2},\; s^2 = \frac{1 + s^3}{2},\; s^3 > 0\}$.
 >
 >**Step 3: Constant-Rank Rectification ($k = n = 2 < m = 3$) and Target Shift Control:**
->Following [[Proof of the Constant Rank Theorem]] with the invertible leading $2$-by-$2$ minor from step 10, define the $C^\infty$ domain coordinate chart $\phi : U \to \phi(U) \subseteq \mathbb{R}^3$ and identity codomain chart $\psi := \operatorname{id}_{\mathbb{R}^2}$:
+>Following [[Proof of the Constant Rank Theorem|the proof of the Constant Rank Theorem]] with the invertible leading $2$-by-$2$ minor from step 10, define the $C^\infty$ domain coordinate chart $\phi : U \to \phi(U) \subseteq \mathbb{R}^3$ and identity codomain chart $\psi := \operatorname{id}_{\mathbb{R}^2}$:
 >$$
 >\begin{gather}
 >\phi(s^1, s^2, s^3) := \bigl(F^1(s),\; F^2(s),\; s^3\bigr) =: (u^1, u^2, u^3), \qquad \phi^{-1}(u^1, u^2, u^3) = \left(\frac{u^1(1 + u^3)}{6 - u^1},\;\; \frac{(u^2 - \frac{1}{2}u^1)(1 + u^3)}{6 - u^2 + \frac{1}{2}u^1},\;\; u^3\right), \tag{13}
@@ -348,8 +341,7 @@ $$
 In thermodynamics, mechanics, and economics, a system of $n$ state observables $f^1(x), \dots, f^n(x)$ frequently depends on $m$ underlying control parameters $x \in \mathbb{R}^m$. Determining whether the observables satisfy an algebraic or smooth functional identity $F(f^1(x), \dots, f^n(x)) = 0$ near $x_0$, or instead vary freely across an open neighborhood in $\mathbb{R}^n$, translates directly into the constant rank of $J_f(x)$ via the Constant Rank Theorem and submersion openness.
 
 ### Functional Independence and the Jacobian Rank Criterion
-Formalizing the absence or presence of a nontrivial continuous relation $F(f^1(x), \dots, f^n(x)) = 0$ distinguishes local functional independence from local functional dependence.
-
+Formalizing the absence or presence of a nontrivial continuous relation $F(f^1(x), \dots, f^n(x)) = 0$ distinguishes local functional independence from local functional dependence: 
 $$
 \begin{align}
 & \textbf{Definition: Functional Independence and Functional Dependence} \\[5mm]
@@ -366,8 +358,7 @@ $$
 \end{align}
 $$
 
-When $f \in C^p(U, \mathbb{R}^n)$ ($p \ge 1$) has constant rank $k$ on an open neighborhood of $x_0$, *Corollary: Local Openness of Smooth Submersions* forces functional independence whenever $k = n$, whereas *Theorem: The Constant Rank Theorem* resolves all remaining $n - k$ components smoothly in terms of $k$ maximal-rank observables whenever $k < n$.
-
+When $f \in C^p(U, \mathbb{R}^n)$ ($p \ge 1$) has constant rank $k$ on an open neighborhood of $x_0$, Local Openness of Smooth Submersions forces functional independence whenever $k = n$, whereas the Constant Rank Theorem resolves all remaining $n - k$ components smoothly in terms of $k$ maximal-rank observables whenever $k < n$: 
 $$
 \begin{align}
 & \textbf{Proposition: Jacobian Rank Criterion for Functional Independence and Dependence} \\[5mm]
@@ -407,7 +398,7 @@ $$
 >\end{gather}
 >$$
 >1. Compute the $3$-by-$2$ Jacobi matrix $J_\Phi(V, T)$ on $G_{\mathrm{sup}}$, and prove that $\operatorname{rank} J_\Phi(V, T) = 2$ identically at every state $(V, T) \in G_{\mathrm{sup}}$ by certifying that the $2$-by-$2$ pressure–energy minor $\det \frac{\partial(P, U)}{\partial(V, T)}$ is strictly negative everywhere on $G_{\mathrm{sup}}$.
->2. Apply *Proposition: Jacobian Rank Criterion for Functional Independence and Dependence* to conclude that $(P, U)$ are functionally independent near every supercritical state, whereas $(P, U, H)$ are functionally dependent via a local $C^\infty$ equation of state $H = g(P, U)$. Derive the exact formulas for $\frac{\partial g}{\partial P}$ and $\frac{\partial g}{\partial U}$ in terms of $(V, T)$ and verify that $\nabla_{(P, U)} g \cdot J_{(P, U)} = \nabla_{(V, T)} H$ identically.
+>2. Apply the Jacobian Rank Criterion for Functional Independence and Dependence to conclude that $(P, U)$ are functionally independent near every supercritical state, whereas $(P, U, H)$ are functionally dependent via a local $C^\infty$ equation of state $H = g(P, U)$. Derive the exact formulas for $\frac{\partial g}{\partial P}$ and $\frac{\partial g}{\partial U}$ in terms of $(V, T)$ and verify that $\nabla_{(P, U)} g \cdot J_{(P, U)} = \nabla_{(V, T)} H$ identically.
 >3. Evaluate $\Phi$, $J_\Phi$, $\det \frac{\partial(P, U)}{\partial(V, T)}$, and the enthalpy sensitivities $\frac{\partial g}{\partial P}$ and $\frac{\partial g}{\partial U}$ at $(V_0, T_0) = (5.0 \times 10^{-4}\,\mathrm{m^3\cdot mol^{-1}},\, 400\,\mathrm{K}) \in G_{\mathrm{sup}}$.
 >
 >**Solution:**
@@ -418,7 +409,7 @@ $$
 >J_\Phi(V, T) = \begin{pmatrix} \partial_V P & \partial_T P \\ \partial_V U & \partial_T U \\ \partial_V H & \partial_T H \end{pmatrix} = \begin{pmatrix} -\dfrac{R T}{(V - b)^2} + \dfrac{2 a}{V^3} & \dfrac{R}{V - b} \\[3mm] \dfrac{a}{V^2} & c_V \\[3mm] -\dfrac{R b T}{(V - b)^2} + \dfrac{2 a}{V^2} & c_V + \dfrac{R V}{V - b} \end{pmatrix} \in \mathbb{R}^{3, 2}. \tag{17}
 >\end{gather}
 >$$
->As established in [[Chapter 5 - The Implicit Function Theorem]], the function $\gamma(V) := \frac{(V - b)^2}{V^3}$ attains its unique strict global maximum $\frac{4}{27 b}$ on $(b, \infty)$ at $V = 3b$. Because $T > T_c = \frac{8 a}{27 R b}$ on $G_{\mathrm{sup}}$, one obtains $\frac{R T}{2 a} > \frac{4}{27 b} \ge \frac{(V - b)^2}{V^3}$, which forces $\partial_V P(V, T) = -\frac{R T}{(V - b)^2} + \frac{2a}{V^3} < 0$ everywhere on $G_{\mathrm{sup}}$. Because additionally $\partial_T U = c_V > 0$, $\partial_T P = \frac{R}{V - b} > 0$, and $\partial_V U = \frac{a}{V^2} > 0$, the leading $2$-by-$2$ minor of step 17 satisfies:
+>As established by [[Chapter 5 - The Implicit Function Theorem|the implicit function theorem]], the function $\gamma(V) := \frac{(V - b)^2}{V^3}$ attains its unique strict global maximum $\frac{4}{27 b}$ on $(b, \infty)$ at $V = 3b$. Because $T > T_c = \frac{8 a}{27 R b}$ on $G_{\mathrm{sup}}$, one obtains $\frac{R T}{2 a} > \frac{4}{27 b} \ge \frac{(V - b)^2}{V^3}$, which forces $\partial_V P(V, T) = -\frac{R T}{(V - b)^2} + \frac{2a}{V^3} < 0$ everywhere on $G_{\mathrm{sup}}$. Because additionally $\partial_T U = c_V > 0$, $\partial_T P = \frac{R}{V - b} > 0$, and $\partial_V U = \frac{a}{V^2} > 0$, the leading $2$-by-$2$ minor of step 17 satisfies:
 >$$
 >\begin{gather}
 >\det J_{(P, U)}(V, T) = \det \frac{\partial(P, U)}{\partial(V, T)} = (\partial_V P)(\partial_T U) - (\partial_T P)(\partial_V U) < 0 \qquad \text{for all } (V, T) \in G_{\mathrm{sup}}. \tag{18}
@@ -427,9 +418,9 @@ $$
 >Since $J_\Phi(V, T) \in \mathbb{R}^{3, 2}$ has at most $2$ columns, step 18 forces $\operatorname{rank} J_\Phi(V, T) = 2$ identically across all of $G_{\mathrm{sup}}$.
 >
 >**Step 2: Functional Independence of $(P, U)$ and Explicit Differential of $H = g(P, U)$:**
->By Part 1 of *Proposition: Jacobian Rank Criterion for Functional Independence and Dependence* and step 18, the subsystem $\Psi(V, T) := (P(V, T), U(V, T))$ has constant maximal rank $k = n = 2$, so $\{P, U\}$ is functionally independent near every supercritical state $(V_0, T_0) \in G_{\mathrm{sup}}$ (and $\Psi$ is a local $C^\infty$-diffeomorphism by *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$*). By Part 2(b) of the same proposition applied to $\Phi$ with $k = 2 < n = 3$, $\{P, U, H\}$ is functionally dependent near every $(V_0, T_0) \in G_{\mathrm{sup}}$: there exists a local $C^\infty$ function $g$ defined near $(P_0, U_0) = \Psi(V_0, T_0)$ such that $H(V, T) = g(P(V, T), U(V, T))$ locally.
+>By Part 1 of the Jacobian Rank Criterion for Functional Independence and Dependence and step 18, the subsystem $\Psi(V, T) := (P(V, T), U(V, T))$ has constant maximal rank $k = n = 2$, so $\{P, U\}$ is functionally independent near every supercritical state $(V_0, T_0) \in G_{\mathrm{sup}}$ (and $\Psi$ is a local $C^\infty$-diffeomorphism by the Inverse Function Theorem in $\mathbb{R}^m$). By Part 2(b) of the same proposition applied to $\Phi$ with $k = 2 < n = 3$, $\{P, U, H\}$ is functionally dependent near every $(V_0, T_0) \in G_{\mathrm{sup}}$: there exists a local $C^\infty$ function $g$ defined near $(P_0, U_0) = \Psi(V_0, T_0)$ such that $H(V, T) = g(P(V, T), U(V, T))$ locally.
 >
->Applying *Corollary: Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule* in [[Chapter 3 - The Basic Laws of Differentiation]] to $H = g \circ \Psi$ yields $\bigl(\partial_P g,\, \partial_U g\bigr) = \bigl(\partial_V H,\, \partial_T H\bigr) \bigl[J_{(P, U)}\bigr]^{-1}$. Using $H = U + P V$ so that $\partial_V H = \partial_V U + P + V\partial_V P$ and $\partial_T H = \partial_T U + V\partial_T P$, matrix inversion of $J_{(P, U)}$ simplifies directly:
+>Applying the Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule  to $H = g \circ \Psi$ yields $\bigl(\partial_P g,\, \partial_U g\bigr) = \bigl(\partial_V H,\, \partial_T H\bigr) \bigl[J_{(P, U)}\bigr]^{-1}$. Using $H = U + P V$ so that $\partial_V H = \partial_V U + P + V\partial_V P$ and $\partial_T H = \partial_T U + V\partial_T P$, matrix inversion of $J_{(P, U)}$ simplifies directly:
 >$$
 >\begin{align}
 >\begin{pmatrix} \partial_P g & \partial_U g \end{pmatrix} &= \bigl(\partial_V U + V\partial_V P + P,\;\; \partial_T U + V\partial_T P\bigr)\,\frac{1}{\det J_{(P, U)}}\begin{pmatrix} \partial_T U & -\partial_T P \\ -\partial_V U & \partial_V P \end{pmatrix} \nonumber \\[2mm]
@@ -454,11 +445,9 @@ $$
 
 ---
 # Decomposition of Diffeomorphisms into Elementary Factors
-Just as an invertible matrix factors into elementary row operations, an arbitrary $C^p$-diffeomorphism in $\mathbb{R}^m$ admits a local factorization into finitely many one-coordinate-at-a-time diffeomorphisms. In multidimensional integration, this decomposition reduces the change-of-variables formula on $\mathbb{R}^m$ to an iterated sequence of one-dimensional substitutions via Fubini's theorem.
-
+Just as an invertible matrix factors into elementary row operations, an arbitrary $C^p$-diffeomorphism in $\mathbb{R}^m$ admits a local factorization into finitely many one-coordinate-at-a-time diffeomorphisms. In multidimensional integration, this decomposition reduces the change-of-variables formula on $\mathbb{R}^m$ to an iterated sequence of one-dimensional substitutions via Fubini's theorem:. 
 ### Elementary Diffeomorphisms and Finite Coordinatewise Factorization
-An elementary diffeomorphism alters a single coordinate while leaving all remaining $m - 1$ coordinates untouched.
-
+An elementary diffeomorphism alters a single coordinate while leaving all remaining $m - 1$ coordinates untouched: 
 $$
 \begin{align}
 & \textbf{Definition: Elementary Diffeomorphism} \\[5mm]
@@ -472,8 +461,7 @@ $$
 \end{align}
 $$
 
-When $f : G \to f(G)$ is an arbitrary $C^p$-diffeomorphism around $x_0 \in G$, peeling off one modified coordinate at a time via *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$* reduces the number of active coordinates inductively—provided a coordinate transposition is first inserted whenever the leading diagonal minor vanishes. Because each transposition itself requires three elementary shears, the total factor count $N$ scales linearly with $m$ rather than being bounded by $m$ itself.
-
+When $f : G \to f(G)$ is an arbitrary $C^p$-diffeomorphism around $x_0 \in G$, peeling off one modified coordinate at a time via the Inverse Function Theorem in $\mathbb{R}^m$ reduces the number of active coordinates inductively—provided a coordinate transposition is first inserted whenever the leading diagonal minor vanishes. Because each transposition itself requires three elementary shears, the total factor count $N$ scales linearly with $m$ rather than being bounded by $m$ itself: 
 $$
 \begin{align}
 & \textbf{Proposition: Local Decomposition of a Diffeomorphism into Elementary Diffeomorphisms} \\[5mm]
@@ -500,8 +488,8 @@ $$
 >\end{gather}
 >$$
 >1. Compute the deformation gradient $J_f(X)$ and its Jacobian determinant $\det J_f(X)$, verify that $f$ is an orientation-preserving local $C^\infty$-diffeomorphism around the undeformed origin $X_0 = (0, 0)$ (where $J_f(0, 0)$ is a $90^\circ$ rotation), and determine the *plastic collapse locus* $\det J_f(X) = 0$ where local diffeomorphism factorization breaks down (evaluating explicitly at $X_* = (1, -1)$).
->2. Prove that on every open neighborhood $W$ of $(0, 0)$, $f|_W$ *cannot* be decomposed as a composition $g_1 \circ g_2$ of only $2$ elementary diffeomorphisms (confirming why $N = m = 2$ fails in *Proposition: Local Decomposition of a Diffeomorphism into Elementary Diffeomorphisms*).
->3. Construct an explicit finite decomposition $f|_W = h \circ g \circ e_1 \circ e_2 \circ e_3$ into $5$ elementary $C^\infty$-diffeomorphisms on an open neighborhood $W$ of $(0, 0)$ following the algorithm of [[Proof of Local Decomposition of a Diffeomorphism into Elementary Diffeomorphisms]], verify the composition identity algebraically at $X = (0.3, -0.4)$, and verify the determinant product rule $\det J_f = \det J_h \cdot \det J_g \cdot \det J_{e_1} \cdot \det J_{e_2} \cdot \det J_{e_3}$ at $(0, 0)$.
+>2. Prove that on every open neighborhood $W$ of $(0, 0)$, $f|_W$ *cannot* be decomposed as a composition $g_1 \circ g_2$ of only $2$ elementary diffeomorphisms (confirming why $N = m = 2$ fails in Local Decomposition of a Diffeomorphism into Elementary Diffeomorphisms).
+>3. Construct an explicit finite decomposition $f|_W = h \circ g \circ e_1 \circ e_2 \circ e_3$ into $5$ elementary $C^\infty$-diffeomorphisms on an open neighborhood $W$ of $(0, 0)$ following the algorithm of [[Proof of Local Decomposition of a Diffeomorphism into Elementary Diffeomorphisms| of Local Decomposition of a Diffeomorphism into Elementary Diffeomorphisms]], verify the composition identity algebraically at $X = (0.3, -0.4)$, and verify the determinant product rule $\det J_f = \det J_h \cdot \det J_g \cdot \det J_{e_1} \cdot \det J_{e_2} \cdot \det J_{e_3}$ at $(0, 0)$.
 >
 >**Solution:**
 >**Step 1: Deformation Gradient, Local Regularity at $(0, 0)$, and Rank-One Collapse Locus:**
@@ -511,7 +499,7 @@ $$
 >J_f(X^1, X^2) = \begin{pmatrix} (X^1)^2 & -1 \\ 1 & X^2 \end{pmatrix}, \qquad \det J_f(X^1, X^2) = (X^1)^2 X^2 + 1. \tag{23}
 >\end{gather}
 >$$
->At $X_0 = (0, 0)$, step 23 evaluates to $J_f(0, 0) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ with $\det J_f(0, 0) = +1 > 0$, so *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$* guarantees that $f$ restricts to an orientation-preserving $C^\infty$-diffeomorphism on an open neighborhood of $(0, 0)$. Conversely, local invertibility fails along the hyperbola-like collapse locus $(X^1)^2 X^2 = -1$. At $X_* = (1, -1)$ on this locus, $J_f(1, -1) = \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}$ drops rank to $1$, annihilating material fiber increments along $(1, 1)^{\mathrm{t}}$ and compressing neighborhoods onto a fold curve.
+>At $X_0 = (0, 0)$, step 23 evaluates to $J_f(0, 0) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ with $\det J_f(0, 0) = +1 > 0$, so the Inverse Function Theorem in $\mathbb{R}^m$ guarantees that $f$ restricts to an orientation-preserving $C^\infty$-diffeomorphism on an open neighborhood of $(0, 0)$. Conversely, local invertibility fails along the hyperbola-like collapse locus $(X^1)^2 X^2 = -1$. At $X_* = (1, -1)$ on this locus, $J_f(1, -1) = \begin{pmatrix} 1 & -1 \\ 1 & -1 \end{pmatrix}$ drops rank to $1$, annihilating material fiber increments along $(1, 1)^{\mathrm{t}}$ and compressing neighborhoods onto a fold curve.
 >
 >**Step 2: Impossibility of a Two-Factor Elementary Decomposition Near $(0, 0)$:**
 >Suppose for contradiction that on some open neighborhood $W$ of $(0, 0)$, $f|_W = g_1 \circ g_2$ with two elementary $C^1$-diffeomorphisms $g_2 : W \to W_1$ and $g_1 : W_1 \to f(W)$.
@@ -545,11 +533,10 @@ $$
 
 ---
 # Smooth Hadamard Factorization, Division, and Morse's Lemma
-In [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]], multivariate Taylor's formula approximates a $C^p$ scalar function near a critical point $x_0$ by its quadratic Hessian form plus an asymptotic remainder $o(\|x - x_0\|_2^2)$. Replacing that asymptotic remainder with an exact smooth factorization—Hadamard's Lemma—transforms second-order approximation into exact coordinate rectification: every $C^p$ function ($p \ge 3$) near a nondegenerate critical point reduces under a $C^{p-2}$-diffeomorphism to a pure signed sum of squares, while smooth functions vanishing on a regular hypersurface factor cleanly across the defining equation.
+Multivariate Taylor's formula approximates a $C^p$ scalar function near a critical point $x_0$ by its quadratic Hessian form plus an asymptotic remainder $o(\|x - x_0\|_2^2)$. Replacing that asymptotic remainder with an exact smooth factorization—Hadamard's Lemma—transforms second-order approximation into exact coordinate rectification: every $C^p$ function ($p \ge 3$) near a nondegenerate critical point reduces under a $C^{p-2}$-diffeomorphism to a pure signed sum of squares, while smooth functions vanishing on a regular hypersurface factor cleanly across the defining equation.
 
 ### Nondegenerate Critical Points, Smooth Hadamard Factorization, and Regular Division
-Recall from [[Chapter 3 - The Basic Laws of Differentiation]] the definition of the *gradient* $\nabla f(x_0)$ of a differentiable scalar function, and from *Definition: Critical Points, Stationary Points, Hessian Matrix, and Definiteness* in [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]] that $x_0 \in U$ is a *critical (stationary) point* of $f \in C^2(U, \mathbb{R})$ when $\nabla f(x_0) = 0$, with symmetric *Hessian matrix* $H_f(x_0) = \bigl(\frac{\partial^2 f}{\partial x^i \partial x^j}(x_0)\bigr)_{i, j = 1}^m$. Rather than redefining these objects, the next definition classifies critical points according to invertibility and inertia of $H_f(x_0)$.
-
+[[Chapter 3 - The Basic Laws of Multivariate Differentiation|Recall]] the definition of the *gradient* $\nabla f(x_0)$ of a differentiable scalar function, and from Critical Points, Stationary Points, Hessian Matrix, and Definiteness that $x_0 \in U$ is a *critical (stationary) point* of $f \in C^2(U, \mathbb{R})$ when $\nabla f(x_0) = 0$, with symmetric *Hessian matrix* $H_f(x_0) = \bigl(\frac{\partial^2 f}{\partial x^i \partial x^j}(x_0)\bigr)_{i, j = 1}^m$. Rather than redefining these objects, the next definition classifies critical points according to invertibility and inertia of $H_f(x_0)$: 
 $$
 \begin{align}
 & \textbf{Definition: Nondegenerate and Degenerate Critical Points} \\[5mm]
@@ -567,8 +554,7 @@ $$
 \end{align}
 $$
 
-In [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]], *Lemma: Hadamard's Factorization Lemma for Continuously Differentiable Functions* already established the $C^1 \mapsto C^0$ factorization $f(x) = \sum_{i=1}^m x^i g_i(x)$ when $f(0) = 0$. Extending that formula to arbitrary smoothness order $p \in \mathbb{N} \cup \{\infty\}$ via differentiation under the integral sign yields the general smooth factorization lemma needed for Morse's Lemma.
-
+Hadamard's Factorization Lemma for Continuously Differentiable Functions already established the $C^1 \mapsto C^0$ factorization $f(x) = \sum_{i=1}^m x^i g_i(x)$ when $f(0) = 0$. Extending that formula to arbitrary smoothness order $p \in \mathbb{N} \cup \{\infty\}$ via differentiation under the integral sign yields the general smooth factorization lemma needed for Morse's Lemma:
 $$
 \begin{align}
 & \textbf{Lemma: Smooth Hadamard's Factorization Lemma (} C^p \textbf{ Case)} \\[5mm]
@@ -585,10 +571,9 @@ $$
 (see [[Proof of Smooth Hadamard's Factorization Lemma]])
 
 >[!info]+ Remark: Differentiation Under the Integral Sign Inside Real Analysis 1
->Establishing $g_i \in C^{p-1}(U, \mathbb{R})$ for $p \ge 2$ requires differentiating $x \mapsto \int_0^1 F(x, t)\,dt$ with respect to $x^j$ across the integral sign. Rather than deferring this justification to parameter-dependent Lebesgue integrals in Real Analysis 2, [[Proof of Smooth Hadamard's Factorization Lemma]] proves the exact differentiation-under-the-integral-sign rule on compact blocks directly from Real Analysis 1 tools: uniform continuity of $\partial_{x^j} F$ on $I^m \times [0, 1]$ from *Proposition: Continuity of Parameter-Dependent Integrals on Compact Blocks* ([[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]]), Lagrange's finite-increment theorem along $x_0 + s e_j$, and linearity and monotonicity of the Riemann integral from Module 6. Induction on the derivative order $r \le p - 1$ then establishes $g_i \in C^{p-1}(U, \mathbb{R})$ without external machinery.
+>Establishing $g_i \in C^{p-1}(U, \mathbb{R})$ for $p \ge 2$ requires differentiating $x \mapsto \int_0^1 F(x, t)\,dt$ with respect to $x^j$ across the integral sign. Rather than deferring this justification to parameter-dependent Lebesgue integrals in Real Analysis 2, [[Proof of Smooth Hadamard's Factorization Lemma|Smooth Hadamard's Factorization Lemma]] proves the exact differentiation-under-the-integral-sign rule on compact blocks: uniform continuity of $\partial_{x^j} F$ on $I^m \times [0, 1]$ from Continuity of Parameter-Dependent Integrals on Compact Blocks, Lagrange's finite-increment theorem along $x_0 + s e_j$, and linearity and monotonicity of the Riemann integral. Induction on the derivative order $r \le p - 1$ then establishes $g_i \in C^{p-1}(U, \mathbb{R})$ without external machinery.
 
-When a smooth function $\psi$ vanishes everywhere on the zero set $\{\phi = 0\}$ of a defining function $\phi$ whose gradient never vanishes along $\{\phi = 0\}$, *Lemma: Local Coordinate Completion of Full-Rank Smooth Systems* flattens $\{\phi = 0\}$ locally to $\{v^1 = 0\}$. Applying one-dimensional Hadamard integration along the transverse coordinate $v^1$ produces a local smooth quotient $\theta_{x_0}$ near every point of $\{\phi = 0\}$, which glues unambiguously with the algebraic quotient $\psi / \phi$ on the dense open set $\{\phi \neq 0\}$ to yield a unique global quotient $\theta \in C^{k-1}(D, \mathbb{R})$.
-
+When a smooth function $\psi$ vanishes everywhere on the zero set $\{\phi = 0\}$ of a defining function $\phi$ whose gradient never vanishes along $\{\phi = 0\}$, Local Coordinate Completion of Full-Rank Smooth Systems flattens $\{\phi = 0\}$ locally to $\{v^1 = 0\}$. Applying one-dimensional Hadamard integration along the transverse coordinate $v^1$ produces a local smooth quotient $\theta_{x_0}$ near every point of $\{\phi = 0\}$, which glues unambiguously with the algebraic quotient $\psi / \phi$ on the dense open set $\{\phi \neq 0\}$ to yield a unique global quotient $\theta \in C^{k-1}(D, \mathbb{R})$: 
 $$
 \begin{align}
 & \textbf{Proposition: Smooth Division Lemma on Regular Level Sets} \\[5mm]
@@ -618,9 +603,9 @@ $$
 >\end{gather}
 >$$
 >Contrast this regular interface with the singular conical fault interface $\phi_0(x^1, x^2, x^3) := (x^1)^2 + (x^2)^2 - (x^3)^2$ on $\mathbb{R}^3$ and the $C^1$ perturbation defined by $\psi_0(x) := \frac{x^1 x^3}{\|x\|_2^2}\,\phi_0(x)$ for $x \neq 0$ and $\psi_0(0) := 0$.
->1. Verify that $\nabla\phi_1(0, 0, 0) = 0$ at the origin (where $\phi_1(0, 0, 0) = -1 \neq 0$), yet $\nabla\phi_1(x) \neq 0$ at *every* point of the zero set $Z_{\phi_1} := \{x \in \mathbb{R}^3 \mid \phi_1(x) = 0\}$, so *Proposition: Smooth Division Lemma on Regular Level Sets* applies globally on $D_1 = \mathbb{R}^3$.
+>1. Verify that $\nabla\phi_1(0, 0, 0) = 0$ at the origin (where $\phi_1(0, 0, 0) = -1 \neq 0$), yet $\nabla\phi_1(x) \neq 0$ at *every* point of the zero set $Z_{\phi_1} := \{x \in \mathbb{R}^3 \mid \phi_1(x) = 0\}$, so the Smooth Division Lemma on Regular Level Sets applies globally on $D_1 = \mathbb{R}^3$.
 >2. Compute the unique global quotient $\theta_1 \in C^\infty(\mathbb{R}^3, \mathbb{R})$ satisfying $\psi_1 = \theta_1 \phi_1$ explicitly on $\{\phi_1 \neq 0\}$ and on $Z_{\phi_1}$, evaluate $\theta_1(1, 0, 0)$ and $\theta_1(\sqrt{2}, 0, 1)$, and verify $\nabla\psi_1(x_0) = \theta_1(x_0)\nabla\phi_1(x_0)$ on $Z_{\phi_1}$.
->3. Show that $\psi_2 \in C^1(\mathbb{R}^3, \mathbb{R})$ yields $\theta_2(x) = |\phi_1(x)| \in C^0(\mathbb{R}^3, \mathbb{R}) \setminus C^1(\mathbb{R}^3, \mathbb{R})$ (demonstrating sharpness of the $C^{k-1}$ regularity drop in *Proposition: Smooth Division Lemma on Regular Level Sets*), and prove that on the singular cone $\{\phi_0 = 0\}$, $\psi_0 \in C^1(\mathbb{R}^3, \mathbb{R})$ satisfies $\phi_0(x) = 0 \implies \psi_0(x) = 0$ yet admits *no* continuous quotient $\theta_0 \in C^0(\mathbb{R}^3, \mathbb{R})$ satisfying $\psi_0 = \theta_0 \phi_0$ near the conical apex $(0, 0, 0)$.
+>3. Show that $\psi_2 \in C^1(\mathbb{R}^3, \mathbb{R})$ yields $\theta_2(x) = |\phi_1(x)| \in C^0(\mathbb{R}^3, \mathbb{R}) \setminus C^1(\mathbb{R}^3, \mathbb{R})$ (demonstrating sharpness of the $C^{k-1}$ regularity drop in the Smooth Division Lemma on Regular Level Sets), and prove that on the singular cone $\{\phi_0 = 0\}$, $\psi_0 \in C^1(\mathbb{R}^3, \mathbb{R})$ satisfies $\phi_0(x) = 0 \implies \psi_0(x) = 0$ yet admits *no* continuous quotient $\theta_0 \in C^0(\mathbb{R}^3, \mathbb{R})$ satisfying $\psi_0 = \theta_0 \phi_0$ near the conical apex $(0, 0, 0)$.
 >
 >**Solution:**
 >**Step 1: Regularity of the Hyperboloid Zero Set $Z_{\phi_1}$:**
@@ -630,7 +615,7 @@ $$
 >\|\nabla\phi_1(x)\|_2^2 = 4\bigl((x^1)^2 + (x^2)^2 + (x^3)^2\bigr) = 4\bigl(1 + 2(x^3)^2\bigr) \ge 4 > 0 \qquad \text{for all } x \in Z_{\phi_1}. \tag{29}
 >\end{gather}
 >$$
->Thus Hypothesis 2 of *Proposition: Smooth Division Lemma on Regular Level Sets* holds on all of $D_1 = \mathbb{R}^3$ despite the isolated critical point at the origin outside $Z_{\phi_1}$, as verified in step 29. For any $x \in Z_{\phi_1}$, $\psi_1(x) = \sin((x^3)^2 + 1) - \sin((x^3)^2 + 1) = 0$, verifying Hypothesis 1 as well.
+>Thus Hypothesis 2 of the Smooth Division Lemma on Regular Level Sets holds on all of $D_1 = \mathbb{R}^3$ despite the isolated critical point at the origin outside $Z_{\phi_1}$, as verified in step 29. For any $x \in Z_{\phi_1}$, $\psi_1(x) = \sin((x^3)^2 + 1) - \sin((x^3)^2 + 1) = 0$, verifying Hypothesis 1 as well.
 >
 >**Step 2: Explicit Global Gluing of $\theta_1 \in C^\infty(\mathbb{R}^3, \mathbb{R})$ and Interface Gradient Alignment:**
 >Set $A(x) := (x^1)^2 + (x^2)^2$ and $B(x) := (x^3)^2 + 1$, so $\phi_1(x) = A(x) - B(x)$ and $\psi_1(x) = \sin A(x) - \sin B(x)$ in step 28. On the open complement $D_+ := \{\phi_1 \neq 0\} = \{A \neq B\}$, algebraic division uniquely determines:
@@ -645,7 +630,7 @@ $$
 >\theta_1(x) = \int_0^1 \cos\Bigl((1 - t)\bigl((x^3)^2 + 1\bigr) + t\bigl((x^1)^2 + (x^2)^2\bigr)\Bigr)\,dt \in C^\infty(\mathbb{R}^3, \mathbb{R}), \tag{31}
 >\end{gather}
 >$$
->where $C^\infty$ smoothness follows by differentiation under the integral sign in [[Proof of Smooth Hadamard's Factorization Lemma]]. Along $Z_{\phi_1}$ where $A(x_0) = B(x_0) = (x_0^3)^2 + 1$, step 31 evaluates to $\theta_1(x_0) = \cos\bigl((x_0^3)^2 + 1\bigr)$, giving $\theta_1(1, 0, 0) = \cos(1) \approx 0.5403$ and $\theta_1(\sqrt{2}, 0, 1) = \cos(2) \approx -0.4161$. Computing $\nabla\psi_1(x_0)$ directly from step 28 at $x_0 \in Z_{\phi_1}$ gives:
+>where $C^\infty$ smoothness follows by differentiation under the integral sign in [[Proof of Smooth Hadamard's Factorization Lemma|the proof of Smooth Hadamard's Factorization Lemma]]. Along $Z_{\phi_1}$ where $A(x_0) = B(x_0) = (x_0^3)^2 + 1$, step 31 evaluates to $\theta_1(x_0) = \cos\bigl((x_0^3)^2 + 1\bigr)$, giving $\theta_1(1, 0, 0) = \cos(1) \approx 0.5403$ and $\theta_1(\sqrt{2}, 0, 1) = \cos(2) \approx -0.4161$. Computing $\nabla\psi_1(x_0)$ directly from step 28 at $x_0 \in Z_{\phi_1}$ gives:
 >$$
 >\begin{gather}
 >\nabla\psi_1(x_0) = \bigl(2 x_0^1 \cos A(x_0),\; 2 x_0^2 \cos A(x_0),\; -2 x_0^3 \cos B(x_0)\bigr) = \cos\bigl((x_0^3)^2 + 1\bigr)\,\nabla\phi_1(x_0) = \theta_1(x_0)\,\nabla\phi_1(x_0). \tag{32}
@@ -654,7 +639,7 @@ $$
 >Step 32 confirms the interface gradient identity $\nabla\psi_1(x_0) = \theta_1(x_0)\nabla\phi_1(x_0)$ everywhere on $Z_{\phi_1}$.
 >
 >**Step 3: Regularity Sharpness ($\psi_2$) and Conical Apex Obstruction ($\psi_0$):**
->Because $s \mapsto s|s|$ lies in $C^1(\mathbb{R}, \mathbb{R})$ with continuous derivative $2|s| \in C^0(\mathbb{R}, \mathbb{R}) \setminus C^1(\mathbb{R}, \mathbb{R})$, $\psi_2 = \phi_1 |\phi_1|$ in step 28 belongs to $C^1(\mathbb{R}^3, \mathbb{R})$ and vanishes on $Z_{\phi_1}$. By uniqueness of continuous quotients across the dense set $D_+$ in [[Proof of the Smooth Division Lemma on Regular Level Sets]], the sole quotient is $\theta_2(x) = |\phi_1(x)|$, which lies in $C^0(\mathbb{R}^3, \mathbb{R})$ yet fails to be differentiable at $(1, 0, 0) \in Z_{\phi_1}$ because $\theta_2(1 + h, 0, 0) = |2h + h^2|$ has left slope $-2$ and right slope $+2$, proving that the drop from $C^k$ to $C^{k-1}$ in *Proposition: Smooth Division Lemma on Regular Level Sets* is sharp.
+>Because $s \mapsto s|s|$ lies in $C^1(\mathbb{R}, \mathbb{R})$ with continuous derivative $2|s| \in C^0(\mathbb{R}, \mathbb{R}) \setminus C^1(\mathbb{R}, \mathbb{R})$, $\psi_2 = \phi_1 |\phi_1|$ in step 28 belongs to $C^1(\mathbb{R}^3, \mathbb{R})$ and vanishes on $Z_{\phi_1}$. By uniqueness of continuous quotients across the dense set $D_+$ in [[Proof of the Smooth Division Lemma on Regular Level Sets|the proof of the Smooth Division Lemma on Regular Level Sets]], the sole quotient is $\theta_2(x) = |\phi_1(x)|$, which lies in $C^0(\mathbb{R}^3, \mathbb{R})$ yet fails to be differentiable at $(1, 0, 0) \in Z_{\phi_1}$ because $\theta_2(1 + h, 0, 0) = |2h + h^2|$ has left slope $-2$ and right slope $+2$, proving that the drop from $C^k$ to $C^{k-1}$ in the Smooth Division Lemma on Regular Level Sets is sharp.
 >
 >On the singular cone $\phi_0(x) = (x^1)^2 + (x^2)^2 - (x^3)^2$, the apex $x = 0 \in Z_{\phi_0}$ has $\nabla\phi_0(0) = 0$, violating Hypothesis 2. The function $\psi_0(x) = \frac{x^1 x^3}{\|x\|_2^2}\phi_0(x)$ for $x \neq 0$ with $\psi_0(0) = 0$ satisfies $|\psi_0(x)| \le \|x\|_2^2$ near $0$ (so $\partial_i \psi_0(0) = 0$) and has homogeneous degree-$1$ first partial derivatives for $x \neq 0$ bounded by a constant multiple of $\|x\|_2 \to 0$ as $x \to 0$; hence $\psi_0 \in C^1(\mathbb{R}^3, \mathbb{R})$ and $\phi_0(x) = 0 \implies \psi_0(x) = 0$. On the dense open set $\{\phi_0 \neq 0\}$, any quotient $\theta_0$ must equal $\frac{\psi_0(x)}{\phi_0(x)} = \frac{x^1 x^3}{\|x\|_2^2}$. Evaluating along two radial sequences approaching $(0, 0, 0)$ inside $\{\phi_0 \neq 0\}$ gives:
 >$$
@@ -662,11 +647,10 @@ $$
 >\theta_0\!\left(\frac{1}{n},\, 0,\, 0\right) = 0 \longrightarrow 0, \qquad \theta_0\!\left(\frac{1}{n},\, 0,\, \frac{2}{n}\right) = \frac{2/n^2}{5/n^2} = \frac{2}{5} \longrightarrow \frac{2}{5} \neq 0, \tag{33}
 >\end{gather}
 >$$
->proving from step 33 that $\theta_0$ admits no continuous extension to $(0, 0, 0)$ and *Proposition: Smooth Division Lemma on Regular Level Sets* fails at the singular apex.
+>proving from step 33 that $\theta_0$ admits no continuous extension to $(0, 0, 0)$ and the Smooth Division Lemma on Regular Level Sets fails at the singular apex.
 
 ### Morse's Lemma, Critical-Point Isolation, and Index Invariance
-Applying *Lemma: Smooth Hadamard's Factorization Lemma ($C^p$ Case)* twice near a nondegenerate critical point $x_0$ of $f \in C^p(G, \mathbb{R})$ ($p \ge 3$) writes $f(x_0 + z) - f(x_0) = \sum_{i, j = 1}^m z^i z^j h_{ij}(z)$ with symmetric $C^{p-2}$ coefficients satisfying $h_{ij}(0) = \frac{1}{2}\partial_{ij} f(x_0)$. Completing the square inductively via local $C^{p-2}$-diffeomorphisms absorbs all higher-order perturbations into nonlinear coordinate axes and reduces $f$ exactly to a canonical signed sum of squares whose negative count is the Morse index $k = n_-(H_f(x_0))$.
-
+Applying Smooth Hadamard's Factorization Lemma ($C^p$ Case) twice near a nondegenerate critical point $x_0$ of $f \in C^p(G, \mathbb{R})$ ($p \ge 3$) writes $f(x_0 + z) - f(x_0) = \sum_{i, j = 1}^m z^i z^j h_{ij}(z)$ with symmetric $C^{p-2}$ coefficients satisfying $h_{ij}(0) = \frac{1}{2}\partial_{ij} f(x_0)$. Completing the square inductively via local $C^{p-2}$-diffeomorphisms absorbs all higher-order perturbations into nonlinear coordinate axes and reduces $f$ exactly to a canonical signed sum of squares whose negative count is the Morse index $k = n_-(H_f(x_0))$: 
 $$
 \begin{align}
 & \textbf{Theorem: Morse's Lemma} \\[5mm]
@@ -714,12 +698,11 @@ draw a point at (10.0, 6.2) with label $\text{6 Sectors (Morse Fails)}$, in red
 >Taylor's formula approximates $f(x_0 + z) - f(x_0)$ by the constant quadratic form $\frac{1}{2} z^{\mathrm{t}} H_f(x_0) z$ up to an error $o(\|z\|_2^2)$. Hadamard's factorization goes further by writing that difference *exactly* as $z^{\mathrm{t}} H(z) z$, where the symmetric matrix $H(z)$ varies smoothly with $z$ and equals $\frac{1}{2} H_f(x_0)$ at $z = 0$. Because $\det H(0) \neq 0$, the classical Lagrange completing-the-square algorithm from linear algebra can be carried out with smooth $z$-dependent coefficients $H_{ij}(z)$, slightly bending the coordinate axes at each step so that every cubic and higher-order term is swallowed into the square $(y^r)^2$ without altering the signature.
 
 >[!warning]+ Warning: Failure of Morse's Lemma at Degenerate Critical Points and Low Regularity
->Both structural hypotheses in *Theorem: Morse's Lemma* are essential:
+>Both structural hypotheses in Morse's Lemma are essential:
 >1. **Degenerate critical points ($\det H_f(x_0) = 0$):** At the origin $(0, 0)$ of the monkey saddle $f(x^1, x^2) := (x^1)^3 - 3 x^1 (x^2)^2$, both $\nabla f(0, 0) = (0, 0)$ and $H_f(0, 0) = 0$, so $\det H_f(0, 0) = 0$. Its zero level set $\{f = 0\}$ consists of three intersecting lines dividing any neighborhood of $(0, 0)$ into six alternating positive and negative sectors, whereas every nondegenerate quadratic form in $\mathbb{R}^2$ produces either an isolated point ($k = 0$ or $k = 2$) or two intersecting lines bounding four sectors ($k = 1$). No local homeomorphism—and hence no local diffeomorphism—can carry six sectors onto zero or four sectors.
->2. **Regularity threshold $p \ge 3$ ($C^p \mapsto C^{p-2}$):** Two successive applications of Hadamard's factorization cost two orders of differentiation, reducing $f \in C^p$ to coefficients $h_{ij} \in C^{p-2}$. Requiring $p \ge 3$ ensures $p - 2 \ge 1$ so that the completing-the-square coordinate map $\Psi_r$ is at least $C^1$ and *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$* produces a genuine $C^{p-2}$-diffeomorphism. For $f \in C^2$, $h_{ij}$ is merely $C^0$, and in dimensions $m \ge 2$ a $C^2$ function with a nondegenerate critical point need not admit a $C^1$-diffeomorphic Morse chart.
+>2. **Regularity threshold $p \ge 3$ ($C^p \mapsto C^{p-2}$):** Two successive applications of Hadamard's factorization cost two orders of differentiation, reducing $f \in C^p$ to coefficients $h_{ij} \in C^{p-2}$. Requiring $p \ge 3$ ensures $p - 2 \ge 1$ so that the completing-the-square coordinate map $\Psi_r$ is at least $C^1$ and the Inverse Function Theorem in $\mathbb{R}^m$ produces a genuine $C^{p-2}$-diffeomorphism. For $f \in C^2$, $h_{ij}$ is merely $C^0$, and in dimensions $m \ge 2$ a $C^2$ function with a nondegenerate critical point need not admit a $C^1$-diffeomorphic Morse chart.
 
-Nondegeneracy guarantees that critical points cannot accumulate onto $x_0$: either directly via *Theorem: The Inverse Function Theorem in $\mathbb{R}^m$* applied to $\nabla f \in C^1(G, \mathbb{R}^m)$ (valid even for $C^2$ functions), or via the canonical Morse coordinates when $p \ge 3$, $x_0$ stands alone inside an open neighborhood.
-
+Nondegeneracy guarantees that critical points cannot accumulate onto $x_0$: either directly via the Inverse Function Theorem in $\mathbb{R}^m$ applied to $\nabla f \in C^1(G, \mathbb{R}^m)$ (valid even for $C^2$ functions), or via the canonical Morse coordinates when $p \ge 3$, $x_0$ stands alone inside an open neighborhood: 
 $$
 \begin{align}
 & \textbf{Corollary: Isolation of Nondegenerate Critical Points} \\[5mm]
@@ -732,8 +715,7 @@ $$
 $$
 (see [[Proof of Isolation of Nondegenerate Critical Points]])
 
-Finally, matching the quadratic Taylor form of $f \circ g$ at $0$ against $\frac{1}{2} [J_g(0)]^{\mathrm{t}} H_f(x_0) J_g(0)$ shows by Sylvester's law of inertia that the Morse index $k$ is completely independent of which $C^1$-diffeomorphic chart brings $f$ into Morse canonical form, providing a complete topological classification of nondegenerate critical points into strict local minima ($k = 0$), strict local maxima ($k = m$), and nondegenerate saddles ($1 \le k \le m - 1$).
-
+Finally, matching the quadratic Taylor form of $f \circ g$ at $0$ against $\frac{1}{2} [J_g(0)]^{\mathrm{t}} H_f(x_0) J_g(0)$ shows by Sylvester's law of inertia that the Morse index $k$ is completely independent of which $C^1$-diffeomorphic chart brings $f$ into Morse canonical form, providing a complete topological classification of nondegenerate critical points into strict local minima ($k = 0$), strict local maxima ($k = m$), and nondegenerate saddles ($1 \le k \le m - 1$): 
 $$
 \begin{align}
 & \textbf{Corollary: Invariance of the Morse Index and Classification of Nondegenerate Critical Points} \\[5mm]
@@ -763,9 +745,9 @@ $$
 >V_\mu(x^1, x^2) := \frac{1}{4}(x^1)^4 - \frac{\mu}{2}(x^1)^2 + \frac{1}{2}(x^1 + x^2)^2. \tag{34}
 >\end{gather}
 >$$
->1. Find all critical points of $V_\mu$ as a function of $\mu \in \mathbb{R}$, compute the Hessian matrix $H_{V_\mu}(x)$ at every critical point, determine which critical points are nondegenerate or degenerate via *Definition: Nondegenerate and Degenerate Critical Points*, and apply *Theorem: Morse's Lemma* and *Corollary: Invariance of the Morse Index and Classification of Nondegenerate Critical Points* to classify the critical points across the three regimes $\mu < 0$, $\mu = 0$, and $\mu > 0$.
+>1. Find all critical points of $V_\mu$ as a function of $\mu \in \mathbb{R}$, compute the Hessian matrix $H_{V_\mu}(x)$ at every critical point, determine which critical points are nondegenerate or degenerate via Nondegenerate and Degenerate Critical Points, and apply Morse's Lemma and Invariance of the Morse Index and Classification of Nondegenerate Critical Points to classify the critical points across the three regimes $\mu < 0$, $\mu = 0$, and $\mu > 0$.
 >2. For $\mu = 4$, construct explicit closed-form $C^\infty$ Morse coordinate diffeomorphisms $g_0$ around the transition-state saddle $p_0 = (0, 0)$ (Morse index $k = 1$) and $g_+$ around the conformational well $p_+ = (2, -2)$ (Morse index $k = 0$), and verify directly by matrix congruence at $0$ that each Morse index matches $n_-(H_{V_4})$ independently of the coordinate chart.
->3. Explain why *Theorem: Morse's Lemma* breaks down at $p_0 = (0, 0)$ when $\mu = 0$ (pitchfork bifurcation), and verify *Corollary: Isolation of Nondegenerate Critical Points* for $\mu = 4$.
+>3. Explain why Morse's Lemma breaks down at $p_0 = (0, 0)$ when $\mu = 0$ (pitchfork bifurcation), and verify Isolation of Nondegenerate Critical Points for $\mu = 4$.
 >
 >**Solution:**
 >**Step 1: Critical Points, Hessians, and Regimes Across $\mu \in \mathbb{R}$:**
@@ -776,7 +758,7 @@ $$
 >\end{gather}
 >$$
 >Setting $\nabla V_\mu = 0$ in step 35 forces $x^2 = -x^1$ from $\partial_2 V_\mu = 0$, reducing $\partial_1 V_\mu = 0$ to $x^1\bigl((x^1)^2 - \mu\bigr) = 0$.
->- **Regime $\mu < 0$:** The unique critical point is $p_0 = (0, 0)$. In step 35, $H_{V_\mu}(0, 0) = \begin{pmatrix} 1 - \mu & 1 \\ 1 & 1 \end{pmatrix}$ has leading principal minors $\Delta_1 = 1 - \mu > 0$ and $\Delta_2 = \det H_{V_\mu}(0, 0) = -\mu > 0$. By Sylvester's Criterion in [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]], $H_{V_\mu}(0, 0) \succ 0$ is nondegenerate with Morse index $k = 0$: $p_0$ is a strict local (and global) minimum representing a single native fold.
+>- **Regime $\mu < 0$:** The unique critical point is $p_0 = (0, 0)$. In step 35, $H_{V_\mu}(0, 0) = \begin{pmatrix} 1 - \mu & 1 \\ 1 & 1 \end{pmatrix}$ has leading principal minors $\Delta_1 = 1 - \mu > 0$ and $\Delta_2 = \det H_{V_\mu}(0, 0) = -\mu > 0$. By Sylvester's Criterion in [[Chapter 4 - The Basic Facts of Multivariate Differentiation]], $H_{V_\mu}(0, 0) \succ 0$ is nondegenerate with Morse index $k = 0$: $p_0$ is a strict local (and global) minimum representing a single native fold.
 >- **Regime $\mu = 0$:** $p_0 = (0, 0)$ remains the sole critical point, yet step 35 gives $H_{V_0}(0, 0) = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ with $\det H_{V_0}(0, 0) = 0$, so $p_0$ is *degenerate*.
 >- **Regime $\mu > 0$:** Three distinct critical points emerge: $p_0 = (0, 0)$ and $p_\pm := (\pm\sqrt{\mu}, \mp\sqrt{\mu})$. At $p_0 = (0, 0)$, $\det H_{V_\mu}(0, 0) = -\mu < 0$, so $p_0$ is nondegenerate with indefinite Hessian (inertia $(1, 1, 0)$, Morse index $k = 1$), marking a transition-state saddle. At $p_\pm$, $3(x^1)^2 + 1 - \mu = 2\mu + 1$, giving $\Delta_1 = 2\mu + 1 > 0$ and $\Delta_2 = (2\mu + 1) - 1 = 2\mu > 0$, so $p_\pm$ are nondegenerate strict local minima with Morse index $k = 0$ (two bistable folded states).
 >
@@ -794,7 +776,7 @@ $$
 >  \frac{1}{2}\bigl[J_{g_0}(0, 0)\bigr]^{\mathrm{t}} H_{V_4}(0, 0)\,J_{g_0}(0, 0) = \frac{1}{2}\begin{pmatrix} \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} \\ 0 & \sqrt{2} \end{pmatrix}\begin{pmatrix} -3 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} \frac{1}{\sqrt{2}} & 0 \\ -\frac{1}{\sqrt{2}} & \sqrt{2} \end{pmatrix} = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}, \tag{37}
 >  \end{gather}
 >  $$
->  confirming Morse index $k = 1 = n_-(H_{V_4}(0, 0))$ via step 37 and *Corollary: Invariance of the Morse Index and Classification of Nondegenerate Critical Points*.
+>  confirming Morse index $k = 1 = n_-(H_{V_4}(0, 0))$ via step 37 and Invariance of the Morse Index and Classification of Nondegenerate Critical Points.
 >- **Conformational Well Chart Around $p_+ = (2, -2)$ ($k = 0$):** Writing $x = (2 + z^1, -2 + z^2)$ on $U_+ := (0, \infty) \times \mathbb{R}$ expresses $V_4(2 + z^1, -2 + z^2) - V_4(2, -2) = \frac{1}{4}\bigl((2 + z^1)^2 - 4\bigr)^2 + \frac{1}{2}(z^1 + z^2)^2 = \bigl(\frac{1}{2} z^1(z^1 + 4)\bigr)^2 + \bigl(\frac{1}{\sqrt{2}}(z^1 + z^2)\bigr)^2$. On $V_+ := (-2, \infty) \times \mathbb{R}$, the explicit $C^\infty$-diffeomorphism
 >  $$
 >  \begin{gather}
@@ -804,12 +786,4 @@ $$
 >  satisfies $g_+(0, 0) = (2, -2)$ and $(V_4 \circ g_+)(w^1, w^2) = -4 + (w^1)^2 + (w^2)^2$ by step 38, with $J_{g_+}(0, 0) = \begin{pmatrix} \frac{1}{2} & 0 \\ -\frac{1}{2} & \sqrt{2} \end{pmatrix}$ and $\frac{1}{2}[J_{g_+}(0, 0)]^{\mathrm{t}} \begin{pmatrix} 9 & 1 \\ 1 & 1 \end{pmatrix} J_{g_+}(0, 0) = I_2$, confirming Morse index $k = 0 = n_-(H_{V_4}(2, -2))$.
 >
 >**Step 3: Breakdown at $\mu = 0$ and Critical-Point Isolation at $\mu = 4$:**
->At $\mu = 0$, $V_0(t, -t) = \frac{1}{4} t^4$ along the null eigenvector $v = (1, -1)^{\mathrm{t}}$ of $H_{V_0}(0, 0)$. If a $C^1$-diffeomorphism $g$ satisfied $(V_0 \circ g)(y) = \pm(y^1)^2 \pm (y^2)^2$, the congruence formula in *Corollary: Invariance of the Morse Index and Classification of Nondegenerate Critical Points* would force $\frac{1}{2}[J_g(0)]^{\mathrm{t}} H_{V_0}(0, 0) J_g(0) = \operatorname{diag}(\pm 1, \pm 1)$, contradicting $\det H_{V_0}(0, 0) = 0$. Conversely, for $\mu = 4$, all three critical points $p_0 = (0, 0)$ and $p_\pm = (\pm 2, \mp 2)$ are nondegenerate and isolated (here separated by $\|p_+ - p_0\|_2 = 2\sqrt{2}$), satisfying *Corollary: Isolation of Nondegenerate Critical Points*.
-
----
-# References and Further Reading
-##### [[Chapter 6 - Some Corollaries of the Implicit Function Theorem|Chapter 6: Some Corollaries of the Implicit Function Theorem]]
-- **Inverse Function Theorem** · [Inverse Function Theorem](https://en.wikipedia.org/wiki/Inverse_function_theorem) (*Wikipedia*) — `[Alternative Proof]` Covers local diffeomorphisms, Jacobian invertibility, and direct proofs independent of or dual to the Implicit Function Theorem.
-- **Local Invertibility Reference** · [Inverse Function Theorem](https://mathworld.wolfram.com/InverseFunctionTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Concise reference for local diffeomorphism existence and derivative inversion $(f^{-1})'(y) = [f'(x)]^{-1}$.
-- **Constant Rank Theorem** · [Constant Rank Theorem](https://en.wikipedia.org/wiki/Constant_rank_theorem) (*Wikipedia*) — `[Deeper Rigor]` Formalizes canonical local normal forms for smooth mappings of constant Jacobian rank.
-- **Morse's Lemma & Critical Point Index** · [Morse Theory](https://en.wikipedia.org/wiki/Morse_theory) (*Wikipedia*) — `[Further Reading]` Contextualizes Morse's Lemma, nondegenerate critical point isolation, and invariance of the Morse index.
+>At $\mu = 0$, $V_0(t, -t) = \frac{1}{4} t^4$ along the null eigenvector $v = (1, -1)^{\mathrm{t}}$ of $H_{V_0}(0, 0)$. If a $C^1$-diffeomorphism $g$ satisfied $(V_0 \circ g)(y) = \pm(y^1)^2 \pm (y^2)^2$, the congruence formula in Invariance of the Morse Index and Classification of Nondegenerate Critical Points would force $\frac{1}{2}[J_g(0)]^{\mathrm{t}} H_{V_0}(0, 0) J_g(0) = \operatorname{diag}(\pm 1, \pm 1)$, contradicting $\det H_{V_0}(0, 0) = 0$. Conversely, for $\mu = 4$, all three critical points $p_0 = (0, 0)$ and $p_\pm = (\pm 2, \mp 2)$ are nondegenerate and isolated (here separated by $\|p_+ - p_0\|_2 = 2\sqrt{2}$), satisfying Isolation of Nondegenerate Critical Points.

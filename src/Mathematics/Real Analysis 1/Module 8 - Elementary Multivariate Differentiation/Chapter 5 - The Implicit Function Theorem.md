@@ -2,17 +2,16 @@
 dg-publish: true
 ---
 # Statement of the Problem and the Elementary Two-Variable Case
-Equations of the form $F(x, y) = 0$ appear throughout analysis, geometry, and mechanics whenever variables are coupled by constraints rather than written in explicit functional form $y = f(x)$. In [[Chapter 3 - The Basic Laws of Differentiation]], the tangent space and the differential of a mapping capture local linear behavior; the central task of the implicit function theory is to determine precisely when a nonlinear system $F(x, y) = 0$ near a known solution $(x_0, y_0)$ admits a local functional resolution $y = f(x)$, whether that resolution is unique, and what degree of smoothness it inherits from $F$.
+Equations of the form $F(x, y) = 0$ appear throughout analysis, geometry, and mechanics whenever variables are coupled by constraints rather than written in explicit functional form $y = f(x)$.  [[Chapter 3 - The Basic Laws of Multivariate Differentiation|Previously]], the tangent space and the differential of a mapping capture local linear behavior; the central task of the implicit function theory is to determine precisely when a nonlinear system $F(x, y) = 0$ near a known solution $(x_0, y_0)$ admits a local functional resolution $y = f(x)$, whether that resolution is unique, and what degree of smoothness it inherits from $F$.
 
 ### Implicit Relations, Tangent Linearization, and Local Resolution
-Consider the unit-circle relation $F(x, y) := x^2 + y^2 - 1 = 0$ on $\mathbb{R}^2$ (a [[Chapter 3 - The Basic Laws of Differentiation|level set]] of $F$). Globally, the full circle fails the vertical-line test and cannot be represented as the graph of a single function $y = f(x)$ over $[-1, 1]$ ([[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]]). Near a point $(x_0, y_0)$ on the circle with $y_0 \neq 0$—such as $(0, 1)$ or $(0, -1)$—the relation nevertheless resolves uniquely inside a small open product rectangle (an [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|open interval]] product $I_x \times I_y$) into the smooth graph $y = +\sqrt{1 - x^2}$ or $y = -\sqrt{1 - x^2}$. By contrast, near $(\pm 1, 0)$ where $y_0 = 0$, the circle admits a vertical tangent: every neighborhood of $(1, 0)$ contains points $x < 1$ with two solutions $\pm\sqrt{1 - x^2}$ and points $x > 1$ with none. Linearizing $F(x, y) = 0$ at $(x_0, y_0)$ via its differential yields:
+Consider the unit-circle relation $F(x, y) := x^2 + y^2 - 1 = 0$ on $\mathbb{R}^2$ (a [[Chapter 3 - The Basic Laws of Multivariate Differentiation|level set]] of $F$). [[Chapter 4 - The Basic Facts of Multivariate Differentiation|Globally]], the full circle fails the vertical-line test and cannot be represented as the graph of a single function $y = f(x)$ over $[-1, 1]$. Near a point $(x_0, y_0)$ on the circle with $y_0 \neq 0$—such as $(0, 1)$ or $(0, -1)$—the relation nevertheless resolves uniquely inside a small open product rectangle (an [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|open interval]] product $I_x \times I_y$) into the smooth graph $y = +\sqrt{1 - x^2}$ or $y = -\sqrt{1 - x^2}$. By contrast, near $(\pm 1, 0)$ where $y_0 = 0$, the circle admits a vertical tangent: every neighborhood of $(1, 0)$ contains points $x < 1$ with two solutions $\pm\sqrt{1 - x^2}$ and points $x > 1$ with none. Linearizing $F(x, y) = 0$ at $(x_0, y_0)$ via its differential yields:
 $$
 \begin{gather}
 \frac{\partial F}{\partial x}(x_0, y_0)(x - x_0) + \frac{\partial F}{\partial y}(x_0, y_0)(y - y_0) = 0, \tag{1}
 \end{gather}
 $$
-which solves uniquely for the linear increment $y - y_0$ in terms of $x - x_0$ if and only if $\frac{\partial F}{\partial y}(x_0, y_0) \neq 0$. At $(x_0, y_0) = (\pm 1, 0)$ on the circle, $\frac{\partial F}{\partial y}(\pm 1, 0) = 2(0) = 0$, explaining why the linear problem in step 1 becomes singular precisely at the vertical tangents. Formalizing both local satisfaction of $F(x, f(x)) = 0$ and complete graph equivalence on a product neighborhood yields the foundational definition.
-
+which solves uniquely for the linear increment $y - y_0$ in terms of $x - x_0$ if and only if $\frac{\partial F}{\partial y}(x_0, y_0) \neq 0$. At $(x_0, y_0) = (\pm 1, 0)$ on the circle, $\frac{\partial F}{\partial y}(\pm 1, 0) = 2(0) = 0$, explaining why the linear problem in step 1 becomes singular precisely at the vertical tangents. Formalizing both local satisfaction of $F(x, f(x)) = 0$ and complete graph equivalence on a product neighborhood yields the foundational definition: 
 $$
 \begin{align}
 & \textbf{Definition: Implicitly Defined Function (Local Resolution of a System of Equations)} \\[5mm]
@@ -49,8 +48,7 @@ $$
 >2. **Failure at vertical tangents ($\partial_y F = 0$):** At $(1, 0)$ on the unit circle, $\partial_y F(1, 0) = 0$ while $\partial_x F(1, 0) = 2 \neq 0$. No open rectangle $I_x \times I_y$ around $(1, 0)$ resolves $y$ as a single-valued function of $x$, even though swapping coordinate roles resolves $x = \sqrt{1 - y^2}$ smoothly near $(1, 0)$.
 
 ### The Elementary Implicit Function Theorem in Two Variables
-Before treating general nonlinear systems in $\mathbb{R}^m \times \mathbb{R}^n$, the scalar two-variable case $F(x, y) = 0$ establishes the entire analytical mechanism cleanly. Continuity of $\frac{\partial F}{\partial y}$ keeps its sign constant on a small open disk $B((x_0, y_0); 2\beta) \subseteq U$, enforcing strict monotonicity along vertical fibers $y \mapsto F(x, y)$; combining monotonicity with the Intermediate Value Theorem inside a tight rectangle $I_x \times I_y$ traps a unique root $y = f(x)$ and bootstraps regularity from $C^0$ to $C^p$.
-
+Before treating general nonlinear systems in $\mathbb{R}^m \times \mathbb{R}^n$, the scalar two-variable case $F(x, y) = 0$ establishes the entire analytical mechanism cleanly. Continuity of $\frac{\partial F}{\partial y}$ keeps its sign constant on a small open disk $B((x_0, y_0); 2\beta) \subseteq U$, enforcing strict monotonicity along vertical fibers $y \mapsto F(x, y)$; combining monotonicity with the Intermediate Value Theorem inside a tight rectangle $I_x \times I_y$ traps a unique root $y = f(x)$ and bootstraps regularity from $C^0$ to $C^p$: 
 $$
 \begin{align}
 & \textbf{Proposition: Elementary Implicit Function Theorem in Two Variables} \\[5mm]
@@ -101,7 +99,7 @@ draw a point at (5.45, 2.45) with label $\partial_y F > 0 \text{ on fiber}$, in 
 >F(P, V) := \frac{R T_0}{V - b} - \frac{a}{V^2} - P = 0. \tag{3}
 >\end{gather}
 >$$
->1. Compute $\partial_P F(P, V)$, $\partial_V F(P, V)$, and $\partial_{VV} F(P, V)$ on $U$, apply *Proposition: Elementary Implicit Function Theorem in Two Variables* to characterize every regular state $(P_0, V_0)$ where $V = f(P)$ is locally uniquely solvable in $C^\infty$ with derivative $f'(P)$ (determining the isothermal compressibility $\kappa_T := -\frac{1}{V} f'(P)$), and identify the *spinodal condition* $\partial_V F(P, V) = 0$ where the implicit-function hypothesis fails.
+>1. Compute $\partial_P F(P, V)$, $\partial_V F(P, V)$, and $\partial_{VV} F(P, V)$ on $U$, apply the Elementary Implicit Function Theorem in Two Variables to characterize every regular state $(P_0, V_0)$ where $V = f(P)$ is locally uniquely solvable in $C^\infty$ with derivative $f'(P)$ (determining the isothermal compressibility $\kappa_T := -\frac{1}{V} f'(P)$), and identify the *spinodal condition* $\partial_V F(P, V) = 0$ where the implicit-function hypothesis fails.
 >2. Prove that for $T_0 > T_c := \frac{8 a}{27 R b}$, $\partial_V F < 0$ everywhere on $(b, \infty)$ (yielding a globally smooth single-phase isotherm $V = f(P)$), whereas at the exact subcritical tensile-limit temperature $T_0 = \frac{a}{4 R b} = \frac{27}{32} T_c$ the spinodal equation $\partial_V F = 0$ possesses two exact physical molar volumes $V_{\mathrm{sp}, 1}, V_{\mathrm{sp}, 2} \in (b, \infty)$ separating stable liquid, unstable spinodal, and stable vapor branches. Evaluate the regular vapor state at $V_0 = 5.0 \times 10^{-4}\,\mathrm{m^3\cdot mol^{-1}}$ and both spinodal states for $\mathrm{CO}_2$.
 >3. At the critical temperature $T_0 = T_c$, locate the critical state $(P_c, V_c)$, prove that both $\partial_V F(P_c, V_c) = 0$ and $\partial_{VV} F(P_c, V_c) = 0$ hold simultaneously, and derive the exact cubic identity relating $P - P_c$ to $V - V_c$ to explain why $f'(P) \to -\infty$ (divergent compressibility) at $(P_c, V_c)$.
 >
@@ -113,13 +111,13 @@ draw a point at (5.45, 2.45) with label $\partial_y F > 0 \text{ on fiber}$, in 
 >\frac{\partial F}{\partial P}(P, V) = -1, \qquad \frac{\partial F}{\partial V}(P, V) = -\frac{R T_0}{(V - b)^2} + \frac{2a}{V^3}, \qquad \frac{\partial^2 F}{\partial V^2}(P, V) = \frac{2 R T_0}{(V - b)^3} - \frac{6a}{V^4}. \tag{4}
 >\end{gather}
 >$$
->By *Proposition: Elementary Implicit Function Theorem in Two Variables*, at every state $(P_0, V_0) \in U$ satisfying $F(P_0, V_0) = 0$ and $\partial_V F(P_0, V_0) \neq 0$, there exists an open rectangle $I_P \times I_V \subseteq U$ and a unique $C^\infty$ implicit volume function $V = f(P)$ on $I_P$ satisfying:
+>By the Elementary Implicit Function Theorem in Two Variables, at every state $(P_0, V_0) \in U$ satisfying $F(P_0, V_0) = 0$ and $\partial_V F(P_0, V_0) \neq 0$, there exists an open rectangle $I_P \times I_V \subseteq U$ and a unique $C^\infty$ implicit volume function $V = f(P)$ on $I_P$ satisfying:
 >$$
 >\begin{gather}
 >f'(P) = -\frac{\partial_P F\bigl(P, f(P)\bigr)}{\partial_V F\bigl(P, f(P)\bigr)} = -\frac{1}{\dfrac{R T_0}{(f(P) - b)^2} - \dfrac{2a}{f(P)^3}}, \qquad \kappa_T = -\frac{f'(P)}{f(P)} = \frac{1}{f(P)\left(\dfrac{R T_0}{(f(P) - b)^2} - \dfrac{2a}{f(P)^3}\right)}. \tag{5}
 >\end{gather}
 >$$
->Whenever $\partial_V F(P_0, V_0) < 0$ (mechanical stability), step 5 yields $f'(P_0) < 0$ and $\kappa_T > 0$ (volume contracts under compression). Conversely, wherever the spinodal condition $\partial_V F(P, V) = 0$ holds—namely $\frac{R T_0}{(V - b)^2} = \frac{2a}{V^3}$—the denominator of step 5 vanishes and *Proposition: Elementary Implicit Function Theorem in Two Variables* fails to apply.
+>Whenever $\partial_V F(P_0, V_0) < 0$ (mechanical stability), step 5 yields $f'(P_0) < 0$ and $\kappa_T > 0$ (volume contracts under compression). Conversely, wherever the spinodal condition $\partial_V F(P, V) = 0$ holds—namely $\frac{R T_0}{(V - b)^2} = \frac{2a}{V^3}$—the denominator of step 5 vanishes and the Elementary Implicit Function Theorem in Two Variables fails to apply.
 >
 >**Step 2: Critical Temperature Bound and Exact Subcritical Spinodal Threshold ($T_0 = \frac{a}{4 R b}$):**
 >From step 4, $\partial_V F(P, V) = 0$ is equivalent to $g(V) := \frac{(V - b)^2}{V^3} = \frac{R T_0}{2 a}$ on $(b, \infty)$. Differentiating $g$ yields:
@@ -158,8 +156,7 @@ draw a point at (5.45, 2.45) with label $\partial_y F > 0 \text{ on fiber}$, in 
 Replacing the single parameter $x \in \mathbb{R}$ by a vector of $m$ independent parameters $x = (x^1, \dots, x^m) \in \mathbb{R}^m$ while preserving a single scalar equation $F(x^1, \dots, x^m, y) = 0$ leaves the vertical-fiber monotonicity argument intact and resolves a hypersurface locally as a smooth graph $y = f(x^1, \dots, x^m)$.
 
 ### The Scalar Multivariate Implicit Function Theorem
-When $\frac{\partial F}{\partial y}(x_0, y_0) \neq 0$, an open ball $B((x_0, y_0); 2\beta) \subseteq U$ of constant sign for $\frac{\partial F}{\partial y}$ contains an $(m+1)$-dimensional open box $I_x^m \times I_y^1$ once the horizontal half-widths $\alpha_i$ satisfy $0 < \alpha_i < \beta / \sqrt{m}$. Freezing all coordinates except $x^i$ and $y$ then reduces the computation of each partial derivative $\frac{\partial f}{\partial x^i}$ directly to the two-variable proposition.
-
+When $\frac{\partial F}{\partial y}(x_0, y_0) \neq 0$, an open ball $B((x_0, y_0); 2\beta) \subseteq U$ of constant sign for $\frac{\partial F}{\partial y}$ contains an $(m+1)$-dimensional open box $I_x^m \times I_y^1$ once the horizontal half-widths $\alpha_i$ satisfy $0 < \alpha_i < \beta / \sqrt{m}$. Freezing all coordinates except $x^i$ and $y$ then reduces the computation of each partial derivative $\frac{\partial f}{\partial x^i}$ directly to the two-variable proposition: 
 $$
 \begin{align}
 & \textbf{Proposition: Scalar Multivariate Implicit Function Theorem} \\[5mm]
@@ -182,9 +179,9 @@ $$
 (see [[Proof of the Scalar Multivariate Implicit Function Theorem]])
 
 >[!info]+ Remark: Coordinate Reduction and Partial-Derivative Codomain Precision
->Three technical features of *Proposition: Scalar Multivariate Implicit Function Theorem* merit care:
+>Three technical features of the Scalar Multivariate Implicit Function Theorem merit care:
 >1. **Codomain of partial derivatives:** Although the implicit function $f$ takes values inside the bounded interval $I_y^1 = (y_0 - \beta, y_0 + \beta)$, its partial derivatives $\frac{\partial f}{\partial x^i}$ measure slopes and need not remain inside $I_y^1$; hence $\frac{\partial f}{\partial x^i} \in C^{p-1}(I_x^m, \mathbb{R})$.
->2. **Coordinate-indexed derivative vs. differential:** Each scalar partial derivative $\frac{\partial f}{\partial x^i}(x)$ depends specifically on $\frac{\partial F}{\partial x^i}(x, f(x))$, whereas the row vector $F'_x(x, f(x)) := \bigl(\frac{\partial F}{\partial x^1}(x, f(x)), \dots, \frac{\partial F}{\partial x^m}(x, f(x))\bigr)$ assembles the full differential $df(x)$ ([[Chapter 2 - The Differential of a Function of Several Variables]]).
+>2. **Coordinate-indexed derivative vs. differential:** Each scalar partial derivative $\frac{\partial f}{\partial x^i}(x)$ depends specifically on $\frac{\partial F}{\partial x^i}(x, f(x))$, whereas the row vector $F'_x(x, f(x)) := \bigl(\frac{\partial F}{\partial x^1}(x, f(x)), \dots, \frac{\partial F}{\partial x^m}(x, f(x))\bigr)$ assembles the full differential $df(x)$ as introduced in [[Chapter 2 - The Differential of a Function of Several Variables]].
 >3. **Dimension-dependent box scaling:** Enclosing $\overline{I_x^m} \times \overline{I_y^1}$ inside the Euclidean disk $B((x_0, y_0); 2\beta) \subseteq U$ requires $\sum_{i=1}^m \alpha_i^2 + \beta^2 < 4\beta^2$, achieved uniformly by choosing $\alpha_i \in (0, \beta/\sqrt{m})$ for each $i \in \{1, \dots, m\}$.
 
 >[!example]- Example: Implicit $C^\infty$ Sensitivity of Kepler's Eccentric Anomaly Equation (Celestial Mechanics)
@@ -194,7 +191,7 @@ $$
 >F(M, e, E) := E - e\sin E - M = 0. \tag{10}
 >\end{gather}
 >$$
->1. Prove that $F \in C^\infty(U, \mathbb{R})$ and $\partial_E F(M, e, E) \ge 1 - |e| > 0$ everywhere on $U$. Combine *Proposition: Scalar Multivariate Implicit Function Theorem* with global strict monotonicity and asymptotic behavior in $E$ to prove that there exists a globally defined implicit function $E = f(M, e) \in C^\infty\bigl(\mathbb{R} \times (-1, 1),\, \mathbb{R}\bigr)$ uniquely solving step 10 for every $(M, e) \in \mathbb{R} \times (-1, 1)$.
+>1. Prove that $F \in C^\infty(U, \mathbb{R})$ and $\partial_E F(M, e, E) \ge 1 - |e| > 0$ everywhere on $U$. Combine the Scalar Multivariate Implicit Function Theorem with global strict monotonicity and asymptotic behavior in $E$ to prove that there exists a globally defined implicit function $E = f(M, e) \in C^\infty\bigl(\mathbb{R} \times (-1, 1),\, \mathbb{R}\bigr)$ uniquely solving step 10 for every $(M, e) \in \mathbb{R} \times (-1, 1)$.
 >2. Compute the first partial derivatives $\frac{\partial E}{\partial M}$ and $\frac{\partial E}{\partial e}$ and all three second-order partial derivatives $\frac{\partial^2 E}{\partial M^2}$, $\frac{\partial^2 E}{\partial M \partial e}$, and $\frac{\partial^2 E}{\partial e^2}$ by implicit differentiation, verifying Clairaut symmetry $\frac{\partial^2 E}{\partial M \partial e} = \frac{\partial^2 E}{\partial e \partial M}$.
 >3. Evaluate $E$ and all first and second partial derivatives at the exact orbital anchor $(M_0, e_0) = \bigl(\frac{\pi - 1}{2},\, \frac{1}{2}\bigr)$, and analyze the near-parabolic periapsis sensitivity $\frac{\partial E}{\partial M}(0, e)$ as $e \to 1^-$ (evaluating for Halley's Comet at $e = 0.967$).
 >
@@ -206,10 +203,10 @@ $$
 >\frac{\partial F}{\partial M}(M, e, E) = -1, \qquad \frac{\partial F}{\partial e}(M, e, E) = -\sin E, \qquad \frac{\partial F}{\partial E}(M, e, E) = 1 - e\cos E \ge 1 - |e| > 0. \tag{11}
 >\end{gather}
 >$$
->Fix any $(M, e) \in \mathbb{R} \times (-1, 1)$. Because $\partial_E F(M, e, E) \ge 1 - |e| > 0$ for all $E \in \mathbb{R}$, the continuous function $E \mapsto F(M, e, E)$ is strictly increasing on $\mathbb{R}$ and satisfies $|e\sin E| \le |e| < 1$, whence $\lim_{E \to -\infty} F(M, e, E) = -\infty$ and $\lim_{E \to +\infty} F(M, e, E) = +\infty$. By the Intermediate Value Theorem and strict monotonicity, step 10 admits a unique global solution $E = f(M, e) \in \mathbb{R}$ for every $(M, e) \in \mathbb{R} \times (-1, 1)$. At any point $(M_*, e_*) \in \mathbb{R} \times (-1, 1)$ with $E_* := f(M_*, e_*)$, $(M_*, e_*, E_*) \in U$ satisfies $F(M_*, e_*, E_*) = 0$ and $\partial_E F(M_*, e_*, E_*) > 0$ (step 11). By *Proposition: Scalar Multivariate Implicit Function Theorem*, there exists an open neighborhood $I_M \times I_e \times I_E \subseteq U$ on which the local $C^\infty$ implicit solution coincides with $f|_{I_M \times I_e}$ (since $f(M, e)$ is globally unique for each $(M, e)$). Because $(M_*, e_*)$ is arbitrary, $f \in C^\infty(\mathbb{R} \times (-1, 1), \mathbb{R})$.
+>Fix any $(M, e) \in \mathbb{R} \times (-1, 1)$. Because $\partial_E F(M, e, E) \ge 1 - |e| > 0$ for all $E \in \mathbb{R}$, the continuous function $E \mapsto F(M, e, E)$ is strictly increasing on $\mathbb{R}$ and satisfies $|e\sin E| \le |e| < 1$, whence $\lim_{E \to -\infty} F(M, e, E) = -\infty$ and $\lim_{E \to +\infty} F(M, e, E) = +\infty$. By the Intermediate Value Theorem and strict monotonicity, step 10 admits a unique global solution $E = f(M, e) \in \mathbb{R}$ for every $(M, e) \in \mathbb{R} \times (-1, 1)$. At any point $(M_*, e_*) \in \mathbb{R} \times (-1, 1)$ with $E_* := f(M_*, e_*)$, $(M_*, e_*, E_*) \in U$ satisfies $F(M_*, e_*, E_*) = 0$ and $\partial_E F(M_*, e_*, E_*) > 0$ (step 11). By the Scalar Multivariate Implicit Function Theorem, there exists an open neighborhood $I_M \times I_e \times I_E \subseteq U$ on which the local $C^\infty$ implicit solution coincides with $f|_{I_M \times I_e}$ (since $f(M, e)$ is globally unique for each $(M, e)$). Because $(M_*, e_*)$ is arbitrary, $f \in C^\infty(\mathbb{R} \times (-1, 1), \mathbb{R})$.
 >
 >**Step 2: First- and Second-Order Implicit Orbital Sensitivities:**
->Applying *Proposition: Scalar Multivariate Implicit Function Theorem* with step 11 yields the exact first-order partial derivatives on $\mathbb{R} \times (-1, 1)$:
+>Applying the Scalar Multivariate Implicit Function Theorem with step 11 yields the exact first-order partial derivatives on $\mathbb{R} \times (-1, 1)$:
 >$$
 >\begin{gather}
 >\frac{\partial E}{\partial M} = -\frac{\partial_M F}{\partial_E F} = \frac{1}{1 - e\cos E}, \qquad \frac{\partial E}{\partial e} = -\frac{\partial_e F}{\partial_E F} = \frac{\sin E}{1 - e\cos E}. \tag{12}
@@ -223,7 +220,7 @@ $$
 >\frac{\partial^2 E}{\partial e^2} &= \frac{\cos E\,\partial_e E\,(1 - e\cos E) - \sin E\,(-\cos E + e\sin E\,\partial_e E)}{(1 - e\cos E)^2} = \frac{\sin E\bigl[2\cos E - e(1 + \cos^2 E)\bigr]}{(1 - e\cos E)^3}. \tag{13}
 >\end{align}
 >$$
->Computing the reversed mixed derivative directly from step 12 confirms $\frac{\partial}{\partial e}\bigl((1 - e\cos E)^{-1}\bigr) = \frac{\cos E - e\sin E\,\partial_e E}{(1 - e\cos E)^2} = \frac{\cos E - e}{(1 - e\cos E)^3}$, matching step 13 identically in accordance with Clairaut's theorem ([[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]]).
+>Computing the reversed mixed derivative directly from step 12 confirms $\frac{\partial}{\partial e}\bigl((1 - e\cos E)^{-1}\bigr) = \frac{\cos E - e\sin E\,\partial_e E}{(1 - e\cos E)^2} = \frac{\cos E - e}{(1 - e\cos E)^3}$, matching step 13 identically in accordance with [[Chapter 4 - The Basic Facts of Multivariate Differentiation|Clairaut's theorem]].
 >
 >**Step 3: Exact Anchor Evaluation and Near-Parabolic Periapsis Amplification:**
 >At $(M_0, e_0) = \bigl(\frac{\pi - 1}{2},\, \frac{1}{2}\bigr)$, direct substitution into step 10 gives $\frac{\pi}{2} - \frac{1}{2}\sin\frac{\pi}{2} - \frac{\pi - 1}{2} = 0$, uniquely identifying $E_0 = \frac{\pi}{2}$ (with $\sin E_0 = 1$, $\cos E_0 = 0$, $1 - e_0\cos E_0 = 1$). Evaluating steps 12 and 13 at $(M_0, e_0, E_0)$ produces:
@@ -232,11 +229,10 @@ $$
 >\frac{\partial E}{\partial M} = 1, \qquad \frac{\partial E}{\partial e} = 1, \qquad \frac{\partial^2 E}{\partial M^2} = -\frac{1}{2}, \qquad \frac{\partial^2 E}{\partial M \partial e} = -\frac{1}{2}, \qquad \frac{\partial^2 E}{\partial e^2} = -\frac{1}{2}. \tag{14}
 >\end{gather}
 >$$
->Conversely, at periapsis $M = 0$ ($E = 0$), step 12 gives $\frac{\partial E}{\partial M}(0, e) = \frac{1}{1 - e}$, which diverges as $e \to 1^-$. For Halley's Comet ($e = 0.967$), $\frac{\partial E}{\partial M}(0, 0.967) = \frac{1}{0.033} \approx 30.3030$, reflecting rapid periapsis traversal; at the parabolic limit $e = 1$, $\partial_E F(0, 1, 0) = 1 - 1 = 0$, signaling failure of *Proposition: Scalar Multivariate Implicit Function Theorem* as Kepler's equation collapses to the cubic $E - \sin E = \frac{1}{6}E^3 + O(E^5) = M$.
+>Conversely, at periapsis $M = 0$ ($E = 0$), step 12 gives $\frac{\partial E}{\partial M}(0, e) = \frac{1}{1 - e}$, which diverges as $e \to 1^-$. For Halley's Comet ($e = 0.967$), $\frac{\partial E}{\partial M}(0, 0.967) = \frac{1}{0.033} \approx 30.3030$, reflecting rapid periapsis traversal; at the parabolic limit $e = 1$, $\partial_E F(0, 1, 0) = 1 - 1 = 0$, signaling failure of the Scalar Multivariate Implicit Function Theorem as Kepler's equation collapses to the cubic $E - \sin E = \frac{1}{6}E^3 + O(E^5) = M$.
 
 ### Regular Level Hypersurfaces and Gradient Orthogonality
-In [[Chapter 3 - The Basic Laws of Differentiation]], the *gradient* $\nabla F(x_0)$ of a differentiable scalar function $F : G \to \mathbb{R}$ points in the direction of steepest ascent. When $x_0$ lies on a *level set* $S_c := \{x \in G \mid F(x) = c\}$ and is noncritical ($\nabla F(x_0) \neq 0$), at least one coordinate partial derivative $\partial_k F(x_0)$ fails to vanish. Permuting coordinate $x^k$ to the dependent slot and invoking *Proposition: Scalar Multivariate Implicit Function Theorem* reveals that $S_c$ is locally a $C^p$ graph hypersurface over the remaining $m - 1$ coordinates, while converting the asymmetric graph tangent hyperplane of [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]] into a coordinate-symmetric equation normal to $\nabla F(x_0)$.
-
+In [[Chapter 3 - The Basic Laws of Multivariate Differentiation|previously]], the *gradient* $\nabla F(x_0)$ of a differentiable scalar function $F : G \to \mathbb{R}$ points in the direction of steepest ascent. When $x_0$ lies on a *level set* $S_c := \{x \in G \mid F(x) = c\}$ and is noncritical ($\nabla F(x_0) \neq 0$), at least one coordinate partial derivative $\partial_k F(x_0)$ fails to vanish. Permuting coordinate $x^k$ to the dependent slot and invoking the Scalar Multivariate Implicit Function Theorem reveals that $S_c$ is locally a $C^p$ graph hypersurface over the remaining $m - 1$ coordinates, while converting the asymmetric [[Chapter 4 - The Basic Facts of Multivariate Differentiation|graph tangent hyperplane]] into a coordinate-symmetric equation normal to $\nabla F(x_0)$: 
 $$
 \begin{align}
 & \textbf{Corollary: Regular Level Hypersurfaces and Gradient Orthogonality} \\[5mm]
@@ -287,7 +283,7 @@ draw a point at (6.9, 2.8) with label $\nabla F(x_1) \neq 0$, in purple
 >Moving along any curve $\gamma(t)$ confined to the level set $S_c$ keeps $F(\gamma(t)) \equiv c$ constant, so the directional rate of change along the velocity $\gamma'(0)$ must be zero. Since that directional rate of change equals $\langle \nabla F(x_0), \gamma'(0) \rangle$, no tangent direction along $S_c$ can possess a component parallel to $\nabla F(x_0)$. Thus the steepest-ascent vector $\nabla F(x_0)$ points strictly perpendicular to the entire $(m-1)$-dimensional tangent hyperplane of $S_c$, while any single non-vanishing partial derivative $\partial_k F(x_0) \neq 0$ allows the local box to re-express $x^k$ smoothly as a graph over the remaining coordinates.
 
 >[!warning]+ Warning: Critical Level Sets Lose Smooth Graph Structure
->When $\nabla F(x_0) = 0$ (so $x_0$ is a critical point on $S_c$), *Corollary: Regular Level Hypersurfaces and Gradient Orthogonality* fails and the level set need not resemble an $(m-1)$-dimensional hypersurface in any neighborhood of $x_0$. Representative degeneracies in $\mathbb{R}^2$ at $(0, 0)$ include:
+>When $\nabla F(x_0) = 0$ (so $x_0$ is a critical point on $S_c$), Regular Level Hypersurfaces and Gradient Orthogonality fails and the level set need not resemble an $(m-1)$-dimensional hypersurface in any neighborhood of $x_0$. Representative degeneracies in $\mathbb{R}^2$ at $(0, 0)$ include:
 >$$
 >\begin{gather}
 >F_1(x^1, x^2) := (x^1)^2 - (x^2)^2 = 0, \qquad F_2(x^1, x^2) := (x^1)^2 + (x^2)^2 = 0, \qquad F_3(x^1, x^2) := (x^2)^2 - (x^1)^3 = 0. \tag{15}
@@ -302,9 +298,9 @@ draw a point at (6.9, 2.8) with label $\nabla F(x_1) \neq 0$, in purple
 >F(x, z, s) := \frac{\partial \Phi}{\partial s}(x, z; s) = \frac{1}{2} s^3 + (1 - z)s - x = 0. \tag{16}
 >\end{gather}
 >$$
->1. Apply *Proposition: Scalar Multivariate Implicit Function Theorem* to determine the condition $\partial_s F(x, z, s) \neq 0$ under which the active ray footpoint $s = f(x, z)$ is locally a unique $C^\infty$ function of receiver position $(x, z)$, and compute the sensitivities $\frac{\partial s}{\partial x}$ and $\frac{\partial s}{\partial z}$.
+>1. Apply the Scalar Multivariate Implicit Function Theorem to determine the condition $\partial_s F(x, z, s) \neq 0$ under which the active ray footpoint $s = f(x, z)$ is locally a unique $C^\infty$ function of receiver position $(x, z)$, and compute the sensitivities $\frac{\partial s}{\partial x}$ and $\frac{\partial s}{\partial z}$.
 >2. Determine the *caustic envelope* where the implicit-function hypothesis fails ($F(x, z, s) = 0$ and $\partial_s F(x, z, s) = 0$ simultaneously), deriving the explicit Cartesian equation $x^2 = \frac{8}{27}(z - 1)^3$ ($z \ge 1$) and identifying its focal cusp $(0, 1)$ where $\partial_{ss} F = 0$ as well.
->3. Classify the exact ray-branch multiplicity inside and outside the caustic: compute all smooth ray branches and their partial derivatives at the interior caustic point $(x_0, z_0) = (0, 3)$ and at the fold point $(x_c, z_c) = (-1, \frac{5}{2})$, and use *Corollary: Regular Level Hypersurfaces and Gradient Orthogonality* (for fixed $s$) to prove that each ray level curve in $(x, z)$ is orthogonal to $\nabla_{(x, z)} F$ and tangent to the caustic.
+>3. Classify the exact ray-branch multiplicity inside and outside the caustic: compute all smooth ray branches and their partial derivatives at the interior caustic point $(x_0, z_0) = (0, 3)$ and at the fold point $(x_c, z_c) = (-1, \frac{5}{2})$, and use Regular Level Hypersurfaces and Gradient Orthogonality (for fixed $s$) to prove that each ray level curve in $(x, z)$ is orthogonal to $\nabla_{(x, z)} F$ and tangent to the caustic.
 >
 >**Solution:**
 >**Step 1: Regular Ray Branches via the Scalar Multivariate Implicit Function Theorem:**
@@ -314,7 +310,7 @@ draw a point at (6.9, 2.8) with label $\nabla F(x_1) \neq 0$, in purple
 >\frac{\partial F}{\partial x}(x, z, s) = -1, \qquad \frac{\partial F}{\partial z}(x, z, s) = -s, \qquad \frac{\partial F}{\partial s}(x, z, s) = \frac{3}{2}s^2 + 1 - z. \tag{17}
 >\end{gather}
 >$$
->By *Proposition: Scalar Multivariate Implicit Function Theorem*, near any point $(x_0, z_0, s_0)$ solving step 16 with $\partial_s F(x_0, z_0, s_0) = \frac{3}{2}s_0^2 + 1 - z_0 \neq 0$, there exists an open box $I_x \times I_z \times I_s$ and a unique $C^\infty$ branch $s = f(x, z)$ solving step 16 with sensitivities:
+>By the Scalar Multivariate Implicit Function Theorem, near any point $(x_0, z_0, s_0)$ solving step 16 with $\partial_s F(x_0, z_0, s_0) = \frac{3}{2}s_0^2 + 1 - z_0 \neq 0$, there exists an open box $I_x \times I_z \times I_s$ and a unique $C^\infty$ branch $s = f(x, z)$ solving step 16 with sensitivities:
 >$$
 >\begin{gather}
 >\frac{\partial s}{\partial x}(x, z) = -\frac{\partial_x F}{\partial_s F} = \frac{1}{\frac{3}{2}s^2 + 1 - z}, \qquad \frac{\partial s}{\partial z}(x, z) = -\frac{\partial_z F}{\partial_s F} = \frac{s}{\frac{3}{2}s^2 + 1 - z}. \tag{18}
@@ -340,18 +336,17 @@ draw a point at (6.9, 2.8) with label $\nabla F(x_1) \neq 0$, in purple
 >Because the cubic discriminant of $\frac{1}{2}s^3 + (1 - z)s - x = 0$ has sign opposite to $27 x^2 - 8(z - 1)^3$, step 20 partitions $\mathbb{R}^2$ into the single-ray region $27 x^2 > 8(z - 1)^3$ and the three-ray interior caustic horn $27 x^2 < 8(z - 1)^3$ ($z > 1$):
 >- At $(x_0, z_0) = (0, 3)$ (strictly inside the caustic, since $0 < \frac{8}{27}(8)$), step 16 factors as $\frac{1}{2}s(s^2 - 4) = 0$, giving three distinct roots $s_- = -2$, $s_0 = 0$, and $s_+ = +2$. By step 17, $\partial_s F(0, 3, \pm 2) = 4 \neq 0$ and $\partial_s F(0, 3, 0) = -2 \neq 0$, so step 18 yields three separate $C^\infty$ ray sheets with sensitivities $\nabla s_\pm(0, 3) = \bigl(\frac{1}{4}, \pm\frac{1}{2}\bigr)$ and $\nabla s_0(0, 3) = \bigl(-\frac{1}{2}, 0\bigr)$.
 >- At the caustic fold $(x_c, z_c) = (-1, \frac{5}{2})$ (corresponding to $s = 1$ in step 19), step 16 factors as $\frac{1}{2}(s - 1)^2(s + 2) = 0$. The root $s = -2$ satisfies $\partial_s F(-1, \frac{5}{2}, -2) = \frac{9}{2} \neq 0$ and persists smoothly with $\nabla s(-1, \frac{5}{2}) = \bigl(\frac{2}{9}, -\frac{4}{9}\bigr)$; at the double root $s = 1$, $\partial_s F(-1, \frac{5}{2}, 1) = 0$ while $\partial_{ss} F(-1, \frac{5}{2}, 1) = 3 \neq 0$, marking the fold edge where two branches merge and annihilate upon exiting the caustic.
->- Finally, for any fixed $s \in \mathbb{R}$, step 16 defines a straight ray line in $(x, z)$ parameterized by $(x, z) = (s, \frac{1}{2}s^2) + t(-s, 1)$ with constant gradient $\nabla_{(x, z)} F = (-1, -s) \neq (0, 0)$ (step 17). By *Corollary: Regular Level Hypersurfaces and Gradient Orthogonality*, the ray direction $(-s, 1)$ satisfies $\langle (-1, -s), (-s, 1) \rangle = 0$; simultaneously, differentiating step 19 gives the caustic velocity $(x'(s), z'(s)) = (-3s^2, 3s) = 3s(-s, 1)$, confirming that every optical ray meets the caustic curve tangentially as its geometric envelope.
+>- Finally, for any fixed $s \in \mathbb{R}$, step 16 defines a straight ray line in $(x, z)$ parameterized by $(x, z) = (s, \frac{1}{2}s^2) + t(-s, 1)$ with constant gradient $\nabla_{(x, z)} F = (-1, -s) \neq (0, 0)$ (step 17). By Regular Level Hypersurfaces and Gradient Orthogonality, the ray direction $(-s, 1)$ satisfies $\langle (-1, -s), (-s, 1) \rangle = 0$; simultaneously, differentiating step 19 gives the caustic velocity $(x'(s), z'(s)) = (-3s^2, 3s) = 3s(-s, 1)$, confirming that every optical ray meets the caustic curve tangentially as its geometric envelope.
 
 ---
 # The General Implicit Function Theorem and Uniqueness
 In full generality, $n$ nonlinear scalar equations $F^1(x, y) = 0, \dots, F^n(x, y) = 0$ couple $m$ independent variables $x \in \mathbb{R}^m$ with $n$ dependent variables $y \in \mathbb{R}^n$. Linearizing $F(x, y) = 0$ at $(x_0, y_0)$ gives $F'_x(x_0, y_0)(x - x_0) + F'_y(x_0, y_0)(y - y_0) = 0$, which determines $y - y_0$ uniquely in terms of $x - x_0$ precisely when the $n$-by-$n$ partial Jacobi matrix $F'_y(x_0, y_0)$ is invertible ($\det F'_y(x_0, y_0) \neq 0$).
 
 ### The Implicit Function Theorem for Nonlinear Systems
-The general theorem upgrades this linear invertibility condition at a single point $(x_0, y_0)$ into unique $C^p$ resolution of the nonlinear system $F(x, y) = 0$ on an open $(m+n)$-dimensional box $I_x^m \times I_y^n$.
-
+The general theorem upgrades this linear invertibility condition at a single point $(x_0, y_0)$ into unique $C^p$ resolution of the nonlinear system $F(x, y) = 0$ on an open $(m+n)$-dimensional box $I_x^m \times I_y^n$: 
 $$
 \begin{align}
-& \textbf{Theorem: The Implicit Function Theorem} \\[5mm]
+& \textbf{The Implicit Function Theorem: } \\[5mm]
 & \quad \text{Let } m, n, p \in \mathbb{N} \text{ with } p \ge 1, \text{ let } U \subseteq \mathbb{R}^{m+n} \cong \mathbb{R}^m \times \mathbb{R}^n \text{ be an open neighborhood of } (x_0, y_0) \in \mathbb{R}^m \times \mathbb{R}^n \\[2mm]
 & \quad \text{with } x_0 = (x_0^1, \dots, x_0^m) \text{ and } y_0 = (y_0^1, \dots, y_0^n), \text{ and let } F = (F^1, \dots, F^n) : U \to \mathbb{R}^n \text{ satisfy:} \\[3.5mm]
 & \qquad \text{1. } F \in C^p(U, \mathbb{R}^n); \\[2mm]
@@ -373,10 +368,10 @@ $$
 (see [[Proof of the Implicit Function Theorem]])
 
 >[!danger]+ Intuition: Coordinate Elimination by Induction and Linear System Inversion
->Two complementary mechanisms explain why $\det F'_y(x_0, y_0) \neq 0$ unlocks local resolution. In the inductive coordinate-elimination route, nonvanishing of $\det F'_y(x_0, y_0)$ guarantees that row $n$ contains a nonzero entry (permuted to $\partial_{y^n} F^n \neq 0$), allowing the $n$-th equation $F^n(x, y', y^n) = 0$ to be solved for $y^n = \tilde{f}(x, y')$ via *Proposition: Scalar Multivariate Implicit Function Theorem*; substituting $y^n = \tilde{f}(x, y')$ into the remaining $n - 1$ equations produces a reduced system $\Phi(x, y') = 0$ whose determinant $\det \Phi'_{y'}$ factors cleanly out of $\det F'_y$ and therefore remains nonzero. Alternatively, in the variational norm-minimization route, minimizing $\|F(x, y)\|_2^2$ over a compact closed ball $\overline{B}(y_0; r)$ traps the minimizer in the open interior where multivariate Fermat's lemma gives $2[F'_y]^{\mathrm{t}} F = 0$, and invertibility of $[F'_y]^{\mathrm{t}}$ forces $F(x, f(x)) = 0$.
+>Two complementary mechanisms explain why $\det F'_y(x_0, y_0) \neq 0$ unlocks local resolution. In the inductive coordinate-elimination route, nonvanishing of $\det F'_y(x_0, y_0)$ guarantees that row $n$ contains a nonzero entry (permuted to $\partial_{y^n} F^n \neq 0$), allowing the $n$-th equation $F^n(x, y', y^n) = 0$ to be solved for $y^n = \tilde{f}(x, y')$ via the Scalar Multivariate Implicit Function Theorem; substituting $y^n = \tilde{f}(x, y')$ into the remaining $n - 1$ equations produces a reduced system $\Phi(x, y') = 0$ whose determinant $\det \Phi'_{y'}$ factors cleanly out of $\det F'_y$ and therefore remains nonzero. Alternatively, in the variational norm-minimization route, minimizing $\|F(x, y)\|_2^2$ over a compact closed ball $\overline{B}(y_0; r)$ traps the minimizer in the open interior where multivariate Fermat's lemma gives $2[F'_y]^{\mathrm{t}} F = 0$, and invertibility of $[F'_y]^{\mathrm{t}}$ forces $F(x, f(x)) = 0$.
 
 >[!info]+ Remark: Banach Contraction Proof in Real Analysis 2 (Zorich Appendix F)
->Within finite-dimensional Euclidean spaces, [[Proof of the Implicit Function Theorem]] remains completely self-contained using monotonicity and the Intermediate Value Theorem (Method 1) or Heine–Borel compactness and norm minimization (Method 2), without assuming completeness of function spaces or fixed-point theory. In Real Analysis 2, when $X$, $Y$, and $Z$ are normed vector spaces with $Y$ complete (a Banach space), the Implicit Function Theorem admits a coordinate-free proof by reformulating $F(x, y) = 0$ as the fixed-point equation $y = g_x(y)$ for the simplified Newton operator:
+>Within finite-dimensional Euclidean spaces, [[Proof of the Implicit Function Theorem|the implicit function theorem]] remains completely self-contained using monotonicity and the Intermediate Value Theorem (Method 1) or Heine–Borel compactness and norm minimization (Method 2), without assuming completeness of function spaces or fixed-point theory. In Real Analysis 2, when $X$, $Y$, and $Z$ are normed vector spaces with $Y$ complete (a Banach space), the Implicit Function Theorem admits a coordinate-free proof by reformulating $F(x, y) = 0$ as the fixed-point equation $y = g_x(y)$ for the simplified Newton operator:
 >$$
 >\begin{gather}
 >g_x(y) := y - \bigl[F'_y(x_0, y_0)\bigr]^{-1} F(x, y). \tag{21}
@@ -391,8 +386,8 @@ $$
 >F(x^1, x^2, \theta^1, \theta^2) := \begin{pmatrix} L_1\cos\theta^1 + L_2\cos(\theta^1 + \theta^2) - x^1 \\ L_1\sin\theta^1 + L_2\sin(\theta^1 + \theta^2) - x^2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}. \tag{22}
 >\end{gather}
 >$$
->1. Compute the $2$-by-$2$ partial Jacobi matrices $F'_x(x, \theta)$ and $F'_\theta(x, \theta)$ together with $\det F'_\theta(x, \theta)$, apply *Theorem: The Implicit Function Theorem* to show that local $C^\infty$ inverse-kinematics branches $\theta = f(x)$ exist wherever $\sin\theta^2 \neq 0$, and write the explicit joint-velocity Jacobian $f'(x) = J_f(x)$.
->2. At the interior workspace target $x_0 = (3, 2)$, determine both distinct joint configurations—the *elbow-down* configuration $\theta_0^{(+)}$ ($\theta^2 > 0$) and the *elbow-up* configuration $\theta_0^{(-)}$ ($\theta^2 < 0$)—evaluate $f'_\pm(3, 2)$ explicitly on each branch, and explain via *Corollary: Local Uniqueness of Continuous Implicit Solutions* and *Proposition: Global Uniqueness of Implicit Solutions on Convex Product Neighborhoods* why both branches coexist for the same $x_0$ yet remain uniquely isolated locally.
+>1. Compute the $2$-by-$2$ partial Jacobi matrices $F'_x(x, \theta)$ and $F'_\theta(x, \theta)$ together with $\det F'_\theta(x, \theta)$, apply the Implicit Function Theorem to show that local $C^\infty$ inverse-kinematics branches $\theta = f(x)$ exist wherever $\sin\theta^2 \neq 0$, and write the explicit joint-velocity Jacobian $f'(x) = J_f(x)$.
+>2. At the interior workspace target $x_0 = (3, 2)$, determine both distinct joint configurations—the *elbow-down* configuration $\theta_0^{(+)}$ ($\theta^2 > 0$) and the *elbow-up* configuration $\theta_0^{(-)}$ ($\theta^2 < 0$)—evaluate $f'_\pm(3, 2)$ explicitly on each branch, and explain via Local Uniqueness of Continuous Implicit Solutions and Global Uniqueness of Implicit Solutions on Convex Product Neighborhoods why both branches coexist for the same $x_0$ yet remain uniquely isolated locally.
 >3. Analyze the kinematic singularities $\sin\theta^2 = 0$ ($\theta^2 \in \{0, \pm\pi\}$) corresponding to the workspace boundaries $\|x\|_2 = L_1 + L_2 = 5$ and $\|x\|_2 = L_1 - L_2 = 1$, proving that $\det F'_\theta = 0$ blocks radial end-effector velocity commands.
 >
 >**Solution:**
@@ -409,7 +404,7 @@ $$
 >\det F'_\theta(x, \theta) = L_1 L_2\bigl(\sin(\theta^1 + \theta^2)\cos\theta^1 - \cos(\theta^1 + \theta^2)\sin\theta^1\bigr) = L_1 L_2 \sin\theta^2 = 6\sin\theta^2. \tag{24}
 >\end{gather}
 >$$
->By *Theorem: The Implicit Function Theorem*, near any solution $(x_0, \theta_0)$ of step 22 with $\sin\theta_0^2 \neq 0$ (i.e., $\theta_0^2 \notin \pi\mathbb{Z}$), there exists an open product neighborhood $I_x^2 \times I_\theta^2$ and a unique $C^\infty$ inverse-kinematics branch $\theta = f(x)$ solving step 22 on $I_x^2 \times I_\theta^2$, with Jacobi matrix (using $F'_x = -I_2$):
+>By the Implicit Function Theorem, near any solution $(x_0, \theta_0)$ of step 22 with $\sin\theta_0^2 \neq 0$ (i.e., $\theta_0^2 \notin \pi\mathbb{Z}$), there exists an open product neighborhood $I_x^2 \times I_\theta^2$ and a unique $C^\infty$ inverse-kinematics branch $\theta = f(x)$ solving step 22 on $I_x^2 \times I_\theta^2$, with Jacobi matrix (using $F'_x = -I_2$):
 >$$
 >\begin{gather}
 >f'(x) = -\bigl[F'_\theta(x, f(x))\bigr]^{-1}(-I_2) = \frac{1}{L_1 L_2 \sin\theta^2}\begin{pmatrix} L_2\cos(\theta^1 + \theta^2) & L_2\sin(\theta^1 + \theta^2) \\ -L_1\cos\theta^1 - L_2\cos(\theta^1 + \theta^2) & -L_1\sin\theta^1 - L_2\sin(\theta^1 + \theta^2) \end{pmatrix}. \tag{25}
@@ -430,7 +425,7 @@ $$
 >  F'_\theta\bigl(x_0, \theta_0^{(-)}\bigr) = \begin{pmatrix} -2 & \frac{10}{13} \\ 3 & \frac{24}{13} \end{pmatrix}, \qquad f'_-(3, 2) = -\frac{1}{6}\begin{pmatrix} \frac{24}{13} & -\frac{10}{13} \\ -3 & -2 \end{pmatrix} = \begin{pmatrix} -\frac{4}{13} & \frac{5}{39} \\[1mm] \frac{1}{2} & \frac{1}{3} \end{pmatrix}. \tag{27}
 >  \end{gather}
 >  $$
->Both branches in steps 26 and 27 satisfy step 22 at $x_0 = (3, 2)$ because their angular separation $|\theta_0^{(+),2} - \theta_0^{(-),2}| = \pi$ places them in disjoint local boxes $I_\theta^2$ avoiding the singular hyperplane $\theta^2 = 0$: *Corollary: Local Uniqueness of Continuous Implicit Solutions* guarantees that prescribing continuity at $x_0$ together with the initial configuration $\theta_0^{(+)}$ (or $\theta_0^{(-)}$) isolates a single branch locally, while *Proposition: Global Uniqueness of Implicit Solutions on Convex Product Neighborhoods* fails on any box large enough to contain both $\theta_0^{(+)}$ and $\theta_0^{(-)}$ because the intervening segment crosses $\theta^2 = 0$ where $\det F'_\theta = 0$.
+>Both branches in steps 26 and 27 satisfy step 22 at $x_0 = (3, 2)$ because their angular separation $|\theta_0^{(+),2} - \theta_0^{(-),2}| = \pi$ places them in disjoint local boxes $I_\theta^2$ avoiding the singular hyperplane $\theta^2 = 0$: Local Uniqueness of Continuous Implicit Solutions guarantees that prescribing continuity at $x_0$ together with the initial configuration $\theta_0^{(+)}$ (or $\theta_0^{(-)}$) isolates a single branch locally, while Global Uniqueness of Implicit Solutions on Convex Product Neighborhoods fails on any box large enough to contain both $\theta_0^{(+)}$ and $\theta_0^{(-)}$ because the intervening segment crosses $\theta^2 = 0$ where $\det F'_\theta = 0$.
 >
 >**Step 3: Boundary Singularities and Loss of Radial Controllability:**
 >On any solution of step 22, the squared radial distance satisfies $\|x\|_2^2 = L_1^2 + L_2^2 + 2 L_1 L_2 \cos\theta^2 = 13 + 12\cos\theta^2$. Thus $\sin\theta^2 = 0$ occurs precisely at the outer reach boundary $\theta^2 = 0$ ($\|x\|_2 = 5$) and inner reach boundary $\theta^2 = \pm\pi$ ($\|x\|_2 = 1$). At $\theta^2 = 0$, step 23 reduces to:
@@ -442,12 +437,11 @@ $$
 >Step 28 has rank $1$: every linearized end-effector velocity $\dot{x} = F'_\theta \dot{\theta}$ is orthogonal to the radial unit vector $(\cos\theta^1, \sin\theta^1)^{\mathrm{t}}$, making an outward radial command $\dot{x} = v_{\mathrm{rad}}(\cos\theta^1, \sin\theta^1)^{\mathrm{t}}$ ($v_{\mathrm{rad}} \neq 0$) impossible to realize—while near $\theta^2 \to 0$, step 25 scales joint velocities by $(\sin\theta^2)^{-1} \to \infty$.
 
 ### Local and Convex-Box Uniqueness of Implicit Solutions
-*Theorem: The Implicit Function Theorem* guarantees uniqueness of $f$ strictly relative to the small product neighborhood $I_x^m \times I_y^n$: no point $(x, y) \in I_x^m \times I_y^n$ off the graph $y = f(x)$ can solve $F(x, y) = 0$. In practice, however, an implicit solution $\tilde{f}$ may be constructed on a larger or different neighborhood $W$ without specifying a priori that $\tilde{f}(W) \subseteq I_y^n$. Two complementary uniqueness principles close this gap: continuity at $x_0$ forces any local implicit solution to match $f$ near $x_0$, while non-singularity of the *row-perturbed* $y$-Jacobi matrix across a convex target set $V_y$ eliminates multiple solutions even without continuity assumptions.
-
+The Implicit Function Theorem guarantees uniqueness of $f$ strictly relative to the small product neighborhood $I_x^m \times I_y^n$: no point $(x, y) \in I_x^m \times I_y^n$ off the graph $y = f(x)$ can solve $F(x, y) = 0$. In practice, however, an implicit solution $\tilde{f}$ may be constructed on a larger or different neighborhood $W$ without specifying a priori that $\tilde{f}(W) \subseteq I_y^n$. Two complementary uniqueness principles close this gap: continuity at $x_0$ forces any local implicit solution to match $f$ near $x_0$, while non-singularity of the *row-perturbed* $y$-Jacobi matrix across a convex target set $V_y$ eliminates multiple solutions even without continuity assumptions: 
 $$
 \begin{align}
 & \textbf{Corollary: Local Uniqueness of Continuous Implicit Solutions} \\[5mm]
-& \quad \text{Let } m, n, p \in \mathbb{N} \text{ (} p \ge 1 \text{), let } F \in C^p(U, \mathbb{R}^n) \text{ satisfy the hypotheses of } \text{Theorem: The Implicit Function Theorem} \\[2mm]
+& \quad \text{Let } m, n, p \in \mathbb{N} \text{ (} p \ge 1 \text{), let } F \in C^p(U, \mathbb{R}^n) \text{ satisfy the hypotheses of the Implicit Function Theorem} \\[2mm]
 & \quad \text{at } (x_0, y_0) \in U \subseteq \mathbb{R}^m \times \mathbb{R}^n \text{ (with } F(x_0, y_0) = 0 \text{ and } \det F'_y(x_0, y_0) \neq 0\text{), and let } f : I_x^m \to I_y^n \text{ be the} \\[2mm]
 & \quad C^p\text{-mapping resolving } F(x, y) = 0 \text{ on } I_x^m \times I_y^n \subseteq U. \\[3.5mm]
 & \quad \text{Suppose that } \tilde{f} : W \to \mathbb{R}^n \text{ is a mapping defined on an open neighborhood } W \subseteq I_x^m \text{ of } x_0 \text{ such that:} \\[3.5mm]
@@ -460,8 +454,7 @@ $$
 $$
 (see [[Proof of Local Uniqueness of Continuous Implicit Solutions]])
 
-Because the Multivariate Mean-Value Theorem of [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]] applies componentwise to vector-valued mappings $F = (F^1, \dots, F^n)$, each row $F^i_y$ of the difference $F(x, y_2) - F(x, y_1)$ is evaluated at its own intermediate point $P_i = (x, \eta_i)$ on the segment $[y_1, y_2]$. Proving uniqueness without continuity—and establishing uniform operator-norm bounds for the variational proof of the Implicit Function Theorem—therefore rests on invertibility of the *row-perturbed* $y$-Jacobi matrix assembled from $n$ independent evaluation points $P_1, \dots, P_n$.
-
+Because the [[Chapter 4 - The Basic Facts of Multivariate Differentiation|Multivariate Mean-Value Theorem]] of applies componentwise to vector-valued mappings $F = (F^1, \dots, F^n)$, each row $F^i_y$ of the difference $F(x, y_2) - F(x, y_1)$ is evaluated at its own intermediate point $P_i = (x, \eta_i)$ on the segment $[y_1, y_2]$. Proving uniqueness without continuity—and establishing uniform operator-norm bounds for the variational proof of the Implicit Function Theorem—therefore rests on invertibility of the *row-perturbed* $y$-Jacobi matrix assembled from $n$ independent evaluation points $P_1, \dots, P_n$: 
 $$
 \begin{align}
 & \textbf{Lemma: Row-Perturbed Jacobian Invertibility} \\[5mm]
@@ -479,15 +472,14 @@ $$
 $$
 (see [[Proof of Row-Perturbed Jacobian Invertibility]])
 
-Whenever $V_y \subseteq \mathbb{R}^n$ is open and convex and the row-perturbed determinant never vanishes on $W_x \times V_y$, any two solutions $y_1, y_2 \in V_y$ at the same $x \in W_x$ are joined by a line segment lying wholly in $V_y$, yielding a homogeneous linear system whose invertible matrix forces $y_1 = y_2$.
-
+Whenever $V_y \subseteq \mathbb{R}^n$ is open and convex and the row-perturbed determinant never vanishes on $W_x \times V_y$, any two solutions $y_1, y_2 \in V_y$ at the same $x \in W_x$ are joined by a line segment lying wholly in $V_y$, yielding a homogeneous linear system whose invertible matrix forces $y_1 = y_2$: 
 $$
 \begin{align}
 & \textbf{Proposition: Global Uniqueness of Implicit Solutions on Convex Product Neighborhoods} \\[5mm]
 & \quad \text{Let } m, n \in \mathbb{N}, \text{ let } U \subseteq \mathbb{R}^{m+n} \text{ be an open neighborhood of } (x_0, y_0) \in \mathbb{R}^m \times \mathbb{R}^n, \text{ and let } F \in C^1(U, \mathbb{R}^n) \\[2mm]
 & \quad \text{satisfy } \det F'_y(x_0, y_0) \neq 0. \text{ Suppose } I = W_x \times V_y \subseteq U \text{ is a product neighborhood of } (x_0, y_0) \text{ such that:} \\[3.5mm]
 & \qquad \text{1. } V_y \subseteq \mathbb{R}^n \text{ is open and convex (in particular, an open } n\text{-dimensional box } I_y^n \text{ or an open ball } B(y_0; r)\text{);} \\[2mm]
-& \qquad \text{2. } \det \widetilde{F}'_y(P_1, \dots, P_n) \neq 0 \text{ for all } P_1, \dots, P_n \in I \text{ (guaranteed on a sufficiently small box by } \text{Lemma: Row-Perturbed Jacobian Invertibility}\text{).} \\[3.5mm]
+& \qquad \text{2. } \det \widetilde{F}'_y(P_1, \dots, P_n) \neq 0 \text{ for all } P_1, \dots, P_n \in I \text{ (guaranteed on a sufficiently small box by Row-Perturbed Jacobian Invertibility).} \\[3.5mm]
 & \quad \text{Then for every fixed } x \in W_x, \text{ the system } F(x, y) = 0 \text{ admits \textit{at most one} solution } y \in V_y \text{ (even without continuity} \\[2mm]
 & \quad \text{assumptions on } x \mapsto y\text{). Explicitly, if } y_1, y_2 \in V_y \text{ satisfy } F(x, y_1) = F(x, y_2) = 0, \text{ then } y_1 = y_2.
 \end{align}
@@ -495,7 +487,7 @@ $$
 (see [[Proof of Global Uniqueness of Implicit Solutions on Convex Product Neighborhoods]])
 
 >[!warning]+ Warning: Non-Convex Target Boxes Permit Multiple Branches Even with Everywhere Invertible Jacobians
->Both hypotheses in *Proposition: Global Uniqueness of Implicit Solutions on Convex Product Neighborhoods* are genuinely required:
+>Both hypotheses in Global Uniqueness of Implicit Solutions on Convex Product Neighborhoods are genuinely required:
 >1. **Even when $\det F'_y \neq 0$ everywhere on a convex target set $V_y$, $\det \widetilde{F}'_y$ can still vanish when $n \ge 2$:** Consider the polar-coordinate map $F : \mathbb{R}^2 \times V_\theta \to \mathbb{R}^2$ on the convex strip $V_\theta := (0, \infty) \times (0, 3\pi)$ given by:
 >
 >$$
@@ -509,11 +501,9 @@ $$
 
 ---
 # Higher-Order Smoothness, Implicit Curve Geometry, and the Legendre Transform
-Because the implicit derivative $f'(x) = -[F'_y(x, f(x))]^{-1} F'_x(x, f(x))$ expresses the differential of $f$ algebraically in terms of $F'_x$, $F'_y$, and matrix inversion, higher-order smoothness $f \in C^p$ follows immediately once matrix inversion itself is shown to be $C^\infty$ smooth. This mechanism governs both classical implicit curve geometry (inflection points and curvature) and the multivariate Legendre transform underlying Hamiltonian mechanics and partial differential equations.
-
+Because the implicit derivative $f'(x) = -[F'_y(x, f(x))]^{-1} F'_x(x, f(x))$ expresses the differential of $f$ algebraically in terms of $F'_x$, $F'_y$, and matrix inversion, higher-order smoothness $f \in C^p$ follows immediately once matrix inversion itself is shown to be $C^\infty$ smooth: 
 ### Smoothness of Matrix Inversion and Higher-Order Implicit Derivatives
-Identifying $\mathbb{R}^{n, n}$ with $\mathbb{R}^{n^2}$, the general linear group $\mathrm{GL}_n(\mathbb{R})$ of invertible $n$-by-$n$ matrices is the preimage of $\mathbb{R} \setminus \{0\}$ under the continuous determinant polynomial ([[Chapter 3 - Determinants]]), hence an open subset of $\mathbb{R}^{n, n}$. Cramer's adjugate formula expresses every entry of $A^{-1}$ as a rational function of the entries of $A$ with non-vanishing denominator $\det A$, establishing $C^\infty$ regularity and a closed-form differential.
-
+Identifying $\mathbb{R}^{n, n}$ with $\mathbb{R}^{n^2}$, the general linear group $\mathrm{GL}_n(\mathbb{R})$ of invertible $n$-by-$n$ matrices is the preimage of $\mathbb{R} \setminus \{0\}$ under the [[Chapter 3 - Determinants|continuous determinant]] polynomial, hence an open subset of $\mathbb{R}^{n, n}$. Cramer's adjugate formula expresses every entry of $A^{-1}$ as a rational function of the entries of $A$ with non-vanishing denominator $\det A$, establishing $C^\infty$ regularity and a closed-form differential: 
 $$
 \begin{align}
 & \textbf{Lemma: Smoothness of Matrix Inversion on the General Linear Group} \\[5mm]
@@ -533,8 +523,7 @@ $$
 $$
 (see [[Proof of Smoothness of Matrix Inversion on the General Linear Group]])
 
-Bootstrapping regularity from $C^1$ to $C^p$ via *Lemma: Smoothness of Matrix Inversion on the General Linear Group* and differentiating $F(x, f(x)) \equiv 0$ twice via the Chain Rule produces the exact second-order partial derivatives and bilinear Hessian-paired second differential of any implicit mapping.
-
+Bootstrapping regularity from $C^1$ to $C^p$ via Smoothness of Matrix Inversion on the General Linear Group and differentiating $F(x, f(x)) \equiv 0$ twice via the Chain Rule produces the exact second-order partial derivatives and bilinear Hessian-paired second differential of any implicit mapping: 
 $$
 \begin{align}
 & \textbf{Proposition: Higher-Order Smoothness and Second Derivative of Implicit Mappings} \\[5mm]
@@ -557,8 +546,7 @@ $$
 $$
 (see [[Proof of Higher-Order Smoothness and Second Derivative of Implicit Mappings]])
 
-In two dimensions ($m = n = 1$), the numerator $Q_F$ appearing in $f''(x)$ is symmetric under exchanging $x$ and $y$, enabling a coordinate-independent geometric characterization of inflection points and curvature along any regular implicit planar curve $F(x, y) = 0$, even at vertical tangents where $\partial_y F = 0$ yet $\partial_x F \neq 0$.
-
+In two dimensions ($m = n = 1$), the numerator $Q_F$ appearing in $f''(x)$ is symmetric under exchanging $x$ and $y$, enabling a coordinate-independent geometric characterization of inflection points and curvature along any regular implicit planar curve $F(x, y) = 0$, even at vertical tangents where $\partial_y F = 0$ yet $\partial_x F \neq 0$: 
 $$
 \begin{align}
 & \textbf{Proposition: Inflection Condition and Curvature of an Implicit Planar Curve} \\[5mm]
@@ -586,9 +574,9 @@ $$
 >G(\alpha_1, u, v) := \begin{pmatrix} u(1 + v^2) - \alpha_1 \\ v(11 + u^2) - 27 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}. \tag{30}
 >\end{gather}
 >$$
->1. Compute the $2$-by-$2$ steady-state Jacobi matrix $G_{(u, v)}(\alpha_1, u, v)$ and its determinant, apply *Theorem: The Implicit Function Theorem* at the regular state $(\alpha_{1,0}, u_0, v_0) = (\frac{97}{16}, 1, \frac{9}{4})$ to compute the exact sensitivity vector $\bigl(u'(\frac{97}{16}),\, v'(\frac{97}{16})\bigr)^{\mathrm{t}}$, and determine the fold-bifurcation point $(\alpha_{1,*}, u_*, v_*)$ having $u_* = 5$ where $\det G_{(u, v)} = 0$.
->2. Eliminate $v = \frac{27}{11 + u^2}$ to reduce step 30 to the scalar planar curve $F(\alpha_1, u) := u\bigl(1 + \frac{729}{(11 + u^2)^2}\bigr) - \alpha_1 = 0$ on $(0, \infty)^2$. Apply *Proposition: Higher-Order Smoothness and Second Derivative of Implicit Mappings* at $(\frac{97}{16}, 1)$ to verify $u'(\frac{97}{16})$ and compute $u''(\frac{97}{16})$.
->3. At the fold bifurcation $(\alpha_{1,*}, u_*)$, check that $\nabla F \neq (0, 0)$, use *Proposition: Inflection Condition and Curvature of an Implicit Planar Curve* to compute the exact geometric curvature $\kappa(\alpha_{1,*}, u_*)$, and confirm that the curve turns smoothly into a bistable fold ($\kappa \neq 0$) rather than an inflection point.
+>1. Compute the $2$-by-$2$ steady-state Jacobi matrix $G_{(u, v)}(\alpha_1, u, v)$ and its determinant, apply the Implicit Function Theorem at the regular state $(\alpha_{1,0}, u_0, v_0) = (\frac{97}{16}, 1, \frac{9}{4})$ to compute the exact sensitivity vector $\bigl(u'(\frac{97}{16}),\, v'(\frac{97}{16})\bigr)^{\mathrm{t}}$, and determine the fold-bifurcation point $(\alpha_{1,*}, u_*, v_*)$ having $u_* = 5$ where $\det G_{(u, v)} = 0$.
+>2. Eliminate $v = \frac{27}{11 + u^2}$ to reduce step 30 to the scalar planar curve $F(\alpha_1, u) := u\bigl(1 + \frac{729}{(11 + u^2)^2}\bigr) - \alpha_1 = 0$ on $(0, \infty)^2$. Apply Higher-Order Smoothness and Second Derivative of Implicit Mappings at $(\frac{97}{16}, 1)$ to verify $u'(\frac{97}{16})$ and compute $u''(\frac{97}{16})$.
+>3. At the fold bifurcation $(\alpha_{1,*}, u_*)$, check that $\nabla F \neq (0, 0)$, use Inflection Condition and Curvature of an Implicit Planar Curve to compute the exact geometric curvature $\kappa(\alpha_{1,*}, u_*)$, and confirm that the curve turns smoothly into a bistable fold ($\kappa \neq 0$) rather than an inflection point.
 >
 >**Solution:**
 >**Step 1: System Jacobian, Regular Sensitivity, and Fold Threshold:**
@@ -598,7 +586,7 @@ $$
 >G_{\alpha_1}(\alpha_1, u, v) = \begin{pmatrix} -1 \\ 0 \end{pmatrix}, \qquad G_{(u, v)}(\alpha_1, u, v) = \begin{pmatrix} 1 + v^2 & 2 u v \\ 2 u v & 11 + u^2 \end{pmatrix}, \qquad \det G_{(u, v)} = (1 + v^2)(11 + u^2) - 4 u^2 v^2. \tag{31}
 >\end{gather}
 >$$
->At $(\alpha_{1,0}, u_0, v_0) = (\frac{97}{16}, 1, \frac{9}{4})$, direct evaluation confirms $G(\frac{97}{16}, 1, \frac{9}{4}) = (1(1 + \frac{81}{16}) - \frac{97}{16},\; \frac{9}{4}(12) - 27) = (0, 0)$ and $\det G_{(u, v)}(\frac{97}{16}, 1, \frac{9}{4}) = \frac{97}{16}(12) - \frac{81}{4} = \frac{291 - 81}{4} = \frac{105}{2} \neq 0$. By *Theorem: The Implicit Function Theorem*, step 30 uniquely defines $(u(\alpha_1), v(\alpha_1)) \in C^\infty$ near $\alpha_{1,0} = \frac{97}{16}$ with derivative:
+>At $(\alpha_{1,0}, u_0, v_0) = (\frac{97}{16}, 1, \frac{9}{4})$, direct evaluation confirms $G(\frac{97}{16}, 1, \frac{9}{4}) = (1(1 + \frac{81}{16}) - \frac{97}{16},\; \frac{9}{4}(12) - 27) = (0, 0)$ and $\det G_{(u, v)}(\frac{97}{16}, 1, \frac{9}{4}) = \frac{97}{16}(12) - \frac{81}{4} = \frac{291 - 81}{4} = \frac{105}{2} \neq 0$. By the Implicit Function Theorem, step 30 uniquely defines $(u(\alpha_1), v(\alpha_1)) \in C^\infty$ near $\alpha_{1,0} = \frac{97}{16}$ with derivative:
 >$$
 >\begin{gather}
 >\begin{pmatrix} u'(\frac{97}{16}) \\[1mm] v'(\frac{97}{16}) \end{pmatrix} = -\bigl[G_{(u, v)}\bigr]^{-1} G_{\alpha_1} = -\frac{2}{105}\begin{pmatrix} 12 & -\frac{9}{2} \\[1mm] -\frac{9}{2} & \frac{97}{16} \end{pmatrix}\begin{pmatrix} -1 \\ 0 \end{pmatrix} = \begin{pmatrix} \frac{8}{35} \\[1mm] -\frac{3}{35} \end{pmatrix}. \tag{32}
@@ -619,7 +607,7 @@ $$
 >\partial_{uu} F(\alpha_1, u) = g''(u) = 729\frac{-6u(11 + u^2) - 6u(11 - 3u^2)}{(11 + u^2)^4} = \frac{8748\,u(u^2 - 11)}{(11 + u^2)^4}. \tag{34}
 >\end{gather}
 >$$
->At $(\frac{97}{16}, 1)$, step 34 gives $\partial_{uu} F = \frac{8748(1)(-10)}{12^4} = -\frac{87480}{20736} = -\frac{135}{32}$, while $\partial_{\alpha_1 \alpha_1} F = \partial_{\alpha_1 u} F = 0$. Applying *Proposition: Higher-Order Smoothness and Second Derivative of Implicit Mappings* (Part 3) produces:
+>At $(\frac{97}{16}, 1)$, step 34 gives $\partial_{uu} F = \frac{8748(1)(-10)}{12^4} = -\frac{87480}{20736} = -\frac{135}{32}$, while $\partial_{\alpha_1 \alpha_1} F = \partial_{\alpha_1 u} F = 0$. Applying Higher-Order Smoothness and Second Derivative of Implicit Mappings (Part 3) produces:
 >$$
 >\begin{gather}
 >u''\!\left(\frac{97}{16}\right) = -\frac{\partial_{uu} F\,(\partial_{\alpha_1} F)^2}{(\partial_u F)^3} = -\frac{\left(-\frac{135}{32}\right)(-1)^2}{\left(\frac{35}{8}\right)^3} = \frac{135}{32}\cdot\frac{512}{42875} = \frac{2160}{42875} = \frac{432}{8575} \approx 0.05038. \tag{35}
@@ -633,7 +621,7 @@ $$
 >\partial_{uu} F\!\left(\frac{125}{16}, 5\right) = g''(5) = \frac{8748(5)(25 - 11)}{36^4} = \frac{612360}{1679616} = \frac{35}{96} > 0. \tag{36}
 >\end{gather}
 >$$
->Applying *Proposition: Inflection Condition and Curvature of an Implicit Planar Curve* with $\partial_{\alpha_1} F = -1$, $\partial_u F = 0$, $\partial_{\alpha_1 \alpha_1} F = \partial_{\alpha_1 u} F = 0$, and step 36 yields the exact fold curvature:
+>Applying Inflection Condition and Curvature of an Implicit Planar Curve with $\partial_{\alpha_1} F = -1$, $\partial_u F = 0$, $\partial_{\alpha_1 \alpha_1} F = \partial_{\alpha_1 u} F = 0$, and step 36 yields the exact fold curvature:
 >$$
 >\begin{gather}
 >Q_F\!\left(\frac{125}{16}, 5\right) = \frac{35}{96}(-1)^2 = \frac{35}{96} \neq 0, \qquad \kappa\!\left(\frac{125}{16}, 5\right) = \frac{|35/96|}{\bigl((-1)^2 + 0^2\bigr)^{3/2}} = \frac{35}{96} > 0. \tag{37}
@@ -642,8 +630,7 @@ $$
 >Because $Q_F(\frac{125}{16}, 5) = \frac{35}{96} \neq 0$ in step 37, $(\frac{125}{16}, 5)$ is not an inflection point of the implicit curve; instead, $g'(5) = 0$ and $g''(5) = \frac{35}{96} > 0$ prove that $\alpha_1 = g(u)$ attains a strict local minimum at $u_* = 5$, creating two steady-state branches for $\alpha_1 > \frac{125}{16}$ and eliminating the upper bistable state below the fold threshold $\alpha_1 < \frac{125}{16}$.
 
 ### The Local Multivariate Legendre Transform
-A hypersurface $y = f(x)$ in $\mathbb{R}^{m+1}$ admits two dual descriptions: pointwise via its heights $f(x)$ over state coordinates $x \in \mathbb{R}^m$, or envelope-wise via the signed vertical intercepts of its supporting tangent hyperplanes ([[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]]). Passing from state coordinates $x$ to slope coordinates $\xi = \nabla f(x)$ ([[Chapter 3 - The Basic Laws of Differentiation]]) generalizes the one-dimensional Legendre–Fenchel duality of [[Chapter 4 - The Study of Functions Using Methods of Differential Calculus|Module 5, Chapter 4]] to $m$ variables whenever the gradient relation $\xi = \nabla f(x)$ can be resolved locally for $x = \psi(\xi)$.
-
+A hypersurface $y = f(x)$ in $\mathbb{R}^{m+1}$ admits two dual descriptions: pointwise via its heights $f(x)$ over state coordinates $x \in \mathbb{R}^m$, or envelope-wise via the signed vertical intercepts of its supporting tangent hyperplanes. Passing from state coordinates $x$ to [[Chapter 3 - The Basic Laws of Multivariate Differentiation|gradient]] slope coordinates $\xi = \nabla f(x)$ generalizes the [[Chapter 4 - The Basic Facts of Multivariate Differentiation|one-dimensional Legendre–Fenchel duality]] to $m$ variables whenever the gradient relation $\xi = \nabla f(x)$ can be resolved locally for $x = \psi(\xi)$: 
 $$
 \begin{align}
 & \textbf{Definition: Local Multivariate Legendre Transform} \\[5mm]
@@ -684,8 +671,7 @@ draw a point at (0.7, 0.766) with label $\xi_0 x - f(x) < f^*(\xi_0)$, in brown
 >[!danger]+ Intuition: Trading State Coordinates for Supporting Hyperplane Slopes
 >The tangent hyperplane to the graph $y = f(x)$ at $x_0 = \psi(\xi_0)$ has slope vector $\xi_0 = \nabla f(x_0)$ and passes through $(x_0, f(x_0))$, so its affine equation is $y = \langle \xi_0, x \rangle - \bigl(\langle \xi_0, x_0 \rangle - f(x_0)\bigr) = \langle \xi_0, x \rangle - f^*(\xi_0)$. Consequently, $-f^*(\xi_0)$ is the exact signed $y$-intercept at $x = 0$ of the tangent hyperplane having slope $\xi_0$, and $f^*(\xi_0)$ equals the signed vertical gap between the linear hyperplane $y = \langle \xi_0, x \rangle$ through the origin and the graph $y = f(x)$ at the tangency point $x_0$.
 
-Applying *Theorem: The Implicit Function Theorem* directly to the system $F(\xi, x) := \nabla f(x) - \xi = 0$ shows that the partial Jacobi matrix with respect to $x$ is precisely the [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables|Hessian matrix]] $H_f(x_0)$. Whenever $\det H_f(x_0) \neq 0$, the local Legendre transform exists, retains full $C^p$ smoothness, restores $f$ upon a second application (involutivity), intertwines Hessians by matrix inversion, and preserves local strict convexity via [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables|Sylvester's Criterion]].
-
+Applying the Implicit Function Theorem directly to the system $F(\xi, x) := \nabla f(x) - \xi = 0$ shows that the partial Jacobi matrix with respect to $x$ is precisely the [[Chapter 4 - The Basic Facts of Multivariate Differentiation|Hessian matrix]] $H_f(x_0)$. Whenever $\det H_f(x_0) \neq 0$, the local Legendre transform exists, retains full $C^p$ smoothness, restores $f$ upon a second application (involutivity), intertwines Hessians by matrix inversion, and preserves local strict convexity via [[Chapter 4 - The Basic Facts of Multivariate Differentiation|Sylvester's Criterion]]: 
 $$
 \begin{align}
 & \textbf{Theorem: Local Existence, Involutivity, Convexity, and Hessian Duality of the Multivariate Legendre Transform} \\[5mm]
@@ -720,7 +706,7 @@ $$
 >\bigl(1 + (\partial_2 f)^2\bigr)\partial_{11} f - 2(\partial_1 f)(\partial_2 f)\,\partial_{12} f + \bigl(1 + (\partial_1 f)^2\bigr)\partial_{22} f = 0. \tag{38}
 >\end{gather}
 >$$
->At any point $x_0 \in U$ where the Gaussian curvature does not vanish—equivalently, where $\det H_f(x_0) \neq 0$—passing to the slope coordinates $\xi_1 = \partial_1 f(x)$ and $\xi_2 = \partial_2 f(x)$ via *Theorem: Local Existence, Involutivity, Convexity, and Hessian Duality of the Multivariate Legendre Transform* yields the $2$-by-$2$ cofactor duality relations $\partial_{11} f = \frac{d^*_{11}}{d^*} = \frac{\partial_{\xi_2 \xi_2} f^*}{d^*}$, $\partial_{12} f = \frac{d^*_{12}}{d^*} = -\frac{\partial_{\xi_1 \xi_2} f^*}{d^*}$, and $\partial_{22} f = \frac{d^*_{22}}{d^*} = \frac{\partial_{\xi_1 \xi_1} f^*}{d^*}$. Substituting these identities into step 38 and multiplying through by $d^*(\xi) \neq 0$ reverses the sign of the mixed term (from the $(1, 2)$-cofactor sign $(-1)^{1+2} = -1$) and converts the quasilinear equation in step 38 into a **linear** partial differential equation for the Legendre transform $f^*(\xi_1, \xi_2)$:
+>At any point $x_0 \in U$ where the Gaussian curvature does not vanish—equivalently, where $\det H_f(x_0) \neq 0$—passing to the slope coordinates $\xi_1 = \partial_1 f(x)$ and $\xi_2 = \partial_2 f(x)$ via Local Existence, Involutivity, Convexity, and Hessian Duality of the Multivariate Legendre Transform yields the $2$-by-$2$ cofactor duality relations $\partial_{11} f = \frac{d^*_{11}}{d^*} = \frac{\partial_{\xi_2 \xi_2} f^*}{d^*}$, $\partial_{12} f = \frac{d^*_{12}}{d^*} = -\frac{\partial_{\xi_1 \xi_2} f^*}{d^*}$, and $\partial_{22} f = \frac{d^*_{22}}{d^*} = \frac{\partial_{\xi_1 \xi_1} f^*}{d^*}$. Substituting these identities into step 38 and multiplying through by $d^*(\xi) \neq 0$ reverses the sign of the mixed term (from the $(1, 2)$-cofactor sign $(-1)^{1+2} = -1$) and converts the quasilinear equation in step 38 into a **linear** partial differential equation for the Legendre transform $f^*(\xi_1, \xi_2)$:
 >$$
 >\begin{gather}
 >(1 + \xi_2^2)\frac{\partial^2 f^*}{\partial \xi_2^2} + 2\xi_1 \xi_2\frac{\partial^2 f^*}{\partial \xi_1 \partial \xi_2} + (1 + \xi_1^2)\frac{\partial^2 f^*}{\partial \xi_1^2} = 0. \tag{39}
@@ -729,11 +715,10 @@ $$
 >Because every coefficient in step 39 is a quadratic polynomial in $(\xi_1, \xi_2)$ independent of $f^*$ and its derivatives, Legendre duality linearizes the minimal surface equation locally.
 
 >[!info]+ Remark: Relation to the Global Convex Legendre–Fenchel Transform
->In [[Chapter 4 - The Study of Functions Using Methods of Differential Calculus|Module 5, Chapter 4]], *Theorem: The Legendre-Fenchel Duality and Conjugate Convexity* ([[Proof of the Legendre-Fenchel Duality and Conjugate Convexity]]) defines the global conjugate $f^*(\xi) := \sup_x(\langle \xi, x \rangle - f(x))$ globally for arbitrary (possibly non-smooth) convex functions. By contrast, *Theorem: Local Existence, Involutivity, Convexity, and Hessian Duality of the Multivariate Legendre Transform* requires $C^2$ regularity and $\det H_f(x_0) \neq 0$, yet operates locally even when $H_f(x_0)$ is indefinite—precisely the regime of hyperbolic or saddle-shaped minimal surfaces in step 38, where the minimal surface condition forces $\partial_{11} f$ and $\partial_{22} f$ to oppose in sign and yields $\det H_f < 0$.
+> [[Proof of the Legendre-Fenchel Duality and Conjugate Convexity|The Legendre-Fenchel Duality and Conjugate Convexity]] defines the global conjugate $f^*(\xi) := \sup_x(\langle \xi, x \rangle - f(x))$ globally for arbitrary (possibly non-smooth) convex functions. By contrast, Local Existence, Involutivity, Convexity, and Hessian Duality of the Multivariate Legendre Transform requires $C^2$ regularity and $\det H_f(x_0) \neq 0$, yet operates locally even when $H_f(x_0)$ is indefinite—precisely the regime of hyperbolic or saddle-shaped minimal surfaces in step 38, where the minimal surface condition forces $\partial_{11} f$ and $\partial_{22} f$ to oppose in sign and yields $\det H_f < 0$.
 
 ### Canonical Variables and the Euler–Lagrange to Hamilton Equivalence
-In analytical mechanics and the calculus of variations, a physical system with $m$ configuration coordinates $x = (x^1, \dots, x^m)$ and velocities $v = (v^1, \dots, v^m)$ is governed by a Lagrangian $L(t, x, v)$ through the second-order Euler–Lagrange differential equations. Performing a parametric Legendre transform solely with respect to the velocity variable $v$ (treating $(t, x)$ as passive parameters) converts the second-order Euler–Lagrange system into a symmetric first-order system—Hamilton's canonical equations—whenever the velocity Hessian matrix $\bigl(\frac{\partial^2 L}{\partial v^i \partial v^j}\bigr)$ is invertible.
-
+In analytical mechanics and the calculus of variations, a physical system with $m$ configuration coordinates $x = (x^1, \dots, x^m)$ and velocities $v = (v^1, \dots, v^m)$ is governed by a Lagrangian $L(t, x, v)$ through the second-order Euler–Lagrange differential equations. Performing a parametric Legendre transform solely with respect to the velocity variable $v$ (treating $(t, x)$ as passive parameters) converts the second-order Euler–Lagrange system into a symmetric first-order system—Hamilton's canonical equations—whenever the velocity Hessian matrix $\bigl(\frac{\partial^2 L}{\partial v^i \partial v^j}\bigr)$ is invertible: 
 $$
 \begin{align}
 & \textbf{Proposition: Canonical Equivalence of the Euler–Lagrange and Hamilton Equations} \\[5mm]
@@ -761,79 +746,3 @@ $$
 $$
 (see [[Proof of Canonical Equivalence of the Euler-Lagrange and Hamilton Equations]])
 
->[!example]- Example: Charged-Particle Lagrangian-to-Hamiltonian Legendre Transform (Relativistic Electrodynamics)
->**Premise:** In special-relativistic electrodynamics, a particle of rest mass $m_0 > 0$ and electric charge $q \in \mathbb{R}$ moving with position $x = (x^1, x^2, x^3) \in \mathbb{R}^3$ and subluminal velocity $v = (v^1, v^2, v^3) \in B(0; c) \subset \mathbb{R}^3$ ($c > 0$) through electromagnetic potentials $\phi \in C^2(\mathbb{R} \times \mathbb{R}^3, \mathbb{R})$ and $A = (A_1, A_2, A_3) \in C^2(\mathbb{R} \times \mathbb{R}^3, \mathbb{R}^3)$ is governed on $\Omega := \mathbb{R} \times \mathbb{R}^3 \times B(0; c) \subset \mathbb{R}^7$ by the relativistic minimal-coupling Lagrangian:
->$$
->\begin{gather}
->L(t, x, v) := -m_0 c^2 \sqrt{1 - \frac{\|v\|_2^2}{c^2}} + q \sum_{i=1}^3 A_i(t, x)\,v^i - q \phi(t, x). \tag{40}
->\end{gather}
->$$
->Define the Lorentz factor $\gamma(v) := \bigl(1 - \|v\|_2^2 / c^2\bigr)^{-1/2} \ge 1$.
->1. Compute the canonical momentum $p_i := \frac{\partial L}{\partial v^i}(t, x, v)$ and the velocity Hessian matrix $H_v L(t, x, v) := \bigl(\frac{\partial^2 L}{\partial v^i \partial v^j}(t, x, v)\bigr)_{i,j=1}^3$. Prove that $H_v L(t, x, v)$ is positive definite on all of $\Omega$ with determinant $\det H_v L(t, x, v) = m_0^3 \gamma(v)^5 > 0$, certifying local Legendre nondegeneracy everywhere on $\Omega$.
->2. Invert $p = \nabla_v L(t, x, v)$ explicitly to obtain $v = \psi(t, x, p)$ on $\mathbb{R} \times \mathbb{R}^3 \times \mathbb{R}^3$, construct the relativistic Hamiltonian $H(t, x, p)$, verify the Hessian duality $H_p H(t, x, p) = [H_v L(t, x, \psi(t, x, p))]^{-1}$ and determinant identity $d \cdot d^* = 1$ of *Theorem: Local Existence, Involutivity, Convexity, and Hessian Duality of the Multivariate Legendre Transform*, and evaluate both Hessians numerically for $m_0 = 1$, $c = 1$, $v_0 = (0.6, 0, 0)$.
->3. Apply *Proposition: Canonical Equivalence of the Euler–Lagrange and Hamilton Equations* to derive Hamilton's canonical equations and prove that $\dot{p}_i = -\frac{\partial H}{\partial x^i}$ recovers the three-dimensional relativistic Lorentz force law $\frac{d}{dt}\bigl(m_0 \gamma(v) v\bigr) = q(E + v \times B)$, where $E := -\nabla_x \phi - \partial_t A$ and $B := \nabla_x \times A$.
->
->**Solution:**
->**Step 1: Canonical Momentum, Velocity Hessian, and Hyperregularity:**
->On $\Omega = \mathbb{R} \times \mathbb{R}^3 \times B(0; c)$, $\|v\|_2 < c$ ensures $1 - \|v\|_2^2 / c^2 > 0$, so $L \in C^2(\Omega, \mathbb{R})$. Differentiating step 40 partially with respect to $v^i$ and $v^j$ yields:
->$$
->\begin{gather}
->p_i = \frac{\partial L}{\partial v^i}(t, x, v) = m_0 \gamma(v)\,v^i + q A_i(t, x), \qquad \frac{\partial^2 L}{\partial v^i \partial v^j}(t, x, v) = m_0 \gamma(v)\left(\delta_{ij} + \frac{\gamma(v)^2}{c^2}\,v^i v^j\right). \tag{41}
->\end{gather}
->$$
->In matrix form, $H_v L(t, x, v) = m_0 \gamma(v)\bigl(I_3 + \frac{\gamma(v)^2}{c^2} v v^{\mathrm{t}}\bigr)$. For every non-zero vector $w \in \mathbb{R}^3 \setminus \{0\}$,
->$$
->\begin{gather}
->w^{\mathrm{t}} H_v L(t, x, v)\,w = m_0 \gamma(v)\left(\|w\|_2^2 + \frac{\gamma(v)^2}{c^2}\langle v, w \rangle^2\right) \ge m_0 \gamma(v)\,\|w\|_2^2 > 0, \tag{42}
->\end{gather}
->$$
->proving $H_v L(t, x, v) \succ 0$ (positive definite) everywhere on $\Omega$ ([[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]]). When $v = 0$, $H_v L = m_0 I_3$ has $\det H_v L = m_0^3 = m_0^3 \gamma(0)^5$. When $v \neq 0$, extending $e_1' := v / \|v\|_2$ to an orthonormal basis $\{e_1', e_2', e_3'\}$ of $\mathbb{R}^3$ diagonalizes $H_v L$: $H_v L\,e_1' = m_0\gamma\bigl(1 + \frac{\gamma^2\|v\|_2^2}{c^2}\bigr)e_1' = m_0 \gamma^3 e_1'$ (since $1 + \frac{\|v\|_2^2/c^2}{1 - \|v\|_2^2/c^2} = \gamma^2$) and $H_v L\,e_k' = m_0 \gamma e_k'$ for $k \in \{2, 3\}$. Thus:
->$$
->\begin{gather}
->\det H_v L(t, x, v) = (m_0 \gamma^3)(m_0 \gamma)(m_0 \gamma) = m_0^3 \gamma(v)^5 > 0 \qquad \text{for all } (t, x, v) \in \Omega. \tag{43}
->\end{gather}
->$$
->
->**Step 2: Explicit Legendre Transform, Hamiltonian, and Hessian Duality:**
->Set the kinetic momentum $\pi(t, x, p) := p - q A(t, x) \in \mathbb{R}^3$. From step 41, $\pi = m_0 \gamma(v) v$, so $\|\pi\|_2^2 = m_0^2 \gamma(v)^2 \|v\|_2^2 = m_0^2 c^2(\gamma(v)^2 - 1)$. Solving for $\gamma$ and $v$ on all of $\mathbb{R} \times \mathbb{R}^3 \times \mathbb{R}^3$ yields:
->$$
->\begin{gather}
->\gamma = \frac{\sqrt{m_0^2 c^2 + \|\pi\|_2^2}}{m_0 c}, \qquad v = \psi(t, x, p) = \frac{c\,\bigl(p - q A(t, x)\bigr)}{\sqrt{m_0^2 c^2 + \|p - q A(t, x)\|_2^2}} \in B(0; c). \tag{44}
->\end{gather}
->$$
->Substituting step 40 and step 44 into $H(t, x, p) = \langle p, v \rangle - L(t, x, v)$ cancels $q\langle A, v \rangle$ identically:
->$$
->\begin{align}
->H(t, x, p) &= \langle \pi + q A, v \rangle + m_0 c^2 \gamma^{-1} - q\langle A, v \rangle + q\phi(t, x) \nonumber \\[2mm]
->&= m_0 \gamma \|v\|_2^2 + m_0 c^2 \gamma^{-1} + q\phi(t, x) = m_0 \gamma c^2 + q\phi(t, x) = c\sqrt{m_0^2 c^2 + \|p - q A(t, x)\|_2^2} + q\phi(t, x). \tag{45}
->\end{align}
->$$
->Differentiating step 45 with respect to $p_i$ confirms $\frac{\partial H}{\partial p_i} = \psi^i(t, x, p)$ (step 44), and differentiating a second time gives the momentum Hessian matrix:
->$$
->\begin{gather}
->H_p H(t, x, p) = \frac{c}{\sqrt{m_0^2 c^2 + \|\pi\|_2^2}}\left(I_3 - \frac{\pi \pi^{\mathrm{t}}}{m_0^2 c^2 + \|\pi\|_2^2}\right) = \frac{1}{m_0 \gamma}\left(I_3 - \frac{v v^{\mathrm{t}}}{c^2}\right) \succ 0. \tag{46}
->\end{gather}
->$$
->Multiplying step 41 and step 46 confirms $H_v L \cdot H_p H = \bigl(I_3 + \frac{\gamma^2}{c^2} v v^{\mathrm{t}}\bigr)\bigl(I_3 - \frac{1}{c^2} v v^{\mathrm{t}}\bigr) = I_3 + \bigl(\frac{\gamma^2 - 1}{c^2} - \frac{\gamma^2 \|v\|_2^2}{c^4}\bigr)v v^{\mathrm{t}} = I_3$ (because $\gamma^2 - 1 = \gamma^2 \|v\|_2^2 / c^2$), whence $\det H_p H = m_0^{-3} \gamma^{-5}$ and $d \cdot d^* = (m_0^3 \gamma^5)(m_0^{-3} \gamma^{-5}) = 1$ in full agreement with *Theorem: Local Existence, Involutivity, Convexity, and Hessian Duality of the Multivariate Legendre Transform*. At $m_0 = 1$, $c = 1$, and $v_0 = (0.6, 0, 0)$, one obtains $\gamma_0 = (1 - 0.36)^{-1/2} = \frac{5}{4}$, $H_v L = \operatorname{diag}\bigl(\frac{125}{64},\, \frac{5}{4},\, \frac{5}{4}\bigr)$ ($\det = \frac{3125}{1024}$), and $H_p H = \operatorname{diag}\bigl(\frac{64}{125},\, \frac{4}{5},\, \frac{4}{5}\bigr)$ ($\det = \frac{1024}{3125}$).
->
->**Step 3: Hamilton's Equations and the Relativistic Lorentz Force Law:**
->Because step 43 holds everywhere on $\Omega$, *Proposition: Canonical Equivalence of the Euler–Lagrange and Hamilton Equations* equates the Euler–Lagrange dynamics of step 40 to Hamilton's equations for step 45:
->$$
->\begin{gather}
->\dot{x}^i = \frac{\partial H}{\partial p_i} = \psi^i(t, x, p), \qquad \dot{p}_i = -\frac{\partial H}{\partial x^i} = q\sum_{j=1}^3 v^j \frac{\partial A_j}{\partial x^i}(t, x) - q\frac{\partial \phi}{\partial x^i}(t, x) \qquad (i \in \{1, 2, 3\}). \tag{47}
->\end{gather}
->$$
->Substituting $p_i(t) = m_0 \gamma(v(t))\,v^i(t) + q A_i(t, x(t))$ from step 41 into step 47 and expanding $\frac{d}{dt}A_i(t, x(t)) = \partial_t A_i + \sum_{j=1}^3 v^j \partial_{x^j} A_i$ via the Chain Rule gives:
->$$
->\begin{gather}
->\frac{d}{dt}\bigl(m_0 \gamma(v)\,v^i\bigr) = q\left(-\frac{\partial \phi}{\partial x^i} - \frac{\partial A_i}{\partial t}\right) + q\sum_{j=1}^3 v^j\left(\frac{\partial A_j}{\partial x^i} - \frac{\partial A_i}{\partial x^j}\right) = q\bigl(E_i + (v \times B)_i\bigr), \tag{48}
->\end{gather}
->$$
->recovering the exact relativistic Lorentz force law of step 48 (and matching $\frac{dH}{dt} = \partial_t H = q(\partial_t\phi - \langle v, \partial_t A \rangle) = -\partial_t L$).
-
----
-# References and Further Reading
-##### [[Chapter 5 - The Implicit Function Theorem|Chapter 5: The Implicit Function Theorem]]
-- **Implicit Function Theorem & Contraction Alternative** · [Implicit Function Theorem](https://en.wikipedia.org/wiki/Implicit_function_theorem) (*Wikipedia*) — `[Alternative Proof]` Contrasts elementary inductive proofs with the Banach fixed-point proof in Banach spaces (paralleling Zorich Appendix F).
-- **Implicit Relation Solvability** · [Implicit Function Theorem](https://mathworld.wolfram.com/ImplicitFunctionTheorem.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Summarizes Jacobian non-singularity conditions and implicit differentiation formulas.
-- **Implicit Function Theorem & Morse Theory Interface** · [A Comment on the Combination of the Implicit Function Theorem and the Morse Lemma](https://arxiv.org/abs/2212.01250) (*arXiv*) — `[Further Reading]` Examines structural interactions between local implicit solvability and nondegenerate Hessian reductions.

@@ -7,10 +7,10 @@ $$
 f\bigl(\alpha_1 x^1, \dots, \alpha_k x^k,\; \phi_1(\alpha)x^{k+1}, \dots, \phi_{n-k}(\alpha)x^n\bigr) = \phi_0(\alpha_1, \dots, \alpha_k)\,f(x^1, \dots, x^n) \tag{1}
 \end{gather}
 $$
-for all $x = (x^1, \dots, x^n) \in \mathbb{R}_+^n$ and $\alpha = (\alpha_1, \dots, \alpha_k) \in \mathbb{R}_+^k$ (when $n = k$, the secondary arguments $x^{k+1}, \dots, x^n$ are absent, so step 1 reads $f(\alpha_1 x^1, \dots, \alpha_k x^k) = \phi_0(\alpha_1, \dots, \alpha_k)\,f(x^1, \dots, x^k)$). As shown in [[Proof of Power-Law Characterization of Differentiable Scaling-Covariant Functions]], both $\mathbb{R}_+^k \subset \mathbb{R}^k$ and $\mathbb{R}_+^n \subset \mathbb{R}^n$ are open sets, so every point of $\mathbb{R}_+^k$ and $\mathbb{R}_+^n$ is an interior point ([[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets]]).
+for all $x = (x^1, \dots, x^n) \in \mathbb{R}_+^n$ and $\alpha = (\alpha_1, \dots, \alpha_k) \in \mathbb{R}_+^k$ (when $n = k$, the secondary arguments $x^{k+1}, \dots, x^n$ are absent, so step 1 reads $f(\alpha_1 x^1, \dots, \alpha_k x^k) = \phi_0(\alpha_1, \dots, \alpha_k)\,f(x^1, \dots, x^k)$). As shown in [[Proof of Power-Law Characterization of Differentiable Scaling-Covariant Functions|the power-law characterization of differentiable scaling-covariant functions]], both $\mathbb{R}_+^k \subset \mathbb{R}^k$ and $\mathbb{R}_+^n \subset \mathbb{R}^n$ are open sets, so every point of $\mathbb{R}_+^k$ and $\mathbb{R}_+^n$ is an [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|interior point]].
 
 ---
-# Part 1: Power-Law Output Dimension
+# Part 1
 Because $f \not\equiv 0$ on $\mathbb{R}_+^n$, choose a witness point $x_* = (x_*^1, \dots, x_*^n) \in \mathbb{R}_+^n$ such that $f(x_*) \neq 0$. Setting $\alpha = (1, \dots, 1) \in \mathbb{R}_+^k$ in step 1 at $x = x_*$ and noting $\phi_i(1, \dots, 1) = \prod_{r=1}^k 1^{p_{i, r}} = 1$ gives $f(x_*) = \phi_0(1, \dots, 1)\,f(x_*)$, and dividing by $f(x_*) \neq 0$ yields $\phi_0(1, \dots, 1) = 1$. In particular, $\phi_0 \not\equiv 0$ on $\mathbb{R}_+^k$.
 
 Define the scaling trajectory mapping $\Gamma_{x_*} : \mathbb{R}_+^k \to \mathbb{R}_+^n$ by:
@@ -20,18 +20,18 @@ $$
 \end{gather}
 $$
 Verify that $\Gamma_{x_*}$ is differentiable on $\mathbb{R}_+^k$:
-- Each primary coordinate $\alpha \mapsto \alpha_r x_*^r$ ($r \in \{1, \dots, k\}$) is a scalar multiple of the $r$-th coordinate projection $\pi^r$, hence differentiable everywhere on $\mathbb{R}_+^k$ ([[Proof of Coordinate Projection Differentials and 1-Form Expansion]], [[Proof of Linearity of Differentiation for Multivariate Mappings]]).
-- For each secondary coordinate $\alpha \mapsto \phi_i(\alpha)x_*^{k+i} = x_*^{k+i} \prod_{r=1}^k \alpha_r^{p_{i, r}}$ ($i \in \{1, \dots, n - k\}$), each factor $\alpha \mapsto \alpha_r^{p_{i, r}}$ is the composition of $\pi^r : \mathbb{R}_+^k \to \mathbb{R}_+$ with the real power map $t \mapsto t^{p_{i, r}}$ on $\mathbb{R}_+$ (differentiable by Theorem 2 of [[Proof of the Master Catalog of Elementary Derivatives]]), hence differentiable on $\mathbb{R}_+^k$ by [[Proof of the Chain Rule for Mappings Between Euclidean Spaces]]. Applying [[Proof of Finite-Product Differential Rule for Multivariate Scalar Functions]] and [[Proof of Linearity of Differentiation for Multivariate Mappings]] confirms that every secondary coordinate is differentiable on $\mathbb{R}_+^k$.
+- Each primary coordinate $\alpha \mapsto \alpha_r x_*^r$ ($r \in \{1, \dots, k\}$) is a scalar multiple of the $r$-th [[Proof of Coordinate Projection Differentials and 1-Form Expansion|coordinate projection]] $\pi^r$, hence differentiable everywhere on $\mathbb{R}_+^k$ by [[Proof of Linearity of Differentiation for Multivariate Mappings|linearity of differentiation]].
+- For each secondary coordinate $\alpha \mapsto \phi_i(\alpha)x_*^{k+i} = x_*^{k+i} \prod_{r=1}^k \alpha_r^{p_{i, r}}$ ($i \in \{1, \dots, n - k\}$), each factor $\alpha \mapsto \alpha_r^{p_{i, r}}$ is the composition of $\pi^r : \mathbb{R}_+^k \to \mathbb{R}_+$ with the real power map $t \mapsto t^{p_{i, r}}$ on $\mathbb{R}_+$ (differentiable by [[Proof of the Master Catalog of Elementary Derivatives|the elementary derivative of power functions]]), hence differentiable on $\mathbb{R}_+^k$ by [[Proof of the Chain Rule for Mappings Between Euclidean Spaces|the chain rule]]. Applying [[Proof of Finite-Product Differential Rule for Multivariate Scalar Functions|the finite-product differential rule]] and [[Proof of Linearity of Differentiation for Multivariate Mappings|linearity of differentiation]] confirms that every secondary coordinate is differentiable on $\mathbb{R}_+^k$.
 
-By [[Proof of the Coordinatewise Characterization of Differentiability in R^n]], $\Gamma_{x_*}$ is differentiable everywhere on $\mathbb{R}_+^k$. Solving step 1 at $x = x_*$ for $\phi_0$ gives:
+By [[Proof of the Coordinatewise Characterization of Differentiability in R^n|the coordinatewise characterization of differentiability]], $\Gamma_{x_*}$ is differentiable everywhere on $\mathbb{R}_+^k$. Solving step 1 at $x = x_*$ for $\phi_0$ gives:
 $$
 \begin{gather}
 \phi_0(\alpha) = \frac{1}{f(x_*)}(f \circ \Gamma_{x_*})(\alpha) \qquad \text{for all } \alpha \in \mathbb{R}_+^k. \tag{3}
 \end{gather}
 $$
-Because every $\alpha \in \operatorname{int}(\mathbb{R}_+^k)$ maps to $\Gamma_{x_*}(\alpha) \in \operatorname{int}(\mathbb{R}_+^n)$ and $f$ is differentiable on $\mathbb{R}_+^n$, [[Proof of the Chain Rule for Mappings Between Euclidean Spaces]] and [[Proof of Linearity of Differentiation for Multivariate Mappings]] applied to step 3 show that $\phi_0 : \mathbb{R}_+^k \to \mathbb{R}$ is differentiable everywhere on $\mathbb{R}_+^k$.
+Because every $\alpha \in \operatorname{int}(\mathbb{R}_+^k)$ maps to $\Gamma_{x_*}(\alpha) \in \operatorname{int}(\mathbb{R}_+^n)$ and $f$ is differentiable on $\mathbb{R}_+^n$, [[Proof of the Chain Rule for Mappings Between Euclidean Spaces|the chain rule]] and [[Proof of Linearity of Differentiation for Multivariate Mappings|linearity of differentiation]] applied to step 3 show that $\phi_0 : \mathbb{R}_+^k \to \mathbb{R}$ is differentiable everywhere on $\mathbb{R}_+^k$.
 
-Next, for any $\alpha = (\alpha_1, \dots, \alpha_k) \in \mathbb{R}_+^k$ and $\beta = (\beta_1, \dots, \beta_k) \in \mathbb{R}_+^k$, the exponential–logarithmic definition $t^p = \exp(p \ln t)$ and Theorem 2 of [[Proof of the Structural and Analytic Properties of the Natural Logarithm]] ($\ln(\alpha_r\beta_r) = \ln\alpha_r + \ln\beta_r$) give $(\alpha_r\beta_r)^{p_{i, r}} = \alpha_r^{p_{i, r}}\beta_r^{p_{i, r}}$, whence for every $i \in \{1, \dots, n - k\}$:
+Next, for any $\alpha = (\alpha_1, \dots, \alpha_k) \in \mathbb{R}_+^k$ and $\beta = (\beta_1, \dots, \beta_k) \in \mathbb{R}_+^k$, the exponential–logarithmic definition $t^p = \exp(p \ln t)$ and [[Proof of the Structural and Analytic Properties of the Natural Logarithm|the logarithmic product rule]] ($\ln(\alpha_r\beta_r) = \ln\alpha_r + \ln\beta_r$) give $(\alpha_r\beta_r)^{p_{i, r}} = \alpha_r^{p_{i, r}}\beta_r^{p_{i, r}}$, whence for every $i \in \{1, \dots, n - k\}$:
 $$
 \begin{gather}
 \phi_i(\alpha_1\beta_1, \dots, \alpha_k\beta_k) = \prod_{r=1}^k (\alpha_r\beta_r)^{p_{i, r}} = \left(\prod_{r=1}^k \alpha_r^{p_{i, r}}\right)\left(\prod_{r=1}^k \beta_r^{p_{i, r}}\right) = \phi_i(\alpha)\,\phi_i(\beta). \tag{4}
@@ -64,7 +64,7 @@ $$
 $$
 
 ---
-# Part 2: Dimensionless $\Pi$-Reduction and Scaling Invariance
+# Part 2
 Let $x = (x^1, \dots, x^n) \in \mathbb{R}_+^n$ be arbitrary. Because $x^1, \dots, x^k > 0$, their multiplicative inverses $\alpha_r := (x^r)^{-1} \in \mathbb{R}_+$ ($r \in \{1, \dots, k\}$) define a valid positive scaling vector $\alpha := \bigl((x^1)^{-1}, \dots, (x^k)^{-1}\bigr) \in \mathbb{R}_+^k$. For this choice of $\alpha$:
 1. Every primary coordinate reduces to $\alpha_r x^r = (x^r)^{-1} x^r = 1$ ($r \in \{1, \dots, k\}$).
 2. Every secondary coordinate ($i \in \{1, \dots, n - k\}$) reduces to:
@@ -88,7 +88,7 @@ $$
 $$
 In particular, when $n = k$, no $\Pi_i$ variables appear, so step 11 simplifies to $\Pi = f(1, \dots, 1)$, and multiplying by $\prod_{r=1}^k (x^r)^{p_{0, r}}$ yields the explicit monomial power law $f(x^1, \dots, x^k) = f(1, \dots, 1)\prod_{r=1}^k (x^r)^{p_{0, r}}$.
 
-Finally, to verify scaling invariance of $\Pi$ and each $\Pi_i$, let $x \in \mathbb{R}_+^n$ and $\alpha = (\alpha_1, \dots, \alpha_k) \in \mathbb{R}_+^k$ be arbitrary, and denote the rescaled state by $\tilde{x} := \bigl(\alpha_1 x^1, \dots, \alpha_k x^k, \phi_1(\alpha)x^{k+1}, \dots, \phi_{n-k}(\alpha)x^n\bigr) \in \mathbb{R}_+^n$. Using $(\alpha_r x^r)^p = \alpha_r^p (x^r)^p$ for all $p \in \mathbb{R}$ (verified from $\ln(\alpha_r x^r) = \ln\alpha_r + \ln x^r$ in [[Proof of the Structural and Analytic Properties of the Natural Logarithm]]) together with step 8 yields:
+Finally, to verify scaling invariance of $\Pi$ and each $\Pi_i$, let $x \in \mathbb{R}_+^n$ and $\alpha = (\alpha_1, \dots, \alpha_k) \in \mathbb{R}_+^k$ be arbitrary, and denote the rescaled state by $\tilde{x} := \bigl(\alpha_1 x^1, \dots, \alpha_k x^k, \phi_1(\alpha)x^{k+1}, \dots, \phi_{n-k}(\alpha)x^n\bigr) \in \mathbb{R}_+^n$. Using $(\alpha_r x^r)^p = \alpha_r^p (x^r)^p$ for all $p \in \mathbb{R}$ (verified from $\ln(\alpha_r x^r) = \ln\alpha_r + \ln x^r$ via [[Proof of the Structural and Analytic Properties of the Natural Logarithm|the properties of the natural logarithm]]) together with step 8 yields:
 $$
 \begin{gather}
 \Pi(\tilde{x}) = \frac{f(\tilde{x})}{\prod_{r=1}^k (\alpha_r x^r)^{p_{0, r}}} = \frac{\left(\prod_{r=1}^k \alpha_r^{p_{0, r}}\right) f(x)}{\left(\prod_{r=1}^k \alpha_r^{p_{0, r}}\right)\prod_{r=1}^k (x^r)^{p_{0, r}}} = \Pi(x), \tag{12}
@@ -101,5 +101,4 @@ $$
 \end{gather}
 $$
 Steps 12 and 13 confirm that $\Pi$ and every $\Pi_i$ ($i \in \{1, \dots, n - k\}$) are strictly scaling-invariant (dimensionless of degree $0$ under every scaling $\alpha \in \mathbb{R}_+^k$).
-
 $$\textbf{Q.E.D.}$$

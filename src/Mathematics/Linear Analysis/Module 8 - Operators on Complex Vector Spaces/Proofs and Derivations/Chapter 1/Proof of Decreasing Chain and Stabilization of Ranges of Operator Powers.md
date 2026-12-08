@@ -4,7 +4,7 @@ dg-publish: true
 Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$ ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a vector space over $\mathbb{F}$ with unique additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), and let $T \in \mathcal{L}(V)$ be a linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]). For Part 3, assume in addition that $V$ is finite-dimensional with $n := \dim V \ge 0$ ([[Chapter 3 - Dimension]]). Taking $V = \mathbb{F}^3$ ($n = 3$) over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2, x_3) := (x_2, 0_{\mathbb{F}}, x_3)$—where $\operatorname{range} T^0 = \mathbb{F}^3 \supsetneq \operatorname{range} T^1 = \operatorname{span}((1_{\mathbb{F}}, 0_{\mathbb{F}}, 0_{\mathbb{F}}), (0_{\mathbb{F}}, 0_{\mathbb{F}}, 1_{\mathbb{F}})) \supsetneq \operatorname{range} T^2 = \operatorname{span}((0_{\mathbb{F}}, 0_{\mathbb{F}}, 1_{\mathbb{F}})) = \operatorname{range} T^k$ for all $k \ge 2$—supplies an explicit non-degenerate witness satisfying the hypotheses of all three parts simultaneously.
 
 ---
-### Part 1 (Decreasing Chain of Ranges)
+# Proposition 1
 By definition of operator powers ([[Proof of Exponent Laws for Linear Operators]]), $T^0 = I_V$. Because $I_V v = v$ for every $v \in V$, it follows that $\operatorname{range} T^0 = \operatorname{range} I_V = V$ ([[Chapter 2 - Null Spaces and Ranges]]).
 
 Now let $k \ge 0$ be an arbitrary nonnegative integer, and let $w \in \operatorname{range} T^{k+1}$ be arbitrary. By definition of the range ([[Chapter 2 - Null Spaces and Ranges]]), there exists $v \in V$ such that $w = T^{k+1} v$. Using the exponent law $T^{k+1} = T^k \circ T$ ([[Proof of Exponent Laws for Linear Operators]]) yields
@@ -21,7 +21,7 @@ V = \operatorname{range} T^0 \supseteq \operatorname{range} T^1 \supseteq \opera
 $$
 
 ---
-### Part 2 (Stabilization Propagation in Arbitrary Dimension)
+# Proposition 2
 Suppose there exists a nonnegative integer $m \ge 0$ such that $\operatorname{range} T^m = \operatorname{range} T^{m+1}$. First, establish the one-step propagation property: for any integer $j \ge 0$, if $\operatorname{range} T^j = \operatorname{range} T^{j+1}$, then $\operatorname{range} T^{j+1} = \operatorname{range} T^{j+2}$. By step 2 of Part 1, $\operatorname{range} T^{j+2} \subseteq \operatorname{range} T^{j+1}$. Conversely, let $w \in \operatorname{range} T^{j+1}$ be arbitrary, so there exists $v \in V$ such that $w = T^{j+1} v = T(T^j v)$ ([[Proof of Exponent Laws for Linear Operators]]). Because $T^j v \in \operatorname{range} T^j$ and $\operatorname{range} T^j = \operatorname{range} T^{j+1}$, there exists $u \in V$ such that $T^j v = T^{j+1} u$. Applying $T$ and invoking [[Proof of Exponent Laws for Linear Operators]] gives
 $$
 \begin{gather}
@@ -33,7 +33,7 @@ Because $w \in \operatorname{range} T^{j+1}$ was arbitrary, step 3 yields $\oper
 By mathematical induction on $k \ge m$—with base case $k = m$ given by $\operatorname{range} T^m = \operatorname{range} T^{m+1}$ and inductive step given by the one-step propagation property—it follows that $\operatorname{range} T^k = \operatorname{range} T^m$ for every integer $k \ge m$.
 
 ---
-### Part 3 (Stabilization at Ambient Dimension in Finite-Dimensional Spaces)
+# Proposition 3
 Assume $V$ is finite-dimensional with $n := \dim V \ge 0$, and let $k \ge n$ be an arbitrary integer. By [[Proof of Stabilization of Null Spaces at Ambient Dimension]],
 $$
 \begin{gather}

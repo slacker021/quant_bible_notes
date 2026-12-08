@@ -3,12 +3,10 @@ dg-publish: true
 ---
 Let $V$ be a finite-dimensional vector space over the complex field $\mathbb{C}$ ([[Chapter 1 - Formal Vector Fields]]) with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]) and dimension $n := \dim V \ge 0$ ([[Chapter 3 - Dimension]]), let $T \in \mathcal{L}(V)$ be an invertible linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 4 - Invertibility and Isomorphisms]]), let $k \in \mathbb{Z}_{\ge 1}$ be a positive integer, and let $S \in \mathcal{L}(V)$ be a $k$-th root of $T$ constructed as in [[Proof of Existence of Arbitrary Positive Integer Roots of Invertible Complex Operators]] (or, for $k = 2$, [[Proof of Existence of Square Roots of Invertible Complex Operators]]). Taking $V = \mathbb{C}^2$ ($n = 2$) over $\mathbb{C}$ ([[Proof of Algebraic Properties of Fn]]) with $k = 2$ and $T(z_1, z_2) := (4z_1 + z_2, 4z_2)$—where the constructed square root $S(z_1, z_2) := (2z_1 + \frac{1}{4}z_2, 2z_2)$ satisfies $S = P(T)$ for $P(z) := 2 + \frac{1}{4}(z - 4) = \frac{1}{4}z + 1$ and commutes with every $R \in \mathcal{L}(V)$ satisfying $RT = TR$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
----
-### Boundary Cases ($n = 0$ or $k = 1$)
 If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]) and $\mathcal{L}(V) = \{0_{\mathcal{L}(V)}\}$, so $S = I_V = P(T)$ for $P(z) := 1 \in \mathcal{P}(\mathbb{C})$, and every $R \in \mathcal{L}(V)$ satisfies $RS = 0_{\mathcal{L}(V)} = SR$. If $k = 1$, then $S = T = P(T)$ for $P(z) := z \in \mathcal{P}(\mathbb{C})$, and any $R \in \mathcal{L}(V)$ satisfying $RT = TR$ immediately satisfies $RS = SR$. Assume henceforth that $n \ge 1$ and $k \ge 2$.
 
 ---
-### Part 1: Polynomial Expressibility
+# Proposition 1
 By [[Proof of Existence of Eigenvalues on Finite-Dimensional Complex Vector Spaces]] and [[Proof of Finite-Dimensional Upper Bound on Distinct Eigenvalues]], $T$ has finitely many distinct eigenvalues $\lambda_1, \dots, \lambda_m \in \mathbb{C}$ ($m \ge 1$), each nonzero because $T$ is invertible. By [[Proof of Generalized Eigenspace Decomposition on Complex Vector Spaces]],
 $$
 \begin{gather}
@@ -55,7 +53,7 @@ $$
 Thus $S = P(T)$ for $P \in \mathcal{P}(\mathbb{C})$.
 
 ---
-### Part 2: Commutativity with Operators Commuting with $T$
+# Proposition 2
 Let $R \in \mathcal{L}(V)$ be any linear operator satisfying $RT = TR$. By induction on $r \ge 0$, $R T^r = T^r R$ for every integer $r \ge 0$. Writing $P(z) = \sum_{r=0}^d c_r z^r \in \mathcal{P}(\mathbb{C})$ from step 5 and applying linearity of operator composition ([[Chapter 1 - Vector Space of Linear Maps]], [[Proof of Algebraic Properties of Operator Polynomial Evaluation]]) yields
 $$
 \begin{gather}

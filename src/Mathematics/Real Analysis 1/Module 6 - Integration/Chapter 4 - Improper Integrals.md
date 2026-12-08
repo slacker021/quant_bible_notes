@@ -2,7 +2,6 @@
 dg-publish: true
 ---
 # The Exhaustion of Domains and Singular Integrands: Foundations of Improper Integration
-The theory of *improper integrals* extends the reach of integral calculus beyond the compactness of the integration domain—as well as the uniform boundness of the integrand. two classical boundaries, with the improper integral not as a new variety of summation, but as a *topological exhaustion process*. The Riemann integral across an expanding or contracting compact subdomain where classical real analysis holds unconditionally is first computed, before being passed to the analytical limit as the subdomain exhausts the original singular domain.
 
 ### Improper Integrals of the First Kind: Unbounded Domains
 The first extension addresses situations where the integrand remains bounded on every compact subinterval, but the domain of integration extends indefinitely to infinity: 
@@ -17,7 +16,7 @@ $$
 \text{If the limit does not exist in } \mathbb{R}, \text{ the improper integral is termed \textit{divergent}.}
 \end{gather}
 $$
-The geometric exhaustion process for the unbounded tail domain is illustrated below:
+
 ```easy-tikz
 title $\text{Geometric Exhaustion of Unbounded Tail Domains}$
 xlabel $x$
@@ -71,7 +70,7 @@ $$
 $$
 
 ##### Invariance Under the Choice of Partition Node:
-Observe that the convergence status and the numerical value of the improper integral over $(-\infty, \infty)$ are strictly invariant with respect to the chosen intermediate point $c$. Indeed, if $c_1 < c_2$ are two real numbers, then for any $A < c_1$ and $B > c_2$, the interval additivity of the proper Riemann integral established in [[Chapter 2 - Linearity, Additivity, and Monotonicity of the Integral|Chapter 2]] yields:
+Observe that the convergence status and the numerical value of the improper integral over $(-\infty, \infty)$ are strictly invariant with respect to the chosen intermediate point $c$. Indeed, if $c_1 < c_2$ are two real numbers, then for any $A < c_1$ and $B > c_2$, the interval additivity of the proper Riemann integral established yields:
 $$
 \begin{gather}
 \int_A^B f(x)\,dx = \int_A^{c_1} f(x)\,dx + \int_{c_1}^{c_2} f(x)\,dx + \int_{c_2}^B f(x)\,dx \tag{1}
@@ -126,10 +125,10 @@ $$
 > [!danger]+ Intuition: The Topological Exhaustion Principle
 > The improper integral as an architectural exhaustion of an incomplete geometric territory can be visualized. When an engineer seeks to calculate the mass of an infinitely long tapered beam or a planar region that shoots upward into an infinite spire, measuring the whole object simultaneously is physically impossible. 
 > 
-> An artificial boundary—a safety gate at position $B$ or distance $\varepsilon$ from the singularity is placed. On the safe side of the gate, the territory is compact and the density is bounded, allowing the classical Riemann quadrature developed in Chapter 1 to evaluate the exact mass $F(B)$ or $F(\varepsilon)$. One then systematically recedes the gate toward infinity or toward the singular boundary. If the accumulated mass stabilizes toward a definitive finite equilibrium, the infinite structure possesses finite macroscopic measure. If the mass grows without bound or oscillates chaotically, the structure cannot be assigned a finite measure.
+> An artificial boundary—a safety gate at position $B$ or distance $\varepsilon$ from the singularity is placed. On the safe side of the gate, the territory is compact and the density is bounded, allowing the classical Riemann quadrature to evaluate the exact mass $F(B)$ or $F(\varepsilon)$. One then systematically recedes the gate toward infinity or toward the singular boundary. If the accumulated mass stabilizes toward a definitive finite equilibrium, the infinite structure possesses finite macroscopic measure. If the mass grows without bound or oscillates chaotically, the structure cannot be assigned a finite measure.
 
 ### The Cauchy Principal Value: Symmetric Cancellation Versus Genuine Convergence
-A frequent point of conceptual confusion in analysis arises from coupling the limit processes at opposite ends of a singular point. To preserve the additive and structural integrity of integration, analysis demands that exhaustion boundaries recede *independently*. When the boundaries are forced to recede symmetrically at identical rates, one obtains the *Cauchy Principal Value* (designated in the Soviet literature by *valeur principale*, abbreviated $\operatorname{v.p.}$ or $\operatorname{p.v.}$): 
+A frequent point of conceptual confusion in analysis arises from coupling the limit processes at opposite ends of a singular point. To preserve the additive and structural integrity of integration, analysis demands that exhaustion boundaries recede *independently*. When the boundaries are forced to recede symmetrically at identical rates, the following is obtained: 
 $$
 \begin{gather}
 \textbf{Definition: Cauchy Principal Value on Unbounded Domains} \\[5mm]
@@ -162,7 +161,7 @@ $$
 > The apparent convergence of the Cauchy Principal Value was an artifact of forcing equal cancellation rates between $+\infty$ and $-\infty$. A similar pathology occurs for $f(x) = 1/x$ on $[-1, 1]$, where $\operatorname{p.v.} \int_{-1}^1 \frac{dx}{x} = 0$, while the genuine improper integral diverges at the origin.
 
 ### Vector Space Linearity and Domain Additivity
-Convergent improper integrals inherit the core algebraic properties of proper Riemann integrals established in Chapter 2, forming a real vector space: 
+Convergent improper integrals inherit the core algebraic properties of proper Riemann integrals, forming a real vector space: 
 $$
 \begin{gather}
 \textbf{Proposition: Vector Space Linearity of Improper Integrals} \\[5mm]
@@ -230,7 +229,7 @@ $$
 F(B) := \int_a^B f(x)\,dx \qquad (B \ge a) \tag{4}
 \end{gather}
 $$
-For any two coordinates $a \le B_1 \le B_2$, the interval additivity and monotonicity of the Riemann integral established in Chapter 2 ensure that:
+For any two coordinates $a \le B_1 \le B_2$, the interval additivity and monotonicity of the Riemann integral ensure that:
 $$
 \begin{gather}
 F(B_2) - F(B_1) = \int_a^{B_2} f(x)\,dx - \int_a^{B_1} f(x)\,dx = \int_{B_1}^{B_2} f(x)\,dx \ge 0 \tag{5}
@@ -299,7 +298,7 @@ $$
 (see [[Proof of the Convergence Criteria for Canonical p-Integrals]])
 
 > [!danger]+ Intuition: The Boundary Duality of Power Singularities
-> The reader should reflect upon the profound geometric duality between Case 1 and Case 2 of the canonical $p$-integrals.
+> It is worth noting the profound geometric duality between Case 1 and Case 2 of the canonical $p$-integrals.
 > - At infinity ($x \to \infty$), the domain of integration is infinitely wide. For the total area under the curve to remain finite, the graph of $f(x)$ must decay toward the horizontal axis with sufficient velocity. The threshold $p = 1$ (the harmonic hyperbola $1/x$) represents the critical dividing line: any exponent $p > 1$ forces the curve down fast enough to enclose a finite area, while $p \le 1$ allows area to leak out indefinitely.
 > - At the origin ($x \to 0^+$), the domain is bounded, but the curve shoots upward into an infinitely tall vertical spire. For this spire to enclose a finite area, the integrand must blow up slowly enough. Here, $p < 1$ ensures that the singularity is sufficiently weak (e.g. $1/\sqrt{x}$), while $p \ge 1$ creates a spire that is too thick at its base to admit a finite area.
 > 
@@ -307,9 +306,9 @@ $$
 
 ---
 # The Cauchy-Maclaurin Integral Test and Series Remainder Bounds
-The structural parallel between improper integrals of the first kind $\int_1^\infty f(x)\,dx$ and infinite numerical series $\sum_{n=1}^\infty a_n$ is one of the most fruitful unifications in analysis. An infinite series can be interpreted as the integral of a piecewise-constant step function whose step heights equal the terms $a_n$. When a sequence $a_n = f(n)$ is generated by sampling a continuous, monotonically decreasing function, the smooth curve $y = f(x)$ weaves between the upper and lower Darboux-type step functions, locking the convergence of the discrete sum to the continuous quadrature: 
+The structural parallel between improper integrals of the first kind $\int_1^\infty f(x)\,dx$ and infinite numerical series $\sum_{n=1}^\infty a_n$ is one of the most fruitful unifications in real analysis. An infinite series can be interpreted as the integral of a piecewise-constant step function whose step heights equal the terms $a_n$. When a sequence $a_n = f(n)$ is generated by sampling a continuous, monotonically decreasing function, the smooth curve $y = f(x)$ weaves between the upper and lower Darboux-type step functions, locking the convergence of the discrete sum to the continuous quadrature: 
 ```easy-tikz
-title $\text{The Cauchy-Maclaurin Integral Test: Staircase Rectangular Bounds}$
+title $\text{Cauchy-Maclaurin Integral Test: Staircase Rectangular Bounds}$
 xlabel $x$
 ylabel $y$
 show x from 0 to 8 and y from 0 to 6
@@ -564,7 +563,7 @@ $$
 J_1 := \int_0^\infty \sin(x^2)\,dx, \qquad J_2 := \int_0^\infty \cos(x^2)\,dx \tag{21}
 \end{gather}
 $$
-These integrals present a startling analytical phenomenon: the integrands $\sin(x^2)$ and $\cos(x^2)$ do *not* tend to zero as $x \to \infty$! They oscillate with ever-increasing frequency between $-1$ and $+1$. 
+These integrals present a startling analytical phenomenon: the integrands $\sin(x^2)$ and $\cos(x^2)$ do *not* tend to zero as $x \to \infty$.  They oscillate with ever-increasing frequency between $-1$ and $+1$. 
 
 To demonstrate the convergence of $J_1$, one splits the domain at $x = 1$ and applies the change of variable $u = x^2$ ($x = \sqrt{u}, dx = \frac{du}{2\sqrt{u}}$):
 $$
@@ -578,7 +577,7 @@ On $[1, \infty)$, the integral in step 22 satisfies Dirichlet's test with $f(u) 
 # Multiple Singularities and Compound Domains
 In advanced applications, an improper integral often possesses compound singularities: the domain may be unbounded while the integrand simultaneously blows up at one or more finite points.
 ### The Canonical Compound Power Integral
-A canonical archetype studied extensively in Zorich §6.5 is the two-parameter compound rational integral:
+A canonical archetype is the two-parameter compound rational integral:
 $$
 \begin{gather}
 K(p, q) := \int_0^\infty \frac{dx}{x^p + x^q} \qquad (0 < p < q) \tag{23}

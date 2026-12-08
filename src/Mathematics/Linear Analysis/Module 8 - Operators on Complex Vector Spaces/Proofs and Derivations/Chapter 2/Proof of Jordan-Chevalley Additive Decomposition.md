@@ -11,7 +11,7 @@ V = G(\lambda_1, T) \oplus \cdots \oplus G(\lambda_m, T). \tag{1}
 $$
 
 ---
-### Part 1: Existence and Polynomial Representation
+# Part 1
 For each $v \in V$, step 1 and [[Proof of Zero-Representation Criterion for Direct Sums]] furnish unique vectors $v_j \in G(\lambda_j, T)$ ($j \in \{1, \dots, m\}$) such that $v = \sum_{j=1}^m v_j$. Define $D \in \mathcal{L}(V)$ by
 $$
 \begin{gather}
@@ -37,7 +37,7 @@ and set $N := T - D \in \mathcal{L}(V)$, so that $T = D + N$. Linearity of $D$ f
 4. **Polynomial Representation:** If $m = 1$, then $D = \lambda_1 I_V = p(T)$ for $p(z) := \lambda_1$. If $m \ge 2$, then for each $j \in \{1, \dots, m\}$ the polynomials $f_j(z) := (z - \lambda_j)^{d_j}$ and $g_j(z) := \prod_{k \neq j} (z - \lambda_k)^{d_k}$ have no common linear factor because $\lambda_1, \dots, \lambda_m$ are distinct ([[Proof of Unique Linear Factorization of Complex Polynomials]]). By [[Proof of Bezout's Identity for Coprime Complex Polynomials]], there exist $a_j, b_j \in \mathcal{P}(\mathbb{C})$ such that $a_j(z) f_j(z) + b_j(z) g_j(z) = 1$. Setting $e_j(z) := b_j(z) g_j(z) \in \mathcal{P}(\mathbb{C})$, [[Proof of Algebraic Properties of Operator Polynomial Evaluation]] gives $e_j(T) = I_V - a_j(T) f_j(T)$. For $v_j \in G(\lambda_j, T)$, $f_j(T) v_j = 0_V$ ([[Proof of Dimension Bound on Nilpotency Index]]), so $e_j(T) v_j = v_j$; for $v_k \in G(\lambda_k, T)$ with $k \neq j$, $(z - \lambda_k)^{d_k}$ divides $g_j(z)$, so $g_j(T) v_k = 0_V$ and $e_j(T) v_k = 0_V$. Defining $p(z) := \sum_{j=1}^m \lambda_j e_j(z) \in \mathcal{P}(\mathbb{C})$ and $q(z) := z - p(z) \in \mathcal{P}(\mathbb{C})$, it follows that $p(T) = D$ and $q(T) = T - D = N$.
 
 ---
-### Part 2: Uniqueness
+# Part 2
 Suppose $T = D' + N'$ is another decomposition with $D', N' \in \mathcal{L}(V)$ such that $D'$ is diagonalizable, $N'$ is nilpotent, and $D' N' = N' D'$. Then
 $$
 \begin{gather}

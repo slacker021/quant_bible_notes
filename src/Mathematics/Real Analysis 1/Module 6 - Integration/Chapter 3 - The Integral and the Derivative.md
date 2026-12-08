@@ -2,18 +2,18 @@
 dg-publish: true
 ---
 # The Variable Upper Limit Integral and Functional Regularity
-Throughout the structural developments of [[Chapter 1 - Definition of the Integral and Description of the Set of Integrable Functions|chapter 1]] and [[Chapter 2 - Linearity, Additivity, and Monotonicity of the Integral|chapter 2]], the endpoints of integration remained fixed geometric boundaries. A profound conceptual transformation occurs when the terminal point of integration is freed, allowing it to vary continuously across the domain. Under this dynamic perspective, integration ceases to be merely a summative calculation producing an isolated real number; it transforms into an analytical mapping that constructs an entirely new function from an existing integrand. The dynamic accumulation function:
+A profound conceptual transformation occurs when the terminal point of integration is freed, allowing it to vary continuously across the domain. Under this dynamic perspective, integration ceases to be merely a summative calculation producing an isolated real number; it transforms into an analytical mapping that constructs an entirely new function from an existing integrand. The dynamic accumulation function:
 $$
 \begin{gather}
 F(x) := \int_a^x f(t)\,dt \tag{1}
 \end{gather}
 $$
-bridges the discrete summation mechanics of integration with the infinitesimal differential geometry developed in Module 5.
+bridges the discrete summation mechanics of definite integration. 
 
 The investigation of this dynamic accumulation mapping reveals one of the most remarkable phenomena in classical real analysis: *integration acts as an intrinsic smoothing operator*. While differentiation is inherently destabilizing—often degrading the regularity of a function, magnifying micro-oscillations, or destroying differentiability entirely—integration systematically absorbs discontinuities, dampens variations, and elevates the regularity class of the input integrand.
 
 ### Dynamic Accumulation and Metric Regularity
-Let $[a, b] \subset \mathbb{R}$ be a non-degenerate compact interval with $a < b$, and let $f \in \mathcal{R}[a, b]$ be an arbitrary Riemann integrable function. By virtue of the subinterval integrability established in Chapter 2, the restriction of $f$ to any subinterval $[a, x] \subseteq [a, b]$ remains Riemann integrable:
+Let $[a, b] \subset \mathbb{R}$ be a non-degenerate compact interval with $a < b$, and let $f \in \mathcal{R}[a, b]$ be an arbitrary Riemann integrable function. By virtue of the [[Chapter 2 - Linearity, Additivity, and Monotonicity of the Integral|subinterval integrability]], the restriction of $f$ to any subinterval $[a, x] \subseteq [a, b]$ remains Riemann integrable:
 $$
 \begin{gather}
 f|_{[a, x]} \in \mathcal{R}[a, x] \qquad \forall x \in [a, b] \tag{2}
@@ -33,7 +33,7 @@ $$
 \sup_{t \in [a, b]} |f(t)| \le M < \infty \tag{4}
 \end{gather}
 $$
-Now let $x_1, x_2 \in [a, b]$ be two arbitrary points with $x_1 < x_2$. By applying the interval additivity theorem from Chapter 2, the accumulation integral over $[a, x_2]$ decomposes into the sum of integrals over the adjacent subintervals:
+Now let $x_1, x_2 \in [a, b]$ be two arbitrary points with $x_1 < x_2$. By applying the [[Proof of Interval Additivity of the Definite Integral|interval additivity theorem]], the accumulation integral over $[a, x_2]$ decomposes into the sum of integrals over the adjacent subintervals:
 $$
 \begin{gather}
 \int_a^{x_2} f(t)\,dt = \int_a^{x_1} f(t)\,dt + \int_{x_1}^{x_2} f(t)\,dt \tag{5}
@@ -75,10 +75,10 @@ Lipschitz continuity represents an exceptionally strong condition. It immediatel
 ### Differentiability and the Recovery of Local Densities
 While boundedness of $f$ guarantees that $F$ is continuous, the existence of classical derivatives for $F$ requires local structural information concerning the behavior of $f$.
 ```easy-tikz
-title $\text{The Variable Upper Limit Accumulation Function and Local Rate of Growth}$
+title $\text{Upper Limit Accumulation Function \& Local Rate of Growth}$
 xlabel $t$
 ylabel $y$
-show x from -0.062 to 12.382 and y from -1.267 to 6.199
+show x from -0.261 to 12.183 and y from -1.232 to 6.234
 axes on the edges
 size 12 x 8
 plot f(x) = 1.2 + 0.45*x + 0.05*x^2 - 0.007*x^3, from x = 1.0 to 9.0, in teal, very thick
@@ -108,7 +108,7 @@ $$
 \frac{F(x_0 + h) - F(x_0)}{h} = \frac{1}{h} \int_{x_0}^{x_0 + h} f(t)\,dt \tag{11}
 \end{gather}
 $$
-To assess whether this difference quotient converges to $f(x_0)$ as $h \to 0$, one observes that the constant value $f(x_0)$ can be represented as an integral of an identical constant over the interval of length $h$:
+To assess whether this difference quotient converges to $f(x_0)$ as $h \to 0$, observe that the constant value $f(x_0)$ can be represented as an integral of an identical constant over the interval of length $h$:
 $$
 \begin{gather}
 f(x_0) = \frac{1}{h} \int_{x_0}^{x_0 + h} f(x_0)\,dt \tag{12}
@@ -142,7 +142,7 @@ $$
 If $x_0 = a$ or $x_0 = b$, the limit in step 16 is understood as the appropriate one-sided derivative $F'_+(a) = f(a)$ or $F'_-(b) = f(b)$: 
 $$
 \begin{gather}
-\textbf{Theorem: Lipschitz Continuity and Differentiability of the Variable Upper Limit Integral} \\[5mm]
+\textbf{Theorem: Lipschitz Continuity and Differentiability of } \\[2mm] \textbf{ the Variable Upper Limit Integral} \\[5mm]
 \text{Let } f \in \mathcal{R}[a, b], \text{ and define the accumulation function } F: [a, b] \to \mathbb{R} \text{ by:} \\[2mm]
 F(x) := \int_a^x f(t)\,dt \\[3.5mm]
 \text{1. The function } F \text{ is Lipschitz continuous on } [a, b] \text{ with Lipschitz constant } M = \sup_{t \in [a, b]} |f(t)|: \\[2mm]
@@ -155,7 +155,7 @@ $$
 (see [[Proof of Lipschitz Continuity and Differentiability of the Variable Upper Limit Integral]])
 
 ### Existence of Primitives for Continuous Functions
-The profound consequence of this theorem concerns the foundational problem of the existence of *primitives* (or *antiderivatives*).
+The profound consequence of this theorem concerns the foundational problem of the existence of primitives or antiderivatives.
 
 ##### Definition: Primitive (Antiderivative)
 A function $\Phi: [a, b] \to \mathbb{R}$ is termed a primitive of a function $f: [a, b] \to \mathbb{R}$ on $[a, b]$ if $\Phi$ is continuous on $[a, b]$ and differentiable on $(a, b)$ with:
@@ -164,9 +164,7 @@ $$
 \Phi'(x) = f(x) \qquad \forall x \in (a, b) \tag{17}
 \end{gather}
 $$
-In elementary calculus, antiderivatives are frequently presented as syntactic pattern-matching exercises against a catalog of known derivative formulas. Such an approach provides zero guarantee that an arbitrary continuous function—such as $\exp(-x^2)$ or $\sin(x^2)$—possesses an antiderivative. 
-
-The preceding theorem settles this existential question definitively and universally. If $f \in C[a, b]$, then $f$ is continuous at every single point $x \in [a, b]$. Therefore, the accumulation function $F(x) = \int_a^x f(t)\,dt$ is differentiable at every point of $[a, b]$ with $F'(x) = f(x)$. This establishes that *every continuous real function on a compact interval possesses a primitive*.
+If $f \in C[a, b]$, then $f$ is continuous at every single point $x \in [a, b]$. Therefore, the accumulation function $F(x) = \int_a^x f(t)\,dt$ is differentiable at every point of $[a, b]$ with $F'(x) = f(x)$. This establishes that every continuous real function on a compact interval possesses a primitive.
 
 >[!danger]+ Intuition: The Smoothing Engine of Integration
 >Consider the differential operator $D = \frac{d}{dx}$ and the integral operator $I = \int_a^x$. Differentiation is a local, subtractive operation: it examines the infinitesimal difference between adjacent values and divides by their vanishing distance. This division magnifies high-frequency noise and introduces sharp singularities; if a function has a corner, its derivative has a jump discontinuity; if it has a jump, its derivative fails to exist entirely. 
@@ -178,7 +176,7 @@ The preceding theorem settles this existential question definitively and univers
 >$$ G'(x) = -\frac{d}{dx} \int_a^x f(t)\,dt = -f(x) $$
 >More generally, if $\alpha, \beta: [c, d] \to [a, b]$ are differentiable functions and $f \in C[a, b]$, the composite accumulation mapping:
 >$$ H(x) := \int_{\alpha(x)}^{\beta(x)} f(t)\,dt $$
->decomposes into $H(x) = \int_a^{\beta(x)} f(t)\,dt - \int_a^{\alpha(x)} f(t)\,dt$. Applying the chain rule of Module 5 yields the classical Leibniz integral rule:
+>decomposes into $H(x) = \int_a^{\beta(x)} f(t)\,dt - \int_a^{\alpha(x)} f(t)\,dt$. Applying [[Proof of The Chain Rule|the chain rule]] yields the classical Leibniz integral rule:
 >$$ H'(x) = f(\beta(x))\beta'(x) - f(\alpha(x))\alpha'(x) $$
 
 >[!warning]+ Warning: Non-Differentiability at Jump Discontinuities
@@ -264,7 +262,7 @@ $$
 E = \{c_1, c_2, \dots, c_k\} \subset (a, b) \tag{25}
 \end{gather}
 $$
-Such functions remain Riemann integrable (as established in Chapter 1), but by Darboux's Theorem on derivatives (Module 5), a function with a jump discontinuity cannot possess a classical derivative everywhere, precluding the existence of a standard primitive on the entire interval $[a, b]$.
+Such functions remain [[Chapter 1 - Definition of the Integral and Description of the Set of Integrable Functions|Riemann integrable]], but by [[Proof of Darboux's Intermediate-Value Theorem for Derivatives|Darboux's Theorem on derivatives]], a function with a jump discontinuity cannot possess a classical derivative everywhere, precluding the existence of a standard primitive on the entire interval $[a, b]$.
 
 To evaluate the definite integral in such settings, the interval of integration is partitioned at the discontinuity nodes:
 $$
@@ -287,35 +285,11 @@ A continuous function $\Phi \in C[a, b]$ that satisfies $\Phi'(x) = f(x)$ everyw
 
 >[!warning]+ Warning: Discontinuous Integrands Without Primitives vs. Primitives Without Integrability
 >Two common misconceptions must be vigorously avoided:
->1. *Integrable functions need not possess primitives*: The simple signum function $f(x) = \operatorname{sgn}(x)$ on $[-1, 1]$ is Riemann integrable, but it possesses no primitive because no differentiable function can have a derivative with a jump discontinuity (Darboux's Theorem).
+>1. *Integrable functions need not possess primitives*: The simple signum function $f(x) = \operatorname{sgn}(x)$ on $[-1, 1]$ is Riemann integrable, but it possesses no primitive because no differentiable function can have a derivative with a jump discontinuity, as claimed by Darboux's Theorem.
 >2. *Primitives need not have Riemann integrable derivatives*: A function $\Phi$ can be differentiable everywhere on $[a, b]$, yet its derivative $\Phi'(x) = f(x)$ can be unbounded or have an uncountable set of discontinuities of positive measure (such as Volterra's function), rendering $f$ non-integrable in the classical Riemann sense. The Newton-Leibniz formula requires *both* that $\Phi$ is a primitive and that $f \in \mathcal{R}[a, b]$.
 
 ---
 # Integral-Theoretic Foundation of the Logarithmic and Exponential Functions
-```easy-tikz
-title $\text{The Integral-Theoretic Definition and Geometric Dilation of the Natural Logarithm}$
-xlabel $t$
-ylabel $y$
-show x from 0 to 8 and y from 0 to 5
-axes on the edges
-size 12 x 8
-plot f(x) = 2.5/x, from x = 0.55 to 7.5, in teal, very thick
-draw a line from (1.0, 0) to (1.0, 2.5), in orange, thick
-draw a line from (2.718, 0) to (2.718, 0.92), in green, thick
-draw a line from (5.5, 0) to (5.5, 0.45), in red, thick
-draw a line from (0.5, 0) to (7.5, 0), in gray, thin
-raw tool {"type":"points","name":"P1","color":"blue","points":"(1.0, 2.5);"}
-raw tool {"type":"points","name":"P2","color":"orange","points":"(2.718, 0.92);"}
-raw tool {"type":"points","name":"P3","color":"purple","points":"(5.5, 0.45);"}
-write "$1$" at (1.0, -0.35) in orange, below
-write "$e$" at (2.718, -0.35) in green, below
-write "$x$" at (5.5, -0.35) in red, below
-write "$y = \\frac{1}{t}$" at (3.65, 1.15) in teal, right
-write "$\\ln e = 1$" at (1.85, 0.8) in green, center
-write "$(1.0, 2.5)$" at (1.6, 2.5) in blue, center
-write "$(e, 1)$" at (2.75, 1.35) in orange, center
-write "$(5.5, 0.45)$" at (5.45, 0.85) in purple, center
-```
 
 ### The Fundamental Algebraic Power Function
 The analytical motivation for the natural logarithm arises from a fundamental algebraic gap in the catalog of power primitives. For any real exponent $p \in \mathbb{R} \setminus \{-1\}$, the primitive of the algebraic power function $f(t) = t^p$ is given by:
@@ -527,8 +501,6 @@ $$
 
 >[!info]+ Remark: Historical Convergence of the Late-Transcendental Framework
 >Historically, John Napier (1614) and Joost Bürgi invented logarithms for computational astronomy before the calculus of fluxions was discovered. Grégoire de Saint-Vincent (1647) discovered that the area under the hyperbola $y = 1/t$ satisfies the additive property of logarithms, and Alfonso Antonio de Sarasa (1649) recognized this connection explicitly. 
->
->The modern Soviet pedagogical paradigm reverses the historical path: rather than constructing real analysis to explain pre-existing computational devices, it proves that the hyperbola $y = 1/t$ is the unique analytical bridge bridging algebraic power functions and the exponential groups.
 
 ---
 # Integration by Parts and Higher-Order Expansions
@@ -569,10 +541,10 @@ $$
 $$
 (see [[Proof of Integration by Parts for Definite Integrals]])
 
-Integration by parts serves as an analytical transformation that transfers a differential operator from one functional factor onto another within an integral inner product. This operator-theoretic property, known as *formal adjointness*, forms the bedrock of distribution theory, weak derivatives, and functional analysis.
+Integration by parts serves as an analytical transformation that transfers a differential operator from one functional factor onto another within an integral inner product. This operator-theoretic property is known as *formal adjointness*
 
 ### Taylor's Theorem with Integral Remainder
-In Module 5, Taylor's Theorem was derived using Cauchy's and Lagrange's Mean-Value Theorems, producing remainder terms evaluated at an unknown, non-constructive intermediate node $\xi \in (x_0, x)$. 
+Taylor's Theorem was derived using Cauchy's and Lagrange's Mean-Value Theorems, producing remainder terms evaluated at an unknown, non-constructive intermediate node $\xi \in (x_0, x)$. 
 
 Integration by parts provides a vastly superior, exact analytical formulation: it expresses the Taylor remainder not as an existential bound, but as an explicit, closed-form definite integral.
 
@@ -619,7 +591,7 @@ f(x) = f(x_0) + f'(x_0)(x - x_0) + \int_{x_0}^x f''(t)(x - t)\,dt \tag{64}
 \end{gather}
 $$
 
-Repeating this procedure by parts on the integral remainder, choosing at each stage $u(t) = f^{(k+1)}(t)$ and $v(t) = -\frac{(x - t)^{k+1}}{k+1}$, generates the general expansion by mathematical induction.
+Repeating this procedure by parts on the integral remainder, choosing at each stage $u(t) = f^{(k+1)}(t)$ and $v(t) = -\frac{(x - t)^{k+1}}{k+1}$, generates the general expansion by induction:
 $$
 \begin{gather}
 \textbf{Theorem: Taylor's Formula with Integral Remainder} \\[5mm]
@@ -632,9 +604,9 @@ $$
 (see [[Proof of Taylor's Formula with Integral Remainder]])
 
 ### Derivation of Classical Remainder Forms from the Integral Remainder
-The integral remainder formula is the master representation from which all classical remainder formulas flow. By applying the Mean-Value Theorems for integrals established in Chapter 2, the classical Lagrange and Cauchy forms emerge as immediate corollaries.
+The integral remainder formula is the master representation from which all classical remainder formulas flow. By applying the Mean-Value Theorems for integrals, the classical Lagrange and Cauchy forms emerge as immediate corollaries.
 
-Assume without loss of generality that $x > x_0$, so that the interval of integration is $[x_0, x]$.
+Assume without loss of generality that $x > x_0$, such that the interval of integration is $[x_0, x]$.
 
 ##### Derivation of the Lagrange Remainder Form:
 Consider the integral remainder:
@@ -688,7 +660,7 @@ $$
 >The polynomial kernel $(x - t)^n$ within the integral remainder acts as an analytical weighting arm. As $t$ approaches the evaluation boundary $x$, the weight $(x - t)^n$ decays to zero. This decay suppresses the influence of the derivative $f^{(n+1)}$ near the target point $x$, while the factorial denominator $n!$ crushes the entire integral as the expansion order $n$ grows. The integral remainder captures the exact cumulative curvature of $f$ that escapes the linear approximations of the lower-order polynomial terms.
 
 >[!info]+ Remark: Exactness vs. Existential Remainder Forms
->While the Lagrange and Cauchy remainder forms are computationally convenient for quick qualitative bounds, they suffer from a severe analytical defect: the intermediate coordinate $\xi$ depends on $n$, $x_0$, and $x$ in an implicit, non-constructive manner. In advanced quantitative modeling, numerical quadrature, and asymptotic analysis, bounding an unknown $\xi$ often yields loose or divergent estimates. The integral remainder $R_n(x)$, being an explicit definite integral, permits direct bounding via Cauchy-Schwarz, Hölder inequalities, or numerical integration.
+>While the Lagrange and Cauchy remainder forms are computationally convenient for quick qualitative bounds, they suffer from a severe analytical defect: the intermediate coordinate $\xi$ depends on $n$, $x_0$, and $x$ in an implicit, non-constructive manner. In some applications, bounding an unknown $\xi$ often yields loose or divergent estimates. The integral remainder $R_n(x)$, being an explicit definite integral, permits direct bounding via Cauchy-Schwarz, Hölder inequalities, or numerical integration.
 
 ---
 # The Change of Variable Formula in the Definite Integral
@@ -742,9 +714,7 @@ $$
 (see [[Proof of the Change of Variable Formula for Definite Integrals]])
 
 ### Independence from Monotonicity and Orientation Cancellation
-A critical analytical property of the definite integral change of variable formula—one that distinguishes it sharply from both indefinite integration and multivariable transformation theory—is that the coordinate mapping $\phi$ is not required to be monotonic. 
-
-In multivariable calculus and geometric integration, transforming variables $\vec{x} = \phi(\vec{u})$ requires an invertible diffeomorphism, with the volume element transformed by the absolute determinant of the Jacobian: $d\vec{x} = |\det J_\phi|\,d\vec{u}$. 
+An important property of the definite integral change of variable formula—one that distinguishes it sharply from both indefinite integration and multivariable transformation theory—is that the coordinate mapping $\phi$ is not required to be monotonic. 
 
 In the univariate definite Riemann integral, no absolute value appears on the derivative factor $\phi'(t)$, and $\phi$ need not be injective. The mapping $\phi$ may oscillate wildly, turn around, and traverse subregions of $[a, b]$ multiple times.
 
@@ -768,7 +738,7 @@ $$
 \int_c^\beta f(\phi(t))\phi'(t)\,dt = \int_{\phi(c)}^{\phi(\beta)} f(x)\,dx = \int_d^b f(x)\,dx \tag{79}
 \end{gather}
 $$
-Summing steps 78 and 79 and invoking the generalized orientation additivity established in Chapter 2 gives:
+Summing steps 78 and 79 and invoking the generalized orientation additivity gives:
 $$
 \begin{gather}
 \int_a^d f(x)\,dx + \int_d^b f(x)\,dx = \int_a^b f(x)\,dx \tag{80}
@@ -901,147 +871,55 @@ The Fundamental Theorem of Calculus guarantees that $F'(x_0) = f(x_0)$ when $f$ 
 ---
 # Applications Involving the Integral and the Derivative
 
->[!example]- Example: Continuous-Time Yield Curves, Forward Rates, and Leibniz Sensitivity (Quantitative Finance)
->
->**Premise:**
->In continuous-time fixed income mathematics, the term structure of interest rates is characterized by an instantaneous forward rate curve $r: [0, T^*] \to \mathbb{R}$. The forward rate $r(t)$ represents the annualized interest rate contracted at inception for instantaneous borrowing at time $t$.
->
->The fundamental price at time $t = 0$ of a zero-coupon bond maturing at horizon $T \in [0, T^*]$ delivering 1 unit of currency is defined by the exponential discount accumulation:
->$$ P(0, T) := \exp\left( -\int_0^T r(t)\,dt \right) \tag{104} $$
->The continuously compounded spot yield to maturity $y(T)$ satisfies $P(0, T) = \exp(-y(T)T)$, so that:
->$$ y(T) = \frac{1}{T} \int_0^T r(t)\,dt \tag{105} $$
->Consider an empirical forward rate curve modeled by:
->$$ r(t) = r_\infty + (r_0 - r_\infty)e^{-\lambda t} + \gamma t e^{-\mu t} \tag{106} $$
->where $r_0, r_\infty, \lambda, \mu, \gamma > 0$ are calibrated market parameters.
->
->**Problem Statement:**
->1. Determine the exact closed-form formula for the zero-coupon bond price $P(0, T)$ and spot yield $y(T)$ using the Newton-Leibniz formula and integration by parts.
->2. Compute the instantaneous sensitivity of the bond price with respect to maturity, $\frac{\partial P(0, T)}{\partial T}$, and demonstrate via the Fundamental Theorem of Calculus that:
->$$ r(T) = -\frac{\partial}{\partial T} \ln P(0, T) \tag{107} $$
->3. Derive the asymptotic yield behavior as $T \to \infty$ and $T \to 0^+$.
->
->**Step-by-Step Solution:**
->1. Define the accumulation integral $I(T) := \int_0^T r(t)\,dt$. Substituting step 106:
->$$ I(T) = \int_0^T r_\infty\,dt + (r_0 - r_\infty)\int_0^T e^{-\lambda t}\,dt + \gamma \int_0^T t e^{-\mu t}\,dt \tag{108} $$
->The first two integrals are evaluated directly via the Newton-Leibniz formula:
->$$ \int_0^T r_\infty\,dt = r_\infty T \tag{109} $$
->$$ \int_0^T e^{-\lambda t}\,dt = \left[ -\frac{e^{-\lambda t}}{\lambda} \right]_0^T = \frac{1 - e^{-\lambda T}}{\lambda} \tag{110} $$
->The third integral requires integration by parts. Set $u(t) = t \implies u'(t) = 1$, and $v'(t) = e^{-\mu t} \implies v(t) = -\frac{1}{\mu}e^{-\mu t}$:
->$$ \int_0^T t e^{-\mu t}\,dt = \left[ -\frac{t}{\mu}e^{-\mu t} \right]_0^T - \int_0^T \left(-\frac{1}{\mu}e^{-\mu t}\right)dt = -\frac{T}{\mu}e^{-\mu T} + \frac{1}{\mu}\left[ -\frac{e^{-\mu t}}{\mu} \right]_0^T \tag{111} $$
->Evaluating the limits:
->$$ \int_0^T t e^{-\mu t}\,dt = \frac{1 - e^{-\mu T}}{\mu^2} - \frac{T}{\mu}e^{-\mu T} \tag{112} $$
->Summing steps 109, 110, and 112 yields the total accumulation:
->$$ I(T) = r_\infty T + (r_0 - r_\infty)\frac{1 - e^{-\lambda T}}{\lambda} + \gamma \left( \frac{1 - e^{-\mu T}}{\mu^2} - \frac{T}{\mu}e^{-\mu T} \right) \tag{113} $$
->Consequently, the exact zero-coupon bond price is:
->$$ P(0, T) = \exp\left( -r_\infty T - \frac{r_0 - r_\infty}{\lambda}(1 - e^{-\lambda T}) - \frac{\gamma}{\mu^2}(1 - e^{-\mu T}) + \frac{\gamma T}{\mu}e^{-\mu T} \right) \tag{114} $$
->and the spot yield curve is:
->$$ y(T) = \frac{I(T)}{T} = r_\infty + (r_0 - r_\infty)\frac{1 - e^{-\lambda T}}{\lambda T} + \frac{\gamma}{\mu^2 T}(1 - e^{-\mu T}) - \frac{\gamma}{\mu}e^{-\mu T} \tag{115} $$
->2. Next, evaluate the derivative of $\ln P(0, T)$ with respect to $T$. Taking the natural logarithm of step 104:
->$$ \ln P(0, T) = -\int_0^T r(t)\,dt \tag{116} $$
->Because $r(t)$ is continuous on $[0, T^*]$, the variable upper limit theorem asserts that the integral is differentiable with respect to $T$ with derivative $r(T)$:
->$$ \frac{\partial}{\partial T} \ln P(0, T) = -\frac{d}{dT} \int_0^T r(t)\,dt = -r(T) \tag{117} $$
->Multiplying by $-1$ establishes step 107. By the chain rule:
->$$ \frac{\partial P(0, T)}{\partial T} = P(0, T) \frac{\partial \ln P(0, T)}{\partial T} = -r(T) P(0, T) \tag{118} $$
->3. Finally, analyze the asymptotic limits. As $T \to 0^+$, utilizing L'Hôpital's Rule or Taylor series $\frac{1 - e^{-\lambda T}}{T} \to \lambda$:
->$$ \lim_{T \to 0^+} y(T) = r_\infty + (r_0 - r_\infty)\frac{\lambda}{\lambda} + \gamma\left( \frac{\mu}{\mu^2} - \frac{1}{\mu} \right) = r_\infty + r_0 - r_\infty = r_0 \tag{119} $$
->As $T \to \infty$, the decaying exponentials vanish and terms divided by $T$ vanish:
->$$ \lim_{T \to \infty} y(T) = r_\infty \tag{120} $$
->This demonstrates that the spot yield curve smoothly interpolates between the instantaneous cash rate $r_0$ and the long-term macroeconomic forward anchor $r_\infty$.
-
 >[!example]- Example: Relativistic Work, Kinetic Energy, and Taylor Integral Remainder Convergence (Theoretical Physics)
 >
 >**Premise:**
 >In special relativity, the momentum of a particle of rest mass $m_0 > 0$ traveling at velocity $v \in (-c, c)$ (where $c$ is the speed of light) is given by:
->$$ p(v) = \frac{m_0 v}{\sqrt{1 - v^2/c^2}} = m_0 c \frac{\beta}{\sqrt{1 - \beta^2}} \tag{121} $$
+>$$ p(v) = \frac{m_0 v}{\sqrt{1 - v^2/c^2}} = m_0 c \frac{\beta}{\sqrt{1 - \beta^2}} \tag{104} $$
 >where $\beta := v/c \in (-1, 1)$. According to relativistic dynamics, the net work done by an external force accelerating the particle from rest ($v = 0$) to a terminal velocity $v$ defines its relativistic kinetic energy $E_k$:
->$$ E_k = \int_0^x F\,ds = \int_0^t \frac{dp}{dt'} v(t')\,dt' \tag{122} $$
+>$$ E_k = \int_0^x F\,ds = \int_0^t \frac{dp}{dt'} v(t')\,dt' \tag{105} $$
 >
 >**Problem Statement:**
->1. Transform step 122 via the change of variable formula to express $E_k$ as an integral over the velocity domain $[0, v]$, and evaluate the integral using integration by parts to derive Einstein's kinetic energy formula:
->$$ E_k = (\gamma - 1)m_0 c^2 \qquad \text{where } \gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \tag{123} $$
+>1. Transform step 105 via the change of variable formula to express $E_k$ as an integral over the velocity domain $[0, v]$, and evaluate the integral using integration by parts to derive Einstein's kinetic energy formula:
+>$$ E_k = (\gamma - 1)m_0 c^2 \qquad \text{where } \gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \tag{106} $$
 >2. Express the relativistic correction factor $f(\beta) = (1 - \beta^2)^{-1/2}$ as a second-order Taylor expansion about $\beta = 0$ with exact integral remainder.
 >3. Apply the Mean-Value Theorem for integrals to establish an explicit upper bound on the absolute error $|E_k - \frac{1}{2}m_0 v^2|$ in the non-relativistic regime $\beta \le 0.1$.
 >
 >**Step-by-Step Solution:**
->1. By the chain rule, $dp = p'(v)dv$. Because $v(0) = 0$ and $v(t) = v$, the change of variable theorem transforms step 122 into:
->$$ E_k = \int_0^v u\,dp(u) = \int_0^v u p'(u)\,du \tag{124} $$
->Apply integration by parts to step 124, setting $u = u \implies du = du$, and $dv = p'(u)du \implies v = p(u)$:
->$$ E_k = \big[ u p(u) \big]_0^v - \int_0^v p(u)\,du \tag{125} $$
+>1. By the chain rule, $dp = p'(v)dv$. Because $v(0) = 0$ and $v(t) = v$, the change of variable theorem transforms step 105 into:
+>$$ E_k = \int_0^v u\,dp(u) = \int_0^v u p'(u)\,du \tag{107} $$
+>Apply integration by parts to step 107, setting $u = u \implies du = du$, and $dv = p'(u)du \implies v = p(u)$:
+>$$ E_k = \big[ u p(u) \big]_0^v - \int_0^v p(u)\,du \tag{108} $$
 >The boundary term evaluates to:
->$$ \big[ u p(u) \big]_0^v = v p(v) - 0 = \frac{m_0 v^2}{\sqrt{1 - v^2/c^2}} = \gamma m_0 v^2 \tag{126} $$
+>$$ \big[ u p(u) \big]_0^v = v p(v) - 0 = \frac{m_0 v^2}{\sqrt{1 - v^2/c^2}} = \gamma m_0 v^2 \tag{109} $$
 >The remaining integral is:
->$$ \int_0^v p(u)\,du = \int_0^v \frac{m_0 u}{\sqrt{1 - u^2/c^2}}\,du \tag{127} $$
+>$$ \int_0^v p(u)\,du = \int_0^v \frac{m_0 u}{\sqrt{1 - u^2/c^2}}\,du \tag{110} $$
 >Introduce the change of variable $w = 1 - u^2/c^2$, so that $dw = -\frac{2u}{c^2}du \implies u\,du = -\frac{c^2}{2}dw$. When $u = 0$, $w = 1$; when $u = v$, $w = 1 - v^2/c^2 = 1/\gamma^2$. Substituting:
->$$ \int_0^v p(u)\,du = -\frac{m_0 c^2}{2} \int_1^{1/\gamma^2} w^{-1/2}\,dw = \frac{m_0 c^2}{2} \int_{1/\gamma^2}^1 w^{-1/2}\,dw \tag{128} $$
+>$$ \int_0^v p(u)\,du = -\frac{m_0 c^2}{2} \int_1^{1/\gamma^2} w^{-1/2}\,dw = \frac{m_0 c^2}{2} \int_{1/\gamma^2}^1 w^{-1/2}\,dw \tag{111} $$
 >By the Newton-Leibniz formula:
->$$ \frac{m_0 c^2}{2} \big[ 2 w^{1/2} \big]_{1/\gamma^2}^1 = m_0 c^2 \left( 1 - \frac{1}{\gamma} \right) = m_0 c^2 - \frac{m_0 c^2}{\gamma} \tag{129} $$
->Substituting steps 126 and 129 into step 125 gives:
->$$ E_k = \gamma m_0 v^2 - \left( m_0 c^2 - \frac{m_0 c^2}{\gamma} \right) = m_0 c^2 \left( \gamma \frac{v^2}{c^2} + \frac{1}{\gamma} - 1 \right) \tag{130} $$
+>$$ \frac{m_0 c^2}{2} \big[ 2 w^{1/2} \big]_{1/\gamma^2}^1 = m_0 c^2 \left( 1 - \frac{1}{\gamma} \right) = m_0 c^2 - \frac{m_0 c^2}{\gamma} \tag{112} $$
+>Substituting steps 109 and 112 into step 108 gives:
+>$$ E_k = \gamma m_0 v^2 - \left( m_0 c^2 - \frac{m_0 c^2}{\gamma} \right) = m_0 c^2 \left( \gamma \frac{v^2}{c^2} + \frac{1}{\gamma} - 1 \right) \tag{113} $$
 >Observe the algebraic identity:
->$$ \gamma \frac{v^2}{c^2} + \frac{1}{\gamma} = \frac{1}{\sqrt{1 - v^2/c^2}} \frac{v^2}{c^2} + \sqrt{1 - \frac{v^2}{c^2}} = \frac{v^2/c^2 + (1 - v^2/c^2)}{\sqrt{1 - v^2/c^2}} = \frac{1}{\sqrt{1 - v^2/c^2}} = \gamma \tag{131} $$
->Substituting step 131 into step 130 yields the celebrated relativistic kinetic energy formula:
->$$ E_k = (\gamma - 1)m_0 c^2 \tag{132} $$
+>$$ \gamma \frac{v^2}{c^2} + \frac{1}{\gamma} = \frac{1}{\sqrt{1 - v^2/c^2}} \frac{v^2}{c^2} + \sqrt{1 - \frac{v^2}{c^2}} = \frac{v^2/c^2 + (1 - v^2/c^2)}{\sqrt{1 - v^2/c^2}} = \frac{1}{\sqrt{1 - v^2/c^2}} = \gamma \tag{114} $$
+>Substituting step 114 into step 113 yields the celebrated relativistic kinetic energy formula:
+>$$ E_k = (\gamma - 1)m_0 c^2 \tag{115} $$
 >2. Next, analyze the Taylor expansion of $g(x) := (1 - x)^{-1/2}$ around $x = 0$, where $x = \beta^2$. The derivatives of $g$ are:
->$$ g'(x) = \frac{1}{2}(1 - x)^{-3/2} \implies g'(0) = \frac{1}{2} \tag{133} $$
->$$ g''(x) = \frac{3}{4}(1 - x)^{-5/2} \implies g''(0) = \frac{3}{4} \tag{134} $$
->$$ g'''(x) = \frac{15}{8}(1 - x)^{-7/2} \tag{135} $$
+>$$ g'(x) = \frac{1}{2}(1 - x)^{-3/2} \implies g'(0) = \frac{1}{2} \tag{116} $$
+>$$ g''(x) = \frac{3}{4}(1 - x)^{-5/2} \implies g''(0) = \frac{3}{4} \tag{117} $$
+>$$ g'''(x) = \frac{15}{8}(1 - x)^{-7/2} \tag{118} $$
 >The first-order Taylor expansion with integral remainder for $g(x)$ is:
->$$ g(x) = g(0) + g'(0)x + R_1(x) = 1 + \frac{1}{2}x + \int_0^x g''(t)(x - t)\,dt \tag{136} $$
+>$$ g(x) = g(0) + g'(0)x + R_1(x) = 1 + \frac{1}{2}x + \int_0^x g''(t)(x - t)\,dt \tag{119} $$
 >Setting $x = \beta^2 = v^2/c^2$ and substituting into $E_k = (g(\beta^2) - 1)m_0 c^2$:
->$$ E_k = m_0 c^2 \left( \frac{1}{2}\beta^2 + R_1(\beta^2) \right) = \frac{1}{2}m_0 v^2 + m_0 c^2 R_1(\beta^2) \tag{137} $$
+>$$ E_k = m_0 c^2 \left( \frac{1}{2}\beta^2 + R_1(\beta^2) \right) = \frac{1}{2}m_0 v^2 + m_0 c^2 R_1(\beta^2) \tag{120} $$
 >3. The difference $|E_k - \frac{1}{2}m_0 v^2| = m_0 c^2 R_1(\beta^2)$ is governed by the integral remainder:
->$$ R_1(\beta^2) = \frac{3}{4} \int_0^{\beta^2} (1 - t)^{-5/2}(\beta^2 - t)\,dt \tag{138} $$
+>$$ R_1(\beta^2) = \frac{3}{4} \int_0^{\beta^2} (1 - t)^{-5/2}(\beta^2 - t)\,dt \tag{121} $$
 >Because $(1 - t)^{-5/2}$ is strictly increasing for $t \in [0, \beta^2]$, its maximum is achieved at the upper endpoint $t = \beta^2$:
->$$ R_1(\beta^2) \le \frac{3}{4}(1 - \beta^2)^{-5/2} \int_0^{\beta^2} (\beta^2 - t)\,dt = \frac{3}{8}\frac{\beta^4}{(1 - \beta^2)^{5/2}} \tag{139} $$
+>$$ R_1(\beta^2) \le \frac{3}{4}(1 - \beta^2)^{-5/2} \int_0^{\beta^2} (\beta^2 - t)\,dt = \frac{3}{8}\frac{\beta^4}{(1 - \beta^2)^{5/2}} \tag{122} $$
 >For $\beta \le 0.1$, $\beta^2 \le 0.01$, and $1 - \beta^2 \ge 0.99$. Therefore:
->$$ R_1(0.01) \le \frac{3}{8} \frac{10^{-4}}{(0.99)^{5/2}} \approx \frac{3}{8} \frac{10^{-4}}{0.975} \approx 3.845 \times 10^{-5} \tag{140} $$
+>$$ R_1(0.01) \le \frac{3}{8} \frac{10^{-4}}{(0.99)^{5/2}} \approx \frac{3}{8} \frac{10^{-4}}{0.975} \approx 3.845 \times 10^{-5} \tag{123} $$
 >Multiplying by $m_0 c^2$ reveals that the relative error of the Newtonian kinetic energy approximation $\frac{1}{2}m_0 v^2$ at $10\%$ the speed of light is strictly bounded by:
->$$ \frac{|E_k - \frac{1}{2}m_0 v^2|}{\frac{1}{2}m_0 v^2} = \frac{m_0 c^2 R_1(\beta^2)}{\frac{1}{2}m_0 c^2 \beta^2} = \frac{2 R_1(\beta^2)}{\beta^2} \le \frac{3}{4}\frac{\beta^2}{(1 - \beta^2)^{5/2}} \le \frac{3}{4} \frac{0.01}{0.975} \approx 0.0077 \quad (0.77\%) \tag{141} $$
-
->[!example]- Example: Non-Ideal Gas Enthalpy, Entropy Transitions, and Hyperbolic State Integrals (Physical Chemistry)
->
->**Premise:**
->In chemical thermodynamics, the state functions enthalpy $H(T, P)$ and entropy $S(T, P)$ govern the equilibrium dynamics of non-ideal gases. For a gas undergoing a temperature transition from $T_1$ to $T_2$ at constant pressure $P_0$, the fundamental thermodynamic relation defines the net entropy change by the integral:
->$$ \Delta S = \int_{T_1}^{T_2} \frac{C_p(T)}{T}\,dt \tag{142} $$
->where $C_p(T)$ is the isobaric heat capacity. For non-ideal polyatomic gases over wide thermal ranges, empirical quantum vibrations require heat capacity modeling via the Shomate polynomial:
->$$ C_p(T) = A + B T + C T^2 + D T^{-2} \tag{143} $$
->where $A, B, C, D > 0$ are substance-specific constants.
->
->**Problem Statement:**
->1. Derive the closed-form expression for $\Delta S$ by integrating the reciprocal thermal density, demonstrating explicit reliance upon the natural logarithm $\ln(T_2/T_1)$.
->2. For an isothermal expansion from volume $V_1$ to $V_2$ at temperature $T_0$, the entropy change of a van der Waals gas satisfying:
->$$ \left( P + \frac{a}{V^2} \right)(V - b) = R T_0 \tag{144} $$
->is given by the Maxwell relation integral $\Delta S_T = \int_{V_1}^{V_2} \left(\frac{\partial P}{\partial T}\right)_V dV$. Evaluate this integral analytically.
->3. Prove that the entropy of expansion of a van der Waals gas exceeds that of an ideal gas across identical volumetric boundaries.
->
->**Step-by-Step Solution:**
->1. Substitute step 143 into step 142:
->$$ \Delta S = \int_{T_1}^{T_2} \left( \frac{A}{T} + B + C T + \frac{D}{T^3} \right) dT \tag{145} $$
->Decompose step 145 via vector space linearity:
->$$ \Delta S = A \int_{T_1}^{T_2} \frac{dT}{T} + B \int_{T_1}^{T_2} dT + C \int_{T_1}^{T_2} T\,dT + D \int_{T_1}^{T_2} T^{-3}\,dT \tag{146} $$
->By definition of the natural logarithm and its quotient property:
->$$ \int_{T_1}^{T_2} \frac{dT}{T} = \ln T_2 - \ln T_1 = \ln\left(\frac{T_2}{T_1}\right) \tag{147} $$
->Evaluating the remaining algebraic integrals via the Newton-Leibniz formula:
->$$ \int_{T_1}^{T_2} dT = T_2 - T_1 \tag{148} $$
->$$ \int_{T_1}^{T_2} T\,dT = \frac{1}{2}(T_2^2 - T_1^2) \tag{149} $$
->$$ \int_{T_1}^{T_2} T^{-3}\,dt = \left[ -\frac{1}{2T^2} \right]_{T_1}^{T_2} = \frac{1}{2}\left( \frac{1}{T_1^2} - \frac{1}{T_2^2} \right) = \frac{T_2^2 - T_1^2}{2 T_1^2 T_2^2} \tag{150} $$
->Summing the four components yields:
->$$ \Delta S = A \ln\left(\frac{T_2}{T_1}\right) + B(T_2 - T_1) + \frac{C}{2}(T_2^2 - T_1^2) + \frac{D(T_2^2 - T_1^2)}{2 T_1^2 T_2^2} \tag{151} $$
->2. Next, isolate pressure $P$ from the van der Waals equation of state in step 144:
->$$ P(T, V) = \frac{R T}{V - b} - \frac{a}{V^2} \tag{152} $$
->Differentiating partially with respect to $T$ holding volume $V$ fixed:
->$$ \left( \frac{\partial P}{\partial T} \right)_V = \frac{R}{V - b} \tag{153} $$
->Substituting step 153 into the isothermal entropy integral yields:
->$$ \Delta S_T = \int_{V_1}^{V_2} \frac{R}{V - b}\,dV \tag{154} $$
->Perform the change of variable $u = V - b$, so that $du = dV$, with parameter boundaries $u_1 = V_1 - b$ and $u_2 = V_2 - b$:
->$$ \Delta S_T = R \int_{V_1 - b}^{V_2 - b} \frac{du}{u} = R \ln\left( \frac{V_2 - b}{V_1 - b} \right) \tag{155} $$
->3. Finally, compare step 155 with the entropy of an ideal gas ($b = 0$), where $\Delta S_T^{\text{ideal}} = R \ln(V_2/V_1)$. Consider the quotient:
->$$ Q := \frac{V_2 - b}{V_1 - b} \tag{156} $$
->For an expansion, $V_2 > V_1 > b > 0$. Subtracting the ideal ratio yields:
->$$ \frac{V_2 - b}{V_1 - b} - \frac{V_2}{V_1} = \frac{V_1(V_2 - b) - V_2(V_1 - b)}{V_1(V_1 - b)} = \frac{b(V_2 - V_1)}{V_1(V_1 - b)} > 0 \tag{157} $$
->Because the natural logarithm is strictly increasing (as established in Theorem 3), step 157 implies:
->$$ \ln\left( \frac{V_2 - b}{V_1 - b} \right) > \ln\left( \frac{V_2}{V_1} \right) \implies \Delta S_T^{\text{vdW}} > \Delta S_T^{\text{ideal}} \tag{158} $$
->Physically, the excluded volume $b$ restricts the accessible spatial microstates; expanding a van der Waals gas releases a larger proportion of previously crowded configurational volume, generating a strictly larger entropy surge.
+>$$ \frac{|E_k - \frac{1}{2}m_0 v^2|}{\frac{1}{2}m_0 v^2} = \frac{m_0 c^2 R_1(\beta^2)}{\frac{1}{2}m_0 c^2 \beta^2} = \frac{2 R_1(\beta^2)}{\beta^2} \le \frac{3}{4}\frac{\beta^2}{(1 - \beta^2)^{5/2}} \le \frac{3}{4} \frac{0.01}{0.975} \approx 0.0077 \quad (0.77\%) \tag{124} $$
 
 >[!example]- Example: Non-Isothermal Atmospheric Barometric Formula and Aerodynamic Stagnation (Aerospace Engineering)
 >
@@ -1049,45 +927,45 @@ The Fundamental Theorem of Calculus guarantees that $F'(x_0) = f(x_0)$ when $f$ 
 >In atmospheric flight dynamics, predicting the stagnation pressure on the leading edge of a hypersonic aircraft requires determining the ambient atmospheric pressure profile $P(z)$ as a function of geometric altitude $z$. 
 >
 >The hydrostatic equilibrium of a vertical atmospheric column satisfies the differential relation:
->$$ \frac{dP}{dz} = -\rho(z) g \tag{159} $$
->where $g$ is the gravitational acceleration and $\rho(z)$ is the atmospheric air density. Assuming air behaves as an ideal gas with molar mass $M$ and universal gas constant $R$, the equation of state gives $\rho(z) = \frac{P(z) M}{R T(z)}$. Substituting into step 159 yields the separable differential equation:
->$$ \frac{1}{P}\frac{dP}{dz} = -\frac{g M}{R T(z)} \tag{160} $$
+>$$ \frac{dP}{dz} = -\rho(z) g \tag{142} $$
+>where $g$ is the gravitational acceleration and $\rho(z)$ is the atmospheric air density. Assuming air behaves as an ideal gas with molar mass $M$ and universal gas constant $R$, the equation of state gives $\rho(z) = \frac{P(z) M}{R T(z)}$. Substituting into step 142 yields the separable differential equation:
+>$$ \frac{1}{P}\frac{dP}{dz} = -\frac{g M}{R T(z)} \tag{143} $$
 >
 >**Problem Statement:**
->1. Integrate step 160 across an altitude window $[0, z]$ using the Fundamental Theorem of Calculus to derive the general non-isothermal barometric pressure equation in terms of the natural logarithm and accumulation mapping.
+>1. Integrate step 143 across an altitude window $[0, z]$ using the Fundamental Theorem of Calculus to derive the general non-isothermal barometric pressure equation in terms of the natural logarithm and accumulation mapping.
 >2. In the troposphere ($z \in [0, z_t]$ with $z_t \approx 11\,\text{km}$), the temperature profile exhibits a linear lapse rate $T(z) = T_0 - L z$, where $T_0$ is sea-level temperature and $L = -\frac{dT}{dz} > 0$. Evaluate the pressure profile $P(z)$ analytically via the change of variable formula.
 >3. For an aircraft flying at Mach number $\mathrm{Ma}$ at altitude $z$, the compressible aerodynamic stagnation pressure is $P_{\text{stag}}(z) = P(z) \left( 1 + \frac{\gamma - 1}{2}\mathrm{Ma}^2 \right)^{\frac{\gamma}{\gamma - 1}}$. Compute the stagnation pressure at $z = 5000\,\text{m}$ for $\mathrm{Ma} = 0.8$, given $T_0 = 288.15\,\text{K}$, $L = 0.0065\,\text{K/m}$, $P_0 = 101325\,\text{Pa}$, $g = 9.80665\,\text{m/s}^2$, $M = 0.0289644\,\text{kg/mol}$, $R = 8.31446\,\text{J/(mol}\cdot\text{K)}$, and $\gamma = 1.4$.
 >
 >**Step-by-Step Solution:**
->1. Integrate both sides of step 160 with respect to altitude from sea level $z = 0$ to altitude $z$:
->$$ \int_0^z \frac{1}{P(h)} \frac{dP}{dh}\,dh = -\frac{g M}{R} \int_0^z \frac{dh}{T(h)} \tag{161} $$
+>1. Integrate both sides of step 143 with respect to altitude from sea level $z = 0$ to altitude $z$:
+>$$ \int_0^z \frac{1}{P(h)} \frac{dP}{dh}\,dh = -\frac{g M}{R} \int_0^z \frac{dh}{T(h)} \tag{144} $$
 >By the change of variable formula on the left-hand side, setting $P = P(h) \implies dP = P'(h)dh$:
->$$ \int_0^z \frac{1}{P(h)} \frac{dP}{dh}\,dh = \int_{P_0}^{P(z)} \frac{dP}{P} = \ln P(z) - \ln P_0 = \ln\left( \frac{P(z)}{P_0} \right) \tag{162} $$
->Equating step 162 with step 161 and exponentiating yields the general barometric formula:
->$$ P(z) = P_0 \exp\left( -\frac{g M}{R} \int_0^z \frac{dh}{T(h)} \right) \tag{163} $$
+>$$ \int_0^z \frac{1}{P(h)} \frac{dP}{dh}\,dh = \int_{P_0}^{P(z)} \frac{dP}{P} = \ln P(z) - \ln P_0 = \ln\left( \frac{P(z)}{P_0} \right) \tag{145} $$
+>Equating step 145 with step 144 and exponentiating yields the general barometric formula:
+>$$ P(z) = P_0 \exp\left( -\frac{g M}{R} \int_0^z \frac{dh}{T(h)} \right) \tag{146} $$
 >2. Now, substitute the linear tropospheric lapse profile $T(h) = T_0 - L h$ into the accumulation integral:
->$$ I_T(z) := \int_0^z \frac{dh}{T_0 - L h} \tag{164} $$
+>$$ I_T(z) := \int_0^z \frac{dh}{T_0 - L h} \tag{147} $$
 >Introduce the change of variable $u = T_0 - L h \implies du = -L\,dh \implies dh = -\frac{1}{L}du$. The boundaries transform from $h = 0 \to u = T_0$ and $h = z \to u = T_0 - L z$. Substituting:
->$$ I_T(z) = -\frac{1}{L} \int_{T_0}^{T_0 - L z} \frac{du}{u} = \frac{1}{L} \int_{T_0 - L z}^{T_0} \frac{du}{u} = \frac{1}{L} \left[ \ln T_0 - \ln(T_0 - L z) \right] \tag{165} $$
+>$$ I_T(z) = -\frac{1}{L} \int_{T_0}^{T_0 - L z} \frac{du}{u} = \frac{1}{L} \int_{T_0 - L z}^{T_0} \frac{du}{u} = \frac{1}{L} \left[ \ln T_0 - \ln(T_0 - L z) \right] \tag{148} $$
 >Applying the quotient property of logarithms:
->$$ I_T(z) = -\frac{1}{L} \ln\left( \frac{T_0 - L z}{T_0} \right) = -\frac{1}{L} \ln\left( 1 - \frac{L z}{T_0} \right) \tag{166} $$
->Substitute step 166 into the exponential of step 163:
->$$ P(z) = P_0 \exp\left( -\frac{g M}{R} \left( -\frac{1}{L} \ln\left( 1 - \frac{L z}{T_0} \right) \right) \right) = P_0 \exp\left( \frac{g M}{R L} \ln\left( 1 - \frac{L z}{T_0} \right) \right) \tag{167} $$
+>$$ I_T(z) = -\frac{1}{L} \ln\left( \frac{T_0 - L z}{T_0} \right) = -\frac{1}{L} \ln\left( 1 - \frac{L z}{T_0} \right) \tag{149} $$
+>Substitute step 149 into the exponential of step 146:
+>$$ P(z) = P_0 \exp\left( -\frac{g M}{R} \left( -\frac{1}{L} \ln\left( 1 - \frac{L z}{T_0} \right) \right) \right) = P_0 \exp\left( \frac{g M}{R L} \ln\left( 1 - \frac{L z}{T_0} \right) \right) \tag{150} $$
 >Utilizing the power property of the natural logarithm $\exp(k \ln w) = w^k$:
->$$ P(z) = P_0 \left( 1 - \frac{L z}{T_0} \right)^{\frac{g M}{R L}} \tag{168} $$
->3. Finally, substitute the specified empirical flight parameters into step 168 at altitude $z = 5000\,\text{m}$:
+>$$ P(z) = P_0 \left( 1 - \frac{L z}{T_0} \right)^{\frac{g M}{R L}} \tag{151} $$
+>3. Finally, substitute the specified empirical flight parameters into step 151 at altitude $z = 5000\,\text{m}$:
 >Compute the dimensionless lapse exponent:
->$$ \alpha := \frac{g M}{R L} = \frac{(9.80665)(0.0289644)}{(8.31446)(0.0065)} = \frac{0.284044}{0.054044} \approx 5.2558 \tag{169} $$
+>$$ \alpha := \frac{g M}{R L} = \frac{(9.80665)(0.0289644)}{(8.31446)(0.0065)} = \frac{0.284044}{0.054044} \approx 5.2558 \tag{152} $$
 >Compute the temperature ratio at $z = 5000\,\text{m}$:
->$$ T(5000) = 288.15 - (0.0065)(5000) = 288.15 - 32.5 = 255.65\,\text{K} \tag{170} $$
->$$ 1 - \frac{L z}{T_0} = \frac{255.65}{288.15} \approx 0.88721 \tag{171} $$
+>$$ T(5000) = 288.15 - (0.0065)(5000) = 288.15 - 32.5 = 255.65\,\text{K} \tag{153} $$
+>$$ 1 - \frac{L z}{T_0} = \frac{255.65}{288.15} \approx 0.88721 \tag{154} $$
 >Evaluating ambient pressure:
->$$ P(5000) = 101325 \cdot (0.88721)^{5.2558} \approx 101325 \cdot 0.53341 \approx 54048\,\text{Pa} \tag{172} $$
+>$$ P(5000) = 101325 \cdot (0.88721)^{5.2558} \approx 101325 \cdot 0.53341 \approx 54048\,\text{Pa} \tag{155} $$
 >Compute the compressible stagnation pressure multiplier for $\gamma = 1.4$ and $\mathrm{Ma} = 0.8$:
->$$ \frac{\gamma - 1}{2}\mathrm{Ma}^2 = \frac{0.4}{2}(0.64) = 0.2 \cdot 0.64 = 0.128 \tag{173} $$
->$$ \frac{\gamma}{\gamma - 1} = \frac{1.4}{0.4} = 3.5 \tag{174} $$
->$$ \left( 1 + 0.128 \right)^{3.5} = (1.128)^{3.5} \approx 1.5243 \tag{175} $$
+>$$ \frac{\gamma - 1}{2}\mathrm{Ma}^2 = \frac{0.4}{2}(0.64) = 0.2 \cdot 0.64 = 0.128 \tag{156} $$
+>$$ \frac{\gamma}{\gamma - 1} = \frac{1.4}{0.4} = 3.5 \tag{157} $$
+>$$ \left( 1 + 0.128 \right)^{3.5} = (1.128)^{3.5} \approx 1.5243 \tag{158} $$
 >Multiplying ambient pressure by the stagnation factor:
->$$ P_{\text{stag}}(5000) = (54048\,\text{Pa})(1.5243) \approx 82385\,\text{Pa} \approx 82.39\,\text{kPa} \tag{176} $$
+>$$ P_{\text{stag}}(5000) = (54048\,\text{Pa})(1.5243) \approx 82385\,\text{Pa} \approx 82.39\,\text{kPa} \tag{159} $$
 >This calculation proves that high-altitude aerodynamic forces can be rigorously derived from first-principles real analysis via coordinate transformation of the hydrostatic equilibrium integral.
 

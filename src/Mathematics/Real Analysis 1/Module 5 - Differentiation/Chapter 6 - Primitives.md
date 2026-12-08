@@ -1,12 +1,12 @@
 ---
 dg-publish: true
 ---
-# The Concept of the Primitive Mapping
+# Primitive Mapping
 
 ### Definition and Fundamental Properties of Primitives
 In differential calculus, the operation of differentiation assigns to a differentiable function $F: I \to \mathbb{R}$ on an interval $I \subseteq \mathbb{R}$ its derivative mapping $f = F': I \to \mathbb{R}$. The inverse operational problem—determining a function whose instantaneous rate of change reproduces a prescribed target mapping $f$ across an entire domain—constitutes the foundational inquiry of *integral* calculus.
 
-Let $I \subseteq \mathbb{R}$ denote a non-degenerate interval (open, closed, or semi-infinite). A function $F: I \to \mathbb{R}$ is defined as a *primitive* (or *antiderivative*) of $f: I \to \mathbb{R}$ if $F$ is everywhere differentiable on $I$ and its derivative identically coincides with $f$ at every point of the domain: 
+Let $I \subseteq \mathbb{R}$ denote a non-degenerate interval—open, closed, or semi-infinite. A function $F: I \to \mathbb{R}$ is defined as a *primitive*/*antiderivative* of $f: I \to \mathbb{R}$ if $F$ is everywhere differentiable on $I$ and its derivative identically coincides with $f$ at every point of the domain: 
 $$
 \begin{gather}
 \textbf{Definition: Primitive Mapping} \\[5mm]
@@ -17,8 +17,7 @@ F'(x) = f(x) \quad \forall x \in I.
 $$
 (see [[Proof of Primitive Well-Definedness and Properties]])
 
-The operator mapping $F \mapsto F'$ represents a many-to-one transformation because the differentiation of an additive constant yields zero. Consequently, a primitive mapping is never strictly unique. The structure of the complete pre-image $D^{-1}(\{f\})$, termed the *indefinite integral* and traditionally denoted by $\int f(x) \, dx$, is governed by the topology of the underlying domain.
-
+The operator mapping $F \mapsto F'$ represents a many-to-one transformation because the differentiation of an additive constant yields zero. Consequently, a primitive mapping is never strictly unique. The structure of the complete pre-image $D^{-1}(\{f\})$, termed the *indefinite integral* and traditionally denoted by $\int f(x) \, dx$, is governed by the topology of the underlying domain: 
 $$
 \begin{gather}
 \textbf{Theorem: Kernel of the Differential Operator and } \\[2mm] 
@@ -73,10 +72,9 @@ $$
 (see [[Proof of Invariance of Primitives under Diffeomorphisms]])
 
 ### The Darboux Continuity Constraint for Primitives
-A fundamental question arises: Does every real mapping $f: I \to \mathbb{R}$ admit a primitive? The answer is negative. The existence of an antiderivative imposes rigid structural constraints upon the local and global geometry of $f$.
+Not every real mapping $f: I \to \mathbb{R}$ admits a primitive, as the existence of an antiderivative imposes rigid structural constraints upon the local and global geometry of $f$.
 
-By [[Chapter 3 - The Basic Theorems of Differential Calculus#The Darboux Intermediate-Value Property of Derivatives|Darboux's Theorem on Derivatives]], the derivative of any everywhere differentiable function on an interval possesses the *intermediate value property* (the Darboux property). Specifically, if $f = F'$, then for any two points $a, b \in I$ with $a < b$, the image $f([a, b])$ contains the entire closed interval bounded by $f(a)$ and $f(b)$.
-
+By [[Chapter 3 - The Basic Theorems of Differential Calculus#The Darboux Intermediate-Value Property of Derivatives|Darboux's Theorem on Derivatives]], the derivative of any everywhere differentiable function on an interval possesses the *intermediate value property*. Specifically, if $f = F'$, then for any two points $a, b \in I$ with $a < b$, the image $f([a, b])$ contains the entire closed interval bounded by $f(a)$ and $f(b)$: 
 $$
 \begin{gather}
 \textbf{Theorem: Darboux Obstruction to Antidifferentiation} \\[5mm]
@@ -116,7 +114,7 @@ $$
 The derivative $f(x)$ possesses an antiderivative everywhere on $\mathbb{R}$ by construction, yet $f(x)$ is discontinuous at $x = 0$ due to the persistent oscillation of $\cos(1/x)$ between $-1$ and $+1$ as $x \to 0$.
 
 ```easy-tikz
-title $\text{Phase Portrait of the Oscillatory Primitive and Discontinuous Derivative}$
+title $\text{Oscillatory Primitive and Discontinuous Derivative}$
 xlabel $x$
 ylabel $y$
 show x from -1.316 to 1.684 and y from -1.46 to 1.54
@@ -129,7 +127,6 @@ mark (0.0, 0.0), in green, large
 write "$F(x) = x^2 \\sin(1/x)$" at (-0.49, 0.5) in cyan, right
 write "$y = \\pm x^2$" at (0.5, 0) in orange, right
 write "$F'(0) = 0 \\text{ exists everywhere}$" at (-0.66, -0.5) in green, right
-
 ```
 
 ---
@@ -255,8 +252,7 @@ $$
 $$
 The first term yields a rational function for $n > 1$ or $\frac{B}{2}\ln(u^2 + a^2)$ for $n = 1$. The second term is resolved by the recursive reduction formula for $I_n(u/a)$.
 
-This decomposition reveals that every real rational function possesses an elementary primitive consisting exclusively of rational terms, logarithms of linear and quadratic factors, and arctangents of linear arguments.
-
+This decomposition reveals that every real rational function possesses an elementary primitive consisting exclusively of rational terms, logarithms of linear and quadratic factors, and arctangents of linear arguments: 
 $$
 \begin{gather}
 \textbf{Theorem: Ostrowsky's Rational Integral Criterion} \\[5mm]
@@ -273,8 +269,7 @@ $$
 # Transformation of Non-Rational and Trigonometric Classes
 
 ### Primitives of Rational Trigonometric Expressions: The Weierstrass Universal Substitution
-Integrands formulated as rational expressions of circular functions, $R(\sin x, \cos x)$, can be transformed into purely rational algebraic integrands through the *Weierstrass half-angle substitution*.
-
+Integrands formulated as rational expressions of circular functions, $R(\sin x, \cos x)$, can be transformed into purely rational algebraic integrands through the *Weierstrass half-angle substitution*: 
 $$
 \begin{gather}
 \textbf{Theorem: Weierstrass Universal Half-Angle Substitution} \\[5mm]
@@ -288,9 +283,8 @@ $$
 (see [[Proof of Weierstrass Universal Substitution Theorem]])
 
 The geometric underpinning of the Weierstrass substitution is the stereographic projection of the unit circle $u^2 + v^2 = 1$ from the point $(-1, 0)$ onto the vertical axis $u = 0$. Every ray through $(-1, 0)$ with slope $t$ intersects the unit circle at a unique point $(\cos x, \sin x)$:
-
 ```easy-tikz
-title $\text{Stereographic Projection and the Weierstrass Half-Angle Parameterization}$
+title $\text{Weierstrass Half-Angle Parameterization}$
 xlabel $u$
 ylabel $v$
 show x from -2.475 to 2.525 and y from -1.881 to 2.619
@@ -310,7 +304,6 @@ write "$(\\cos x, \\sin x)$" at (0.6, 1.05) in cyan, right
 write "$\\text{Projection Ray: } v = t(u + 1)$" at (-2.18, 1.35) in orange, right
 
 ```
-
 Although the substitution $t = \tan(x/2)$ is algebraically universal, it can inflate polynomial degrees. When integrands possess parity symmetries, specialized alternative transformations reduce computational overhead:
 1. If $R(-\sin x, \cos x) = -R(\sin x, \cos x)$ (odd in $\sin x$), the substitution $u = \cos x$ rationalizes the expression.
 2. If $R(\sin x, -\cos x) = -R(\sin x, \cos x)$ (odd in $\cos x$), the substitution $u = \sin x$ rationalizes the expression.
@@ -338,8 +331,7 @@ x = \frac{a x_2 - x_1 t^2}{a - t^2}, \quad dx = \frac{2a(x_2 - x_1)t}{(a - t^2)^
 $$
 (see [[Proof of the Three Euler Substitutions for Quadratic Irrationals]])
 
-A fundamental question regarding algebraic integrability was resolved by Pafnuty Chebyshev: Under what conditions can an irrational differential binomial be integrated in terms of elementary functions?
-
+A fundamental question regarding algebraic integrability was resolved by Pafnuty Chebyshev: Under what conditions can an irrational differential binomial be integrated in terms of elementary functions?: 
 $$
 \begin{gather}
 \textbf{Theorem: Chebyshev's Differential Binomial Integration Criterion} \\[5mm]

@@ -2,9 +2,7 @@
 dg-publish: true
 ---
 # Basic Lemmas Connected with Completeness
-In the study of real analysis, the [[Chapter 1 - Basic Properties of Real Numbers|Axiom of Completeness]] separates the set of real numbers $\mathbb{R}$ from the set of rational numbers $\mathbb{Q}$. It is the foundational principle that guarantees the real number line has no "gaps" or "holes." While Dedekind's Cut Principle and the Supremum and Infimum Principles establish this continuity algebraically and order-theoretically, this underlying reality can also be formulated in several geometrically and topologically intuitive ways.
-
-These alternative formulations are cited as the *basic lemmas of completeness*. In mathematical analysis, these lemmas serve as the operational machinery for proving the foundational theorems on limits and continuous functions.
+In the study of real analysis, the [[Chapter 1 - Basic Properties of Real Numbers|Axiom of Completeness]] separates the set of real numbers $\mathbb{R}$ from the set of rational numbers $\mathbb{Q}$. It is the foundational principle that guarantees the real number line has no "gaps" or "holes." While Dedekind's Cut Principle and the Supremum and Infimum Principles establish this continuity algebraically and order-theoretically, this underlying reality can also be formulated in several geometrically and topologically intuitive ways. These alternative formulations are cited as the *basic lemmas of completeness*.
 
 ---
 # The Nested Interval Lemma (Cauchy-Cantor Principle)
@@ -64,7 +62,7 @@ $$
 [a, b] \subset \bigcup_{i=1}^n U_{\alpha_i}
 \end{gather}
 $$
-(see [[Proof of the Borel-Lebesgue Principle|proof]])
+(see [[Proof of the Borel-Lebesgue Principle]])
 
 > [!info]+ Remark: Necessity of Boundedness and Closedness
 > For the Borel-Lebesgue Principle to hold, the interval must be both closed and bounded. For example, the open interval $(0, 1)$ is covered by the infinite family of open intervals $(1/n, 1)$ for $n \in \mathbb{N} \setminus \{1\}$, yet no finite subfamily can cover the entirety of $(0, 1)$. Similarly, the unbounded closed ray $[1, \infty)$ is covered by the open intervals $(0, n)$ for $n \in \mathbb{N}$, but admits no finite subcover.
@@ -91,7 +89,7 @@ $$
 \text{possesses at least one limit point in } \mathbb{R}.
 \end{gather}
 $$
-(see [[Proof of the Bolzano-Weierstrass Principle|proof]])
+(see [[Proof of the Bolzano-Weierstrass Principle]])
 
 > [!info]+ Remark: Equivalence of the Completeness Lemmas
 > The Cauchy-Cantor Principle, the Borel-Lebesgue Principle, and the Bolzano-Weierstrass Principle are inextricably linked. Within the framework of Archimedean ordered fields, each of these three lemmas is logically equivalent to the Axiom of Completeness. If any one of these principles (with the Archimedean property adjoined in the case of Cauchy-Cantor) is adopted as an axiom, the remaining lemmas—along with Dedekind's Cut Principle and the Supremum Principle—can be derived as theorems.
@@ -123,17 +121,14 @@ $$
 (see [[Proof that Different Axioms Can be Used]])
 
 >[!info]+ Remark: Different Paradigms
->It was mentioned in the [[Chapter 1 - Basic Rules of Logic|prelude of the very first chapter of Real Analysis]] that it is possible to construct a coherent and harmonious mathematical universe with different frameworks that lead to mostly the same conclusion. While the different approaches offered by various mathematicians throughout history would be too much to list in this single page, a good example of something being considered a theorem versus it being a self-evident axiom is the [[Proof that Induction Works|principle of induction]]. 
->
->- In standard first-order Peano Arithmetic, induction is an axiom that is provided for the [[Chapter 2 - The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers|natural numbers]]. This is evident in a branch such as *Number Theory*, where it provides a simple justification for why numerical sequences seemingly go on forever. 
->- In the case of these notes, which uses a simpler and watered-down version of Zermelo-Fraenkel set theory, the principle of induction must be proven to work by:
+> [[Prologue - Epicenter of the Mathematical Sciences|It is possible to construct a coherent and harmonious mathematical universe with different frameworks that lead to mostly the same conclusion]]. While the different approaches offered by various mathematicians throughout history would be too much to list in this single page, a good example of something being considered a theorem versus it being a self-evident axiom is the [[Proof that Induction Works|principle of induction]]: 
+>- In standard first-order Peano Arithmetic, induction is an axiom for [[Chapter 2 - The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers|natural numbers]]. This is evident in *Number Theory*, where it provides a simple justification for why numerical sequences seemingly go on forever. 
+>- In the case of this notes' treatment of Real Analysis, which uses a simpler version of Zermelo-Fraenkel set theory, the principle of induction must be proven to work by:
 >	- The axiom claiming that inductive sets exist.
 >	- The axiom of infinity. 
 >	- The well-ordering principle.
 >
->On the surface, the reader may feel that such a detail is useless. After all, researchers within the mathematical sciences remain collaborative in their efforts—with new knowledge being built on already-existing information. This is a valid remark to make, but the reader must also recognize that differing assumptions can lead to different ways of getting the same answer that makes using multiple differing paradigms difficult. 
->
->It is this problem that these notes are attempting to alleviate by having it operate within the same framework. While the notes do not claim to present any novel discoveries, the author and his AI agents still need to synthesize the existing knowledge to fit the framework because failure to do so will easily lead to contradictions and inconsistent notation. Anyone who has gone through a standard university course—whether undergraduate or postgraduate—or anyone who has attempted to teach themselves a mathematical science with disparate textbooks written by different authors will understand the trouble that comes with conflicting frameworks and assumptions. 
+>On the surface, such a detail appears useless. After all, researchers within the mathematical sciences remain collaborative in their efforts—with new knowledge being built on already-existing information. This is a valid remark, but it must also be recognized that differing assumptions can lead to different ways of getting the same answer that makes using multiple conflicting paradigms difficult. 
 
 
 

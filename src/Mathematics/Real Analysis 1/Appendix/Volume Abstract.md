@@ -56,13 +56,13 @@ Rather than preparing the reader for a timed examination, this volume is designe
 7. **Module 7: Multivariate Functions**
 	- [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|Basics of multivariate functions]]
 	- [[Chapter 2 - Limits and Continuity of Functions of Several Variables|Limits and continuity of multivariate functions]]
-8. **Module 8: Multivariate Differentiation** *(Forthcoming)*
-	- Linear structure on $\mathbb{R}^{m}$
-	- The differential of a multivariate function
-	- Basic laws of multivariate differentiation
-	- Basic facts concerning the differential calculus of multivariate functions
-	- The implicit function theorem and its corollaries
-	- Surfaces in $\mathbb{R}^{m}$ and the theory of constrained extrema
+8. **Module 8: Multivariate Differentiation**
+	- [[Chapter 1 - The Linear Structure on R^m|Linear structure on]] $\mathbb{R}^{m}$
+	- [[Chapter 2 - The Differential of a Function of Several Variables|The differential of a multivariate function]]
+	- [[Chapter 3 - The Basic Laws of Multivariate Differentiation|Basic laws of multivariate differentiation]]
+	- [[Chapter 4 - The Basic Facts of Multivariate Differentiation|Basic facts concerning the differential calculus of multivariate functions]]
+	- [[Chapter 5 - The Implicit Function Theorem|The implicit function theorem and its corollaries]]
+	- [[Chapter 6 - Some Corollaries of the Implicit Function Theorem|Surfaces]] in $\mathbb{R}^{m}$ and the theory of constrained extrema
 
 ---
 # Pedagogical Framework and Volume Architecture

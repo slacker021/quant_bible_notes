@@ -2,11 +2,10 @@
 dg-publish: true
 ---
 # Linearity, Product, and Quotient Laws of Differentiation
-Having established the multivariate differential as a local linear approximation $df(x) \in \mathcal{L}(T_x\mathbb{R}^m, T_{f(x)}\mathbb{R}^n)$ in [[Chapter 2 - The Differential of a Function of Several Variables]], the next stage of multivariate calculus develops the algebraic rules governing how differentiation interacts with linear combinations, pointwise products, quotients, compositions, and local inverses. Just as in single-variable calculus ([[Chapter 2 - The Basic Rules of Differentiation|Module 5, Chapter 2]]), these structural laws permit complex mappings to be differentiated systematically without returning to little-$o$ asymptotic expansions for every new formula.
+Having established the multivariate differential as a local linear approximation $df(x) \in \mathcal{L}(T_x\mathbb{R}^m, T_{f(x)}\mathbb{R}^n)$, the next stage of multivariate calculus develops the algebraic rules governing how differentiation interacts with linear combinations, pointwise products, quotients, compositions, and local inverses. Just as in single-variable calculus, these structural laws permit complex mappings to be differentiated systematically without returning to little-$o$ asymptotic expansions for every new formula.
 
 ### Linearity of Differentiation for Multivariate Mappings
-Because the space $\mathcal{L}(\mathbb{R}^m, \mathbb{R}^n)$ of linear transformations is itself a real vector space under pointwise addition and scalar multiplication ([[Chapter 1 - Vector Space of Linear Maps|Linear Analysis, Module 3]], [[Proof of Vector Space Structure of the Space of Linear Maps]]), differentiating a linear combination of two differentiable mappings produces the corresponding linear combination of their differentials.
-
+Because the space $\mathcal{L}(\mathbb{R}^m, \mathbb{R}^n)$ of linear transformations is itself a real vector space under pointwise addition and scalar multiplication , differentiating a linear combination of two differentiable mappings produces the corresponding linear combination of their differentials: 
 $$
 \begin{align}
 & \textbf{Theorem: Linearity of Differentiation for Multivariate Mappings} \\[5mm]
@@ -23,11 +22,10 @@ $$
 (see [[Proof of Linearity of Differentiation for Multivariate Mappings]])
 
 >[!danger]+ Intuition: Superposition of Tangent Linearizations
->If $f_1$ behaves locally near $x$ like its affine tangent $f_1(x) + L_1(x)h$ up to an error $o(\|h\|_2)$ and $f_2$ behaves locally like $f_2(x) + L_2(x)h$ up to $o(\|h\|_2)$, then multiplying by fixed scalars $\lambda_1, \lambda_2$ and adding cannot amplify higher-order remainders beyond $o(\|h\|_2)$ (by the triangle inequality of [[Chapter 1 - The Linear Structure on R^m]]). Thus the best linear approximation to $\lambda_1 f_1 + \lambda_2 f_2$ is simply the same linear combination of the individual tangent maps.
+>If $f_1$ behaves locally near $x$ like its affine tangent $f_1(x) + L_1(x)h$ up to an error $o(\|h\|_2)$ and $f_2$ behaves locally like $f_2(x) + L_2(x)h$ up to $o(\|h\|_2)$, then multiplying by fixed scalars $\lambda_1, \lambda_2$ and adding cannot amplify higher-order remainders beyond $o(\|h\|_2)$ . Thus the best linear approximation to $\lambda_1 f_1 + \lambda_2 f_2$ is simply the same linear combination of the individual tangent maps.
 
 ### Product and Quotient Rules for Scalar-Valued Functions
-Pointwise multiplication and division are defined when the codomain is $\mathbb{R}$ ($n = 1$). Whereas linearity requires only the vector-space structure of $\mathbb{R}^n$, differentiating a product $f \cdot g$ or a quotient $f / g$ mixes function values with linear differentials and requires continuity at $x$ (guaranteed by [[Proof that Differentiability Implies Continuity of a Multivariate Mapping]]) to keep $g$ bounded away from zero on a local neighborhood in the quotient case.
-
+Pointwise multiplication and division are defined when the codomain is $\mathbb{R}$ ($n = 1$). Whereas linearity requires only the vector-space structure of $\mathbb{R}^n$, differentiating a product $f \cdot g$ or a quotient $f / g$ mixes function values with linear differentials and requires continuity at $x$  to keep $g$ bounded away from zero on a local neighborhood in the quotient case: 
 $$
 \begin{align}
 & \textbf{Theorem: Product and Quotient Rules of Differentiation for Multivariate Scalar Functions} \\[5mm]
@@ -47,10 +45,9 @@ $$
 (see [[Proof of Product and Quotient Rules of Differentiation for Multivariate Scalar Functions]])
 
 >[!danger]+ Intuition: First-Order Bilinear Increments and Linearization of Reciprocals
->When both $f$ and $g$ shift by small increments $\Delta f$ and $\Delta g$, the product increment expands into three pieces: $g(x)\,\Delta f + f(x)\,\Delta g + \Delta f\,\Delta g$. Because boundedness of linear functionals ([[Proof of Boundedness and Uniform Continuity of Linear Maps on R^m]]) forces $|\Delta f|$ and $|\Delta g|$ to be at most $O(\|h\|_2)$, their cross term $\Delta f\,\Delta g$ decays as $O(\|h\|_2^2) = o(\|h\|_2)$ and disappears into the remainder, leaving only the two linear first-order terms. Similarly, for $g(x) \neq 0$, continuity preserves $|g(x+h)| > \frac{1}{2}|g(x)|$ nearby ([[Proof of the Local Properties of Continuous Mappings in R^m]]), so the reciprocal increment $\frac{1}{g(x+h)} - \frac{1}{g(x)}$ isolates $-\frac{L_g(x)h}{g^2(x)}$ plus a quadratic error $O(\|h\|_2^2) = o(\|h\|_2)$.
+>When both $f$ and $g$ shift by small increments $\Delta f$ and $\Delta g$, the product increment expands into three pieces: $g(x)\,\Delta f + f(x)\,\Delta g + \Delta f\,\Delta g$. Because boundedness of linear functionals forces $|\Delta f|$ and $|\Delta g|$ to be at most $O(\|h\|_2)$, their cross term $\Delta f\,\Delta g$ decays as $O(\|h\|_2^2) = o(\|h\|_2)$ and disappears into the remainder, leaving only the two linear first-order terms. Similarly, for $g(x) \neq 0$, continuity preserves $|g(x+h)| > \frac{1}{2}|g(x)|$ nearby, so the reciprocal increment $\frac{1}{g(x+h)} - \frac{1}{g(x)}$ isolates $-\frac{L_g(x)h}{g^2(x)}$ plus a quadratic error $O(\|h\|_2^2) = o(\|h\|_2)$.
 
-At any interior point $x \in \operatorname{int}(E)$, the unique differential fixes all coordinate partial derivatives and the Jacobi matrix ([[Proof of Uniqueness and Jacobian Matrix Representation of the Multivariate Differential]]). Translating *Theorem: Linearity of Differentiation for Multivariate Mappings* and *Theorem: Product and Quotient Rules of Differentiation for Multivariate Scalar Functions* through matrix linearity ([[Chapter 3 - Matrices|Linear Analysis, Module 3]], [[Proof of Linearity of Matrix Representation]]) yields the coordinatewise differentiation rules.
-
+At any interior point $x \in \operatorname{int}(E)$, the unique differential fixes all coordinate partial derivatives and the Jacobi matrix. Translating Linearity of Differentiation for Multivariate Mappings and Product and Quotient Rules of Differentiation for Multivariate Scalar Functions through matrix linearity yields the coordinatewise differentiation rules: 
 $$
 \begin{align}
 & \textbf{Corollary: Coordinate Partial-Derivative Rules for Linear Combinations, Products, and Quotients} \\[5mm]
@@ -70,8 +67,7 @@ $$
 $$
 (see [[Proof of Coordinate Partial-Derivative Rules for Linear Combinations, Products, and Quotients]])
 
-Extending the binary product rule inductively over any finite number of factors yields the multivariate Leibniz rule for products of $k$ scalar functions, a direct precursor to logarithmic differentiation later in this chapter.
-
+Extending the binary product rule inductively over any finite number of factors yields the multivariate Leibniz rule for products of $k$ scalar functions: 
 $$
 \begin{align}
 & \textbf{Corollary: Finite-Product Differential Rule for Multivariate Scalar Functions} \\[5mm]
@@ -87,17 +83,16 @@ $$
 (see [[Proof of Finite-Product Differential Rule for Multivariate Scalar Functions]])
 
 >[!warning]+ Warning: Interior-Point Uniqueness and Non-Sufficiency of Coordinate Partial Rules
->Two distinct hypotheses in *Corollary: Coordinate Partial-Derivative Rules for Linear Combinations, Products, and Quotients* demand careful attention:
->1. **Interiority is essential for Jacobi equalities:** At a non-interior limit point $x \in (E \cap E') \setminus \operatorname{int}(E)$, the coordinate partial derivatives $\partial_i f^j(x)$ need not even be defined (if coordinate slices fail to accumulate at $x$), and the differential itself need not be unique ([[Chapter 2 - The Differential of a Function of Several Variables]]). Statements involving $df(x)$ or $J_f(x)$ therefore require $x \in \operatorname{int}(E)$.
->2. **Coordinate partial rules do not certify differentiability of a combination from non-differentiable parts:** Although the one-dimensional coordinate rules hold whenever each $\partial_i f_1^j(x)$ and $\partial_i f_2^j(x)$ exists, the mere existence of all partial derivatives of $\lambda_1 f_1 + \lambda_2 f_2$ or $f \cdot g$ at $x$ does not make the resulting mapping differentiable unless $f_1, f_2$ (or $f, g$) are themselves differentiable at $x$, as established by [[Proof of Non-Sufficiency of Continuity and Partial Derivatives for Multivariate Differentiability]].
+>Two distinct hypotheses in Coordinate Partial-Derivative Rules for Linear Combinations, Products, and Quotients demand careful attention:
+>1. **Interiority is essential for Jacobi equalities:** At a non-interior limit point $x \in (E \cap E') \setminus \operatorname{int}(E)$, the coordinate partial derivatives $\partial_i f^j(x)$ need not even be defined (if coordinate slices fail to accumulate at $x$), and the differential itself need not be unique . Statements involving $df(x)$ or $J_f(x)$ therefore require $x \in \operatorname{int}(E)$.
+>2. **Coordinate partial rules do not certify differentiability of a combination from non-differentiable parts:** Although the one-dimensional coordinate rules hold whenever each $\partial_i f_1^j(x)$ and $\partial_i f_2^j(x)$ exists, the mere existence of all partial derivatives of $\lambda_1 f_1 + \lambda_2 f_2$ or $f \cdot g$ at $x$ does not make the resulting mapping differentiable unless $f_1, f_2$ (or $f, g$) are themselves differentiable at $x$.
 
 ---
 # Differentiation of Composite Mappings (The Chain Rule)
 Among all rules of differential calculus, the Chain Rule holds central conceptual status: it states that the operation of taking the tangent differential is functorial, converting composition of differentiable mappings between Euclidean spaces into composition of linear maps between their corresponding tangent spaces.
 
 ### The Chain Rule Between Euclidean Spaces
-Consider a mapping $f : X \to Y$ followed by $g : Y \to \mathbb{R}^k$, where $X \subseteq \mathbb{R}^m$ and $Y \subseteq \mathbb{R}^n$. If $f$ is approximated near $x$ by $L_f(x) : T_x\mathbb{R}^m \to T_{f(x)}\mathbb{R}^n$ and $g$ is approximated near $y = f(x)$ by $L_g(y) : T_y\mathbb{R}^n \to T_{g(y)}\mathbb{R}^k$, then chaining both local approximations produces the composite linear operator $L_g(y) \circ L_f(x)$.
-
+Consider a mapping $f : X \to Y$ followed by $g : Y \to \mathbb{R}^k$, where $X \subseteq \mathbb{R}^m$ and $Y \subseteq \mathbb{R}^n$. If $f$ is approximated near $x$ by $L_f(x) : T_x\mathbb{R}^m \to T_{f(x)}\mathbb{R}^n$ and $g$ is approximated near $y = f(x)$ by $L_g(y) : T_y\mathbb{R}^n \to T_{g(y)}\mathbb{R}^k$, then chaining both local approximations produces the composite linear operator $L_g(y) \circ L_f(x)$: 
 $$
 \begin{align}
 & \textbf{Theorem: Chain Rule for Mappings Between Euclidean Spaces} \\[5mm]
@@ -116,11 +111,6 @@ $$
 
 >[!danger]+ Intuition: Linearized Tangents Chained Across Intermediate Spaces
 >Under the multivariate microscope around $x$, a small tangent displacement $h \in T_x\mathbb{R}^m$ is mapped by $f$ to an intermediate displacement $t(h) = f(x + h) - f(x) \approx df(x)h$ anchored at $y = f(x)$ in $T_y\mathbb{R}^n$. Applying the microscope of $g$ at $y$ sends this intermediate vector to $g(y + t(h)) - g(y) \approx dg(y)t(h) \approx dg(y)(df(x)h)$. Both nonlinear errors—the distortion $\alpha(x; h)$ of $f$ pushed through the bounded linear operator $dg(y)$, and the distortion $\beta(y; t(h))$ of $g$ evaluated at a displacement of size $O(\|h\|_2)$—vanish faster than $\|h\|_2$.
-
->[!warning]+ Warning: Zero-Stagnation Guard and Interior-Point Hypotheses in the Chain Rule
->Two technical subtleties separate a rigorous multivariate Chain Rule from heuristic derivations:
->1. **Zero-stagnation guard ($t(h) = 0$):** Just as in one dimension ([[Chapter 2 - The Basic Rules of Differentiation|Module 5, Chapter 2]]), a naive proof that divides $\beta(y; t(h))$ by $\|t(h)\|_2 = \|f(x+h) - f(x)\|_2$ breaks down whenever $f(x+h) = f(x)$ occurs along displacements arbitrarily close to $h = 0$ (for example, when $f$ is locally constant or vanishes along a sequence $h_j \to 0$). Norm factorization from [[Chapter 1 - The Linear Structure on R^m]] writes $\|\beta(y; t)\|_2 = \eta(t)\|t\|_2$ on a punctured ball around $0$ with $\lim \eta(t) = 0$; extending $\eta(0) := 0$ makes $\eta$ continuous at $0$ and holds identically even when $t(h) = 0$, allowing composition of limits ([[Proof of the Local Properties of Continuous Mappings in R^m]]) without division by zero.
->2. **Interiority in both domain and intermediate image:** Uniqueness of $df(x)$ requires $x \in \operatorname{int}(X)$, while uniqueness of $dg(y)$ requires $y = f(x) \in \operatorname{int}(Y)$. Note that $x \in \operatorname{int}(X)$ alone does not force $f(x) \in \operatorname{int}(Y)$ (for instance, when $m < n$ and $Y = f(X)$ is a lower-dimensional curve or surface in $\mathbb{R}^n$). Thus Part 2 explicitly demands both $x \in \operatorname{int}(X)$ and $f(x) \in \operatorname{int}(Y)$.
 
 ##### Chain-Rule Composition of Tangent Differentials
 ```easy-tikz
@@ -161,8 +151,7 @@ draw a point at (6.0, 0.55) with label $d(g \circ f)(x) = dg(f(x)) \circ df(x)$,
 ```
 
 ### Jacobi Matrices, Componentwise Partials, and Differential Invariance
-When $x \in \operatorname{int}(X)$ and $y = f(x) \in \operatorname{int}(Y)$, representing $df(x)$, $dg(y)$, and $d(g \circ f)(x)$ in standard bases converts linear operator composition into matrix multiplication via [[Proof of Matrix of a Product of Linear Maps]] and [[Proof of Entry of a Matrix Product as Row-Times-Column]] ([[Chapter 3 - Matrices|Linear Analysis, Module 3]]), while expanding scalar differentials via [[Proof of Coordinate Projection Differentials and 1-Form Expansion]] yields the classical invariance of the first differential.
-
+When $x \in \operatorname{int}(X)$ and $y = f(x) \in \operatorname{int}(Y)$, representing $df(x)$, $dg(y)$, and $d(g \circ f)(x)$ in standard bases converts linear operator composition into matrix multiplication, while expanding scalar differentials yields the classical invariance of the first differential: 
 $$
 \begin{align}
 & \textbf{Corollary: Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule} \\[5mm]
@@ -184,7 +173,7 @@ $$
 (see [[Proof of the Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule]])
 
 >[!info]+ Remark: First-Order Differential Invariance Versus Higher-Order Failure
->Part 3 of *Corollary: Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule* explains why symbolic 1-form algebra works identically in independent and dependent variables: whether $dy^j$ is an independent dual-basis functional in $(T_y\mathbb{R}^n)'$ or denotes the pullback $df^j(x) = dy^j \circ df(x) \in (T_x\mathbb{R}^m)'$, the expression $dz^\ell = \partial_j g^\ell(y)\,dy^j$ holds without modification. This invariance is strictly a first-order phenomenon. For twice-differentiable maps ($m = n = k = 1$, $z(x) = g(f(x))$), differentiating $z'(x) = g'(f(x))f'(x)$ once more produces:
+>Part 3 of the Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule explains why symbolic 1-form algebra works identically in independent and dependent variables: whether $dy^j$ is an independent dual-basis functional in $(T_y\mathbb{R}^n)'$ or denotes the pullback $df^j(x) = dy^j \circ df(x) \in (T_x\mathbb{R}^m)'$, the expression $dz^\ell = \partial_j g^\ell(y)\,dy^j$ holds without modification. This invariance is strictly a first-order phenomenon. For twice-differentiable maps ($m = n = k = 1$, $z(x) = g(f(x))$), differentiating $z'(x) = g'(f(x))f'(x)$ once more produces:
 >$$
 >\begin{gather}
 >z''(x) = g''\bigl(f(x)\bigr)\bigl(f'(x)\bigr)^2 + g'\bigl(f(x)\bigr)f''(x), \tag{1}
@@ -211,7 +200,7 @@ $$
 >\gamma(\tau) := \bigl(C(\tau),\, T(\tau)\bigr) := \Bigl(2 e^{-\tau/2},\;\; 400 + 80\bigl(1 - e^{-\tau/2}\bigr)\Bigr). \tag{4}
 >\end{gather}
 >$$
->1. Evaluate the reactor state $(C_0, T_0) := \gamma(0)$ and the intermediate kinetic state $(u_0, w_0) := \Phi(C_0, T_0)$, verify the interior-point hypotheses of *Theorem: Chain Rule for Mappings Between Euclidean Spaces* and *Corollary: Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule*, and compute the Jacobi matrices $J_\Phi(C_0, T_0) \in \mathbb{R}^{2, 2}$ and $J_g(u_0, w_0) \in \mathbb{R}^{1, 2}$.
+>1. Evaluate the reactor state $(C_0, T_0) := \gamma(0)$ and the intermediate kinetic state $(u_0, w_0) := \Phi(C_0, T_0)$, verify the interior-point hypotheses of the Chain Rule for Mappings Between Euclidean Spaces and the Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule, and compute the Jacobi matrices $J_\Phi(C_0, T_0) \in \mathbb{R}^{2, 2}$ and $J_g(u_0, w_0) \in \mathbb{R}^{1, 2}$.
 >2. Compute $J_r(C_0, T_0) = J_g(u_0, w_0) J_\Phi(C_0, T_0)$ and interpret the opposite signs of $\partial_C r(C_0, T_0)$ and $\partial_T r(C_0, T_0)$ physically.
 >3. Determine the total axial reaction-rate derivative $\frac{d(r \circ \gamma)}{d\tau}(0)$ both via the matrix Chain Rule $J_r(C_0, T_0) J_\gamma(0)$ and via first-differential invariance $dr(C_0, T_0) = \partial_u g(u_0, w_0)\,du + \partial_w g(u_0, w_0)\,dw$ evaluated on $h = \gamma'(0)$.
 >
@@ -223,19 +212,19 @@ $$
 >k(400) = e^3 \exp\!\left(-\frac{1200}{400}\right) = 1\,\mathrm{s^{-1}}, \qquad K(400) = e^{-1} \exp\!\left(\frac{400}{400}\right) = 1\,\mathrm{m^3\cdot mol^{-1}}, \tag{5}
 >\end{gather}
 >$$
->so step 3 yields $(u_0, w_0) = (2, 2)$ and $r(2, 400) = g(2, 2) = \frac{2}{(1 + 2)^2} = \frac{2}{9}\,\mathrm{mol\cdot m^{-3}\cdot s^{-1}}$. Applying the one-dimensional Chain Rule ([[Chapter 2 - The Basic Rules of Differentiation|Module 5, Chapter 2]]) and [[Proof of the Master Catalog of Elementary Derivatives]] ([[Chapter 1 - Differentiable Functions|Module 5, Chapter 1]]) to $k(T)$ and $K(T)$ gives:
+>so step 3 yields $(u_0, w_0) = (2, 2)$ and $r(2, 400) = g(2, 2) = \frac{2}{(1 + 2)^2} = \frac{2}{9}\,\mathrm{mol\cdot m^{-3}\cdot s^{-1}}$. Applying the one-dimensional Chain Rule to $k(T)$ and $K(T)$ gives:
 >$$
 >\begin{gather}
 >k'(T) = k(T)\frac{T_a}{T^2} \implies k'(400) = 1 \cdot \frac{1200}{400^2} = \frac{3}{400}, \qquad K'(T) = -K(T)\frac{T_b}{T^2} \implies K'(400) = -1 \cdot \frac{400}{400^2} = -\frac{1}{400}. \tag{6}
 >\end{gather}
 >$$
->On the open set $G$, the functions $(C, T) \mapsto C$, $(C, T) \mapsto k(T)$, and $(C, T) \mapsto K(T)$ are differentiable by composition of coordinate projections ([[Chapter 2 - The Differential of a Function of Several Variables]]) and differentiable univariate maps (*Theorem: Chain Rule for Mappings Between Euclidean Spaces*). By *Theorem: Product and Quotient Rules of Differentiation for Multivariate Scalar Functions* and [[Proof of the Coordinatewise Characterization of Differentiability in R^n]] ([[Chapter 2 - The Differential of a Function of Several Variables]]), $\Phi$ is differentiable on $G$. Using step 5 and step 6 at $(C_0, T_0) = (2, 400)$ yields:
+>On the open set $G$, the functions $(C, T) \mapsto C$, $(C, T) \mapsto k(T)$, and $(C, T) \mapsto K(T)$ are differentiable by composition of coordinate projections and differentiable univariate maps. By the Product and Quotient Rules of Differentiation for Multivariate Scalar Functions , $\Phi$ is differentiable on $G$. Using step 5 and step 6 at $(C_0, T_0) = (2, 400)$ yields:
 >$$
 >\begin{gather}
 >J_\Phi(2, 400) = \begin{pmatrix} k(400) & C_0 k'(400) \\ K(400) & C_0 K'(400) \end{pmatrix} = \begin{pmatrix} 1 & \dfrac{3}{200} \\[2mm] 1 & -\dfrac{1}{200} \end{pmatrix} \in \mathbb{R}^{2, 2}. \tag{7}
 >\end{gather}
 >$$
->Similarly, on $Y = (0, \infty)^2$, $1 + w > 1 > 0$, so by *Theorem: Product and Quotient Rules of Differentiation for Multivariate Scalar Functions*, $g(u, w) = u/(1 + w)^2$ is differentiable on $Y$ with partial derivatives $\partial_u g(u, w) = (1 + w)^{-2}$ and $\partial_w g(u, w) = -2u(1 + w)^{-3}$, giving at $(u_0, w_0) = (2, 2)$:
+>Similarly, on $Y = (0, \infty)^2$, $1 + w > 1 > 0$, so by the Product and Quotient Rules of Differentiation for Multivariate Scalar Functions, $g(u, w) = u/(1 + w)^2$ is differentiable on $Y$ with partial derivatives $\partial_u g(u, w) = (1 + w)^{-2}$ and $\partial_w g(u, w) = -2u(1 + w)^{-3}$, giving at $(u_0, w_0) = (2, 2)$:
 >$$
 >\begin{gather}
 >J_g(2, 2) = \begin{pmatrix} \dfrac{1}{(1+2)^2} & -\dfrac{2(2)}{(1+2)^3} \end{pmatrix} = \begin{pmatrix} \dfrac{1}{9} & -\dfrac{4}{27} \end{pmatrix} \in \mathbb{R}^{1, 2}. \tag{8}
@@ -243,7 +232,7 @@ $$
 >$$
 >
 >**Step 2: Composite Jacobi Matrix and Kinetic Interpretation:**
->By *Corollary: Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule*, $r = g \circ \Phi$ is differentiable at $(2, 400)$ with Jacobi matrix formed by multiplying step 8 and step 7:
+>By the Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule, $r = g \circ \Phi$ is differentiable at $(2, 400)$ with Jacobi matrix formed by multiplying step 8 and step 7:
 >$$
 >\begin{gather}
 >J_r(2, 400) = J_g(2, 2)\,J_\Phi(2, 400) = \begin{pmatrix} \dfrac{1}{9} & -\dfrac{4}{27} \end{pmatrix}\begin{pmatrix} 1 & \dfrac{3}{200} \\[2mm] 1 & -\dfrac{1}{200} \end{pmatrix} = \begin{pmatrix} \dfrac{1}{9} - \dfrac{4}{27} & \dfrac{3}{1800} + \dfrac{4}{5400} \end{pmatrix} = \begin{pmatrix} -\dfrac{1}{27} & \dfrac{13}{5400} \end{pmatrix}. \tag{9}
@@ -252,7 +241,7 @@ $$
 >In step 9, $\partial_C r(2, 400) = -\frac{1}{27}\,\mathrm{s^{-1}} < 0$ reflects carbon monoxide self-inhibition: at high coverage $w_0 = K C_0 = 2$, adding reactant crowds available platinum sites faster than it raises surface collision frequency. Conversely, $\partial_T r(2, 400) = \frac{13}{5400}\,\mathrm{mol\cdot m^{-3}\cdot s^{-1}\cdot K^{-1}} > 0$ combines two reinforcing positive channels: Arrhenius rate acceleration ($\frac{3}{1800} = \frac{9}{5400}$) and thermal desorption of inhibiting adsorbates ($\frac{4}{5400}$).
 >
 >**Step 3: Total Trajectory Derivative and First-Differential Invariance:**
->Differentiating step 4 at $\tau = 0$ gives the tangent velocity column $J_\gamma(0) = \begin{pmatrix} C'(0) \\ T'(0) \end{pmatrix} = \begin{pmatrix} -1 \\ 40 \end{pmatrix} \in \mathbb{R}^{2, 1}$. Multiplying step 9 by $J_\gamma(0)$ via *Corollary: Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule* yields:
+>Differentiating step 4 at $\tau = 0$ gives the tangent velocity column $J_\gamma(0) = \begin{pmatrix} C'(0) \\ T'(0) \end{pmatrix} = \begin{pmatrix} -1 \\ 40 \end{pmatrix} \in \mathbb{R}^{2, 1}$. Multiplying step 9 by $J_\gamma(0)$ via the Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule yields:
 >$$
 >\begin{gather}
 >\frac{d(r \circ \gamma)}{d\tau}(0) = J_r(2, 400) J_\gamma(0) = \left(-\frac{1}{27}\right)(-1) + \left(\frac{13}{5400}\right)(40) = \frac{1}{27} + \frac{13}{135} = \frac{18}{135} = \frac{2}{15}\,\mathrm{mol\cdot m^{-3}\cdot s^{-1}}. \tag{10}
@@ -271,8 +260,7 @@ $$
 Partial derivatives measure rates of change strictly along the $m$ coordinate axes $e_1, \dots, e_m$. Extending this measurement to arbitrary displacement directions and smooth paths through an interior point $x_0 \in \operatorname{int}(E)$ reveals the geometric content of the differential covector $df(x_0)$ and motivates its Riesz dual vector, the gradient.
 
 ### Derivative Along a Vector and Trajectory Invariance
-Probing a real-valued function $f : E \to \mathbb{R}$ along the straight line $t \mapsto x_0 + tv$ produces a one-dimensional difference quotient whose limit defines the derivative along $v$.
-
+Probing a real-valued function $f : E \to \mathbb{R}$ along the straight line $t \mapsto x_0 + tv$ produces a one-dimensional difference quotient whose limit defines the derivative along $v$: 
 $$
 \begin{align}
 & \textbf{Definition: Derivative Along a Vector and Directional Derivative} \\[5mm]
@@ -289,7 +277,7 @@ $$
 $$
 
 >[!danger]+ Intuition: Probing a Surface Along an Arbitrary Ray
->Just as partial derivatives slice the graph of $f$ with vertical planes parallel to the coordinate axes ([[Chapter 2 - The Differential of a Function of Several Variables]]), $D_e f(x_0)$ slices the graph along the vertical plane spanned by the horizontal unit ray $e$ and the vertical value axis, measuring the instantaneous slope of that cross-section curve at $x_0$. Scaling the velocity vector from $e$ to $v = \|v\|_2 e$ scales the traversal speed proportionally, multiplying the temporal rate of change by $\|v\|_2$.
+>Just as partial derivatives slice the graph of $f$ with vertical planes parallel to the coordinate axes, $D_e f(x_0)$ slices the graph along the vertical plane spanned by the horizontal unit ray $e$ and the vertical value axis, measuring the instantaneous slope of that cross-section curve at $x_0$. Scaling the velocity vector from $e$ to $v = \|v\|_2 e$ scales the traversal speed proportionally, multiplying the temporal rate of change by $\|v\|_2$.
 
 >[!warning]+ Warning: Existence of All Directional Derivatives Does Not Imply Continuity or Differentiability
 >Possessing a finite derivative $D_v f(x_0)$ along *every* vector $v \in T_{x_0}\mathbb{R}^m$—and even satisfying linearity $D_{\lambda_1 v_1 + \lambda_2 v_2} f(x_0) = \lambda_1 D_{v_1} f(x_0) + \lambda_2 D_{v_2} f(x_0)$—still probes only straight rays and therefore implies neither continuity nor multivariate differentiability at $x_0$.
@@ -301,10 +289,9 @@ $$
 >   \end{gather}
 >   $$
 >   Every straight line $t \mapsto t v = (t v^1, t v^2)$ intersects the punctured parabola $x^2 = (x^1)^2 \neq 0$ at most at $t = v^2 / (v^1)^2$ (when $v^1, v^2 \neq 0$) and never for sufficiently small $t \neq 0$. Thus $g(t v) = 0$ near $t = 0$ and $D_v g(0, 0) = 0$ for every $v \in \mathbb{R}^2$, yet $g(1/k, 1/k^2) = 1 \not\to 0 = g(0, 0)$, so $g$ is discontinuous and non-differentiable at $(0, 0)$.
->2. **Continuous counterexamples:** Even when $f$ is globally continuous on $\mathbb{R}^2$ and possesses all directional derivatives $D_v f(0, 0)$ (as in $\Phi$ and $\Psi$ of [[Proof of Non-Sufficiency of Continuity and Partial Derivatives for Multivariate Differentiability]]), nonlinear curvature along curved paths destroys $o(\|h\|_2)$ control.
+>2. **Continuous counterexamples:** Even when $f$ is globally continuous on $\mathbb{R}^2$ and possesses all directional derivatives $D_v f(0, 0)$, nonlinear curvature along curved paths destroys $o(\|h\|_2)$ control.
 
-When $f$ *is* differentiable at $x_0 \in \operatorname{int}(E)$, the Chain Rule immediately upgrades straight-line directional derivatives to arbitrary differentiable curves $\gamma$ passing through $x_0$ with velocity $v$, showing that $(f \circ \gamma)'(0)$ depends only on the tangent vector $v = \gamma'(0)$ and is linear in $v$.
-
+When $f$ *is* differentiable at $x_0 \in \operatorname{int}(E)$, the Chain Rule immediately upgrades straight-line directional derivatives to arbitrary differentiable curves $\gamma$ passing through $x_0$ with velocity $v$, showing that $(f \circ \gamma)'(0)$ depends only on the tangent vector $v = \gamma'(0)$ and is linear in $v$: 
 $$
 \begin{align}
 & \textbf{Proposition: Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative} \\[5mm]
@@ -324,8 +311,7 @@ $$
 (see [[Proof of Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative]])
 
 ### The Gradient Vector and Extremal Ascent
-The differential $df(x_0)$ is a linear functional in the dual space $(T_{x_0}\mathbb{R}^m)'$ ([[Chapter 6 - Duality|Linear Analysis, Module 3]]). Equipping the tangent space $T_{x_0}\mathbb{R}^m$ with an inner product $\langle \cdot, \cdot \rangle$ invokes [[Proof of the Riesz Representation Theorem via Orthogonal Complements]] ([[Chapter 3 - Orthogonal Complements and Minimization Problems|Linear Analysis, Module 6]]) to convert this covector canonically into an anchored tangent vector.
-
+The differential $df(x_0)$ is a linear functional in the dual space $(T_{x_0}\mathbb{R}^m)'$. Equipping the tangent space $T_{x_0}\mathbb{R}^m$ with an inner product $\langle \cdot, \cdot \rangle$ allows the Riesz Representation Theorem to convert this covector canonically into an anchored tangent vector: 
 $$
 \begin{align}
 & \textbf{Definition: Gradient of a Differentiable Function at a Point} \\[5mm]
@@ -344,16 +330,15 @@ $$
 >A differential $df(x_0)$ acts on a displacement $v$ to return a scalar rate of change; by itself, $df(x_0)$ is an element of the dual space $(T_{x_0}\mathbb{R}^m)'$ rather than a direction arrow in $T_{x_0}\mathbb{R}^m$. Introducing an inner product pairs each covector uniquely with an anchored arrow $\nabla f(x_0) \in T_{x_0}\mathbb{R}^m$ whose inner product with any velocity $v$ reproduces the directional derivative $D_v f(x_0)$.
 
 >[!info]+ Remark: Gradient Vectors Versus Differential 1-Forms Under Non-Cartesian Metrics
->Whereas the differential 1-form $df(x_0) = \partial_i f(x_0)\,dx^i$ depends only on the linear coordinate structure of $\mathbb{R}^m$, the gradient vector $\nabla f(x_0)$ depends on the chosen inner product $\langle \cdot, \cdot \rangle$. In an arbitrary basis $\{e_1, \dots, e_m\}$ with metric tensor $g_{ij} := \langle e_i, e_j \rangle$ ([[Chapter 1 - The Linear Structure on R^m]]) and inverse matrix $(g^{ij}) := (g_{ij})^{-1}$, requiring $df(x_0)v = \langle \nabla_g f(x_0), v \rangle$ for all $v = v^j e_j$ yields:
+>Whereas the differential 1-form $df(x_0) = \partial_i f(x_0)\,dx^i$ depends only on the linear coordinate structure of $\mathbb{R}^m$, the gradient vector $\nabla f(x_0)$ depends on the chosen inner product $\langle \cdot, \cdot \rangle$. In an arbitrary basis $\{e_1, \dots, e_m\}$ with metric tensor $g_{ij} := \langle e_i, e_j \rangle$ and inverse matrix $(g^{ij}) := (g_{ij})^{-1}$, requiring $df(x_0)v = \langle \nabla_g f(x_0), v \rangle$ for all $v = v^j e_j$ yields:
 >$$
 >\begin{gather}
 >g_{ij}\,(\nabla_g f(x_0))^i v^j = \partial_j f(x_0) v^j \implies \bigl(\nabla_g f(x_0)\bigr)^i = g^{ij}\,\partial_j f(x_0). \tag{13}
 >\end{gather}
 >$$
->Thus $\partial_1 f(x_0), \dots, \partial_m f(x_0)$ are the components of the *covector* $df(x_0)$, and they coincide numerically with the components of the *vector* $\nabla f(x_0)$ in step 13 precisely when $g_{ij} = \delta_{ij}$ (orthonormal Cartesian coordinates).
+>Thus $\partial_1 f(x_0), \dots, \partial_m f(x_0)$ are the components of the *covector* $df(x_0)$, and they coincide numerically with the components of the *vector* $\nabla f(x_0)$ in step 13 precisely when $g_{ij} = \delta_{ij}$.
 
-In Cartesian coordinates with the standard Euclidean inner product, Fourier expansion in an orthonormal basis ([[Chapter 2 - Orthonormal Bases|Linear Analysis, Module 6]]) and [[Proof of the Cauchy-Schwarz Inequality]] ([[Chapter 1 - Inner Products and Norms|Linear Analysis, Module 6]]) identify both the explicit components of $\nabla f(x_0)$ and its extremal directional property.
-
+In Cartesian coordinates with the standard Euclidean inner product, Fourier expansion in an orthonormal basis and the Cauchy-Schwartz Inequality identify both the explicit components of $\nabla f(x_0)$ and its extremal directional property: 
 $$
 \begin{align}
 & \textbf{Proposition: Cartesian Representation and Extremal Ascent Property of the Gradient} \\[5mm]
@@ -418,12 +403,12 @@ draw a point at (5.65, 3.85) with label $\text{proj} = \|\nabla f(x_0)\|_2 \cos\
 >\end{gather}
 >$$
 >1. Verify that $\theta$ is differentiable at the anchor state $p_0 := \gamma(0) = (1, 1, 2) \in \operatorname{int}(G)$, and determine the Cartesian gradient vector $\nabla \theta(p_0)$ together with its Euclidean norm $\|\nabla \theta(p_0)\|_2$.
->2. Compute the instantaneous potential-temperature rate $\left.\frac{d}{dt}\theta(\gamma(t))\right|_{t=0}$ recorded by the radiosonde via *Proposition: Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative*, and verify that an alternative curved ascent $\tilde{\gamma}(t) := \bigl(1 + 0.2t + t^2,\; 1 - 0.2t,\; 2 + 0.1 t\cos t\bigr)$ yields the exact same instantaneous rate at $t = 0$.
+>2. Compute the instantaneous potential-temperature rate $\left.\frac{d}{dt}\theta(\gamma(t))\right|_{t=0}$ recorded by the radiosonde via Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative, and verify that an alternative curved ascent $\tilde{\gamma}(t) := \bigl(1 + 0.2t + t^2,\; 1 - 0.2t,\; 2 + 0.1 t\cos t\bigr)$ yields the exact same instantaneous rate at $t = 0$.
 >3. Determine the unit flight direction $e$, the spatial directional derivative $D_e \theta(p_0)$, the cosine $\cos\phi$ of the alignment angle between $e$ and $\nabla \theta(p_0)$, the steepest-ascent direction $e_+$, and a horizontal isentropic unit direction $u \in S(0; 1)$ along which $D_u \theta(p_0) = 0$.
 >
 >**Solution:**
 >**Step 1: Differentiability and Gradient Vector at $p_0 = (1, 1, 2)$:**
->On the open set $G = \mathbb{R}^2 \times (0, 20)$, $z \in (0, 20)$ ensures $z/2 > 0$ and $1 + (x^1)^2 + (x^2)^2 \ge 1 > 0$. Because coordinate projections, linear functions, polynomials, $\ln$ on $(0, \infty)$ ([[Proof of the Structural and Analytic Properties of the Natural Logarithm]]), and non-vanishing quotients are differentiable, *Theorem: Linearity of Differentiation for Multivariate Mappings*, *Theorem: Product and Quotient Rules of Differentiation for Multivariate Scalar Functions*, and *Theorem: Chain Rule for Mappings Between Euclidean Spaces* establish that $\theta$ is differentiable everywhere on $G$. Because $G$ is open, $p_0 = (1, 1, 2) \in \operatorname{int}(G)$. Differentiating step 14 partially at $(x^1, x^2, z)$ gives:
+>On the open set $G = \mathbb{R}^2 \times (0, 20)$, $z \in (0, 20)$ ensures $z/2 > 0$ and $1 + (x^1)^2 + (x^2)^2 \ge 1 > 0$. Because coordinate projections, linear functions, polynomials, the [[Proof of the Structural and Analytic Properties of the Natural Logarithm|natural logarithm]] $\ln$ on $(0, \infty)$, and non-vanishing quotients are differentiable, Linearity of Differentiation for Multivariate Mappings, Product and Quotient Rules of Differentiation for Multivariate Scalar Functions, and the Chain Rule for Mappings Between Euclidean Spaces establish that $\theta$ is differentiable everywhere on $G$. Because $G$ is open, $p_0 = (1, 1, 2) \in \operatorname{int}(G)$. Differentiating step 14 partially at $(x^1, x^2, z)$ gives:
 >$$
 >\begin{align}
 >\frac{\partial \theta}{\partial x^1}(x^1, x^2, z) &= \frac{12\bigl(1 + (x^1)^2 + (x^2)^2\bigr) - (12 x^1 - 3 x^2)(2 x^1)}{\bigl(1 + (x^1)^2 + (x^2)^2\bigr)^2}, \nonumber \\[2mm]
@@ -436,7 +421,7 @@ draw a point at (5.65, 3.85) with label $\text{proj} = \|\nabla f(x_0)\|_2 \cos\
 >\partial_1 \theta(p_0) = \frac{12(3) - 9(2)}{9} = 2, \qquad \partial_2 \theta(p_0) = \frac{-3(3) - 9(2)}{9} = -3, \qquad \partial_3 \theta(p_0) = 4 + \frac{4}{2} = 6. \tag{17}
 >\end{gather}
 >$$
->By *Proposition: Cartesian Representation and Extremal Ascent Property of the Gradient*, step 17 yields the gradient vector and its magnitude:
+>By Cartesian Representation and Extremal Ascent Property of the Gradient, step 17 yields the gradient vector and its magnitude:
 >$$
 >\begin{gather}
 >\nabla \theta(p_0) = (2,\, -3,\, 6)\,\mathrm{K\cdot km^{-1}}, \qquad \|\nabla \theta(p_0)\|_2 = \sqrt{2^2 + (-3)^2 + 6^2} = \sqrt{49} = 7\,\mathrm{K\cdot km^{-1}}. \tag{18}
@@ -450,13 +435,13 @@ draw a point at (5.65, 3.85) with label $\text{proj} = \|\nabla f(x_0)\|_2 \cos\
 >v := \gamma'(0) = (0.2,\, -0.2,\, 0.1)\,\mathrm{km\cdot min^{-1}}, \qquad \|v\|_2 = \sqrt{0.2^2 + (-0.2)^2 + 0.1^2} = \sqrt{0.09} = 0.3\,\mathrm{km\cdot min^{-1}}. \tag{19}
 >\end{gather}
 >$$
->By *Proposition: Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative* and *Definition: Gradient of a Differentiable Function at a Point*, combining step 18 and step 19 yields:
+>By Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative and the Gradient of a Differentiable Function at a Point, combining step 18 and step 19 yields:
 >$$
 >\begin{gather}
 >\left.\frac{d}{dt}\theta\bigl(\gamma(t)\bigr)\right|_{t=0} = D_v \theta(p_0) = \langle \nabla \theta(p_0), v \rangle = 2(0.2) + (-3)(-0.2) + 6(0.1) = 0.4 + 0.6 + 0.6 = 1.6\,\mathrm{K\cdot min^{-1}}. \tag{20}
 >\end{gather}
 >$$
->For the alternative curved ascent $\tilde{\gamma}(t) = (1 + 0.2t + t^2,\, 1 - 0.2t,\, 2 + 0.1t\cos t)$, evaluating at $t = 0$ gives $\tilde{\gamma}(0) = (1, 1, 2) = p_0$ and $\tilde{\gamma}'(0) = (0.2, -0.2, 0.1) = v$ (so $\tilde{\gamma}(t) = p_0 + t v + \alpha(t)$ with $\alpha(t) = (t^2, 0, 0.1t(\cos t - 1)) = o(t)$). By trajectory invariance in *Proposition: Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative*, $\left.\frac{d}{dt}\theta(\tilde{\gamma}(t))\right|_{t=0} = D_v \theta(p_0) = 1.6\,\mathrm{K\cdot min^{-1}}$ identically, regardless of horizontal acceleration.
+>For the alternative curved ascent $\tilde{\gamma}(t) = (1 + 0.2t + t^2,\, 1 - 0.2t,\, 2 + 0.1t\cos t)$, evaluating at $t = 0$ gives $\tilde{\gamma}(0) = (1, 1, 2) = p_0$ and $\tilde{\gamma}'(0) = (0.2, -0.2, 0.1) = v$ (so $\tilde{\gamma}(t) = p_0 + t v + \alpha(t)$ with $\alpha(t) = (t^2, 0, 0.1t(\cos t - 1)) = o(t)$). By trajectory invariance in Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative, $\left.\frac{d}{dt}\theta(\tilde{\gamma}(t))\right|_{t=0} = D_v \theta(p_0) = 1.6\,\mathrm{K\cdot min^{-1}}$ identically, regardless of horizontal acceleration.
 >
 >**Step 3: Directional Cosine, Extremal Ascent, and Isentropic Direction:**
 >Normalizing $v$ in step 19 produces the unit flight direction $e := \frac{v}{\|v\|_2} = \bigl(\frac{2}{3}, -\frac{2}{3}, \frac{1}{3}\bigr)$. By step 18 and step 20, the spatial directional derivative and alignment cosine are:
@@ -465,11 +450,11 @@ draw a point at (5.65, 3.85) with label $\text{proj} = \|\nabla f(x_0)\|_2 \cos\
 >D_e \theta(p_0) = \frac{D_v \theta(p_0)}{\|v\|_2} = \frac{1.6}{0.3} = \frac{16}{3} \approx 5.3333\,\mathrm{K\cdot km^{-1}}, \qquad \cos\phi = \frac{D_e \theta(p_0)}{\|\nabla \theta(p_0)\|_2} = \frac{16/3}{7} = \frac{16}{21} \approx 0.7619 \quad (\phi \approx 40.37^\circ). \tag{21}
 >\end{gather}
 >$$
->By *Proposition: Cartesian Representation and Extremal Ascent Property of the Gradient*, the maximum spatial rate of increase at $p_0$ is $\|\nabla \theta(p_0)\|_2 = 7\,\mathrm{K\cdot km^{-1}}$ along $e_+ := \frac{1}{7}(2, -3, 6)$ (corresponding to $7 \times 0.3 = 2.1\,\mathrm{K\cdot min^{-1}}$ at airspeed $0.3\,\mathrm{km\cdot min^{-1}}$). Finally, setting $e^3 = 0$ in $\langle \nabla \theta(p_0), u \rangle = 2 u^1 - 3 u^2 + 6 u^3 = 0$ isolates the horizontal isentropic direction $u := \frac{1}{\sqrt{13}}(3, 2, 0) \in S(0; 1)$, satisfying $D_u \theta(p_0) = \frac{2(3) - 3(2)}{\sqrt{13}} = 0\,\mathrm{K\cdot km^{-1}}$.
+>By Cartesian Representation and Extremal Ascent Property of the Gradient, the maximum spatial rate of increase at $p_0$ is $\|\nabla \theta(p_0)\|_2 = 7\,\mathrm{K\cdot km^{-1}}$ along $e_+ := \frac{1}{7}(2, -3, 6)$ (corresponding to $7 \times 0.3 = 2.1\,\mathrm{K\cdot min^{-1}}$ at airspeed $0.3\,\mathrm{km\cdot min^{-1}}$). Finally, setting $e^3 = 0$ in $\langle \nabla \theta(p_0), u \rangle = 2 u^1 - 3 u^2 + 6 u^3 = 0$ isolates the horizontal isentropic direction $u := \frac{1}{\sqrt{13}}(3, 2, 0) \in S(0; 1)$, satisfying $D_u \theta(p_0) = \frac{2(3) - 3(2)}{\sqrt{13}} = 0\,\mathrm{K\cdot km^{-1}}$.
 
 ---
 # Differentiation of an Inverse Mapping
-In single-variable calculus ([[Chapter 2 - The Basic Rules of Differentiation|Module 5, Chapter 2]], [[Proof of The Derivative of an Inverse Function]]), if a bijection $f$ has a continuous inverse at $y = f(x)$ and a non-zero derivative $f'(x) \neq 0$, then $f^{-1}$ is differentiable at $y$ with derivative $1/f'(x)$. In higher dimensions, non-vanishing of a scalar derivative is replaced by invertibility of the tangent differential $df(x) : T_x\mathbb{R}^m \to T_y\mathbb{R}^m$ (equivalently, $\det J_f(x) \neq 0$).
+In [[Chapter 2 - The Basic Rules of Differentiation|single-variable calculus]], as shown in the [[Proof of The Derivative of an Inverse Function|derivative of an inverse function theorem]], if a bijection $f$ has a continuous inverse at $y = f(x)$ and a non-zero derivative $f'(x) \neq 0$, then $f^{-1}$ is differentiable at $y$ with derivative $1/f'(x)$. In higher dimensions, non-vanishing of a scalar derivative is replaced by invertibility of the tangent differential $df(x) : T_x\mathbb{R}^m \to T_y\mathbb{R}^m$ (equivalently, $\det J_f(x) \neq 0$).
 
 ### Inverse Tangent Mappings and Jacobian Inversion
 When a local bijection $f : U(x) \to V(y)$ between open neighborhoods in $\mathbb{R}^m$ is differentiable at $x$ with an invertible differential $df(x)$, continuity of $f^{-1}$ at $y$ ensures that the inverse mapping $f^{-1}$ inherits differentiability at $y$ and that its differential equals the operator inverse $[df(x)]^{-1}$.
@@ -493,10 +478,10 @@ $$
 >If the Chain Rule holds for both $f$ and $f^{-1}$, differentiating the identity $f^{-1}(f(u)) = u$ forces $d(f^{-1})(y) \circ df(x) = \mathrm{id}_{T_x\mathbb{R}^m}$, leaving $[df(x)]^{-1}$ as the only candidate differential for $f^{-1}$ at $y$. Establishing that $f^{-1}$ actually *is* differentiable—rather than assuming it in advance—requires showing that the inverse increment $h(t) = f^{-1}(y + t) - x$ shrinks at worst proportionally to $\|t\|_2$, which is controlled quantitatively by the operator norm $M := \bigl\|[df(x)]^{-1}\bigr\|_{\mathrm{op}}$ together with continuity of $f^{-1}$ at $y$.
 
 >[!warning]+ Warning: Necessity of Local Bijectivity, Continuity of the Inverse, and Operator-Norm Control
->Three hypotheses in *Theorem: Derivative of an Inverse Mapping Between Euclidean Spaces* serve distinct logical roles:
->1. **Differentiability and invertibility at a single point do not establish local bijectivity:** Unlike the full Inverse Function Theorem for $C^1$ mappings (proved in Chapter 6 via the Contraction Mapping Principle), pointwise differentiability at $x$ with $\det J_f(x) \neq 0$ does not guarantee that $f$ is injective or has an open image around $x$; hence bijectivity onto an open set $V(y)$ and continuity of $f^{-1}$ at $y$ must be assumed explicitly here.
+>Three hypotheses in Derivative of an Inverse Mapping Between Euclidean Spaces serve distinct logical roles:
+>1. **Differentiability and invertibility at a single point do not establish local bijectivity:** Unlike the full Inverse Function Theorem for $C^1$ mappings , pointwise differentiability at $x$ with $\det J_f(x) \neq 0$ does not guarantee that $f$ is injective or has an open image around $x$; hence bijectivity onto an open set $V(y)$ and continuity of $f^{-1}$ at $y$ must be assumed explicitly here.
 >2. **Continuity of $f^{-1}$ at $y$ is essential:** Continuity guarantees that small target shifts $t \in B(0; \delta_1)$ produce inverse displacements $h(t)$ inside the small ball $B(0; \delta_0)$ where the remainder $\alpha(x; h)$ of $f$ is strictly dominated by $\frac{1}{2M}\|h\|_2$.
->3. **Role of the operator norm $M = \bigl\|[df(x)]^{-1}\bigr\|_{\mathrm{op}}$:** Applying $[df(x)]^{-1}$ to $t(h) = df(x)h + \alpha(x; h)$ and bounding via [[Proof of Boundedness and Uniform Continuity of Linear Maps on R^m]] yields $\|h\|_2 \le 2M\|t(h)\|_2$ locally, converting $h(t) = O(\|t\|_2)$ into $\alpha(x; h(t)) = o(\|t\|_2)$ without circularity.
+>3. **Role of the operator norm $M = \bigl\|[df(x)]^{-1}\bigr\|_{\mathrm{op}}$:** Applying $[df(x)]^{-1}$ to $t(h) = df(x)h + \alpha(x; h)$ and bounding via the [[Proof of Boundedness and Uniform Continuity of Linear Maps on R^m|boundedness of linear maps on]] $\mathbb{R}^m$ yields $\|h\|_2 \le 2M\|t(h)\|_2$ locally, converting $h(t) = O(\|t\|_2)$ into $\alpha(x; h(t)) = o(\|t\|_2)$ without circularity.
 
 >[!example]- Example: Planar Two-Link Robotic Manipulator Inverse Jacobian and Joint-Velocity Bounds (Robotics)
 >**Premise:** Consider a planar two-link revolute robotic manipulator with rigid link lengths $L_1 = 2\,\mathrm{m}$ and $L_2 = 1\,\mathrm{m}$, whose forward kinematics mapping $f : U \to V$ converts joint-angle configurations $q = (\theta_1, \theta_2) \in U$ (in $\mathrm{rad}$) into end-effector Cartesian coordinates $x = (x^1, x^2) \in V$ (in $\mathrm{m}$) via:
@@ -506,9 +491,9 @@ $$
 >\end{gather}
 >$$
 >restricted to the open elbow-up joint domain $U := \bigl(-\frac{\pi}{2}, \frac{\pi}{2}\bigr) \times (0, \pi) \subset \mathbb{R}^2$ and its image $V := f(U) \subset \mathbb{R}^2$.
->1. Verify explicitly that $V$ is open in $\mathbb{R}^2$, that $f : U \to V$ is a bijection, and that its inverse kinematics mapping $f^{-1} : V \to U$ is continuous everywhere on $V$ (by exhibiting closed-form formulas for $\theta_2(x)$ and $\theta_1(x)$).
->2. Fix the right-angle elbow configuration $q_0 := \bigl(0, \frac{\pi}{2}\bigr) \in U$ with end-effector target $x_0 := f(q_0) = (2, 1) \in V$. Apply *Theorem: Derivative of an Inverse Mapping Between Euclidean Spaces* to verify differentiability of $f^{-1}$ at $x_0$, compute the inverse Jacobi matrix $J_{f^{-1}}(2, 1)$, and compute the exact operator norm $\bigl\|[df(q_0)]^{-1}\bigr\|_{\mathrm{op}}$.
->3. Compute the linearized joint correction $df^{-1}(2, 1)t$ for an end-effector step $t = (0.02, -0.04)\,\mathrm{m}$, compare it against the exact inverse $f^{-1}(2.02, 0.96)$, and explain why the theorem fails along the workspace boundary $\theta_2 \in \{0, \pi\}$.
+>4. Verify explicitly that $V$ is open in $\mathbb{R}^2$, that $f : U \to V$ is a bijection, and that its inverse kinematics mapping $f^{-1} : V \to U$ is continuous everywhere on $V$ (by exhibiting closed-form formulas for $\theta_2(x)$ and $\theta_1(x)$).
+>5. Fix the right-angle elbow configuration $q_0 := \bigl(0, \frac{\pi}{2}\bigr) \in U$ with end-effector target $x_0 := f(q_0) = (2, 1) \in V$. Apply Derivative of an Inverse Mapping Between Euclidean Spaces to verify differentiability of $f^{-1}$ at $x_0$, compute the inverse Jacobi matrix $J_{f^{-1}}(2, 1)$, and compute the exact operator norm $\bigl\|[df(q_0)]^{-1}\bigr\|_{\mathrm{op}}$.
+>6. Compute the linearized joint correction $df^{-1}(2, 1)t$ for an end-effector step $t = (0.02, -0.04)\,\mathrm{m}$, compare it against the exact inverse $f^{-1}(2.02, 0.96)$, and explain why the theorem fails along the workspace boundary $\theta_2 \in \{0, \pi\}$.
 >
 >**Solution:**
 >**Step 1: Bijectivity, Openness of $V$, and Continuity of $f^{-1}$:**
@@ -518,13 +503,13 @@ $$
 >\theta_2(x) = \arccos\!\left(\frac{\|x\|_2^2 - 5}{4}\right) \in (0, \pi). \tag{23}
 >\end{gather}
 >$$
->Rewriting step 22 as a rotation of $\bigl(2 + \cos\theta_2, \sin\theta_2\bigr)$ by $\theta_1$ gives $x^1 + i x^2 = e^{i\theta_1}\bigl(2 + \cos\theta_2 + i\sin\theta_2\bigr)$. Since $2 + \cos\theta_2 > 1$ and $\sin\theta_2 \in (0, 1]$ on $(0, \pi)$, the elbow offset angle $\alpha(\theta_2) := \arctan\!\left(\frac{\sin\theta_2}{2 + \cos\theta_2}\right)$ attains its maximum when $\frac{d}{d\theta_2}\frac{\sin\theta_2}{2+\cos\theta_2} = \frac{2\cos\theta_2 + 1}{(2+\cos\theta_2)^2} = 0$, i.e., $\cos\theta_2 = -\frac{1}{2}$, giving $0 < \alpha(\theta_2) \le \arctan(1/\sqrt{3}) = \frac{\pi}{6}$. Consequently, the polar angle $\phi$ of $x$ satisfies $\phi = \theta_1 + \alpha(\theta_2) \in (-\frac{\pi}{2}, \frac{2\pi}{3}) \subset (-\pi, \pi)$, so $x$ lies in the open slit annulus $W := \{x \in \mathbb{R}^2 \mid 1 < \|x\|_2 < 3\} \setminus \{(x^1, 0) \mid x^1 \le 0\}$. On $W$, $\|x\|_2 + x^1 > 0$ everywhere and $\phi(x) = 2\arctan\!\left(\frac{x^2}{\|x\|_2 + x^1}\right)$ is continuous ([[Proof of the Local Properties of Continuous Mappings in R^m]], [[Chapter 2 - Limits and Continuity of Functions of Several Variables|Module 7, Chapter 2]]), so:
+>Rewriting step 22 as a rotation of $\bigl(2 + \cos\theta_2, \sin\theta_2\bigr)$ by $\theta_1$ gives $x^1 + i x^2 = e^{i\theta_1}\bigl(2 + \cos\theta_2 + i\sin\theta_2\bigr)$. Since $2 + \cos\theta_2 > 1$ and $\sin\theta_2 \in (0, 1]$ on $(0, \pi)$, the elbow offset angle $\alpha(\theta_2) := \arctan\!\left(\frac{\sin\theta_2}{2 + \cos\theta_2}\right)$ attains its maximum when $\frac{d}{d\theta_2}\frac{\sin\theta_2}{2+\cos\theta_2} = \frac{2\cos\theta_2 + 1}{(2+\cos\theta_2)^2} = 0$, i.e., $\cos\theta_2 = -\frac{1}{2}$, giving $0 < \alpha(\theta_2) \le \arctan(1/\sqrt{3}) = \frac{\pi}{6}$. Consequently, the polar angle $\phi$ of $x$ satisfies $\phi = \theta_1 + \alpha(\theta_2) \in (-\frac{\pi}{2}, \frac{2\pi}{3}) \subset (-\pi, \pi)$, so $x$ lies in the open slit annulus $W := \{x \in \mathbb{R}^2 \mid 1 < \|x\|_2 < 3\} \setminus \{(x^1, 0) \mid x^1 \le 0\}$. On $W$, $\|x\|_2 + x^1 > 0$ everywhere and $\phi(x) = 2\arctan\!\left(\frac{x^2}{\|x\|_2 + x^1}\right)$ is [[Proof of the Local Properties of Continuous Mappings in R^m|continuous]] by the [[Chapter 2 - Limits and Continuity of Functions of Several Variables|local properties of continuous mappings]]  in $\mathbb{R}^m$, so:
 >$$
 >\begin{gather}
 >\theta_1(x) = 2\arctan\!\left(\frac{x^2}{\|x\|_2 + x^1}\right) - \arctan\!\left(\frac{\sin\theta_2(x)}{2 + \cos\theta_2(x)}\right) \tag{24}
 >\end{gather}
 >$$
->is continuous on $W$, and $V = f(U) = \{x \in W \mid -\frac{\pi}{2} < \theta_1(x) < \frac{\pi}{2}\}$ is open in $\mathbb{R}^2$ as the preimage of $(-\frac{\pi}{2}, \frac{\pi}{2})$ under the continuous map $\theta_1 : W \to \mathbb{R}$ ([[Proof of the Topological Open-Preimage Characterization of Continuity]]). Steps 23 and 24 exhibit the explicit continuous inverse $f^{-1} : V \to U$.
+>is continuous on $W$, and $V = f(U) = \{x \in W \mid -\frac{\pi}{2} < \theta_1(x) < \frac{\pi}{2}\}$ is open in $\mathbb{R}^2$ as the [[Proof of the Topological Open-Preimage Characterization of Continuity|open preimage]] of $(-\frac{\pi}{2}, \frac{\pi}{2})$ under the continuous map $\theta_1 : W \to \mathbb{R}$. Steps 23 and 24 exhibit the explicit continuous inverse $f^{-1} : V \to U$.
 >
 >**Step 2: Inverse Jacobi Matrix and Operator Norm at $q_0 = (0, \frac{\pi}{2})$:**
 >Because $f$ is composed of smooth trigonometric functions on the open set $U$, $f$ is differentiable at $q_0 = (0, \frac{\pi}{2}) \in U$ with $x_0 = f(0, \frac{\pi}{2}) = (2, 1) \in V$ and Jacobi matrix:
@@ -533,7 +518,7 @@ $$
 >J_f(\theta_1, \theta_2) = \begin{pmatrix} -2\sin\theta_1 - \sin(\theta_1 + \theta_2) & -\sin(\theta_1 + \theta_2) \\ 2\cos\theta_1 + \cos(\theta_1 + \theta_2) & \cos(\theta_1 + \theta_2) \end{pmatrix}, \qquad J_f\!\left(0, \frac{\pi}{2}\right) = \begin{pmatrix} -1 & -1 \\ 2 & 0 \end{pmatrix}. \tag{25}
 >\end{gather}
 >$$
->From step 25, $\det J_f(0, \frac{\pi}{2}) = (-1)(0) - (-1)(2) = 2 \neq 0$, so $df(q_0)$ is invertible. By *Theorem: Derivative of an Inverse Mapping Between Euclidean Spaces*, $f^{-1}$ is differentiable at $x_0 = (2, 1)$ with inverse Jacobi matrix:
+>From step 25, $\det J_f(0, \frac{\pi}{2}) = (-1)(0) - (-1)(2) = 2 \neq 0$, so $df(q_0)$ is invertible. By Derivative of an Inverse Mapping Between Euclidean Spaces, $f^{-1}$ is differentiable at $x_0 = (2, 1)$ with inverse Jacobi matrix:
 >$$
 >\begin{gather}
 >J_{f^{-1}}(2, 1) = \left[J_f\!\left(0, \frac{\pi}{2}\right)\right]^{-1} = \frac{1}{2}\begin{pmatrix} 0 & 1 \\ -2 & -1 \end{pmatrix} = \begin{pmatrix} 0 & \frac{1}{2} \\[1.5mm] -1 & -\frac{1}{2} \end{pmatrix} \in \mathbb{R}^{2, 2}. \tag{26}
@@ -546,7 +531,7 @@ $$
 >&= \frac{3}{4} + \frac{1}{4}\cos(2\psi) + \frac{1}{2}\sin(2\psi) \le \frac{3}{4} + \sqrt{\left(\frac{1}{4}\right)^2 + \left(\frac{1}{2}\right)^2} = \frac{3 + \sqrt{5}}{4}, \tag{27}
 >\end{align}
 >$$
->using Cauchy–Schwarz ([[Proof of the Cauchy-Schwarz Inequality]]) on $(\frac{1}{4}, \frac{1}{2})$ and $(\cos 2\psi, \sin 2\psi)$, with equality attained when $(\cos 2\psi, \sin 2\psi) = \frac{1}{\sqrt{5}}(1, 2)$. Taking the square root in step 27 yields:
+>using the [[Proof of the Cauchy-Schwarz Inequality|Cauchy–Schwarz inequality]] on $(\frac{1}{4}, \frac{1}{2})$ and $(\cos 2\psi, \sin 2\psi)$, with equality attained when $(\cos 2\psi, \sin 2\psi) = \frac{1}{\sqrt{5}}(1, 2)$. Taking the square root in step 27 yields:
 >$$
 >\begin{gather}
 >\bigl\|[df(q_0)]^{-1}\bigr\|_{\mathrm{op}} = \frac{\sqrt{3 + \sqrt{5}}}{2} = \frac{1 + \sqrt{5}}{2\sqrt{2}} \approx 1.1441\,\mathrm{rad\cdot m^{-1}}. \tag{28}
@@ -568,8 +553,7 @@ $$
 The basic laws of differentiation immediately yield four foundational constructions used throughout geometry, mathematical physics, and numerical error analysis: the coordinate-invariant definition of tangent vectors as first-order contact classes of paths, level sets, potential vector fields, and logarithmic differentials.
 
 ### First-Order Contact Equivalence of Paths and Tangent Vectors
-In [[Chapter 2 - The Differential of a Function of Several Variables]], the tangent space $T_{x_0}\mathbb{R}^m$ was defined algebraically as the space of anchored displacement pairs $(x_0, h)$. Passing to equivalence classes of differentiable paths under first-order contact ([[Chapter 3 - Cartesian Products and Relations|Module 1, Chapter 3]], [[Proof of the Fundamental Theorem of Equivalence Relations]]) reproduces $T_{x_0}\mathbb{R}^m$ canonically as a coordinate-invariant geometric object that transforms functorially under invertible differentiable coordinate changes.
-
+The tangent space $T_{x_0}\mathbb{R}^m$ was [[Chapter 2 - The Differential of a Function of Several Variables|defined algebraically]] as the space of anchored displacement pairs $(x_0, h)$. Passing to [[Chapter 3 - Cartesian Products and Relations|equivalence classes]] of differentiable paths under first-order contact, via the [[Proof of the Fundamental Theorem of Equivalence Relations|fundamental theorem of equivalence relations]], reproduces $T_{x_0}\mathbb{R}^m$ canonically as a coordinate-invariant geometric object that transforms functorially under invertible differentiable coordinate changes: 
 $$
 \begin{align}
 & \textbf{Proposition: First-Order Contact Equivalence Characterization of Tangent Vectors} \\[5mm]
@@ -625,8 +609,7 @@ draw a point at (4.9, 3.25) with label $d(\gamma_1(t), \gamma_2(t)) = o(t)$, in 
 ```
 
 ### Level Sets and Potential Vector Fields
-The geometric relation between a scalar function and its gradient vector connects two fundamental objects: the preimage sets on which the function takes constant values ([[Chapter 4 - Functions and Cardinality|Module 1, Chapter 4]], [[Chapter 2 - Limits and Continuity of Functions of Several Variables|Module 7, Chapter 2]]) and vector fields generated by differentiation.
-
+The geometric relation between a scalar function and its gradient vector connects two fundamental objects: the [[Chapter 4 - Functions and Cardinality|preimage sets]] on which the function takes constant values (explored in [[Chapter 2 - Limits and Continuity of Functions of Several Variables|the continuity of functions of several variables]]) and vector fields generated by differentiation: 
 $$
 \begin{align}
 & \textbf{Definition: Level Set of a Multivariate Scalar Function} \\[5mm]
@@ -640,10 +623,9 @@ $$
 $$
 
 >[!danger]+ Intuition: Horizontal Slices of a Graph
->For $m = 2$, slicing the graph surface $z = f(x^1, x^2)$ with the horizontal plane $z = c$ and projecting the intersection down onto the domain $\mathbb{R}^2$ traces out the contour line $L_c(f)$. Along any differentiable curve $\gamma$ lying inside $L_c(f)$, $f(\gamma(t)) \equiv c$ forces $\langle \nabla f(x_0), \gamma'(0) \rangle = 0$, geometrically accounting for the perpendicularity of $\nabla f(x_0)$ to level curves and surfaces (analyzed further in Chapters 5 and 7).
+>For $m = 2$, slicing the graph surface $z = f(x^1, x^2)$ with the horizontal plane $z = c$ and projecting the intersection down onto the domain $\mathbb{R}^2$ traces out the contour line $L_c(f)$. Along any differentiable curve $\gamma$ lying inside $L_c(f)$, $f(\gamma(t)) \equiv c$ forces $\langle \nabla f(x_0), \gamma'(0) \rangle = 0$, geometrically accounting for the perpendicularity of $\nabla f(x_0)$ to level curves and surfaces. 
 
-Assigning a tangent vector to every point of an open region produces a vector field; whenever that field arises globally as the gradient of a single scalar function, it forms a potential field.
-
+Assigning a tangent vector to every point of an open region produces a vector field; whenever that field arises globally as the gradient of a single scalar function, it forms a potential field: 
 $$
 \begin{align}
 & \textbf{Definition: Vector Field and Potential Field} \\[5mm]
@@ -658,7 +640,7 @@ $$
 $$
 
 >[!danger]+ Intuition: Recovering a Field from Its Scalar Topography
->Rather than specifying $m$ separate component functions $(V^1, \dots, V^m)$ independently at every point of $G$, a potential field compresses the entire vector field into a single scalar topography $U : G \to \mathbb{R}$. By *Proposition: Cartesian Representation and Extremal Ascent Property of the Gradient*, the field arrows $V(x) = \nabla U(x)$ always point orthogonally across the level sets of $U$ toward increasing values of $U$.
+>Rather than specifying $m$ separate component functions $(V^1, \dots, V^m)$ independently at every point of $G$, a potential field compresses the entire vector field into a single scalar topography $U : G \to \mathbb{R}$. By Cartesian Representation and Extremal Ascent Property of the Gradient, the field arrows $V(x) = \nabla U(x)$ always point orthogonally across the level sets of $U$ toward increasing values of $U$.
 
 >[!info]+ Remark: Force Function Versus Potential Energy Convention
 >In classical mechanics and mathematical physics, a conservative force field $F$ is conventionally written with a negative sign relative to the *potential energy* $\Phi := -U$, whereas $U$ is termed the *force function*:
@@ -670,8 +652,7 @@ $$
 >Under step 30, forces push particles down the gradient of potential energy $\Phi$ (toward lower $\Phi$) and up the gradient of $U$.
 
 ### Logarithmic Differentials and First-Order Relative-Error Bounds
-Combining the Chain Rule with the natural logarithm ([[Proof of the Structural and Analytic Properties of the Natural Logarithm]]) converts multiplicative products and quotients into additive sums and differences of relative differentials. Using $\ln|f|$ rather than $\ln f$ ensures the formula remains valid regardless of the sign of $f(x_0) \neq 0$.
-
+Combining the Chain Rule with the [[Proof of the Structural and Analytic Properties of the Natural Logarithm|natural logarithm]] converts multiplicative products and quotients into additive sums and differences of relative differentials. Using $\ln|f|$ rather than $\ln f$ ensures the formula remains valid regardless of the sign of $f(x_0) \neq 0$: 
 $$
 \begin{align}
 & \textbf{Proposition: Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients} \\[5mm]
@@ -710,13 +691,13 @@ $$
 >h := (\Delta n, \Delta L, \Delta\theta, \Delta\lambda) = \bigl(0.0015,\;\; 2.0 \times 10^{-5}\,\mathrm{m},\;\; 0.002\sqrt{3}\,\mathrm{rad},\;\; -3.0 \times 10^{-10}\,\mathrm{m}\bigr). \tag{32}
 >\end{gather}
 >$$
->1. Apply *Proposition: Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients* to derive the logarithmic differential $d(\ln|F|)(x_0) = \frac{dF(x_0)}{F(x_0)}$ in terms of $(dn, dL, d\theta, d\lambda)$ and explicitly separate the signed first-order relative error from the worst-case absolute uncertainty budget.
+>1. Apply Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients to derive the logarithmic differential $d(\ln|F|)(x_0) = \frac{dF(x_0)}{F(x_0)}$ in terms of $(dn, dL, d\theta, d\lambda)$ and explicitly separate the signed first-order relative error from the worst-case absolute uncertainty budget.
 >2. Evaluate both the signed first-order relative change and the worst-case relative uncertainty bound for the perturbation in step 32, explaining the cancellation observed in the signed sum.
 >3. Compute the exact perturbed fringe order $F(x_0 + h)$ and exact relative error $\delta_F(x_0; h)$, verifying agreement up to an $o(\|h\|_2)$ remainder.
 >
 >**Solution:**
 >**Step 1: Logarithmic Differential Derivation:**
->Write step 31 as $F(x) = \frac{f_1(x) f_2(x) f_3(x)}{g_1(x)}$ with $f_1(x) := 2n$, $f_2(x) := L$, $f_3(x) := \cos\theta$, and $g_1(x) := \lambda$. On the open set $E = (0, \infty)^2 \times (0, \frac{\pi}{2}) \times (0, \infty)$, every factor is differentiable and strictly positive (in particular, $\cos\theta > 0$ on $(0, \frac{\pi}{2})$). By *Proposition: Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients*:
+>Write step 31 as $F(x) = \frac{f_1(x) f_2(x) f_3(x)}{g_1(x)}$ with $f_1(x) := 2n$, $f_2(x) := L$, $f_3(x) := \cos\theta$, and $g_1(x) := \lambda$. On the open set $E = (0, \infty)^2 \times (0, \frac{\pi}{2}) \times (0, \infty)$, every factor is differentiable and strictly positive (in particular, $\cos\theta > 0$ on $(0, \frac{\pi}{2})$). By Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients:
 >$$
 >\begin{gather}
 >\frac{dF(x_0)}{F(x_0)} = d\bigl(\ln|F|\bigr)(x_0) = \frac{df_1(x_0)}{f_1(x_0)} + \frac{df_2(x_0)}{f_2(x_0)} + \frac{df_3(x_0)}{f_3(x_0)} - \frac{dg_1(x_0)}{g_1(x_0)} = \frac{dn}{n_0} + \frac{dL}{L_0} - (\tan\theta_0)\,d\theta - \frac{d\lambda}{\lambda_0}, \tag{33}
@@ -757,11 +738,10 @@ $$
 
 ---
 # Homogeneous Functions, Euler's Theorem, and Dimensional Scaling
-When a multivariate function transforms predictably under uniform dilation $x \mapsto \lambda x$ or independent coordinate rescaling $(x^1, \dots, x^n) \mapsto (\alpha_1 x^1, \dots, \alpha_n x^n)$, the differential calculus rules constrain its functional structure tightly. This principle governs homogeneous functions in geometry, extensive state functions in thermodynamics, and dimensional analysis across physics.
+When a multivariate function transforms predictably under uniform dilation $x \mapsto \lambda x$ or independent coordinate rescaling $(x^1, \dots, x^n) \mapsto (\alpha_1 x^1, \dots, \alpha_n x^n)$, the differential calculus rules constrain its functional structure tightly. 
 
 ### Homogeneity Classes and Globalization on Convex Domains
-Distinguishing signed integer scaling, absolute scaling, positive-ray scaling, and local neighborhood scaling prevents subtle domain and sign errors when passing from algebraic scaling laws to differential equations.
-
+Distinguishing signed integer scaling, absolute scaling, positive-ray scaling, and local neighborhood scaling prevents subtle domain and sign errors when passing from algebraic scaling laws to differential equations: 
 $$
 \begin{align}
 & \textbf{Definition: Homogeneous, Absolutely Homogeneous, Positively Homogeneous, and Locally Homogeneous Functions} \\[5mm]
@@ -786,10 +766,9 @@ $$
 >A function is positively homogeneous of degree $p$ if multiplying all coordinates by a positive factor $\lambda > 0$ multiplies the output by $\lambda^p$, ensuring that its restriction along any ray $\{t u \mid t > 0\}$ is proportional to $t^p$. Local homogeneity asserts this scaling identity only inside small neighborhoods around each point, raising the natural topological question of when local behavior propagates across the entire domain $G$.
 
 >[!info]+ Remark: Terminology Bridge Across Classical and Convex Analysis
->Some classical Russian analysis texts refer to the identity $f(\lambda x) = |\lambda|^p f(x)$ as "positive-homogeneous" because $|\lambda| > 0$. By contrast, standard modern analysis, convex optimization, and functional analysis reserve *positively homogeneous* strictly for scaling by $\lambda > 0$ ($f(\lambda x) = \lambda^p f(x)$) and designate $f(\lambda x) = |\lambda|^p f(x)$ as *absolutely homogeneous* (matching the norm axiom $\|\lambda x\| = |\lambda|\|x\|$ in [[Chapter 1 - Inner Products and Norms|Linear Analysis, Module 6]]).
+>Some classical Russian analysis texts refer to the identity $f(\lambda x) = |\lambda|^p f(x)$ as "positive-homogeneous" because $|\lambda| > 0$. By contrast, standard modern analysis, convex optimization, and functional analysis reserve *positively homogeneous* strictly for scaling by $\lambda > 0$ ($f(\lambda x) = \lambda^p f(x)$) and designate $f(\lambda x) = |\lambda|^p f(x)$ as *absolutely homogeneous* (matching the [[Chapter 1 - Inner Products and Norms|norm axiom]] $\|\lambda x\| = |\lambda|\|x\|$).
 
-On a convex open domain $G$, any two collinear points $x$ and $\lambda x$ remain connected inside $G$ by a straight segment, enabling local homogeneity—even without assuming continuity or differentiability of $f$—to propagate globally via completeness of $\mathbb{R}$ ([[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|Module 2, Chapter 3]]).
-
+On a convex open domain $G$, any two collinear points $x$ and $\lambda x$ remain connected inside $G$ by a straight segment, enabling local homogeneity—even without assuming continuity or differentiability of $f$—to propagate globally via the [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|completeness of]] $\mathbb{R}$: 
 $$
 \begin{align}
 & \textbf{Proposition: Global Homogeneity from Local Homogeneity on Convex Domains} \\[5mm]
@@ -804,7 +783,7 @@ $$
 (see [[Proof of Global Homogeneity from Local Homogeneity on Convex Domains]])
 
 >[!warning]+ Warning: Slit-Domain Breakdown of Local-to-Global Homogeneity
->Convexity of $G$ in *Proposition: Global Homogeneity from Local Homogeneity on Convex Domains* cannot be relaxed merely to connectedness. When $G$ is non-convex (such as a slit or spiral domain), a single ray $\{\lambda x \mid \lambda > 0\}$ can exit $G$ and re-enter on a separate branch, allowing local scaling behavior to decouple globally. Explicitly, consider the connected open spiral strip in $\mathbb{R}^2 \setminus \{0\}$ defined in polar coordinates by:
+>Convexity of $G$ in Global Homogeneity from Local Homogeneity on Convex Domains cannot be relaxed merely to connectedness. When $G$ is non-convex (such as a slit or spiral domain), a single ray $\{\lambda x \mid \lambda > 0\}$ can exit $G$ and re-enter on a separate branch, allowing local scaling behavior to decouple globally. Explicitly, consider the connected open spiral strip in $\mathbb{R}^2 \setminus \{0\}$ defined in polar coordinates by:
 >$$
 >\begin{gather}
 >G := \left\{(r\cos\theta, r\sin\theta) \;\middle|\; \theta \in \left(-\frac{\pi}{4},\, 2\pi + \frac{\pi}{4}\right),\;\; 1 + \frac{\theta}{\pi} - 0.3 < r < 1 + \frac{\theta}{\pi} + 0.3\right\}, \qquad f(r\cos\theta, r\sin\theta) := (1 + \theta)\,r^p. \tag{38}
@@ -813,8 +792,7 @@ $$
 >Because consecutive turns satisfy $(1 + (\theta + 2\pi)/\pi) - (1 + \theta/\pi) = 2 > 0.6$, every point of $G$ admits a small open ball $U(x_0) \subseteq G$ confined to a single branch of $\theta$, on which scaling by $\lambda > 0$ leaves $\theta$ unchanged and gives $f(\lambda x) = \lambda^p f(x)$. Thus $f$ in step 38 is $C^\infty$ and locally positively homogeneous of degree $p$ everywhere on $G$, yet at $x = (1, 0) \in G$ ($\theta = 0$) and $\lambda = 3 > 0$ ($\lambda x = (3, 0) \in G$, $\theta = 2\pi$), $f(3, 0) = (1 + 2\pi)3^p \neq 3^p = 3^p f(1, 0)$.
 
 ### Euler's Homogeneous Function Theorem
-Differentiating the radial scaling law $f(tx) = t^p f(x)$ at $t = 1$ via Trajectory Invariance (*Proposition: Differential Representation, Trajectory Invariance, and Directional Linearity of the Vector Derivative*) translates multiplicative scaling symmetry into a linear partial differential identity. Conversely, integrating that differential identity along radial segments recovers local positive homogeneity.
-
+Differentiating the radial scaling law $f(tx) = t^p f(x)$ at $t = 1$ via Trajectory Invariance translates multiplicative scaling symmetry into a linear partial differential identity. Conversely, integrating that differential identity along radial segments recovers local positive homogeneity: 
 $$
 \begin{align}
 & \textbf{Theorem: Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse} \\[5mm]
@@ -850,12 +828,12 @@ $$
 >\end{gather}
 >$$
 >1. Prove that $U$ is differentiable and globally positively homogeneous of degree $p = 1$ on the convex domain $\mathbb{R}_+^4$.
->2. Compute the intensive conjugate variables—absolute temperature $T := \partial_S U$, hydrostatic pressure $P := -\partial_V U$, and chemical potentials $\mu_j := \partial_{N^j} U$ ($j \in \{1, 2\}$)—verify *Theorem: Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse* explicitly to recover the Gibbs–Euler fundamental relation $U = T S - P V + \mu_1 N^1 + \mu_2 N^2$, and differentiate this relation to derive the Gibbs–Duhem 1-form identity $S\,dT - V\,dP + N^1\,d\mu_1 + N^2\,d\mu_2 = 0$.
->3. Verify the converse globalization principle (*Proposition: Global Homogeneity from Local Homogeneity on Convex Domains* + *Theorem: Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse*) on $\mathbb{R}_+^4$, and evaluate all thermodynamic variables numerically at $(V_0, N_0^1, N_0^2) = (0.10\,\mathrm{m^3},\; 1.0\,\mathrm{mol},\; 3.0\,\mathrm{mol})$ and $S_0 := -R(\ln\frac{1}{4} + 3\ln\frac{3}{4}) \approx 18.7010\,\mathrm{J\cdot K^{-1}}$.
+>2. Compute the intensive conjugate variables—absolute temperature $T := \partial_S U$, hydrostatic pressure $P := -\partial_V U$, and chemical potentials $\mu_j := \partial_{N^j} U$ ($j \in \{1, 2\}$)—verify Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse explicitly to recover the Gibbs–Euler fundamental relation $U = T S - P V + \mu_1 N^1 + \mu_2 N^2$, and differentiate this relation to derive the Gibbs–Duhem 1-form identity $S\,dT - V\,dP + N^1\,d\mu_1 + N^2\,d\mu_2 = 0$.
+>3. Verify the converse globalization principle (combining Global Homogeneity from Local Homogeneity on Convex Domains and Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse) on $\mathbb{R}_+^4$, and evaluate all thermodynamic variables numerically at $(V_0, N_0^1, N_0^2) = (0.10\,\mathrm{m^3},\; 1.0\,\mathrm{mol},\; 3.0\,\mathrm{mol})$ and $S_0 := -R(\ln\frac{1}{4} + 3\ln\frac{3}{4}) \approx 18.7010\,\mathrm{J\cdot K^{-1}}$.
 >
 >**Solution:**
 >**Step 1: Differentiability and Global Positive Homogeneity of Degree $1$:**
->On the open convex set $\mathbb{R}_+^4$, every argument inside $N^{5/3}$, $V^{-2/3}$, $\ln(N^j/N)$, and $\exp(\sigma)$ is strictly positive and smooth, so $U$ is differentiable on $\mathbb{R}_+^4$ by *Theorem: Product and Quotient Rules of Differentiation for Multivariate Scalar Functions* and *Theorem: Chain Rule for Mappings Between Euclidean Spaces*. For any $(S, V, N^1, N^2) \in \mathbb{R}_+^4$ and any $\lambda > 0$, substituting $(\lambda S, \lambda V, \lambda N^1, \lambda N^2)$ into step 40 yields $\lambda N$ for total moles, leaves the mole fractions $\frac{\lambda N^j}{\lambda N} = \frac{N^j}{N}$ invariant, and cancels $\lambda$ in $\sigma(\lambda S, \lambda N^1, \lambda N^2) = \sigma(S, N^1, N^2)$. Consequently:
+>On the open convex set $\mathbb{R}_+^4$, every argument inside $N^{5/3}$, $V^{-2/3}$, $\ln(N^j/N)$, and $\exp(\sigma)$ is strictly positive and smooth, so $U$ is differentiable on $\mathbb{R}_+^4$ by Product and Quotient Rules of Differentiation for Multivariate Scalar Functions and the Chain Rule for Mappings Between Euclidean Spaces. For any $(S, V, N^1, N^2) \in \mathbb{R}_+^4$ and any $\lambda > 0$, substituting $(\lambda S, \lambda V, \lambda N^1, \lambda N^2)$ into step 40 yields $\lambda N$ for total moles, leaves the mole fractions $\frac{\lambda N^j}{\lambda N} = \frac{N^j}{N}$ invariant, and cancels $\lambda$ in $\sigma(\lambda S, \lambda N^1, \lambda N^2) = \sigma(S, N^1, N^2)$. Consequently:
 >$$
 >\begin{gather}
 >U(\lambda S, \lambda V, \lambda N^1, \lambda N^2) = \varepsilon_0\,\frac{(\lambda N)^{5/3}}{(\lambda V)^{2/3}}\,\exp(\sigma) = \lambda^{5/3 - 2/3}\,U(S, V, N^1, N^2) = \lambda^1\,U(S, V, N^1, N^2), \tag{41}
@@ -882,20 +860,20 @@ $$
 >\mu_j = \frac{\partial U}{\partial N^j} = U\left[\frac{5}{3N} - \frac{\sigma}{N} + \frac{2}{3N}\ln\frac{N^j}{N}\right] = \frac{3}{2} R T \left[\frac{5}{3} - \sigma + \frac{2}{3}\ln\frac{N^j}{N}\right] = R T \left(\frac{5}{2} - \frac{3}{2}\sigma + \ln\frac{N^j}{N}\right). \tag{44}
 >\end{gather}
 >$$
->By *Theorem: Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse* ($p = 1$), step 41 forces $S\partial_S U + V\partial_V U + N^1\partial_{N^1} U + N^2\partial_{N^2} U = U$. Verifying directly from steps 40, 42, and 44—noting $\frac{3}{2} N R T \sigma = T(S + R M)$—yields:
+>By Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse ($p = 1$), step 41 forces $S\partial_S U + V\partial_V U + N^1\partial_{N^1} U + N^2\partial_{N^2} U = U$. Verifying directly from steps 40, 42, and 44—noting $\frac{3}{2} N R T \sigma = T(S + R M)$—yields:
 >$$
 >\begin{align}
 >T S - P V + \mu_1 N^1 + \mu_2 N^2 &= T S - N R T + \frac{5}{2} N R T - \frac{3}{2} N R T \sigma + R T\left(N^1\ln\frac{N^1}{N} + N^2\ln\frac{N^2}{N}\right) \nonumber \\[2mm]
 >&= T S + \frac{3}{2} N R T - \bigl(T S + R T M\bigr) + R T M = \frac{3}{2} N R T = U. \tag{45}
 >\end{align}
 >$$
->Because $T, P, \mu_1, \mu_2$ in steps 42 and 44 are differentiable on $\mathbb{R}_+^4$, applying *Theorem: Linearity of Differentiation for Multivariate Mappings* and *Theorem: Product and Quotient Rules of Differentiation for Multivariate Scalar Functions* to step 45 produces:
+>Because $T, P, \mu_1, \mu_2$ in steps 42 and 44 are differentiable on $\mathbb{R}_+^4$, applying Linearity of Differentiation for Multivariate Mappings and Product and Quotient Rules of Differentiation for Multivariate Scalar Functions to step 45 produces:
 >$$
 >\begin{gather}
 >dU = (T\,dS + S\,dT) - (P\,dV + V\,dP) + \sum_{j=1}^2 (\mu_j\,dN^j + N^j\,d\mu_j). \tag{46}
 >\end{gather}
 >$$
->Comparing step 46 against the 1-form expansion $dU = T\,dS - P\,dV + \mu_1\,dN^1 + \mu_2\,dN^2$ ([[Chapter 2 - The Differential of a Function of Several Variables]]) cancels $dU$ and yields the exact *Gibbs–Duhem differential identity*:
+>Comparing step 46 against the [[Chapter 2 - The Differential of a Function of Several Variables|1-form expansion]] $dU = T\,dS - P\,dV + \mu_1\,dN^1 + \mu_2\,dN^2$ cancels $dU$ and yields the exact *Gibbs–Duhem differential identity*:
 >$$
 >\begin{gather}
 >S\,dT - V\,dP + N^1\,d\mu_1 + N^2\,d\mu_2 = 0. \tag{47}
@@ -903,7 +881,7 @@ $$
 >$$
 >
 >**Step 3: Convex Globalization and Numerical Verification:**
->Conversely, if any differentiable energy law $U$ on the convex open set $\mathbb{R}_+^4$ satisfies the empirical Euler relation $S\partial_S U + V\partial_V U + N^1\partial_{N^1} U + N^2\partial_{N^2} U = U$, *Theorem: Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse* guarantees local positive homogeneity of degree $1$, and *Proposition: Global Homogeneity from Local Homogeneity on Convex Domains* upgrades it to global extensivity (step 41) across all of $\mathbb{R}_+^4$. At $V_0 = 0.10\,\mathrm{m^3}$, $N_0^1 = 1.0\,\mathrm{mol}$, $N_0^2 = 3.0\,\mathrm{mol}$ ($N_0 = 4.0\,\mathrm{mol}$), and $S_0 = -R(\ln\frac{1}{4} + 3\ln\frac{3}{4}) = R(4\ln 4 - 3\ln 3) \approx 18.7010\,\mathrm{J\cdot K^{-1}}$, step 40 gives $\sigma = 0$ and:
+>Conversely, if any differentiable energy law $U$ on the convex open set $\mathbb{R}_+^4$ satisfies the empirical Euler relation $S\partial_S U + V\partial_V U + N^1\partial_{N^1} U + N^2\partial_{N^2} U = U$, Euler's Homogeneous Function Theorem and Local Positive-Homogeneity Converse guarantees local positive homogeneity of degree $1$, and Global Homogeneity from Local Homogeneity on Convex Domains upgrades it to global extensivity (step 41) across all of $\mathbb{R}_+^4$. At $V_0 = 0.10\,\mathrm{m^3}$, $N_0^1 = 1.0\,\mathrm{mol}$, $N_0^2 = 3.0\,\mathrm{mol}$ ($N_0 = 4.0\,\mathrm{mol}$), and $S_0 = -R(\ln\frac{1}{4} + 3\ln\frac{3}{4}) = R(4\ln 4 - 3\ln 3) \approx 18.7010\,\mathrm{J\cdot K^{-1}}$, step 40 gives $\sigma = 0$ and:
 >$$
 >\begin{gather}
 >U_0 = 1000 \cdot \frac{4^{5/3}}{0.10^{2/3}} \approx 46784.28\,\mathrm{J}, \qquad T_0 = \frac{2 U_0}{3 R N_0} \approx 937.86\,\mathrm{K}, \qquad P_0 = \frac{2 U_0}{3 V_0} \approx 311895.23\,\mathrm{Pa}, \nonumber \\[2mm]
@@ -913,8 +891,7 @@ $$
 >satisfying $T_0 S_0 - P_0 V_0 + 1.0\,\mu_{1,0} + 3.0\,\mu_{2,0} = 17538.96 - 31189.52 + 8683.99 + 51750.85 = 46784.28\,\mathrm{J} = U_0$ in step 45.
 
 ### Scaling Covariance and Buckingham's Pi Theorem
-Homogeneity scales all arguments by a single factor $\lambda$. When different physical variables carry independent fundamental units—such as mass, length, and time—they rescale by independent positive multipliers $\alpha_1, \dots, \alpha_k \in \mathbb{R}_+ := (0, \infty)$. Differentiable, non-identically-zero functions satisfying such multi-parameter covariance laws must take exact power-law form, which directly underpins Buckingham's $\Pi$-theorem of dimensional analysis.
-
+Homogeneity scales all arguments by a single factor $\lambda$. When different physical variables carry independent fundamental units—such as mass, length, and time—they rescale by independent positive multipliers $\alpha_1, \dots, \alpha_k \in \mathbb{R}_+ := (0, \infty)$. Differentiable, non-identically-zero functions satisfying such multi-parameter covariance laws must take exact power-law form, which directly underpins Buckingham's $\Pi$-theorem of dimensional analysis: 
 $$
 \begin{align}
 & \textbf{Proposition: Power-Law Characterization of Differentiable Scaling-Covariant Functions} \\[5mm]
@@ -934,8 +911,7 @@ $$
 $$
 (see [[Proof of Power-Law Characterization of Differentiable Scaling-Covariant Functions]])
 
-Applying *Proposition: Power-Law Characterization of Differentiable Scaling-Covariant Functions* to a physical law $y = f(x^1, \dots, x^n)$ invariant under changes of $k \le n$ independent measurement units reduces the $n$-variable law to an equivalent relation among $n - k + 1$ dimensionless $\Pi$-groups.
-
+Applying Power-Law Characterization of Differentiable Scaling-Covariant Functions to a physical law $y = f(x^1, \dots, x^n)$ invariant under changes of $k \le n$ independent measurement units reduces the $n$-variable law to an equivalent relation among $n - k + 1$ dimensionless $\Pi$-groups: 
 $$
 \begin{align}
 & \textbf{Theorem: Buckingham's Pi Theorem via Scaling Covariance} \\[5mm]
@@ -966,8 +942,8 @@ $$
 >[!example]- Example: Buckingham Pi Reduction of Compressible Airfoil Drag and Cryogenic Tunnel Similarity (Aerospace Fluid Mechanics)
 >**Premise:** In compressible aerodynamics, the aerodynamic drag force $D > 0$ ($\mathrm{N}$, dimension $[D] = M L T^{-2}$) acting on a geometrically similar finite wing of chord length $c > 0$ ($\mathrm{m}$, $[c] = L$) moving at freestream speed $U_\infty > 0$ ($\mathrm{m\cdot s^{-1}}$, $[U_\infty] = L T^{-1}$) in a compressible viscous gas of freestream density $\rho_\infty > 0$ ($\mathrm{kg\cdot m^{-3}}$, $[\rho_\infty] = M L^{-3}$), dynamic viscosity $\mu > 0$ ($\mathrm{kg\cdot m^{-1}\cdot s^{-1}}$, $[\mu] = M L^{-1} T^{-1}$), and speed of sound $a_\infty > 0$ ($\mathrm{m\cdot s^{-1}}$, $[a_\infty] = L T^{-1}$) is governed by a differentiable, unit-invariant physical relation $D = f(\rho_\infty, U_\infty, c, \mu, a_\infty)$ with $f : \mathbb{R}_+^5 \to (0, \infty)$ ($f \not\equiv 0$).
 >1. Using the fundamental mechanical basis $(M, L, T)$ ($k = 3$), prove that the repeating basis $(x^1, x^2, x^3) := (\rho_\infty, U_\infty, c)$ is dimensionally independent, and compute the exact scaling exponents $(p_{0,1}, p_{0,2}, p_{0,3})$, $(p_{1,1}, p_{1,2}, p_{1,3})$, and $(p_{2,1}, p_{2,2}, p_{2,3})$ for $D$, $x^4 = \mu$, and $x^5 = a_\infty$ relative to $(\alpha_1, \alpha_2, \alpha_3) \in \mathbb{R}_+^3$.
->2. Apply *Proposition: Power-Law Characterization of Differentiable Scaling-Covariant Functions* and *Theorem: Buckingham's Pi Theorem via Scaling Covariance* to reduce the five-variable drag law to the classical dimensionless relation $\Pi = \frac{D}{\rho_\infty U_\infty^2 c^2} = \frac{1}{2} C_D(\mathrm{Re}, \mathrm{Ma})$ involving the Reynolds number $\mathrm{Re} := \frac{\rho_\infty U_\infty c}{\mu}$ and Mach number $\mathrm{Ma} := \frac{U_\infty}{a_\infty}$.
->3. Apply the dimensionless similarity law to a $1:5$ scale model ($c_m = 0.40\,\mathrm{m}$ versus full-scale $c_f = 2.00\,\mathrm{m}$) tested in a pressurized wind tunnel ($\rho_m = 5\rho_f$, $U_m = U_f = 200\,\mathrm{m\cdot s^{-1}}$, $\mu_m = \mu_f$, $a_m = a_f$) measuring $D_m = 320\,\mathrm{N}$, and derive the logarithmic drag sensitivity $\frac{dD}{D}$ via *Proposition: Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients* and *Corollary: Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule*.
+>2. Apply Power-Law Characterization of Differentiable Scaling-Covariant Functions and Buckingham's Pi Theorem via Scaling Covariance to reduce the five-variable drag law to the classical dimensionless relation $\Pi = \frac{D}{\rho_\infty U_\infty^2 c^2} = \frac{1}{2} C_D(\mathrm{Re}, \mathrm{Ma})$ involving the Reynolds number $\mathrm{Re} := \frac{\rho_\infty U_\infty c}{\mu}$ and Mach number $\mathrm{Ma} := \frac{U_\infty}{a_\infty}$.
+>3. Apply the dimensionless similarity law to a $1:5$ scale model ($c_m = 0.40\,\mathrm{m}$ versus full-scale $c_f = 2.00\,\mathrm{m}$) tested in a pressurized wind tunnel ($\rho_m = 5\rho_f$, $U_m = U_f = 200\,\mathrm{m\cdot s^{-1}}$, $\mu_m = \mu_f$, $a_m = a_f$) measuring $D_m = 320\,\mathrm{N}$, and derive the logarithmic drag sensitivity $\frac{dD}{D}$ via Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients and the Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule.
 >
 >**Solution:**
 >**Step 1: Dimensional Independence and Scaling Exponents:**
@@ -977,7 +953,7 @@ $$
 >B := \begin{pmatrix} 1 & 0 & 0 \\ -3 & 1 & 1 \\ 0 & -1 & 0 \end{pmatrix} \in \mathbb{R}^{3, 3}, \qquad \det B = 1\bigl(1\cdot 0 - 1\cdot (-1)\bigr) = 1 \neq 0. \tag{49}
 >\end{gather}
 >$$
->Because $\det B \neq 0$ in step 49 ([[Chapter 3 - Determinants|Linear Analysis, Module 9]]), $B$ is invertible ([[Chapter 4 - Invertibility and Isomorphisms|Linear Analysis, Module 3]]), establishing dimensional independence. If the fundamental units $(M, L, T)$ rescale by $(\beta_M, \beta_L, \beta_T) \in \mathbb{R}_+^3$, the repeating numerical values rescale by $\alpha_1 = \beta_M \beta_L^{-3}$, $\alpha_2 = \beta_L \beta_T^{-1}$, and $\alpha_3 = \beta_L$. Inverting this relation gives:
+>Because [[Chapter 3 - Determinants|$\det B \neq 0$]] in step 49, $B$ is [[Chapter 4 - Invertibility and Isomorphisms|invertible]], establishing dimensional independence. If the fundamental units $(M, L, T)$ rescale by $(\beta_M, \beta_L, \beta_T) \in \mathbb{R}_+^3$, the repeating numerical values rescale by $\alpha_1 = \beta_M \beta_L^{-3}$, $\alpha_2 = \beta_L \beta_T^{-1}$, and $\alpha_3 = \beta_L$. Inverting this relation gives:
 >$$
 >\begin{gather}
 >\beta_L = \alpha_3, \qquad \beta_T = \alpha_3 \alpha_2^{-1}, \qquad \beta_M = \alpha_1 \alpha_3^3. \tag{50}
@@ -992,7 +968,7 @@ $$
 >identifying $(p_{0,1}, p_{0,2}, p_{0,3}) = (1, 2, 2)$, $(p_{1,1}, p_{1,2}, p_{1,3}) = (1, 1, 1)$, and $(p_{2,1}, p_{2,2}, p_{2,3}) = (0, 1, 0)$.
 >
 >**Step 2: Dimensionless $\Pi$-Reduction:**
->Unit invariance of $D = f(\rho_\infty, U_\infty, c, \mu, a_\infty)$ on $\mathbb{R}_+^5$ requires $f(\alpha_1\rho_\infty, \alpha_2 U_\infty, \alpha_3 c, \alpha_1\alpha_2\alpha_3\mu, \alpha_2 a_\infty) = \tilde{\phi}_0(\alpha) f(\rho_\infty, U_\infty, c, \mu, a_\infty)$. Because $f \not\equiv 0$ and $f$ is differentiable on $\mathbb{R}_+^5$, *Proposition: Power-Law Characterization of Differentiable Scaling-Covariant Functions* and *Theorem: Buckingham's Pi Theorem via Scaling Covariance* force $\tilde{\phi}_0(\alpha) = \phi_0(\alpha) = \alpha_1^1 \alpha_2^2 \alpha_3^2$ from step 51. Choosing $\alpha_1 := \rho_\infty^{-1} > 0$, $\alpha_2 := U_\infty^{-1} > 0$, and $\alpha_3 := c^{-1} > 0$ produces the $(5 - 3 + 1) = 3$ dimensionless groups and reduced law:
+>Unit invariance of $D = f(\rho_\infty, U_\infty, c, \mu, a_\infty)$ on $\mathbb{R}_+^5$ requires $f(\alpha_1\rho_\infty, \alpha_2 U_\infty, \alpha_3 c, \alpha_1\alpha_2\alpha_3\mu, \alpha_2 a_\infty) = \tilde{\phi}_0(\alpha) f(\rho_\infty, U_\infty, c, \mu, a_\infty)$. Because $f \not\equiv 0$ and $f$ is differentiable on $\mathbb{R}_+^5$, Power-Law Characterization of Differentiable Scaling-Covariant Functions and Buckingham's Pi Theorem via Scaling Covariance force $\tilde{\phi}_0(\alpha) = \phi_0(\alpha) = \alpha_1^1 \alpha_2^2 \alpha_3^2$ from step 51. Choosing $\alpha_1 := \rho_\infty^{-1} > 0$, $\alpha_2 := U_\infty^{-1} > 0$, and $\alpha_3 := c^{-1} > 0$ produces the $(5 - 3 + 1) = 3$ dimensionless groups and reduced law:
 >$$
 >\begin{gather}
 >\Pi := \frac{D}{\rho_\infty U_\infty^2 c^2} = f\!\left(1, 1, 1,\; \Pi_1, \Pi_2\right), \qquad \Pi_1 := \frac{\mu}{\rho_\infty U_\infty c} = \mathrm{Re}^{-1}, \qquad \Pi_2 := \frac{a_\infty}{U_\infty} = \mathrm{Ma}^{-1}. \tag{52}
@@ -1007,18 +983,10 @@ $$
 >\mathrm{Re}_m = \frac{(5\rho_f) U_f (c_f/5)}{\mu_f} = \mathrm{Re}_f, \qquad \mathrm{Ma}_m = \frac{U_f}{a_f} = \mathrm{Ma}_f \implies \Pi_m = \Pi_f. \tag{53}
 >\end{gather}
 >$$
->From step 53, $\frac{D_f}{D_m} = \frac{\rho_f U_f^2 c_f^2}{\rho_m U_m^2 c_m^2} = \frac{1}{5} \cdot 1^2 \cdot 5^2 = 5$, predicting full-scale drag $D_f = 5(320) = 1600\,\mathrm{N}$ without prior knowledge of $C_D$. Furthermore, if $C_D$ is differentiable at $(\mathrm{Re}, \mathrm{Ma}) \in \mathbb{R}_+^2$ with $C_D > 0$, applying *Proposition: Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients* and *Corollary: Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule* to step 52 gives:
+>From step 53, $\frac{D_f}{D_m} = \frac{\rho_f U_f^2 c_f^2}{\rho_m U_m^2 c_m^2} = \frac{1}{5} \cdot 1^2 \cdot 5^2 = 5$, predicting full-scale drag $D_f = 5(320) = 1600\,\mathrm{N}$ without prior knowledge of $C_D$. Furthermore, if $C_D$ is differentiable at $(\mathrm{Re}, \mathrm{Ma}) \in \mathbb{R}_+^2$ with $C_D > 0$, applying Logarithmic Differential Identity and First-Order Relative-Error Bound for Products and Quotients and the Jacobi Matrix, Componentwise, and Differential-Invariance Chain Rule to step 52 gives:
 >$$
 >\begin{gather}
 >\frac{dD}{D} = \frac{d\rho_\infty}{\rho_\infty} + 2\frac{dU_\infty}{U_\infty} + 2\frac{dc}{c} + \frac{\partial_{\mathrm{Re}} C_D}{C_D}\,\mathrm{Re}\left(\frac{d\rho_\infty}{\rho_\infty} + \frac{dU_\infty}{U_\infty} + \frac{dc}{c} - \frac{d\mu}{\mu}\right) + \frac{\partial_{\mathrm{Ma}} C_D}{C_D}\,\mathrm{Ma}\left(\frac{dU_\infty}{U_\infty} - \frac{da_\infty}{a_\infty}\right), \tag{54}
 >\end{gather}
 >$$
 >explicitly separating inviscid-incompressible quadratic pressure scaling from viscous and compressibility corrections.
-
----
-# References and Further Reading
-##### [[Chapter 3 - The Basic Laws of Differentiation|Chapter 3: The Basic Laws of Differentiation]]
-- **Multivariate Chain Rule** · [4.5: The Chain Rule (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule) (*OpenStax*) — `[Intuition]` Visualizes dependency trees and variable-composition rules for multivariable scalar and composite mappings.
-- **Directional Derivatives & Gradient** · [4.6: Directional Derivatives and the Gradient (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) (*OpenStax*) — `[Intuition]` Illustrates directional rates of change, steepest-ascent alignment, and level-set orthogonality of the gradient.
-- **Homogeneous Functions & Euler's Theorem** · [Homogeneous Function](https://en.wikipedia.org/wiki/Homogeneous_function) (*Wikipedia*) — `[Further Reading]` Covers positive versus absolute homogeneity, Euler's differential identity, and scaling-domain subtleties.
-- **Dimensional Analysis & Scaling Covariance** · [Buckingham π Theorem](https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem) (*Wikipedia*) — `[Context]` Formalizes dimensional reduction of scaling-covariant physical laws into dimensionless $\Pi$-groups.

@@ -4,7 +4,7 @@ dg-publish: true
 Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), and let $\mathcal{C} \subseteq \mathcal{L}(V)$ be a nonempty collection of pairwise commuting nilpotent operators on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]), meaning that $ST = TS$ for all $S, T \in \mathcal{C}$ and for every $S \in \mathcal{C}$ there exists an integer $p \ge 1$ such that $S^p = 0_{\mathcal{L}(V)}$. Taking $V = \mathbb{F}^3$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $S(x_1, x_2, x_3) := (x_2, x_3, 0_{\mathbb{F}})$ and $\mathcal{C} := \{S, S^2\}$—where $S \cdot S^2 = S^2 \cdot S = S^3 = 0_{\mathcal{L}(V)}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Step 1 (Closure of Two Commuting Nilpotent Operators under Scaling, Products, and Sums)
+# Part 1
 Let $S, T \in \mathcal{L}(V)$ be commuting nilpotent operators ($ST = TS$) with integers $p, q \ge 1$ such that $S^p = 0_{\mathcal{L}(V)}$ and $T^q = 0_{\mathcal{L}(V)}$, and let $c \in \mathbb{F}$.
 1. **Scalar multiplication:** Using [[Proof of Exponent Laws for Linear Operators]], $(cS)^p = c^p S^p = c^p 0_{\mathcal{L}(V)} = 0_{\mathcal{L}(V)}$, so $cS$ is nilpotent.
 2. **Product:** Set $r := \min\{p, q\} \ge 1$. Because $S$ and $T$ commute, $(ST)^r = S^r T^r$ by [[Proof of Exponent Laws for Linear Operators]]. If $r = p$, then $S^r = S^p = 0_{\mathcal{L}(V)}$; if $r = q$, then $T^r = T^q = 0_{\mathcal{L}(V)}$. In either case, $(ST)^r = 0_{\mathcal{L}(V)}$, so $ST$ is nilpotent.
@@ -21,7 +21,7 @@ Let $S, T \in \mathcal{L}(V)$ be commuting nilpotent operators ($ST = TS$) with 
    Thus $S^k T^{m - k} = 0_{\mathcal{L}(V)}$ for every $k \in \{0, 1, \dots, m\}$, whence step 1 gives $(S + T)^{p + q - 1} = 0_{\mathcal{L}(V)}$. Hence $S + T$ is nilpotent.
 
 ---
-### Step 2 (Subspace and Product Closure)
+# Part 2
 Let $\mathcal{B} \subseteq \mathcal{L}(V)$ denote the set of all finite $\mathbb{F}$-linear combinations of finite products $S_1 \cdots S_r$ ($r \ge 1$, $S_i \in \mathcal{C}$). By construction, $\mathcal{B}$ is a subspace of $\mathcal{L}(V)$ ([[Chapter 1 - Span and Linear Independence]]) that is closed under operator composition (products).
 
 Because all elements of $\mathcal{C}$ commute pairwise, any two finite products of elements of $\mathcal{C}$ commute, and by bilinearity of composition any two operators $A, B \in \mathcal{B}$ satisfy $AB = BA$:

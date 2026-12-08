@@ -1,9 +1,7 @@
 ---
 dg-publish: true
 ---
-
-# Part 1
-
+# Proposition 1
 Let $K \subseteq \mathbb{R}^m$ be a compact set.
 
 To show that $K$ is closed in $\mathbb{R}^m$, it suffices to show that $\mathbb{R}^m \setminus K$ is open in $\mathbb{R}^m$.
@@ -34,9 +32,7 @@ which is a contradiction. Thus $y \notin B(x_j; r_{x_j})$ for every $j \in \{1, 
 By step 2, $y \notin K$. Because $y \in B(a; \delta)$ was arbitrary, $B(a; \delta) \cap K = \emptyset$, so $B(a; \delta) \subseteq \mathbb{R}^m \setminus K$. Since $a \in \mathbb{R}^m \setminus K$ was arbitrary, $\mathbb{R}^m \setminus K$ is open in $\mathbb{R}^m$, and therefore $K$ is closed in $\mathbb{R}^m$.
 
 ---
-
-# Part 2
-
+# Proposition 2
 Let $K \subseteq \mathbb{R}^m$ be a compact set, and let $F \subseteq K$ be a subset that is closed in $\mathbb{R}^m$. Let $\mathcal{U}$ be an arbitrary open cover of $F$ in $\mathbb{R}^m$, so that every $G \in \mathcal{U}$ is open in $\mathbb{R}^m$ and $F \subseteq \bigcup_{G \in \mathcal{U}} G$.
 
 Since $F$ is closed in $\mathbb{R}^m$, its complement $G_0 = \mathbb{R}^m \setminus F$ is open in $\mathbb{R}^m$. Define $\mathcal{U}' = \mathcal{U} \cup \{G_0\}$. Every member of $\mathcal{U}'$ is open in $\mathbb{R}^m$, and
@@ -53,5 +49,4 @@ $$
 Because $G_0 = \mathbb{R}^m \setminus F$ satisfies $F \cap G_0 = \emptyset$, removing $G_0$ from $\{G_1, \dots, G_p\}$ if it occurs leaves a finite subfamily $\mathcal{U}_0 = \{G_1, \dots, G_p\} \setminus \{G_0\} \subseteq \mathcal{U}$ that still covers $F$ by step 6.
 
 Therefore, every open cover $\mathcal{U}$ of $F$ admits a finite subcover $\mathcal{U}_0 \subseteq \mathcal{U}$, so $F$ is compact.
-
 $$\textbf{Q.E.D.}$$

@@ -6,7 +6,7 @@ Let $\mathbb{F}$ denote either the real field $\mathbb{R}$ or the complex field 
 Fix a basis $\mathcal{B}$ of $V$ ([[Chapter 2 - Bases]]; when $n = 0$, $\mathcal{B} = ()$ is the empty basis).
 
 ---
-### Part 1 (Linearity of the Operator Trace)
+# Part 1
 Let $\alpha \in \mathbb{F}$ be arbitrary. By [[Proof of Equality of Operator Trace and Matrix Trace]], [[Proof of Linearity of Matrix Representation]], and Part 1 of [[Proof of Linearity and Cyclic Commutativity of the Matrix Trace]],
 $$
 \begin{gather}
@@ -17,7 +17,7 @@ $$
 Thus $\operatorname{tr} \in \mathcal{L}(\mathcal{L}(V), \mathbb{F})$ is a linear functional on $\mathcal{L}(V)$ ([[Chapter 1 - Vector Space of Linear Maps]]).
 
 ---
-### Part 2 (Cyclic Invariance and Vanishing on Commutators)
+# Part 2
 By [[Proof of Equality of Operator Trace and Matrix Trace]], [[Proof of Matrix of a Product of Linear Maps]], and Part 2 of [[Proof of Linearity and Cyclic Commutativity of the Matrix Trace]],
 $$
 \begin{gather}
@@ -33,7 +33,7 @@ $$
 More generally, for any finite-dimensional vector spaces $U, V$ over $\mathbb{F}$ with bases $\mathcal{B}_U, \mathcal{B}_V$ and any maps $A \in \mathcal{L}(U, V)$, $B \in \mathcal{L}(V, U)$, the same factorization $\mathcal{M}(AB, \mathcal{B}_V) = \mathcal{M}(A, \mathcal{B}_U, \mathcal{B}_V)\mathcal{M}(B, \mathcal{B}_V, \mathcal{B}_U)$ ([[Proof of Matrix of a Product of Linear Maps]]) and rectangular cyclic commutativity ([[Proof of Linearity and Cyclic Commutativity of the Matrix Trace]]) yield $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
 
 ---
-### Part 3 (Non-Commutator Identity Obstruction)
+# Part 3
 Assume now that $n := \dim V \ge 1$, and suppose for the sake of contradiction that there exist $S, T \in \mathcal{L}(V)$ such that $[S, T] = ST - TS = I_V$. Taking the operator trace of both sides and invoking step 4 gives
 $$
 \begin{gather}

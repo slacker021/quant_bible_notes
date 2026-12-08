@@ -6,7 +6,7 @@ Measuring real physical quantities is an imperfect process that raises three fun
 2. How are arithmetic operations on the approximate values connected with the same operations on the exact values, and how can the operations that may legitimately be carried out by replacing exact values with approximate ones be characterized?
 3. Can a given sequence of numbers be determined to be a sequence of arbitrarily precise approximations of the value of some quantity, or does the sequence fail to approach any definitive value at all?
 
-These questions are resolved through the concept of a *limit*, which plays a foundational role throughout analysis. Both sequences and functions utilize this concept; indeed, real analysis fundamentally relies on the rigorous formulation of limits.
+These questions are resolved through the concept of a *limit*, which plays a foundational role throughout real analysis. Both sequences and functions utilize this concept via the concept of *limits*.
 
 ---
 # Limit of a Sequence
@@ -18,7 +18,7 @@ To analyze the asymptotic behavior of a sequence—how its terms behave as the i
 - This is called a sequence in $X$ or a sequence of elements of $X$, where $x_{n}$ is the $n$-th term of the sequence.
 
 > [!info]+ Remark: Numerical Sequences
-> The most common type of sequence in classical analysis is a real numerical sequence $f : \mathbb{N} \rightarrow \mathbb{R}$. Such a mapping provides an infinite, countably ordered list of real values whose asymptotic behavior is the primary object of focus in the theory of sequence limits.
+> The most common type of sequence in classical real analysis is a real numerical sequence $f : \mathbb{N} \rightarrow \mathbb{R}$. Such a mapping provides an infinite and countably ordered list of real values whose asymptotic behavior is the primary object of focus in the theory of sequence limits.
 
 The convergence of a sequence is determined by whether its terms approach a specific, definitive real value as the index $n \rightarrow \infty$. The behavior the sequence exhibits as the index increases without bound is its asymptotic behavior:
 $$
@@ -51,7 +51,7 @@ $$
 $$
 
 ### Basic Properties of Limits
-With the formal definitions established, fundamental properties regarding the behavior and algebra of limits can be deduced.  
+With the formal definitions established, fundamental properties regarding the behavior and algebra of limits can be deduced: 
 $$
 \begin{gather}
 \textbf{Theorem: Basic Properties of Limits} \\[5mm]
@@ -164,7 +164,7 @@ The Cauchy Criterion supplies an intrinsic test for convergence that depends sol
 When combined with the concept of boundedness, monotonic sequences display a guaranteed convergence behavior:  
 $$
 \begin{gather}
-\textbf{Theorem: Weierstrass Monotone Convergence Theorem} \\[5mm]
+\textbf{Theorem: Weierstrass Monotone Convergence Phenomenon} \\[5mm]
 \text{1. A nondecreasing sequence } \{x_n\} \text{ converges if and only if it is bounded above.} \\[2mm]
 \text{In this case, its limit coincides with its supremum: } \lim_{n \to \infty} x_n = \sup_{n \in \mathbb{N}} x_n. \\[3.5mm]
 \text{2. A nonincreasing sequence } \{x_n\} \text{ converges if and only if it is bounded below.} \\[2mm]
@@ -211,7 +211,7 @@ $$
 Combining boundedness with the extraction of subsequences yields one of the most vital lemmas in real analysis:
 $$
 \begin{gather}
-\textbf{Lemma: Bolzano-Weierstrass for Sequences} \\[5mm]
+\textbf{Lemma: Bolzano-Weierstrass Rule of Sequences} \\[5mm]
 \text{Every bounded sequence of real numbers contains a convergent subsequence.}
 \end{gather}
 $$
@@ -297,7 +297,7 @@ $$
 # Elementary Facts About Series
 
 ### The Sum of a Series and the Cauchy Criterion
-Moving beyond individual sequences, mathematical analysis requires a rigorous framework for the infinite accumulation of terms, assigning a precise meaning to the formal infinite sum $a_1 + a_2 + \dots + a_n + \dots$:
+Moving beyond individual sequences, real analysis requires a rigorous framework for the infinite accumulation of terms, assigning a precise meaning to the formal infinite sum $a_1 + a_2 + \dots + a_n + \dots$:
 $$
 \begin{gather}
 \textbf{Definition: Infinite Series} \\[5mm]

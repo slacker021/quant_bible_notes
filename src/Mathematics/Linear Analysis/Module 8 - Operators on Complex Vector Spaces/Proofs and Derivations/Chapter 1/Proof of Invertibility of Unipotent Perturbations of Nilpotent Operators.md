@@ -4,7 +4,7 @@ dg-publish: true
 Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), and let $N \in \mathcal{L}(V)$ be a nilpotent operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]), so there exists an integer $m \ge 1$ such that $N^m = 0_{\mathcal{L}(V)}$. Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $N(x_1, x_2) := (x_2, 0_{\mathbb{F}})$—where $N^2 = 0_{\mathcal{L}(V)}$ and $(I_V - N)^{-1} = I_V + N$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Invertibility of $I_V - N$
+# Proposition 1
 Define the operator $S \in \mathcal{L}(V)$ by the finite sum:
 $$
 \begin{gather}
@@ -30,7 +30,7 @@ $$
 By [[Proof of Uniqueness and Algebraic Laws of Operator Inverses]], step 2 and step 3 establish that $I_V - N$ is invertible in $\mathcal{L}(V)$ with $(I_V - N)^{-1} = \sum_{k=0}^{m-1} N^k$.
 
 ---
-### Invertibility of $I_V + N$
+# Proposition 2
 Because $(-N)^m = (-1_{\mathbb{F}})^m N^m = (-1_{\mathbb{F}})^m 0_{\mathcal{L}(V)} = 0_{\mathcal{L}(V)}$, the operator $-N \in \mathcal{L}(V)$ is also nilpotent with exponent $m$. Applying the preceding result to $-N$ shows that $I_V + N = I_V - (-N)$ is invertible in $\mathcal{L}(V)$ with inverse:
 $$
 \begin{gather}

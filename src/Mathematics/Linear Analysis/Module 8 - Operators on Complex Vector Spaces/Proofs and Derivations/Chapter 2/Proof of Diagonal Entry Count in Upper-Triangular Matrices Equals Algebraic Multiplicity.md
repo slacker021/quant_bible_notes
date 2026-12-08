@@ -6,11 +6,11 @@ Let $V$ be a finite-dimensional vector space over the complex field $\mathbb{C}$
 The proof proceeds by induction on $n := \dim V \ge 0$.
 
 ---
-### Base Case ($n = 0$)
+# Base Case
 If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]) and $\mathcal{B} = ()$ is the empty basis, so $c(\lambda) = 0$ for every $\lambda \in \mathbb{C}$. On the other hand, $G(\lambda, T) \subseteq V = \{0_V\}$ forces $\dim G(\lambda, T) = 0$, whence $c(\lambda) = \dim G(\lambda, T)$ for all $\lambda \in \mathbb{C}$.
 
 ---
-### Inductive Step ($n \ge 1$)
+# Inductive Step
 Assume that $n \ge 1$ and that the claim holds for every finite-dimensional complex vector space of dimension $n - 1$. Define $U := \operatorname{span}(v_1, \dots, v_{n-1})$ (interpreting the empty span for $n = 1$ as $U = \{0_V\}$). Because $\mathcal{M}(T, \mathcal{B})$ is upper-triangular, [[Proof of Equivalent Flag Conditions for Upper-Triangular Matrices]] guarantees that $U$ is $T$-invariant, that $\mathcal{B}_U := (v_1, \dots, v_{n-1})$ is a basis of $U$ (so $\dim U = n - 1$), and that the matrix $\mathcal{M}(T|_U, \mathcal{B}_U)$ of the restricted operator $T|_U \in \mathcal{L}(U)$ is upper-triangular with diagonal entries $a_{1,1}, \dots, a_{n-1, n-1}$. By the induction hypothesis applied to $T|_U \in \mathcal{L}(U)$, for every $\mu \in \mathbb{C}$,
 $$
 \begin{gather}

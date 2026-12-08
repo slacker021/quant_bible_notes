@@ -6,9 +6,8 @@ The formalization of [[Chapter 4 - Functions and Cardinality|equipotence]] enabl
 $$
 \begin{gather}
 \textbf{Definition: Countable Set} \\[5mm]
-\text{A set } X \text{ is called \textit{countable} (or \textit{countably infinite}) if it is equipotent to the set of natural numbers } \mathbb{N} \text{ (}|X| = \aleph_0\text{).} \\[2mm]
-\text{Equivalently, there exists a bijective mapping } f: \mathbb{N} \to X, \text{ allowing the} \\[2mm]
-\text{elements of } X \text{ to be indexed as an infinite sequence } x_1, x_2, \dots, x_n, \dots. \\[3.5mm]
+\text{A set } X \text{ is called \textit{countable} (or \textit{countably infinite}) if it is equipotent to the set of } \\[2mm] \text{natural numbers } \mathbb{N} \text{ (}|X| = \aleph_0\text{).} 
+\text{Equivalently, there exists a bijective mapping } f: \mathbb{N} \to X, \\[2mm] \text{allowing the elements of } X \text{ to be indexed as an infinite sequence } x_{1}, x_{2}, \dots , x_{n}\dots \\[2mm]
 \text{A set that is either finite or countably infinite is called \textit{at most countable}.}
 \end{gather}
 $$
@@ -17,7 +16,7 @@ $$
 \begin{gather}
 \textbf{Proposition: Subsets of Countable Sets} \\[5mm]
 \text{Every subset of a countable set is at most countable} \\[2mm]
-\text{(that is, any subset of a countable set is either finite or countably infinite).}
+\text{,that is, any subset of a countable set is either finite or countably infinite.}
 \end{gather}
 $$
 (see [[Proof of the Subsets of Countable Sets]])
@@ -25,8 +24,8 @@ $$
 $$
 \begin{gather}
 \textbf{Proposition: Union of Countable Sets} \\[5mm]
-\text{The union of a nonempty finite or countable family of at most countable sets is at most countable.} \\[2mm]
-\text{In particular, the union of a nonempty finite or countable family of countable sets is a countable set.}
+\text{The union of a nonempty finite or countable family of at most } \\[2mm]\text{countable sets is at most countable. In particular, the union of a nonempty} \\[2mm]
+\text{finite or countable family of countable sets is a countable set.}
 \end{gather}
 $$
 (see [[Proof of the Union of Countable Sets]])
@@ -42,7 +41,7 @@ $$
 
 ---
 # Uncountable Sets and the Cardinality of the Continuum
-Given that both the set of integers $\mathbb{Z}$ and the dense set of rational numbers $\mathbb{Q}$ are countable, it is natural to ask whether every infinite set is countable. Georg Cantor resolved this inquiry in 1874 by proving that the continuum of real numbers cannot be enumerated, later formalizing the famous diagonal argument in 1891. There exist infinite sets whose cardinality is strictly greater than the countable infinity of the natural numbers:
+Given that both the set of integers $\mathbb{Z}$ and the dense set of rational numbers $\mathbb{Q}$ are countable, it is natural to wonder whether or not every infinite set is countable. Georg Cantor resolved this inquiry in 1874 by proving that the continuum of real numbers cannot be enumerated, later formalizing the famous diagonal argument in 1891. There exist infinite sets whose cardinality is strictly greater than the countable infinity of the natural numbers:
 $$
 \begin{gather}
 \textbf{Theorem: Uncountability of the Real Numbers (Cantor's Diagonal Argument)} \\[5mm]
@@ -74,7 +73,7 @@ $$
 > [!danger]+ Intuition: Topological Density Versus Cardinality
 > The topological density of a set does not dictate its *cardinal* size. By the corollaries to the Principle of Archimedes, between any two distinct real numbers $a < b$, no matter how close, there lies at least one rational number. Yet, despite this ubiquitous density, the infinity of irrational numbers is strictly larger than the infinity of rational numbers. Cardinally, the real line is populated almost entirely by irrational numbers.
 
-An even more striking classification arises when distinguishing real numbers by their algebraic structure. As introduced in [[Chapter 2 - The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers|Chapter 2]], a real number is called algebraic if it is a root of a non-constant polynomial with integer coefficients (such as $\frac{3}{4}$ or $\sqrt{2}$), and transcendental otherwise. Because the set of all polynomials with integer coefficients is countable, and each non-zero polynomial possesses only finitely many roots, the algebraic numbers form a countable union of finite sets:
+An even more striking classification arises when distinguishing real numbers by their [[Chapter 2 - The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers|algebraic structure]]. A real number is algebraic if it is a root of a non-constant polynomial with integer coefficients (such as $\frac{3}{4}$ or $\sqrt{2}$), and transcendental otherwise. Because the set of all polynomials with integer coefficients is countable, and each non-zero polynomial possesses only finitely many roots, the algebraic numbers form a countable union of finite sets:
 $$
 \begin{gather}
 \textbf{Proposition: Countability of Algebraic Numbers} \\[5mm]
@@ -84,7 +83,7 @@ $$
 $$
 (see [[Proof of the Countability of the Algebraic Numbers]])
 
-Although proving that a specific constant is transcendental requires delicate analytical machinery, Cantor's cardinal arithmetic proves the existence—and preponderance—of transcendental numbers purely from set-theoretic principles:
+Although proving that a specific constant is transcendental requires delicate analytical steps, Cantor's cardinal arithmetic proves the existence—and preponderance—of transcendental numbers purely from set-theoretic principles:
 $$
 \begin{gather}
 \textbf{Corollary: Cardinality of Transcendental Numbers} \\[5mm]

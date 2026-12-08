@@ -9,7 +9,6 @@ dg-publish: true
 - *Joel Anderson* (2025-2026): *Intro to Real Analysis*. *YouTube*
 - *Casey Rodriguez* (Fall 2020): *18.100A. MIT OpenCourseWare*
 - *Tobias Holck Colding* (Spring 2025): *18.100B*. *MIT OpenCourseWare*
-- *James Stewart* (2020): *Calculus: Ninth Edition*. *Cengage*. 
 - *Paul Dawkins*: *Paul's Online Notes*. *Lamar University*. 
 - *Grant Sanderson* (2017-2018): *The Essence of Calculus*. *3Blue1Brown* 
 - *A Well-Rested Dog* (2022): *This Is the Calculus They Won't Teach You*. *YouTube* 
@@ -262,13 +261,13 @@ dg-publish: true
 - **Jacobian Matrix** · [Jacobian](https://mathworld.wolfram.com/Jacobian.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Reference for the $n \times m$ Jacobi matrix representation of linear differentials and its determinant when $m = n$.
 - **Partial Derivatives & Counterexamples** · [4.3: Partial Derivatives (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives) (*OpenStax*) — `[Intuition]` Provides geometric cross-section intuition for partial derivatives and why partial existence fails to imply continuity.
 
-##### [[Chapter 3 - The Basic Laws of Differentiation|Chapter 3: The Basic Laws of Differentiation]]
+##### [[Chapter 3 - The Basic Laws of Multivariate Differentiation|Chapter 3: The Basic Laws of Differentiation]]
 - **Multivariate Chain Rule** · [4.5: The Chain Rule (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule) (*OpenStax*) — `[Intuition]` Visualizes dependency trees and variable-composition rules for multivariable scalar and composite mappings.
 - **Directional Derivatives & Gradient** · [4.6: Directional Derivatives and the Gradient (Calculus Volume 3)](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) (*OpenStax*) — `[Intuition]` Illustrates directional rates of change, steepest-ascent alignment, and level-set orthogonality of the gradient.
 - **Homogeneous Functions & Euler's Theorem** · [Homogeneous Function](https://en.wikipedia.org/wiki/Homogeneous_function) (*Wikipedia*) — `[Further Reading]` Covers positive vs. absolute homogeneity, Euler's differential identity, and scaling-domain subtleties.
 - **Dimensional Analysis & Scaling Covariance** · [Buckingham π Theorem](https://en.wikipedia.org/wiki/Buckingham_%CF%80_theorem) (*Wikipedia*) — `[Context]` Formalizes dimensional reduction of scaling-covariant physical laws into dimensionless $\Pi$-groups.
 
-##### [[Chapter 4 - The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables|Chapter 4: The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]]
+##### [[Chapter 4 - The Basic Facts of Multivariate Differentiation|Chapter 4: The Basic Facts of Differential Calculus of Real-Valued Functions of Several Variables]]
 - **Symmetry of Mixed Partials (Clairaut–Schwarz)** · [Symmetry of Second Derivatives](https://en.wikipedia.org/wiki/Symmetry_of_second_derivatives) (*Wikipedia*) — `[Deeper Rigor]` Presents Schwarz's asymmetric theorem alongside Peano's counterexample when second partials lack continuity.
 - **Sylvester's Leading Principal Minor Criterion** · [Sylvester's Criterion](https://mathworld.wolfram.com/SylvestersCriterion.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Deeper Rigor]` Reference for positive-definiteness characterization via leading principal minors of symmetric matrices.
 - **Hessian Matrix & Quadratic Form** · [Hessian](https://mathworld.wolfram.com/Hessian.html) (*Eric W. Weisstein, Wolfram MathWorld*) — `[Context]` Standard reference for the second-derivative Hessian matrix and its role in local curvature classification.

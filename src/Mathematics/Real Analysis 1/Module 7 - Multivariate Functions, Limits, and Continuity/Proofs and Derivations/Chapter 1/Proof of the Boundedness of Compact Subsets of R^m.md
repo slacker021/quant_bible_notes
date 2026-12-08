@@ -1,7 +1,6 @@
 ---
 dg-publish: true
 ---
-
 Let $K \subseteq \mathbb{R}^m$ be a compact set, and let $d(K) = \sup \{d(x, y) \mid x, y \in K\}$ denote its diameter when $K \neq \emptyset$.
 
 If $K = \emptyset$, then $K$ is bounded by definition (for instance, $K \subseteq B(0; 1)$).
@@ -32,5 +31,4 @@ d(K) = \sup_{x, y \in K} d(x, y) \le 2N < \infty. \tag{5}
 $$
 
 Therefore, $K$ is bounded.
-
 $$\textbf{Q.E.D.}$$

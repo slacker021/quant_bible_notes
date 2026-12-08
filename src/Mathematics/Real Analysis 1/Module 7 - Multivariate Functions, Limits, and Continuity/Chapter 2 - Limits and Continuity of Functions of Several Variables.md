@@ -4,8 +4,7 @@ dg-publish: true
 # Limits of Multivariate Mappings
 
 ### Limits Over Filter Bases and Coordinatewise Convergence
-Recall from [[Chapter 2 - Limits of Functions|Module 3, Chapter 2]] that a *filter base* $\mathcal{B}$ in a set $X$ is a non-empty family of non-empty subsets of $X$ directed downward by inclusion: for any $B_1, B_2 \in \mathcal{B}$, there exists $B_3 \in \mathcal{B}$ such that $B_3 \subseteq B_1 \cap B_2$.
-
+A *filter base* $\mathcal{B}$ in a set $X$ is a non-empty family of non-empty subsets of $X$ directed downward by inclusion: for any $B_1, B_2 \in \mathcal{B}$, there exists $B_3 \in \mathcal{B}$ such that $B_3 \subseteq B_1 \cap B_2$: 
 $$
 \begin{gather}
 \textbf{Definition: Limit of a Vector-Valued Mapping over a Filter Base} \\[5mm]
@@ -39,8 +38,7 @@ $$
 $$
 (see [[Proof of the Uniqueness and Ultimate Boundedness of Limits in R^n]])
 
-Because each vector $y = (y^1, \dots, y^n) \in \mathbb{R}^n$ is an ordered $n$-tuple of real numbers, specifying $f : X \to \mathbb{R}^n$ is equivalent to specifying $n$ scalar-valued component functions $f^i : X \to \mathbb{R}$ ($i \in \{1, \dots, n\}$) such that $f(x) = (f^1(x), \dots, f^n(x))$. Applying the [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|Coordinate Equivalence of the Euclidean Distance]] in $\mathbb{R}^n$ yields the fundamental reduction of vector limits to scalar component limits.
-
+Because each vector $y = (y^1, \dots, y^n) \in \mathbb{R}^n$ is an ordered $n$-tuple of real numbers, specifying $f : X \to \mathbb{R}^n$ is equivalent to specifying $n$ scalar-valued component functions $f^i : X \to \mathbb{R}$ ($i \in \{1, \dots, n\}$) such that $f(x) = (f^1(x), \dots, f^n(x))$. Applying the [[Chapter 1 - The Space R^m and the Most Important Classes of Its Subsets|Coordinate Equivalence of the Euclidean Distance]] in $\mathbb{R}^n$ yields the fundamental reduction of vector limits to scalar component limits: 
 $$
 \begin{gather}
 \textbf{Proposition: Coordinatewise Characterization of Convergence in } \mathbb{R}^n \\[5mm]
@@ -51,8 +49,7 @@ $$
 (see [[Proof of the Coordinatewise Characterization of Convergence in R^n]])
 
 ### Cauchy Completeness and the Cauchy Criterion in $\mathbb{R}^n$
-Specializing to $X = \mathbb{N}$ with the sequence base $\mathcal{B}(\mathbb{N}) = \{ \{k \in \mathbb{N} \mid k > N\} \mid N \in \mathbb{N} \}$ defines sequences $\{y_k\}_{k=1}^\infty$ in $\mathbb{R}^n$.
-
+Specializing to $X = \mathbb{N}$ with the sequence base $\mathcal{B}(\mathbb{N}) = \{ \{k \in \mathbb{N} \mid k > N\} \mid N \in \mathbb{N} \}$ defines sequences $\{y_k\}_{k=1}^\infty$ in $\mathbb{R}^n$: 
 $$
 \begin{gather}
 \textbf{Definition: Cauchy (Fundamental) Sequence in } \mathbb{R}^n \\[5mm]
@@ -70,8 +67,7 @@ $$
 $$
 (see [[Proof of the Cauchy Completeness of R^n]])
 
-To formulate an intrinsic convergence test for arbitrary filter bases without reference to a candidate limit $A$, the oscillation of a vector-valued mapping is defined.
-
+To formulate an intrinsic convergence test for arbitrary filter bases without reference to a candidate limit $A$, the oscillation of a vector-valued mapping is defined: 
 $$
 \begin{gather}
 \textbf{Definition: Oscillation of a Vector-Valued Mapping on a Set} \\[5mm]
@@ -89,8 +85,7 @@ $$
 $$
 (see [[Proof of the Cauchy Criterion for the Existence of a Limit in R^n]])
 
-Composition of mappings preserves limits over compatible filter bases in full generality.
-
+Composition of mappings preserves limits over compatible filter bases in full generality: 
 $$
 \begin{gather}
 \textbf{Theorem: Limit of a Composite Mapping over Filter Bases} \\[5mm]
@@ -104,8 +99,7 @@ $$
 (see [[Proof of the Limit of a Composite Mapping over Filter Bases]])
 
 ### Canonical Filter Bases, Path-Dependence, and Iterated Limits in $\mathbb{R}^m$
-When $X = E \subseteq \mathbb{R}^m$, standard metric filter bases specialize the general definition to punctured neighborhoods and neighborhoods of infinity.
-
+When $X = E \subseteq \mathbb{R}^m$, standard metric filter bases specialize the general definition to punctured neighborhoods and neighborhoods of infinity: 
 $$
 \begin{gather}
 \textbf{Definition: Canonical Filter Bases and Infinite Limits in } \mathbb{R}^m \\[5mm]
@@ -119,8 +113,7 @@ $$
 \end{gather}
 $$
 
-Just as in one dimension ([[Chapter 2 - Limits of Functions|Module 3, Chapter 2]]), functional limits in $\mathbb{R}^m$ admit an exact sequential characterization.
-
+Just as in one dimension, functional limits in $\mathbb{R}^m$ admit an exact sequential characterization: 
 $$
 \begin{gather}
 \textbf{Proposition: Sequential (Heine) Characterization of Limits in } \mathbb{R}^m \\[5mm]
@@ -196,10 +189,8 @@ $$
 
 ---
 # Pointwise and Local Continuity in $\mathbb{R}^m$
-Continuity in $\mathbb{R}^m$ preserves the exact neighborhood structure of [[Chapter 1 - Basic Definition of Continuity|Module 4, Chapter 1]] while accommodating multidimensional domains and codomains.
 
 ### Definitions, Coordinate Continuity, and Local Properties
-
 $$
 \begin{gather}
 \textbf{Definition: Pointwise Continuity of a Multivariate Mapping} \\[5mm]
@@ -225,8 +216,7 @@ $$
 $$
 (see [[Proof of the Coordinatewise Characterization of Continuity in R^n]])
 
-Coordinatewise continuity immediately formalizes continuous curves in $\mathbb{R}^n$.
-
+Coordinatewise continuity immediately formalizes continuous curves in $\mathbb{R}^n$: 
 $$
 \begin{gather}
 \textbf{Definition: Path in } \mathbb{R}^n \\[5mm]
@@ -235,8 +225,7 @@ $$
 \end{gather}
 $$
 
-To characterize continuity quantitatively at a point $a \in E$, the oscillation on shrinking relative balls $B_E(a; r) := E \cap B(a; r)$ ($r > 0$) is evaluated in the limit $r \to 0^+$.
-
+To characterize continuity quantitatively at a point $a \in E$, the oscillation on shrinking relative balls $B_E(a; r) := E \cap B(a; r)$ ($r > 0$) is evaluated in the limit $r \to 0^+$: 
 $$
 \begin{gather}
 \textbf{Definition: Oscillation of a Mapping at a Point} \\[5mm]
@@ -245,8 +234,7 @@ $$
 \end{gather}
 $$
 
-The limit $\lim_{r \to 0^+} \omega(f; B_E(a; r))$ always exists in $[0, +\infty]$ because $r \mapsto \omega(f; B_E(a; r))$ is non-decreasing and non-negative.
-
+The limit $\lim_{r \to 0^+} \omega(f; B_E(a; r))$ always exists in $[0, +\infty]$ because $r \mapsto \omega(f; B_E(a; r))$ is non-decreasing and non-negative: 
 $$
 \begin{gather}
 \textbf{Theorem: Local Properties of Continuous Mappings in } \mathbb{R}^m \\[5mm]
@@ -266,7 +254,6 @@ $$
 In particular, the coordinate projections $\pi_i : \mathbb{R}^m \to \mathbb{R}$ defined by $\pi_i(x) := x^i$ are continuous everywhere on $\mathbb{R}^m$. Combining $\pi_i$ with part 3 and part 5 establishes the continuity of all multivariate polynomials, rational functions on their domains, and compositions such as $(x^1, x^2) \mapsto \sin(x^1) + e^{x^1 x^2}$ or $\arctan(\ln(|x^1| + |x^2| + 1))$. Moreover, the restriction $f|_{\tilde{E}}$ of a continuous mapping $f \in C(E, \mathbb{R}^n)$ to any subset $\tilde{E} \subseteq E$ belongs to $C(\tilde{E}, \mathbb{R}^n)$.
 
 ### Topological Characterization, Sublevel Sets, and Oscillation Sets
-
 $$
 \begin{gather}
 \textbf{Theorem: Topological Open-Preimage Characterization of Continuity} \\[5mm]
@@ -297,18 +284,17 @@ Open-preimage duality immediately governs the topological structure of sublevel 
 
 $$
 \begin{gather}
-\textbf{Proposition: Sublevel, Level, and Coercive Compactness Properties of Continuous Functions} \\[5mm]
+\textbf{Proposition: Sublevel, Level, and } \\[2mm] \textbf{Coercive Compactness Properties of Continuous Functions} \\[5mm]
 \text{Let } f \in C(\mathbb{R}^m, \mathbb{R}) \text{ and } c \in \mathbb{R}. \text{ Then:} \\[2mm]
 1.\;\; \text{The strict sublevel set } \{ x \in \mathbb{R}^m \mid f(x) < c \} \text{ is open in } \mathbb{R}^m. \\[2mm]
 2.\;\; \text{The sublevel set } \{ x \in \mathbb{R}^m \mid f(x) \le c \} \text{ and the level set } \{ x \in \mathbb{R}^m \mid f(x) = c \} \text{ are closed in } \mathbb{R}^m. \\[2mm]
-3.\;\; \text{If } f \text{ is coercive, meaning } \lim_{x \to \infty} f(x) = +\infty, \text{ then } \{ x \in \mathbb{R}^m \mid f(x) \le c \} \text{ and } \{ x \in \mathbb{R}^m \mid f(x) = c \} \\[2mm]
+3.\;\; \text{If } f \text{ is coercive, meaning } \lim_{x \to \infty} f(x) = +\infty, \text{ then } \{ x \in \mathbb{R}^m \mid f(x) \le c \} \\[2mm] \text{ and } \{ x \in \mathbb{R}^m \mid f(x) = c \} \\[2mm]
 \quad \text{are compact in } \mathbb{R}^m.
 \end{gather}
 $$
 (see [[Proof of the Sublevel, Level, and Coercive Compactness Properties of Continuous Functions]])
 
-Even for an *arbitrary* (possibly discontinuous) function $f : \mathbb{R}^m \to \mathbb{R}$, the points where local oscillation equals or exceeds a positive threshold $\varepsilon > 0$ form a closed set.
-
+Even for an *arbitrary* (possibly discontinuous) function $f : \mathbb{R}^m \to \mathbb{R}$, the points where local oscillation equals or exceeds a positive threshold $\varepsilon > 0$ form a closed set: 
 $$
 \begin{gather}
 \textbf{Proposition: Closedness of the Pointwise Oscillation Superlevel Set} \\[5mm]
@@ -343,17 +329,16 @@ $$
 $$
 
 >[!warning]+ Warning: Path-Connectedness Versus Topological Connectedness
->In general topology, a set $E$ is *connected* if it cannot be partitioned into two disjoint non-empty relatively open subsets. Every path-connected set is connected, whereas the converse fails in general: the closure of the Topologist's Sine Curve $\{(x, \sin(1/x)) \mid x \in (0, 1]\} \cup (\{0\} \times [-1, 1])$ in $\mathbb{R}^2$ ([[Chapter 1 - Basic Definition of Continuity|Module 4, Chapter 1]]) is connected but not path-connected. On *open* subsets of $\mathbb{R}^m$, however, topological connectedness and path-connectedness are equivalent, justifying the use of path-connectedness to define domains in $\mathbb{R}^m$.
+>In general topology, a set $E$ is *connected* if it cannot be partitioned into two disjoint non-empty relatively open subsets. Every path-connected set is connected, whereas the converse fails in general: the closure of the [[Chapter 1 - Continuity of Functions|Topologist's Sine Curve]] $\{(x, \sin(1/x)) \mid x \in (0, 1]\} \cup (\{0\} \times [-1, 1])$ in $\mathbb{R}^2$ is connected but not necessarily path-connected. On *open* subsets of $\mathbb{R}^m$, however, topological connectedness and path-connectedness are equivalent, justifying the use of path-connectedness to define domains in $\mathbb{R}^m$.
 
-Compact domains enforce the multivariate generalizations of Cantor's Uniform Continuity Theorem and the Weierstrass Boundedness and Extreme Value Theorems from [[Chapter 2 - Properties of Continuous Functions|Module 4, Chapter 2]].
-
+Compact domains enforce the multivariate generalizations of [[Chapter 2 - Properties of Continuous Functions|Cantor's Uniform Continuity Theorem and the Weierstrass Boundedness and Extreme Value Theorems]]: 
 $$
 \begin{gather}
 \textbf{Theorem: Global Properties of Continuous Mappings on Compact Sets} \\[5mm]
 \text{Let } K \subseteq \mathbb{R}^m \text{ be non-empty and compact, and let } f : K \to \mathbb{R}^n \text{ be continuous on } K. \text{ Then:} \\[2mm]
 1.\;\; (\text{Heine–Cantor}) \;\; f \text{ is uniformly continuous on } K. \\[2mm]
 2.\;\; (\text{Global Boundedness}) \;\; f \text{ is bounded on } K. \\[2mm]
-3.\;\; (\text{Extreme Value Attainment}) \;\; \text{If } n = 1 \text{ (so } f : K \to \mathbb{R}\text{), then } f \text{ attains both its global maximum} \\[2mm]
+3.\;\; (\text{Extreme Value Attainment}) \;\; \text{If } n = 1 \text{ (so } f : K \to \mathbb{R}\text{), then } f \\[2mm] \text{ attains both its global maximum} \\[2mm]
 \quad \text{and its global minimum at points } x_{\max}, x_{\min} \in K.
 \end{gather}
 $$
@@ -438,10 +423,9 @@ $$
 >Hence $\Psi_{\mathrm{dig}}(S_r) = 0$ by step 12. Since $\Psi_{\mathrm{dig}}$ only takes values in $\{0, 1\}$, $\omega(\Psi_{\mathrm{dig}}; B_{\mathbb{R}_+^m}(S_0; r)) = 1$ for all sufficiently small $r > 0$, yielding $\omega(\Psi_{\mathrm{dig}}; S_0) = 1 \neq 0$. By Theorem 1 of the Local Properties, $\Psi_{\mathrm{dig}}$ is discontinuous at every interior point of $H$ in $\mathbb{R}_+^m$.
 
 ### Path-Connectedness, Multivariate Intermediate Values, and Boundary Crossing
-
 $$
 \begin{gather}
-\textbf{Theorem: Multivariate Intermediate Value Theorem on Path-Connected Sets} \\[5mm]
+\textbf{Multivariate Intermediate Value Theorem on Path-Connected Sets: } \\[5mm]
 \text{Let } E \subseteq \mathbb{R}^m \text{ be path-connected and let } f : E \to \mathbb{R} \text{ be continuous on } E. \\[2mm]
 \text{If } a, b \in E \text{ satisfy } f(a) = A \text{ and } f(b) = B, \text{ then for every real number } C \text{ between } A \text{ and } B, \\[2mm]
 \text{there exists a point } c \in E \text{ such that } f(c) = C.
@@ -449,8 +433,7 @@ $$
 $$
 (see [[Proof of the Multivariate Intermediate Value Theorem on Path-Connected Sets]])
 
-Path-connectedness is preserved under continuous mappings and unions over shared points, and characterizes standard geometric shapes in $\mathbb{R}^m$ as well as intervals in $\mathbb{R}^1$.
-
+Path-connectedness is preserved under continuous mappings and unions over shared points, and characterizes standard geometric shapes in $\mathbb{R}^m$ as well as intervals in $\mathbb{R}^1$: 
 $$
 \begin{gather}
 \textbf{Proposition: Preservation and Union of Path-Connected Sets} \\[5mm]
@@ -463,10 +446,10 @@ $$
 
 $$
 \begin{gather}
-\textbf{Proposition: Path-Connectedness of Euclidean Balls, Hemispheres, and Spheres} \\[5mm]
+\textbf{Proposition: Path-Connectedness of Euclidean Balls, Hemispheres, } \\[2mm] \textbf{and Spheres} \\[5mm]
 \text{Let } a \in \mathbb{R}^m \text{ and } r > 0. \text{ Then:} \\[2mm]
-1.\;\; \text{The open ball } B(a; r) \text{ and the closed ball } \overline{B}(a; r) \text{ are path-connected in } \mathbb{R}^m \text{ (in particular, } B(a; r) \text{ is a domain).} \\[2mm]
-2.\;\; \text{For } m \ge 2, \text{ the closed hemisphere } S_+(a; r) := \{ x \in S(a; r) \mid x^m \ge a^m \} \text{ is path-connected in } \mathbb{R}^m. \\[2mm]
+1.\;\; \text{The open ball } B(a; r) \text{ and the closed ball } \overline{B}(a; r) \text{ are path-connected in } \mathbb{R}^m \\[2mm] \text{ (in particular, } B(a; r) \text{ is a domain).} \\[2mm]
+2.\;\; \text{For } m \ge 2, \text{ the closed hemisphere } S_+(a; r) := \{ x \in S(a; r) \mid x^m \ge a^m \} \\[2mm] \text{ is path-connected in } \mathbb{R}^m. \\[2mm]
 3.\;\; \text{For } m \ge 2, \text{ the sphere } S(a; r) \text{ is path-connected (and compact) in } \mathbb{R}^m.
 \end{gather}
 $$
@@ -483,48 +466,3 @@ $$
 \end{gather}
 $$
 (see [[Proof of the Characterization of Path-Connected Subsets of R as Intervals]])
-
-Finally, any continuous path connecting the interior of a set to its exterior must intersect the boundary of the set—a foundational topological separation property in $\mathbb{R}^m$.
-
-$$
-\begin{gather}
-\textbf{Theorem: Boundary-Crossing Theorem for Paths in } \mathbb{R}^m \\[5mm]
-\text{Let } M \subseteq \mathbb{R}^m. \text{ If } x_0 \in \operatorname{int}(M) \text{ and } x_1 \text{ is an exterior point of } M, \\[2mm]
-\text{then the support } \Gamma([\alpha, \beta]) \text{ of any path } \Gamma : [\alpha, \beta] \to \mathbb{R}^m \text{ with } \Gamma(\alpha) = x_0 \text{ and } \Gamma(\beta) = x_1 \\[2mm]
-\text{intersects the boundary } \partial M. \\[3.5mm]
-\text{In particular, for } r > 0, \text{ the punctured space } \mathbb{R}^m \setminus S(0; r) \text{ is not path-connected (and hence not a domain).}
-\end{gather}
-$$
-(see [[Proof of the Boundary-Crossing Theorem for Paths in R^m]])
-
-##### Boundary-Crossing Geometry for a Path in $\mathbb{R}^2$
-```easy-tikz
-title $\text{Path } \Gamma([\alpha, \beta]) \text{ Crossing } \partial M \text{ from } \operatorname{int}(M) \text{ to } \operatorname{ext}(M)$
-xlabel $x^1$
-ylabel $x^2$
-show x from 0 to 8 and y from 0 to 5.5
-axes on the edges
-size 12 x 8
-draw a circle at (2.8, 2.7) with radius 1.6, in teal, very thick
-draw a point at (2.4, 2.7) with label $x_0 \in \operatorname{int}(M)$, in orange
-draw a point at (6.6, 3.6) with label $x_1 \in \operatorname{ext}(M)$, in red
-draw a line from (2.4, 2.7) to (4.35, 3.1), in purple, very thick
-draw a line from (4.35, 3.1) to (6.6, 3.6), in purple, very thick
-draw a point at (4.35, 3.1) with label $\Gamma(\gamma) \in \partial M$, in green
-draw a point at (1.5, 4.4) with label $\partial M$, in teal
-```
-
->[!example]- Example: Nullcline Intersection in a Multi-Species Lotka–Volterra Ecosystem
->**Problem:** In mathematical ecology, consider an $n$-species Lotka–Volterra system on the strictly positive population orthant $E := \{ x \in \mathbb{R}^n \mid x^i > 0 \text{ for all } i = 1, \dots, n \}$ ($n \ge 2$), with growth-rate vector field $V : E \to \mathbb{R}^n$ given by:
->$$
->\begin{gather}
->V^i(x) := x^i \left( r_i - \sum_{j=1}^n a_{ij} x^j \right), \qquad i \in \{1, \dots, n\}, \tag{13}
->\end{gather}
->$$
->where $r_i > 0$ are intrinsic growth rates and $a_{ii} > 0$ are self-limitation coefficients.
->1. Prove that $V \in C(E, \mathbb{R}^n)$ and that $E$ is a domain in $\mathbb{R}^n$.
->2. Suppose there exist two positive population states $x_0, x_1 \in E$ such that the total biomass rate $S(x) := \sum_{i=1}^n V^i(x)$ satisfies $S(x_0) > 0$ and $S(x_1) < 0$. Prove that there exists a state $x_* \in E$ where total instantaneous biomass change vanishes ($S(x_*) = 0$), and show that if $S(x)$ changes sign across $B(x_0; R) \subset E$, any path from $x_0$ to $x_1$ crosses the zero-growth surface $\partial\{x \in E \mid S(x) > 0\}$.
->
->**Solution:**
->1. **Continuity of $V$ and Domain Property of $E$:** Each component $V^i(x)$ in step 13 is a polynomial in the coordinates $(x^1, \dots, x^n)$, hence continuous on $E$ by part 5 of the Local Properties theorem. By the Coordinatewise Characterization of Continuity in $\mathbb{R}^n$, $V \in C(E, \mathbb{R}^n)$. To see that $E$ is open, for any $x \in E$, set $\delta := \min_{1 \le i \le n} x^i > 0$; for $y \in B(x; \delta)$, Coordinate Equivalence gives $|y^i - x^i| < \delta \le x^i$, so $y^i > 0$ and $B(x; \delta) \subseteq E$. To see that $E$ is path-connected, for any $u, v \in E$, the straight-line path $\Gamma(t) := (1 - t)u + t v$ ($t \in [0, 1]$) is continuous and satisfies $\Gamma^i(t) = (1 - t)u^i + t v^i \ge \min(u^i, v^i) > 0$ for all $t \in [0, 1]$, so $\Gamma([0, 1]) \subseteq E$. Hence $E$ is open and path-connected, i.e., a domain in $\mathbb{R}^n$.
->2. **Zero-Growth Isocline Crossing:** Because $S(x) = \sum_{i=1}^n V^i(x)$ is a finite sum of continuous functions, $S \in C(E, \mathbb{R})$. Since $E$ is path-connected and $S(x_1) < 0 < S(x_0)$, the Multivariate Intermediate Value Theorem guarantees a state $x_* \in E$ with $S(x_*) = 0$. Furthermore, let $M := \{ x \in E \mid S(x) > 0 \}$. By part 4 of the Local Properties theorem, $S(x_0) > 0$ implies $x_0 \in \operatorname{int}(M)$, whereas $S(x_1) < 0$ implies $x_1$ is an exterior point of $M$ (since $x_1 \in \{x \in E \mid S(x) < 0\}$, which is open in $\mathbb{R}^n$ and disjoint from $M$). By the Boundary-Crossing Theorem for Paths in $\mathbb{R}^n$, any continuous trajectory $\Gamma : [0, 1] \to E$ from $x_0$ to $x_1$ must intersect $\partial M$.

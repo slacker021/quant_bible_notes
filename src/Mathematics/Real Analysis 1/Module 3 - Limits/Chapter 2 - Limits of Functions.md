@@ -2,19 +2,19 @@
 dg-publish: true
 ---
 # Fundamentals of Functional Limits
-The formalization of the limit of a function translates the intuitive concept of local approximation into rigorous metric and topological constraints. The properties of the limits of functions are analogous to that of the [[Chapter 1 - Limits of Sequences|limits of sequences]]. Like the limits of sequences, it is crucial for formalizing the behavior of various operators and phenomena used in higher levels of analysis. Ergo, both limits of sequences and limits of functions serve as the basis for Calculus. 
+The formalization of the limit of a function translates the intuitive concept of local approximation into rigorous metric and topological constraints. The properties of the limits of functions are analogous to that of the [[Chapter 1 - Limits of Sequences|limits of sequences]]. 
 
 It was after the invention of Calculus, which took place some time after the 17th century, that a free development of the subject took place in the 18th century. Mathematicians like the Bernoulli brothers and Euler were focused on exploiting the new-found powers of limits, without much regard to the validity of their proofs. It would be in the 19th century when the landscape of mathematics was flipped on its head, being characterized by a new age of rigor. This movement was characterized by a return to the abstract foundations of mathematics, being spearheaded by Augustin-Louis Cauchy. A former military engineer who later became a mathematics professor in Paris, Cauchy took the definition of a limit that was provided by Isaac Newton and made it more precise. 
 
-The reader may think of this particular chapter as paying homage to that era of mathematical discovery. Therefore, this may be the most important chapter in this volume of Real Analysis. The reader is encouraged to give plenty of attention to this page as the concept of a limit is rather difficult to understand at first glance. 
+This particular chapter pays homage to that era of mathematical discovery. Therefore, this may be the most important chapter in this volume of Real Analysis. The reader is encouraged to give plenty of attention to this page as the concept of a limit is rather difficult to understand at first glance. 
 
 ### The Limit Point Precondition
-Prior to evaluating the limiting behavior of a function at a point, the underlying domain must permit an infinite sequence of distinct points to approach the target value arbitrarily closely. Building upon the topological concept of a [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|limit point (or accumulation point)]] established in Module 2, if this precondition fails, the concept of a functional limit becomes mathematically vacuous: 
+Prior to evaluating the limiting behavior of a function at a point, the underlying domain must permit an infinite sequence of distinct points to approach the target value arbitrarily closely. Based on the [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|topological concept of a limit point]] , if this precondition fails, the concept of a functional limit becomes [[Chapter 1 - Basic Rules of Logic|vacuous]]: 
 $$
 \begin{gather} \textbf{Definition: Limit Point (Accumulation Point) of a Domain} \\[5mm] \text{Let } E \subseteq \mathbb{R}. \text{ A point } a \in \mathbb{R} \text{ is called a \textit{limit point} (or \textit{accumulation point}) of } E, \\[2mm] \text{denoted } a \in E', \text{ if every open neighborhood of } a \text{ contains at least one point of } E \text{ distinct from } a\text{:} \\[3.5mm] \forall \delta > 0, \quad \mathring{U}_\delta(a) \cap E \neq \emptyset \\[3.5mm] \text{where } \mathring{U}_\delta(a) := (a - \delta, a + \delta) \setminus \{a\} \text{ denotes the \textit{punctured (deleted)} } \delta\text{-\textit{neighborhood} of } a. \end{gather}
 $$
 
-It is only with the definition of a limit point that the actual definition of a limit, which is based on the *Cauchy Criterion* mentioned in the last chapter, can be provided:
+It is only with the definition of a limit point that the actual definition of a limit, which is based on the [[Proof of the Cauchy Criterion for the Existence of a Limit|Cauchy Criterion]], can be provided:
 $$
 \begin{gather} \textbf{Definition: The Limit of a Function (Cauchy Criterion)} \\[5mm] \text{Let } f: E \to \mathbb{R} \text{ be a real-valued function, and let } a \in E' \text{ be an accumulation point of } E. \\[2mm] \text{The function } f \text{ tends to a real \textit{limit} } A \in \mathbb{R} \text{ as } x \text{ tends to } a \text{ within } E, \text{ denoted} \\[3.5mm] \lim_{E \ni x \to a} f(x) = A \quad (\text{or simply } \lim_{x \to a} f(x) = A), \\[3.5mm] \text{if for every positive error tolerance } \varepsilon > 0, \text{ there exists a corresponding distance } \delta > 0 \text{ such that} \\[2mm] \text{for all } x \in E, \text{ the condition } 0 < |x - a| < \delta \text{ strictly guarantees that } |f(x) - A| < \varepsilon\text{:} \\[3.5mm] \forall \varepsilon > 0, \ \exists \delta > 0, \ \forall x \in E \ \big(0 < |x - a| < \delta \implies |f(x) - A| < \varepsilon\big). \\[3.5mm] \text{Topologically, for every neighborhood } V(A) \text{ of } A, \text{ there exists a \textit{punctured neighborhood} } \mathring{U}_E(a) \\[2mm] \text{such that the \textit{direct functional image} satisfies } f(\mathring{U}_E(a)) \subseteq V(A). \end{gather}
 $$
@@ -47,7 +47,7 @@ The definition of a limit of a function, to be more precise, needs to be evaluat
 $$
 \begin{gather} \textbf{Definition: One-Sided Limits} \\[5mm] \text{1. \textit{Left-Hand Limit}: Let } a \text{ be a limit point of } E \cap (-\infty, a). \text{ Then } \lim_{x \to a^-} f(x) = A \iff \\[3.5mm] \forall \varepsilon > 0, \ \exists \delta > 0, \ \forall x \in E \ \big(a - \delta < x < a \implies |f(x) - A| < \varepsilon\big). \\[3.5mm] \text{2. \textit{Right-Hand Limit}: Let } a \text{ be a limit point of } E \cap (a, +\infty). \text{ Then } \lim_{x \to a^+} f(x) = A \iff \\[3.5mm] \forall \varepsilon > 0, \ \exists \delta > 0, \ \forall x \in E \ \big(a < x < a + \delta \implies |f(x) - A| < \varepsilon\big). \end{gather}
 $$
-It should be noted that it is possible for one side of the limit to exist but the other to not. However, this would mean that the two-sided limit definition will not hold:
+It should be noted that it is possible for one side of the limit to exist but the other to not. However, this means that the two-sided limit definition will not hold:
 $$
 \begin{gather} \textbf{Theorem: The Two-Sided and One-Sided Limit Equivalence} \\[5mm] \text{Let } a \text{ be an accumulation point of both } E \cap (-\infty, a) \text{ and } E \cap (a, +\infty). \\[2mm] \text{A function } f: E \to \mathbb{R} \text{ possesses a two-sided limit } \lim_{x \to a} f(x) = A \text{ if and only if} \\[2mm] \text{both directional limits exist and coincide with } A\text{:} \\[3.5mm] \lim_{x \to a} f(x) = A \iff \left(\lim_{x \to a^-} f(x) = A \quad \wedge \quad \lim_{x \to a^+} f(x) = A\right). \end{gather}
 $$
@@ -76,7 +76,7 @@ $$
 
 ---
 # Heine-Cauchy Equivalence
-The topological characterization of limits via metric neighborhoods admits an equivalent formulation through sequential sampling, linking functional limits directly to the sequential convergence theory developed in Chapter 1:
+The topological characterization of limits via metric neighborhoods admits an equivalent formulation through sequential sampling, linking functional limits directly to the [[Chapter 1 - Limits of Sequences|sequential convergence theory]]:
 $$
 \begin{gather} \textbf{Proposition: Equivalence of Cauchy and Heine Definitions} \\[5mm] \text{Let } f: E \to \mathbb{R} \text{ and let } a \in E'. \text{ The Cauchy relation } \lim_{E \ni x \to a} f(x) = A \text{ holds if and only if} \\[2mm] \text{for every sequence } \{x_n\}_{n=1}^\infty \text{ of points } x_n \in E \setminus \{a\} \text{ converging to } a \text{ as } n \to \infty, \\[2mm] \text{the corresponding image sequence } \{f(x_n)\}_{n=1}^\infty \text{ converges to } A\text{:} \\[3.5mm] \lim_{E \ni x \to a} f(x) = A \iff \Big(\forall \{x_n\} \subset E \setminus \{a\}, \ \lim_{n \to \infty} x_n = a \implies \lim_{n \to \infty} f(x_n) = A\Big). \end{gather}
 $$
@@ -87,12 +87,12 @@ $$
 
 ---
 # Limits Over an Arbitrary Base
-The concepts of two-sided limits, directional limits, limits at infinity, and sequential limits can be derived simultaneously through the topological theory of *filter bases*. This Bourbaki-*Vladimir Antonovich Zorich* architectural abstraction proves theorems on uniqueness, boundedness, arithmetic, and order preservation once and for all over an abstract base $\mathcal{B}$, eliminating redundant proofs across specialized limiting domains:
+The concepts of two-sided limits, directional limits, limits at infinity, and sequential limits can be derived simultaneously through the topological theory of *filter bases*. This proves theorems on uniqueness, boundedness, arithmetic, and order preservation once and for all over an abstract base $\mathcal{B}$, eliminating redundant proofs across specialized limiting domains:
 $$
 \begin{gather} \textbf{Definition: Filter Base} \\[5mm] \text{A family } \mathcal{B} \text{ of non-empty subsets of a set } X \text{ forms a \textit{filter base} (or simply \textit{base}) in } X \text{ if:} \\[3.5mm] \text{1. \textit{Non-emptiness}: } \forall B \in \mathcal{B}, \quad B \neq \emptyset. \\[2mm] \text{2. \textit{Filter Directedness}: } \forall B_1, B_2 \in \mathcal{B}, \quad \exists B \in \mathcal{B} \text{ such that } B \subseteq B_1 \cap B_2. \end{gather}
 $$
 
-The canonical mathematical limits correspond to explicit realizations of filter bases in $\mathbb{R}$:
+The following mathematical limits correspond to explicit realizations of filter bases in $\mathbb{R}$:
 * Punctured neighborhood base: $\mathcal{B}(a) := \{\mathring{U}_\delta(a) \cap E \mid \delta > 0\}$ corresponds to $x \to a$.
 * Right-hand base: $\mathcal{B}(a^+) := \{(a, a + \delta) \cap E \mid \delta > 0\}$ corresponds to $x \to a^+$.
 * Left-hand base: $\mathcal{B}(a^-) := \{(a - \delta, a) \cap E \mid \delta > 0\}$ corresponds to $x \to a^-$.
@@ -214,7 +214,7 @@ $$
 
 This geometric construction and the area comparison for $x \in (0, \pi/2)$ are illustrated on the unit circle below:
 ```easy-tikz
-title $\text{Geometric Proof of Fundamental Trigonometric Identities}$
+title $\text{Fundamental Trigonometric Identities}$
 show x from -0.133 to 1.367 and y from -0.131 to 1.269
 axes in the middle
 equal scale

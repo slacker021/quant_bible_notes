@@ -18,7 +18,7 @@ $$
 $$
 for $\alpha \in \mathbb{R}$ and $x \in [a, b]$, the set $\mathbb{R}^{[a, b]}$ constitutes a real vector space. 
 
-To demonstrate that the subset of Riemann integrable functions $\mathcal{R}[a, b] \subset \mathbb{R}^{[a, b]}$ forms a linear subspace, one must establish that any real linear combination of integrable functions remains Riemann integrable, and that the integral operator commutes with scalar scaling and finite summation.
+To demonstrate that the subset of Riemann integrable functions $\mathcal{R}[a, b] \subset \mathbb{R}^{[a, b]}$ forms a linear subspace, it must established that any real linear combination of integrable functions remains Riemann integrable, and that the integral operator commutes with scalar scaling and finite summation.
 
 Let $P = \{x_0, x_1, \dots, x_n\}$ be an arbitrary partition of $[a, b]$ with intermediate evaluation nodes $\xi = (\xi_1, \dots, \xi_n)$ where $\xi_i \in [x_{i-1}, x_i]$. For any two functions $f, g: [a, b] \to \mathbb{R}$ and arbitrary real scalars $\alpha, \beta \in \mathbb{R}$, the Riemann sum of the linear combination $h := \alpha f + \beta g$ satisfies an exact discrete algebraic identity:
 $$
@@ -85,7 +85,7 @@ $$
 f(x)g(x) = \frac{1}{4} \Big( \big( f(x) + g(x) \big)^2 - \big( f(x) - g(x) \big)^2 \Big) \tag{9}
 \end{gather}
 $$
-Because the right-hand side of step 9 is a linear combination of functions already known to be integrable, the product $fg$ must itself be integrable.
+Because the right-hand side of step 9 is a linear combination of functions already known to be integrable, the product $fg$ must itself be integrable: 
 $$
 \begin{gather}
 \textbf{Theorem: Integrability of the Product of Integrable Functions} \\[5mm]
@@ -123,7 +123,7 @@ $$
 The difference between the upper and lower sums over $[a, b]$ then decomposes into the sum of the oscillations over $[a, c]$ and $[c, b]$:
 $$
 \begin{gather}
-S(f; P \cup \{c\}) - s(f; P \cup \{c\}) = \big( S(f|_{[a, c]}; P') - s(f|_{[a, c]}; P') \big) + \big( S(f|_{[c, b]}; P'') - s(f|_{[c, b]}; P'') \big) \tag{12}
+S(f; P \cup \{c\}) - s(f; P \cup \{c\}) = \big( S(f|_{[a, c]}; P') - s(f|_{[a, c]}; P') \big) + \\[2mm] \big( S(f|_{[c, b]}; P'') - s(f|_{[c, b]}; P'') \big) \tag{12}
 \end{gather}
 $$
 Because the terms on the right-hand side of step 12 are strictly non-negative, the oscillation over the whole domain can be made smaller than $\varepsilon$ if and only if the oscillations over both subdomains can simultaneously be made arbitrarily small: 
@@ -182,7 +182,7 @@ This additive property enables the evaluation of integrals for piecewise continu
 ### Directed Intervals and Orientation Inversion
 Up to this point, the symbol $\int_a^b f(x)\,dx$ has been defined strictly under the geometric assumption that the lower limit $a$ is strictly less than the upper limit $b$, reflecting integration across a standard positively oriented interval $[a, b]$. 
 
-However, in mechanics, vector analysis, and thermodynamic cycles, integration frequently takes place along oriented curves where motion may proceed from right to left, or where the terminal boundary coincides with the initial point. To endow the definite integral with algebraic flexibility and eliminate the need for conditional case analyses based on the relative ordering of limits, one introduces standard orientation conventions: 
+However, in mechanics, vector analysis, and thermodynamic cycles, integration frequently takes place along oriented curves where motion may proceed from right to left, or where the terminal boundary coincides with the initial point. To endow the definite integral with algebraic flexibility and eliminate the need for conditional case analyses based on the relative ordering of limits, standard orientation conventions are introduced: 
 $$
 \begin{gather}
 \textbf{Definition: Oriented Integrals and Boundary Conventions} \\[5mm]
@@ -233,7 +233,7 @@ The remaining permutations (such as $c < a < b$ or cases involving coincident po
 
 ---
 # Order Structure, Monotonicity, and Integral Inequalities
-In addition to its vector space and domain-additive structures, the Riemann integral interacts harmoniously with the standard ordering of the real numbers. The preservation of inequalities under integration represents one of the most powerful tools in analysis, enabling the derivation of universal bounds, asymptotic estimates, and functional norms.
+In addition to its vector space and domain-additive structures, the Riemann integral interacts harmoniously with the standard ordering of the real numbers. The preservation of inequalities under integration represents one of the most powerful tools in real analysis, enabling the derivation of universal bounds, asymptotic estimates, and functional norms.
 
 ### Positivity and Strict Positivity of the Integral
 Let $[a, b]$ be an interval with $a < b$. If a function $f: [a, b] \to \mathbb{R}$ is non-negative, satisfying $f(x) \ge 0$ for all $x \in [a, b]$, then for every marked partition $(P, \xi)$, the terms in the Riemann sum satisfy $f(\xi_i) \Delta x_i \ge 0$. Because a finite sum of non-negative real numbers is non-negative, it follows that:
@@ -399,16 +399,16 @@ $$
 $$
 where $\|f\|_{L^2} := \left( \int_a^b f(x)^2\,dx \right)^{1/2}$ defines the standard $L^2$ norm.
 
->[!info]+ Remark: From Cauchy-Schwarz to $L^2$ Geometry
+>[!question]+ Application: From Cauchy-Schwarz to $L^2$ Geometry
 >The Cauchy-Bunyakovsky-Schwarz inequality guarantees that the angle $\theta$ between two non-zero functions in $C[a, b]$ can be defined rigorously by:
 >$$ \cos \theta := \frac{\int_a^b f(x)g(x)\,dx}{\|f\|_{L^2} \|g\|_{L^2}} \in [-1, 1] $$
 >Two functions are said to be *orthogonal* if $\int_a^b f(x)g(x)\,dx = 0$. This geometric formulation provides the bedrock for Fourier analysis, orthogonal polynomials (Legendre, Chebyshev, Hermite), and quantum mechanics, where physical observables correspond to self-adjoint operators on pre-Hilbert functional spaces.
 
 ---
 # The Mean-Value Theorems for Integrals
-The differential Mean-Value Theorem established in [[Chapter 1 - Differentiable Functions|Module 5]] connected the global increment of a differentiable function to its instantaneous local derivative at an intermediate point: $f(b) - f(a) = f'(\xi)(b - a)$. In an analogous fashion, the Mean-Value Theorems for integrals link the macroscopic aggregate value of a definite integral to an intermediate state of the integrand: 
+The [[Chapter 1 - Differentiable Functions|differential Mean-Value Theorem]] connected the global increment of a differentiable function to its instantaneous local derivative at an intermediate point: $f(b) - f(a) = f'(\xi)(b - a)$. In an analogous fashion, the Mean-Value Theorems for integrals link the macroscopic aggregate value of a definite integral to an intermediate state of the integrand: 
 ```easy-tikz
-title $\text{Geometric Interpretation of the First Mean-Value Theorem}$
+title $\text{First Mean-Value Theorem}$
 xlabel $x$
 ylabel $y$
 show x from 0 to 10 and y from 0 to 6.5
@@ -522,7 +522,7 @@ $$
 \textbf{Second Mean-Value Theorem for Integrals: } \\[5mm]
 \text{Let } g \in \mathcal{R}[a, b] \text{ with } a < b. \\[2mm]
 1. \text{ Bonnet Form (Non-Negative Monotonic Decreasing):} \\[2mm]
-\text{If } f: [a, b] \to \mathbb{R} \text{ is monotonic decreasing and non-negative } (f(x_1) \ge f(x_2) \ge 0 \text{ for } a \le x_1 < x_2 \le b), \\[2mm]
+\text{If } f: [a, b] \to \mathbb{R} \text{ is monotonic decreasing and non-negative } \\[2mm] (f(x_1) \ge f(x_2) \ge 0 \text{ for } a \le x_1 < x_2 \le b), \\[2mm]
 \text{then there exists at least one intermediate point } \xi \in [a, b] \text{ such that:} \\[3.5mm]
 \int_a^b f(x)g(x)\,dx = f(a) \int_a^\xi g(x)\,dx \\[3.5mm]
 \text{If } f \text{ is monotonic increasing and non-negative } (0 \le f(x_1) \le f(x_2) \text{ for } a \le x_1 < x_2 \le b), \\[2mm]
@@ -542,7 +542,7 @@ $$
 \left| \int_a^b f(x)g(x)\,dx \right| = \left| f(a) \int_a^\xi g(x)\,dx \right| \le K f(a) \tag{42}
 \end{gather}
 $$
-providing an asymptotic bound that is completely independent of the upper limit $b$. This bound is crucial in the study of improper integrals and the convergence of Fourier series, explored in [[Chapter 4 - Improper Integrals|Chapter 5]].
+providing an asymptotic bound that is completely independent of the upper limit $b$. This bound is crucial in the study of improper integrals and the convergence of Fourier series. 
 
 >[!info]+ Remark: Derivation of the Weierstrass Form from Bonnet's Theorem
 >The general Weierstrass formulation follows directly from Bonnet's theorem via a vertical translation. If $f$ is monotonic decreasing on $[a, b]$, the shifted function $h(x) := f(x) - f(b)$ satisfies $h(x) \ge 0$ and is monotonic decreasing. Applying Bonnet's theorem to $h(x)g(x)$ yields:

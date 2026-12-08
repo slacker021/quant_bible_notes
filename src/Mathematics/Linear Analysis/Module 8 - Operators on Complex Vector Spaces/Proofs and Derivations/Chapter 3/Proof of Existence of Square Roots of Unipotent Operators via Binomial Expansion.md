@@ -4,11 +4,11 @@ dg-publish: true
 Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional vector space over $\mathbb{F}$ with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]) and dimension $n := \dim V \ge 0$ ([[Chapter 3 - Dimension]]), and let $N \in \mathcal{L}(V)$ be a nilpotent operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]), meaning there exists an integer $m \ge 1$ such that $N^m = 0_{\mathcal{L}(V)}$. Taking $V = \mathbb{F}^2$ ($n = 2$) over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $N(x_1, x_2) := (x_2, 0_{\mathbb{F}})$—where $N^2 = 0_{\mathcal{L}(V)}$ and $S := I_V + \frac{1}{2}N$ satisfies $S^2 = I_V + N + \frac{1}{4}N^2 = I_V + N$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Boundary Case ($n = 0$)
+# Case 1
 If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]) and $\mathcal{L}(V) = \{0_{\mathcal{L}(V)}\}$ with $I_V = 0_{\mathcal{L}(V)}$. Setting $S := I_V \in \mathcal{L}(V)$ gives $S^2 = I_V = I_V + N$.
 
 ---
-### Polynomial Construction and Verification ($n \ge 1$)
+# Case 2
 Assume henceforth that $n \ge 1$. By [[Proof of Dimension Bound on Nilpotency Index]], $N^n = 0_{\mathcal{L}(V)}$, and consequently $N^r = N^{r-n} N^n = 0_{\mathcal{L}(V)}$ for every integer $r \ge n$. Define $N^0 := I_V$, and define the generalized binomial coefficients $c_r \in \mathbb{Q} \subseteq \mathbb{F}$ for $r \ge 0$ by
 $$
 \begin{gather}

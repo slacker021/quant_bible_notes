@@ -12,11 +12,11 @@ $$
 is a basis of $V$ (with $N^0 := I_V$).
 
 ---
-### Base Case ($n = 0$)
+# Base Case
 If $n = 0$, then $V = \{0_V\}$ ([[Chapter 3 - Dimension]]), and the empty list ($r = 0$) is a basis of $V$ satisfying the decomposition vacuously.
 
 ---
-### Inductive Step ($n \ge 1$)
+# Inductive Step
 Assume that $n \ge 1$ and that the claim holds for every nilpotent operator on any finite-dimensional $\mathbb{F}$-vector space of dimension strictly less than $n$.
 
 If $N = 0_{\mathcal{L}(V)}$, let $(v_1, \dots, v_n)$ be any basis of $V$ ([[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces]]). Setting $r := n$ and $m_j := 1$ for every $j \in \{1, \dots, n\}$ yields $N^{m_j} v_j = N v_j = 0_V$ and $N^{m_j - 1} v_j = v_j \neq 0_V$, while the list in step 1 is $(v_1, \dots, v_n)$, which is a basis of $V$.

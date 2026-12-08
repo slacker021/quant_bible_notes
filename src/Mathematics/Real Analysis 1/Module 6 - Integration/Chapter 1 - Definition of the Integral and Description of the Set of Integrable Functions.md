@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # Geometric and Physical Foundations of the Integral
-The elementary methods of differential calculus established in [[Chapter 1 - Differentiable Functions|Module 5]] formalized the analysis of localized and infinitesimal change. Through the differential and the derivative, non-linear mappings are replaced locally by affine linear operators, enabling the precise determination of instantaneous velocities, tangent spaces, and small-signal perturbations. Yet differential analysis represents only one half of the foundational architecture of classical real analysis. While differentiation deconstructs a function into localized rates of change, a dual operational problem demands resolution: the accumulation of distributed quantities. 
+The [[Chapter 1 - Differentiable Functions|elementary methods of differential calculus]] formalized the localized and infinitesimal change. Through the differential and the derivative, non-linear mappings are replaced locally by affine linear operators, enabling the precise determination of instantaneous velocities, tangent spaces, and small-signal perturbations. Yet differential analysis represents only one half of the foundational architecture of classical real analysis. While differentiation deconstructs a function into localized rates of change, a dual operational problem demands resolution: the accumulation of distributed quantities. 
 
 ### The Problem of Quadrature: Curvilinear Trapezoids
 The classical geometrical challenge that motivated the creation of the *definite integral* is the problem of *quadrature*, which is the exact determination of the planar area enclosed by a geometric figure bounded by curved boundaries. In elementary Euclidean geometry, area is defined axiomatically for rectilinear polygons by decomposing them into finite unions of non-overlapping triangles. However, when the boundary of a domain is formed by the graph of an arbitrary real-valued function, finite polygonal decomposition fails fundamentally. 
@@ -120,7 +120,6 @@ The Riemann sum $\sigma(f; P, \xi)$ is a real number depending on three distinct
 >The construction of the Riemann sum embodies the fundamental discretization strategy of classical real analysis. In nature, continuous distributions vary non-linearly across spatial and temporal dimensions. Because human analytical tools compute products of constant quantities with elementary ease, the continuous domain is shattered into microscopic segments. On each microscopic segment, the non-linear variation is frozen at a representative witness point $\xi_i$. The aggregate sum reassembles the frozen slices into a global total. If the continuum possesses sufficient regularity, the micro-errors introduced by freezing the function on each slice cancel or shrink faster than the segment widths, collapsing to an exact invariant quantity in the limit.
 
 ---
-
 # The Definite Riemann Integral
 
 ### The Formal Limit of Riemann Sums
@@ -252,7 +251,7 @@ write "$\\Delta x_i$" at (4.0, 0.4) in gray, center
 ```
 
 ### Upper and Lower Sums: The Envelope of Approximations
-Let $f: [a, b] \to \mathbb{R}$ be a bounded function, and let $P = \{x_0, x_1, \dots, x_n\}$ be an arbitrary partition of $[a, b].$ Because $f$ is bounded, the image of each subinterval $\Delta_i = [x_{i-1}, x_i]$ under $f$ is a bounded subset of $\mathbb{R}.$ By the [[Chapter 1 - Basic Properties of Real Numbers|Completeness Axiom of the real numbers]], the infimum and supremum of $f$ on $\Delta_i$ exist as finite real numbers:
+Let $f: [a, b] \to \mathbb{R}$ be a bounded function, and let $P = \{x_0, x_1, \dots, x_n\}$ be an arbitrary partition of $[a, b].$ Because $f$ is bounded, the image of each subinterval $\Delta_i = [x_{i-1}, x_i]$ under $f$ is a bounded subset of $\mathbb{R}.$ By the [[Chapter 1 - Basic Properties of Real Numbers|axiom of completeness]], the infimum and supremum of $f$ on $\Delta_i$ exist as finite real numbers:
 $$
 \begin{gather}
 m_i := \inf_{x \in \Delta_i} f(x), \qquad M_i := \sup_{x \in \Delta_i} f(x) \tag{13}
@@ -411,10 +410,10 @@ $$
 $$
 (see [[Proof of the Integrability of Continuous Functions on Compact Intervals]])
 
-The fundamental mechanism driving this theorem is Cantor's Uniform Continuity Theorem, proved in [[Chapter 2 - Properties of Continuous Functions|Module 4, Chapter 2]]: any continuous function on a compact interval is *uniformly continuous*. Uniform continuity ensures that on every subinterval $\Delta_i$ of a sufficiently fine partition, the local oscillation $\omega(f; \Delta_i)$ can be made simultaneously and uniformly smaller than $\frac{\varepsilon}{b - a}$, forcing the weighted oscillation sum below $\varepsilon$.
+The fundamental mechanism driving this theorem is [[Chapter 2 - Properties of Continuous Functions|Cantor's Uniform Continuity Theorem]], which claims that any continuous function on a compact interval is *uniformly continuous*. Uniform continuity ensures that on every subinterval $\Delta_i$ of a sufficiently fine partition, the local oscillation $\omega(f; \Delta_i)$ can be made simultaneously and uniformly smaller than $\frac{\varepsilon}{b - a}$, forcing the weighted oscillation sum below $\varepsilon$.
 
 ### Integrability of Monotone Mappings
-Remarkably, continuity is not a necessary condition for integrability. A function can possess infinitely many discontinuities and still belong to $\mathcal{R}[a, b]$, provided its variations exhibit monotone structure: 
+Continuity is not a necessary condition for integrability. A function can possess infinitely many discontinuities and still belong to $\mathcal{R}[a, b]$, provided its variations exhibit monotone structure: 
 $$
 \begin{gather}
 \textbf{Theorem: Integrability of Monotone Functions} \\[5mm]
@@ -424,7 +423,7 @@ $$
 $$
 (see [[Proof of the Integrability of Monotone Functions]])
 
-For a monotonic function (for instance, a non-decreasing function), the supremum and infimum on any subinterval $\Delta_i = [x_{i-1}, x_i]$ are attained exactly at the endpoints: $m_i = f(x_{i-1})$ and $M_i = f(x_i)$. Consequently, the local oscillation is simply $\omega(f; \Delta_i) = f(x_i) - f(x_{i-1})$. When the partition is chosen with equal subinterval lengths $\Delta x_i = \frac{b - a}{n}$, the oscillation sum telescopes:
+For a monotonic function, the supremum and infimum on any subinterval $\Delta_i = [x_{i-1}, x_i]$ are attained exactly at the endpoints: $m_i = f(x_{i-1})$ and $M_i = f(x_i)$. Consequently, the local oscillation is simply $\omega(f; \Delta_i) = f(x_i) - f(x_{i-1})$. When the partition is chosen with equal subinterval lengths $\Delta x_i = \frac{b - a}{n}$, the oscillation sum telescopes:
 $$
 \begin{gather}
 \sum_{i=1}^n \omega(f; \Delta_i) \Delta x_i = \frac{b - a}{n} \sum_{i=1}^n \big( f(x_i) - f(x_{i-1}) \big) = \frac{b - a}{n} \big( f(b) - f(a) \big) \tag{22}
@@ -464,7 +463,7 @@ This theorem yields immediate structural corollaries:
 3. If $f \in \mathcal{R}[a, b]$ and there exists $c > 0$ such that $|f(x)| \ge c$ for all $x \in [a, b]$, then $\frac{1}{f} \in \mathcal{R}[a, b]$ (by choosing $\phi(u) = \frac{1}{u}$).
 
 ### Measure Zero and Lebesgue's Criterion of Integrability
-The preceding theorems identify specific families of integrable functions ($C[a, b]$, monotone functions, piecewise continuous functions). The complete, definitive characterization of the entire space $\mathcal{R}[a, b]$ was achieved by Henri Lebesgue through the concept of sets of measure zero: 
+The preceding theorems identify specific families of integrable functions—$C[a, b]$, monotone functions, and piecewise continuous functions. The complete and definitive characterization of the entire space $\mathcal{R}[a, b]$ was achieved by Henri Lebesgue through the concept of sets of measure zero: 
 $$
 \begin{gather}
 \textbf{Definition: Set of Measure Zero in the Sense of Lebesgue} \\[5mm]
@@ -492,9 +491,6 @@ $$
 (see [[Proof of Lebesgue's Criterion for Riemann Integrability]])
 
 Lebesgue's Criterion provides the master taxonomy of Riemann integration. A bounded function is Riemann integrable if and only if its discontinuities are negligible from the perspective of linear measure. Continuous functions are integrable because $D_f = \emptyset$; functions with finitely many discontinuities are integrable because finite sets have measure zero; and monotone functions are integrable because their discontinuity sets are at most countable.
-
->[!info]+ Remark: The Topological Geometry of Discontinuities
->Lebesgue's criterion reveals why the Riemann integral possesses a fragile boundary. If the discontinuity set $D_f$ has positive outer measure, the local oscillations $\omega(f; \Delta_i)$ cannot be suppressed over small intervals, precluding the convergence of Darboux sums. This limitation prompted the subsequent development of the *Lebesgue integral*, where partitioning is executed along the range of the function rather than its domain.
 
 ---
 # Pathological Gallery: Counterexamples to Converses and Fragile Integrability

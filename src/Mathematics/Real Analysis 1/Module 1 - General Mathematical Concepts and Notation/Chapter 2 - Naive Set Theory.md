@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # The Concept of a Set
-Building directly upon the [[Chapter 1 - Basic Rules of Logic|propositional logic and deductive inference]] established in the preceding chapter, set theory serves as the structural foundation of the mathematical sciences. Every mathematical object and relational system is formally constructed from sets endowed with specific operational axioms.
+Building directly upon the principles [[Chapter 1 - Basic Rules of Logic|propositional logic and deductive inference]], *set theory* serves as the structural foundation of the mathematical sciences. Nearly every mathematical object and relational system is formally constructed from sets that have specific operational axioms.
 
 The initial intuitive formulation of a set, credited to *Georg Cantor*, provides an accessible starting point:
 $$
@@ -14,32 +14,32 @@ $$
 $$
 
 >[!info]+ Remark: Starting Somewhere
->The reader may wonder as to the level of rigor and ambiguity present in the naive definition of a set, which is valid because an overly naive and intuitive definition may leave logical gaps that lead to the reader misinterpreting its definition and subsequence properties. A more rigorous and less ambiguous definition can be constructed but doing so is far beyond the scope of this repository's treatment of real analysis. Nevertheless, more properties of sets may be explored by the reader in other aspects of the mathematical sciences—both in and outside of this repository of knowledge.
+>The level of rigor and ambiguity present in the naive definition of a set may appear to be somewhat vague, which is valid because a naive/intuitive definition may leave logical gaps that make it difficult to interpret properly. A more rigorous and less ambiguous definition can be constructed but doing so is far beyond the scope of this repository's treatment of real analysis. Nevertheless, more properties of sets may be explored in other aspects of the mathematical sciences.
 
-If $x$ is an object and $P$ is a *unary predicate*—a property or condition—the expression $P(x)$ asserts that $x$ satisfies property $P$. In naive set theory, the collection of all objects satisfying property $P$ is denoted by:
+If $x$ is an object and $P$ is a *unary predicate*, a property or condition, the expression $P(x)$ asserts that $x$ satisfies property $P$. In naive set theory, the collection of all objects satisfying property $P$ is denoted by:
 $$
 \begin{gather}
 \{x \mid P(x)\} \tag{1}
 \end{gather}
 $$
 
-The objects comprising a set are termed its *elements* or *members*. If a set is finite, it may be presented by an explicit enumeration of its elements, written as $\{x_1, x_2, \dots, x_n\}$. Conventional synonyms for the word *set* include:
+The objects comprising a set are termed its *elements* or *members*. If a set is finite, it may be presented by an explicit enumeration of its elements, written as $\{x_1, x_2, \dots, x_n\}$. Alternative terms for *set* include:
 - *Collection*
 - *Family* (frequently used when the elements themselves are sets)
 - *Totality*
 - *Class* (reserved in formal axiomatic systems for collections broader than sets)
 
->[!danger]+ Intuition: Naive Comprehension and the Need for Axiomatic Restraint
->Cantor's intuitive definition assumes unrestricted comprehension: that any conceivable property $P(x)$ automatically defines a valid set. In unconstrained settings, this assumption collapses into severe logical contradictions, most notably *Bertrand Russell*'s Paradox. 
+>[!danger]+ Intuition: Axiomatic Restraint
+>Cantor's intuitive definition assumes unrestricted comprehension, where any conceivable property $P(x)$ automatically defines a valid set. In unconstrained settings, this assumption collapses into severe logical contradictions, most notably *Bertrand Russell*'s Paradox. 
 >
->Consider the property of a set not being a member of itself: $P(x) := (x \notin x)$. If one forms the collection $R := \{x \mid x \notin x\}$, one is forced to ask whether $R \in R$:
+>Consider the property of a set not being a member of itself: $P(x) := (x \notin x)$. If the collection $R := \{x \mid x \notin x\}$ is formed, two implications are immediately considered $R \in R$:
 >- If $R \in R$, then by definition $R$ must satisfy the condition of membership, meaning $R \notin R$, a contradiction.
 >- If $R \notin R$, then $R$ satisfies the defining property, requiring that $R \in R$, equally a contradiction.
 >
->In algorithmic database design, an analogous defect occurs when a query is permitted to reference an unbounded, self-referential domain without constraint (such as an execution rule that acts upon all rules that do not trigger themselves). To establish a solid foundation for analysis, mathematics requires an axiomatic framework, such as the *Zermelo-Fraenkel set theory* formulated by *Ernst Zermelo* and *Adolf Fraenkel*, that forbids unrestricted comprehension. In this formal framework, sets cannot be conjured from arbitrary verbal definitions; they can only be constructed from existing sets through bounded operations.
+>In algorithmic database design, an analogous defect occurs when a query is permitted to reference an unbounded and self-referential domain without constraint—such as an execution rule that acts upon all rules that do not trigger themselves. To establish a solid foundation for analysis, mathematics requires an axiomatic framework, such as the *Zermelo-Fraenkel set theory* formulated by *Ernst Zermelo* and *Adolf Fraenkel*, that forbids unrestricted comprehension. In this formal framework, sets cannot be conjured from arbitrary verbal definitions; they can only be constructed from existing sets through bounded operations.
 
 ### The Inclusion Relation
-Mathematical set theory utilizes standardized relational symbols to express belonging, containment, and quantification:
+Set theory utilizes standardized relational symbols to express belonging, containment, and quantification:
 - The expression $x \in X$ asserts that object $x$ is an element of set $X$. Conversely, $x \notin X$ asserts that $x$ is not an element of set $X$.
 - Formal propositions deploy the universal quantifier $\forall$ ("for all", "for every", or "for each") and the existential quantifier $\exists$ ("there exists" or "there is at least one").
 - Two sets $A$ and $B$ are defined to be **equal** ($A = B$) if and only if they possess identical elements:
@@ -48,20 +48,20 @@ $$
 (A = B) \iff \forall x ((x \in A) \iff (x \in B)) \tag{4}
 \end{gather}
 $$
-- Set $A$ is a **subset** of set $B$, denoted $A \subseteq B$ (or $A \subset B$), if every element of $A$ is also an element of $B$:
+- Set $A$ is a *subset* of set $B$, denoted $A \subseteq B$ (or $A \subset B$), if every element of $A$ is also an element of $B$:
 $$
 \begin{gather}
 (A \subseteq B) \iff \forall x ((x \in A) \implies (x \in B)) \tag{5}
 \end{gather}
 $$
-- If $A \subseteq B$ and $A \neq B$, then $A$ is designated a *proper subset* of $B$, denoted $A \subsetneq B$. When $A \subseteq B$, set $B$ is termed the **superset** of $A$.
+- If $A \subseteq B$ and $A \neq B$, then $A$ is designated a *proper subset* of $B$, denoted $A \subsetneq B$. When $A \subseteq B$, set $B$ is termed the *superset* of $A$.
 - From step 4 and step 5, two sets are equal if and only if mutual inclusion holds:
 $$
 \begin{gather}
 (A = B) \iff (A \subseteq B) \wedge (B \subseteq A) \tag{6}
 \end{gather}
 $$
-- The unique set containing no elements is designated the **empty set**, denoted $\emptyset$. It can be formally defined using any self-contradictory property, such as:
+- The unique set containing no elements is designated the *empty set*, denoted $\emptyset$. It can be formally defined using any self-contradictory property, such as:
 $$
 \begin{gather}
 \emptyset := \{x \in M \mid x \neq x\} \tag{7}
@@ -114,7 +114,7 @@ $$
 
 ---
 # Fundamental Axioms of Set Theory
-To provide an unambiguous foundation for real analysis, modern mathematics operates within the axiomatic framework of the Zermelo-Fraenkel (ZF) axioms, augmented by the *Axiom of Choice* (ZFC). These axioms govern set existence and set formation without circular definitions:
+Mathematics operates within the axiomatic framework of the Zermelo-Fraenkel (ZF) axioms, augmented by the *Axiom of Choice* (ZFC). These axioms govern set existence and set formation without circular definitions:
 $$
 \begin{gather}
 \textbf{Axiom: The Principle of Extensionality} \\[5mm]
@@ -129,7 +129,7 @@ B = \{x \in A \mid P(x)\}
 \end{gather}
 $$
 
-The Principle of Separation resolves the paradoxes of naive set theory: a property $P$ cannot create a set from the entire universe of mathematical objects; it can only extract a subset from an already existing set $A$.
+The *Principle of Separation* resolves the paradoxes of naive set theory: a property $P$ cannot create a set from the entire universe of mathematical objects, but instead, it can only extract a subset from an already existing set $A$.
 
 A direct and immediate consequence of the Axiom of Separation is that the empty set is a subset of every set:
 $$
@@ -173,7 +173,7 @@ Y \in \mathcal{P}(X) \iff Y \subseteq X
 \end{gather}
 $$
 
-To construct infinite collections of objects within axiomatic set theory, foundational set theory introduces the concept of set succession:
+To construct infinite collections of objects, foundational set theory introduces the concept of *set succession*:
 $$
 \begin{gather}
 \textbf{Definition: Successor Set} \\[5mm]
@@ -195,7 +195,7 @@ $$
 \end{gather}
 $$
 
-The axiom of infinity guarantees the existence of an infinite set, enabling the recursive construction of finite ordinals ($\emptyset =: 0$, $\emptyset^+ = \{0\} =: 1$, $1^+ = \{0, 1\} =: 2$, and so forth) that provide the set-theoretic prototype for the natural numbers developed in Module 2.
+The axiom of infinity guarantees the existence of an infinite set, enabling the recursive construction of finite ordinals—$\emptyset =: 0$, $\emptyset^+ = \{0\} =: 1$, $1^+ = \{0, 1\} =: 2$, and so forth.
 
 $$
 \begin{gather}
@@ -206,9 +206,9 @@ $$
 $$
 
 >[!info]+ Remark: Operational Scope of Replacement
->The Axiom of Replacement guarantees that mapping a set across a functional relation yields another set rather than an unmanageable proper class. While essential for establishing transfinite ordinals in higher mathematical logic, basic real analysis can be constructed relying primarily on the first six axioms. In other words, the principle of replacement shall not be used in the construction of the first two volumes of real analysis. 
+>The principle of replacement will not be used in real analysis. 
 
-These seven axioms, together with the *Axiom of Regularity*—which forbids circular membership cycles such as $x \in x$—constitute the Zermelo-Fraenkel (ZF) system. To complete the axiomatic foundation, an independent postulate is introduced:
+These seven axioms, together with the *Axiom of Regularity*—which forbids circular membership cycles such as $x \in x$—constitute the *Zermelo-Fraenkel (ZF) system*. To complete the axiomatic foundation, an independent postulate is introduced:
 $$
 \begin{gather}
 \textbf{Axiom: The Principle of Choice (Axiom of Choice)} \\[5mm]
@@ -217,7 +217,7 @@ $$
 \end{gather}
 $$
 
-Equivalently, the Axiom of Choice states that for any arbitrary collection of nonempty sets, there exists a choice selection that extracts one element from each set, even in the absence of an explicit algorithmic selection rule.
+Equivalently, the *Axiom of Choice* states that for any arbitrary collection of nonempty sets, there exists a choice selection that extracts one element from each set, even in the absence of an explicit algorithmic selection rule.
 
 ---
 # Useful Properties of Set Algebra
