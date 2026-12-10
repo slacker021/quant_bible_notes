@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$ ([[Chapter 1 - Scalar Fields and Coordinate Spaces]]), and let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with unique additive identity $0_V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), inner product $\langle \cdot, \cdot \rangle$, and induced norm $\|x\| := \sqrt{\langle x, x \rangle}$ ([[Chapter 1 - Inner Products and Norms]]). Let $u, v \in V$ be arbitrary vectors. Taking $V = \mathbb{R}^2$ with the Euclidean inner product and $u = (2, 1)$, $v = (1, 0)$ yields $\frac{1}{4}(\|u + v\|^2 - \|u - v\|^2) = \frac{1}{4}(10 - 2) = 2 = \langle u, v \rangle$, while taking $V = \mathbb{C}^2$ with the Euclidean inner product and $u = (1, 1)$, $v = (i, 1)$ yields $\frac{1}{4}(\|(1 + i, 2)\|^2 - \|(1 - i, 0)\|^2 + i\|(0, 1 + i)\|^2 - i\|(2, 1 - i)\|^2) = \frac{1}{4}(6 - 2 + 2i - 6i) = 1 - i = \langle u, v \rangle$ ([[Proof of Algebraic Properties of Fn]], [[Chapter 1 - Inner Products and Norms]]); these supply explicit **Non-Vacuity Witnesses** for both scalar fields. (In the boundary case $V = \{0_V\}$, all norms and inner products vanish, so both identities reduce to $0_{\mathbb{F}} = 0_{\mathbb{F}}$.)
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V$, [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle$, and induced norm $\|x\| := \sqrt{\langle x, x \rangle}$. Let $u, v \in V$ be arbitrary vectors. Taking $V = \mathbb{R}^2$ with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]] and $u = (2, 1)$, $v = (1, 0)$ yields $\frac{1}{4}(\|u + v\|^2 - \|u - v\|^2) = \frac{1}{4}(10 - 2) = 2 = \langle u, v \rangle$, while taking $V = \mathbb{C}^2$ (a [[Proof of Algebraic Properties of Fn|standard coordinate space]]) with the Euclidean inner product and $u = (1, 1)$, $v = (i, 1)$ yields $\frac{1}{4}(\|(1 + i, 2)\|^2 - \|(1 - i, 0)\|^2 + i\|(0, 1 + i)\|^2 - i\|(2, 1 - i)\|^2) = \frac{1}{4}(6 - 2 + 2i - 6i) = 1 - i = \langle u, v \rangle$; these supply explicit **Non-Vacuity Witnesses** for both scalar fields. (In the boundary case $V = \{0_V\}$, all norms and inner products vanish, so both identities reduce to $0_{\mathbb{F}} = 0_{\mathbb{F}}$.)
 
 ---
 ### Part 1 (Real Polarization Identity, $\mathbb{F} = \mathbb{R}$)
-Suppose $\mathbb{F} = \mathbb{R}$. Because every real number equals its complex conjugate, conjugate symmetry of the inner product simplifies to $\langle v, u \rangle = \langle u, v \rangle$ ([[Chapter 1 - Inner Products and Norms]]). Expanding $\|u + v\|^2$ and $\|u - v\|^2$ by additivity in both slots and homogeneity gives
+Suppose $\mathbb{F} = \mathbb{R}$. Because every real number equals its complex conjugate, [[Chapter 1 - Inner Products and Norms|conjugate symmetry]] of the inner product simplifies to $\langle v, u \rangle = \langle u, v \rangle$. Expanding $\|u + v\|^2$ and $\|u - v\|^2$ by additivity in both slots and homogeneity gives
 $$
 \begin{align}
 \|u + v\|^2 &= \langle u + v, u + v \rangle = \|u\|^2 + \langle u, v \rangle + \langle v, u \rangle + \|v\|^2 = \|u\|^2 + 2\langle u, v \rangle + \|v\|^2, \tag{1} \\[2mm]
@@ -23,7 +23,7 @@ $$
 
 ---
 ### Part 2 (Complex Polarization Identity, $\mathbb{F} = \mathbb{C}$)
-Suppose $\mathbb{F} = \mathbb{C}$. Expanding $\|u + v\|^2$ and $\|u - v\|^2$ via additivity in both slots and homogeneity ([[Chapter 1 - Inner Products and Norms]]) gives
+Suppose $\mathbb{F} = \mathbb{C}$. Expanding $\|u + v\|^2$ and $\|u - v\|^2$ via [[Chapter 1 - Inner Products and Norms|additivity in both slots and homogeneity]] gives
 $$
 \begin{align}
 \|u + v\|^2 &= \langle u + v, u + v \rangle = \|u\|^2 + \langle u, v \rangle + \langle v, u \rangle + \|v\|^2, \tag{3} \\[2mm]
@@ -34,7 +34,7 @@ Subtracting equation 4 from equation 3 yields
 $$
 \|u + v\|^2 - \|u - v\|^2 = 2\bigl(\langle u, v \rangle + \langle v, u \rangle\bigr). \tag{5}
 $$
-Next, replace $v$ by $iv$ in equation 5. Using homogeneity in the first slot and conjugate homogeneity in the second slot ($\langle u, iv \rangle = \overline{i}\langle u, v \rangle = -i\langle u, v \rangle$ and $\langle iv, u \rangle = i\langle v, u \rangle$, by [[Chapter 1 - Inner Products and Norms]] and [[Proof of Algebraic and Modulus Identities for Complex Conjugation]]), equation 5 becomes
+Next, replace $v$ by $iv$ in equation 5. Using [[Chapter 1 - Inner Products and Norms|homogeneity in the first slot and conjugate homogeneity in the second slot]] ($\langle u, iv \rangle = \overline{i}\langle u, v \rangle = -i\langle u, v \rangle$ and $\langle iv, u \rangle = i\langle v, u \rangle$, via [[Proof of Algebraic and Modulus Identities for Complex Conjugation|complex conjugation]]), equation 5 becomes
 $$
 \|u + iv\|^2 - \|u - iv\|^2 = 2\bigl(\langle u, iv \rangle + \langle iv, u \rangle\bigr) = 2\bigl(-i\langle u, v \rangle + i\langle v, u \rangle\bigr). \tag{6}
 $$

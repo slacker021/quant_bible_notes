@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # Axiomatic Vector Spaces and Elementary Properties
-Coordinate spaces $\mathbb{F}^n$ introduced in [[Chapter 1 - Scalar Fields and Coordinate Spaces]] derive their algebraic power not from the visual geometry of arrows in $\mathbb{R}^2$ or $\mathbb{R}^3$, but from the eight operational rules established in [[Proof of Algebraic Properties of Fn]]. Functions defined on an interval, infinite sequences of complex measurements, steady velocity fields in a continuum, and paired real-imaginary wave states obey the exact same algebraic grammar whenever they can be superposed and scaled by elements of the scalar field $\mathbb{F}$.
+[[Chapter 1 - Scalar Fields and Coordinate Spaces|Coordinate spaces]] $\mathbb{F}^n$ derive their algebraic power not from the visual geometry of arrows in $\mathbb{R}^2$ or $\mathbb{R}^3$, but from the [[Proof of Algebraic Properties of Fn|eight operational rules]]. Functions defined on an interval, infinite sequences of complex measurements, steady velocity fields in a continuum, and paired real-imaginary wave states obey the exact same algebraic grammar whenever they can be superposed and scaled by elements of the scalar field $\mathbb{F}$.
 
 Rather than proving algebraic theorems separately for coordinate lists, sequences, functions, and physical fields, linear analysis isolates those shared laws as axioms. Any set equipped with operations satisfying those axioms is called a *vector space*, allowing every subsequent theorem derived from the axioms to govern all concrete realizations simultaneously.
 
@@ -10,7 +10,7 @@ Rather than proving algebraic theorems separately for coordinate lists, sequence
 # The Vector Space Axioms
 
 ### Formal Definition and Foundational Instances
-Specifying an abstract vector space begins with two binary operations: an internal *addition* combining two elements of a set $V$ and an external *scalar multiplication* pairing an element of $\mathbb{F}$ (either $\mathbb{R}$ or $\mathbb{C}$, as established in [[Chapter 1 - Scalar Fields and Coordinate Spaces]]) with an element of $V$. In the function-mapping language of [[Chapter 4 - Functions and Cardinality]], these operations are functions $+ : V \times V \to V$ and $\cdot : \mathbb{F} \times V \to V$ governed by six structural axioms:
+Specifying an abstract vector space begins with two binary operations: an internal *addition* combining two elements of a set $V$ and an external *scalar multiplication* pairing an element of $\mathbb{F}$ with an element of $V$. In the [[Chapter 4 - Functions and Cardinality|function-mapping language]], these operations are functions $+ : V \times V \to V$ and $\cdot : \mathbb{F} \times V \to V$ governed by six structural axioms:
 $$
 \begin{align}
 & \textbf{Definition: Vector Space over } \mathbb{F} \\[5mm]
@@ -30,8 +30,8 @@ $$
 \end{align}
 $$
 
-Two foundational examples arise immediately from [[Chapter 1 - Scalar Fields and Coordinate Spaces]]:
-1. **The Coordinate Space $\mathbb{F}^n$:** Under coordinatewise addition and scalar multiplication, [[Proof of Algebraic Properties of Fn]] confirms that $\mathbb{F}^n$ satisfies every axiom above and is therefore a vector space over $\mathbb{F}$. In particular, $\mathbb{R}^n$ is a real vector space and $\mathbb{C}^n$ is a complex vector space.
+Two foundational examples arise immediately from [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar fields and coordinate spaces]]:
+1. **The Coordinate Space $\mathbb{F}^n$:** Under coordinatewise addition and scalar multiplication, [[Proof of Algebraic Properties of Fn|the algebraic properties of]] $\mathbb{F}^n$ confirms that it satisfies every axiom above and is therefore a vector space over $\mathbb{F}$. In particular, $\mathbb{R}^n$ is a real vector space and $\mathbb{C}^n$ is a complex vector space.
 2. **The Trivial Vector Space $\{0\}$:** The singleton set $\{0\}$ equipped with $0 + 0 := 0$ and $\lambda 0 := 0$ for every $\lambda \in \mathbb{F}$ satisfies all six axioms vacuously or directly by substitution, forming the simplest vector space over $\mathbb{F}$.
 
 >[!danger]+ Intuition: Abstracting Structure Beyond Coordinate Lists
@@ -44,7 +44,7 @@ Two foundational examples arise immediately from [[Chapter 1 - Scalar Fields and
 
 >[!warning]+ Warning: Boundary Failures — The Empty Set and the Extended Real Line
 >Small perturbations to the domain of a candidate space can break the vector space axioms in subtle ways:
->1. **Why $\emptyset$ Is Not a Vector Space:** The empty set $\emptyset$ fails exactly one axiom in *Definition: Vector Space over $\mathbb{F}$*—the *additive identity* axiom. Because commutativity, associativity, additive inverse, multiplicative identity, and both distributive laws begin with universal quantifiers ("for all $u, v, w \in \emptyset$"), those five statements hold vacuously when no elements exist to falsify them. By contrast, the additive identity axiom asserts the existence of an element $0_V \in V$, which is impossible in $\emptyset$.
+>1. **Why $\emptyset$ Is Not a Vector Space:** The empty set $\emptyset$ fails exactly one axiom in the definition of a vector space over $\mathbb{F}$—the *additive identity* axiom. Because commutativity, associativity, additive inverse, multiplicative identity, and both distributive laws begin with universal quantifiers ("for all $u, v, w \in \emptyset$"), those five statements hold vacuously when no elements exist to falsify them. By contrast, the additive identity axiom asserts the existence of an element $0_V \in V$, which is impossible in $\emptyset$.
 >2. **Why $\mathbb{R} \cup \{\infty, -\infty\}$ Fails over $\mathbb{R}$:** Extending $\mathbb{R}$ with two symbols $\infty$ and $-\infty$ under the natural conventions $t + \infty = \infty + \infty = \infty$, $t + (-\infty) = (-\infty) + (-\infty) = -\infty$, $\infty + (-\infty) = 0$, $t\infty = \infty$ for $t > 0$, $0\infty = 0$, and $t\infty = -\infty$ for $t < 0$ violates both *associativity of addition* and *scalar distributivity*:
 >$$
 >\begin{gather}
@@ -61,7 +61,7 @@ Two foundational examples arise immediately from [[Chapter 1 - Scalar Fields and
 # Function Spaces and Sequence Spaces
 
 ### Pointwise Operations on Mappings into a Vector Space
-When a physical or mathematical observable is indexed by an arbitrary nonempty set $S$ rather than a finite list $\{1, \dots, n\}$, each state corresponds to a function $f : S \to V$ in the rigorous sense of [[Chapter 4 - Functions and Cardinality]]. Two functions $f, g : S \to V$ agree if and only if $f(x) = g(x)$ for every $x \in S$. By evaluating vector addition and scalar multiplication separately at each domain point $x \in S$, the algebraic operations of $V$ lift directly to the set of all mappings $V^S$:
+When a physical or mathematical observable is indexed by an arbitrary nonempty set $S$ rather than a finite list $\{1, \dots, n\}$, each state corresponds to a function $f : S \to V$. Two functions $f, g : S \to V$ agree if and only if $f(x) = g(x)$ for every $x \in S$. By evaluating vector addition and scalar multiplication separately at each domain point $x \in S$, the algebraic operations of $V$ lift directly to the set of all mappings $V^S$:
 $$
 \begin{align}
 & \textbf{Definition: Pointwise Function Spaces } V^S\text{, } \mathbb{F}^S\text{, and Sequence Space } \mathbb{F}^\infty \\[5mm]
@@ -115,7 +115,7 @@ $$
 (see [[Proof of Vector Space Structure of Function Spaces]])
 
 >[!danger]+ Intuition: Function Spaces as Infinite-Channel Coordinate Systems
->In [[Chapter 1 - Scalar Fields and Coordinate Spaces]], an element of $\mathbb{F}^n$ acts like a telemetry table indexed by $n$ discrete sensor slots $\{1, \dots, n\}$. Moving to $\mathbb{F}^\infty$ extends the slot list to an unending countably infinite tape indexed by $\mathbb{N}$, while moving to $\mathbb{R}^{[0, 1]}$ replaces discrete slot numbers with a continuous dial $x \in [0, 1]$. Even when $S$ is uncountable, addition and scalar multiplication still operate slot by slot without mixing different indices.
+>An element of $\mathbb{F}^n$ acts like a telemetry table indexed by $n$ discrete sensor slots $\{1, \dots, n\}$. Moving to $\mathbb{F}^\infty$ extends the slot list to an unending countably infinite tape indexed by $\mathbb{N}$, while moving to $\mathbb{R}^{[0, 1]}$ replaces discrete slot numbers with a continuous dial $x \in [0, 1]$. Even when $S$ is uncountable, addition and scalar multiplication still operate slot by slot without mixing different indices.
 
 >[!question]+ Application: Modeling Continuous Fields and Infinite Streams Without Coordinates
 >Many quantitative models describe quantities that vary continuously across space or persist over an unbounded discrete horizon—for instance, steady temperature distributions along a beam in $\mathbb{R}^{[0, L]}$, spatial velocity fields in $(\mathbb{R}^3)^\Omega$, or discrete-time digital communication streams in $\mathbb{C}^\infty$. Treating $V^S$ directly as a vector space over $\mathbb{F}$ ensures that algebraic superposition and scaling remain exact prior to any numerical grid discretization or finite-window truncation.
@@ -124,7 +124,7 @@ $$
 # Elementary Arithmetic Consequences of the Axioms
 
 ### Uniqueness of Identity, Inverses, and Subtraction
-In *Definition: Vector Space over $\mathbb{F}$*, the additive identity axiom guarantees only that *at least one* additive identity exists, and the additive inverse axiom guarantees only that every vector possesses *at least one* additive inverse. Before subtraction or negation symbols can be written unambiguously, uniqueness must follow strictly from the axioms:
+In the definition of a vector space over $\mathbb{F}$, the additive identity axiom guarantees only that *at least one* additive identity exists, and the additive inverse axiom guarantees only that every vector possesses *at least one* additive inverse. Before subtraction or negation symbols can be written unambiguously, uniqueness must follow strictly from the axioms:
 $$
 \begin{gather}
 \textbf{Proposition: Uniqueness of Additive Identity and Additive Inverses} \\[5mm]
@@ -145,7 +145,7 @@ $$
 Because $-v$ is uniquely determined by $v$, the difference $w - v$ of step 1 is a single well-defined vector in $V$ satisfying $(w - v) + v = w$.
 
 ### Cancellation, Zero Scaling, and Negation Rules
-Notice that *Definition: Vector Space over $\mathbb{F}$* never stipulates explicitly that $0_{\mathbb{F}} v = 0_V$, that $a 0_V = 0_V$, or that $(-1)v = -v$. Each of those arithmetic identities is a deductive theorem proved solely from the six axioms—chiefly via the distributive laws, which form the sole algebraic bridge linking vector addition with scalar multiplication:
+Notice that the definition of a vector space over $\mathbb{F}$ never stipulates explicitly that $0_{\mathbb{F}} v = 0_V$, that $a 0_V = 0_V$, or that $(-1)v = -v$. Each of those arithmetic identities is a deductive theorem proved solely from the six axioms—chiefly via the distributive laws, which form the sole algebraic bridge linking vector addition with scalar multiplication:
 $$
 \begin{align}
 & \textbf{Proposition: Elementary Arithmetic Properties of Vector Spaces} \\[5mm]
@@ -160,17 +160,17 @@ $$
 (see [[Proof of Elementary Arithmetic Properties of Vector Spaces]])
 
 >[!info]+ Remark: Cancellation and Unique Solvability of Linear Equations
->Together, *Proposition: Uniqueness of Additive Identity and Additive Inverses* and *Proposition: Elementary Arithmetic Properties of Vector Spaces* guarantee standard algebraic cancellation inside any vector space $V$:
+>Together, uniqueness of the additive identity and additive inverses and the elementary arithmetic properties of vector spaces guarantee standard algebraic cancellation inside any vector space $V$:
 >1. **Additive Cancellation:** If $u + w = v + w$ for $u, v, w \in V$, adding $-w$ to both sides yields $u = v$.
 >2. **Scalar Cancellation:** If $au = av$ for $a \in \mathbb{F} \setminus \{0_{\mathbb{F}}\}$ and $u, v \in V$, then $a(u - v) = 0_V$ implies $u - v = 0_V$, hence $u = v$.
 >3. **Unique Solvability:** For any $v, w \in V$ and any nonzero scalar $a \in \mathbb{F} \setminus \{0_{\mathbb{F}}\}$, the equation $v + ax = w$ possesses the unique solution $x = a^{-1}(w - v) \in V$.
 
 ### Redundancy Analysis: Replacing the Additive Inverse Axiom
-Every axiomatic framework invites scrutiny regarding logical economy: could one axiom be traded for a simpler algebraic identity without altering the mathematical universe defined by the system? Replacing the additive inverse axiom in *Definition: Vector Space over $\mathbb{F}$* by the scalar-zero condition $0_{\mathbb{F}} v = 0_V$ leaves the exact same class of vector spaces:
+Every axiomatic framework invites scrutiny regarding logical economy: could one axiom be traded for a simpler algebraic identity without altering the mathematical universe defined by the system? Replacing the additive inverse axiom in the definition of a vector space over $\mathbb{F}$ by the scalar-zero condition $0_{\mathbb{F}} v = 0_V$ leaves the exact same class of vector spaces:
 $$
 \begin{gather}
 \textbf{Proposition: Equivalent Characterization of the Additive Inverse Axiom} \\[5mm]
-\text{In } \textbf{Definition: Vector Space over } \mathbb{F}\text{, replacing the additive inverse axiom with the condition} \\[3.5mm]
+\text{In the definition of a vector space over } \mathbb{F}\text{, replacing the additive inverse axiom with the condition} \\[3.5mm]
 0_{\mathbb{F}} v = 0_V \quad \text{for all } v \in V \\[3.5mm]
 \text{leaves the collection of vector spaces over } \mathbb{F} \text{ unchanged.}
 \end{gather}
@@ -266,7 +266,7 @@ $$
 >**Solution:**
 >
 >**Step 1: Pointwise Superposition of Thermal Profiles:**
->By *Definition: Pointwise Function Spaces $V^S$, $\mathbb{F}^S$, and Sequence Space $\mathbb{F}^\infty$* and *Proposition: Vector Space Structure of Function Spaces $V^S$*, the combined steady-state profile $T_1 + T_2 \in \mathbb{R}^{[0, 2]}$ is defined pointwise at every $x \in [0, 2]$ by adding the entries of step 2:
+>By the definition of pointwise function spaces and the vector space structure of function spaces $V^S$, the combined steady-state profile $T_1 + T_2 \in \mathbb{R}^{[0, 2]}$ is defined pointwise at every $x \in [0, 2]$ by adding the entries of step 2:
 >$$
 >\begin{gather}
 >(T_1 + T_2)(x) = (12 - 4x) + (3x^2 - 6x + 5) = 3x^2 - 10x + 17 \tag{3}
@@ -292,7 +292,7 @@ $$
 >Step 4 and step 5 verify both distributive laws identically at every coordinate $x \in [0, 2]$.
 >
 >**Step 3: Equilibrium Reference and Thermal Cooling Inverse:**
->The additive identity in $\mathbb{R}^{[0, 2]}$ is the identically zero deviation $0_{\mathbb{R}^{[0, 2]}}(x) = 0$, corresponding to uniform ambient equilibrium at $300\text{ K}$. To cancel the primary profile $T_1$ completely back to $0_{\mathbb{R}^{[0, 2]}}$, an active cooling jacket must apply the unique additive inverse of $T_1$, which by item 3 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* equals $(-1)T_1$:
+>The additive identity in $\mathbb{R}^{[0, 2]}$ is the identically zero deviation $0_{\mathbb{R}^{[0, 2]}}(x) = 0$, corresponding to uniform ambient equilibrium at $300\text{ K}$. To cancel the primary profile $T_1$ completely back to $0_{\mathbb{R}^{[0, 2]}}$, an active cooling jacket must apply the unique additive inverse of $T_1$, which by item 3 of the elementary arithmetic properties of vector spaces equals $(-1)T_1$:
 >$$
 >\begin{gather}
 >(-T_1)(x) = (-1)(12 - 4x) = -12 + 4x \quad \text{for all } x \in [0, 2] \tag{6}
@@ -324,7 +324,7 @@ $$
 >**Solution:**
 >
 >**Step 1: Entrywise Superposition and Subtraction:**
->By *Definition: Pointwise Function Spaces $V^S$, $\mathbb{F}^S$, and Sequence Space $\mathbb{F}^\infty$* and step 1, the received sum $s + r$ and echo-subtracted difference $s - r = s + (-r)$ have $k$-th entries:
+>By the definition of pointwise function spaces and sequence space $\mathbb{F}^\infty$, together with step 1, the received sum $s + r$ and echo-subtracted difference $s - r = s + (-r)$ have $k$-th entries:
 >$$
 >\begin{align}
 >(s + r)_k &= \big((2 + i) + (1 - 3i)\big)\left(\frac{i}{2}\right)^{k-1} = (3 - 2i)\left(\frac{i}{2}\right)^{k-1} \\[2mm]
@@ -339,13 +339,13 @@ $$
 >a_1 s - a_2 s = 0_{\mathbb{C}^\infty} \tag{10}
 >\end{gather}
 >$$
->By item 3 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* and scalar distributivity, step 10 rewrites as:
+>By item 3 of the elementary arithmetic properties of vector spaces and scalar distributivity, step 10 rewrites as:
 >$$
 >\begin{gather}
 >a_1 s + (-1)(a_2 s) = a_1 s + (-a_2)s = (a_1 - a_2)s = 0_{\mathbb{C}^\infty} \tag{11}
 >\end{gather}
 >$$
->By item 5 of *Proposition: Elementary Arithmetic Properties of Vector Spaces* (the zero-product property), step 11 implies either $a_1 - a_2 = 0_{\mathbb{C}}$ or $s = 0_{\mathbb{C}^\infty}$. Because $s_1 = 2 + i \neq 0_{\mathbb{C}}$ in step 8, $s \neq 0_{\mathbb{C}^\infty}$; hence $a_1 - a_2 = 0_{\mathbb{C}}$, forcing $a_1 = a_2$. Even a single nonzero sample completely rules out distinct gains producing identical outputs.
+>By item 5 of the elementary arithmetic properties of vector spaces (the zero-product property), step 11 implies either $a_1 - a_2 = 0_{\mathbb{C}}$ or $s = 0_{\mathbb{C}^\infty}$. Because $s_1 = 2 + i \neq 0_{\mathbb{C}}$ in step 8, $s \neq 0_{\mathbb{C}^\infty}$; hence $a_1 - a_2 = 0_{\mathbb{C}}$, forcing $a_1 = a_2$. Even a single nonzero sample completely rules out distinct gains producing identical outputs.
 >
 >**Step 3: Exact Echo-Nulling Gain:**
 >To synthesize a scaled pilot copy $\lambda s$ that cancels the echo $r$ across the entire infinite sequence ($r + \lambda s = 0_{\mathbb{C}^\infty}$), the complex gain $\lambda \in \mathbb{C}$ must satisfy $(1 - 3i) + \lambda(2 + i) = 0_{\mathbb{C}}$ at $k = 1$:
@@ -358,7 +358,7 @@ $$
 
 >[!example]- Example: Steady Laminar Velocity Fields (Fluid Mechanics)
 >**Premise:**
->Let $\Omega := \{(x, y, z) \in \mathbb{R}^3 : x^2 + y^2 < 4,\; 0 < z < 10\}$ denote the interior of a cylindrical conduit of radius $2\text{ m}$ and length $10\text{ m}$. At each point $(x, y, z) \in \Omega$, an incompressible steady fluid velocity is a vector in $V = \mathbb{R}^3$ (measured in $\text{m/s}$). By *Proposition: Vector Space Structure of Function Spaces $V^S$*, the collection $(\mathbb{R}^3)^\Omega$ of all vector-valued velocity fields $\mathbf{v} : \Omega \to \mathbb{R}^3$ forms a real vector space under pointwise addition and scalar multiplication.
+>Let $\Omega := \{(x, y, z) \in \mathbb{R}^3 : x^2 + y^2 < 4,\; 0 < z < 10\}$ denote the interior of a cylindrical conduit of radius $2\text{ m}$ and length $10\text{ m}$. At each point $(x, y, z) \in \Omega$, an incompressible steady fluid velocity is a vector in $V = \mathbb{R}^3$ (measured in $\text{m/s}$). By the vector space structure of function spaces $V^S$, the collection $(\mathbb{R}^3)^\Omega$ of all vector-valued velocity fields $\mathbf{v} : \Omega \to \mathbb{R}^3$ forms a real vector space under pointwise addition and scalar multiplication.
 >
 >Consider an axial parabolic Poiseuille profile $\mathbf{v}_1 \in (\mathbb{R}^3)^\Omega$ and a rigid-swirl cross-drift profile $\mathbf{v}_2 \in (\mathbb{R}^3)^\Omega$ defined for all $(x, y, z) \in \Omega$ by:
 >$$
@@ -385,7 +385,7 @@ $$
 >At the interior sample point $p = (1, 1, 5) \in \Omega$ (satisfying $1^2 + 1^2 = 2 < 4$), $\mathbf{v}_1(p) = (0, 0, 2)$ and $\mathbf{v}_2(p) = (-0.5, 0.5, 0.2)$, so step 14 evaluates to $(\mathbf{v}_1 + \mathbf{v}_2)(p) = (-0.5, 0.5, 2.2)\text{ m/s}$.
 >
 >**Step 2: Zero Stagnant Field and Flow-Reversal Inverse:**
->The additive identity of $(\mathbb{R}^3)^\Omega$ is the stagnant field $0_{(\mathbb{R}^3)^\Omega}(x, y, z) := (0, 0, 0) = 0_{\mathbb{R}^3}$ for every $(x, y, z) \in \Omega$. By *Proposition: Vector Space Structure of Function Spaces $V^S$*, the flow-reversal inverse of step 14 is obtained pointwise as:
+>The additive identity of $(\mathbb{R}^3)^\Omega$ is the stagnant field $0_{(\mathbb{R}^3)^\Omega}(x, y, z) := (0, 0, 0) = 0_{\mathbb{R}^3}$ for every $(x, y, z) \in \Omega$. By the vector space structure of function spaces $V^S$, the flow-reversal inverse of step 14 is obtained pointwise as:
 >$$
 >\begin{gather}
 >\big(-(\mathbf{v}_1 + \mathbf{v}_2)\big)(x, y, z) = \big(0.5 y,\; -0.5 x,\; (x^2 + y^2) - 4 - 0.2 x\big) \tag{15}
@@ -423,7 +423,7 @@ $$
 >**Solution:**
 >
 >**Step 1: Phase Retardation via Complex Scalar Multiplication:**
->Applying a quarter-wave-plate retardation of $\phi_1 = \pi / 3$ to $w$ scales $w$ by $e^{i\pi/3} = \frac{1}{2} + i\frac{\sqrt{3}}{2}$. By *Definition: Complexification of a Real Vector Space*, the transformed state $w_1 := e^{i\pi/3} w$ is:
+>Applying a quarter-wave-plate retardation of $\phi_1 = \pi / 3$ to $w$ scales $w$ by $e^{i\pi/3} = \frac{1}{2} + i\frac{\sqrt{3}}{2}$. By the definition of the complexification of a real vector space, the transformed state $w_1 := e^{i\pi/3} w$ is:
 >$$
 >\begin{align}
 >w_1 &= \left(\frac{1}{2} + \frac{\sqrt{3}}{2}i\right)(u + iv) = \left(\frac{1}{2}u - \frac{\sqrt{3}}{2}v\right) + i\left(\frac{1}{2}v + \frac{\sqrt{3}}{2}u\right) \\[2mm]
@@ -445,7 +445,7 @@ $$
 >e^{i\pi/6}(e^{i\pi/3} w) = -v + iu = -2\sin\!\left(\frac{\pi x}{L}\right) + i\,4\cos\!\left(\frac{\pi x}{L}\right) \tag{20}
 >\end{gather}
 >$$
->By *Proposition: Complex Vector Space Structure of the Complexification $V_{\mathbb{C}}$*, scalar associativity gives $e^{i\pi/6}(e^{i\pi/3} w) = (e^{i\pi/6} e^{i\pi/3})w = e^{i\pi/2} w = i(u + iv) = -v + iu$, matching step 20 identically.
+>By the complex vector space structure of the complexification $V_{\mathbb{C}}$, scalar associativity gives $e^{i\pi/6}(e^{i\pi/3} w) = (e^{i\pi/6} e^{i\pi/3})w = e^{i\pi/2} w = i(u + iv) = -v + iu$, matching step 20 identically.
 >
 >**Step 3: Real Embedding of Zero-Quadrature Profiles:**
 >Under the real embedding $u \mapsto u + i0_V$, a pure real attenuation $r = 0.25 + 0i \in \mathbb{C}$ acts by $0.25(u + i0_V) = 0.25 u + i0_V = \cos(\pi x/L) + i0_V$, keeping the wave confined strictly to the real slice $V \times \{0_V\}$.
@@ -460,13 +460,13 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Verify all six axioms of *Definition: Vector Space over $\mathbb{F}$* for $(V, \oplus, \odot)$ over $\mathbb{R}$, identify its additive identity $0_V$ and additive inverse of $u \in V$, and confirm vector distributivity for $u = 4$, $v = 25$, and $a = 0.5$ along with $0_{\mathbb{R}} \odot u = 0_V$ and $(-1) \odot u = u^{-1}$.
+>1. Verify all six axioms of a vector space over $\mathbb{F}$ for $(V, \oplus, \odot)$ over $\mathbb{R}$, identify its additive identity $0_V$ and additive inverse of $u \in V$, and confirm vector distributivity for $u = 4$, $v = 25$, and $a = 0.5$ along with $0_{\mathbb{R}} \odot u = 0_V$ and $(-1) \odot u = u^{-1}$.
 >2. Contrast $(V, \oplus, \odot)$ with a hardware-clipped acoustic intensity system on the bounded interval $W := [0, 100]$ (in $\text{W/m}^2$) governed by saturated addition $u \boxplus v := \min(u + v, 100)$ and clipped scaling $a \boxtimes u := \min\big(\max(au, 0), 100\big)$. Identify the additive identity $0_W$ and demonstrate explicit failures of the additive inverse axiom and both distributive laws.
 >
 >**Solution:**
 >
 >**Step 1: Axiomatic Verification of $(V, \oplus, \odot)$:**
->Every axiom of *Definition: Vector Space over $\mathbb{F}$* holds for step 21:
+>Every axiom of a vector space over $\mathbb{F}$ holds for step 21:
 >- *Closure:* For $u, v > 0$ and $a \in \mathbb{R}$, both $uv > 0$ and $u^a > 0$ belong to $(0, \infty)$.
 >- *Commutativity and Associativity:* $u \oplus v = uv = vu = v \oplus u$, $(u \oplus v) \oplus w = (uv)w = u(vw) = u \oplus (v \oplus w)$, and $(ab) \odot u = u^{ab} = (u^b)^a = a \odot (b \odot u)$.
 >- *Additive Identity and Inverse:* The vector additive identity is $0_V := 1 \in (0, \infty)$, since $u \oplus 1 = u \cdot 1 = u$ for all $u > 0$. For each $u > 0$, the additive inverse is $u^{-1} = 1/u \in (0, \infty)$, since $u \oplus u^{-1} = u(1/u) = 1 = 0_V$.
@@ -478,7 +478,7 @@ $$
 >0.5 \odot (4 \oplus 25) = (100)^{0.5} = 10 = 2 \cdot 5 = (0.5 \odot 4) \oplus (0.5 \odot 25) \tag{22}
 >\end{gather}
 >$$
->Consistent with *Proposition: Elementary Arithmetic Properties of Vector Spaces*, multiplying by the scalar $0_{\mathbb{R}}$ yields $0_{\mathbb{R}} \odot u = u^0 = 1 = 0_V$, while $(-1) \odot u = u^{-1}$, confirming step 22 and the axiomatic identities inside a non-Euclidean arithmetic.
+>Consistent with the elementary arithmetic properties of vector spaces, multiplying by the scalar $0_{\mathbb{R}}$ yields $0_{\mathbb{R}} \odot u = u^0 = 1 = 0_V$, while $(-1) \odot u = u^{-1}$, confirming step 22 and the axiomatic identities inside a non-Euclidean arithmetic.
 >
 >**Step 2: Non-Example — Hardware-Clipped Acoustic Intensities:**
 >An amplifier hardware limiter restricts acoustic intensities to the bounded interval $W := [0, 100]$ (in $\text{W/m}^2$) with saturated addition and clipped real scaling:

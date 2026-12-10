@@ -1,16 +1,16 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), noting that $\operatorname{char}(\mathbb{F}) \neq 2$ (so $2$ is invertible in $\mathbb{F}$). Let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ ([[Chapter 3 - Dimension]]), let $m \ge 1$ be a positive integer, and let $\beta \in V^{(m)}$ be an $m$-linear form on $V$ ([[Chapter 2 - Alternating Multilinear Forms]]). For each $\pi = (\pi_1, \dots, \pi_m) \in \operatorname{perm}_m$ and $v_1, \dots, v_m \in V$, define
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], noting that $\operatorname{char}(\mathbb{F}) \neq 2$ (so $2$ is invertible in $\mathbb{F}$). Let $V$ be a [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector space over $\mathbb{F}$, let $m \ge 1$ be a positive integer, and let $\beta \in V^{(m)}$ be an [[Chapter 2 - Alternating Multilinear Forms|$m$-linear form]] on $V$. For each $\pi = (\pi_1, \dots, \pi_m) \in \operatorname{perm}_m$ and $v_1, \dots, v_m \in V$, define
 $$
 \operatorname{Alt}(\beta)(v_1, \dots, v_m) := \sum_{\pi \in \operatorname{perm}_m} \operatorname{sign}(\pi)\,\beta(v_{\pi_1}, \dots, v_{\pi_m}), \qquad \operatorname{Sym}(\beta)(v_1, \dots, v_m) := \sum_{\pi \in \operatorname{perm}_m} \beta(v_{\pi_1}, \dots, v_{\pi_m}).
 $$
 
-Taking $V = \mathbb{F}^2$ with standard basis $(e_1, e_2)$, dual basis $(\varphi_1, \varphi_2)$ ([[Chapter 6 - Duality]]), $m = 2$, and $\beta_0(v_1, v_2) := \varphi_1(v_1)\varphi_2(v_2) \in (\mathbb{F}^2)^{(2)}$ supplies an explicit **Non-Vacuity Witness**: $\operatorname{Alt}(\beta_0)(e_1, e_2) = 1 \neq 0$ with $\operatorname{Alt}(\beta_0)(v, v) = 0$ for all $v \in \mathbb{F}^2$, while $\operatorname{Sym}(\beta_0)(e_1, e_2) = 1 = \operatorname{Sym}(\beta_0)(e_2, e_1)$.
+Taking $V = \mathbb{F}^2$ with standard basis $(e_1, e_2)$, [[Chapter 6 - Duality|dual basis]] $(\varphi_1, \varphi_2)$, $m = 2$, and $\beta_0(v_1, v_2) := \varphi_1(v_1)\varphi_2(v_2) \in (\mathbb{F}^2)^{(2)}$ supplies an explicit **Non-Vacuity Witness**: $\operatorname{Alt}(\beta_0)(e_1, e_2) = 1 \neq 0$ with $\operatorname{Alt}(\beta_0)(v, v) = 0$ for all $v \in \mathbb{F}^2$, while $\operatorname{Sym}(\beta_0)(e_1, e_2) = 1 = \operatorname{Sym}(\beta_0)(e_2, e_1)$.
 
 ---
 ### Multilinearity of $\operatorname{Alt}(\beta)$ and $\operatorname{Sym}(\beta)$
-Fix $k \in \{1, \dots, m\}$ and vectors $u_1, \dots, u_{k-1}, u_{k+1}, \dots, u_m \in V$. For each $\pi = (\pi_1, \dots, \pi_m) \in \operatorname{perm}_m$, there is a unique index $r_\pi \in \{1, \dots, m\}$ such that $\pi_{r_\pi} = k$. When the $k$-th argument $v_k \in V$ varies while $v_j = u_j$ for all $j \neq k$, the function $v_k \mapsto \beta(v_{\pi_1}, \dots, v_{\pi_m})$ holds $u_{\pi_s}$ fixed in every slot $s \neq r_\pi$ and places $v_k$ in slot $r_\pi$. Because $\beta \in V^{(m)}$, this function is a linear functional on $V$. Since a finite linear combination of linear functionals on $V$ is again a linear functional on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]), both
+Fix $k \in \{1, \dots, m\}$ and vectors $u_1, \dots, u_{k-1}, u_{k+1}, \dots, u_m \in V$. For each $\pi = (\pi_1, \dots, \pi_m) \in \operatorname{perm}_m$, there is a unique index $r_\pi \in \{1, \dots, m\}$ such that $\pi_{r_\pi} = k$. When the $k$-th argument $v_k \in V$ varies while $v_j = u_j$ for all $j \neq k$, the function $v_k \mapsto \beta(v_{\pi_1}, \dots, v_{\pi_m})$ holds $u_{\pi_s}$ fixed in every slot $s \neq r_\pi$ and places $v_k$ in slot $r_\pi$. Because $\beta \in V^{(m)}$, this function is a linear functional on $V$. Since a [[Chapter 1 - Vector Space of Linear Maps|finite linear combination of linear functionals on $V$]] is again a linear functional on $V$, both
 $$
 v_k \mapsto \operatorname{Alt}(\beta)(u_1, \dots, u_{k-1}, v_k, u_{k+1}, \dots, u_m) \qquad \text{and} \qquad v_k \mapsto \operatorname{Sym}(\beta)(u_1, \dots, u_{k-1}, v_k, u_{k+1}, \dots, u_m)
 $$
@@ -22,7 +22,7 @@ Suppose $v_1, \dots, v_m \in V$ satisfy $v_a = v_b$ for two distinct indices $a,
 
 Then $\tau$ satisfies three properties:
 1. $\tau(\tau(\pi)) = \pi$ for every $\pi \in \operatorname{perm}_m$, so $\tau$ is a bijection on $\operatorname{perm}_m$.
-2. Because $\tau(\pi)$ is obtained from $\pi$ by swapping two entries in distinct positions $r$ and $s$, $\operatorname{sign}(\tau(\pi)) = -\operatorname{sign}(\pi)$ ([[Chapter 2 - Alternating Multilinear Forms]]).
+2. Because $\tau(\pi)$ is obtained from $\pi$ by swapping two entries in distinct positions $r$ and $s$, [[Chapter 2 - Alternating Multilinear Forms|$\operatorname{sign}(\tau(\pi)) = -\operatorname{sign}(\pi)$]].
 3. Because $v_a = v_b$, $v_{\tau(\pi)_r} = v_b = v_a = v_{\pi_r}$, $v_{\tau(\pi)_s} = v_a = v_b = v_{\pi_s}$, and $v_{\tau(\pi)_t} = v_{\pi_t}$ for all $t \notin \{r, s\}$, whence $\beta(v_{\tau(\pi)_1}, \dots, v_{\tau(\pi)_m}) = \beta(v_{\pi_1}, \dots, v_{\pi_m})$.
 
 Reindexing the finite sum over $\operatorname{perm}_m$ by the bijection $\pi \mapsto \tau(\pi)$ gives
@@ -36,7 +36,7 @@ Adding $\operatorname{Alt}(\beta)(v_1, \dots, v_m)$ to both sides of step 1 yiel
 
 ---
 ### Action of $\operatorname{Alt}$ on $V^{(m)}_{\mathrm{alt}}$
-Now suppose $\alpha \in V^{(m)}_{\mathrm{alt}}$ and let $v_1, \dots, v_m \in V$. By [[Proof of Permutation Equivariance of Alternating Multilinear Forms]], $\alpha(v_{\pi_1}, \dots, v_{\pi_m}) = \operatorname{sign}(\pi)\,\alpha(v_1, \dots, v_m)$ for every $\pi \in \operatorname{perm}_m$. Because $(\operatorname{sign}(\pi))^2 = (\pm 1)^2 = 1$ and $|\operatorname{perm}_m| = m!$,
+Now suppose $\alpha \in V^{(m)}_{\mathrm{alt}}$ and let $v_1, \dots, v_m \in V$. By [[Proof of Permutation Equivariance of Alternating Multilinear Forms|permutation equivariance of alternating multilinear forms]], $\alpha(v_{\pi_1}, \dots, v_{\pi_m}) = \operatorname{sign}(\pi)\,\alpha(v_1, \dots, v_m)$ for every $\pi \in \operatorname{perm}_m$. Because $(\operatorname{sign}(\pi))^2 = (\pm 1)^2 = 1$ and $|\operatorname{perm}_m| = m!$,
 $$
 \operatorname{Alt}(\alpha)(v_1, \dots, v_m) = \sum_{\pi \in \operatorname{perm}_m} (\operatorname{sign}(\pi))^2\,\alpha(v_1, \dots, v_m) = \sum_{\pi \in \operatorname{perm}_m} \alpha(v_1, \dots, v_m) = m!\,\alpha(v_1, \dots, v_m).
 $$

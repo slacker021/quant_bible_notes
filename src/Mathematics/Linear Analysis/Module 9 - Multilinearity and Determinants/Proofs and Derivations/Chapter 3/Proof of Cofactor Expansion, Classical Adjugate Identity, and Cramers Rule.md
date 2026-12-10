@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $n \ge 1$ be a positive integer, and let $A \in \mathbb{F}^{n,n}$ be an $n$-by-$n$ matrix with columns $v_1, \dots, v_n \in \mathbb{F}^n$ ([[Chapter 3 - Matrices]]). Let $(e_1, \dots, e_n)$ denote the standard basis of $\mathbb{F}^n$. When $n \ge 2$, for each $j, k \in \{1, \dots, n\}$, let $M_{j,k}(A) \in \mathbb{F}^{n-1, n-1}$ denote the $(n - 1)$-by-$(n - 1)$ submatrix obtained from $A$ by deleting row $j$ and column $k$, and define the $(j, k)$-cofactor of $A$ by
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $n \ge 1$ be a positive integer, and let $A \in \mathbb{F}^{n,n}$ be an [[Chapter 3 - Matrices|$n$-by-$n$ matrix]] with columns $v_1, \dots, v_n \in \mathbb{F}^n$. Let $(e_1, \dots, e_n)$ denote the standard basis of $\mathbb{F}^n$. When $n \ge 2$, for each $j, k \in \{1, \dots, n\}$, let $M_{j,k}(A) \in \mathbb{F}^{n-1, n-1}$ denote the $(n - 1)$-by-$(n - 1)$ submatrix obtained from $A$ by deleting row $j$ and column $k$, and define the $(j, k)$-cofactor of $A$ by
 $$
 C_{j,k}(A) := (-1)^{j+k} \det M_{j,k}(A). \tag{1}
 $$
@@ -11,20 +11,20 @@ Taking $n = 2$, $A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$, and $b = (5,
 
 ---
 ### Laplace Cofactor Expansion ($n \ge 2$)
-Assume $n \ge 2$ and fix a column index $k \in \{1, \dots, n\}$. Expressing the $k$-th column of $A$ in the standard basis gives $v_k = \sum_{j=1}^n A_{j,k} e_j$. Because the determinant of an $n$-by-$n$ matrix is an alternating $n$-linear form in its columns ([[Chapter 3 - Determinants]]), linearity in the $k$-th column yields
+Assume $n \ge 2$ and fix a column index $k \in \{1, \dots, n\}$. Expressing the $k$-th column of $A$ in the standard basis gives $v_k = \sum_{j=1}^n A_{j,k} e_j$. Because [[Chapter 3 - Determinants|the determinant of an $n$-by-$n$ matrix is an alternating $n$-linear form in its columns]], linearity in the $k$-th column yields
 $$
 \det A = \det(v_1, \dots, v_{k-1}, v_k, v_{k+1}, \dots, v_n) = \sum_{j=1}^n A_{j,k} \det(v_1, \dots, v_{k-1}, e_j, v_{k+1}, \dots, v_n). \tag{2}
 $$
 
-Fix $j \in \{1, \dots, n\}$ and set $B^{(j,k)} := (v_1, \dots, v_{k-1}, e_j, v_{k+1}, \dots, v_n) \in \mathbb{F}^{n,n}$. Move column $k$ (which equals $e_j$) to the first column position by $k - 1$ adjacent column swaps (with columns $k - 1, k - 2, \dots, 1$), and then move row $j$ to the first row position by $j - 1$ adjacent row swaps (with rows $j - 1, j - 2, \dots, 1$). Let $\widetilde{B} \in \mathbb{F}^{n,n}$ denote the resulting matrix. Since each column swap and each row swap multiplies the determinant by $-1$ ([[Chapter 3 - Determinants]]),
+Fix $j \in \{1, \dots, n\}$ and set $B^{(j,k)} := (v_1, \dots, v_{k-1}, e_j, v_{k+1}, \dots, v_n) \in \mathbb{F}^{n,n}$. Move column $k$ (which equals $e_j$) to the first column position by $k - 1$ adjacent column swaps (with columns $k - 1, k - 2, \dots, 1$), and then move row $j$ to the first row position by $j - 1$ adjacent row swaps (with rows $j - 1, j - 2, \dots, 1$). Let $\widetilde{B} \in \mathbb{F}^{n,n}$ denote the resulting matrix. Since [[Chapter 3 - Determinants|each column swap and each row swap multiplies the determinant by $-1$]],
 $$
 \det B^{(j,k)} = (-1)^{(k-1)+(j-1)} \det \widetilde{B} = (-1)^{j+k} \det \widetilde{B}. \tag{3}
 $$
-In $\widetilde{B}$, the first column is $e_1 = (1, 0, \dots, 0)^t$ (so $\widetilde{B}_{1,1} = 1$ and $\widetilde{B}_{i_1, 1} = 0$ for all $i_1 \neq 1$), while deleting row $1$ and column $1$ of $\widetilde{B}$ leaves the remaining $n - 1$ rows and $n - 1$ columns of $A$ in their original relative order, namely $M_{j,k}(A)$. By the permutation formula for the determinant ([[Chapter 3 - Determinants]]),
+In $\widetilde{B}$, the first column is $e_1 = (1, 0, \dots, 0)^t$ (so $\widetilde{B}_{1,1} = 1$ and $\widetilde{B}_{i_1, 1} = 0$ for all $i_1 \neq 1$), while deleting row $1$ and column $1$ of $\widetilde{B}$ leaves the remaining $n - 1$ rows and $n - 1$ columns of $A$ in their original relative order, namely $M_{j,k}(A)$. By [[Chapter 3 - Determinants|the permutation formula for the determinant]],
 $$
 \det \widetilde{B} = \sum_{(i_1, \dots, i_n) \in \operatorname{perm}_n} \operatorname{sign}(i_1, \dots, i_n)\, \widetilde{B}_{i_1, 1} \widetilde{B}_{i_2, 2} \cdots \widetilde{B}_{i_n, n}.
 $$
-Every summand with $i_1 \neq 1$ vanishes because $\widetilde{B}_{i_1, 1} = 0$. When $i_1 = 1$, the map $(1, i_2, \dots, i_n) \mapsto (i_2 - 1, \dots, i_n - 1)$ is a bijection onto $\operatorname{perm}_{n-1}$; moreover, $1$ precedes every $i_r > 1$ and thus contributes zero inversions, so $\operatorname{sign}(1, i_2, \dots, i_n) = \operatorname{sign}(i_2 - 1, \dots, i_n - 1)$ ([[Chapter 2 - Alternating Multilinear Forms]]). Writing $m_s := i_{s+1} - 1$ for $s \in \{1, \dots, n - 1\}$ and noting $\widetilde{B}_{i_{s+1}, s+1} = \bigl(M_{j,k}(A)\bigr)_{m_s, s}$ gives
+Every summand with $i_1 \neq 1$ vanishes because $\widetilde{B}_{i_1, 1} = 0$. When $i_1 = 1$, the map $(1, i_2, \dots, i_n) \mapsto (i_2 - 1, \dots, i_n - 1)$ is a bijection onto $\operatorname{perm}_{n-1}$; moreover, $1$ precedes every $i_r > 1$ and thus contributes zero inversions, so [[Chapter 2 - Alternating Multilinear Forms|$\operatorname{sign}(1, i_2, \dots, i_n) = \operatorname{sign}(i_2 - 1, \dots, i_n - 1)$]]. Writing $m_s := i_{s+1} - 1$ for $s \in \{1, \dots, n - 1\}$ and noting $\widetilde{B}_{i_{s+1}, s+1} = \bigl(M_{j,k}(A)\bigr)_{m_s, s}$ gives
 $$
 \det \widetilde{B} = \sum_{(m_1, \dots, m_{n-1}) \in \operatorname{perm}_{n-1}} \operatorname{sign}(m_1, \dots, m_{n-1}) \bigl(M_{j,k}(A)\bigr)_{m_1, 1} \cdots \bigl(M_{j,k}(A)\bigr)_{m_{n-1}, n-1} = \det M_{j,k}(A). \tag{4}
 $$
@@ -33,7 +33,7 @@ $$
 \det A = \sum_{j=1}^n A_{j,k} C_{j,k}(A) \quad \text{for every } k \in \{1, \dots, n\}. \tag{5}
 $$
 
-To deduce row cofactor expansion, fix a row index $j \in \{1, \dots, n\}$ and apply step 5 to the transpose $A^t$ along column $j$. Since $(A^t)_{k,j} = A_{j,k}$ and $M_{k,j}(A^t) = \bigl(M_{j,k}(A)\bigr)^t$, invariance of the determinant under transposition ([[Chapter 3 - Determinants]]) gives $C_{k,j}(A^t) = (-1)^{k+j}\det\bigl((M_{j,k}(A))^t\bigr) = C_{j,k}(A)$. Hence
+To deduce row cofactor expansion, fix a row index $j \in \{1, \dots, n\}$ and apply step 5 to the transpose $A^t$ along column $j$. Since $(A^t)_{k,j} = A_{j,k}$ and $M_{k,j}(A^t) = \bigl(M_{j,k}(A)\bigr)^t$, [[Chapter 3 - Determinants|invariance of the determinant under transposition]] gives $C_{k,j}(A^t) = (-1)^{k+j}\det\bigl((M_{j,k}(A))^t\bigr) = C_{j,k}(A)$. Hence
 $$
 \det A = \det(A^t) = \sum_{k=1}^n (A^t)_{k,j} C_{k,j}(A^t) = \sum_{k=1}^n A_{j,k} C_{j,k}(A) \quad \text{for every } j \in \{1, \dots, n\}. \tag{6}
 $$
@@ -47,7 +47,7 @@ $$
 \bigl(A \operatorname{adj}(A)\bigr)_{i,j} = \sum_{k=1}^n A_{i,k} \bigl(\operatorname{adj}(A)\bigr)_{k,j} = \sum_{k=1}^n A_{i,k} C_{j,k}(A). \tag{7}
 $$
 - If $i = j$, step 7 equals $\sum_{k=1}^n A_{i,k} C_{i,k}(A) = \det A$ by step 6.
-- If $i \neq j$, let $\widehat{A} \in \mathbb{F}^{n,n}$ be the matrix obtained from $A$ by replacing row $j$ with row $i$ while leaving all other rows unchanged. Because rows $i$ and $j$ of $\widehat{A}$ are equal, $\det \widehat{A} = 0$ ([[Chapter 3 - Determinants]]). On the other hand, deleting row $j$ from $\widehat{A}$ produces the same submatrices as deleting row $j$ from $A$, so $M_{j,k}(\widehat{A}) = M_{j,k}(A)$ and hence $C_{j,k}(\widehat{A}) = C_{j,k}(A)$ for every $k \in \{1, \dots, n\}$. Applying step 6 to $\widehat{A}$ along row $j$ yields
+- If $i \neq j$, let $\widehat{A} \in \mathbb{F}^{n,n}$ be the matrix obtained from $A$ by replacing row $j$ with row $i$ while leaving all other rows unchanged. Because rows $i$ and $j$ of $\widehat{A}$ are equal, [[Chapter 3 - Determinants|$\det \widehat{A} = 0$]]. On the other hand, deleting row $j$ from $\widehat{A}$ produces the same submatrices as deleting row $j$ from $A$, so $M_{j,k}(\widehat{A}) = M_{j,k}(A)$ and hence $C_{j,k}(\widehat{A}) = C_{j,k}(A)$ for every $k \in \{1, \dots, n\}$. Applying step 6 to $\widehat{A}$ along row $j$ yields
   $$
   0 = \det \widehat{A} = \sum_{k=1}^n \widehat{A}_{j,k} C_{j,k}(\widehat{A}) = \sum_{k=1}^n A_{i,k} C_{j,k}(A) = \bigl(A \operatorname{adj}(A)\bigr)_{i,j}.
   $$
@@ -58,14 +58,14 @@ $$
 \bigl(\operatorname{adj}(A) A\bigr)_{i,j} = \sum_{k=1}^n \bigl(\operatorname{adj}(A)\bigr)_{i,k} A_{k,j} = \sum_{k=1}^n A_{k,j} C_{k,i}(A). \tag{8}
 $$
 - If $i = j$, step 8 equals $\sum_{k=1}^n A_{k,i} C_{k,i}(A) = \det A$ by step 5.
-- If $i \neq j$, let $\widetilde{A} \in \mathbb{F}^{n,n}$ be obtained from $A$ by replacing column $i$ with column $j$. Then columns $i$ and $j$ of $\widetilde{A}$ are equal, so $\det \widetilde{A} = 0$ ([[Chapter 3 - Determinants]]), whereas $C_{k,i}(\widetilde{A}) = C_{k,i}(A)$ for all $k \in \{1, \dots, n\}$. Applying step 5 to $\widetilde{A}$ along column $i$ yields $\bigl(\operatorname{adj}(A) A\bigr)_{i,j} = 0$.
+- If $i \neq j$, let $\widetilde{A} \in \mathbb{F}^{n,n}$ be obtained from $A$ by replacing column $i$ with column $j$. Then columns $i$ and $j$ of $\widetilde{A}$ are equal, so [[Chapter 3 - Determinants|$\det \widetilde{A} = 0$]], whereas $C_{k,i}(\widetilde{A}) = C_{k,i}(A)$ for all $k \in \{1, \dots, n\}$. Applying step 5 to $\widetilde{A}$ along column $i$ yields $\bigl(\operatorname{adj}(A) A\bigr)_{i,j} = 0$.
 Thus $\operatorname{adj}(A) A = (\det A) I_n$.
 
 ---
 ### Cramer's Rule
-Suppose now that $A \in \mathbb{F}^{n,n}$ is invertible and $b \in \mathbb{F}^n$. By [[Chapter 3 - Determinants]], $\det A \neq 0$, and the linear system $Ax = b$ has a unique solution $x = A^{-1}b = (x_1, \dots, x_n)^t \in \mathbb{F}^n$ ([[Chapter 4 - Invertibility and Isomorphisms]]). For each $k \in \{1, \dots, n\}$, let $A_k(b) := (v_1, \dots, v_{k-1}, b, v_{k+1}, \dots, v_n) \in \mathbb{F}^{n,n}$ denote the matrix obtained from $A$ by replacing its $k$-th column $v_k$ with $b$.
+Suppose now that $A \in \mathbb{F}^{n,n}$ is invertible and $b \in \mathbb{F}^n$. Since $A$ is invertible, [[Chapter 3 - Determinants|$\det A \neq 0$]], and [[Chapter 4 - Invertibility and Isomorphisms|the linear system $Ax = b$ has a unique solution]] $x = A^{-1}b = (x_1, \dots, x_n)^t \in \mathbb{F}^n$. For each $k \in \{1, \dots, n\}$, let $A_k(b) := (v_1, \dots, v_{k-1}, b, v_{k+1}, \dots, v_n) \in \mathbb{F}^{n,n}$ denote the matrix obtained from $A$ by replacing its $k$-th column $v_k$ with $b$.
 
-Since $Ax = b$ means $b = \sum_{m=1}^n x_m v_m$, substituting this expansion into the $k$-th column of $A_k(b)$ and using the fact that the determinant is an alternating $n$-linear form in its columns ([[Chapter 3 - Determinants]]) gives
+Since $Ax = b$ means $b = \sum_{m=1}^n x_m v_m$, substituting this expansion into the $k$-th column of $A_k(b)$ and using [[Chapter 3 - Determinants|the fact that the determinant is an alternating $n$-linear form in its columns]] gives
 $$
 \begin{aligned}
 \det\bigl(A_k(b)\bigr) &= \det\!\left(v_1, \dots, v_{k-1}, \sum_{m=1}^n x_m v_m, v_{k+1}, \dots, v_n\right) \\
@@ -74,7 +74,7 @@ $$
 &= x_k \det A,
 \end{aligned}
 $$
-because for every $m \neq k$, the matrix $(v_1, \dots, v_{k-1}, v_m, v_{k+1}, \dots, v_n)$ has two equal columns (columns $m$ and $k$) and therefore determinant $0$ ([[Chapter 3 - Determinants]]). Dividing by $\det A \neq 0$ yields
+because for every $m \neq k$, the matrix $(v_1, \dots, v_{k-1}, v_m, v_{k+1}, \dots, v_n)$ has two equal columns (columns $m$ and $k$) and therefore [[Chapter 3 - Determinants|determinant $0$]]. Dividing by $\det A \neq 0$ yields
 $$
 x_k = \frac{\det\bigl(A_k(b)\bigr)}{\det A} \quad \text{for every } k \in \{1, \dots, n\}.
 $$

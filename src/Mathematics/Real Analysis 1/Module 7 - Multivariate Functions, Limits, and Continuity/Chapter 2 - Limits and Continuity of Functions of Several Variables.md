@@ -132,18 +132,20 @@ $$
 
 ##### Radial Rays Versus Parabolic Approach Near the Origin
 ```easy-tikz
-title $\text{Path-Dependent Limit Breakdown of } f(x^1, x^2) = \frac{(x^1)^2 x^2}{(x^1)^4 + (x^2)^2}$
+title $\text{Path-Dependent Limit Breakdown of } f(x^1, x^2)$
 xlabel $x^1$
 ylabel $x^2$
-show x from -2 to 2 and y from -1.5 to 2.5
-axes on the center
+show x from -2 to 2 and y from -1.5 to 2.6
+axes in the middle
 size 12 x 8
 plot 0.8*x from x = -1.8 to 1.8, in teal, thick
-plot -0.5*x from x = -1.8 to 1.8, in green, thick
-plot x^2 from x = -1.5 to 1.5, in red, very thick
-draw a point at (0, 0) with label $(0,0)$, in purple
-draw a point at (1.5, 1.2) with label $x^2 = m x^1 \;(f \to 0)$, in teal
-draw a point at (1.2, 2.0) with label $x^2 = (x^1)^2 \;(f \equiv \tfrac{1}{2})$, in red
+plot -0.5*x from x = -1.8 to 1.8, in orange, thick
+plot x^2 from x = -1.5 to 1.5, in green, very thick
+mark (0, 0) in purple
+write "$(0, 0)$" at (-0.05, -0.35) in purple, right
+write "$x^2 = m x^1 \\; (f \\to 0)$" at (1.40, 0.58) in teal, below
+write "$x^2 = -\tfrac{1}{2} x^1 \; (f \to 0)$" at (1, -0.8) in orange, below
+write "$x^2 = (x^1)^2 \; (f \equiv \tfrac{1}{2})$" at (0.64, 1.35) in green
 ```
 
 When the joint limit exists alongside the inner one-variable limits, the iterated limit is forced to agree with the joint limit.
@@ -271,13 +273,22 @@ ylabel $y$
 show x from 0 to 10 and y from 0 to 5
 axes on the edges
 size 12 x 8
-draw a circle at (2.5, 2.5) with radius 1.8, in teal, thick
-draw a circle at (2.5, 2.5) with radius 0.65, in orange, thick
-draw a point at (2.5, 2.5) with label $a \in B(a; \delta) \subseteq f^{-1}(V)$, in orange
-draw a circle at (7.5, 2.5) with radius 1.4, in green, thick
-draw a point at (7.5, 2.5) with label $f(a) \in V$, in green
-draw an arrow from (4.4, 2.7) to (6.0, 2.7), in purple, very thick
-draw a point at (5.2, 3.1) with label $f$, in purple
+equal scale
+shade where (x - 2.5)^2 + (y - 2.5)^2 <= 1.8^2, in teal, opacity 0.12
+draw (x - 2.5)^2 + (y - 2.5)^2 = 1.8^2, in teal, thick
+write "$f^{-1}(V)$" at (2.5, 4.4) in teal, above
+shade where (x - 2.5)^2 + (y - 2.5)^2 <= 0.65^2, in orange, opacity 0.12
+draw (x - 2.5)^2 + (y - 2.5)^2 = 0.65^2, in orange, thick
+mark (2.5, 2.5) in orange
+write "$a$" at (2.5, 2.38) in orange, below
+write "$B(a; \\delta)$" at (2.5, 3.25) in orange, above
+shade where (x - 7.5)^2 + (y - 2.5)^2 <= 1.4^2, in green, opacity 0.12
+draw (x - 7.5)^2 + (y - 2.5)^2 = 1.4^2, in green, thick
+mark (7.5, 2.5) in green
+write "$f(a)$" at (7.5, 2.38) in green, below
+write "$V$" at (7.5, 4.0) in green, above
+draw an arrow from (4.4, 2.5) to (6.0, 2.5), in purple, very thick
+write "$f$" at (5.2, 2.75) in purple, above
 ```
 
 Open-preimage duality immediately governs the topological structure of sublevel and level sets, and coercion at infinity yields compact sublevel sets essential for optimization.

@@ -10,7 +10,7 @@ Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}
 # Complex Generalized Eigenspace Decomposition and Basis Existence
 
 ### Splitting the Ambient Space into Generalized Eigenspaces
-By *Theorem: Linear Independence of Generalized Eigenvectors for Distinct Eigenvalues* in [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]], the sum $\bigoplus_{j=1}^m G(\lambda_j, T)$ of the generalized eigenspaces corresponding to the distinct eigenvalues $\lambda_1, \dots, \lambda_m$ of $T \in \mathcal{L}(V)$ is always a direct sum inside $V$. Over an algebraically closed scalar field such as $\mathbb{C}$, every nonconstant annihilating polynomial factors completely into linear factors (*Theorem: Fundamental Theorem of Algebra, Second Version (Unique Linear Factorization over C)* in [[Chapter 1 - Polynomials and Factorization]]), and every nontrivial invariant subspace or quotient inherits at least one eigenvalue (*Theorem: Existence of Eigenvalues on Finite-Dimensional Complex Vector Spaces* in [[Chapter 2 - The Minimal Polynomial]]). Coupling this spectral guarantee with the Fitting splitting from [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]] forces the direct sum of the generalized eigenspaces to exhaust the entire complex space $V$:
+By [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators|Linear Independence of Generalized Eigenvectors for Distinct Eigenvalues]], the sum $\bigoplus_{j=1}^m G(\lambda_j, T)$ of the generalized eigenspaces corresponding to the distinct eigenvalues $\lambda_1, \dots, \lambda_m$ of $T \in \mathcal{L}(V)$ is always a direct sum inside $V$. Over an algebraically closed scalar field such as $\mathbb{C}$, every nonconstant annihilating polynomial factors completely into linear factors by [[Chapter 1 - Polynomials and Factorization|the Fundamental Theorem of Algebra (Unique Linear Factorization over C)]], and every nontrivial invariant subspace or quotient inherits at least one eigenvalue by [[Chapter 2 - The Minimal Polynomial|Existence of Eigenvalues on Finite-Dimensional Complex Vector Spaces]]. Coupling this spectral guarantee with the Fitting splitting from [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]] forces the direct sum of the generalized eigenspaces to exhaust the entire complex space $V$:
 $$
 \begin{align}
 & \textbf{Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces} \\[5mm]
@@ -29,9 +29,9 @@ $$
 (see [[Proof of Generalized Eigenspace Decomposition on Complex Vector Spaces]])
 
 >[!danger]+ Intuition: Spectral Partitioning into Independent Nilpotent-Shifted Chambers
->Over $\mathbb{C}$, *Theorem: Equivalent Geometric Characterizations of Diagonalizability* in [[Chapter 4 - Diagonalizable Operators]] fails whenever an operator $T$ possesses defective eigenvalues whose geometric eigenspaces $E(\lambda_j, T)$ are too small to span $V$. *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* repairs this deficit completely: enlarging each $E(\lambda_j, T)$ to the stabilized kernel $G(\lambda_j, T) = \operatorname{null}(T - \lambda_j I_V)^n$ recovers all missing dimensions without sacrificing direct-sum independence. Geometrically, $V$ splits into $m$ non-overlapping $T$-invariant chambers $G(\lambda_1, T), \dots, G(\lambda_m, T)$, and inside the $j$-th chamber $T$ acts solely as the scalar dilation $\lambda_j I$ perturbed by a finite-horizon nilpotent drift.
+>Over $\mathbb{C}$, the [[Chapter 4 - Diagonalizable Operators|Equivalent Geometric Characterizations of Diagonalizability]] criterion fails whenever an operator $T$ possesses defective eigenvalues whose geometric eigenspaces $E(\lambda_j, T)$ are too small to span $V$. Generalized Eigenspace Decomposition on Complex Vector Spaces repairs this deficit completely: enlarging each $E(\lambda_j, T)$ to the stabilized kernel $G(\lambda_j, T) = \operatorname{null}(T - \lambda_j I_V)^n$ recovers all missing dimensions without sacrificing direct-sum independence. Geometrically, $V$ splits into $m$ non-overlapping $T$-invariant chambers $G(\lambda_1, T), \dots, G(\lambda_m, T)$, and inside the $j$-th chamber $T$ acts solely as the scalar dilation $\lambda_j I$ perturbed by a finite-horizon nilpotent drift.
 
-Because a direct sum of subspaces admits a basis obtained by concatenating bases of its individual summands (*Theorem: Dimension of a Direct Sum* in [[Chapter 3 - Dimension]] and *Theorem: Direct-Sum Basis and Coordinate Uniqueness* in [[Chapter 2 - Bases]]), *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* immediately resolves the basis-existence problem for arbitrary operators on finite-dimensional complex spaces:
+Because a direct sum of subspaces admits a basis obtained by concatenating bases of its individual summands (via [[Chapter 3 - Dimension|Dimension of a Direct Sum]] and [[Chapter 2 - Bases|Direct-Sum Basis and Coordinate Uniqueness]]), Generalized Eigenspace Decomposition on Complex Vector Spaces immediately resolves the basis-existence problem for arbitrary operators on finite-dimensional complex spaces:
 $$
 \begin{align}
 & \textbf{Corollary: Existence of a Basis of Generalized Eigenvectors over } \mathbb{C} \\[5mm]
@@ -44,13 +44,13 @@ $$
 (see [[Proof of Existence of a Basis of Generalized Eigenvectors over C]])
 
 >[!warning]+ Warning: Failure of Generalized Eigenspace Decomposition Over $\mathbb{R}$
->*Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* and *Corollary: Existence of a Basis of Generalized Eigenvectors over $\mathbb{C}$* depend essentially on the algebraic closure of $\mathbb{C}$ and fail over $\mathbb{R}$. Consider the rotation operator $R_\theta \in \mathcal{L}(\mathbb{R}^2)$ defined for $\theta \in (0, \pi)$ by:
+>Generalized Eigenspace Decomposition on Complex Vector Spaces and Existence of a Basis of Generalized Eigenvectors over $\mathbb{C}$ depend essentially on the algebraic closure of $\mathbb{C}$ and fail over $\mathbb{R}$. Consider the rotation operator $R_\theta \in \mathcal{L}(\mathbb{R}^2)$ defined for $\theta \in (0, \pi)$ by:
 >$$
 >\begin{gather}
 >R_\theta(x, y) := (x \cos \theta - y \sin \theta, \, x \sin \theta + y \cos \theta). \tag{1}
 >\end{gather}
 >$$
->The operator of step 1 satisfies $(R_\theta - (\cos \theta) I_{\mathbb{R}^2})^2 + (\sin^2 \theta) I_{\mathbb{R}^2} = 0_{\mathcal{L}(\mathbb{R}^2)}$ with $\sin \theta \neq 0$, so $p_{R_\theta}(z) = z^2 - 2(\cos \theta)z + 1$ has no real zeros ($\sigma(R_\theta) = \emptyset$). Consequently, $G(\lambda, R_\theta) = \{0_{\mathbb{R}^2}\}$ for every $\lambda \in \mathbb{R}$, leaving $\bigoplus_{\lambda \in \sigma(R_\theta)} G(\lambda, R_\theta) = \{0_{\mathbb{R}^2}\} \neq \mathbb{R}^2$. Over $\mathbb{R}$, non-splitting quadratic modes can only be isolated by passing to *Theorem: Primary Decomposition via Coprime Polynomial Factorization* below or by complexifying the space to $\mathbb{C}^2$.
+>The operator of step 1 satisfies $(R_\theta - (\cos \theta) I_{\mathbb{R}^2})^2 + (\sin^2 \theta) I_{\mathbb{R}^2} = 0_{\mathcal{L}(\mathbb{R}^2)}$ with $\sin \theta \neq 0$, so $p_{R_\theta}(z) = z^2 - 2(\cos \theta)z + 1$ has no real zeros ($\sigma(R_\theta) = \emptyset$). Consequently, $G(\lambda, R_\theta) = \{0_{\mathbb{R}^2}\}$ for every $\lambda \in \mathbb{R}$, leaving $\bigoplus_{\lambda \in \sigma(R_\theta)} G(\lambda, R_\theta) = \{0_{\mathbb{R}^2}\} \neq \mathbb{R}^2$. Over $\mathbb{R}$, non-splitting quadratic modes can only be isolated by passing to Primary Decomposition via Coprime Polynomial Factorization below or by complexifying the space to $\mathbb{C}^2$.
 
 ---
 # Algebraic Multiplicity and the Determinant-Free Characteristic Polynomial
@@ -67,7 +67,7 @@ $$
 & \qquad \text{2. \textit{Geometric Multiplicity:}} \quad \text{The \textit{geometric multiplicity} of } \lambda \text{ with respect to } T\text{, denoted } m_g(\lambda, T)\text{,} \\[2mm]
 & \qquad \quad \text{is the dimension of the corresponding ordinary eigenspace:} \\[3.5mm]
 & \qquad \qquad m_g(\lambda, T) := \dim E(\lambda, T). \\[3.5mm]
-& \quad \text{By } E(\lambda, T) \subseteq G(\lambda, T) \text{ and item 3 of Proposition: Invariance, Stabilization, and Maximal-Exponent Characterization} \\[2mm]
+& \quad \text{By } E(\lambda, T) \subseteq G(\lambda, T) \text{ and item 3 of Invariance, Stabilization, and Maximal-Exponent Characterization} \\[2mm]
 & \quad \text{of Generalized Eigenspaces ([[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]]), } \lambda \in \sigma(T) \text{ if and only if } \\[2mm]
 & \quad m_g(\lambda, T) \ge 1\text{, and every } \lambda \in \sigma(T) \text{ satisfies } 1 \le m_g(\lambda, T) \le m_a(\lambda, T)\text{, whereas } m_g(\lambda, T) = m_a(\lambda, T) = 0 \text{ for } \lambda \notin \sigma(T).
 \end{align}
@@ -76,7 +76,7 @@ $$
 >[!danger]+ Intuition: Full Cluster Capacity Versus Surviving Eigenvector Directions
 >The geometric multiplicity $m_g(\lambda, T) = \dim E(\lambda, T)$ counts only the linearly independent directions that experience pure scalar scaling $Tv = \lambda v$ in a single step. The algebraic multiplicity $m_a(\lambda, T) = \dim G(\lambda, T)$ counts the total dimension of the invariant cluster absorbed into $\lambda$—including all generalized eigenvectors that require multiple applications of $T - \lambda I_V$ before vanishing. Whenever $m_g(\lambda, T) < m_a(\lambda, T)$, the difference $m_a(\lambda, T) - m_g(\lambda, T)$ quantifies the defect of eigenvectors at $\lambda$ caused by nontrivial nilpotent coupling inside $G(\lambda, T)$.
 
-As an immediate quantitative consequence of *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* and *Definition: Algebraic and Geometric Multiplicity of an Eigenvalue*, the algebraic multiplicities of all complex eigenvalues always sum to the full ambient dimension $\dim V$, with equality of geometric and algebraic multiplicities at every eigenvalue characterizing diagonalizability:
+As an immediate quantitative consequence of Generalized Eigenspace Decomposition on Complex Vector Spaces and Algebraic and Geometric Multiplicity of an Eigenvalue, the algebraic multiplicities of all complex eigenvalues always sum to the full ambient dimension $\dim V$, with equality of geometric and algebraic multiplicities at every eigenvalue characterizing diagonalizability:
 $$
 \begin{align}
 & \textbf{Proposition: Sum of Algebraic Multiplicities Equals Ambient Dimension} \\[5mm]
@@ -88,7 +88,7 @@ $$
 $$
 (see [[Proof of Sum of Algebraic Multiplicities Equals Ambient Dimension]])
 
-In [[Chapter 3 - Upper-Triangular Matrices]], *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* proved that the *set* of entries appearing on the main diagonal of any upper-triangular matrix representation of $T$ coincides with $\sigma(T)$. Over $\mathbb{C}$, a far stronger invariance law holds: regardless of which upper-triangularizing basis of $V$ is chosen, the *exact number of times* each scalar $\lambda \in \mathbb{C}$ appears along the main diagonal is invariant and equals its algebraic multiplicity $m_a(\lambda, T) = \dim G(\lambda, T)$:
+The [[Chapter 3 - Upper-Triangular Matrices|Determination of Eigenvalues from an Upper-Triangular Matrix]] result proved that the *set* of entries appearing on the main diagonal of any upper-triangular matrix representation of $T$ coincides with $\sigma(T)$. Over $\mathbb{C}$, a far stronger invariance law holds: regardless of which upper-triangularizing basis of $V$ is chosen, the *exact number of times* each scalar $\lambda \in \mathbb{C}$ appears along the main diagonal is invariant and equals its algebraic multiplicity $m_a(\lambda, T) = \dim G(\lambda, T)$:
 $$
 \begin{align}
 & \textbf{Theorem: Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity} \\[5mm]
@@ -101,7 +101,7 @@ $$
 (see [[Proof of Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity]])
 
 >[!question]+ Application: Reading Algebraic Multiplicities Directly from Upper-Triangular Forms
->By *Theorem: Complex Upper- and Lower-Triangularizability* in [[Chapter 3 - Upper-Triangular Matrices]], every operator $T \in \mathcal{L}(V)$ on a finite-dimensional complex space admits an upper-triangular matrix representation. *Theorem: Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity* guarantees that once $T$ is brought to *any* upper-triangular matrix $A$, the algebraic multiplicity $m_a(\lambda, T)$ of every eigenvalue $\lambda \in \sigma(T)$ can be read off instantaneously by counting the occurrences of $\lambda$ on the main diagonal of $A$, without computing generalized eigenspace chains or performing basis-invariant multilinear expansions.
+>By [[Chapter 3 - Upper-Triangular Matrices|Complex Upper- and Lower-Triangularizability]], every operator $T \in \mathcal{L}(V)$ on a finite-dimensional complex space admits an upper-triangular matrix representation. Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity guarantees that once $T$ is brought to *any* upper-triangular matrix $A$, the algebraic multiplicity $m_a(\lambda, T)$ of every eigenvalue $\lambda \in \sigma(T)$ can be read off instantaneously by counting the occurrences of $\lambda$ on the main diagonal of $A$, without computing generalized eigenspace chains or performing basis-invariant multilinear expansions.
 
 ### The Characteristic Polynomial Without Determinants
 With algebraic multiplicities established as intrinsic spectral invariants of $T$, the *characteristic polynomial* $\chi_T$ of a complex operator $T \in \mathcal{L}(V)$ can be defined directly and coordinate-free from the generalized eigenspace dimensions of $T$:
@@ -120,7 +120,7 @@ $$
 >[!danger]+ Intuition: Encoding Full Generalized-Eigenspace Dimensions in a Monic Polynomial
 >Whereas the minimal polynomial $p_T$ records only the *smallest* exponent $r_j$ needed for $(T - \lambda_j I_V)^{r_j}$ to annihilate $G(\lambda_j, T)$ (its ascent), the characteristic polynomial $\chi_T$ records the *total dimension* $d_j = \dim G(\lambda_j, T)$ of each generalized eigenspace as the exponent of $(z - \lambda_j)$. Consequently, $\chi_T$ always preserves the full ambient dimension $\sum_{j=1}^m d_j = \dim V$ in its degree, while keeping the exact same zero set $\sigma(T)$ as $p_T$.
 
-Combining *Definition: Characteristic Polynomial of a Complex Linear Operator* with *Proposition: Sum of Algebraic Multiplicities Equals Ambient Dimension* and *Theorem: Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity* immediately establishes the degree, monicity, spectral zero-set, and upper-triangular product formula for $\chi_T$:
+Combining Characteristic Polynomial of a Complex Linear Operator with Sum of Algebraic Multiplicities Equals Ambient Dimension and Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity immediately establishes the degree, monicity, spectral zero-set, and upper-triangular product formula for $\chi_T$:
 $$
 \begin{align}
 & \textbf{Proposition: Degree, Monicity, and Spectral Zero-Set of the Characteristic Polynomial} \\[5mm]
@@ -139,13 +139,13 @@ $$
 (see [[Proof of Degree, Monicity, and Spectral Zero-Set of the Characteristic Polynomial]])
 
 >[!info]+ Remark: Coordinate-Free Spectral Construction Versus Classical Matrix Formulations
->In classical treatments of finite-dimensional linear operators, $\chi_T(z)$ is introduced first in coordinates through alternating multilinear forms or cofactor expansions applied to $z I - A$, requiring separate verification that the resulting polynomial is basis-independent and that its roots coincide with the eigenvalues of $T$. Defining $\chi_T$ directly via *Definition: Characteristic Polynomial of a Complex Linear Operator* reverses that dependency: basis independence is immediate from the intrinsic definition of $G(\lambda, T)$, the zero set $\sigma(T)$ and algebraic multiplicities are transparent by inspection, and *Proposition: Degree, Monicity, and Spectral Zero-Set of the Characteristic Polynomial* derives the upper-triangular product formula $\prod_{k=1}^n (z - A_{k, k})$ cleanly from flag invariance without multilinear machinery.
+>In classical treatments of finite-dimensional linear operators, $\chi_T(z)$ is introduced first in coordinates through alternating multilinear forms or cofactor expansions applied to $z I - A$, requiring separate verification that the resulting polynomial is basis-independent and that its roots coincide with the eigenvalues of $T$. Defining $\chi_T$ directly via Characteristic Polynomial of a Complex Linear Operator reverses that dependency: basis independence is immediate from the intrinsic definition of $G(\lambda, T)$, the zero set $\sigma(T)$ and algebraic multiplicities are transparent by inspection, and Degree, Monicity, and Spectral Zero-Set of the Characteristic Polynomial derives the upper-triangular product formula $\prod_{k=1}^n (z - A_{k, k})$ cleanly from flag invariance without multilinear machinery.
 
 ---
 # The Cayley–Hamilton Theorem and Minimal-Polynomial Divisibility
 
 ### Annihilation by the Characteristic Polynomial
-On each generalized eigenspace $G(\lambda_j, T)$ of dimension $d_j = \dim G(\lambda_j, T)$, item 1 of *Proposition: Restriction of Shifted Operators to Generalized Eigenspaces* and *Theorem: Dimension Bound on Nilpotency Index* in [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]] guarantee that $(T - \lambda_j I_V)^{d_j}$ annihilates $G(\lambda_j, T)$ completely. Because the factors $(T - \lambda_1 I_V)^{d_1}, \dots, (T - \lambda_m I_V)^{d_m}$ commute in $\mathcal{L}(V)$ and $V$ decomposes as $\bigoplus_{j=1}^m G(\lambda_j, T)$, evaluating $\chi_T$ at $T$ annihilates every summand $G(\lambda_j, T)$ and hence annihilates all of $V$:
+On each generalized eigenspace $G(\lambda_j, T)$ of dimension $d_j = \dim G(\lambda_j, T)$, item 1 of [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators|Restriction of Shifted Operators to Generalized Eigenspaces]] and [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators|Dimension Bound on Nilpotency Index]] guarantee that $(T - \lambda_j I_V)^{d_j}$ annihilates $G(\lambda_j, T)$ completely. Because the factors $(T - \lambda_1 I_V)^{d_1}, \dots, (T - \lambda_m I_V)^{d_m}$ commute in $\mathcal{L}(V)$ and $V$ decomposes as $\bigoplus_{j=1}^m G(\lambda_j, T)$, evaluating $\chi_T$ at $T$ annihilates every summand $G(\lambda_j, T)$ and hence annihilates all of $V$:
 $$
 \begin{align}
 & \textbf{Theorem: The Cayley–Hamilton Theorem} \\[5mm]
@@ -159,7 +159,7 @@ $$
 >[!danger]+ Intuition: Sequential Collapse Along Generalized Eigenspace Factors
 >Think of a vector $v \in V$ split across the invariant spectral chambers as $v = v_1 + v_2 + \cdots + v_m$ with $v_j \in G(\lambda_j, T)$. Applying the operator $\chi_T(T) = \prod_{j=1}^m (T - \lambda_j I_V)^{d_j}$ passes each component $v_j$ through a sequence of commuting filters. The single factor $(T - \lambda_j I_V)^{d_j}$ acts on a nilpotent operator on the $d_j$-dimensional chamber $G(\lambda_j, T)$, which guarantees extinction after at most $d_j$ steps; because all factors commute, $(T - \lambda_j I_V)^{d_j}$ can be moved to the rightmost position for each $j$, extinguishing every component $v_j$ independently.
 
-Because *Theorem: The Cayley–Hamilton Theorem* identifies $\chi_T$ as an explicit monic annihilating polynomial of $T$, *Theorem: Divisibility Characterization of Annihilating Polynomials* and *Theorem: Identification of Eigenvalues with Zeros of the Minimal Polynomial* in [[Chapter 2 - The Minimal Polynomial]] immediately lock the minimal polynomial $p_T$ inside $\chi_T$ as a divisor sharing the exact same spectral zero-set:
+Because the Cayley–Hamilton Theorem identifies $\chi_T$ as an explicit monic annihilating polynomial of $T$, [[Chapter 2 - The Minimal Polynomial|Divisibility Characterization of Annihilating Polynomials]] and [[Chapter 2 - The Minimal Polynomial|Identification of Eigenvalues with Zeros of the Minimal Polynomial]] immediately lock the minimal polynomial $p_T$ inside $\chi_T$ as a divisor sharing the exact same spectral zero-set:
 $$
 \begin{align}
 & \textbf{Corollary: Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros} \\[5mm]
@@ -178,16 +178,16 @@ $$
 (see [[Proof of Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros]])
 
 >[!info]+ Remark: Spectral Gap Between $\deg p_T$ and $\dim V$ and Extension to Real Operators
->By *Corollary: Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros*, equality $p_T = \chi_T$ holds if and only if $r_j = d_j$ for every eigenvalue $\lambda_j \in \sigma(T)$—that is, if and only if the nilpotent restriction $(T - \lambda_j I_V)|_{G(\lambda_j, T)}$ achieves its maximal possible index of nilpotency $\dim G(\lambda_j, T)$, which occurs precisely when $m_g(\lambda_j, T) = 1$ for every $j$. At the opposite extreme, $T$ is diagonalizable precisely when $r_j = 1$ for every $j$. Furthermore, for any operator $T \in \mathcal{L}(V)$ on a finite-dimensional *real* vector space $V$, its complexification $T_{\mathbb{C}} \in \mathcal{L}(V_{\mathbb{C}})$ satisfies $\chi_{T_{\mathbb{C}}} \in \mathcal{P}(\mathbb{R})$ (by conjugate-pair symmetry of nonreal eigenvalues in *Proposition: Eigenvalue Correspondence under Complexification and Conjugate Symmetry* in [[Chapter 1 - Invariant Subspaces]]) and $\chi_{T_{\mathbb{C}}}(T) = 0_{\mathcal{L}(V)}$, extending the Cayley–Hamilton identity seamlessly to real vector spaces.
+>By Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros, equality $p_T = \chi_T$ holds if and only if $r_j = d_j$ for every eigenvalue $\lambda_j \in \sigma(T)$—that is, if and only if the nilpotent restriction $(T - \lambda_j I_V)|_{G(\lambda_j, T)}$ achieves its maximal possible index of nilpotency $\dim G(\lambda_j, T)$, which occurs precisely when $m_g(\lambda_j, T) = 1$ for every $j$. At the opposite extreme, $T$ is diagonalizable precisely when $r_j = 1$ for every $j$. Furthermore, for any operator $T \in \mathcal{L}(V)$ on a finite-dimensional *real* vector space $V$, its complexification $T_{\mathbb{C}} \in \mathcal{L}(V_{\mathbb{C}})$ satisfies $\chi_{T_{\mathbb{C}}} \in \mathcal{P}(\mathbb{R})$ (by conjugate-pair symmetry of nonreal eigenvalues in [[Chapter 1 - Invariant Subspaces|Eigenvalue Correspondence under Complexification and Conjugate Symmetry]]) and $\chi_{T_{\mathbb{C}}}(T) = 0_{\mathcal{L}(V)}$, extending the Cayley–Hamilton identity seamlessly to real vector spaces.
 
 >[!question]+ Application: Exact Power Reduction and Polynomial Inversion of Operators
->When evaluating high operator powers $T^k$ ($k \ge n$) or solving linear operator equations $Tv = b$ for an invertible $T \in \mathcal{L}(V)$, *Theorem: The Cayley–Hamilton Theorem* and *Corollary: Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros* eliminate repeated matrix multiplications and elimination procedures. Dividing $z^k$ by $\chi_T(z)$ (or by the lower-degree $p_T(z)$) via *Theorem: Division Algorithm for Polynomials* in [[Chapter 1 - Polynomials and Factorization]] expresses $T^k$ as a polynomial in $T$ of degree strictly less than $\dim V$ (or $\deg p_T$). Similarly, whenever $0_{\mathbb{C}} \notin \sigma(T)$, isolating the nonzero constant term $c_0 \neq 0_{\mathbb{C}}$ in $\chi_T(T) = 0_{\mathcal{L}(V)}$ or $p_T(T) = 0_{\mathcal{L}(V)}$ yields $T^{-1}$ explicitly as a polynomial in $T$ (matching *Proposition: Invertibility and Polynomial Inverse Formula via the Minimal Polynomial* in [[Chapter 2 - The Minimal Polynomial]]).
+>When evaluating high operator powers $T^k$ ($k \ge n$) or solving linear operator equations $Tv = b$ for an invertible $T \in \mathcal{L}(V)$, the Cayley–Hamilton Theorem and Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros eliminate repeated matrix multiplications and elimination procedures. Dividing $z^k$ by $\chi_T(z)$ (or by the lower-degree $p_T(z)$) via the [[Chapter 1 - Polynomials and Factorization|Division Algorithm for Polynomials]] expresses $T^k$ as a polynomial in $T$ of degree strictly less than $\dim V$ (or $\deg p_T$). Similarly, whenever $0_{\mathbb{C}} \notin \sigma(T)$, isolating the nonzero constant term $c_0 \neq 0_{\mathbb{C}}$ in $\chi_T(T) = 0_{\mathcal{L}(V)}$ or $p_T(T) = 0_{\mathcal{L}(V)}$ yields $T^{-1}$ explicitly as a polynomial in $T$ (matching [[Chapter 2 - The Minimal Polynomial|Invertibility and Polynomial Inverse Formula via the Minimal Polynomial]]).
 
 ---
 # Block Upper-Triangular Form, Jordan–Chevalley Splitting, and Primary Decomposition
 
 ### Block Upper-Triangular Diagonalization
-In [[Chapter 3 - Upper-Triangular Matrices]], *Theorem: Complex Upper- and Lower-Triangularizability* guaranteed a single global upper-triangular matrix for any complex operator $T \in \mathcal{L}(V)$, potentially coupling distinct eigenvalues in the strictly upper-triangular entries above the diagonal. Eliminating that cross-eigenvalue coupling requires partitioning a square matrix into independent square submatrices along the main diagonal:
+[[Chapter 3 - Upper-Triangular Matrices|Complex Upper- and Lower-Triangularizability]] guaranteed a single global upper-triangular matrix for any complex operator $T \in \mathcal{L}(V)$, potentially coupling distinct eigenvalues in the strictly upper-triangular entries above the diagonal. Eliminating that cross-eigenvalue coupling requires partitioning a square matrix into independent square submatrices along the main diagonal:
 $$
 \begin{align}
 & \textbf{Definition: Block Diagonal Matrix} \\[5mm]
@@ -201,7 +201,7 @@ $$
 \end{align}
 $$
 
-Combining *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* with *Theorem: Strictly Upper-Triangular Matrix Representation of a Nilpotent Operator* from [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]] reduces $\mathcal{M}(T)$ simultaneously to a *block diagonal* matrix whose diagonal blocks are upper triangular with constant diagonals:
+Combining Generalized Eigenspace Decomposition on Complex Vector Spaces with [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators|Strictly Upper-Triangular Matrix Representation of a Nilpotent Operator]] reduces $\mathcal{M}(T)$ simultaneously to a *block diagonal* matrix whose diagonal blocks are upper triangular with constant diagonals:
 $$
 \begin{align}
 & \textbf{Theorem: Block Upper-Triangular Diagonalization via Generalized Eigenspaces} \\[5mm]
@@ -219,7 +219,7 @@ $$
 (see [[Proof of Block Upper-Triangular Diagonalization via Generalized Eigenspaces]])
 
 ```easy-tikz
-title $\text{Generalized Eigenspace Splitting } V = \bigoplus_{j=1}^m G(\lambda_j, T) \text{ and Block Upper-Triangular Matrix}$
+title $V = \bigoplus_{j=1}^m G(\lambda_j, T) \text{ and Block Matrix}$
 xlabel $x_1$
 ylabel $x_2$
 show x from -0.5 to 12.5 and y from -0.6 to 6.6
@@ -273,7 +273,7 @@ write "$\\mathcal{M}(T, \\mathcal{B})$" at (9.05, 6.05) in black, above
 ```
 
 ### Jordan–Chevalley Additive Decomposition
-In *Theorem: Block Upper-Triangular Diagonalization via Generalized Eigenspaces*, each diagonal block $A_j$ decomposes naturally into $\lambda_j I_{d_j} + N_j$, where $\lambda_j I_{d_j}$ is purely diagonal and $N_j$ is strictly upper triangular (nilpotent). Lifting this blockwise splitting back to coordinate-free operator space isolates the *Jordan–Chevalley decomposition* of $T$ into commuting diagonalizable and nilpotent components:
+In Block Upper-Triangular Diagonalization via Generalized Eigenspaces, each diagonal block $A_j$ decomposes naturally into $\lambda_j I_{d_j} + N_j$, where $\lambda_j I_{d_j}$ is purely diagonal and $N_j$ is strictly upper triangular (nilpotent). Lifting this blockwise splitting back to coordinate-free operator space isolates the *Jordan–Chevalley decomposition* of $T$ into commuting diagonalizable and nilpotent components:
 $$
 \begin{align}
 & \textbf{Definition: Jordan–Chevalley (Semisimple–Nilpotent) Decomposition of an Operator} \\[5mm]
@@ -319,8 +319,8 @@ axes in the middle
 equal scale
 size 12 x 8
 draw a line from (-0.6, 0.0) to (10.8, 0.0) in teal, dashed
-draw an arrow from (0.0, 0.0) to (4.2, 1.8) in orange, very thick
 draw an arrow from (0.0, 0.0) to (6.3, 2.7) in teal, very thick
+draw an arrow from (0.0, 0.0) to (4.2, 1.8) in orange, very thick
 draw an arrow from (6.3, 2.7) to (6.3, 5.1) in green, very thick
 draw an arrow from (0.0, 0.0) to (6.3, 5.1) in red, very thick
 draw an arrow from (6.3, 5.1) to (8.2, 5.1) in purple, dashed
@@ -330,17 +330,17 @@ mark (6.3, 2.7), in teal, large
 mark (6.3, 5.1), in red, large
 mark (8.2, 5.1), in purple, large
 mark (9.8, 5.1), in purple, large
-write "$v \\in G(\\lambda, T)$" at (3.6, 1.95) in orange, above
-write "$Dv = \\lambda v$" at (6.5, 2.55) in teal, below
+write "$v \\in G(\\lambda, T)$" at (4.45, 1.45) in orange, right
+write "$Dv = \\lambda v$" at (6.55, 2.65) in teal, right
 write "$Nv \\in G(\\lambda, T)$" at (6.55, 3.9) in green, right
-write "$Tv = Dv + Nv$" at (3.1, 3.05) in red, above
+write "$Tv = Dv + Nv$" at (3.7, 3.55) in red, left
 write "$N^2 v$" at (7.3, 5.3) in purple, above
-write "$\\cdots \\to 0_V$" at (9.9, 5.3) in purple, above
-write "$E(\\lambda, D) = G(\\lambda, T)$" at (8.7, 0.25) in teal, above
+write "$\\cdots \\to 0_V$" at (9.5, 5.3) in purple, above
+write "$E(\\lambda, D) = G(\\lambda, T)$" at (8.2, 0.25) in teal, above
 ```
 
 >[!warning]+ Warning: Commutativity Is Essential for Uniqueness of the Additive Splitting
->Without the commutativity condition $DN = ND$ in *Definition: Jordan–Chevalley (Semisimple–Nilpotent) Decomposition of an Operator*, the decomposition $T = D + N$ fails to be unique. Consider $T \in \mathcal{L}(\mathbb{C}^{2, 1})$ represented in the standard basis by:
+>Without the commutativity condition $DN = ND$ in Jordan–Chevalley (Semisimple–Nilpotent) Decomposition of an Operator, the decomposition $T = D + N$ fails to be unique. Consider $T \in \mathcal{L}(\mathbb{C}^{2, 1})$ represented in the standard basis by:
 >$$
 >\begin{gather}
 >T := \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} = D + N, \qquad D := \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}, \qquad N := \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}. \tag{2}
@@ -352,7 +352,7 @@ write "$E(\\lambda, D) = G(\\lambda, T)$" at (8.7, 0.25) in teal, above
 >D' := \begin{pmatrix} 1 & 0 \\ 1 & 3 \end{pmatrix}, \qquad N' := \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}, \tag{3}
 >\end{gather}
 >$$
->still satisfies $D' + N' = T$, where $D'$ is diagonalizable (being lower triangular with distinct eigenvalues $1$ and $3$ by *Corollary: Distinct-Eigenvalue Sufficiency for Diagonalizability* in [[Chapter 4 - Diagonalizable Operators]]) and $N'$ is nilpotent ($(N')^2 = 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$). However, in step 3:
+>still satisfies $D' + N' = T$, where $D'$ is diagonalizable (being lower triangular with distinct eigenvalues $1$ and $3$ by [[Chapter 4 - Diagonalizable Operators|Distinct-Eigenvalue Sufficiency for Diagonalizability]]) and $N'$ is nilpotent ($(N')^2 = 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$). However, in step 3:
 >$$
 >D' N' = \begin{pmatrix} 1 & 1 \\ -2 & -2 \end{pmatrix} \neq \begin{pmatrix} 2 & 3 \\ -2 & -3 \end{pmatrix} = N' D',
 >$$
@@ -362,7 +362,7 @@ write "$E(\\lambda, D) = G(\\lambda, T)$" at (8.7, 0.25) in teal, above
 >In continuous-time linear systems $\dot{x}(t) = T x(t)$ governed by an operator $T \in \mathcal{L}(\mathbb{C}^{n, 1})$, the Jordan–Chevalley splitting $T = D + N$ with $DN = ND$ factorizes the propagator exactly as $e^{tT} = e^{tD} e^{tN}$. Because $D$ is diagonalizable with spectral projections $P_j$ onto $G(\lambda_j, T)$, $e^{tD} = \sum_{j=1}^m e^{\lambda_j t} P_j$, while nilpotency $N^r = 0$ truncates the exponential series $e^{tN} = \sum_{k=0}^{r-1} \frac{t^k}{k!} N^k$ to a finite polynomial in $t$, separating exponential decay or oscillation directly from polynomial-secular factors.
 
 ### Primary Decomposition Over Arbitrary Scalar Fields
-Both *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* and *Theorem: Jordan–Chevalley Additive Decomposition* specialize a deeper algebraic principle that holds over *any* scalar field $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$—even on infinite-dimensional spaces whenever $T$ is annihilated by a polynomial. Whenever an annihilating polynomial $p(z)$ factors into pairwise coprime nonconstant polynomials $q_1, \dots, q_k$, Bézout's identity (*Theorem: Bézout's Identity for Coprime Complex Polynomials* and its real counterpart in [[Chapter 1 - Polynomials and Factorization]]) splits $V$ canonically into the $T$-invariant primary subspaces $\operatorname{null} q_j(T)$, with each projection realized as an explicit polynomial in $T$:
+Both Generalized Eigenspace Decomposition on Complex Vector Spaces and Jordan–Chevalley Additive Decomposition specialize a deeper algebraic principle that holds over *any* scalar field $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$—even on infinite-dimensional spaces whenever $T$ is annihilated by a polynomial. Whenever an annihilating polynomial $p(z)$ factors into pairwise coprime nonconstant polynomials $q_1, \dots, q_k$, [[Chapter 1 - Polynomials and Factorization|Bézout's Identity for Coprime Complex Polynomials]] (and its real counterpart) splits $V$ canonically into the $T$-invariant primary subspaces $\operatorname{null} q_j(T)$, with each projection realized as an explicit polynomial in $T$:
 $$
 \begin{align}
 & \textbf{Theorem: Primary Decomposition via Coprime Polynomial Factorization} \\[5mm]
@@ -385,7 +385,7 @@ $$
 (see [[Proof of Primary Decomposition via Coprime Polynomial Factorization]])
 
 >[!info]+ Remark: Unifying Complex Generalized Eigenspaces and Real Irreducible Modes
->Applying *Theorem: Primary Decomposition via Coprime Polynomial Factorization* to $p_T(z) = \prod_{j=1}^m (z - \lambda_j)^{r_j}$ over $\mathbb{C}$ recovers *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* directly, since $\operatorname{null}(T - \lambda_j I_V)^{r_j} = G(\lambda_j, T)$ by item 5 of *Proposition: Invariance, Stabilization, and Maximal-Exponent Characterization of Generalized Eigenspaces* in [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]]. Over $\mathbb{R}$, factoring $p_T$ via *Theorem: Unique Irreducible Factorization of Polynomials over $\mathbb{R}$* in [[Chapter 1 - Polynomials and Factorization]] into powers of linear factors $(z - \lambda_j)^{r_j}$ and powers of monic irreducible quadratics $(z^2 + b_\ell z + c_\ell)^{s_\ell}$ ($b_\ell^2 - 4c_\ell < 0$) yields an exact real direct-sum decomposition into generalized eigenspaces and invariant oscillatory subspaces $\operatorname{null}(T^2 + b_\ell T + c_\ell I_V)^{s_\ell}$, resolving the rotation failure highlighted earlier.
+>Applying Primary Decomposition via Coprime Polynomial Factorization to $p_T(z) = \prod_{j=1}^m (z - \lambda_j)^{r_j}$ over $\mathbb{C}$ recovers Generalized Eigenspace Decomposition on Complex Vector Spaces directly, since $\operatorname{null}(T - \lambda_j I_V)^{r_j} = G(\lambda_j, T)$ by item 5 of [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators|Invariance, Stabilization, and Maximal-Exponent Characterization of Generalized Eigenspaces]]. Over $\mathbb{R}$, factoring $p_T$ via [[Chapter 1 - Polynomials and Factorization|Unique Irreducible Factorization of Polynomials over R]] into powers of linear factors $(z - \lambda_j)^{r_j}$ and powers of monic irreducible quadratics $(z^2 + b_\ell z + c_\ell)^{s_\ell}$ ($b_\ell^2 - 4c_\ell < 0$) yields an exact real direct-sum decomposition into generalized eigenspaces and invariant oscillatory subspaces $\operatorname{null}(T^2 + b_\ell T + c_\ell I_V)^{s_\ell}$, resolving the rotation failure highlighted earlier.
 
 ---
 # Worked Examples Across Science and Engineering
@@ -397,7 +397,7 @@ $$
 >A := \begin{pmatrix} -3 & 1 & 0 & 0 \\ 1 & -3 & 0 & 0 \\ 0 & 1 & -2 & 0 \\ 0 & 0 & 1 & -2 \end{pmatrix}. \tag{4}
 >\end{gather}
 >$$
->Upper-triangularize $T$ without computing multilinear expansions to identify $\sigma(T)$ and algebraic multiplicities via *Theorem: Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity*, construct an explicit basis of generalized eigenvectors (*Corollary: Existence of a Basis of Generalized Eigenvectors over $\mathbb{C}$*), verify *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* and *Proposition: Sum of Algebraic Multiplicities Equals Ambient Dimension*, and write the block upper-triangular representation guaranteed by *Theorem: Block Upper-Triangular Diagonalization via Generalized Eigenspaces*.
+>Upper-triangularize $T$ without computing multilinear expansions to identify $\sigma(T)$ and algebraic multiplicities via Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity, construct an explicit basis of generalized eigenvectors (Existence of a Basis of Generalized Eigenvectors over $\mathbb{C}$), verify Generalized Eigenspace Decomposition on Complex Vector Spaces and Sum of Algebraic Multiplicities Equals Ambient Dimension, and write the block upper-triangular representation guaranteed by Block Upper-Triangular Diagonalization via Generalized Eigenspaces.
 >
 >**Step 1 (Upper-Triangularize $A$ via Elementary Symmetry Coordinates):**
 >Denote the standard basis of $\mathbb{C}^{4, 1}$ by $e_1, e_2, e_3, e_4$. Observing the symmetric $2 \times 2$ upper-left coupling in step 4, evaluate $A$ on the ordered basis $\mathcal{U} := (u_1, u_2, u_3, u_4) := (e_4, e_3, e_1 + e_2, e_1 - e_2)$:
@@ -415,13 +415,13 @@ $$
 >\mathcal{M}(T, \mathcal{U}) = \begin{pmatrix} -2 & 1 & 0 & 0 \\ 0 & -2 & 1 & 0 \\ 0 & 0 & -2 & -1 \\ 0 & 0 & 0 & -4 \end{pmatrix}. \tag{6}
 >\end{gather}
 >$$
->By *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* ([[Chapter 3 - Upper-Triangular Matrices]]), $\sigma(T) = \{-2, -4\}$. By *Theorem: Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity*, counting the main diagonal entries of step 6 immediately gives $m_a(-2, T) = \dim G(-2, T) = 3$ and $m_a(-4, T) = \dim G(-4, T) = 1$, satisfying $m_a(-2, T) + m_a(-4, T) = 3 + 1 = 4 = \dim \mathbb{C}^{4, 1}$ (*Proposition: Sum of Algebraic Multiplicities Equals Ambient Dimension*).
+>By [[Chapter 3 - Upper-Triangular Matrices|Determination of Eigenvalues from an Upper-Triangular Matrix]], $\sigma(T) = \{-2, -4\}$. By Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity, counting the main diagonal entries of step 6 immediately gives $m_a(-2, T) = \dim G(-2, T) = 3$ and $m_a(-4, T) = \dim G(-4, T) = 1$, satisfying $m_a(-2, T) + m_a(-4, T) = 3 + 1 = 4 = \dim \mathbb{C}^{4, 1}$ (Sum of Algebraic Multiplicities Equals Ambient Dimension).
 >
 >**Step 2 (Compute $G(-2, T)$ and $G(-4, T)$ Explicitly):**
->From step 5, $(A + 2I)u_1 = 0$, $(A + 2I)u_2 = u_1$, and $(A + 2I)u_3 = u_2$, so $(A + 2I)^3$ annihilates $u_1, u_2, u_3$. Because $\dim \operatorname{span}(u_1, u_2, u_3) = 3 = \dim G(-2, T)$ and $\operatorname{span}(u_1, u_2, u_3) \subseteq G(-2, T)$, *Corollary: Subspace of Full Dimension Equals the Ambient Space* ([[Chapter 3 - Dimension]]) gives $G(-2, T) = \operatorname{span}(u_1, u_2, u_3)$. Meanwhile, solving $(A + 4I)x = 0$ from step 4 yields $x_1 + x_2 = 0$ and $x_2 + 2x_3 = 0$ and $x_3 + 2x_4 = 0$. Setting $x_4 = 1$ gives $v_4 := (-4, 4, -2, 1)^{\mathrm{t}}$, so $G(-4, T) = E(-4, T) = \operatorname{span}(v_4)$ (and $m_g(-2, T) = 1 < 3$, $m_g(-4, T) = 1$).
+>From step 5, $(A + 2I)u_1 = 0$, $(A + 2I)u_2 = u_1$, and $(A + 2I)u_3 = u_2$, so $(A + 2I)^3$ annihilates $u_1, u_2, u_3$. Because $\dim \operatorname{span}(u_1, u_2, u_3) = 3 = \dim G(-2, T)$ and $\operatorname{span}(u_1, u_2, u_3) \subseteq G(-2, T)$, [[Chapter 3 - Dimension|Subspace of Full Dimension Equals the Ambient Space]] gives $G(-2, T) = \operatorname{span}(u_1, u_2, u_3)$. Meanwhile, solving $(A + 4I)x = 0$ from step 4 yields $x_1 + x_2 = 0$ and $x_2 + 2x_3 = 0$ and $x_3 + 2x_4 = 0$. Setting $x_4 = 1$ gives $v_4 := (-4, 4, -2, 1)^{\mathrm{t}}$, so $G(-4, T) = E(-4, T) = \operatorname{span}(v_4)$ (and $m_g(-2, T) = 1 < 3$, $m_g(-4, T) = 1$).
 >
 >**Step 3 (Verify the Generalized Eigenspace Basis and Block Diagonal Form):**
->With $\mathcal{B} := (u_1, u_2, u_3, v_4)$, step 5 and $T v_4 = -4 v_4$ show that $\mathcal{B}$ is a basis of generalized eigenvectors of $T$ (*Corollary: Existence of a Basis of Generalized Eigenvectors over $\mathbb{C}$*) realizing $\mathbb{C}^{4, 1} = G(-2, T) \oplus G(-4, T)$ (*Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces*) and producing the decoupled block upper-triangular matrix (*Theorem: Block Upper-Triangular Diagonalization via Generalized Eigenspaces*):
+>With $\mathcal{B} := (u_1, u_2, u_3, v_4)$, step 5 and $T v_4 = -4 v_4$ show that $\mathcal{B}$ is a basis of generalized eigenvectors of $T$ (Existence of a Basis of Generalized Eigenvectors over $\mathbb{C}$) realizing $\mathbb{C}^{4, 1} = G(-2, T) \oplus G(-4, T)$ (Generalized Eigenspace Decomposition on Complex Vector Spaces) and producing the decoupled block upper-triangular matrix (Block Upper-Triangular Diagonalization via Generalized Eigenspaces):
 >$$
 >\begin{gather}
 >\mathcal{M}(T, \mathcal{B}) = \begin{pmatrix} -2 & 1 & 0 & 0 \\ 0 & -2 & 1 & 0 \\ 0 & 0 & -2 & 0 \\ 0 & 0 & 0 & -4 \end{pmatrix}. \tag{7}
@@ -436,7 +436,7 @@ $$
 >H := \begin{pmatrix} 3 & 2 & 0 \\ -1 & -1 & 2 \\ 0 & -1 & 3 \end{pmatrix}. \tag{8}
 >\end{gather}
 >$$
->Determine $\sigma(H)$, $\chi_H(z)$, and $p_H(z)$ via Krylov stabilization without multilinear expansions, verify *Theorem: The Cayley–Hamilton Theorem* and *Corollary: Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros*, and reduce the fifth-order lattice propagator $H^5$ to a quadratic polynomial in $H$.
+>Determine $\sigma(H)$, $\chi_H(z)$, and $p_H(z)$ via Krylov stabilization without multilinear expansions, verify the Cayley–Hamilton Theorem and Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros, and reduce the fifth-order lattice propagator $H^5$ to a quadratic polynomial in $H$.
 >
 >**Step 1 (Compute the Minimal Polynomial via Krylov Stabilization):**
 >Starting from $e_1 = (1, 0, 0)^{\mathrm{t}}$, repeated multiplication by $H$ in step 8 gives:
@@ -445,11 +445,11 @@ $$
 >H e_1 = \begin{pmatrix} 3 \\ -1 \\ 0 \end{pmatrix}, \qquad H^2 e_1 = \begin{pmatrix} 7 \\ -2 \\ 1 \end{pmatrix}, \qquad H^3 e_1 = \begin{pmatrix} 17 \\ -3 \\ 5 \end{pmatrix}. \tag{9}
 >\end{gather}
 >$$
->From step 9, the matrix with columns $(e_1, H e_1, H^2 e_1)$ is lower triangular with nonzero diagonal entries $(1, -1, 1)$, so $(e_1, H e_1, H^2 e_1)$ is linearly independent and forms a basis of $\mathbb{C}^{3, 1}$ (*Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]]). Expressing $H^3 e_1$ in this basis by matching the third, second, and first rows sequentially yields:
+>From step 9, the matrix with columns $(e_1, H e_1, H^2 e_1)$ is lower triangular with nonzero diagonal entries $(1, -1, 1)$, so $(e_1, H e_1, H^2 e_1)$ is linearly independent and forms a basis of $\mathbb{C}^{3, 1}$ by [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]]. Expressing $H^3 e_1$ in this basis by matching the third, second, and first rows sequentially yields:
 >$$
 >H^3 e_1 = 5 H^2 e_1 - 7 H e_1 + 3 e_1 \implies (H^3 - 5H^2 + 7H - 3I_{\mathbb{C}^{3, 1}}) e_1 = 0_{\mathbb{C}^{3, 1}}.
 >$$
->By *Proposition: Krylov Subspace Stabilization and Minimal Polynomial Computation* ([[Chapter 2 - The Minimal Polynomial]]), the minimal polynomial of $H$ is:
+>By [[Chapter 2 - The Minimal Polynomial|Krylov Subspace Stabilization and Minimal Polynomial Computation]], the minimal polynomial of $H$ is:
 >$$
 >\begin{gather}
 >p_H(z) = z^3 - 5z^2 + 7z - 3 = (z - 1)^2 (z - 3). \tag{10}
@@ -457,13 +457,13 @@ $$
 >$$
 >
 >**Step 2 (Identify $\sigma(H)$, $\chi_H$, and Verify Cayley–Hamilton):**
->By *Theorem: Identification of Eigenvalues with Zeros of the Minimal Polynomial* ([[Chapter 2 - The Minimal Polynomial]]), step 10 implies $\sigma(H) = \{1, 3\}$. Because $\deg p_H = 3 = \dim \mathbb{C}^{3, 1}$ and $p_H$ divides $\chi_H$ with $\deg \chi_H = 3$ (*Proposition: Degree, Monicity, and Spectral Zero-Set of the Characteristic Polynomial* and *Corollary: Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros*), both polynomials are monic of degree $3$, forcing $\chi_H(z) = p_H(z) = (z - 1)^2(z - 3)$ with $m_a(1, H) = 2$ and $m_a(3, H) = 1$. Evaluating $\chi_H(H)$ directly using $H^2 = \begin{pmatrix} 7 & 4 & 4 \\ -2 & -3 & 4 \\ 1 & -2 & 7 \end{pmatrix}$ confirms *Theorem: The Cayley–Hamilton Theorem*:
+>By [[Chapter 2 - The Minimal Polynomial|Identification of Eigenvalues with Zeros of the Minimal Polynomial]], step 10 implies $\sigma(H) = \{1, 3\}$. Because $\deg p_H = 3 = \dim \mathbb{C}^{3, 1}$ and $p_H$ divides $\chi_H$ with $\deg \chi_H = 3$ (Degree, Monicity, and Spectral Zero-Set of the Characteristic Polynomial and Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros), both polynomials are monic of degree $3$, forcing $\chi_H(z) = p_H(z) = (z - 1)^2(z - 3)$ with $m_a(1, H) = 2$ and $m_a(3, H) = 1$. Evaluating $\chi_H(H)$ directly using $H^2 = \begin{pmatrix} 7 & 4 & 4 \\ -2 & -3 & 4 \\ 1 & -2 & 7 \end{pmatrix}$ confirms the Cayley–Hamilton Theorem:
 >$$
 >\chi_H(H) = (H - I)^2(H - 3I) = \begin{pmatrix} 2 & 0 & 4 \\ 0 & 0 & 0 \\ 1 & 0 & 2 \end{pmatrix}\begin{pmatrix} 0 & 2 & 0 \\ -1 & -4 & 2 \\ 0 & -1 & 0 \end{pmatrix} = 0_{\mathcal{L}(\mathbb{C}^{3, 1})}.
 >$$
 >
 >**Step 3 (Polynomial Power Reduction of $H^5$):**
->By *Theorem: The Cayley–Hamilton Theorem*, $H^3 = 5H^2 - 7H + 3I$ from step 10. Multiplying iteratively by $H$ and substituting $H^3$ reduces $H^4$ and $H^5$ modulo $\chi_H(H) = 0$:
+>By the Cayley–Hamilton Theorem, $H^3 = 5H^2 - 7H + 3I$ from step 10. Multiplying iteratively by $H$ and substituting $H^3$ reduces $H^4$ and $H^5$ modulo $\chi_H(H) = 0$:
 >$$
 >\begin{align}
 >H^4 &= 5H^3 - 7H^2 + 3H = 5(5H^2 - 7H + 3I) - 7H^2 + 3H = 18H^2 - 32H + 15I, \\[2mm]
@@ -482,7 +482,7 @@ $$
 >A := \begin{pmatrix} 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 3 & 0 & 0 & 2 \\ 0 & 0 & -2 & 0 \end{pmatrix}. \tag{12}
 >\end{gather}
 >$$
->Compute $A^2$ and an annihilating polynomial factoring into coprime real factors, apply *Theorem: Primary Decomposition via Coprime Polynomial Factorization* over $\mathbb{R}$ to split $\mathbb{R}^{4, 1}$ into its secular-drift and bounded-epicyclic invariant subspaces, compute the polynomial spectral projections $P_1, P_2$ explicitly, and relate this real splitting to the complex generalized eigenspaces of $T_{\mathbb{C}}$.
+>Compute $A^2$ and an annihilating polynomial factoring into coprime real factors, apply Primary Decomposition via Coprime Polynomial Factorization over $\mathbb{R}$ to split $\mathbb{R}^{4, 1}$ into its secular-drift and bounded-epicyclic invariant subspaces, compute the polynomial spectral projections $P_1, P_2$ explicitly, and relate this real splitting to the complex generalized eigenspaces of $T_{\mathbb{C}}$.
 >
 >**Step 1 (Determine the Coprime Factorization of $p_T$ over $\mathbb{R}$):**
 >Squaring $A$ in step 12 gives:
@@ -494,7 +494,7 @@ $$
 >Multiplying the matrices in step 13 yields $A^2(A^2 + I_{\mathbb{R}^{4, 1}}) = 0_{\mathcal{L}(\mathbb{R}^{4, 1})}$, so $p(z) := q_1(z) q_2(z)$ annihilates $T$, where $q_1(z) := z^2$ and $q_2(z) := z^2 + 1$. Because $q_2(z) - q_1(z) = (z^2 + 1) - z^2 = 1_{\mathbb{R}}$, the polynomials $q_1$ and $q_2$ are coprime in $\mathcal{P}(\mathbb{R})$ with an explicit Bézout identity.
 >
 >**Step 2 (Compute the Primary Subspaces and Polynomial Projections):**
->Applying *Theorem: Primary Decomposition via Coprime Polynomial Factorization* gives:
+>Applying Primary Decomposition via Coprime Polynomial Factorization gives:
 >$$
 >\begin{gather}
 >\mathbb{R}^{4, 1} = W_1 \oplus W_2, \qquad W_1 := \operatorname{null} T^2, \qquad W_2 := \operatorname{null}(T^2 + I_{\mathbb{R}^{4, 1}}). \tag{14}
@@ -504,7 +504,7 @@ $$
 >- Solving $A^2 z = 0$ imposes $3x + 2\dot{y} = 0$ and $\dot{x} = 0$, leaving $y$ and $x$ free. Choosing $(x, y) = (0, 1)$ and $(2, 0)$ yields $W_1 = \operatorname{span}(w_1, w_2)$ with $w_1 := (0, 1, 0, 0)^{\mathrm{t}}$ ($A w_1 = 0$) and $w_2 := (2, 0, 0, -3)^{\mathrm{t}}$ ($A w_2 = -3 w_1$). Thus $W_1$ is the $2$-dimensional secular-drift chamber on which $T|_{W_1}$ is nilpotent of index $2$.
 >- Solving $(A^2 + I)z = 0$ imposes $2x + \dot{y} = 0$ and $y - 2\dot{x} = 0$. Choosing $(x, \dot{x}) = (1, 0)$ and $(0, 1)$ yields $W_2 = \operatorname{span}(u_1, u_2)$ with $u_1 := (1, 0, 0, -2)^{\mathrm{t}}$ and $u_2 := (0, 2, 1, 0)^{\mathrm{t}}$, satisfying $A u_1 = -u_2$ and $A u_2 = u_1$ (pure $2:1$ elliptical orbital oscillation with $T^2|_{W_2} = -I_{W_2}$).
 >
->Because $\dim W_1 = 2$ and $\dim W_2 = 2$, $p_{T|_{W_1}}(z) = z^2$ and $p_{T|_{W_2}}(z) = z^2 + 1$, confirming $p_T(z) = z^2(z^2 + 1)$. Using the Bézout relation $(1)q_2(z) + (-1)q_1(z) = 1$, item 3 of *Theorem: Primary Decomposition via Coprime Polynomial Factorization* supplies the projections onto $W_1$ and $W_2$ directly as polynomials in $T$:
+>Because $\dim W_1 = 2$ and $\dim W_2 = 2$, $p_{T|_{W_1}}(z) = z^2$ and $p_{T|_{W_2}}(z) = z^2 + 1$, confirming $p_T(z) = z^2(z^2 + 1)$. Using the Bézout relation $(1)q_2(z) + (-1)q_1(z) = 1$, item 3 of Primary Decomposition via Coprime Polynomial Factorization supplies the projections onto $W_1$ and $W_2$ directly as polynomials in $T$:
 >$$
 >\begin{gather}
 >P_1 = q_2(T) = T^2 + I_{\mathbb{R}^{4, 1}} = \begin{pmatrix} 4 & 0 & 0 & 2 \\ 0 & 1 & -2 & 0 \\ 0 & 0 & 0 & 0 \\ -6 & 0 & 0 & -3 \end{pmatrix}, \qquad P_2 = -q_1(T) = -T^2 = \begin{pmatrix} -3 & 0 & 0 & -2 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 1 & 0 \\ 6 & 0 & 0 & 4 \end{pmatrix}. \tag{15}
@@ -513,7 +513,7 @@ $$
 >Direct multiplication verifies $P_1 + P_2 = I_{\mathbb{R}^{4, 1}}$, $P_1^2 = P_1$, $P_2^2 = P_2$, and $P_1 P_2 = P_2 P_1 = 0$.
 >
 >**Step 3 (Complex Refinement into Generalized Eigenspaces):**
->Over $\mathbb{C}$, $q_2(z) = z^2 + 1$ splits further into coprime linear factors $(z - i)(z + i)$, so applying *Theorem: Primary Decomposition via Coprime Polynomial Factorization* again splits $(W_2)_{\mathbb{C}}$ into $G(i, T_{\mathbb{C}}) = \operatorname{span}(u_1 + i u_2)$ and $G(-i, T_{\mathbb{C}}) = \operatorname{span}(u_1 - i u_2)$, matching $\mathbb{C}^{4, 1} = G(0, T_{\mathbb{C}}) \oplus G(i, T_{\mathbb{C}}) \oplus G(-i, T_{\mathbb{C}})$ from *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces*.
+>Over $\mathbb{C}$, $q_2(z) = z^2 + 1$ splits further into coprime linear factors $(z - i)(z + i)$, so applying Primary Decomposition via Coprime Polynomial Factorization again splits $(W_2)_{\mathbb{C}}$ into $G(i, T_{\mathbb{C}}) = \operatorname{span}(u_1 + i u_2)$ and $G(-i, T_{\mathbb{C}}) = \operatorname{span}(u_1 - i u_2)$, matching $\mathbb{C}^{4, 1} = G(0, T_{\mathbb{C}}) \oplus G(i, T_{\mathbb{C}}) \oplus G(-i, T_{\mathbb{C}})$ from Generalized Eigenspace Decomposition on Complex Vector Spaces.
 
 >[!example]- Example: Absorbing Continuous-Time Markov Degradation Cascade and Jordan–Chevalley Splitting (Reliability Engineering)
 >A four-state industrial component degrades through three operational phases (states $1, 2, 3$) toward irreversible failure (absorbing state $4$). The state probability distribution $p(t) \in \mathbb{C}^{4, 1}$ satisfies $\dot{p} = Q p$, where the transition-rate operator $Q \in \mathcal{L}(\mathbb{C}^{4, 1})$ has matrix:
@@ -522,10 +522,10 @@ $$
 >Q := \begin{pmatrix} -2 & 0 & 0 & 0 \\ 1 & -2 & 0 & 0 \\ 1 & 2 & -2 & 0 \\ 0 & 0 & 2 & 0 \end{pmatrix}. \tag{16}
 >\end{gather}
 >$$
->Compute the generalized eigenspace decomposition of $Q$, construct the unique Jordan–Chevalley splitting $Q = D + N$ via *Theorem: Jordan–Chevalley Additive Decomposition* together with its zero-constant-term polynomial realizations $D = q_D(Q)$ and $N = q_N(Q)$, and evaluate the exact closed-form transient transition matrix $e^{tQ} = e^{tD} e^{tN}$.
+>Compute the generalized eigenspace decomposition of $Q$, construct the unique Jordan–Chevalley splitting $Q = D + N$ via Jordan–Chevalley Additive Decomposition together with its zero-constant-term polynomial realizations $D = q_D(Q)$ and $N = q_N(Q)$, and evaluate the exact closed-form transient transition matrix $e^{tQ} = e^{tD} e^{tN}$.
 >
 >**Step 1 (Spectrum, Generalized Eigenspaces, and Spectral Projections):**
->In the reversed standard basis $(e_4, e_3, e_2, e_1)$, $Q$ in step 16 is upper triangular with main diagonal entries $0, -2, -2, -2$. By *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* ([[Chapter 3 - Upper-Triangular Matrices]]) and *Theorem: Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity*, $\sigma(Q) = \{0, -2\}$ with $m_a(0, Q) = 1$ and $m_a(-2, Q) = 3$.
+>In the reversed standard basis $(e_4, e_3, e_2, e_1)$, $Q$ in step 16 is upper triangular with main diagonal entries $0, -2, -2, -2$. By [[Chapter 3 - Upper-Triangular Matrices|Determination of Eigenvalues from an Upper-Triangular Matrix]] and Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity, $\sigma(Q) = \{0, -2\}$ with $m_a(0, Q) = 1$ and $m_a(-2, Q) = 3$.
 >- For $\lambda_1 = 0$: $Q e_4 = 0$, so $G(0, Q) = \operatorname{span}(e_4)$.
 >- For $\lambda_2 = -2$: computing powers of $Q + 2I$ from step 16 yields:
 >$$
@@ -533,7 +533,7 @@ $$
 >Q + 2I = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 \\ 1 & 2 & 0 & 0 \\ 0 & 0 & 2 & 2 \end{pmatrix}, \qquad (Q + 2I)^2 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 2 & 0 & 0 & 0 \\ 2 & 4 & 4 & 4 \end{pmatrix}, \qquad (Q + 2I)^3 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 8 & 8 & 8 & 8 \end{pmatrix}. \tag{17}
 >\end{gather}
 >$$
->From step 17, $G(-2, Q) = \operatorname{null}(Q + 2I)^3 = \{x \in \mathbb{C}^{4, 1} : x_1 + x_2 + x_3 + x_4 = 0\}$, which has dimension $3$ and basis $(e_1 - e_4, e_2 - e_4, e_3 - e_4)$, while $Q(Q + 2I)^3 = 0$ gives $p_Q(z) = \chi_Q(z) = z(z + 2)^3$. Moreover, noting that $\frac{1}{8}(z + 2)^3 \equiv 1 \pmod{z}$ and vanishes modulo $(z + 2)^3$, *Theorem: Primary Decomposition via Coprime Polynomial Factorization* yields the spectral projections onto $G(0, Q)$ and $G(-2, Q)$:
+>From step 17, $G(-2, Q) = \operatorname{null}(Q + 2I)^3 = \{x \in \mathbb{C}^{4, 1} : x_1 + x_2 + x_3 + x_4 = 0\}$, which has dimension $3$ and basis $(e_1 - e_4, e_2 - e_4, e_3 - e_4)$, while $Q(Q + 2I)^3 = 0$ gives $p_Q(z) = \chi_Q(z) = z(z + 2)^3$. Moreover, noting that $\frac{1}{8}(z + 2)^3 \equiv 1 \pmod{z}$ and vanishes modulo $(z + 2)^3$, Primary Decomposition via Coprime Polynomial Factorization yields the spectral projections onto $G(0, Q)$ and $G(-2, Q)$:
 >$$
 >\begin{gather}
 >P_0 := \frac{1}{8}(Q + 2I)^3 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 1 & 1 & 1 & 1 \end{pmatrix}, \qquad P_{-2} := I - P_0 = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ -1 & -1 & -1 & 0 \end{pmatrix}. \tag{18}
@@ -541,7 +541,7 @@ $$
 >$$
 >
 >**Step 2 (Construct $D$, $N$, and Their Polynomial Realizations):**
->By *Theorem: Jordan–Chevalley Additive Decomposition*, $D$ acts as $0$ on $G(0, Q)$ and as $-2I$ on $G(-2, Q)$, so $D = 0 \cdot P_0 - 2 P_{-2} = -2(I - P_0)$. Substituting step 18 produces the exact polynomials $q_D(z)$ and $q_N(z) = z - q_D(z)$ with $q_D(0) = q_N(0) = 0$:
+>By Jordan–Chevalley Additive Decomposition, $D$ acts as $0$ on $G(0, Q)$ and as $-2I$ on $G(-2, Q)$, so $D = 0 \cdot P_0 - 2 P_{-2} = -2(I - P_0)$. Substituting step 18 produces the exact polynomials $q_D(z)$ and $q_N(z) = z - q_D(z)$ with $q_D(0) = q_N(0) = 0$:
 >$$
 >\begin{align}
 >q_D(z) &= \frac{1}{4}(z + 2)^3 - 2 = \frac{1}{4}z^3 + \frac{3}{2}z^2 + 3z, \\[2mm]
@@ -570,7 +570,7 @@ $$
 >A := \begin{pmatrix} -1 & -2 & 3 & 2 \\ 0 & 2 & 0 & -3 \\ 0 & 1 & 2 & -1 \\ 0 & 0 & 0 & -1 \end{pmatrix}. \tag{21}
 >\end{gather}
 >$$
->Upper-triangularize $T$ to find $\chi_T(z)$ without multilinear expansions, determine whether $p_T$ has strictly smaller degree than $\chi_T$ (*Corollary: Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros*), verify $\chi_T(T) = 0$ (*Theorem: The Cayley–Hamilton Theorem*), and compute $T^{-1}$ both as a degree-$3$ polynomial from $\chi_T$ and as a reduced degree-$2$ polynomial from $p_T$.
+>Upper-triangularize $T$ to find $\chi_T(z)$ without multilinear expansions, determine whether $p_T$ has strictly smaller degree than $\chi_T$ (Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros), verify $\chi_T(T) = 0$ (the Cayley–Hamilton Theorem), and compute $T^{-1}$ both as a degree-$3$ polynomial from $\chi_T$ and as a reduced degree-$2$ polynomial from $p_T$.
 >
 >**Step 1 (Upper-Triangularize $A$ and Determine $\chi_T$):**
 >Notice from step 21 that $A e_1 = -e_1$ and $A(1, 0, 1, 0)^{\mathrm{t}} = (2, 0, 2, 0)^{\mathrm{t}}$. Set $v_1 := (1, 0, 1, 0)^{\mathrm{t}}$ and form the ordered basis $\mathcal{U} := (e_1, v_1, e_2, e_4)$ of $\mathbb{C}^{4, 1}$ (linearly independent since $e_1, v_1, e_2$ span $\mathbb{C}^{3, 1} \times \{0\}$ and $e_4$ supplies the fourth coordinate). Applying $A$ to $\mathcal{U}$ gives:
@@ -582,7 +582,7 @@ $$
 >A e_4 &= (2, -3, -1, -1)^{\mathrm{t}} = 3 e_1 - v_1 - 3 e_2 - e_4. \tag{22}
 >\end{align}
 >$$
->Hence $\mathcal{M}(T, \mathcal{U})$ is upper triangular with main diagonal entries $-1, 2, 2, -1$. By *Proposition: Degree, Monicity, and Spectral Zero-Set of the Characteristic Polynomial*, $\sigma(T) = \{2, -1\}$ and:
+>Hence $\mathcal{M}(T, \mathcal{U})$ is upper triangular with main diagonal entries $-1, 2, 2, -1$. By Degree, Monicity, and Spectral Zero-Set of the Characteristic Polynomial, $\sigma(T) = \{2, -1\}$ and:
 >$$
 >\begin{gather}
 >\chi_T(z) = (z - 2)^2 (z + 1)^2 = z^4 - 2z^3 - 3z^2 + 4z + 4. \tag{23}
@@ -590,7 +590,7 @@ $$
 >$$
 >
 >**Step 2 (Compare $p_T$ with $\chi_T$ and Verify Cayley–Hamilton):**
->From step 23 and *Corollary: Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros*, $p_T$ divides $(z - 2)^2(z + 1)^2$ and must be divisible by $(z - 2)(z + 1)$. Computing $A^2$ and $A^3$ from step 21 gives:
+>From step 23 and Minimal Polynomial Divides Characteristic Polynomial and Shares Identical Zeros, $p_T$ divides $(z - 2)^2(z + 1)^2$ and must be divisible by $(z - 2)(z + 1)$. Computing $A^2$ and $A^3$ from step 21 gives:
 >$$
 >A^2 = \begin{pmatrix} 1 & 1 & 3 & -1 \\ 0 & 4 & 0 & -3 \\ 0 & 4 & 4 & -4 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \qquad A^3 = \begin{pmatrix} -1 & 3 & 9 & -3 \\ 0 & 8 & 0 & -9 \\ 0 & 12 & 8 & -12 \\ 0 & 0 & 0 & -1 \end{pmatrix}.
 >$$
@@ -600,7 +600,7 @@ $$
 >A^3 - 3A^2 + 4I_{\mathbb{C}^{4, 1}} = \begin{pmatrix} -1 & 3 & 9 & -3 \\ 0 & 8 & 0 & -9 \\ 0 & 12 & 8 & -12 \\ 0 & 0 & 0 & -1 \end{pmatrix} - \begin{pmatrix} 3 & 3 & 9 & -3 \\ 0 & 12 & 0 & -9 \\ 0 & 12 & 12 & -12 \\ 0 & 0 & 0 & 3 \end{pmatrix} + \begin{pmatrix} 4 & 0 & 0 & 0 \\ 0 & 4 & 0 & 0 \\ 0 & 0 & 4 & 0 \\ 0 & 0 & 0 & 4 \end{pmatrix} = 0_{\mathcal{L}(\mathbb{C}^{4, 1})}. \tag{24}
 >\end{gather}
 >$$
->Thus $p_T(z) = (z - 2)^2(z + 1) = z^3 - 3z^2 + 4$ has degree $3 < 4 = \deg \chi_T$ (reflecting $m_g(-1, T) = 2 = m_a(-1, T)$ while $m_g(2, T) = 1 < 2 = m_a(2, T)$). Multiplying step 24 by $(A + I_{\mathbb{C}^{4, 1}})$ immediately confirms $\chi_T(A) = (A + I)(A^3 - 3A^2 + 4I) = 0_{\mathcal{L}(\mathbb{C}^{4, 1})}$ (*Theorem: The Cayley–Hamilton Theorem*).
+>Thus $p_T(z) = (z - 2)^2(z + 1) = z^3 - 3z^2 + 4$ has degree $3 < 4 = \deg \chi_T$ (reflecting $m_g(-1, T) = 2 = m_a(-1, T)$ while $m_g(2, T) = 1 < 2 = m_a(2, T)$). Multiplying step 24 by $(A + I_{\mathbb{C}^{4, 1}})$ immediately confirms $\chi_T(A) = (A + I)(A^3 - 3A^2 + 4I) = 0_{\mathcal{L}(\mathbb{C}^{4, 1})}$ (the Cayley–Hamilton Theorem).
 >
 >**Step 3 (Compute $A^{-1}$ from $\chi_T$ and from $p_T$):**
 >Because $0_{\mathbb{C}} \notin \sigma(T)$, $T$ is invertible. Isolating $4I$ in $\chi_T(A) = 0$ from step 23 gives $A(A^3 - 2A^2 - 3A + 4I) = -4I$, so:

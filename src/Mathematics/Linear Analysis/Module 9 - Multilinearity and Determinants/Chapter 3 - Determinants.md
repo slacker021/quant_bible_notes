@@ -2,15 +2,15 @@
 dg-publish: true
 ---
 # Determinants
-In [[Chapter 2 - Alternating Multilinear Forms]], the space $V^{(m)}_{\mathrm{alt}}$ of alternating $m$-linear forms on a finite-dimensional nonzero vector space $V$ over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ was constructed and shown to satisfy $\dim V^{(\dim V)}_{\mathrm{alt}} = 1$. That one-dimensionality at top degree $m = \dim V$ is the structural key to defining the *determinant* of a linear operator $T \in \mathcal{L}(V)$ without choosing a basis: pulling back any alternating $(\dim V)$-linear form $\alpha$ along $T$ induces a linear map on the one-dimensional space $V^{(\dim V)}_{\mathrm{alt}}$, which must act as multiplication by a single intrinsic scalar $\det T \in \mathbb{F}$.
+The space $V^{(m)}_{\mathrm{alt}}$ of [[Chapter 2 - Alternating Multilinear Forms|alternating $m$-linear forms]] on a finite-dimensional nonzero vector space $V$ over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ satisfies $\dim V^{(\dim V)}_{\mathrm{alt}} = 1$. That one-dimensionality at top degree $m = \dim V$ is the structural key to defining the *determinant* of a linear operator $T \in \mathcal{L}(V)$ without choosing a basis: pulling back any alternating $(\dim V)$-linear form $\alpha$ along $T$ induces a linear map on the one-dimensional space $V^{(\dim V)}_{\mathrm{alt}}$, which must act as multiplication by a single intrinsic scalar $\det T \in \mathbb{F}$.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Formal Vector Fields]], and $V$ and $W$ denote finite-dimensional nonzero vector spaces over $\mathbb{F}$. Notation such as $\mathcal{L}(V)$, $I_V$, $V'$, $T'$, $T^*$, $\operatorname{tr} T$, $\mathcal{M}(T)$, and $\operatorname{perm}_n$ retains its meaning from [[Chapter 3 - Dimension]], [[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 3 - Matrices]], [[Chapter 6 - Duality]], and [[Chapter 2 - Alternating Multilinear Forms]]. Starting from the pullback definition on $V^{(\dim V)}_{\mathrm{alt}}$, this chapter develops the determinant of a square matrix and its Leibniz permutation expansion, establishes multiplicativity, invertibility, similarity invariance, and spectral product formulas, connects $|\det T|$ to singular values and $n$-dimensional volume scaling, extends the characteristic polynomial and Cayley–Hamilton theorem to both $\mathbb{R}$ and $\mathbb{C}$, and derives Hadamard's inequality, the Vandermonde determinant, cofactor expansion, Cramer's rule, and multiplicative uniqueness.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (as a [[Chapter 1 - Formal Vector Fields|scalar field]]), and $V$ and $W$ denote finite-dimensional nonzero vector spaces over $\mathbb{F}$ (of finite [[Chapter 3 - Dimension|dimension]]). Standard notation—including $\mathcal{L}(V)$ and $I_V$ for [[Chapter 1 - Vector Space of Linear Maps|linear maps]], $\mathcal{M}(T)$ and $\operatorname{tr} T$ for [[Chapter 3 - Matrices|matrices]], $V'$ and $T'$ for [[Chapter 6 - Duality|duals]], $T^*$ for adjoints, and $\operatorname{perm}_n$ for [[Chapter 2 - Alternating Multilinear Forms|permutations]]—retains its established meaning. Starting from the pullback definition on $V^{(\dim V)}_{\mathrm{alt}}$, this chapter develops the determinant of a square matrix and its Leibniz permutation expansion, establishes multiplicativity, invertibility, similarity invariance, and spectral product formulas, connects $|\det T|$ to singular values and $n$-dimensional volume scaling, extends the characteristic polynomial and Cayley–Hamilton theorem to both $\mathbb{R}$ and $\mathbb{C}$, and derives Hadamard's inequality, the Vandermonde determinant, cofactor expansion, Cramer's rule, and multiplicative uniqueness.
 
 ---
 # Defining the Determinant of Operators and Matrices
 
 ### Pullback Action and Operator Determinant
-Given an operator $T \in \mathcal{L}(V)$ and an alternating $m$-linear form $\alpha \in V^{(m)}_{\mathrm{alt}}$, composing each slot of $\alpha$ with $T$ produces a new alternating $m$-linear form $\alpha_T$. When $m = \dim V$, the ambient space $V^{(\dim V)}_{\mathrm{alt}}$ is one-dimensional ([[Chapter 2 - Alternating Multilinear Forms]]), so the linear map $\alpha \mapsto \alpha_T$ acts as scalar multiplication by a unique number $\det T \in \mathbb{F}$:
+Given an operator $T \in \mathcal{L}(V)$ and an alternating $m$-linear form $\alpha \in V^{(m)}_{\mathrm{alt}}$, composing each slot of $\alpha$ with $T$ produces a new alternating $m$-linear form $\alpha_T$. When $m = \dim V$, the ambient space $V^{(\dim V)}_{\mathrm{alt}}$ is [[Chapter 2 - Alternating Multilinear Forms|one-dimensional]], so the linear map $\alpha \mapsto \alpha_T$ acts as scalar multiplication by a unique number $\det T \in \mathbb{F}$:
 $$
 \begin{align}
 & \textbf{Definition: Pullback Action } \alpha_T \textbf{ and Determinant of a Linear Operator} \\[5mm]
@@ -27,24 +27,23 @@ $$
 >A nonzero alternating $n$-linear form $\alpha \in V^{(n)}_{\mathrm{alt}}$ acts as an oriented $n$-dimensional volume gauge on $V$. Applying $T \in \mathcal{L}(V)$ to every edge of a parallelepiped $(v_1, \dots, v_n)$ produces a new gauge $\alpha_T(v_1, \dots, v_n) = \alpha(Tv_1, \dots, Tv_n)$ that still vanishes whenever two inputs coincide. Because every oriented volume gauge on an $n$-dimensional space is a scalar multiple of a single reference gauge $\alpha_0$ ($\dim V^{(n)}_{\mathrm{alt}} = 1$), the transformed gauge $\alpha_T$ must equal $(\det T)\alpha$ uniformly for every $\alpha \in V^{(n)}_{\mathrm{alt}}$. Thus $\det T$ measures the universal signed factor by which $T$ scales top-dimensional oriented volume, completely independent of any basis.
 
 ```easy-tikz
-title $\text{Pullback Scaling on the One-Dimensional Line } V^{(n)}_{\mathrm{alt}}$
-xlabel $\text{Coordinate Along Reference Form } \alpha_0$
-ylabel $\text{Action on } (v_1, \dots, v_n)$
+title $\text{Pullback Scaling on } V^{(n)}_{\mathrm{alt}}$
+xlabel $c\alpha_0$
 show x from -3.5 to 4.5 and y from -2.0 to 3.0
-axes at the origin
+axes in the middle
 equal scale
 size 12 x 7
 draw a segment from (-3.0, 0.0) to (4.0, 0.0) in teal, thick
 mark (1.0, 0.0), in teal, large
-write "$\\alpha_0$" at (1.0, -0.35) in teal, below
+write "$\\alpha_0$" at (1.0, -0.5) in teal, below
 mark (2.2, 0.0), in orange, large
-write "$(\\alpha_0)_T = (\\det T)\\alpha_0$" at (2.2, 0.45) in orange, above
-draw an arrow from (1.0, 0.2) to (2.2, 0.2) in orange, very thick
+write "$(\\alpha_0)_T = (\\det T)\\alpha_0$" at (2.2, 0.5) in orange, above
+draw an arrow from (1.0, 0.25) to (2.2, 0.25) in orange, very thick
 mark (-1.5, 0.0), in purple, large
-write "$(\\alpha_0)_{ST} = (\\det S)(\\det T)\\alpha_0$" at (-1.5, -0.45) in purple, below
+write "$(\\alpha_0)_{ST} = (\\det S)(\\det T)\\alpha_0$" at (-1.5, -1.25) in purple, below
 draw an arrow from (2.2, -0.15) to (-1.5, -0.15) in purple, dashed
-write "$V^{(n)}_{\\mathrm{alt}} = \\operatorname{span}(\\alpha_0)$" at (3.2, 2.2) in teal, above
-write "$\\alpha \\mapsto \\alpha_T \\text{ is multiplication by } \\det T$" at (0.5, 1.5) in orange, above
+write "$V^{(n)}_{\\mathrm{alt}} = \\operatorname{span}(\\alpha_0)$" at (2.4, 2.15) in teal, above
+write "$\\alpha \\mapsto \\alpha_T \\text{ scales by } \\det T$" at (2.2, 1.35) in orange, above
 ```
 
 Evaluating the pullback definition directly on scalar multiples of the identity, scalar multiples of an arbitrary operator, and diagonalizable operators yields the foundational scaling and eigenbasis identities:
@@ -61,7 +60,7 @@ $$
 (see [[Proof of Elementary Scaling and Eigenbasis Identities for Operator Determinants]])
 
 ### Matrix Determinant and the Leibniz Expansion
-Every $n \times n$ matrix $A \in \mathbb{F}^{n, n}$ corresponds canonically to an operator $T \in \mathcal{L}(\mathbb{F}^n)$ via the standard basis of $\mathbb{F}^n$ ([[Chapter 3 - Matrices]]). Defining the determinant of $A$ as the determinant of this associated operator transfers the basis-free theory directly to matrices:
+Every $n \times n$ matrix $A \in \mathbb{F}^{n, n}$ corresponds canonically to an operator $T \in \mathcal{L}(\mathbb{F}^n)$ via the [[Chapter 3 - Matrices|standard-basis matrix representation]]. Defining the determinant of $A$ as the determinant of this associated operator transfers the basis-free theory directly to matrices:
 $$
 \begin{align}
 & \textbf{Definition: Determinant of a Square Matrix} \\[5mm]
@@ -88,7 +87,7 @@ $$
 $$
 (see [[Proof of Column-Alternating Multilinearity of the Matrix Determinant]])
 
-Combining *Proposition: Column-Alternating Multilinearity of the Matrix Determinant* with the coordinate expansion formula for top-degree alternating forms ([[Chapter 2 - Alternating Multilinear Forms]]) yields the explicit Leibniz permutation sum for $\det A$:
+Combining column-alternating multilinearity of the matrix determinant with the [[Proof of Coordinate Expansion Formula for Top-Degree Alternating Forms|coordinate expansion formula for top-degree alternating forms]] yields the explicit Leibniz permutation sum for $\det A$:
 $$
 \begin{align}
 & \textbf{Theorem: Leibniz Permutation Expansion Formula for the Matrix Determinant} \\[5mm]
@@ -130,7 +129,7 @@ $$
 >[!warning]+ Warning: The Determinant Is Not Additive
 >Although $\det(ST) = (\det S)(\det T)$, the determinant is *not* linear and does *not* distribute over addition: $\det(S + T) \neq \det S + \det T$ in general. For example, on $V = \mathbb{R}^2$ ($n = 2$), taking $S = T = I_2$ gives $\det(S + T) = \det(2I_2) = 2^2 = 4$, whereas $\det S + \det T = 1 + 1 = 2 \neq 4$. Even more strikingly, $\det S$ and $\det T$ can both vanish while $\det(S + T) \neq 0$: for $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$, $\det A = \det B = 0$, yet $\det(A + B) = \det I_2 = 1$.
 
-Multiplicativity pairs with the top-degree linear independence criterion ([[Chapter 2 - Alternating Multilinear Forms]]) to yield the fundamental algebraic test for invertibility:
+Multiplicativity pairs with the [[Proof of Top-Degree Alternating Form Criterion for Linear Independence|top-degree linear independence criterion]] to yield the fundamental algebraic test for invertibility:
 $$
 \begin{align}
 & \textbf{Theorem: Invertibility Criterion and Inverse Determinant Identity} \\[5mm]
@@ -141,7 +140,7 @@ $$
 $$
 (see [[Proof of Invertibility Criterion and Inverse Determinant Identity]])
 
-Applying *Theorem: Invertibility Criterion and Inverse Determinant Identity* to the shifted operator $\lambda I_V - T$ characterizes the eigenvalues of $T$ as the zeros of $\lambda \mapsto \det(\lambda I_V - T)$:
+Applying the invertibility criterion and inverse determinant identity to the shifted operator $\lambda I_V - T$ characterizes the eigenvalues of $T$ as the zeros of $\lambda \mapsto \det(\lambda I_V - T)$:
 $$
 \begin{align}
 & \textbf{Corollary: Eigenvalue Characterization via the Determinant} \\[5mm]
@@ -162,7 +161,7 @@ $$
 $$
 (see [[Proof of Similarity Invariance of the Operator Determinant]])
 
-Applying *Theorem: Similarity Invariance of the Operator Determinant* to the coordinate isomorphism $S : \mathbb{F}^n \to V$ induced by an arbitrary basis $(e_1, \dots, e_n)$ of $V$ proves that the matrix determinant $\det \mathcal{M}(T, (e_1, \dots, e_n))$ is independent of the chosen basis and equals $\det T$:
+Applying similarity invariance of the operator determinant to the coordinate isomorphism $S : \mathbb{F}^n \to V$ induced by an arbitrary basis $(e_1, \dots, e_n)$ of $V$ proves that the matrix determinant $\det \mathcal{M}(T, (e_1, \dots, e_n))$ is independent of the chosen basis and equals $\det T$:
 $$
 \begin{align}
 & \textbf{Theorem: Equality of Operator Determinant and Matrix Determinant} \\[5mm]
@@ -173,7 +172,7 @@ $$
 (see [[Proof of Equality of Operator Determinant and Matrix Determinant]])
 
 ### Eigenvalue Products, Duals, Adjoints, and Row Operations
-Over the complex field $\mathbb{F} = \mathbb{C}$, every operator $T \in \mathcal{L}(V)$ admits a basis with respect to which its matrix is upper-triangular with the eigenvalues of $T$ (repeated according to algebraic multiplicity) along the diagonal. Combining *Theorem: Equality of Operator Determinant and Matrix Determinant* with *Proposition: Determinant of Upper-Triangular and Block Upper-Triangular Matrices* yields the complex spectral product formula:
+Over the complex field $\mathbb{F} = \mathbb{C}$, every operator $T \in \mathcal{L}(V)$ admits a basis with respect to which its matrix is upper-triangular with the eigenvalues of $T$ (repeated according to algebraic multiplicity) along the diagonal. Combining the equality of operator and matrix determinants with the determinant formula for upper-triangular and block upper-triangular matrices yields the complex spectral product formula:
 $$
 \begin{align}
 & \textbf{Theorem: Spectral Product Formula for Complex Operator Determinants} \\[5mm]
@@ -243,7 +242,7 @@ $$
 (see [[Proof of Singular-Value Product Formula for Determinant Modulus]])
 
 ### Volume Scaling in $\mathbb{R}^n$
-Because any operator $T \in \mathcal{L}(\mathbb{R}^n)$ scales $n$-dimensional volume by the product of its singular values, *Theorem: Singular-Value Product Formula for Determinant Modulus* immediately establishes the volume-scaling law underlying the change-of-variables formula in multivariable integration:
+Because any operator $T \in \mathcal{L}(\mathbb{R}^n)$ scales $n$-dimensional volume by the product of its singular values, the singular-value product formula for the determinant modulus immediately establishes the volume-scaling law underlying the change-of-variables formula in multivariable integration:
 $$
 \begin{align}
 & \textbf{Theorem: Volume Scaling Law for Linear Operators on } \mathbb{R}^n \\[5mm]
@@ -277,7 +276,7 @@ $$
 $$
 
 >[!danger]+ Intuition: Unified Spectral Polynomial Across $\mathbb{R}$ and $\mathbb{C}$
->By the Leibniz formula (*Theorem: Leibniz Permutation Expansion Formula for the Matrix Determinant*) applied to $z I_n - \mathcal{M}(T)$, the function $z \mapsto \det(z I_V - T)$ is always a monic polynomial of degree $n = \dim V$ with coefficients in $\mathbb{F}$. By *Corollary: Eigenvalue Characterization via the Determinant*, its zeros in $\mathbb{F}$ are precisely the eigenvalues of $T$, even when the polynomial has fewer than $n$ roots in $\mathbb{R}$ (for instance, $\det(z I_2 - R_{\pi/2}) = z^2 + 1$ for a $90^\circ$ rotation on $\mathbb{R}^2$).
+>By the Leibniz permutation expansion formula applied to $z I_n - \mathcal{M}(T)$, the function $z \mapsto \det(z I_V - T)$ is always a monic polynomial of degree $n = \dim V$ with coefficients in $\mathbb{F}$. By the eigenvalue characterization via the determinant, its zeros in $\mathbb{F}$ are precisely the eigenvalues of $T$, even when the polynomial has fewer than $n$ roots in $\mathbb{R}$ (for instance, $\det(z I_2 - R_{\pi/2}) = z^2 + 1$ for a $90^\circ$ rotation on $\mathbb{R}^2$).
 
 Complexifying the matrix of a real operator extends the Cayley–Hamilton theorem from $\mathbb{C}$ to $\mathbb{R}$ without requiring real eigenvalues:
 $$
@@ -332,30 +331,31 @@ $$
 (see [[Proof of Hadamards Determinant Inequality and Equality Characterization]])
 
 ```easy-tikz
-title $\text{Geometric Volume Scaling and Hadamard's Inequality in } \mathbb{R}^2$
+title $\text{Volume Scaling and Hadamard's Inequality in } \mathbb{R}^2$
 xlabel $x_1$
 ylabel $x_2$
-show x from -0.5 to 6.5 and y from -0.5 to 4.5
-axes at the origin
+show x from -3.8 to 8.4 and y from -1.2 to 3.8
+axes in the middle
 equal scale
-size 12 x 7
+size 14 x 7
 draw a segment from (0.0, 0.0) to (1.0, 0.0) in teal, very thick
 draw a segment from (1.0, 0.0) to (1.0, 1.0) in teal, very thick
 draw a segment from (1.0, 1.0) to (0.0, 1.0) in teal, very thick
 draw a segment from (0.0, 1.0) to (0.0, 0.0) in teal, very thick
-write "$P(e_1, e_2), \\text{ Area } = 1$" at (0.5, 0.5) in teal, above
+write "$P(e_1, e_2), \\text{ Area} = 1$" at (-0.25, 0.5) in teal, left
 draw an arrow from (0.0, 0.0) to (3.0, 0.0) in orange, very thick
-write "$v_1 = T e_1$" at (1.5, -0.3) in orange, below
+write "$v_1 = T e_1$" at (1.5, -0.55) in orange, below
 draw an arrow from (0.0, 0.0) to (1.5, 2.0) in purple, very thick
-write "$v_2 = T e_2$" at (0.6, 1.2) in purple, left
+write "$v_2 = T e_2$" at (1.5, 2.25) in purple, left
 draw a segment from (3.0, 0.0) to (4.5, 2.0) in orange, dashed
 draw a segment from (1.5, 2.0) to (4.5, 2.0) in purple, dashed
-write "$\\text{Area} = |\\det A| = \\|v_1\\|\\|v_2\\|\\sin\\theta$" at (2.8, 1.1) in orange, above
+write "$\\text{Area} = |\\det A| = \\|v_1\\|\\|v_2\\|\\sin\\theta$" at (3.2, 2.25) in orange, right
 draw a segment from (0.0, 2.5) to (3.0, 2.5) in green, dashed
 draw a segment from (3.0, 0.0) to (3.0, 2.5) in green, dashed
-write "$\\text{Orthogonal Bound: } \\|v_1\\|\\|v_2\\|$" at (4.6, 2.8) in green, above
-draw an arrow from (1.5, 2.0) to (1.5, 0.0) in red, dotted
-write "$h = \\|v_2\\|\\sin\\theta \\le \\|v_2\\|$" at (1.6, 0.8) in red, right
+write "$\\text{Orthogonal Bound: } \\|v_1\\|\\|v_2\\|$" at (0.25, 2.95) in green, right
+draw an arrow from (1.5, 2.0) to (1.5, 0.0) in red, dashed
+write "$h$" at (1.62, 1.0) in red, right
+write "$h = \\|v_2\\|\\sin\\theta \\le \\|v_2\\|$" at (4.15, 0.95) in red, right
 ```
 
 ### Vandermonde Matrices, Cofactor Expansion, and Uniqueness
@@ -416,14 +416,14 @@ $$
 >M(t) := \begin{pmatrix} \cos(2t) & \frac{1}{2}\sin(2t) \\ -2\sin(2t) & \cos(2t) \end{pmatrix}. \tag{2}
 >\end{gather}
 >$$
->Verify that $\Phi_t$ preserves two-dimensional phase-space area for all $t \in \mathbb{R}$ via *Theorem: Volume Scaling Law for Linear Operators on $\mathbb{R}^n$*, compute the image of the initial ensemble $\Omega_0 := [0, 2] \times [0, 3]$ at $t = \frac{\pi}{4}$ explicitly, and confirm infinitesimal volume conservation at $t = 0$ via *Proposition: First-Order Determinant Perturbation Formula (Jacobi's Trace Identity)*.
+>Verify that $\Phi_t$ preserves two-dimensional phase-space area for all $t \in \mathbb{R}$ via the volume scaling law for linear operators on $\mathbb{R}^n$, compute the image of the initial ensemble $\Omega_0 := [0, 2] \times [0, 3]$ at $t = \frac{\pi}{4}$ explicitly, and confirm infinitesimal volume conservation at $t = 0$ via the first-order determinant perturbation formula (Jacobi's trace identity).
 >
 >**Step 1 (Compute $\det \Phi_t$ for All $t \in \mathbb{R}$):**
->By *Definition: Determinant of a Square Matrix* and *Theorem: Leibniz Permutation Expansion Formula for the Matrix Determinant* applied to step 2 for $n = 2$:
+>By the definition of the determinant of a square matrix and the Leibniz permutation expansion formula applied to step 2 for $n = 2$:
 >$$
 >\det \Phi_t = \det M(t) = \cos(2t)\cos(2t) - (-2\sin(2t))\left(\frac{1}{2}\sin(2t)\right) = \cos^2(2t) + \sin^2(2t) = 1.
 >$$
->Because $|\det \Phi_t| = 1$ for every $t \in \mathbb{R}$, *Theorem: Volume Scaling Law for Linear Operators on $\mathbb{R}^n$* guarantees that for every measurable ensemble $\Omega_0 \subseteq \mathbb{R}^2$,
+>Because $|\det \Phi_t| = 1$ for every $t \in \mathbb{R}$, the volume scaling law for linear operators on $\mathbb{R}^n$ guarantees that for every measurable ensemble $\Omega_0 \subseteq \mathbb{R}^2$,
 >$$
 >\operatorname{volume}\big(\Phi_t(\Omega_0)\big) = |\det \Phi_t| \operatorname{volume}(\Omega_0) = 1 \cdot \operatorname{volume}(\Omega_0) = \operatorname{volume}(\Omega_0),
 >$$
@@ -437,7 +437,7 @@ $$
 >An arbitrary point $(q, p)^{\mathrm{t}} \in [0, 2] \times [0, 3]$ maps to $\left(\frac{1}{2}p, -2q\right)^{\mathrm{t}}$, so $\Phi_{\pi/4}(\Omega_0) = \left[0, \frac{3}{2}\right] \times [-4, 0]$. Its area is $\frac{3}{2} \cdot 4 = 6 = \operatorname{volume}(\Omega_0)$, even though $M(\pi/4)$ shears the aspect ratio of the rectangle and is not orthogonal.
 >
 >**Step 3 (Infinitesimal Incompressibility via Jacobi's Trace Identity):**
->For small $t$, $\Phi_t = I_2 + t A + O(t^2)$. Applying *Proposition: First-Order Determinant Perturbation Formula (Jacobi's Trace Identity)* to $A$ in step 1 gives:
+>For small $t$, $\Phi_t = I_2 + t A + O(t^2)$. Applying the first-order determinant perturbation formula (Jacobi's trace identity) to $A$ in step 1 gives:
 >$$
 >\left.\frac{d}{dt}\right|_{t=0} \det(I_2 + t A) = \operatorname{tr} A = 0 + 0 = 0,
 >$$
@@ -450,10 +450,10 @@ $$
 >F_4 := \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & -i & -1 & i \\ 1 & -1 & 1 & -1 \\ 1 & i & -1 & -i \end{pmatrix}. \tag{3}
 >\end{gather}
 >$$
->Compute $\det F_4$ using *Theorem: Determinant of the Vandermonde Matrix*, certify invertibility and find $\det(F_4^{-1})$ via *Theorem: Invertibility Criterion and Inverse Determinant Identity*, and verify consistency with the unitary normalized DFT matrix $U_4 := \frac{1}{2} F_4$ via *Proposition: Determinant Modulus of Unitary Operators and Positivity for Positive Operators*.
+>Compute $\det F_4$ using the Vandermonde determinant formula, certify invertibility and find $\det(F_4^{-1})$ via the invertibility criterion and inverse determinant identity, and verify consistency with the unitary normalized DFT matrix $U_4 := \frac{1}{2} F_4$ via the determinant modulus property of unitary operators.
 >
 >**Step 1 (Recognize Vandermonde Structure and Compute $\det F_4$):**
->In step 3, row $j$ has entries $(1, \beta_j, \beta_j^2, \beta_j^3)$ with nodes $\beta_1 = 1$, $\beta_2 = -i$, $\beta_3 = -1$, and $\beta_4 = i$. Applying *Theorem: Determinant of the Vandermonde Matrix* gives:
+>In step 3, row $j$ has entries $(1, \beta_j, \beta_j^2, \beta_j^3)$ with nodes $\beta_1 = 1$, $\beta_2 = -i$, $\beta_3 = -1$, and $\beta_4 = i$. Applying the Vandermonde determinant formula gives:
 >$$
 >\det F_4 = \prod_{1 \le j < k \le 4} (\beta_k - \beta_j).
 >$$
@@ -468,17 +468,17 @@ $$
 >$$
 >
 >**Step 2 (Certify Invertibility and $\det(F_4^{-1})$):**
->Because $\det F_4 = 16i \neq 0$, *Theorem: Invertibility Criterion and Inverse Determinant Identity* guarantees that $F_4$ is invertible—ensuring exact signal recovery via the inverse DFT—and gives:
+>Because $\det F_4 = 16i \neq 0$, the invertibility criterion and inverse determinant identity guarantee that $F_4$ is invertible—ensuring exact signal recovery via the inverse DFT—and give:
 >$$
 >\det(F_4^{-1}) = \frac{1}{\det F_4} = \frac{1}{16i} = -\frac{i}{16}.
 >$$
 >
 >**Step 3 (Verify via the Unitary Normalized DFT $U_4 = \frac{1}{2} F_4$):**
->Direct inner products of columns of $F_4$ show $F_4^* F_4 = 4 I_4$, so $U_4 := \frac{1}{2} F_4$ satisfies $U_4^* U_4 = I_4$ and is therefore unitary. By *Proposition: Elementary Scaling and Eigenbasis Identities for Operator Determinants* on $\mathbb{C}^4$ ($n = 4$):
+>Direct inner products of columns of $F_4$ show $F_4^* F_4 = 4 I_4$, so $U_4 := \frac{1}{2} F_4$ satisfies $U_4^* U_4 = I_4$ and is therefore unitary. By the elementary scaling identity for operator determinants on $\mathbb{C}^4$ ($n = 4$):
 >$$
 >\det U_4 = \left(\frac{1}{2}\right)^4 \det F_4 = \frac{1}{16}(16i) = i,
 >$$
->so $|\det U_4| = |i| = 1$, in agreement with *Proposition: Determinant Modulus of Unitary Operators and Positivity for Positive Operators*.
+>so $|\det U_4| = |i| = 1$, in agreement with the determinant modulus property of unitary operators.
 
 >[!example]- Example: Aeroelastic Flutter Stability via Characteristic Polynomial and Block-Triangular Determinants (Aerospace Engineering)
 >In linear aeroelasticity, a coupled wing-bending and torsion model with one-way aerodynamic coupling is governed by the state-space matrix $A \in \mathbb{R}^{4, 4}$:
@@ -487,14 +487,14 @@ $$
 >A := \begin{pmatrix} A_1 & B \\ 0 & A_2 \end{pmatrix}, \qquad A_1 := \begin{pmatrix} 0 & 1 \\ -5 & -2 \end{pmatrix}, \qquad A_2 := \begin{pmatrix} 0 & 1 \\ -13 & -4 \end{pmatrix}, \qquad B := \begin{pmatrix} 0 & 2 \\ 1 & -1 \end{pmatrix}. \tag{4}
 >\end{gather}
 >$$
->Compute the characteristic polynomial $p(z) := \det(z I_4 - A)$ via *Proposition: Determinant of Upper-Triangular and Block Upper-Triangular Matrices*, find all eigenvalues to assess flutter stability ($\operatorname{Re}(\lambda) < 0$), and verify the trace and determinant coefficients via *Theorem: Trace and Determinant Coefficients of the Characteristic Polynomial*.
+>Compute the characteristic polynomial $p(z) := \det(z I_4 - A)$ via the block upper-triangular determinant formula, find all eigenvalues to assess flutter stability ($\operatorname{Re}(\lambda) < 0$), and verify the trace and determinant coefficients via the trace and determinant coefficient identities for the characteristic polynomial.
 >
 >**Step 1 (Factorize $\det(z I_4 - A)$ via Block Upper-Triangularity):**
 >From step 4, the matrix $z I_4 - A$ is block upper-triangular:
 >$$
 >z I_4 - A = \begin{pmatrix} z I_2 - A_1 & -B \\ 0 & z I_2 - A_2 \end{pmatrix}.
 >$$
->By *Definition: Characteristic Polynomial of a Linear Operator over $\mathbb{F}$* and *Proposition: Determinant of Upper-Triangular and Block Upper-Triangular Matrices*:
+>By the definition of the characteristic polynomial of a linear operator over $\mathbb{F}$ and the block upper-triangular determinant formula:
 >$$
 >p(z) = \det(z I_2 - A_1)\det(z I_2 - A_2).
 >$$
@@ -507,7 +507,7 @@ $$
 >$$
 >
 >**Step 2 (Determine Eigenvalues and Assess Flutter Stability):**
->By *Corollary: Eigenvalue Characterization via the Determinant* (applied over $\mathbb{C}$), the complex eigenvalues are the roots of $z^2 + 2z + 5 = 0$ and $z^2 + 4z + 13 = 0$:
+>By the eigenvalue characterization via the determinant (applied over $\mathbb{C}$), the complex eigenvalues are the roots of $z^2 + 2z + 5 = 0$ and $z^2 + 4z + 13 = 0$:
 >$$
 >\lambda_{1, 2} = \frac{-2 \pm \sqrt{4 - 20}}{2} = -1 \pm 2i, \qquad \lambda_{3, 4} = \frac{-4 \pm \sqrt{16 - 52}}{2} = -2 \pm 3i.
 >$$
@@ -518,7 +518,7 @@ $$
 >$$
 >p(z) = z^4 + (2 + 4)z^3 + (13 + 8 + 5)z^2 + (26 + 20)z + 65 = z^4 + 6z^3 + 26z^2 + 46z + 65.
 >$$
->From step 4, $\operatorname{tr} A = 0 + (-2) + 0 + (-4) = -6$ and $\det A = (\det A_1)(\det A_2) = 5 \cdot 13 = 65$. Thus the coefficient of $z^3$ is $-\operatorname{tr} A = 6$ and the constant term is $(-1)^4 \det A = 65$, matching *Theorem: Trace and Determinant Coefficients of the Characteristic Polynomial*.
+>From step 4, $\operatorname{tr} A = 0 + (-2) + 0 + (-4) = -6$ and $\det A = (\det A_1)(\det A_2) = 5 \cdot 13 = 65$. Thus the coefficient of $z^3$ is $-\operatorname{tr} A = 6$ and the constant term is $(-1)^4 \det A = 65$, matching the trace and determinant coefficient identities for the characteristic polynomial.
 
 >[!example]- Example: Hadamard Matrix Optimality for Maximum-Volume Signal Constellations (Information Theory & Coding)
 >In four-channel orthogonal code-division multiplexing, a signal constellation matrix $A \in \mathbb{R}^{4, 4}$ has entries constrained by peak amplitude $|A_{j, k}| \le c = 2$ for all $j, k \in \{1, 2, 3, 4\}$. Consider the scaled Sylvester–Hadamard matrix:
@@ -527,10 +527,10 @@ $$
 >A := 2 \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & -1 & 1 & -1 \\ 1 & 1 & -1 & -1 \\ 1 & -1 & -1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 2 & 2 & 2 \\ 2 & -2 & 2 & -2 \\ 2 & 2 & -2 & -2 \\ 2 & -2 & -2 & 2 \end{pmatrix}. \tag{5}
 >\end{gather}
 >$$
->Determine the upper bound on $|\det A|$ from *Theorem: Hadamard's Determinant Inequality and Equality Characterization*, verify that $A$ achieves exact equality in both Hadamard's inequality and the entrywise bound, and compute $\det A$ directly using *Proposition: Elementary Row and Column Operations on Determinants*.
+>Determine the upper bound on $|\det A|$ from Hadamard's determinant inequality, verify that $A$ achieves exact equality in both Hadamard's inequality and the entrywise bound, and compute $\det A$ directly using elementary row and column operations on determinants.
 >
 >**Step 1 (Evaluate Hadamard's Upper Bound):**
->For $n = 4$ and $c = 2$, the entrywise bound in *Theorem: Hadamard's Determinant Inequality and Equality Characterization* gives:
+>For $n = 4$ and $c = 2$, the entrywise bound in Hadamard's determinant inequality gives:
 >$$
 >|\det A| \le c^n n^{n/2} = 2^4 \cdot 4^{4/2} = 16 \cdot 16 = 256.
 >$$
@@ -540,18 +540,18 @@ $$
 >$$
 >\|v_k\| = \sqrt{2^2 + 2^2 + 2^2 + 2^2} = \sqrt{16} = 4,
 >$$
->so $\prod_{k=1}^4 \|v_k\| = 4^4 = 256$. Direct dot products show $\langle v_j, v_k \rangle = 0$ for all $j \neq k$, meaning $A^{\mathrm{t}} A = 16 I_4$. Taking determinants via *Theorem: Multiplicativity of the Determinant for Operators and Matrices* and *Theorem: Determinant of Transpose, Dual, and Adjoint* gives:
+>so $\prod_{k=1}^4 \|v_k\| = 4^4 = 256$. Direct dot products show $\langle v_j, v_k \rangle = 0$ for all $j \neq k$, meaning $A^{\mathrm{t}} A = 16 I_4$. Taking determinants via multiplicativity of the determinant and the matrix transpose determinant identity gives:
 >$$
 >(\det A)^2 = (\det A^{\mathrm{t}})(\det A) = \det(A^{\mathrm{t}} A) = \det(16 I_4) = 16^4,
 >$$
 >whence $|\det A| = 16^2 = 256 = \prod_{k=1}^4 \|v_k\|$. Thus $A$ attains the theoretical maximum volume under the peak-amplitude constraint $|A_{j, k}| \le 2$.
 >
 >**Step 3 (Compute $\det A$ with Sign via Row Operations):**
->Factoring $2$ out of each of the $4$ rows of $A$ multiplies the determinant by $2^4 = 16$ (*Proposition: Elementary Row and Column Operations on Determinants*). On the remaining $\pm 1$ matrix, subtracting row 1 from rows 2, 3, and 4 leaves the determinant unchanged and yields:
+>Factoring $2$ out of each of the $4$ rows of $A$ multiplies the determinant by $2^4 = 16$ (by elementary row operations on determinants). On the remaining $\pm 1$ matrix, subtracting row 1 from rows 2, 3, and 4 leaves the determinant unchanged and yields:
 >$$
 >\det A = 16 \det \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & -2 & 0 & -2 \\ 0 & 0 & -2 & -2 \\ 0 & -2 & -2 & 0 \end{pmatrix}.
 >$$
->Subtracting row 2 from row 4 and then subtracting row 3 from row 4 yields an upper-triangular matrix with diagonal entries $(1, -2, -2, 4)$, so by *Proposition: Determinant of Upper-Triangular and Block Upper-Triangular Matrices*:
+>Subtracting row 2 from row 4 and then subtracting row 3 from row 4 yields an upper-triangular matrix with diagonal entries $(1, -2, -2, 4)$, so by the upper-triangular determinant formula:
 >$$
 >\det A = 16 \det \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & -2 & 0 & -2 \\ 0 & 0 & -2 & -2 \\ 0 & 0 & 0 & 4 \end{pmatrix} = 16 \cdot 1 \cdot (-2) \cdot (-2) \cdot 4 = 256.
 >$$
@@ -563,10 +563,10 @@ $$
 >L := \begin{pmatrix} 0.8 & -0.2 & 0 \\ -0.2 & 0.8 & -0.2 \\ 0 & -0.2 & 0.8 \end{pmatrix}, \qquad d := \begin{pmatrix} 112 \\ 56 \\ 56 \end{pmatrix}. \tag{6}
 >\end{gather}
 >$$
->Using *Theorem: Cofactor Expansion, Classical Adjugate Identity, and Cramer's Rule*, compute $\det L$ via cofactor expansion, solve for the equilibrium Manufacturing output $x_1$, and determine the comparative-statics sensitivity $\frac{\partial x_1}{\partial d_2} = (L^{-1})_{1, 2}$ via the adjugate matrix $\operatorname{adj}(L)$.
+>Using cofactor expansion, the classical adjugate identity, and Cramer's rule, compute $\det L$ via cofactor expansion, solve for the equilibrium Manufacturing output $x_1$, and determine the comparative-statics sensitivity $\frac{\partial x_1}{\partial d_2} = (L^{-1})_{1, 2}$ via the adjugate matrix $\operatorname{adj}(L)$.
 >
 >**Step 1 (Compute $\det L$ via Cofactor Expansion):**
->To work with integer entries, set $M := 10 L = \begin{pmatrix} 8 & -2 & 0 \\ -2 & 8 & -2 \\ 0 & -2 & 8 \end{pmatrix}$. By *Proposition: Elementary Scaling and Eigenbasis Identities for Operator Determinants*, $\det M = 10^3 \det L = 1000 \det L$. Expanding $\det M$ along row 1 via *Theorem: Cofactor Expansion, Classical Adjugate Identity, and Cramer's Rule*:
+>To work with integer entries, set $M := 10 L = \begin{pmatrix} 8 & -2 & 0 \\ -2 & 8 & -2 \\ 0 & -2 & 8 \end{pmatrix}$. By the elementary scaling identity for determinants, $\det M = 10^3 \det L = 1000 \det L$. Expanding $\det M$ along row 1 via cofactor expansion:
 >$$
 >C_{1, 1} = \det \begin{pmatrix} 8 & -2 \\ -2 & 8 \end{pmatrix} = 64 - 4 = 60, \qquad C_{1, 2} = -\det \begin{pmatrix} -2 & -2 \\ 0 & 8 \end{pmatrix} = -(-16) = 16.
 >$$
@@ -585,7 +585,7 @@ $$
 >$$
 >\det M_{[1 \leftarrow 10d]} = 1120(64 - 4) - (-2)\big(560(8) - (-2)(560)\big) = 1120(60) + 2(5600) = 67200 + 11200 = 78400.
 >$$
->By Cramer's rule (*Theorem: Cofactor Expansion, Classical Adjugate Identity, and Cramer's Rule*):
+>By Cramer's rule:
 >$$
 >x_1 = \frac{\det M_{[1 \leftarrow 10d]}}{\det M} = \frac{78400}{448} = 175.
 >$$

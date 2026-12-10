@@ -5,22 +5,22 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with add
 
 ---
 # Proposition 1
-By [[Proof of Vector Space Structure and Dimension of Matrix Spaces]], $\mathbb{F}^{m, n}$ and $\mathbb{F}^{n, m}$ are vector spaces over $\mathbb{F}$. Define $\Phi : \mathbb{F}^{m, n} \to \mathbb{F}^{n, m}$ by $\Phi(X) := X^{\mathrm{t}}$ for all $X \in \mathbb{F}^{m, n}$.
+By [[Proof of Vector Space Structure and Dimension of Matrix Spaces|the vector space structure of matrix spaces]], $\mathbb{F}^{m, n}$ and $\mathbb{F}^{n, m}$ are vector spaces over $\mathbb{F}$. Define $\Phi : \mathbb{F}^{m, n} \to \mathbb{F}^{n, m}$ by $\Phi(X) := X^{\mathrm{t}}$ for all $X \in \mathbb{F}^{m, n}$.
 
-1. **Additivity:** For arbitrary $A, B \in \mathbb{F}^{m, n}$, both $(A + B)^{\mathrm{t}}$ and $A^{\mathrm{t}} + B^{\mathrm{t}}$ lie in $\mathbb{F}^{n, m}$. For every $k \in \{1, \dots, n\}$ and $j \in \{1, \dots, m\}$, definitions of transpose and matrix addition ([[Chapter 3 - Matrices]]) give:
+1. **Additivity:** For arbitrary $A, B \in \mathbb{F}^{m, n}$, both $(A + B)^{\mathrm{t}}$ and $A^{\mathrm{t}} + B^{\mathrm{t}}$ lie in $\mathbb{F}^{n, m}$. For every $k \in \{1, \dots, n\}$ and $j \in \{1, \dots, m\}$, the definitions of [[Chapter 3 - Matrices|transpose and matrix addition]] give:
 $$
 \begin{gather}
 ((A + B)^{\mathrm{t}})_{k, j} = (A + B)_{j, k} = A_{j, k} + B_{j, k} = (A^{\mathrm{t}})_{k, j} + (B^{\mathrm{t}})_{k, j} = (A^{\mathrm{t}} + B^{\mathrm{t}})_{k, j} \tag{1}
 \end{gather}
 $$
 Because step 1 holds for all $k$ and $j$, $\Phi(A + B) = (A + B)^{\mathrm{t}} = A^{\mathrm{t}} + B^{\mathrm{t}} = \Phi(A) + \Phi(B)$.
-2. **Homogeneity:** For arbitrary $\lambda \in \mathbb{F}$ and $A \in \mathbb{F}^{m, n}$, both $(\lambda A)^{\mathrm{t}}$ and $\lambda A^{\mathrm{t}}$ lie in $\mathbb{F}^{n, m}$. For every $k \in \{1, \dots, n\}$ and $j \in \{1, \dots, m\}$, definitions of transpose and scalar multiplication ([[Chapter 3 - Matrices]]) give:
+2. **Homogeneity:** For arbitrary $\lambda \in \mathbb{F}$ and $A \in \mathbb{F}^{m, n}$, both $(\lambda A)^{\mathrm{t}}$ and $\lambda A^{\mathrm{t}}$ lie in $\mathbb{F}^{n, m}$. For every $k \in \{1, \dots, n\}$ and $j \in \{1, \dots, m\}$, the definitions of [[Chapter 3 - Matrices|transpose and scalar multiplication]] give:
 $$
 \begin{gather}
 ((\lambda A)^{\mathrm{t}})_{k, j} = (\lambda A)_{j, k} = \lambda A_{j, k} = \lambda (A^{\mathrm{t}})_{k, j} = (\lambda A^{\mathrm{t}})_{k, j} \tag{2}
 \end{gather}
 $$
-Because step 2 holds for all $k$ and $j$, $\Phi(\lambda A) = (\lambda A)^{\mathrm{t}} = \lambda A^{\mathrm{t}} = \lambda \Phi(A)$. Together with additivity, this establishes $\Phi \in \mathcal{L}(\mathbb{F}^{m, n}, \mathbb{F}^{n, m})$ ([[Chapter 1 - Vector Space of Linear Maps]]).
+Because step 2 holds for all $k$ and $j$, $\Phi(\lambda A) = (\lambda A)^{\mathrm{t}} = \lambda A^{\mathrm{t}} = \lambda \Phi(A)$. Together with additivity, this establishes $\Phi \in \mathcal{L}(\mathbb{F}^{m, n}, \mathbb{F}^{n, m})$ as a [[Chapter 1 - Vector Space of Linear Maps|linear map]].
 3. **Involution:** For any $A \in \mathbb{F}^{m, n}$, $(A^{\mathrm{t}})^{\mathrm{t}}$ is an $m$-by-$n$ matrix, and for every $j \in \{1, \dots, m\}$ and $k \in \{1, \dots, n\}$:
 $$
 \begin{gather}
@@ -34,7 +34,7 @@ Because step 3 holds for all $j$ and $k$, $(A^{\mathrm{t}})^{\mathrm{t}} = A$.
 Allowing $m, n, p$ to be arbitrary nonnegative integers, let $A$ be $m$-by-$n$ and $C$ be $n$-by-$p$. Then $AC$ is $m$-by-$p$, so $(AC)^{\mathrm{t}}$ is $p$-by-$m$; likewise $C^{\mathrm{t}}$ is $p$-by-$n$ and $A^{\mathrm{t}}$ is $n$-by-$m$, so $C^{\mathrm{t}} A^{\mathrm{t}}$ is defined and is $p$-by-$m$.
 
 - **Boundary Case ($m = 0$, $p = 0$, or $n = 0$):** If $m = 0$ or $p = 0$, both $(AC)^{\mathrm{t}}$ and $C^{\mathrm{t}} A^{\mathrm{t}}$ are the unique empty $p$-by-$m$ matrix. If $m, p \ge 1$ and $n = 0$, then every entry of $AC$ and of $C^{\mathrm{t}} A^{\mathrm{t}}$ equals the empty sum $0_{\mathbb{F}}$, so both $(AC)^{\mathrm{t}}$ and $C^{\mathrm{t}} A^{\mathrm{t}}$ equal $0_{p, m}$.
-- **General Case ($m, n, p \ge 1$):** Fix arbitrary $k \in \{1, \dots, p\}$ and $j \in \{1, \dots, m\}$. By definitions of transpose and matrix multiplication ([[Chapter 3 - Matrices]]) and commutativity of multiplication in $\mathbb{F}$:
+- **General Case ($m, n, p \ge 1$):** Fix arbitrary $k \in \{1, \dots, p\}$ and $j \in \{1, \dots, m\}$. By the definitions of [[Chapter 3 - Matrices|transpose and matrix multiplication]] and commutativity of multiplication in $\mathbb{F}$:
 $$
 \begin{align}
 ((AC)^{\mathrm{t}})_{k, j} &= (AC)_{j, k} \\[2mm]

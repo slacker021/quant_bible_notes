@@ -1,13 +1,13 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Scalar Fields and Coordinate Spaces]]), let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ ([[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]]), and let $T \in \mathcal{L}(V)$ be a linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]). By [[Proof of Algebraic Properties of Products of Linear Maps]], composition of operators in $\mathcal{L}(V)$ is associative and satisfies $I_V S = S = S I_V$ for every $S \in \mathcal{L}(V)$, so by induction on $m \ge 0$, every power $T^m$ belongs to $\mathcal{L}(V)$. Taking $V = \mathbb{F}$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x) := 2x$—which is invertible with $T^{-1}(x) = \frac{1}{2}x$ and satisfies $T^m T^n(x) = 2^{m+n}x = T^{m+n}(x)$ and $(T^m)^n(x) = 2^{mn}x = T^{mn}(x)$ for all $m, n \in \mathbb{Z}$—supplies an explicit non-degenerate witness satisfying the hypotheses of both parts simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], let $V$ be an arbitrary (not necessarily finite-dimensional) [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|vector space]] over $\mathbb{F}$, and let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator]] on $V$. By the [[Proof of Algebraic Properties of Products of Linear Maps|algebraic properties of products of linear maps]], composition of operators in $\mathcal{L}(V)$ is associative and satisfies $I_V S = S = S I_V$ for every $S \in \mathcal{L}(V)$, so by induction on $m \ge 0$, every power $T^m$ belongs to $\mathcal{L}(V)$. Taking [[Proof of Algebraic Properties of Fn|$V = \mathbb{F}$ over $\mathbb{F}$]] with $T(x) := 2x$—which is invertible with $T^{-1}(x) = \frac{1}{2}x$ and satisfies $T^m T^n(x) = 2^{m+n}x = T^{m+n}(x)$ and $(T^m)^n(x) = 2^{mn}x = T^{mn}(x)$ for all $m, n \in \mathbb{Z}$—supplies an explicit non-degenerate witness satisfying the hypotheses of both parts simultaneously.
 
 ---
 ### Part 1 (Nonnegative Integer Exponents $m, n \ge 0$)
 1. **Product Law $T^m T^n = T^{m+n}$:** Fix an arbitrary integer $m \ge 0$ and proceed by induction on $n \ge 0$.
    - *Base Case ($n = 0$):* Because $T^0 = I_V$, the identity law for composition gives $T^m T^0 = T^m I_V = T^m = T^{m+0}$.
-   - *Inductive Step:* Assume $T^m T^n = T^{m+n}$ for a fixed $n \ge 0$. First note that $T^k T = T T^k = T^{k+1}$ for every $k \ge 0$ (by a straightforward induction on $k \ge 0$: for $k = 0$, $I_V T = T = T I_V = T^1$; if $T^k T = T T^k = T^{k+1}$, then associativity gives $T^{k+1} T = (T T^k)T = T(T^k T) = T T^{k+1} = T^{k+2}$). Using associativity of composition ([[Proof of Algebraic Properties of Products of Linear Maps]]) and the inductive hypothesis:
+   - *Inductive Step:* Assume $T^m T^n = T^{m+n}$ for a fixed $n \ge 0$. First note that $T^k T = T T^k = T^{k+1}$ for every $k \ge 0$ (by a straightforward induction on $k \ge 0$: for $k = 0$, $I_V T = T = T I_V = T^1$; if $T^k T = T T^k = T^{k+1}$, then associativity gives $T^{k+1} T = (T T^k)T = T(T^k T) = T T^{k+1} = T^{k+2}$). Using [[Proof of Algebraic Properties of Products of Linear Maps|associativity of composition]] and the inductive hypothesis:
 $$
 \begin{gather}
 T^m T^{n+1} = T^m (T T^n) = T^m (T^n T) = (T^m T^n) T = T^{m+n} T = T^{m+n+1}. \tag{1}
@@ -26,19 +26,19 @@ $$
 
 ---
 ### Part 2 (Invertible Operator and Arbitrary Integer Exponents $m, n \in \mathbb{Z}$)
-Assume now that $T \in \mathcal{L}(V)$ is invertible, with unique inverse $T^{-1} \in \mathcal{L}(V)$ satisfying $T T^{-1} = T^{-1} T = I_V$ ([[Chapter 4 - Invertibility and Isomorphisms]], [[Proof of Uniqueness and Algebraic Laws of Operator Inverses]]).
+Assume now that $T \in \mathcal{L}(V)$ is [[Chapter 4 - Invertibility and Isomorphisms|invertible]], with [[Proof of Uniqueness and Algebraic Laws of Operator Inverses|unique inverse]] $T^{-1} \in \mathcal{L}(V)$ satisfying $T T^{-1} = T^{-1} T = I_V$.
 
 1. **Inverses of Powers $(T^m)^{-1} = T^{-m}$ for All $m \in \mathbb{Z}$:**
    First consider $k \ge 0$ by induction on $k$:
    - For $k = 0$, $(T^0)^{-1} = I_V^{-1} = I_V = T^0 = T^{-0}$.
-   - Suppose $T^k$ is invertible with $(T^k)^{-1} = T^{-k} = (T^{-1})^k$ for some $k \ge 0$. Because $T^{k+1} = T T^k$ is the composition of two invertible operators, [[Proof of Invertibility of Products of Operators]] guarantees that $T^{k+1}$ is invertible with inverse:
+   - Suppose $T^k$ is invertible with $(T^k)^{-1} = T^{-k} = (T^{-1})^k$ for some $k \ge 0$. Because $T^{k+1} = T T^k$ is the composition of two invertible operators, the [[Proof of Invertibility of Products of Operators|invertibility of products of operators]] guarantees that $T^{k+1}$ is invertible with inverse:
 $$
 \begin{gather}
 (T^{k+1})^{-1} = (T T^k)^{-1} = (T^k)^{-1} T^{-1} = (T^{-1})^k T^{-1} = (T^{-1})^{k+1} = T^{-(k+1)}, \tag{3}
 \end{gather}
 $$
      where $(T^{-1})^k T^{-1} = (T^{-1})^{k+1}$ follows from part 1 applied to $T^{-1}$.
-   - If $m = -k < 0$ ($k \ge 1$), then step 3 gives $(T^k)^{-1} = T^{-k} = T^m$, so [[Proof of Uniqueness and Algebraic Laws of Operator Inverses]] ($((T^k)^{-1})^{-1} = T^k$) yields $(T^m)^{-1} = ((T^k)^{-1})^{-1} = T^k = T^{-m}$.
+   - If $m = -k < 0$ ($k \ge 1$), then step 3 gives $(T^k)^{-1} = T^{-k} = T^m$, so the [[Proof of Uniqueness and Algebraic Laws of Operator Inverses|double-inverse law]] ($((T^k)^{-1})^{-1} = T^k$) yields $(T^m)^{-1} = ((T^k)^{-1})^{-1} = T^k = T^{-m}$.
    Hence $(T^m)^{-1} = T^{-m}$ holds for all $m \in \mathbb{Z}$.
 
 2. **Commutation of $T$ and $T^{-1}$, and Product Law $T^m T^n = T^{m+n}$ for All $m, n \in \mathbb{Z}$:**

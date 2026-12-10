@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$ ([[Chapter 1 - Scalar Fields and Coordinate Spaces]]), let $m \in \mathbb{N}$ be a positive integer, let $p \in \mathcal{P}(\mathbb{F})$ satisfy $\deg p = m$ ([[Chapter 1 - Span and Linear Independence]], [[Proof of Structure and Dimensionality of Polynomial Spaces]]), and let $\lambda \in \mathbb{F}$ be an arbitrary scalar. Taking $m = 2$, $p(z) := z^2 - 1_{\mathbb{F}}$, and $\lambda := 1_{\mathbb{F}}$—where $p(1_{\mathbb{F}}) = 0_{\mathbb{F}}$ and $p(z) = (z - 1_{\mathbb{F}})(z + 1_{\mathbb{F}})$ with $\deg(z + 1_{\mathbb{F}}) = 1 = m - 1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m \in \mathbb{N}$ be a positive integer, let $p \in \mathcal{P}(\mathbb{F})$ be a [[Proof of Structure and Dimensionality of Polynomial Spaces|polynomial]] of [[Chapter 1 - Span and Linear Independence|degree]] $\deg p = m$, and let $\lambda \in \mathbb{F}$ be an arbitrary scalar. Taking $m = 2$, $p(z) := z^2 - 1_{\mathbb{F}}$, and $\lambda := 1_{\mathbb{F}}$—where $p(1_{\mathbb{F}}) = 0_{\mathbb{F}}$ and $p(z) = (z - 1_{\mathbb{F}})(z + 1_{\mathbb{F}})$ with $\deg(z + 1_{\mathbb{F}}) = 1 = m - 1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Forward Direction ($p(\lambda) = 0_{\mathbb{F}} \implies p(z) = (z - \lambda)q(z)$)
-Assume $p(\lambda) = 0_{\mathbb{F}}$. Because $\deg p = m \ge 1$, Proposition 2 of [[Proof of Structure and Dimensionality of Polynomial Spaces]] provides unique coefficients $a_0, a_1, \dots, a_m \in \mathbb{F}$ with $a_m \neq 0_{\mathbb{F}}$ such that:
+Assume $p(\lambda) = 0_{\mathbb{F}}$. Because $\deg p = m \ge 1$, the [[Proof of Structure and Dimensionality of Polynomial Spaces|unique-representation property of polynomials]] provides unique coefficients $a_0, a_1, \dots, a_m \in \mathbb{F}$ with $a_m \neq 0_{\mathbb{F}}$ such that:
 $$
 \begin{gather}
 p(z) = \sum_{k=0}^m a_k z^k \qquad \forall z \in \mathbb{F}. \tag{1}
@@ -30,7 +30,7 @@ $$
 p(z) = (z - \lambda) q(z) \qquad \forall z \in \mathbb{F}, \qquad \text{where } q(z) := \sum_{k=1}^m a_k \sum_{j=1}^k \lambda^{j-1} z^{k-j}. \tag{4}
 \end{gather}
 $$
-Because $\mathcal{P}(\mathbb{F})$ is a vector space over $\mathbb{F}$ ([[Proof of Structure and Dimensionality of Polynomial Spaces]]), each inner sum $\sum_{j=1}^k \lambda^{j-1} z^{k-j}$ belongs to $\mathcal{P}(\mathbb{F})$ and hence $q \in \mathcal{P}(\mathbb{F})$. Specifically, in the $k = m$ term of step 4, the $j = 1$ summand produces $a_m z^{m-1}$, while every other summand ($1 \le k \le m - 1$, or $k = m$ with $j \ge 2$) involves only powers $z^s$ with $s \le m - 2$; hence the coefficient of $z^{m-1}$ in $q$ equals $a_m \neq 0_{\mathbb{F}}$ and no higher power occurs, giving $\deg q = m - 1$ (equivalently, $\deg(z - \lambda) = 1$ and [[Proof of Degree Arithmetic and Integral-Domain Property of Polynomials]] force $m = \deg p = 1 + \deg q$, so $\deg q = m - 1$).
+Because $\mathcal{P}(\mathbb{F})$ is a [[Proof of Structure and Dimensionality of Polynomial Spaces|vector space over $\mathbb{F}$]], each inner sum $\sum_{j=1}^k \lambda^{j-1} z^{k-j}$ belongs to $\mathcal{P}(\mathbb{F})$ and hence $q \in \mathcal{P}(\mathbb{F})$. Specifically, in the $k = m$ term of step 4, the $j = 1$ summand produces $a_m z^{m-1}$, while every other summand ($1 \le k \le m - 1$, or $k = m$ with $j \ge 2$) involves only powers $z^s$ with $s \le m - 2$; hence the coefficient of $z^{m-1}$ in $q$ equals $a_m \neq 0_{\mathbb{F}}$ and no higher power occurs, giving $\deg q = m - 1$ (equivalently, $\deg(z - \lambda) = 1$ and [[Proof of Degree Arithmetic and Integral-Domain Property of Polynomials|degree arithmetic for polynomial products]] force $m = \deg p = 1 + \deg q$, so $\deg q = m - 1$).
 
 ---
 ### Reverse Direction ($p(z) = (z - \lambda)q(z) \implies p(\lambda) = 0_{\mathbb{F}}$)

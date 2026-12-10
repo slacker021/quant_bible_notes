@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $n \ge 2$ be an integer, and let $\beta_1, \dots, \beta_n \in \mathbb{F}$. Let $A \in \mathbb{F}^{n,n}$ be the Vandermonde matrix defined by $A_{j,k} := \beta_j^{k-1}$ for all $j, k \in \{1, \dots, n\}$ (with $\beta_j^0 := 1$):
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $n \ge 2$ be an integer, and let $\beta_1, \dots, \beta_n \in \mathbb{F}$. Let $A \in \mathbb{F}^{n,n}$ be the Vandermonde matrix defined by $A_{j,k} := \beta_j^{k-1}$ for all $j, k \in \{1, \dots, n\}$ (with $\beta_j^0 := 1$):
 $$
 A = \begin{pmatrix}
 1 & \beta_1 & \beta_1^2 & \cdots & \beta_1^{n-1} \\
@@ -15,16 +15,16 @@ Taking $n = 2$, $\beta_1 = 1$, and $\beta_2 = 3$ supplies an explicit **Non-Vacu
 
 ---
 ### Operator-Matrix Formulation on $\mathcal{P}_{n-1}(\mathbb{F})$
-Let $(1, z, \dots, z^{n-1})$ be the standard basis of the polynomial space $\mathcal{P}_{n-1}(\mathbb{F})$ ([[Chapter 1 - Polynomials and Factorization]], [[Chapter 2 - Bases]]), and let $(e_1, \dots, e_n)$ be the standard basis of $\mathbb{F}^n$. Define $S : \mathcal{P}_{n-1}(\mathbb{F}) \to \mathbb{F}^n$ by
+Let $(1, z, \dots, z^{n-1})$ be the [[Chapter 2 - Bases|standard basis]] of the [[Chapter 1 - Polynomials and Factorization|polynomial space]] $\mathcal{P}_{n-1}(\mathbb{F})$, and let $(e_1, \dots, e_n)$ be the standard basis of $\mathbb{F}^n$. Define $S : \mathcal{P}_{n-1}(\mathbb{F}) \to \mathbb{F}^n$ by
 $$
 S(p) := \bigl(p(\beta_1), \dots, p(\beta_n)\bigr) \quad \text{for all } p \in \mathcal{P}_{n-1}(\mathbb{F}).
 $$
-For any $p, q \in \mathcal{P}_{n-1}(\mathbb{F})$ and $\lambda \in \mathbb{F}$, $(p + \lambda q)(\beta_j) = p(\beta_j) + \lambda q(\beta_j)$ for each $j \in \{1, \dots, n\}$, so $S(p + \lambda q) = S(p) + \lambda S(q)$; hence $S \in \mathcal{L}(\mathcal{P}_{n-1}(\mathbb{F}), \mathbb{F}^n)$ ([[Chapter 1 - Vector Space of Linear Maps]]). Evaluating $S$ on each basis polynomial $z^{k-1}$ ($k \in \{1, \dots, n\}$) gives $S(z^{k-1}) = (\beta_1^{k-1}, \dots, \beta_n^{k-1}) = \sum_{j=1}^n \beta_j^{k-1} e_j$, so by [[Chapter 3 - Matrices]],
+For any $p, q \in \mathcal{P}_{n-1}(\mathbb{F})$ and $\lambda \in \mathbb{F}$, $(p + \lambda q)(\beta_j) = p(\beta_j) + \lambda q(\beta_j)$ for each $j \in \{1, \dots, n\}$, so $S(p + \lambda q) = S(p) + \lambda S(q)$; hence $S \in \mathcal{L}(\mathcal{P}_{n-1}(\mathbb{F}), \mathbb{F}^n)$ is a [[Chapter 1 - Vector Space of Linear Maps|linear map]]. Evaluating $S$ on each basis polynomial $z^{k-1}$ ($k \in \{1, \dots, n\}$) gives $S(z^{k-1}) = (\beta_1^{k-1}, \dots, \beta_n^{k-1}) = \sum_{j=1}^n \beta_j^{k-1} e_j$, so by the [[Chapter 3 - Matrices|matrix of a linear map]],
 $$
 A = \mathcal{M}\bigl(S, (1, z, \dots, z^{n-1}), (e_1, \dots, e_n)\bigr). \tag{1}
 $$
 
-Next, define a linear operator $T \in \mathcal{L}(\mathcal{P}_{n-1}(\mathbb{F}))$ by specifying its values on the basis $(1, z, \dots, z^{n-1})$ ([[Chapter 1 - Vector Space of Linear Maps]]): set $T(1) := 1$, and for each $k \in \{1, \dots, n - 1\}$, set
+Next, define a [[Chapter 1 - Vector Space of Linear Maps|linear operator]] $T \in \mathcal{L}(\mathcal{P}_{n-1}(\mathbb{F}))$ by specifying its values on the basis $(1, z, \dots, z^{n-1})$: set $T(1) := 1$, and for each $k \in \{1, \dots, n - 1\}$, set
 $$
 T(z^k) := \prod_{r=1}^k (z - \beta_r) = (z - \beta_1)(z - \beta_2)\cdots(z - \beta_k). \tag{2}
 $$
@@ -32,11 +32,11 @@ For every $k \in \{1, \dots, n - 1\}$, the polynomial $T(z^k)$ is monic of degre
 $$
 B := \mathcal{M}\bigl(T, (1, z, \dots, z^{n-1})\bigr) \in \mathbb{F}^{n,n}
 $$
-is upper-triangular with every diagonal entry equal to $1$. By [[Chapter 3 - Determinants]] (determinant of an upper-triangular matrix), $\det B = 1^n = 1$.
+is upper-triangular with every diagonal entry equal to $1$. By the [[Chapter 3 - Determinants|determinant of an upper-triangular matrix]], $\det B = 1^n = 1$.
 
 ---
 ### Lower-Triangular Reduction and Determinant Evaluation
-Let $C := \mathcal{M}\bigl(ST, (1, z, \dots, z^{n-1}), (e_1, \dots, e_n)\bigr) \in \mathbb{F}^{n,n}$. By [[Chapter 3 - Matrices]] (matrix of a composition of linear maps) and step 1, $C = AB$. Multiplicativity of the determinant ([[Chapter 3 - Determinants]]) therefore gives
+Let $C := \mathcal{M}\bigl(ST, (1, z, \dots, z^{n-1}), (e_1, \dots, e_n)\bigr) \in \mathbb{F}^{n,n}$. By the [[Chapter 3 - Matrices|matrix of a composition of linear maps]] and step 1, $C = AB$. [[Chapter 3 - Determinants|Multiplicativity of the determinant]] therefore gives
 $$
 \det A = (\det A)(\det B) = \det(AB) = \det C. \tag{3}
 $$
@@ -59,7 +59,7 @@ C = \begin{pmatrix}
 1 & \beta_n - \beta_1 & (\beta_n - \beta_1)(\beta_n - \beta_2) & \cdots & \prod_{r=1}^{n-1} (\beta_n - \beta_r)
 \end{pmatrix}.
 $$
-Since $C$ is lower-triangular, its transpose $C^t$ is upper-triangular with diagonal entries $C_{1,1} = 1$ and $C_{k,k} = \prod_{j=1}^{k-1} (\beta_k - \beta_j)$ for $k \in \{2, \dots, n\}$. Applying [[Chapter 3 - Determinants]] (determinant of transpose and determinant of an upper-triangular matrix) together with step 3 yields
+Since $C$ is lower-triangular, its transpose $C^t$ is upper-triangular with diagonal entries $C_{1,1} = 1$ and $C_{k,k} = \prod_{j=1}^{k-1} (\beta_k - \beta_j)$ for $k \in \{2, \dots, n\}$. Applying the [[Chapter 3 - Determinants|determinant of a transpose and of an upper-triangular matrix]] together with step 3 yields
 $$
 \det A = \det C = \det(C^t) = \prod_{k=1}^n C_{k,k} = 1 \cdot \prod_{k=2}^n \prod_{j=1}^{k-1} (\beta_k - \beta_j) = \prod_{1 \le j < k \le n} (\beta_k - \beta_j).
 $$

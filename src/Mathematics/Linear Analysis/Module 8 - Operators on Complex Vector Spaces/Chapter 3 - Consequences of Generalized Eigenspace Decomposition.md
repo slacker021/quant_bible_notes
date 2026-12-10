@@ -43,10 +43,10 @@ $$
 (see [[Proof of Existence of Square Roots of Unipotent Operators via Binomial Expansion]])
 
 >[!info]+ Remark: Formal Power-Series Truncation and General $m$-th Unipotent Roots
->The truncation mechanism in *Lemma: Existence of Square Roots of Unipotent Operators via Binomial Expansion* extends unchanged from $1/2$ to $1/m$ for any integer $m \ge 2$. Defining $\binom{1/m}{0} := 1_{\mathbb{F}}$ and $\binom{1/m}{k} := \frac{1}{k!} \prod_{j=0}^{k-1}\left(\frac{1}{m} - j\right)$ for $k \ge 1$, the formal power series $(1 + z)^{1/m} = \sum_{k=0}^\infty \binom{1/m}{k} z^k$ satisfies $\big((1 + z)^{1/m}\big)^m = 1 + z$ in the ring of formal power series over $\mathbb{F}$. Truncating at degree $r - 1$ defines $q_{1/m}(z) := \sum_{k=0}^{r-1} \binom{1/m}{k} z^k$, whose $m$-th power satisfies $\big(q_{1/m}(z)\big)^m \equiv 1 + z \pmod{z^r}$; because $N^r = 0_{\mathcal{L}(V)}$, evaluating at $N$ yields $\big(q_{1/m}(N)\big)^m = I_V + N$ with zero infinite-series convergence requirements.
+>The truncation mechanism in the Existence of Square Roots of Unipotent Operators via Binomial Expansion extends unchanged from $1/2$ to $1/m$ for any integer $m \ge 2$. Defining $\binom{1/m}{0} := 1_{\mathbb{F}}$ and $\binom{1/m}{k} := \frac{1}{k!} \prod_{j=0}^{k-1}\left(\frac{1}{m} - j\right)$ for $k \ge 1$, the formal power series $(1 + z)^{1/m} = \sum_{k=0}^\infty \binom{1/m}{k} z^k$ satisfies $\big((1 + z)^{1/m}\big)^m = 1 + z$ in the ring of formal power series over $\mathbb{F}$. Truncating at degree $r - 1$ defines $q_{1/m}(z) := \sum_{k=0}^{r-1} \binom{1/m}{k} z^k$, whose $m$-th power satisfies $\big(q_{1/m}(z)\big)^m \equiv 1 + z \pmod{z^r}$; because $N^r = 0_{\mathcal{L}(V)}$, evaluating at $N$ yields $\big(q_{1/m}(N)\big)^m = I_V + N$ with zero infinite-series convergence requirements.
 
 ### Existence, Arbitrary Integer Roots, and Polynomial Commutativity
-To extract a square root of an arbitrary invertible operator $T \in \mathcal{L}(V)$ on a finite-dimensional complex space $V$, *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* ([[Chapter 2 - Generalized Eigenspace Decomposition]]) splits $V = \bigoplus_{j=1}^s G(\lambda_j, T)$. Because $T$ is invertible, $0_{\mathbb{C}} \notin \sigma(T)$ (*Theorem: Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces* in [[Chapter 1 - Invariant Subspaces]]), so every eigenvalue $\lambda_j$ is nonzero. Rescaling each invariant chamber by $\lambda_j^{-1}$ turns the restriction $T|_{G(\lambda_j, T)} = \lambda_j I_{G(\lambda_j, T)} + N_j$ into $\lambda_j\big(I_{G(\lambda_j, T)} + \lambda_j^{-1} N_j\big)$, a nonzero scalar multiple of a unipotent operator to which *Lemma: Existence of Square Roots of Unipotent Operators via Binomial Expansion* applies directly:
+To extract a square root of an arbitrary invertible operator $T \in \mathcal{L}(V)$ on a finite-dimensional complex space $V$, the [[Proof of Generalized Eigenspace Decomposition on Complex Vector Spaces|Generalized Eigenspace Decomposition on Complex Vector Spaces]] splits $V = \bigoplus_{j=1}^s G(\lambda_j, T)$. Because $T$ is invertible, $0_{\mathbb{C}} \notin \sigma(T)$ by the [[Proof of Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces|Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces]], so every eigenvalue $\lambda_j$ is nonzero. Rescaling each invariant chamber by $\lambda_j^{-1}$ turns the restriction $T|_{G(\lambda_j, T)} = \lambda_j I_{G(\lambda_j, T)} + N_j$ into $\lambda_j\big(I_{G(\lambda_j, T)} + \lambda_j^{-1} N_j\big)$, a nonzero scalar multiple of a unipotent operator to which the Existence of Square Roots of Unipotent Operators via Binomial Expansion applies directly:
 $$
 \begin{align}
 & \textbf{Theorem: Existence of Square Roots of Invertible Complex Operators} \\[5mm]
@@ -65,7 +65,7 @@ $$
 >[!danger]+ Intuition: Branch-Selected Carrier Roots Corrected by Finite Nilpotent Series
 >Inside each generalized eigenspace $G(\lambda_j, T)$, the operator $T$ behaves like a carrier oscillation or exponential gain $\lambda_j \neq 0_{\mathbb{C}}$ perturbed by a finite-horizon nilpotent drift $N_j$. Factoring out the nonzero scalar $\lambda_j$ reduces the problem to extracting a square root $\omega_j$ of $\lambda_j$ in $\mathbb{C}$ and multiplying by the unipotent square root of $I + \lambda_j^{-1} N_j$. Because the algebraic closure of $\mathbb{C}$ guarantees a complex root $\omega_j$ for every nonzero $\lambda_j$, and nilpotency terminates the binomial series after $r_j$ terms, each chamber yields its own exact square root independently, and direct-sum concatenation assembles a global operator square root on $V$.
 
-Replacing $\binom{1/2}{k}$ with $\binom{1/m}{k}$ and choosing $\omega_j \in \mathbb{C}$ satisfying $\omega_j^m = \lambda_j$ (guaranteed to exist for every $\lambda_j \in \mathbb{C} \setminus \{0_{\mathbb{C}}\}$ by *Theorem: Fundamental Theorem of Algebra, Second Version (Unique Linear Factorization over C)* in [[Chapter 1 - Polynomials and Factorization]] applied to $z^m - \lambda_j$) generalizes *Theorem: Existence of Square Roots of Invertible Complex Operators* immediately to arbitrary positive integer roots:
+Replacing $\binom{1/2}{k}$ with $\binom{1/m}{k}$ and choosing $\omega_j \in \mathbb{C}$ satisfying $\omega_j^m = \lambda_j$ (guaranteed to exist for every $\lambda_j \in \mathbb{C} \setminus \{0_{\mathbb{C}}\}$ by the [[Chapter 1 - Polynomials and Factorization|Fundamental Theorem of Algebra, Second Version (Unique Linear Factorization over C)]] applied to $z^m - \lambda_j$) generalizes the Existence of Square Roots of Invertible Complex Operators immediately to arbitrary positive integer roots:
 $$
 \begin{align}
 & \textbf{Proposition: Existence of Arbitrary Positive Integer Roots of Invertible Complex Operators} \\[5mm]
@@ -80,14 +80,14 @@ $$
 $$
 (see [[Proof of Existence of Arbitrary Positive Integer Roots of Invertible Complex Operators]])
 
-By *Theorem: Primary Decomposition via Coprime Polynomial Factorization* in [[Chapter 2 - Generalized Eigenspace Decomposition]], every spectral projection $P_j$ onto $G(\lambda_j, T)$ along $\bigoplus_{i \neq j} G(\lambda_i, T)$ is an explicit polynomial in $T$. Because the blockwise action of $R$ on $G(\lambda_j, T)$ is also a polynomial in $T|_{G(\lambda_j, T)}$, summing $\sum_{j=1}^s P_j R_j(T)$ (or interpolating via the Chinese remainder / Bézout construction modulo $p_T$) realizes $R$ globally as a single polynomial $p(T)$ in $T$, locking $R$ into the double commutant of $T$:
+By [[Proof of Primary Decomposition via Coprime Polynomial Factorization|Primary Decomposition via Coprime Polynomial Factorization]], every spectral projection $P_j$ onto $G(\lambda_j, T)$ along $\bigoplus_{i \neq j} G(\lambda_i, T)$ is an explicit polynomial in $T$. Because the blockwise action of $R$ on $G(\lambda_j, T)$ is also a polynomial in $T|_{G(\lambda_j, T)}$, summing $\sum_{j=1}^s P_j R_j(T)$ (or interpolating via the Chinese remainder / Bézout construction modulo $p_T$) realizes $R$ globally as a single polynomial $p(T)$ in $T$, locking $R$ into the double commutant of $T$:
 $$
 \begin{align}
 & \textbf{Proposition: Polynomial Expressibility and Commutativity of Constructed Operator Roots} \\[5mm]
 & \quad \text{Let } V \text{ be a finite-dimensional complex vector space, let } T \in \mathcal{L}(V) \text{ be invertible, let } m \ge 2 \\[2mm]
-& \quad \text{be an integer, and let } R \in \mathcal{L}(V) \text{ be any } m\text{-th root of } T \text{ constructed as in Proposition: Existence of} \\[2mm]
+& \quad \text{be an integer, and let } R \in \mathcal{L}(V) \text{ be any } m\text{-th root of } T \text{ constructed via the Existence of} \\[2mm]
 & \quad \text{Arbitrary Positive Integer Roots of Invertible Complex Operators (in particular, any square root from} \\[2mm]
-& \quad \text{Theorem: Existence of Square Roots of Invertible Complex Operators). Then:} \\[3.5mm]
+& \quad \text{the Existence of Square Roots of Invertible Complex Operators). Then:} \\[3.5mm]
 & \qquad \text{1. \textit{Polynomial Realization:}} \quad \text{There exists a polynomial } p \in \mathcal{P}(\mathbb{C}) \text{ (with } p(0_{\mathbb{C}}) = 0_{\mathbb{C}} \text{ whenever } V \neq \{0_V\}\text{)} \\[2mm]
 & \qquad \quad \text{such that } R = p(T). \\[2mm]
 & \qquad \text{2. \textit{Commutativity and Subspace Invariance:}} \quad \text{Every operator } S \in \mathcal{L}(V) \text{ that commutes with } T \\[2mm]
@@ -98,18 +98,18 @@ $$
 (see [[Proof of Polynomial Expressibility and Commutativity of Constructed Operator Roots]])
 
 >[!warning]+ Warning: Singular Square-Root Obstruction and Non-Uniqueness of Operator Roots
->Invertibility in *Theorem: Existence of Square Roots of Invertible Complex Operators* cannot be dropped, nor are operator roots unique even when they exist:
+>Invertibility in the Existence of Square Roots of Invertible Complex Operators cannot be dropped, nor are operator roots unique even when they exist:
 >1. **Singular Square-Root Obstruction:** Consider the non-invertible nilpotent operator $T \in \mathcal{L}(\mathbb{C}^{2, 1})$ defined in the standard basis by:
 >$$
 >\begin{gather}
 >T := \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}. \tag{1}
 >\end{gather}
 >$$
->Suppose for contradiction that some $R \in \mathcal{L}(\mathbb{C}^{2, 1})$ satisfies $R^2 = T$. Because $T^2 = 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$, one has $R^4 = T^2 = 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$, so $R$ is nilpotent. By *Theorem: Dimension Bound on Nilpotency Index* in [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]], the index of nilpotency of $R$ cannot exceed $\dim \mathbb{C}^{2, 1} = 2$, forcing $R^2 = 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$—contradicting $R^2 = T \neq 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$ in step 1. Thus $T$ admits no square root in $\mathcal{L}(\mathbb{C}^{2, 1})$ (and more generally, no $m$-th root for any $m \ge 2$).
->2. **Multiplicity of Polynomial Roots and Non-Polynomial Roots:** When $T \in \mathcal{L}(V)$ is invertible with $s \ge 1$ distinct eigenvalues $\lambda_1, \dots, \lambda_s$, each chamber $G(\lambda_j, T)$ permits $2$ distinct sign choices $\pm \omega_j$ for $\omega_j^2 = \lambda_j$ (and $m$ choices for $\omega_j^m = \lambda_j$), generating $2^s$ distinct polynomial square roots $R = p(T)$ (respectively, $m^s$ distinct polynomial $m$-th roots). Moreover, *Proposition: Polynomial Expressibility and Commutativity of Constructed Operator Roots* applies only to the polynomial roots constructed blockwise; when $T$ has an eigenvalue with geometric multiplicity at least $2$, infinitely many *non-polynomial* roots also exist. For example, $I_{\mathbb{C}^{2, 1}}$ has only $2^1 = 2$ polynomial square roots ($\pm I_{\mathbb{C}^{2, 1}}$), yet every reflection $R_\theta := \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}$ ($\theta \in \mathbb{R}$) satisfies $R_\theta^2 = I_{\mathbb{C}^{2, 1}}$ without commuting with all operators in $\mathcal{L}(\mathbb{C}^{2, 1})$.
+>Suppose for contradiction that some $R \in \mathcal{L}(\mathbb{C}^{2, 1})$ satisfies $R^2 = T$. Because $T^2 = 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$, one has $R^4 = T^2 = 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$, so $R$ is nilpotent. By the [[Proof of Dimension Bound on Nilpotency Index|Dimension Bound on Nilpotency Index]], the index of nilpotency of $R$ cannot exceed $\dim \mathbb{C}^{2, 1} = 2$, forcing $R^2 = 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$—contradicting $R^2 = T \neq 0_{\mathcal{L}(\mathbb{C}^{2, 1})}$ in step 1. Thus $T$ admits no square root in $\mathcal{L}(\mathbb{C}^{2, 1})$ (and more generally, no $m$-th root for any $m \ge 2$).
+>2. **Multiplicity of Polynomial Roots and Non-Polynomial Roots:** When $T \in \mathcal{L}(V)$ is invertible with $s \ge 1$ distinct eigenvalues $\lambda_1, \dots, \lambda_s$, each chamber $G(\lambda_j, T)$ permits $2$ distinct sign choices $\pm \omega_j$ for $\omega_j^2 = \lambda_j$ (and $m$ choices for $\omega_j^m = \lambda_j$), generating $2^s$ distinct polynomial square roots $R = p(T)$ (respectively, $m^s$ distinct polynomial $m$-th roots). Moreover, Polynomial Expressibility and Commutativity of Constructed Operator Roots applies only to the polynomial roots constructed blockwise; when $T$ has an eigenvalue with geometric multiplicity at least $2$, infinitely many *non-polynomial* roots also exist. For example, $I_{\mathbb{C}^{2, 1}}$ has only $2^1 = 2$ polynomial square roots ($\pm I_{\mathbb{C}^{2, 1}}$), yet every reflection $R_\theta := \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}$ ($\theta \in \mathbb{R}$) satisfies $R_\theta^2 = I_{\mathbb{C}^{2, 1}}$ without commuting with all operators in $\mathcal{L}(\mathbb{C}^{2, 1})$.
 
 >[!question]+ Application: Symmetry-Preserving Fractional Evolution
->In physical systems governed by a conserved symmetry $S \in \mathcal{L}(V)$ commuting with a discrete-time invertible propagator $T$ ($ST = TS$), *Proposition: Polynomial Expressibility and Commutativity of Constructed Operator Roots* guarantees that any blockwise polynomial $m$-th root $R = p(T)$ automatically preserves the symmetry ($SR = RS$) and leaves every $T$-invariant conservation sector invariant, whereas an arbitrary non-polynomial root can break symmetry sectors whenever $\sigma(T)$ contains degenerate eigenspaces.
+>In physical systems governed by a conserved symmetry $S \in \mathcal{L}(V)$ commuting with a discrete-time invertible propagator $T$ ($ST = TS$), Polynomial Expressibility and Commutativity of Constructed Operator Roots guarantees that any blockwise polynomial $m$-th root $R = p(T)$ automatically preserves the symmetry ($SR = RS$) and leaves every $T$-invariant conservation sector invariant, whereas an arbitrary non-polynomial root can break symmetry sectors whenever $\sigma(T)$ contains degenerate eigenspaces.
 
 ---
 # Nilpotent Chain Decomposition and Existence of Jordan Canonical Form
@@ -135,7 +135,7 @@ $$
 >[!danger]+ Intuition: Unidirectional Conveyor Belts of Coupled Modes
 >A single Jordan block $J_k(\lambda)$ represents a minimal $k$-stage unidirectional cascade—analogous to $k$ identical first-order chemical reactors or damped resonators connected strictly in series. The first state vector in the chain is a genuine eigenvector satisfying $T v_1 = \lambda v_1$, while each subsequent vector $v_j$ ($2 \le j \le k$) decays at rate $\lambda$ while feeding unit flux directly into the preceding stage via $T v_j = v_{j-1} + \lambda v_j$. Decomposing a vector space into a Jordan basis amounts to untangling an arbitrarily coupled network into parallel, non-interacting conveyor belts of pure chains.
 
-To prove that every complex operator admits a Jordan basis, *Theorem: Generalized Eigenspace Decomposition on Complex Vector Spaces* ([[Chapter 2 - Generalized Eigenspace Decomposition]]) reduces the problem entirely to a single nilpotent operator $N = (T - \lambda_j I_V)|_{G(\lambda_j, T)}$ acting on $G(\lambda_j, T)$. Every nilpotent operator on a finite-dimensional space over $\mathbb{F}$ splits into a direct sum of cyclic nilpotent chains whose terminal eigenvectors span $\operatorname{null} N$:
+To prove that every complex operator admits a Jordan basis, the [[Proof of Generalized Eigenspace Decomposition on Complex Vector Spaces|Generalized Eigenspace Decomposition on Complex Vector Spaces]] reduces the problem entirely to a single nilpotent operator $N = (T - \lambda_j I_V)|_{G(\lambda_j, T)}$ acting on $G(\lambda_j, T)$. Every nilpotent operator on a finite-dimensional space over $\mathbb{F}$ splits into a direct sum of cyclic nilpotent chains whose terminal eigenvectors span $\operatorname{null} N$:
 $$
 \begin{align}
 & \textbf{Lemma: Nilpotent Chain Basis Decomposition} \\[5mm]
@@ -156,45 +156,45 @@ $$
 (see [[Proof of Nilpotent Chain Basis Decomposition]])
 
 ```easy-tikz
-title $\text{Nilpotent Jordan Chain Basis } \mathcal{B} \text{ and Resulting Block-Diagonal Jordan Matrix}$
+title $\text{Nilpotent Chain Basis } \mathcal{B} \text{ and Jordan Matrix}$
 xlabel $x_1$
 ylabel $x_2$
-show x from -0.5 to 12.6 and y from -0.6 to 6.8
+show x from -0.6 to 12.6 and y from -0.6 to 6.8
 axes on the edges
 equal scale
 size 12 x 8
-write "$\\mathcal{C}_1:$" at (0.35, 5.25) in teal, left
-draw an arrow from (4.25, 5.3) to (3.15, 5.3) in teal, very thick
-draw an arrow from (2.85, 5.3) to (1.75, 5.3) in teal, very thick
-draw an arrow from (1.45, 5.3) to (0.55, 5.3) in teal, dashed
-mark (4.4, 5.3), in teal, large
-mark (3.0, 5.3), in teal, large
-mark (1.6, 5.3), in teal, large
-write "$w_1$" at (4.4, 5.5) in teal, above
-write "$Nw_1$" at (3.0, 5.5) in teal, above
-write "$N^{k_1-1}w_1$" at (1.6, 5.5) in teal, above
-write "$0_V$" at (0.5, 5.5) in teal, above
-write "$N$" at (3.7, 5.05) in teal, below
-write "$N$" at (2.3, 5.05) in teal, below
-write "$\\mathcal{C}_2:$" at (0.35, 3.55) in orange, left
-draw an arrow from (3.35, 3.6) to (2.15, 3.6) in orange, very thick
+write "$\\mathcal{C}_1:$" at (0.25, 5.25) in teal, left
+draw an arrow from (4.75, 5.3) to (3.7, 5.3) in teal, very thick
+draw an arrow from (3.4, 5.3) to (2.15, 5.3) in teal, very thick
+draw an arrow from (1.85, 5.3) to (0.65, 5.3) in teal, dashed
+mark (4.9, 5.3), in teal, large
+mark (3.55, 5.3), in teal, large
+mark (2.0, 5.3), in teal, large
+write "$w_1$" at (4.9, 5.5) in teal, above
+write "$Nw_1$" at (3.55, 5.5) in teal, above
+write "$N^{k_1-1}w_1$" at (2.0, 5.5) in teal, above
+write "$0_V$" at (0.55, 5.5) in teal, above
+write "$N$" at (4.22, 5.05) in teal, below
+write "$N$" at (2.78, 5.05) in teal, below
+write "$\\mathcal{C}_2:$" at (0.25, 3.55) in orange, left
+draw an arrow from (3.4, 3.6) to (2.15, 3.6) in orange, very thick
 draw an arrow from (1.85, 3.6) to (0.65, 3.6) in orange, dashed
-mark (3.5, 3.6), in orange, large
+mark (3.55, 3.6), in orange, large
 mark (2.0, 3.6), in orange, large
-write "$w_2$" at (3.5, 3.8) in orange, above
+write "$w_2$" at (3.55, 3.8) in orange, above
 write "$Nw_2$" at (2.0, 3.8) in orange, above
-write "$0_V$" at (0.6, 3.8) in orange, above
-write "$N$" at (2.75, 3.35) in orange, below
-write "$\\vdots$" at (2.3, 2.5) in black, above
-write "$\\mathcal{C}_q:$" at (0.35, 1.55) in green, left
-draw an arrow from (2.45, 1.6) to (1.15, 1.6) in green, dashed
-mark (2.6, 1.6), in green, large
-write "$w_q$" at (2.6, 1.8) in green, above
-write "$0_V$" at (1.1, 1.8) in green, above
-write "$N$" at (1.85, 1.35) in green, below
-draw an arrow from (4.85, 5.3) to (6.25, 5.3) in teal, dashed
-draw an arrow from (4.05, 3.6) to (7.95, 3.6) in orange, dashed
-draw an arrow from (3.15, 1.6) to (9.9, 1.6) in green, dashed
+write "$0_V$" at (0.55, 3.8) in orange, above
+write "$N$" at (2.78, 3.35) in orange, below
+write "$\\vdots$" at (0.0, 2.55) in black, center
+write "$\\mathcal{C}_q:$" at (0.25, 1.45) in green, left
+draw an arrow from (1.85, 1.5) to (0.65, 1.5) in green, dashed
+mark (2.0, 1.5), in green, large
+write "$w_q$" at (2.0, 1.7) in green, above
+write "$0_V$" at (0.55, 1.7) in green, above
+write "$N$" at (1.28, 1.25) in green, below
+draw an arrow from (5.25, 5.3) to (6.25, 5.3) in teal, dashed
+draw an arrow from (4.05, 3.6) to (8.35, 3.6) in orange, dashed
+draw an arrow from (2.5, 1.5) to (10.1, 1.5) in green, dashed
 draw a segment from (6.35, 0.7) to (6.35, 6.0) in black, very thick
 draw a segment from (6.35, 6.0) to (6.7, 6.0) in black, very thick
 draw a segment from (6.35, 0.7) to (6.7, 0.7) in black, very thick
@@ -240,15 +240,15 @@ $$
 (see [[Proof of Existence of a Jordan Basis and Jordan Canonical Form over C]])
 
 >[!info]+ Remark: Real Splitting Condition and Superdiagonal Versus Subdiagonal Conventions
->Two structural variations of *Theorem: Existence of a Jordan Basis and Jordan Canonical Form over C* merit attention:
->1. **Real Vector Spaces:** Over $\mathbb{R}$, an operator $T \in \mathcal{L}(V)$ admits a real Jordan basis if and only if its minimal polynomial $p_T$ splits completely into linear factors over $\mathbb{R}$ (equivalently, $T$ is upper-triangularizable over $\mathbb{R}$ by *Theorem: Minimal-Polynomial Splitting Criterion for Upper-Triangularizability* in [[Chapter 3 - Upper-Triangular Matrices]]). When $p_T$ possesses irreducible quadratic factors over $\mathbb{R}$, the real canonical form pairs conjugate complex Jordan blocks into $2 \times 2$ real rotation-scaling blocks.
+>Two structural variations of the Existence of a Jordan Basis and Jordan Canonical Form over C merit attention:
+>1. **Real Vector Spaces:** Over $\mathbb{R}$, an operator $T \in \mathcal{L}(V)$ admits a real Jordan basis if and only if its minimal polynomial $p_T$ splits completely into linear factors over $\mathbb{R}$ (equivalently, $T$ is upper-triangularizable over $\mathbb{R}$ by the [[Proof of Minimal-Polynomial Splitting Criterion for Upper-Triangularizability|Minimal-Polynomial Splitting Criterion for Upper-Triangularizability]]). When $p_T$ possesses irreducible quadratic factors over $\mathbb{R}$, the real canonical form pairs conjugate complex Jordan blocks into $2 \times 2$ real rotation-scaling blocks.
 >2. **Chain Ordering Convention:** Reversing each chain $\mathcal{C}_i = (N^{k_i - 1} w_i, \dots, N w_i, w_i)$ to $(w_i, N w_i, \dots, N^{k_i - 1} w_i)$ places $1_{\mathbb{C}}$ on the first *subdiagonal* of each block (forming $J_k(\lambda)^{\mathrm{t}}$) instead of the first *superdiagonal*. Because both conventions arise from the same direct-sum decomposition into cyclic chains, every structural invariant is identical under basis reversal.
 
 ---
 # Uniqueness, Weyr–Ferrers Invariants, and Similarity Classification
 
 ### The Weyr–Ferrers Counting Formula
-*Theorem: Existence of a Jordan Basis and Jordan Canonical Form over C* does not by itself rule out the possibility that two different bases $\mathcal{B}$ and $\mathcal{B}'$ might partition the same generalized eigenspace $G(\lambda, T)$ into Jordan blocks of different sizes. Resolving uniqueness requires an intrinsic formula that recovers the exact block-size counts directly from the operator powers $(T - \lambda I_V)^k$ without referring to any basis. Because applying $J_k(0_{\mathbb{C}})$ shifts basis vectors one index to the left and annihilates the leading vector, the dimension increments of $\operatorname{null}(T - \lambda I_V)^k$ count the columns—and their second differences count the rows—of the Ferrers diagram formed by the Jordan blocks attached to $\lambda$:
+The Existence of a Jordan Basis and Jordan Canonical Form over C does not by itself rule out the possibility that two different bases $\mathcal{B}$ and $\mathcal{B}'$ might partition the same generalized eigenspace $G(\lambda, T)$ into Jordan blocks of different sizes. Resolving uniqueness requires an intrinsic formula that recovers the exact block-size counts directly from the operator powers $(T - \lambda I_V)^k$ without referring to any basis. Because applying $J_k(0_{\mathbb{C}})$ shifts basis vectors one index to the left and annihilates the leading vector, the dimension increments of $\operatorname{null}(T - \lambda I_V)^k$ count the columns—and their second differences count the rows—of the Ferrers diagram formed by the Jordan blocks attached to $\lambda$:
 $$
 \begin{align}
 & \textbf{Proposition: Weyr–Ferrers Counting Formula for Jordan Block Sizes} \\[5mm]
@@ -270,10 +270,10 @@ $$
 >Represent each Jordan block $J_{k_i}(\lambda)$ attached to $\lambda$ as a horizontal row of $k_i$ boxes ordered from top to bottom by non-increasing length $k_1 \ge k_2 \ge \cdots \ge k_q$. Each box corresponds to a basis vector in the chain $\mathcal{C}_i = (N^{k_i-1}w_i, \dots, w_i)$ from left to right. Applying $N = T - \lambda I_V$ pushes every vector one box to the left, annihilating the leftmost box of every surviving row. Consequently, $\operatorname{null}(T - \lambda I_V)^k$ captures exactly the first $k$ columns of the diagram, so the column height $c_k(\lambda, T)$ equals the dimension increment $\dim \operatorname{null}(T - \lambda I_V)^k - \dim \operatorname{null}(T - \lambda I_V)^{k-1}$. Subtracting the height of column $k + 1$ from column $k$ isolates $b_k(\lambda, T)$, the exact count of rows that terminate at length $k$.
 
 ```easy-tikz
-title $\text{Ferrers Diagram of Jordan Partition } (4, 3, 2) \text{ and Weyr–Ferrers Column Counting}$
+title $\text{Ferrers Diagram } (4, 3, 2) \text{ and Weyr Counting}$
 xlabel $x_1$
 ylabel $x_2$
-show x from -0.8 to 11.4 and y from -1.0 to 6.8
+show x from -0.8 to 12.0 and y from -1.3 to 6.4
 axes on the edges
 equal scale
 size 12 x 8
@@ -288,7 +288,7 @@ write "$N^3 w_1$" at (1.65, 4.4) in teal, above
 write "$N^2 w_1$" at (2.95, 4.4) in teal, above
 write "$Nw_1$" at (4.25, 4.4) in teal, above
 write "$w_1$" at (5.55, 4.4) in teal, above
-write "$J_4(\\lambda)$" at (0.75, 4.4) in teal, left
+write "$J_4(\\lambda)$" at (0.75, 4.65) in teal, left
 draw a segment from (1.0, 3.85) to (4.9, 3.85) in orange, very thick
 draw a segment from (1.0, 2.75) to (4.9, 2.75) in orange, very thick
 draw a segment from (1.0, 3.85) to (1.0, 2.75) in orange, very thick
@@ -298,7 +298,7 @@ draw a segment from (4.9, 3.85) to (4.9, 2.75) in orange, very thick
 write "$N^2 w_2$" at (1.65, 3.05) in orange, above
 write "$Nw_2$" at (2.95, 3.05) in orange, above
 write "$w_2$" at (4.25, 3.05) in orange, above
-write "$J_3(\\lambda)$" at (0.75, 3.05) in orange, left
+write "$J_3(\\lambda)$" at (0.75, 3.3) in orange, left
 draw a segment from (1.0, 2.5) to (3.6, 2.5) in green, very thick
 draw a segment from (1.0, 1.4) to (3.6, 1.4) in green, very thick
 draw a segment from (1.0, 2.5) to (1.0, 1.4) in green, very thick
@@ -306,7 +306,7 @@ draw a segment from (2.3, 2.5) to (2.3, 1.4) in green, thick
 draw a segment from (3.6, 2.5) to (3.6, 1.4) in green, very thick
 write "$Nw_3$" at (1.65, 1.7) in green, above
 write "$w_3$" at (2.95, 1.7) in green, above
-write "$J_2(\\lambda)$" at (0.75, 1.7) in green, left
+write "$J_2(\\lambda)$" at (0.75, 1.95) in green, left
 draw an arrow from (1.65, 0.85) to (1.65, 1.3) in red, thick
 draw an arrow from (2.95, 0.85) to (2.95, 1.3) in red, thick
 draw an arrow from (4.25, 0.85) to (4.25, 2.65) in red, thick
@@ -315,18 +315,18 @@ write "$c_1 = 3$" at (1.65, 0.35) in red, below
 write "$c_2 = 3$" at (2.95, 0.35) in red, below
 write "$c_3 = 2$" at (4.25, 0.35) in red, below
 write "$c_4 = 1$" at (5.55, 0.35) in red, below
-write "$\\text{Weyr Column Counts } c_k = \\dim \\operatorname{null} N^k - \\dim \\operatorname{null} N^{k-1}$" at (3.6, -0.45) in red, below
-write "$\\text{Exact Block Counts } b_k = c_k - c_{k+1}:$" at (8.7, 5.2) in purple, above
-write "$b_1 = c_1 - c_2 = 0$" at (8.7, 4.35) in purple, above
-write "$b_2 = c_2 - c_3 = 1$" at (8.7, 3.6) in purple, above
-write "$b_3 = c_3 - c_4 = 1$" at (8.7, 2.85) in purple, above
-write "$b_4 = c_4 - c_5 = 1$" at (8.7, 2.1) in purple, above
-write "$m_g = c_1 = 3,\\quad r = 4$" at (8.7, 1.15) in black, above
-write "$m_a = \\sum c_k = 9$" at (8.7, 0.4) in black, above
+write "$\\text{Weyr Column Counts } c_k = \\dim \\operatorname{null} N^k - \\dim \\operatorname{null} N^{k-1}$" at (4.5, -0.45) in red, below
+write "$\\text{Block Counts } b_k = c_k - c_{k+1}:$" at (9.1, 5.2) in purple, above
+write "$b_1 = c_1 - c_2 = 0$" at (9.1, 4.35) in purple, above
+write "$b_2 = c_2 - c_3 = 1$" at (9.1, 3.6) in purple, above
+write "$b_3 = c_3 - c_4 = 1$" at (9.1, 2.85) in purple, above
+write "$b_4 = c_4 - c_5 = 1$" at (9.1, 2.1) in purple, above
+write "$m_g = c_1 = 3,\\quad r = 4$" at (9.1, 1.15) in black, above
+write "$m_a = \\sum c_k = 9$" at (9.1, 0.4) in black, above
 ```
 
 ### Uniqueness of Jordan Form and Complete Similarity Classification
-Because *Proposition: Weyr–Ferrers Counting Formula for Jordan Block Sizes* expresses every block multiplicity $b_k(\lambda, T)$ solely in terms of the basis-independent integers $\dim \operatorname{null}(T - \lambda I_V)^k$, every Jordan representation of $T$ must contain the exact same multiset of Jordan blocks:
+Because the Weyr–Ferrers Counting Formula for Jordan Block Sizes expresses every block multiplicity $b_k(\lambda, T)$ solely in terms of the basis-independent integers $\dim \operatorname{null}(T - \lambda I_V)^k$, every Jordan representation of $T$ must contain the exact same multiset of Jordan blocks:
 $$
 \begin{align}
 & \textbf{Theorem: Uniqueness of the Jordan Canonical Form up to Block Permutation} \\[5mm]
@@ -345,9 +345,9 @@ $$
 (see [[Proof of Uniqueness of the Jordan Canonical Form up to Block Permutation]])
 
 >[!info]+ Remark: What Minimal and Characteristic Polynomials Do—and Do Not—Determine
->By *Theorem: Uniqueness of the Jordan Canonical Form up to Block Permutation*, $\chi_T$ fixes the total size $m_a(\lambda, T)$ of the Ferrers diagram at each $\lambda \in \sigma(T)$, while $p_T$ fixes its maximum row length $r(\lambda, T)$ (the number of columns). Whenever $m_a(\lambda, T) \le 3$—or whenever $r(\lambda, T) \in \{1,\, m_a(\lambda, T) - 1,\, m_a(\lambda, T)\}$—the partition of $m_a(\lambda, T)$ is uniquely locked by $m_a(\lambda, T)$ and $r(\lambda, T)$ alone, so $p_T$ and $\chi_T$ together determine the Jordan form completely. Starting at $m_a(\lambda, T) = 4$, however, the distinct partitions $(2, 2)$ and $(2, 1, 1)$ share both $m_a = 4$ and $r = 2$, yielding identical minimal polynomials $(z - \lambda)^2$ and identical characteristic polynomials $(z - \lambda)^4$, yet distinct Jordan forms distinguished only by $\dim \operatorname{null}(T - \lambda I_V) = m_g(\lambda, T)$ ($2$ versus $3$). Similarly, partitions $(2, 2)$ and $(3, 1)$ share both $m_a = 4$ and $m_g = 2$, and are separated only by $\dim \operatorname{null}(T - \lambda I_V)^2$ ($4$ versus $3$).
+>By Uniqueness of the Jordan Canonical Form up to Block Permutation, $\chi_T$ fixes the total size $m_a(\lambda, T)$ of the Ferrers diagram at each $\lambda \in \sigma(T)$, while $p_T$ fixes its maximum row length $r(\lambda, T)$ (the number of columns). Whenever $m_a(\lambda, T) \le 3$—or whenever $r(\lambda, T) \in \{1,\, m_a(\lambda, T) - 1,\, m_a(\lambda, T)\}$—the partition of $m_a(\lambda, T)$ is uniquely locked by $m_a(\lambda, T)$ and $r(\lambda, T)$ alone, so $p_T$ and $\chi_T$ together determine the Jordan form completely. Starting at $m_a(\lambda, T) = 4$, however, the distinct partitions $(2, 2)$ and $(2, 1, 1)$ share both $m_a = 4$ and $r = 2$, yielding identical minimal polynomials $(z - \lambda)^2$ and identical characteristic polynomials $(z - \lambda)^4$, yet distinct Jordan forms distinguished only by $\dim \operatorname{null}(T - \lambda I_V) = m_g(\lambda, T)$ ($2$ versus $3$). Similarly, partitions $(2, 2)$ and $(3, 1)$ share both $m_a = 4$ and $m_g = 2$, and are separated only by $\dim \operatorname{null}(T - \lambda I_V)^2$ ($4$ versus $3$).
 
-Because two matrices $A, B \in \mathbb{C}^{n, n}$ are similar ($B = P A P^{-1}$ for some invertible $P \in \mathbb{C}^{n, n}$) if and only if they represent the same linear operator relative to two bases of $\mathbb{C}^{n, 1}$ (*Theorem: Change-of-Basis Formula* in [[Chapter 4 - Invertibility and Isomorphisms]]), *Theorem: Existence of a Jordan Basis and Jordan Canonical Form over C* and *Theorem: Uniqueness of the Jordan Canonical Form up to Block Permutation* provide a complete, basis-free invariant classifying complex operators and matrices up to similarity:
+Because two matrices $A, B \in \mathbb{C}^{n, n}$ are similar ($B = P A P^{-1}$ for some invertible $P \in \mathbb{C}^{n, n}$) if and only if they represent the same linear operator relative to two bases of $\mathbb{C}^{n, 1}$ (by the [[Proof of the Change-of-Basis Formula|Change-of-Basis Formula]]), the Existence of a Jordan Basis and Jordan Canonical Form over C and Uniqueness of the Jordan Canonical Form up to Block Permutation provide a complete, basis-free invariant classifying complex operators and matrices up to similarity:
 $$
 \begin{align}
 & \textbf{Corollary: Complete Similarity Classification of Complex Operators via Jordan Form} \\[5mm]
@@ -367,7 +367,7 @@ $$
 (see [[Proof of Complete Similarity Classification of Complex Operators via Jordan Form]])
 
 >[!question]+ Application: Algorithmic Similarity Testing and Powers of Jordan Blocks
->*Corollary: Complete Similarity Classification of Complex Operators via Jordan Form* turns similarity testing between two complex matrices $A, B \in \mathbb{C}^{n, n}$ into a finite, deterministic rank comparison: once the eigenvalues $\sigma(A) = \sigma(B)$ match, comparing $\operatorname{rank}(A - \lambda I_n)^k$ against $\operatorname{rank}(B - \lambda I_n)^k$ for $1 \le k \le n$ resolves similarity without constructing transition matrices $P$. Furthermore, once an operator is conjugated to Jordan form $A = P J P^{-1}$, high powers $A^m = P J^m P^{-1}$ follow in closed form from the binomial expansion on each block $J_k(\lambda) = \lambda I_k + N_k$ ($N_k^k = 0$):
+>The Complete Similarity Classification of Complex Operators via Jordan Form turns similarity testing between two complex matrices $A, B \in \mathbb{C}^{n, n}$ into a finite, deterministic rank comparison: once the eigenvalues $\sigma(A) = \sigma(B)$ match, comparing $\operatorname{rank}(A - \lambda I_n)^k$ against $\operatorname{rank}(B - \lambda I_n)^k$ for $1 \le k \le n$ resolves similarity without constructing transition matrices $P$. Furthermore, once an operator is conjugated to Jordan form $A = P J P^{-1}$, high powers $A^m = P J^m P^{-1}$ follow in closed form from the binomial expansion on each block $J_k(\lambda) = \lambda I_k + N_k$ ($N_k^k = 0$):
 >$$
 >\begin{gather}
 >J_k(\lambda)^m = \sum_{j=0}^{\min(m, k - 1)} \binom{m}{j} \lambda^{m - j} N_k^j, \tag{2}
@@ -385,10 +385,10 @@ $$
 >A := \begin{pmatrix} 4 & 1 & -4 & 4 \\ 0 & 4 & -4 & 5 \\ 0 & 0 & 4 & 0 \\ 0 & 0 & -5 & 9 \end{pmatrix}. \tag{3}
 >\end{gather}
 >$$
->Decompose $\mathbb{C}^{4, 1}$ into generalized eigenspaces of $T$, extract the half-step transition operator $R \in \mathcal{L}(\mathbb{C}^{4, 1})$ ($R^2 = T$) with positive diagonal roots via *Lemma: Existence of Square Roots of Unipotent Operators via Binomial Expansion* and *Theorem: Existence of Square Roots of Invertible Complex Operators*, express $R = p(T)$ explicitly as a polynomial in $T$ (*Proposition: Polynomial Expressibility and Commutativity of Constructed Operator Roots*), and confirm that $R^2 = A$ and that every operator commuting with $T$ commutes with $R$.
+>Decompose $\mathbb{C}^{4, 1}$ into generalized eigenspaces of $T$, extract the half-step transition operator $R \in \mathcal{L}(\mathbb{C}^{4, 1})$ ($R^2 = T$) with positive diagonal roots via the Existence of Square Roots of Unipotent Operators via Binomial Expansion and the Existence of Square Roots of Invertible Complex Operators, express $R = p(T)$ explicitly as a polynomial in $T$ (via Polynomial Expressibility and Commutativity of Constructed Operator Roots), and confirm that $R^2 = A$ and that every operator commuting with $T$ commutes with $R$.
 >
 >**Step 1 (Identify $\sigma(T)$, Nilpotent Index, and Generalized Eigenspace Splitting):**
->Reorder the standard basis $(e_1, e_2, e_3, e_4)$ as $\mathcal{U} := (e_1, e_2, e_4, e_3)$. Because $A e_1 = 4 e_1$, $A e_2 = e_1 + 4 e_2$, $A e_4 = 4 e_1 + 5 e_2 + 9 e_4$, and $A e_3 = -4 e_1 - 4 e_2 + 4 e_3 - 5 e_4$, the matrix $\mathcal{M}(T, \mathcal{U})$ is upper triangular with main diagonal entries $4, 4, 9, 4$. By *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* ([[Chapter 3 - Upper-Triangular Matrices]]) and *Theorem: Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity* ([[Chapter 2 - Generalized Eigenspace Decomposition]]), $\sigma(T) = \{4, 9\}$ with $m_a(4, T) = \dim G(4, T) = 3$ and $m_a(9, T) = \dim G(9, T) = 1$. Since $0_{\mathbb{C}} \notin \sigma(T)$, $T$ is invertible.
+>Reorder the standard basis $(e_1, e_2, e_3, e_4)$ as $\mathcal{U} := (e_1, e_2, e_4, e_3)$. Because $A e_1 = 4 e_1$, $A e_2 = e_1 + 4 e_2$, $A e_4 = 4 e_1 + 5 e_2 + 9 e_4$, and $A e_3 = -4 e_1 - 4 e_2 + 4 e_3 - 5 e_4$, the matrix $\mathcal{M}(T, \mathcal{U})$ is upper triangular with main diagonal entries $4, 4, 9, 4$. By the [[Proof of Determination of Eigenvalues from an Upper-Triangular Matrix|Determination of Eigenvalues from an Upper-Triangular Matrix]] and the [[Proof of Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity|Diagonal Entry Count in Upper-Triangular Matrices Equals Algebraic Multiplicity]], $\sigma(T) = \{4, 9\}$ with $m_a(4, T) = \dim G(4, T) = 3$ and $m_a(9, T) = \dim G(9, T) = 1$. Since $0_{\mathbb{C}} \notin \sigma(T)$, $T$ is invertible.
 >
 >Computing powers of $M_4 := A - 4 I_{\mathbb{C}^{4, 1}}$ from step 3 gives:
 >$$
@@ -399,7 +399,7 @@ $$
 >From step 4, $M_4^2 \neq 0$ while $M_4^3(A - 9 I_{\mathbb{C}^{4, 1}}) = 0$ (since every column of $M_4^3$ is proportional to $(1, 1, 0, 1)^{\mathrm{t}}$, which satisfies $A(1, 1, 0, 1)^{\mathrm{t}} = 9(1, 1, 0, 1)^{\mathrm{t}}$). Hence $p_T(z) = (z - 4)^3(z - 9)$, $N_1 := (T - 4 I_{\mathbb{C}^{4, 1}})|_{G(4, T)}$ has index of nilpotency $r_1 = 3$, and $G(9, T) = E(9, T) = \operatorname{span}\big((1, 1, 0, 1)^{\mathrm{t}}\big)$ ($r_2 = 1$).
 >
 >**Step 2 (Construct the Spectral Projections and Polynomial Expression for $R$):**
->By *Theorem: Primary Decomposition via Coprime Polynomial Factorization* ([[Chapter 2 - Generalized Eigenspace Decomposition]]), expanding $(z - 9) = (z - 4) - 5$ yields the Bézout identity:
+>By [[Proof of Primary Decomposition via Coprime Polynomial Factorization|Primary Decomposition via Coprime Polynomial Factorization]], expanding $(z - 9) = (z - 4) - 5$ yields the Bézout identity:
 >$$
 >-\frac{1}{5}(z - 9)\left(1 + \frac{z - 4}{5} + \frac{(z - 4)^2}{25}\right) + \frac{1}{125}(z - 4)^3 = \left(1 - \frac{(z - 4)^3}{125}\right) + \frac{(z - 4)^3}{125} = 1_{\mathbb{C}}.
 >$$
@@ -409,13 +409,13 @@ $$
 >P_9 = \frac{1}{125}(A - 4 I_{\mathbb{C}^{4, 1}})^3 = \begin{pmatrix} 0 & 0 & -1 & 1 \\ 0 & 0 & -1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & -1 & 1 \end{pmatrix}, \qquad P_4 = I_{\mathbb{C}^{4, 1}} - P_9 = \begin{pmatrix} 1 & 0 & 1 & -1 \\ 0 & 1 & 1 & -1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 \end{pmatrix}. \tag{5}
 >\end{gather}
 >$$
->Applying *Lemma: Existence of Square Roots of Unipotent Operators via Binomial Expansion* and *Theorem: Existence of Square Roots of Invertible Complex Operators* with $\omega_1 = 2$ ($\omega_1^2 = 4$, $r_1 = 3$) and $\omega_2 = 3$ ($\omega_2^2 = 9$, $r_2 = 1$), the half-step square root on $G(4, T)$ uses $\lambda_1^{-1} N_1 = \frac{1}{4} M_4|_{G(4, T)}$:
+>Applying the Existence of Square Roots of Unipotent Operators via Binomial Expansion and the Existence of Square Roots of Invertible Complex Operators with $\omega_1 = 2$ ($\omega_1^2 = 4$, $r_1 = 3$) and $\omega_2 = 3$ ($\omega_2^2 = 9$, $r_2 = 1$), the half-step square root on $G(4, T)$ uses $\lambda_1^{-1} N_1 = \frac{1}{4} M_4|_{G(4, T)}$:
 >$$
 >\begin{gather}
 >R_1 := 2\left(I_{G(4, T)} + \frac{1}{2}\cdot\frac{1}{4} N_1 - \frac{1}{8}\cdot\frac{1}{16} N_1^2\right) = 2 I_{G(4, T)} + \frac{1}{4} N_1 - \frac{1}{64} N_1^2, \qquad R_2 := 3 I_{G(9, T)}. \tag{6}
 >\end{gather}
 >$$
->Combining steps 5 and 6 yields the global polynomial realization $R = p(T)$ (*Proposition: Polynomial Expressibility and Commutativity of Constructed Operator Roots*):
+>Combining steps 5 and 6 yields the global polynomial realization $R = p(T)$ (by Polynomial Expressibility and Commutativity of Constructed Operator Roots):
 >$$
 >R = P_4\left(2 I_{\mathbb{C}^{4, 1}} + \frac{1}{4} M_4 - \frac{1}{64} M_4^2\right) + 3 P_9.
 >$$
@@ -440,7 +440,7 @@ $$
 >A := \begin{pmatrix} 0 & 0 & 1 & -1 \\ 3 & -3 & 4 & -4 \\ 3 & -3 & 3 & -3 \\ 3 & -3 & 3 & -3 \end{pmatrix}. \tag{8}
 >\end{gather}
 >$$
->Compute the generalized eigenspace splitting of $\mathbb{C}^{4, 1}$, construct an explicit nilpotent chain basis on $G(0, T)$ via *Lemma: Nilpotent Chain Basis Decomposition*, assemble a global Jordan basis $\mathcal{B}$ (*Theorem: Existence of a Jordan Basis and Jordan Canonical Form over C*), and verify $P^{-1} A P = J$.
+>Compute the generalized eigenspace splitting of $\mathbb{C}^{4, 1}$, construct an explicit nilpotent chain basis on $G(0, T)$ via Nilpotent Chain Basis Decomposition, assemble a global Jordan basis $\mathcal{B}$ (by the Existence of a Jordan Basis and Jordan Canonical Form over C), and verify $P^{-1} A P = J$.
 >
 >**Step 1 (Compute Powers of $A$ and Generalized Eigenspaces):**
 >Squaring and cubing $A$ in step 8 gives:
@@ -449,7 +449,7 @@ $$
 >A^2 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ -9 & 9 & -9 & 9 \\ -9 & 9 & -9 & 9 \\ -9 & 9 & -9 & 9 \end{pmatrix}, \qquad A^3 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 27 & -27 & 27 & -27 \\ 27 & -27 & 27 & -27 \\ 27 & -27 & 27 & -27 \end{pmatrix} = -3 A^2. \tag{9}
 >\end{gather}
 >$$
->From step 9, $A^3 + 3 A^2 = A^2(A + 3 I_{\mathbb{C}^{4, 1}}) = 0_{\mathcal{L}(\mathbb{C}^{4, 1})}$, while $A(A + 3 I_{\mathbb{C}^{4, 1}}) \neq 0$ (since $A^2 + 3A$ has first row $(0, 0, 3, -3) \neq 0$). Hence $p_T(z) = z^2(z + 3)$ and $\sigma(T) = \{0, -3\}$. By *Theorem: Primary Decomposition via Coprime Polynomial Factorization* ([[Chapter 2 - Generalized Eigenspace Decomposition]]), $G(0, T) = \operatorname{null} T^2$ and $G(-3, T) = \operatorname{null}(T + 3 I_{\mathbb{C}^{4, 1}})$:
+>From step 9, $A^3 + 3 A^2 = A^2(A + 3 I_{\mathbb{C}^{4, 1}}) = 0_{\mathcal{L}(\mathbb{C}^{4, 1})}$, while $A(A + 3 I_{\mathbb{C}^{4, 1}}) \neq 0$ (since $A^2 + 3A$ has first row $(0, 0, 3, -3) \neq 0$). Hence $p_T(z) = z^2(z + 3)$ and $\sigma(T) = \{0, -3\}$. By [[Proof of Primary Decomposition via Coprime Polynomial Factorization|Primary Decomposition via Coprime Polynomial Factorization]], $G(0, T) = \operatorname{null} T^2$ and $G(-3, T) = \operatorname{null}(T + 3 I_{\mathbb{C}^{4, 1}})$:
 >- From step 9, $A^2 x = 0$ imposes the single equation $x_1 - x_2 + x_3 - x_4 = 0$, so $\dim G(0, T) = 3$.
 >- Shifting step 8 by $+3 I_{\mathbb{C}^{4, 1}}$ gives:
 >$$
@@ -470,10 +470,10 @@ $$
 >$$
 >N u_2 = A\begin{pmatrix} 0 \\ 1 \\ 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix} = u_1 \neq 0_{\mathbb{C}^{4, 1}}, \qquad N u_1 = 0_{\mathbb{C}^{4, 1}}.
 >$$
->Because $(u_1, u_3)$ is a basis of $\operatorname{null} N$ and $u_2 \notin \operatorname{null} N$, the list $\mathcal{B}_0 := (u_1, u_2, u_3)$ consists of two disjoint nilpotent chains $\mathcal{C}_1 = (u_1, u_2)$ (length $k_1 = 2$) and $\mathcal{C}_2 = (u_3)$ (length $k_2 = 1$) whose direct sum spans $G(0, T)$ (*Lemma: Nilpotent Chain Basis Decomposition*), giving $\mathcal{M}(N, \mathcal{B}_0) = \operatorname{diag}\big(J_2(0), J_1(0)\big)$.
+>Because $(u_1, u_3)$ is a basis of $\operatorname{null} N$ and $u_2 \notin \operatorname{null} N$, the list $\mathcal{B}_0 := (u_1, u_2, u_3)$ consists of two disjoint nilpotent chains $\mathcal{C}_1 = (u_1, u_2)$ (length $k_1 = 2$) and $\mathcal{C}_2 = (u_3)$ (length $k_2 = 1$) whose direct sum spans $G(0, T)$ (by Nilpotent Chain Basis Decomposition), giving $\mathcal{M}(N, \mathcal{B}_0) = \operatorname{diag}\big(J_2(0), J_1(0)\big)$.
 >
 >**Step 3 (Assemble the Global Jordan Basis $\mathcal{B}$ and Verify $P^{-1} A P = J$):**
->Concatenating $\mathcal{B}_0$ with $\mathcal{B}_{-3} := (u_4)$ produces $\mathcal{B} := (u_1, u_2, u_3, u_4)$ (*Theorem: Existence of a Jordan Basis and Jordan Canonical Form over C*). Forming the transition matrix $P$ with columns $(u_1, u_2, u_3, u_4)$ and its exact inverse $P^{-1}$:
+>Concatenating $\mathcal{B}_0$ with $\mathcal{B}_{-3} := (u_4)$ produces $\mathcal{B} := (u_1, u_2, u_3, u_4)$ (by the Existence of a Jordan Basis and Jordan Canonical Form over C). Forming the transition matrix $P$ with columns $(u_1, u_2, u_3, u_4)$ and its exact inverse $P^{-1}$:
 >$$
 >\begin{gather}
 >P = \begin{pmatrix} 1 & 0 & 1 & 0 \\ 1 & 1 & 1 & 1 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 \end{pmatrix}, \qquad P^{-1} = \begin{pmatrix} 0 & 1 & -1 & 0 \\ 0 & 0 & 1 & -1 \\ 1 & -1 & 1 & 0 \\ -1 & 1 & -1 & 1 \end{pmatrix}, \tag{12}
@@ -492,7 +492,7 @@ $$
 >N_1 := \begin{pmatrix} 0 & 1 & -1 & 1 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad N_2 := \begin{pmatrix} 0 & 2 & 0 & -1 \\ -1 & 0 & 1 & 0 \\ 0 & 2 & 0 & -1 \\ -1 & 0 & 1 & 0 \end{pmatrix}. \tag{13}
 >\end{gather}
 >$$
->Show that $H_1$ and $H_2$ share identical eigenvalues, identical algebraic multiplicities ($\chi_{H_1} = \chi_{H_2}$), and identical geometric multiplicities ($m_g(5i, H_1) = m_g(5i, H_2) = 2$), then use *Proposition: Weyr–Ferrers Counting Formula for Jordan Block Sizes* and *Corollary: Complete Similarity Classification of Complex Operators via Jordan Form* to distinguish their Jordan partitions $(2, 2)$ and $(3, 1)$ and prove that $H_1$ and $H_2$ are not similar.
+>Show that $H_1$ and $H_2$ share identical eigenvalues, identical algebraic multiplicities ($\chi_{H_1} = \chi_{H_2}$), and identical geometric multiplicities ($m_g(5i, H_1) = m_g(5i, H_2) = 2$), then use the Weyr–Ferrers Counting Formula for Jordan Block Sizes and the Complete Similarity Classification of Complex Operators via Jordan Form to distinguish their Jordan partitions $(2, 2)$ and $(3, 1)$ and prove that $H_1$ and $H_2$ are not similar.
 >
 >**Step 1 (Verify Nilpotence, Common Characteristic Polynomial, and Equal Geometric Multiplicity):**
 >Computing powers of $N_1 = H_1 - 5i I_{\mathbb{C}^{4, 1}}$ and $N_2 = H_2 - 5i I_{\mathbb{C}^{4, 1}}$ from step 13 yields:
@@ -501,7 +501,7 @@ $$
 >N_1^2 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad N_2^2 = \begin{pmatrix} -1 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \\ -1 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, \qquad N_2^3 = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}. \tag{14}
 >\end{gather}
 >$$
->Because both $N_1$ and $N_2$ are nilpotent, *Proposition: Minimal Polynomial and Spectral Characterization of Nilpotent Operators* ([[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]]) and *Theorem: Polynomial Spectral Mapping on Complex Vector Spaces* ([[Chapter 2 - The Minimal Polynomial]]) imply $\sigma(H_1) = \sigma(H_2) = \{5i\}$ and $G(5i, H_1) = G(5i, H_2) = \mathbb{C}^{4, 1}$. Consequently, both operators share the exact same characteristic polynomial $\chi_{H_1}(z) = \chi_{H_2}(z) = (z - 5i)^4$ ($m_a(5i, H_1) = m_a(5i, H_2) = 4$).
+>Because both $N_1$ and $N_2$ are nilpotent, the [[Proof of Minimal Polynomial and Spectral Characterization of Nilpotent Operators|Minimal Polynomial and Spectral Characterization of Nilpotent Operators]] and [[Proof of Polynomial Spectral Mapping on Complex Vector Spaces|Polynomial Spectral Mapping on Complex Vector Spaces]] imply $\sigma(H_1) = \sigma(H_2) = \{5i\}$ and $G(5i, H_1) = G(5i, H_2) = \mathbb{C}^{4, 1}$. Consequently, both operators share the exact same characteristic polynomial $\chi_{H_1}(z) = \chi_{H_2}(z) = (z - 5i)^4$ ($m_a(5i, H_1) = m_a(5i, H_2) = 4$).
 >
 >Moreover, inspecting the linear dependencies of columns and rows in step 13:
 >- In $N_1$, column 1 is zero, columns 2 and 3 satisfy $\operatorname{col}_2(N_1) + \operatorname{col}_3(N_1) = 0$, and $\operatorname{col}_2(N_1) = (1, 0, 0, 0)^{\mathrm{t}}$ and $\operatorname{col}_4(N_1) = (1, 1, 1, 0)^{\mathrm{t}}$ are linearly independent, so $\operatorname{rank} N_1 = 2$ and $\dim \operatorname{null} N_1 = 4 - 2 = 2$.
@@ -510,15 +510,15 @@ $$
 >Thus both arrays also possess identical geometric multiplicity $m_g(5i, H_1) = m_g(5i, H_2) = 2$ (two surviving supermodes).
 >
 >**Step 2 (Apply the Weyr–Ferrers Counting Formula to $H_1$ and $H_2$):**
->By *Theorem: The Fundamental Theorem of Linear Maps* ([[Chapter 2 - Null Spaces and Ranges]]), $\dim \operatorname{null} N_r^k = 4 - \operatorname{rank} N_r^k$. From step 14:
->- For $H_1$: $\operatorname{nullity}(N_1^0) = 0$, $\operatorname{nullity}(N_1^1) = 2$, $\operatorname{nullity}(N_1^2) = 4$, and $\operatorname{nullity}(N_1^k) = 4$ for all $k \ge 2$. By *Proposition: Weyr–Ferrers Counting Formula for Jordan Block Sizes*:
+>By [[Proof of the Fundamental Theorem of Linear Maps|the Fundamental Theorem of Linear Maps]], $\dim \operatorname{null} N_r^k = 4 - \operatorname{rank} N_r^k$. From step 14:
+>- For $H_1$: $\operatorname{nullity}(N_1^0) = 0$, $\operatorname{nullity}(N_1^1) = 2$, $\operatorname{nullity}(N_1^2) = 4$, and $\operatorname{nullity}(N_1^k) = 4$ for all $k \ge 2$. By the Weyr–Ferrers Counting Formula for Jordan Block Sizes:
 >$$
 >\begin{align}
 >c_1(5i, H_1) &= 2 - 0 = 2, & c_2(5i, H_1) &= 4 - 2 = 2, & c_k(5i, H_1) &= 4 - 4 = 0 \quad (k \ge 3), \\[2mm]
 >b_1(5i, H_1) &= 2 - 2 = 0, & b_2(5i, H_1) &= 2 - 0 = 2, & b_k(5i, H_1) &= 0 \quad (k \ge 3). \tag{15}
 >\end{align}
 >$$
->- For $H_2$: $\operatorname{rank} N_2^2 = 1$ (only one nonzero linearly independent row $(-1, 0, 1, 0)$ in step 14), so $\operatorname{nullity}(N_2^0) = 0$, $\operatorname{nullity}(N_2^1) = 2$, $\operatorname{nullity}(N_2^2) = 4 - 1 = 3$, and $\operatorname{nullity}(N_2^k) = 4$ for all $k \ge 3$. By *Proposition: Weyr–Ferrers Counting Formula for Jordan Block Sizes*:
+>- For $H_2$: $\operatorname{rank} N_2^2 = 1$ (only one nonzero linearly independent row $(-1, 0, 1, 0)$ in step 14), so $\operatorname{nullity}(N_2^0) = 0$, $\operatorname{nullity}(N_2^1) = 2$, $\operatorname{nullity}(N_2^2) = 4 - 1 = 3$, and $\operatorname{nullity}(N_2^k) = 4$ for all $k \ge 3$. By the Weyr–Ferrers Counting Formula for Jordan Block Sizes:
 >$$
 >\begin{align}
 >c_1(5i, H_2) &= 2 - 0 = 2, & c_2(5i, H_2) &= 3 - 2 = 1, & c_3(5i, H_2) &= 4 - 3 = 1, & c_k(5i, H_2) &= 0 \quad (k \ge 4), \\[2mm]
@@ -527,11 +527,11 @@ $$
 >$$
 >
 >**Step 3 (Compare Jordan Canonical Forms and Similarity):**
->Steps 15 and 16 identify the unique Jordan forms (*Theorem: Uniqueness of the Jordan Canonical Form up to Block Permutation*):
+>Steps 15 and 16 identify the unique Jordan forms (by Uniqueness of the Jordan Canonical Form up to Block Permutation):
 >$$
 >J^{(1)} = \operatorname{diag}\big(J_2(5i),\, J_2(5i)\big) \quad \text{(partition } (2, 2)\text{)}, \qquad J^{(2)} = \operatorname{diag}\big(J_3(5i),\, J_1(5i)\big) \quad \text{(partition } (3, 1)\text{)}.
 >$$
->Because $\operatorname{rank}(H_1 - 5i I)^2 = 0 \neq 1 = \operatorname{rank}(H_2 - 5i I)^2$, *Corollary: Complete Similarity Classification of Complex Operators via Jordan Form* proves that $H_1$ and $H_2$ are not similar—physically corresponding to two distinct exceptional-point degeneracies: $H_1$ exhibits two coupled second-order exceptional points with quadratic secular amplification $z e^{5iz}$, whereas $H_2$ hosts a third-order exceptional point producing cubic sensitivity $z^2 e^{5iz}$ alongside an uncoupled simple mode.
+>Because $\operatorname{rank}(H_1 - 5i I)^2 = 0 \neq 1 = \operatorname{rank}(H_2 - 5i I)^2$, the Complete Similarity Classification of Complex Operators via Jordan Form proves that $H_1$ and $H_2$ are not similar—physically corresponding to two distinct exceptional-point degeneracies: $H_1$ exhibits two coupled second-order exceptional points with quadratic secular amplification $z e^{5iz}$, whereas $H_2$ hosts a third-order exceptional point producing cubic sensitivity $z^2 e^{5iz}$ alongside an uncoupled simple mode.
 
 >[!example]- Example: Lindbladian Superoperator Similarity Classification and Matrix-Transpose Conjugation (Quantum Information)
 >In the vectorized $4$-dimensional Liouville space $\mathbb{C}^{4, 1}$ of a two-level quantum system undergoing degenerate relaxation at decay rate $\gamma = 2$, two candidate Liouvillian decay superoperators are represented by the matrices $L_1, L_2 \in \mathbb{C}^{4, 4}$:
@@ -540,7 +540,7 @@ $$
 >L_1 := \begin{pmatrix} -5 & 3 & -2 & 1 \\ -4 & 2 & -3 & 2 \\ -2 & 2 & -4 & 2 \\ -1 & 1 & -1 & -1 \end{pmatrix}, \qquad L_2 := \begin{pmatrix} 0 & -2 & 2 & -1 \\ 4 & -6 & 4 & -2 \\ 2 & -2 & 0 & -1 \\ 0 & 0 & 0 & -2 \end{pmatrix}. \tag{17}
 >\end{gather}
 >$$
->Verify that $L_1$ and $L_2$ share the exact same characteristic polynomial $(z + 2)^4$ and minimal polynomial $(z + 2)^2$, use *Corollary: Complete Similarity Classification of Complex Operators via Jordan Form* to prove they are non-similar by separating their Jordan forms $(2, 2)$ and $(2, 1, 1)$, and construct an explicit invertible matrix $T \in \mathbb{C}^{4, 4}$ realizing the transpose similarity $T^{-1} L_1 T = L_1^{\mathrm{t}}$ guaranteed by item 3 of *Corollary: Complete Similarity Classification of Complex Operators via Jordan Form*.
+>Verify that $L_1$ and $L_2$ share the exact same characteristic polynomial $(z + 2)^4$ and minimal polynomial $(z + 2)^2$, use the Complete Similarity Classification of Complex Operators via Jordan Form to prove they are non-similar by separating their Jordan forms $(2, 2)$ and $(2, 1, 1)$, and construct an explicit invertible matrix $T \in \mathbb{C}^{4, 4}$ realizing the transpose similarity $T^{-1} L_1 T = L_1^{\mathrm{t}}$ guaranteed by item 3 of the Complete Similarity Classification of Complex Operators via Jordan Form.
 >
 >**Step 1 (Verify Identical Minimal and Characteristic Polynomials):**
 >Shifting $L_1$ and $L_2$ in step 17 by $+2 I_{\mathbb{C}^{4, 1}}$ yields:
@@ -549,14 +549,14 @@ $$
 >M_1 := L_1 + 2 I_4 = \begin{pmatrix} -3 & 3 & -2 & 1 \\ -4 & 4 & -3 & 2 \\ -2 & 2 & -2 & 2 \\ -1 & 1 & -1 & 1 \end{pmatrix}, \qquad M_2 := L_2 + 2 I_4 = \begin{pmatrix} 2 & -2 & 2 & -1 \\ 4 & -4 & 4 & -2 \\ 2 & -2 & 2 & -1 \\ 0 & 0 & 0 & 0 \end{pmatrix}. \tag{18}
 >\end{gather}
 >$$
->Direct multiplication on step 18 verifies $M_1^2 = 0_{\mathbb{C}^{4, 4}}$ and $M_2^2 = 0_{\mathbb{C}^{4, 4}}$ while $M_1 \neq 0$ and $M_2 \neq 0$. Thus both $L_1$ and $L_2$ have unique eigenvalue $\lambda = -2$ (*Proposition: Minimal Polynomial and Spectral Characterization of Nilpotent Operators* in [[Chapter 1 - Generalized Eigenvectors and Nilpotent Operators]]), identical minimal polynomials $p_{L_1}(z) = p_{L_2}(z) = (z + 2)^2$, and identical characteristic polynomials $\chi_{L_1}(z) = \chi_{L_2}(z) = (z + 2)^4$.
+>Direct multiplication on step 18 verifies $M_1^2 = 0_{\mathbb{C}^{4, 4}}$ and $M_2^2 = 0_{\mathbb{C}^{4, 4}}$ while $M_1 \neq 0$ and $M_2 \neq 0$. Thus both $L_1$ and $L_2$ have unique eigenvalue $\lambda = -2$ (by the [[Proof of Minimal Polynomial and Spectral Characterization of Nilpotent Operators|Minimal Polynomial and Spectral Characterization of Nilpotent Operators]]), identical minimal polynomials $p_{L_1}(z) = p_{L_2}(z) = (z + 2)^2$, and identical characteristic polynomials $\chi_{L_1}(z) = \chi_{L_2}(z) = (z + 2)^4$.
 >
 >**Step 2 (Classify Non-Similarity via Rank Invariants):**
 >Inspecting the column spaces in step 18:
->- In $M_1$, the first and fourth columns $(-3, -4, -2, -1)^{\mathrm{t}}$ and $(1, 2, 2, 1)^{\mathrm{t}}$ are linearly independent, while $\operatorname{col}_2(M_1) = -\operatorname{col}_1(M_1)$ and $\operatorname{col}_3(M_1) = \operatorname{col}_1(M_1) + \operatorname{col}_4(M_1)$. Hence $\operatorname{rank}(L_1 + 2 I_4) = 2$ and $\dim \operatorname{null}(L_1 + 2 I_4) = 2$. By *Proposition: Weyr–Ferrers Counting Formula for Jordan Block Sizes*, $c_1 = 2$, $c_2 = 4 - 2 = 2$, so $b_2(-2, L_1) = 2$ and $L_1$ has Jordan form $\operatorname{diag}\big(J_2(-2), J_2(-2)\big)$ (partition $(2, 2)$).
->- In $M_2$, every row is a scalar multiple of $(2, -2, 2, -1)$ (with rows $1, 2, 3, 4$ equal to $1, 2, 1, 0$ times this vector), so $\operatorname{rank}(L_2 + 2 I_4) = 1$ and $\dim \operatorname{null}(L_2 + 2 I_4) = 3$. By *Proposition: Weyr–Ferrers Counting Formula for Jordan Block Sizes*, $c_1 = 3$, $c_2 = 4 - 3 = 1$, giving $b_1(-2, L_2) = 2$ and $b_2(-2, L_2) = 1$, so $L_2$ has Jordan form $\operatorname{diag}\big(J_2(-2), J_1(-2), J_1(-2)\big)$ (partition $(2, 1, 1)$).
+>- In $M_1$, the first and fourth columns $(-3, -4, -2, -1)^{\mathrm{t}}$ and $(1, 2, 2, 1)^{\mathrm{t}}$ are linearly independent, while $\operatorname{col}_2(M_1) = -\operatorname{col}_1(M_1)$ and $\operatorname{col}_3(M_1) = \operatorname{col}_1(M_1) + \operatorname{col}_4(M_1)$. Hence $\operatorname{rank}(L_1 + 2 I_4) = 2$ and $\dim \operatorname{null}(L_1 + 2 I_4) = 2$. By the Weyr–Ferrers Counting Formula for Jordan Block Sizes, $c_1 = 2$, $c_2 = 4 - 2 = 2$, so $b_2(-2, L_1) = 2$ and $L_1$ has Jordan form $\operatorname{diag}\big(J_2(-2), J_2(-2)\big)$ (partition $(2, 2)$).
+>- In $M_2$, every row is a scalar multiple of $(2, -2, 2, -1)$ (with rows $1, 2, 3, 4$ equal to $1, 2, 1, 0$ times this vector), so $\operatorname{rank}(L_2 + 2 I_4) = 1$ and $\dim \operatorname{null}(L_2 + 2 I_4) = 3$. By the Weyr–Ferrers Counting Formula for Jordan Block Sizes, $c_1 = 3$, $c_2 = 4 - 3 = 1$, giving $b_1(-2, L_2) = 2$ and $b_2(-2, L_2) = 1$, so $L_2$ has Jordan form $\operatorname{diag}\big(J_2(-2), J_1(-2), J_1(-2)\big)$ (partition $(2, 1, 1)$).
 >
->Because $\operatorname{rank}(L_1 + 2 I_4) = 2 \neq 1 = \operatorname{rank}(L_2 + 2 I_4)$, item 2 of *Corollary: Complete Similarity Classification of Complex Operators via Jordan Form* confirms that $L_1$ and $L_2$ are not similar, despite sharing identical spectra, minimal polynomials, and characteristic polynomials.
+>Because $\operatorname{rank}(L_1 + 2 I_4) = 2 \neq 1 = \operatorname{rank}(L_2 + 2 I_4)$, item 2 of the Complete Similarity Classification of Complex Operators via Jordan Form confirms that $L_1$ and $L_2$ are not similar, despite sharing identical spectra, minimal polynomials, and characteristic polynomials.
 >
 >**Step 3 (Construct Explicit Conjugation $T^{-1} L_1 T = L_1^{\mathrm{t}}$):**
 >To construct a Jordan basis for $L_1$, choose vectors $q_2 := (1, 2, 1, 0)^{\mathrm{t}}$ and $q_4 := (0, 0, 1, 2)^{\mathrm{t}}$ outside $\operatorname{null} M_1$ and compute their images $q_1 := M_1 q_2$ and $q_3 := M_1 q_4$ from step 18:
@@ -581,7 +581,7 @@ $$
 >G := \begin{pmatrix} \frac{1}{2} & 1 & 1 & -1 \\[1mm] 0 & \frac{1}{2} & 1 & 0 \\[1mm] 0 & 0 & \frac{1}{2} & 0 \\[1mm] 0 & 0 & 1 & -\frac{1}{2} \end{pmatrix}. \tag{20}
 >\end{gather}
 >$$
->Find a Jordan basis $\mathcal{B}$ and the Jordan canonical form $J = P^{-1} G P$ (*Theorem: Existence of a Jordan Basis and Jordan Canonical Form over C*), derive the exact closed-form power $G^m e_3$ via step 2, and demonstrate how a $3 \times 3$ Jordan block at $\lambda = \frac{1}{2}$ produces transient non-normal error growth before asymptotic exponential decay takes over.
+>Find a Jordan basis $\mathcal{B}$ and the Jordan canonical form $J = P^{-1} G P$ (via the Existence of a Jordan Basis and Jordan Canonical Form over C), derive the exact closed-form power $G^m e_3$ via step 2, and demonstrate how a $3 \times 3$ Jordan block at $\lambda = \frac{1}{2}$ produces transient non-normal error growth before asymptotic exponential decay takes over.
 >
 >**Step 1 (Determine Spectrum, Generalized Eigenspaces, and Jordan Basis):**
 >Notice from step 20 that $G e_1 = \frac{1}{2} e_1$, $G e_2 = e_1 + \frac{1}{2} e_2$, $G(e_1 + e_4) = -\frac{1}{2}(e_1 + e_4)$, and $G(e_3 + e_4) = e_2 + \frac{1}{2}(e_3 + e_4)$. Defining the ordered list:

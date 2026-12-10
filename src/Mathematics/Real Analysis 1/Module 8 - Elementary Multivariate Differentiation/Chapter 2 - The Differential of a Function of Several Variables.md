@@ -70,31 +70,39 @@ $$
 
 ##### Tangent-Space Pushforward and Error Triangle
 ```easy-tikz
-title $\text{Tangent-Space Pushforward } df(x) : T_x\mathbb{R}^m \to T_{f(x)}\mathbb{R}^n \text{ and Error Triangle}$
+title $\text{Tangent-Space Pushforward and Error Triangle}$
 xlabel $x^1 / y^1$
 ylabel $x^2 / y^2$
-show x from 0.0 to 12.0 and y from 0.0 to 8.0
+show x from 0.0 to 14.0 and y from 0.0 to 8.0
+equal scale
 axes on the edges
-size 12 x 8
-draw a circle at (2.4, 4.0) with radius 1.7, in teal, thick
+size 14 x 8
+shade where (x - 2.4)^2 + (y - 4.0)^2 <= 2.89, in teal, opacity 0.12
+draw (x - 2.4)^2 + (y - 4.0)^2 = 2.89, in teal, thick
 draw an arrow from (2.0, 3.6) to (3.4, 4.7), in teal, very thick
-draw a point at (2.0, 3.6) with label $x \in \operatorname{int}(E)$, in teal
-draw a point at (3.4, 4.7) with label $x + h \in E$, in orange
-draw a point at (2.7, 4.35) with label $h \in T_x\mathbb{R}^m$, in teal
+mark (2.0, 3.6) in teal
+mark (3.4, 4.7) in orange
+write "$x \\in \\operatorname{int}(E)$" at (2.0, 3.45) in teal, below
+write "$x + h \in E$" at (3.6, 5.1) in orange, left
+write "$h \in T_x\mathbb{R}^m$" at (2.9, 4.4) in teal, left
 draw an arrow from (4.3, 5.2) to (6.6, 5.2), in orange, thick
-draw a point at (5.45, 5.65) with label $f : E \to \mathbb{R}^n$, in orange
+write "$f : E \\to \\mathbb{R}^n$" at (5.45, 5.35) in orange, above
 draw an arrow from (4.3, 2.6) to (6.6, 2.6), in purple, thick
-draw a point at (5.45, 2.15) with label $df(x) : T_x\mathbb{R}^m \to T_{f(x)}\mathbb{R}^n$, in purple
-draw a circle at (9.2, 4.0) with radius 2.1, in orange, dashed
+write "$df(x) : T_x\mathbb{R}^m \to T_{f(x)}\mathbb{R}^n$" at (4.9, 2.4) in purple, below, small
+shade where (x - 9.2)^2 + (y - 4.0)^2 <= 4.41, in orange, opacity 0.10
+draw (x - 9.2)^2 + (y - 4.0)^2 = 4.41, in orange, dashed
 draw an arrow from (7.6, 2.5) to (10.4, 4.0), in green, very thick
 draw an arrow from (7.6, 2.5) to (9.6, 5.6), in orange, very thick
 draw an arrow from (10.4, 4.0) to (9.6, 5.6), in red, very thick
-draw a point at (7.6, 2.5) with label $f(x)$, in teal
-draw a point at (10.4, 4.0) with label $f(x) + df(x)h$, in green
-draw a point at (9.6, 5.6) with label $f(x + h)$, in orange
-draw a point at (9.1, 3.0) with label $df(x)h$, in green
-draw a point at (8.3, 4.3) with label $\Delta f(x; h)$, in orange
-draw a point at (10.25, 4.9) with label $\alpha(x; h) = o(\|h\|_2)$, in red
+mark (7.6, 2.5) in teal
+mark (10.4, 4.0) in green
+mark (9.6, 5.6) in orange
+write "$f(x)$" at (7.7, 2.35) in teal, below
+write "$f(x) + df(x)h$" at (10.6, 3.95) in green, right
+write "$f(x + h)$" at (10.5, 6.55) in orange, left
+write "$df(x)h$" at (9.3, 3.2) in green, below
+write "$\Delta f(x; h)$" at (8.75, 4.5) in orange, left
+write "$\\alpha(x; h) = o(\\|h\\|_2)$" at (10.2, 4.95) in red, right
 ```
 
 >[!example]- Example: Radar Polar-to-Cartesian Covariance Map via Direct Asymptotic Linearization (Astrodynamics)
@@ -269,14 +277,15 @@ $$
 
 ##### Coordinate-Axis Specialization Along Standard Basis Increments
 ```easy-tikz
-title $\text{Interior Ball } B(x; r) \subseteq E \text{ and Standard-Basis Increments } h^i e_i$
+title $\text{Interior Ball and Standard-Basis Increments}$
 xlabel $x^1$
 ylabel $x^2$
 show x from -0.5 to 8.5 and y from -0.5 to 6.5
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (3.8, 3.1) with radius 2.95, in brown, dashed
-draw a circle at (3.5, 3.0) with radius 2.3, in teal, thick
+draw (x - 3.8)^2 + (y - 3.1)^2 = 8.7025, in brown, dashed
+draw (x - 3.5)^2 + (y - 3.0)^2 = 5.29, in teal, thick
 draw a line from (1.2, 3.0) to (5.8, 3.0), in orange, dashed
 draw a line from (3.5, 0.7) to (3.5, 5.3), in green, dashed
 draw a line from (5.1, 3.0) to (5.1, 4.3), in brown, dashed
@@ -284,12 +293,16 @@ draw a line from (3.5, 4.3) to (5.1, 4.3), in brown, dashed
 draw an arrow from (3.5, 3.0) to (5.1, 3.0), in orange, very thick
 draw an arrow from (3.5, 3.0) to (3.5, 4.3), in green, very thick
 draw an arrow from (3.5, 3.0) to (5.1, 4.3), in purple, very thick
-draw a point at (3.5, 3.0) with label $x \in \operatorname{int}(E)$, in teal
-draw a point at (5.1, 3.0) with label $x + h^1 e_1 \; (\partial_1 f(x))$, in orange
-draw a point at (3.5, 4.3) with label $x + h^2 e_2 \; (\partial_2 f(x))$, in green
-draw a point at (5.1, 4.3) with label $x + h \; (df(x)h = \partial_i f(x) h^i)$, in purple
-draw a point at (1.8, 4.9) with label $B(x; r) \subseteq E$, in teal
-draw a point at (1.2, 5.75) with label $\text{Domain } E \subseteq \mathbb{R}^m$, in brown
+mark (3.5, 3.0) in teal
+mark (5.1, 3.0) in orange
+mark (3.5, 4.3) in green
+mark (5.1, 4.3) in purple
+write "$x \\in \\operatorname{int}(E)$" at (3.35, 2.65) in teal, left
+write "$x + h^1 e_1 \\; (\\partial_1 f(x))$" at (5.1, 2.75) in orange, below
+write "$x + h^2 e_2 \\; (\\partial_2 f(x))$" at (3.35, 4.3) in green, left
+write "$x + h \; (df(x)h = \partial_i f(x) h^i)$" at (5.95, 4.4) in purple
+write "$B(x; r) \subseteq E$" at (4.95, 5.65) in teal, left
+write "$\text{Domain } E \subseteq \mathbb{R}^m$" at (1.15, 6.35) in brown, center
 ```
 
 >[!info]+ Remark: Riesz Representation Preview and the Gradient Vector
@@ -523,16 +536,20 @@ $$
 
 ##### Regularity Implication Map and Counterexample Hierarchy
 ```easy-tikz
-title $\text{Regularity Hierarchy: Differentiability, Continuity, and Partial Derivatives at } x$
+title $\text{Hierarchy: Differentiability, Continuity, and Partial Derivatives}$
 xlabel $x$
 ylabel $y$
 show x from 0.0 to 12.0 and y from 0.0 to 8.0
 axes on the edges
 size 12 x 8
-draw a rectangle from (3.3, 6.2) to (8.7, 7.5), in teal, very thick
-draw a rectangle from (0.4, 2.4) to (4.6, 3.7), in orange, very thick
-draw a rectangle from (7.4, 2.4) to (11.6, 3.7), in green, very thick
-draw a rectangle from (3.2, 0.3) to (8.8, 1.6), in purple, very thick
+shade where x >= 3.3 and x <= 8.7 and y >= 6.2 and y <= 7.5, in teal, opacity 0.10
+shade where x >= 0.4 and x <= 4.6 and y >= 2.4 and y <= 3.7, in orange, opacity 0.10
+shade where x >= 7.4 and x <= 11.6 and y >= 2.4 and y <= 3.7, in green, opacity 0.10
+shade where x >= 3.2 and x <= 8.8 and y >= 0.3 and y <= 1.6, in purple, opacity 0.10
+draw a polygon through (3.3, 6.2), (8.7, 6.2), (8.7, 7.5) and (3.3, 7.5), in teal, very thick
+draw a polygon through (0.4, 2.4), (4.6, 2.4), (4.6, 3.7) and (0.4, 3.7), in orange, very thick
+draw a polygon through (7.4, 2.4), (11.6, 2.4), (11.6, 3.7) and (7.4, 3.7), in green, very thick
+draw a polygon through (3.2, 0.3), (8.8, 0.3), (8.8, 1.6) and (3.2, 1.6), in purple, very thick
 draw an arrow from (4.5, 6.2) to (2.8, 3.7), in teal, very thick
 draw an arrow from (7.5, 6.2) to (9.2, 3.7), in teal, very thick
 draw an arrow from (2.1, 3.7) to (3.8, 6.2), in red, dashed
@@ -540,15 +557,15 @@ draw an arrow from (9.9, 3.7) to (8.2, 6.2), in red, dashed
 draw an arrow from (6.0, 1.6) to (6.0, 6.2), in red, dashed
 draw a line from (2.5, 2.4) to (4.2, 1.6), in orange, thick
 draw a line from (9.5, 2.4) to (7.8, 1.6), in green, thick
-draw a point at (5.1, 6.85) with label $\text{Differentiable at } x$, in teal
-draw a point at (1.7, 3.05) with label $\text{Continuous at } x$, in orange
-draw a point at (8.5, 3.05) with label $\text{All } \partial_i f(x) \text{ Exist}$, in green
-draw a point at (4.7, 0.95) with label $\text{Continuous + } \partial_i f(x)$, in purple
-draw a point at (3.2, 4.9) with label $\text{Implies (Thm. 9)}$, in teal
-draw a point at (8.8, 4.9) with label $\text{Implies if } x \in \operatorname{int}(E)$, in teal
-draw a point at (1.55, 5.7) with label $\text{Fails: } f_1(x) = \|x\|_2$, in red
-draw a point at (10.45, 5.7) with label $\text{Fails: } f_2 = \frac{x^1 x^2}{\|x\|_2^2}$, in red
-draw a point at (6.0, 3.9) with label $\text{Fails: } f_3 = \frac{(x^1)^2 x^2}{\|x\|_2^2}$, in red
+write "$\\text{Differentiable at } x$" at (6.0, 6.85) in teal, center
+write "$\\text{Continuous at } x$" at (2.5, 3.05) in orange, center
+write "$\\text{All } \\partial_i f(x) \\text{ Exist}$" at (9.5, 3.05) in green, center
+write "$\\text{Continuous + } \\partial_i f(x)$" at (6.0, 0.95) in purple, center
+write "$\text{Implies (Thm. 9)}$" at (5.1, 5.5) in teal, right
+write "$\text{Implies if } x \in \operatorname{int}(E)$" at (7.9, 5.15) in teal, left
+write "$\text{Fails: } f_1(x) = \|x\|_2$" at (2.9, 5.6) in red, left
+write "$\\text{Fails: } f_2 = \\frac{x^1 x^2}{\\|x\\|_2^2}$" at (9.1, 5.4) in red, right
+write "$\text{Fails: } f_3 = \frac{(x^1)^2 x^2}{\|x\|_2^2}$" at (7.35, 4.2) in red, left
 ```
 
 >[!example]- Example: Phase-Vortex Singularity with Existing Partial Derivatives Yet Discontinuity at the Origin (Optics)

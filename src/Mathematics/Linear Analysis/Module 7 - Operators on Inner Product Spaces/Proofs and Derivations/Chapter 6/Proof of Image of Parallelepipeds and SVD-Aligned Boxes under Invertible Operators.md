@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional inner product space over $\mathbb{F}$ with $n := \dim V \ge 0$ and additive identity $0_V \in V$ ([[Chapter 1 - Inner Products and Norms]]), and let $T \in \mathcal{L}(V)$ be an invertible operator. For any basis $(v_1, \dots, v_n)$ of $V$ and any $u \in V$, recall the open parallelepiped
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product space]] over $\mathbb{F}$ with $n := \dim V \ge 0$ and additive identity $0_V \in V$, and let $T \in \mathcal{L}(V)$ be an invertible operator. For any basis $(v_1, \dots, v_n)$ of $V$ and any $u \in V$, recall the open parallelepiped
 $$
 \Pi(v_1, \dots, v_n) := \left\{\sum_{k=1}^n a_k v_k : a_1, \dots, a_n \in (0, 1)\right\}
 $$
@@ -9,7 +9,7 @@ and its translate $u + \Pi(v_1, \dots, v_n) := \{u + w : w \in \Pi(v_1, \dots, v
 
 ---
 ### Boundary Case ($n = 0$)
-If $n = \dim V = 0$, then $V = \{0_V\}$ ([[Proof of Uniqueness of Basis Classification]]), the empty tuple $()$ is the unique basis of $V$, and $\Pi() = \{0_V\}$. For the unique element $u = 0_V \in V$, $T(0_V + \Pi()) = \{T0_V\} = T0_V + \Pi()$. Assume henceforth that $n \ge 1$.
+If $n = \dim V = 0$, then $V = \{0_V\}$, so by [[Proof of Uniqueness of Basis Classification|the uniqueness of basis classification]], the empty tuple $()$ is the unique basis of $V$, and $\Pi() = \{0_V\}$. For the unique element $u = 0_V \in V$, $T(0_V + \Pi()) = \{T0_V\} = T0_V + \Pi()$. Assume henceforth that $n \ge 1$.
 
 ---
 ### Image of an Arbitrary Parallelepiped
@@ -30,7 +30,7 @@ $$
 
 ---
 ### Image of SVD-Aligned Boxes
-Because $T \in \mathcal{L}(V)$ is invertible on the $n$-dimensional space $V$, part (b) of [[Proof of Rank, Injectivity, and Surjectivity via Positive Singular Values]] implies that all $n$ singular values $s_1 \ge \dots \ge s_n$ of $T$ are strictly positive. By [[Proof of Singular Value Decomposition for Linear Maps]], there exist orthonormal bases $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ of $V$ such that
+Because $T \in \mathcal{L}(V)$ is invertible on the $n$-dimensional space $V$, [[Proof of Rank, Injectivity, and Surjectivity via Positive Singular Values|the characterization of invertibility via positive singular values]] implies that all $n$ singular values $s_1 \ge \dots \ge s_n$ of $T$ are strictly positive. By [[Proof of Singular Value Decomposition for Linear Maps|the singular value decomposition]], there exist orthonormal bases $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ of $V$ such that
 $$
 \begin{gather}
 Tv = \sum_{k=1}^n s_k \langle v, e_k \rangle_V f_k \qquad \forall v \in V. \tag{3}

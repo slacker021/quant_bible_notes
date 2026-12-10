@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, and let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{F}$ of dimension $n := \dim V \ge 1$ with inner product $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$ ([[Chapter 1 - Inner Products and Norms]]). Taking $V = \mathbb{R}^2$ with the Euclidean inner product and $S, T \in \mathcal{L}(\mathbb{R}^2)$ defined by $S(x_1, x_2) := (2x_1, 3x_2)$ and $T(x_1, x_2) := (5x_1, -x_2)$—two commuting self-adjoint operators for which $ST$ is self-adjoint, $T$ is invertible with self-adjoint inverse $T^{-1}(x_1, x_2) = (\frac{1}{5}x_1, -x_2)$, and the real self-adjoint operators on $\mathbb{R}^2$ form a subspace of $\mathcal{L}(\mathbb{R}^2)$ of dimension $\frac{2(2 + 1)}{2} = 3$—supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, and let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{F}$ of dimension $n := \dim V \ge 1$ with [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$. Taking $V = \mathbb{R}^2$ with the Euclidean inner product and $S, T \in \mathcal{L}(\mathbb{R}^2)$ defined by $S(x_1, x_2) := (2x_1, 3x_2)$ and $T(x_1, x_2) := (5x_1, -x_2)$—two commuting self-adjoint operators for which $ST$ is self-adjoint, $T$ is invertible with self-adjoint inverse $T^{-1}(x_1, x_2) = (\frac{1}{5}x_1, -x_2)$, and the real self-adjoint operators on $\mathbb{R}^2$ form a subspace of $\mathcal{L}(\mathbb{R}^2)$ of dimension $\frac{2(2 + 1)}{2} = 3$—supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses.
 
 ---
 ### Commutativity of Products of Self-Adjoint Operators
-Suppose $S, T \in \mathcal{L}(V)$ are self-adjoint, so $S^* = S$ and $T^* = T$ ([[Chapter 1 - Self-Adjoint and Normal Operators]]). By the product rule for adjoints ([[Chapter 1 - Self-Adjoint and Normal Operators]]),
+Suppose $S, T \in \mathcal{L}(V)$ are [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjoint]], so $S^* = S$ and $T^* = T$. By the [[Chapter 1 - Self-Adjoint and Normal Operators|product rule for adjoints]],
 $$
 \begin{gather}
 (ST)^* = T^*S^* = TS. \tag{1}
@@ -19,7 +19,7 @@ Thus $ST$ is self-adjoint if and only if $S$ and $T$ commute.
 
 ---
 ### Inversion of Self-Adjoint Operators
-Suppose $T \in \mathcal{L}(V)$ is invertible. By the inverse-adjoint identity ([[Chapter 1 - Self-Adjoint and Normal Operators]]), $T^*$ is invertible and $(T^*)^{-1} = (T^{-1})^*$.
+Suppose $T \in \mathcal{L}(V)$ is invertible. By the [[Chapter 1 - Self-Adjoint and Normal Operators|inverse-adjoint identity]], $T^*$ is invertible and $(T^*)^{-1} = (T^{-1})^*$.
 - **Forward Implication ($T$ self-adjoint $\implies T^{-1}$ self-adjoint):** If $T^* = T$, then $(T^{-1})^* = (T^*)^{-1} = T^{-1}$, so $T^{-1}$ is self-adjoint.
 - **Converse Implication ($T^{-1}$ self-adjoint $\implies T$ self-adjoint):** If $(T^{-1})^* = T^{-1}$, then $(T^*)^{-1} = T^{-1}$. Taking the inverse of both sides (which is valid because both $T^*$ and $T^{-1}$ are invertible) yields $T^* = T$, so $T$ is self-adjoint.
 
@@ -30,13 +30,13 @@ $$
 \mathcal{S}(V) := \{T \in \mathcal{L}(V) : T^* = T\} \subseteq \mathcal{L}(V).
 $$
 
-1. **Subspace Verification:** The three conditions of [[Proof of the Subspace Criterion]] are verified for $\mathcal{S}(V)$ inside $\mathcal{L}(V)$:
+1. **Subspace Verification:** The three conditions of the [[Proof of the Subspace Criterion|subspace criterion]] are verified for $\mathcal{S}(V)$ inside $\mathcal{L}(V)$:
    - *Additive identity:* For all $v, w \in V$, $\langle 0_{\mathcal{L}(V)}v, w \rangle = 0 = \langle v, 0_{\mathcal{L}(V)}w \rangle$, so $0_{\mathcal{L}(V)}^* = 0_{\mathcal{L}(V)}$, whence $0_{\mathcal{L}(V)} \in \mathcal{S}(V)$.
-   - *Closure under addition:* For any $S, T \in \mathcal{S}(V)$, additivity of the adjoint ([[Chapter 1 - Self-Adjoint and Normal Operators]]) gives $(S + T)^* = S^* + T^* = S + T$, so $S + T \in \mathcal{S}(V)$.
-   - *Closure under scalar multiplication:* For any $c \in \mathbb{R}$ and $T \in \mathcal{S}(V)$, conjugate homogeneity of the adjoint ([[Chapter 1 - Self-Adjoint and Normal Operators]]) together with $\bar{c} = c$ (since $c \in \mathbb{R}$) gives $(cT)^* = \bar{c}T^* = cT$, so $cT \in \mathcal{S}(V)$.
+   - *Closure under addition:* For any $S, T \in \mathcal{S}(V)$, [[Chapter 1 - Self-Adjoint and Normal Operators|additivity of the adjoint]] gives $(S + T)^* = S^* + T^* = S + T$, so $S + T \in \mathcal{S}(V)$.
+   - *Closure under scalar multiplication:* For any $c \in \mathbb{R}$ and $T \in \mathcal{S}(V)$, [[Chapter 1 - Self-Adjoint and Normal Operators|conjugate homogeneity of the adjoint]] together with $\bar{c} = c$ (since $c \in \mathbb{R}$) gives $(cT)^* = \bar{c}T^* = cT$, so $cT \in \mathcal{S}(V)$.
    Therefore $\mathcal{S}(V)$ is a subspace of $\mathcal{L}(V)$.
 
-2. **Dimension Formula ($\dim \mathcal{S}(V) = \frac{n(n + 1)}{2}$):** Because $V$ is a finite-dimensional inner product space, [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces]] yields an orthonormal basis $e_1, \dots, e_n$ of $V$. The coordinate-matrix map $\Phi : \mathcal{L}(V) \to \mathbb{R}^{n \times n}$ defined by $\Phi(T) := \mathcal{M}(T, (e_1, \dots, e_n))$ is a vector space isomorphism. By the matrix representation of the adjoint with respect to an orthonormal basis over $\mathbb{R}$ ([[Chapter 1 - Self-Adjoint and Normal Operators]]),
+2. **Dimension Formula ($\dim \mathcal{S}(V) = \frac{n(n + 1)}{2}$):** Because $V$ is a finite-dimensional inner product space, the [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces|existence of an orthonormal basis in finite-dimensional spaces]] yields an orthonormal basis $e_1, \dots, e_n$ of $V$. The coordinate-matrix map $\Phi : \mathcal{L}(V) \to \mathbb{R}^{n \times n}$ defined by $\Phi(T) := \mathcal{M}(T, (e_1, \dots, e_n))$ is a vector space isomorphism. By the [[Chapter 1 - Self-Adjoint and Normal Operators|matrix representation of the adjoint with respect to an orthonormal basis over $\mathbb{R}$]],
 $$
 T^* = T \iff \mathcal{M}(T^*, (e_1, \dots, e_n)) = \mathcal{M}(T, (e_1, \dots, e_n)) \iff \Phi(T)^t = \Phi(T).
 $$

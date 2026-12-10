@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote a scalar field equipped with associative and commutative multiplication, as established for $\mathbb{R}$ in [[Chapter 1 - Basic Properties of Real Numbers]] and for $\mathbb{C}$ in [[Proof of Algebraic and Metric Completeness of C]]. Let $\mathbb{N} := \{1, 2, 3, \dots\}$ denote the set of positive integers, upon which mathematical induction holds by [[Proof that Induction Works]]. Because both $\mathbb{R}$ and $\mathbb{C}$ contain the multiplicative identity $1_{\mathbb{F}} \neq 0_{\mathbb{F}}$ and $1 \in \mathbb{N}$, the domain $\mathbb{F} \times \mathbb{N}$ is non-empty; in particular, the explicit witness $\alpha = \beta = 1_{\mathbb{F}}$ and $m = n = 1$ satisfies all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote a scalar field equipped with associative and commutative multiplication, as established for $\mathbb{R}$ and for $\mathbb{C}$. Let $\mathbb{N} := \{1, 2, 3, \dots\}$ denote the set of positive integers, upon which [[Proof that Induction Works|induction]] holds. Because both $\mathbb{R}$ and $\mathbb{C}$ contain the multiplicative identity $1_{\mathbb{F}} \neq 0_{\mathbb{F}}$ and $1 \in \mathbb{N}$, the domain $\mathbb{F} \times \mathbb{N}$ is non-empty; in particular, the explicit witness $\alpha = \beta = 1_{\mathbb{F}}$ and $m = n = 1$ satisfies all hypotheses simultaneously.
 
 For any scalar $\alpha \in \mathbb{F}$ and positive integer $m \in \mathbb{N}$, the $m$-th power $\alpha^m \in \mathbb{F}$ is defined recursively by:
 $$
@@ -57,7 +57,7 @@ $$
 &= \alpha^{m(n+1)} \tag{6}
 \end{align}
 $$
-Hence $n + 1 \in E_2$. By [[Proof that Induction Works]], $E_2 = \mathbb{N}$. Because $\alpha \in \mathbb{F}$ and $m \in \mathbb{N}$ were arbitrary, $(\alpha^m)^n = \alpha^{mn}$ holds for all $\alpha \in \mathbb{F}$ and all $m, n \in \mathbb{N}$.
+Hence $n + 1 \in E_2$. By [[Proof that Induction Works|induction]], $E_2 = \mathbb{N}$. Because $\alpha \in \mathbb{F}$ and $m \in \mathbb{N}$ were arbitrary, $(\alpha^m)^n = \alpha^{mn}$ holds for all $\alpha \in \mathbb{F}$ and all $m, n \in \mathbb{N}$.
 
 ---
 # Proposition 2

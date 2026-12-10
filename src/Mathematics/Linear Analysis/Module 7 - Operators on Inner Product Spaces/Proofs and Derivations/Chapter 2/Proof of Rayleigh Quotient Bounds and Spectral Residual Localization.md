@@ -1,13 +1,13 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{F}$ of dimension $n := \dim V \ge 1$ with inner product $\langle \cdot, \cdot \rangle$ and induced norm $\|v\| := \sqrt{\langle v, v \rangle}$ ([[Chapter 1 - Inner Products and Norms]]), and let $T \in \mathcal{L}(V)$ be self-adjoint ($T^* = T$, [[Chapter 1 - Self-Adjoint and Normal Operators]]). For every $v \in V \setminus \{0_V\}$, self-adjointness of $T$ gives $\langle Tv, v \rangle = \langle v, Tv \rangle = \overline{\langle Tv, v \rangle}$, so $\langle Tv, v \rangle \in \mathbb{R}$, and $\|v\|^2 > 0$, making the Rayleigh quotient
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{F}$ of dimension $n := \dim V \ge 1$ with [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle$ and induced norm $\|v\| := \sqrt{\langle v, v \rangle}$, and let $T \in \mathcal{L}(V)$ be [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjoint]] ($T^* = T$). For every $v \in V \setminus \{0_V\}$, self-adjointness of $T$ gives $\langle Tv, v \rangle = \langle v, Tv \rangle = \overline{\langle Tv, v \rangle}$, so $\langle Tv, v \rangle \in \mathbb{R}$, and $\|v\|^2 > 0$, making the Rayleigh quotient
 $$
 R_T(v) := \frac{\langle Tv, v \rangle}{\|v\|^2} \in \mathbb{R}
 $$
 well-defined. Taking $V = \mathbb{R}^2$ with the Euclidean inner product, $T(x_1, x_2) := (3x_1, x_2)$ (self-adjoint with eigenvalues $\lambda_1 = 3 \ge 1 = \lambda_2$), $v = (1, 0)$ ($\|v\| = 1$), $\lambda = 3.1$, and $\epsilon = 0.2$ gives $\|Tv - \lambda v\| = 0.1 < 0.2$, $|\lambda - \lambda_1| = 0.1 < 0.2$, and $R_T(x_1, x_2) = \frac{3x_1^2 + x_2^2}{x_1^2 + x_2^2} \in [1, 3]$, providing an explicit **Non-Vacuity Witness** satisfying all hypotheses simultaneously.
 
-When $\mathbb{F} = \mathbb{R}$, the Real Spectral Theorem ([[Chapter 2 - The Spectral Theorem]]) yields an orthonormal basis $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$ with real eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{R}$. When $\mathbb{F} = \mathbb{C}$, $T$ is normal (since $T^* = T$), so the Complex Spectral Theorem ([[Chapter 2 - The Spectral Theorem]]) yields an orthonormal basis $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$, and [[Proof of Reality of Eigenvalues of Self-Adjoint Operators]] ensures that the corresponding eigenvalues $\lambda_1, \dots, \lambda_n$ lie in $\mathbb{R}$. Relabeling $(e_1, \dots, e_n)$ if necessary, order the eigenvalues so that:
+When $\mathbb{F} = \mathbb{R}$, the [[Chapter 2 - The Spectral Theorem|Real Spectral Theorem]] yields an orthonormal basis $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$ with real eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{R}$. When $\mathbb{F} = \mathbb{C}$, $T$ is normal (since $T^* = T$), so the [[Chapter 2 - The Spectral Theorem|Complex Spectral Theorem]] yields an orthonormal basis $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$, and [[Proof of Reality of Eigenvalues of Self-Adjoint Operators|the reality of eigenvalues of self-adjoint operators]] ensures that the corresponding eigenvalues $\lambda_1, \dots, \lambda_n$ lie in $\mathbb{R}$. Relabeling $(e_1, \dots, e_n)$ if necessary, order the eigenvalues so that:
 $$
 \begin{gather}
 \lambda_1 \ge \lambda_2 \ge \cdots \ge \lambda_n. \tag{1}
@@ -16,7 +16,7 @@ $$
 
 ---
 ### Spectral Residual Localization ($\|Tv - \lambda v\| < \epsilon \implies \exists \lambda' \text{ eigenvalue with } |\lambda - \lambda'| < \epsilon$)
-Let $\lambda \in \mathbb{F}$ and $\epsilon > 0$, and suppose $v \in V$ satisfies $\|v\| = 1$ and $\|Tv - \lambda v\| < \epsilon$. Expand $v$ in the orthonormal basis $(e_1, \dots, e_n)$ as $v = \sum_{j=1}^n c_j e_j$, where $c_j := \langle v, e_j \rangle \in \mathbb{F}$. By Parseval's identity ([[Chapter 2 - Orthonormal Bases]]):
+Let $\lambda \in \mathbb{F}$ and $\epsilon > 0$, and suppose $v \in V$ satisfies $\|v\| = 1$ and $\|Tv - \lambda v\| < \epsilon$. Expand $v$ in the orthonormal basis $(e_1, \dots, e_n)$ as $v = \sum_{j=1}^n c_j e_j$, where $c_j := \langle v, e_j \rangle \in \mathbb{F}$. By [[Chapter 2 - Orthonormal Bases|Parseval's identity]]:
 $$
 \begin{gather}
 \sum_{j=1}^n |c_j|^2 = \|v\|^2 = 1. \tag{2}
@@ -53,7 +53,7 @@ $$
 
 ---
 ### Courant–Fischer Min-Max Characterization
-First, for any nonzero subspace $S \subseteq V$, let $P_S \in \mathcal{L}(V)$ be the orthogonal projection onto $S$ (which exists because $S$ is a finite-dimensional subspace of $V$, [[Chapter 3 - Orthogonal Complements and Minimization Problems]]), and define $T_S \in \mathcal{L}(S)$ by $T_S u := P_S T u$ for $u \in S$. For all $u, w \in S$, since $P_S u = u$ and $P_S w = w$, self-adjointness of $T$ and $P_S$ ([[Proof of Characterization of Orthogonal Projections via Self-Adjoint and Normal Idempotents]]) gives:
+First, for any nonzero subspace $S \subseteq V$, let $P_S \in \mathcal{L}(V)$ be the [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal projection]] onto $S$ (which exists because $S$ is a finite-dimensional subspace of $V$), and define $T_S \in \mathcal{L}(S)$ by $T_S u := P_S T u$ for $u \in S$. For all $u, w \in S$, since $P_S u = u$ and $P_S w = w$, self-adjointness of $T$ and [[Proof of Characterization of Orthogonal Projections via Self-Adjoint and Normal Idempotents|of $P_S$]] gives:
 $$
 \langle T_S u, w \rangle = \langle P_S T u, w \rangle = \langle T u, P_S w \rangle = \langle T u, w \rangle = \langle u, T w \rangle = \langle P_S u, T w \rangle = \langle u, P_S T w \rangle = \langle u, T_S w \rangle.
 $$
@@ -68,7 +68,7 @@ R_T(v) = \frac{\sum_{j=1}^k \lambda_j |c_j|^2}{\sum_{j=1}^k |c_j|^2} \ge \lambda
 $$
 with equality at $v = e_k \in U_0 \setminus \{0_V\}$. Hence $\min_{v \in U_0 \setminus \{0_V\}} R_T(v) = \lambda_k$.
 
-Now let $U \subseteq V$ be any subspace with $\dim U = k$. Because $U + W_0$ is a subspace of $V$, $\dim(U + W_0) \le n$, so the dimension formula for sums of subspaces ([[Chapter 2 - Finite-Dimensional Vector Spaces]]) gives:
+Now let $U \subseteq V$ be any subspace with $\dim U = k$. Because $U + W_0$ is a subspace of $V$, $\dim(U + W_0) \le n$, so the [[Chapter 2 - Finite-Dimensional Vector Spaces|dimension formula for sums of subspaces]] gives:
 $$
 \dim(U \cap W_0) = \dim U + \dim W_0 - \dim(U + W_0) \ge k + (n - k + 1) - n = 1.
 $$

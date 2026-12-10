@@ -2,15 +2,15 @@
 dg-publish: true
 ---
 # Invertibility and Isomorphisms
-In [[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 2 - Null Spaces and Ranges]], and [[Chapter 3 - Matrices]], linear maps $T \in \mathcal{L}(V, W)$ were characterized by basis prescription, constrained by the conservation identity $\dim V = \dim \operatorname{null} T + \dim \operatorname{range} T$, and encoded into rectangular arrays $\mathcal{M}(T) \in \mathbb{F}^{m, n}$ once bases were chosen for $V$ and $W$. That correspondence reveals a deeper structural question: when does a linear map $T \in \mathcal{L}(V, W)$ admit an exact linear reversal that recovers every input vector uniquely from its output, and when do two seemingly distinct vector spaces share the exact same linear algebraic structure?
+Linear maps $T \in \mathcal{L}(V, W)$ were characterized by [[Chapter 1 - Vector Space of Linear Maps|basis prescription]], constrained by the [[Chapter 2 - Null Spaces and Ranges|conservation identity]] $\dim V = \dim \operatorname{null} T + \dim \operatorname{range} T$, and encoded into [[Chapter 3 - Matrices|rectangular arrays]] $\mathcal{M}(T) \in \mathbb{F}^{m, n}$ once bases were chosen for $V$ and $W$. That correspondence reveals a deeper structural question: when does a linear map $T \in \mathcal{L}(V, W)$ admit an exact linear reversal that recovers every input vector uniquely from its output, and when do two seemingly distinct vector spaces share the exact same linear algebraic structure?
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Scalar Fields and Coordinate Spaces]], and $U$, $V$, and $W$ denote vector spaces over $\mathbb{F}$. Developing the theory of *invertible linear maps* and *isomorphisms* connects bijectivity directly to equidimensionality, classifies all finite-dimensional vector spaces over $\mathbb{F}$ up to isomorphism by their dimension, transforms abstract operator actions into matrix-vector multiplication on $\mathbb{F}^{n, 1}$, and derives the *Change-of-Basis Formula* $A = C^{-1}BC$ governing how matrix representations shift across bases.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ as the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], and $U$, $V$, and $W$ denote vector spaces over $\mathbb{F}$. Developing the theory of *invertible linear maps* and *isomorphisms* connects bijectivity directly to equidimensionality, classifies all finite-dimensional vector spaces over $\mathbb{F}$ up to isomorphism by their dimension, transforms abstract operator actions into matrix-vector multiplication on $\mathbb{F}^{n, 1}$, and derives the Change-of-Basis Formula $A = C^{-1}BC$ governing how matrix representations shift across bases.
 
 ---
 # Invertible Linear Maps
 
 ### Definition, Uniqueness, and Algebraic Laws
-Recall from *Definition: Space of Linear Maps, Zero Map, and Identity Operator* in [[Chapter 1 - Vector Space of Linear Maps]] that $I_V \in \mathcal{L}(V)$ denotes the identity operator on $V$ (abbreviated $I$ when unambiguous). A linear map $T \in \mathcal{L}(V, W)$ is *invertible* when there exists a linear map going in the reverse direction whose compositions with $T$ on both sides yield the respective identity operators:
+Recall that $I_V \in \mathcal{L}(V)$ denotes the [[Chapter 1 - Vector Space of Linear Maps|identity operator]] on $V$ (abbreviated $I$ when unambiguous). A linear map $T \in \mathcal{L}(V, W)$ is *invertible* when there exists a linear map going in the reverse direction whose compositions with $T$ on both sides yield the respective identity operators:
 $$
 \begin{align}
 & \textbf{Definition: Invertible Linear Map and Inverse} \\[5mm]
@@ -40,7 +40,7 @@ $$
 >$$
 >Evaluating both compositions on arbitrary $(x, y, z) \in \mathbb{R}^3$ gives $(ST)(x, y, z) = S(-y, x, 4z) = (x, y, z)$ and $(TS)(x, y, z) = T\!\left(y, -x, \frac{1}{4}z\right) = (x, y, z)$, so $ST = I_{\mathbb{R}^3}$ and $TS = I_{\mathbb{R}^3}$. Hence $T$ is invertible with inverse $T^{-1} = S$ in step 2.
 
-Although *Definition: Invertible Linear Map and Inverse* initially asks for *an* inverse $S$, associativity of composition (*Proposition: Linearity and Algebraic Properties of Products of Linear Maps* in [[Chapter 1 - Vector Space of Linear Maps]]) forces at most one such map to exist, justifying the notation $T^{-1}$ together with the involution and order-reversal laws:
+Although the Invertible Linear Map and Inverse definition initially asks for *an* inverse $S$, [[Chapter 1 - Vector Space of Linear Maps|associativity of composition]] forces at most one such map to exist, justifying the notation $T^{-1}$ together with the involution and order-reversal laws:
 $$
 \begin{align}
 & \textbf{Proposition: Uniqueness and Algebraic Laws of Operator Inverses} \\[5mm]
@@ -55,7 +55,7 @@ $$
 (see [[Proof of Uniqueness and Algebraic Laws of Operator Inverses]])
 
 ### Bijectivity and Finite-Dimensional Equidimensional Equivalences
-For arbitrary sets, *Definition: Bijection (One-to-One Correspondence)* and *Definition: Inverse Mapping* in [[Chapter 4 - Functions and Cardinality]] establish that a function $f : X \to Y$ has a two-sided set-theoretic inverse if and only if $f$ is both injective and surjective. For a linear map $T \in \mathcal{L}(V, W)$, the set-theoretic inverse of any linear bijection automatically inherits additivity and homogeneity:
+For arbitrary sets, a [[Chapter 4 - Functions and Cardinality|bijection]] $f : X \to Y$ has a two-sided set-theoretic inverse if and only if $f$ is both injective and surjective. For a linear map $T \in \mathcal{L}(V, W)$, the set-theoretic inverse of any linear bijection automatically inherits additivity and homogeneity:
 $$
 \begin{gather}
 \textbf{Theorem: Equivalence of Invertibility and Bijectivity for Linear Maps} \\[5mm]
@@ -66,10 +66,10 @@ $$
 
 >[!warning]+ Warning: Infinite-Dimensional Failure of One-Sided Invertibility Implications
 >In an infinite-dimensional vector space $V$, an operator $T \in \mathcal{L}(V)$ can be injective without being invertible, or surjective without being invertible:
->1. **Injective but Not Surjective:** On the polynomial space $\mathcal{P}(\mathbb{R})$ of [[Chapter 1 - Span and Linear Independence]], the multiplication-by-$x^2$ operator $T \in \mathcal{L}(\mathcal{P}(\mathbb{R}))$ defined by $(Tp)(x) := x^2 p(x)$ satisfies $\operatorname{null} T = \{0_{\mathcal{P}(\mathbb{R})}\}$ and is therefore injective by *Theorem: Null-Space Criterion for Injectivity* in [[Chapter 2 - Null Spaces and Ranges]]. Yet the constant polynomial $1$ does not lie in $\operatorname{range} T$, so $T$ fails surjectivity and is not invertible.
->2. **Surjective but Not Injective:** On the sequence space $\mathbb{F}^\infty$ of [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]], the backward shift $T \in \mathcal{L}(\mathbb{F}^\infty)$ defined by $T(x_1, x_2, x_3, \dots) := (x_2, x_3, \dots)$ is surjective because every sequence $(y_1, y_2, \dots) \in \mathbb{F}^\infty$ equals $T(0, y_1, y_2, \dots)$. Yet $(1, 0, 0, \dots) \in \operatorname{null} T$, so $T$ fails injectivity and is not invertible.
+>1. **Injective but Not Surjective:** On the [[Chapter 1 - Span and Linear Independence|polynomial space]] $\mathcal{P}(\mathbb{R})$, the multiplication-by-$x^2$ operator $T \in \mathcal{L}(\mathcal{P}(\mathbb{R}))$ defined by $(Tp)(x) := x^2 p(x)$ satisfies $\operatorname{null} T = \{0_{\mathcal{P}(\mathbb{R})}\}$ and is therefore injective by the [[Chapter 2 - Null Spaces and Ranges|null-space criterion for injectivity]]. Yet the constant polynomial $1$ does not lie in $\operatorname{range} T$, so $T$ fails surjectivity and is not invertible.
+>2. **Surjective but Not Injective:** On the [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|sequence space]] $\mathbb{F}^\infty$, the backward shift $T \in \mathcal{L}(\mathbb{F}^\infty)$ defined by $T(x_1, x_2, x_3, \dots) := (x_2, x_3, \dots)$ is surjective because every sequence $(y_1, y_2, \dots) \in \mathbb{F}^\infty$ equals $T(0, y_1, y_2, \dots)$. Yet $(1, 0, 0, \dots) \in \operatorname{null} T$, so $T$ fails injectivity and is not invertible.
 
-When both $V$ and $W$ are finite-dimensional and share the exact same dimension, *Theorem: The Fundamental Theorem of Linear Maps* in [[Chapter 2 - Null Spaces and Ranges]] eliminates the gap illustrated above: forcing $\dim \operatorname{null} T = 0$ forces $\dim \operatorname{range} T = \dim W$, and conversely:
+When both $V$ and $W$ are finite-dimensional and share the exact same dimension, the [[Chapter 2 - Null Spaces and Ranges|Fundamental Theorem of Linear Maps]] eliminates the gap illustrated above: forcing $\dim \operatorname{null} T = 0$ forces $\dim \operatorname{range} T = \dim W$, and conversely:
 $$
 \begin{align}
 & \textbf{Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces} \\[5mm]
@@ -82,7 +82,7 @@ $$
 In particular, the equidimensional hypothesis $\dim V = \dim W$ holds automatically whenever $V$ is finite-dimensional and $T \in \mathcal{L}(V)$ is a linear operator mapping $V$ to itself.
 
 >[!example]- Example: Solving $((x^2 + 5x + 7)p)'' = q$ by Finite-Dimensional Restriction
->Consider the linear map $p \mapsto ((x^2 + 5x + 7)p)''$ on the infinite-dimensional polynomial space $\mathcal{P}(\mathbb{R})$. Although this map is injective, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* cannot be applied directly to $\mathcal{P}(\mathbb{R})$.
+>Consider the linear map $p \mapsto ((x^2 + 5x + 7)p)''$ on the infinite-dimensional polynomial space $\mathcal{P}(\mathbb{R})$. Although this map is injective, the Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces cannot be applied directly to $\mathcal{P}(\mathbb{R})$.
 >
 >To establish surjectivity onto $\mathcal{P}(\mathbb{R})$, fix an arbitrary target polynomial $q \in \mathcal{P}(\mathbb{R})$ and choose a nonnegative integer $m$ such that $q \in \mathcal{P}_m(\mathbb{R})$. Multiplying any nonzero polynomial by $x^2 + 5x + 7$ increases its degree by $2$, and differentiating twice decreases its degree by $2$, so restricting the mapping yields a well-defined operator $T \in \mathcal{L}(\mathcal{P}_m(\mathbb{R}))$:
 >$$
@@ -90,9 +90,9 @@ In particular, the equidimensional hypothesis $\dim V = \dim W$ holds automatica
 >Tp := \big((x^2 + 5x + 7)p\big)''. \tag{3}
 >\end{gather}
 >$$
->If $Tp = 0$, then $(x^2 + 5x + 7)p(x) = ax + b$ for some $a, b \in \mathbb{R}$. Because $x^2 + 5x + 7$ has degree $2$, a nonzero polynomial $p$ would force $(x^2 + 5x + 7)p$ to have degree at least $2$, contradicting $\deg(ax + b) \le 1$. Thus $\operatorname{null} T = \{0_{\mathcal{P}_m(\mathbb{R})}\}$, so $T$ is injective. Since $\mathcal{P}_m(\mathbb{R})$ is finite-dimensional, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* implies that $T$ is surjective, guaranteeing a polynomial $p \in \mathcal{P}_m(\mathbb{R})$ solving step 3 for $Tp = q$.
+>If $Tp = 0$, then $(x^2 + 5x + 7)p(x) = ax + b$ for some $a, b \in \mathbb{R}$. Because $x^2 + 5x + 7$ has degree $2$, a nonzero polynomial $p$ would force $(x^2 + 5x + 7)p$ to have degree at least $2$, contradicting $\deg(ax + b) \le 1$. Thus $\operatorname{null} T = \{0_{\mathcal{P}_m(\mathbb{R})}\}$, so $T$ is injective. Since $\mathcal{P}_m(\mathbb{R})$ is finite-dimensional, the Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces implies that $T$ is surjective, guaranteeing a polynomial $p \in \mathcal{P}_m(\mathbb{R})$ solving step 3 for $Tp = q$.
 
-Specializing *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* to the linear map $T \in \mathcal{L}(\mathbb{F}^n)$ associated with an $n$-by-$n$ system of scalar equations resolves the fundamental dichotomy between unique homogeneous solvability and universal inhomogeneous solvability:
+Specializing the Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces to the linear map $T \in \mathcal{L}(\mathbb{F}^n)$ associated with an $n$-by-$n$ system of scalar equations resolves the fundamental dichotomy between unique homogeneous solvability and universal inhomogeneous solvability:
 $$
 \begin{align}
 & \textbf{Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems} \\[5mm]
@@ -107,7 +107,7 @@ $$
 (see [[Proof of Square Linear System Solvability Equivalence]])
 
 ### One-Sided Inverses, Operator Products, Extensions, and Equivalence
-In general, *Theorem: Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity* in [[Chapter 2 - Null Spaces and Ranges]] separates left inverses (injectivity) from right inverses (surjectivity). On finite-dimensional spaces of equal dimension, satisfying a one-sided inverse identity on one side forces the reverse identity on the other:
+In general, the [[Chapter 2 - Null Spaces and Ranges|Left-Inverse and Right-Inverse Characterizations of Injectivity and Surjectivity]] separate left inverses (injectivity) from right inverses (surjectivity). On finite-dimensional spaces of equal dimension, satisfying a one-sided inverse identity on one side forces the reverse identity on the other:
 $$
 \begin{align}
 & \textbf{Proposition: Equivalence of Left and Right Inverses on Equidimensional Spaces} \\[5mm]
@@ -131,10 +131,10 @@ $$
 
 >[!warning]+ Warning: Infinite-Dimensional Breakdown of Product Invertibility and Non-Subspace Structure
 >Two pitfalls accompany operator invertibility when either finite-dimensionality or linearity is pressed too far:
->1. **Failure of $STU = I$ in Infinite Dimensions:** On the infinite-dimensional sequence space $\mathbb{F}^\infty$, define the forward shift $U \in \mathcal{L}(\mathbb{F}^\infty)$ by $U(x_1, x_2, \dots) := (0, x_1, x_2, \dots)$, the backward shift $T \in \mathcal{L}(\mathbb{F}^\infty)$ by $T(x_1, x_2, \dots) := (x_2, x_3, \dots)$, and set $S := I_{\mathbb{F}^\infty}$. Then $(STU)(x_1, x_2, \dots) = T(0, x_1, x_2, \dots) = (x_1, x_2, \dots)$, so $STU = I_{\mathbb{F}^\infty}$, yet $T$ is not invertible because $(1, 0, 0, \dots) \in \operatorname{null} T$. Thus item 2 of *Proposition: Invertibility of Products of Operators* fails without finite-dimensionality.
->2. **Non-Invertible Operators Do Not Form a Subspace When $\dim V > 1$:** If $V$ is finite-dimensional with $\dim V = n > 1$ and $v_1, \dots, v_n$ is a basis of $V$, *Lemma: The Linear Map Lemma* from [[Chapter 1 - Vector Space of Linear Maps]] defines operators $T_1, T_2 \in \mathcal{L}(V)$ by $T_1 v_1 := v_1$, $T_1 v_k := 0_V$ ($k \ge 2$), and $T_2 v_1 := 0_V$, $T_2 v_k := v_k$ ($k \ge 2$). Both $T_1$ and $T_2$ have nontrivial null spaces and are non-invertible, yet their sum $T_1 + T_2 = I_V$ is invertible. Hence the set of non-invertible operators in $\mathcal{L}(V)$ is not closed under addition and fails to be a subspace of $\mathcal{L}(V)$.
+>1. **Failure of $STU = I$ in Infinite Dimensions:** On the infinite-dimensional sequence space $\mathbb{F}^\infty$, define the forward shift $U \in \mathcal{L}(\mathbb{F}^\infty)$ by $U(x_1, x_2, \dots) := (0, x_1, x_2, \dots)$, the backward shift $T \in \mathcal{L}(\mathbb{F}^\infty)$ by $T(x_1, x_2, \dots) := (x_2, x_3, \dots)$, and set $S := I_{\mathbb{F}^\infty}$. Then $(STU)(x_1, x_2, \dots) = T(0, x_1, x_2, \dots) = (x_1, x_2, \dots)$, so $STU = I_{\mathbb{F}^\infty}$, yet $T$ is not invertible because $(1, 0, 0, \dots) \in \operatorname{null} T$. Thus item 2 of Invertibility of Products of Operators fails without finite-dimensionality.
+>2. **Non-Invertible Operators Do Not Form a Subspace When $\dim V > 1$:** If $V$ is finite-dimensional with $\dim V = n > 1$ and $v_1, \dots, v_n$ is a basis of $V$, the [[Chapter 1 - Vector Space of Linear Maps|Linear Map Lemma]] defines operators $T_1, T_2 \in \mathcal{L}(V)$ by $T_1 v_1 := v_1$, $T_1 v_k := 0_V$ ($k \ge 2$), and $T_2 v_1 := 0_V$, $T_2 v_k := v_k$ ($k \ge 2$). Both $T_1$ and $T_2$ have nontrivial null spaces and are non-invertible, yet their sum $T_1 + T_2 = I_V$ is invertible. Hence the set of non-invertible operators in $\mathcal{L}(V)$ is not closed under addition and fails to be a subspace of $\mathcal{L}(V)$.
 
-Because injectivity and spanning on a finite-dimensional space $V$ merge into invertibility, *Proposition: Image Preservation of Linear Independence and Spanning Lists* in [[Chapter 2 - Null Spaces and Ranges]] sharpens into a basis-mapping criterion for invertible operators:
+Because injectivity and spanning on a finite-dimensional space $V$ merge into invertibility, [[Chapter 2 - Null Spaces and Ranges|Image Preservation of Linear Independence and Spanning Lists]] sharpens into a basis-mapping criterion for invertible operators:
 $$
 \begin{align}
 & \textbf{Proposition: Basis-Mapping Characterization of Invertible Operators} \\[5mm]
@@ -147,7 +147,7 @@ $$
 $$
 (see [[Proof of Basis-Mapping Characterization of Invertible Operators]])
 
-Combining *Theorem: Extension of a Linearly Independent List to a Basis* from [[Chapter 2 - Bases]] with *Proposition: Basis-Mapping Characterization of Invertible Operators* determines precisely when a linear map defined on a subspace $U \subseteq V$ can be extended to an invertible operator on the entire space $V$:
+Combining [[Chapter 2 - Bases|Extension of a Linearly Independent List to a Basis]] with the Basis-Mapping Characterization of Invertible Operators determines precisely when a linear map defined on a subspace $U \subseteq V$ can be extended to an invertible operator on the entire space $V$:
 $$
 \begin{align}
 & \textbf{Proposition: Invertible Extension Criterion for Injective Maps on Subspaces} \\[5mm]
@@ -157,7 +157,7 @@ $$
 $$
 (see [[Proof of Invertible Extension Criterion for Injective Maps on Subspaces]])
 
-Whereas *Theorem: Factorization Criteria via Null-Space and Range Inclusions* in [[Chapter 2 - Null Spaces and Ranges]] characterized one-sided factorizations $S = ET$ and $S = TE$ via subspace inclusions $\operatorname{null} T \subseteq \operatorname{null} S$ and $\operatorname{range} S \subseteq \operatorname{range} T$, upgrading the inclusions to exact equalities makes the factoring operators invertible. Moreover, two-sided equivalence $S = E_2 T E_1$ holds if and only if $S$ and $T$ share the exact same nullity (and hence, by *Theorem: The Fundamental Theorem of Linear Maps*, the exact same rank):
+Whereas [[Chapter 2 - Null Spaces and Ranges|Factorization Criteria via Null-Space and Range Inclusions]] characterized one-sided factorizations $S = ET$ and $S = TE$ via subspace inclusions $\operatorname{null} T \subseteq \operatorname{null} S$ and $\operatorname{range} S \subseteq \operatorname{range} T$, upgrading the inclusions to exact equalities makes the factoring operators invertible. Moreover, two-sided equivalence $S = E_2 T E_1$ holds if and only if $S$ and $T$ share the exact same nullity (and hence, by the [[Chapter 2 - Null Spaces and Ranges|Fundamental Theorem of Linear Maps]], the exact same rank):
 $$
 \begin{align}
 & \textbf{Theorem: Equivalence of Linear Maps under Left, Right, and Two-Sided Invertible Operators} \\[5mm]
@@ -189,7 +189,7 @@ $$
 >[!danger]+ Intuition: Isomorphism as Linear Relabeling
 >The terms "isomorphism" and "invertible linear map" refer to the identical mathematical object. One writes "invertible linear map" when emphasizing solving $Tv = w$ or reversing an operation, and "isomorphism" when emphasizing that $V$ and $W$ are indistinguishable as vector spaces over $\mathbb{F}$, differing only in how their elements are named.
 
-For finite-dimensional vector spaces, a single nonnegative integer—the dimension defined in [[Chapter 3 - Dimension]]—completely classifies vector spaces up to isomorphism:
+For finite-dimensional vector spaces, a single nonnegative integer—the [[Chapter 3 - Dimension|dimension]]—completely classifies vector spaces up to isomorphism:
 $$
 \begin{gather}
 \textbf{Theorem: Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism} \\[5mm]
@@ -201,7 +201,7 @@ $$
 In particular, every $n$-dimensional vector space $V$ over $\mathbb{F}$ is isomorphic to $\mathbb{F}^n$; for example, for every nonnegative integer $m$, the polynomial space $\mathcal{P}_m(\mathbb{F})$ has dimension $m + 1$ and satisfies $\mathcal{P}_m(\mathbb{F}) \cong \mathbb{F}^{m+1}$.
 
 >[!info]+ Remark: Non-Canonical Isomorphisms and the Role of Abstract Vector Spaces
->Although *Theorem: Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism* guarantees that every $n$-dimensional vector space $V$ over $\mathbb{F}$ satisfies $V \cong \mathbb{F}^n$, that isomorphism is *non-canonical* (basis-dependent): constructing an explicit map $V \to \mathbb{F}^n$ requires choosing an arbitrary basis $v_1, \dots, v_n$ of $V$, and different basis choices yield different isomorphisms.
+>Although Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism guarantees that every $n$-dimensional vector space $V$ over $\mathbb{F}$ satisfies $V \cong \mathbb{F}^n$, that isomorphism is *non-canonical* (basis-dependent): constructing an explicit map $V \to \mathbb{F}^n$ requires choosing an arbitrary basis $v_1, \dots, v_n$ of $V$, and different basis choices yield different isomorphisms.
 >
 >Moreover, investigating $\mathbb{F}^n$ immediately generates auxiliary vector spaces such as $\operatorname{null} T$, $\operatorname{range} T$, subspaces of polynomials, and spaces of linear maps $\mathcal{L}(V, W)$. Forcing these naturally occurring spaces into coordinates of $\mathbb{F}^m$ via an arbitrary basis obscures intrinsic properties—such as polynomial degree or operator composition—whereas working directly in the abstract space preserves its natural structure.
 
@@ -217,7 +217,7 @@ $$
 (see [[Proof of Isomorphic Section of a Surjective Linear Map]])
 
 ### Matrix Isomorphism and Dimensions of Linear-Map Subspaces
-Once bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_m$ of $W$ are fixed, *Proposition: Linearity of Matrix Representation* in [[Chapter 3 - Matrices]] showed that the matrix assignment $T \mapsto \mathcal{M}(T)$ is a linear map from $\mathcal{L}(V, W)$ to the matrix space $\mathbb{F}^{m, n}$. Combining *Lemma: The Linear Map Lemma* with *Theorem: Unique Representation Criterion for a Basis* demonstrates that $\mathcal{M}$ is both injective and surjective, establishing an isomorphism between operator space and matrix space:
+Once bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_m$ of $W$ are fixed, [[Chapter 3 - Matrices|Linearity of Matrix Representation]] showed that the matrix assignment $T \mapsto \mathcal{M}(T)$ is a linear map from $\mathcal{L}(V, W)$ to the matrix space $\mathbb{F}^{m, n}$. Combining the [[Chapter 1 - Vector Space of Linear Maps|Linear Map Lemma]] with the [[Chapter 2 - Bases|Unique Representation Criterion for a Basis]] demonstrates that $\mathcal{M}$ is both injective and surjective, establishing an isomorphism between operator space and matrix space:
 $$
 \begin{align}
 & \textbf{Theorem: Matrix-Representation Isomorphism between } \mathcal{L}(V, W) \textbf{ and } \mathbb{F}^{m, n} \\[5mm]
@@ -228,7 +228,7 @@ $$
 $$
 (see [[Proof of Matrix-Representation Isomorphism]])
 
-Combining *Theorem: Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$* with *Theorem: Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism* and *Proposition: Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$* from [[Chapter 3 - Matrices]] yields the exact dimension of $\mathcal{L}(V, W)$ (extending directly to the degenerate zero-space cases $\dim V = 0$ or $\dim W = 0$, where $\mathcal{L}(V, W) = \{0_{\mathcal{L}(V, W)}\}$):
+Combining the Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$ with Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism and [[Chapter 3 - Matrices|Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$]] yields the exact dimension of $\mathcal{L}(V, W)$ (extending directly to the degenerate zero-space cases $\dim V = 0$ or $\dim W = 0$, where $\mathcal{L}(V, W) = \{0_{\mathcal{L}(V, W)}\}$):
 $$
 \begin{align}
 & \textbf{Corollary: Dimension of the Space of Linear Maps} \\[5mm]
@@ -238,7 +238,7 @@ $$
 $$
 (see [[Proof of Dimension of the Space of Linear Maps]])
 
-Whereas *Theorem: Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism* produces basis-dependent isomorphisms, the correspondence between an arbitrary vector space $V$ and the space of linear maps $\mathcal{L}(\mathbb{F}, V)$ from the scalar field $\mathbb{F}$ into $V$ is *canonical*—requiring no choice of basis and holding in infinite dimensions as well:
+Whereas Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism produces basis-dependent isomorphisms, the correspondence between an arbitrary vector space $V$ and the space of linear maps $\mathcal{L}(\mathbb{F}, V)$ from the scalar field $\mathbb{F}$ into $V$ is *canonical*—requiring no choice of basis and holding in infinite dimensions as well:
 $$
 \begin{align}
 & \textbf{Proposition: Canonical Isomorphism between } V \textbf{ and } \mathcal{L}(\mathbb{F}, V) \\[5mm]
@@ -249,7 +249,7 @@ $$
 $$
 (see [[Proof of Canonical Isomorphism between a Vector Space and Linear Maps from the Scalar Field]])
 
-Applying *Theorem: The Fundamental Theorem of Linear Maps* and *Corollary: Dimension of the Space of Linear Maps* to the restriction map $\Phi : \mathcal{L}(V, W) \to \mathcal{L}(U, W)$ given by $\Phi(T) := T|_U$ computes the exact dimension of the subspace of linear maps that annihilate a prescribed subspace $U \subseteq V$:
+Applying the [[Chapter 2 - Null Spaces and Ranges|Fundamental Theorem of Linear Maps]] and Dimension of the Space of Linear Maps to the restriction map $\Phi : \mathcal{L}(V, W) \to \mathcal{L}(U, W)$ given by $\Phi(T) := T|_U$ computes the exact dimension of the subspace of linear maps that annihilate a prescribed subspace $U \subseteq V$:
 $$
 \begin{align}
 & \textbf{Proposition: Dimension of the Subspace of Linear Maps Vanishing on a Subspace} \\[5mm]
@@ -304,7 +304,7 @@ Just as with $\mathcal{M}(T)$, the coordinate matrix $\mathcal{M}(v)$ depends on
 >\end{gather}
 >$$
 
-Using the column-slice notation $A_{\cdot, k}$ from *Definition: Row and Column Slices of a Matrix* in [[Chapter 3 - Matrices]], the $k$-th column of $\mathcal{M}(T)$ is precisely the coordinate matrix of $T v_k$ with respect to the codomain basis $w_1, \dots, w_m$:
+Using the column-slice notation $A_{\cdot, k}$ from [[Chapter 3 - Matrices|Row and Column Slices of a Matrix]], the $k$-th column of $\mathcal{M}(T)$ is precisely the coordinate matrix of $T v_k$ with respect to the codomain basis $w_1, \dots, w_m$:
 $$
 \begin{align}
 & \textbf{Proposition: Columns of } \mathcal{M}(T) \textbf{ as Coordinate Matrices of Basis Images} \\[5mm]
@@ -316,7 +316,7 @@ $$
 $$
 (see [[Proof of Columns of Matrix of a Linear Map as Basis Image Coordinates]])
 
-Combining *Proposition: Columns of $\mathcal{M}(T)$ as Coordinate Matrices of Basis Images* with *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* from [[Chapter 3 - Matrices]] establishes the fundamental bridge between abstract operator evaluation and matrix multiplication:
+Combining Columns of $\mathcal{M}(T)$ as Coordinate Matrices of Basis Images with [[Chapter 3 - Matrices|Matrix-Vector Products as Linear Combinations of Columns and Rows]] establishes the fundamental bridge between abstract operator evaluation and matrix multiplication:
 $$
 \begin{align}
 & \textbf{Theorem: Action of a Linear Map via Matrix Multiplication} \\[5mm]
@@ -362,7 +362,7 @@ write "$\\text{commutes}$" at (5.7, 3.45) in red, above
 >[!danger]+ Intuition: Abstract Linear Maps as Matrix Multiplications After Relabeling
 >The commutative diagram above shows that once bases are chosen, every finite-dimensional linear map $T \in \mathcal{L}(V, W)$ behaves identically to left-multiplication by $\mathcal{M}(T)$ on column vectors. Passing from $V$ to $\mathbb{F}^{n, 1}$ via the coordinate isomorphism $\mathcal{M}$, multiplying on the left by $\mathcal{M}(T)$, and decoding back into $W$ produces the exact same vector $Tv \in W$ as evaluating $T$ directly.
 
-Applying *Theorem: Action of a Linear Map via Matrix Multiplication* with the standard bases on the column spaces $\mathbb{F}^{n, 1}$ and $\mathbb{F}^{m, 1}$ shows conversely that every linear map from $\mathbb{F}^{n, 1}$ to $\mathbb{F}^{m, 1}$ is given by left-multiplication by a matrix:
+Applying Action of a Linear Map via Matrix Multiplication with the standard bases on the column spaces $\mathbb{F}^{n, 1}$ and $\mathbb{F}^{m, 1}$ shows conversely that every linear map from $\mathbb{F}^{n, 1}$ to $\mathbb{F}^{m, 1}$ is given by left-multiplication by a matrix:
 $$
 \begin{align}
 & \textbf{Proposition: Matrix-Multiplication Representation of Linear Maps on Column Spaces} \\[5mm]
@@ -373,7 +373,7 @@ $$
 $$
 (see [[Proof of Matrix-Multiplication Representation of Linear Maps on Column Spaces]])
 
-Because the coordinate-matrix map $w \mapsto \mathcal{M}(w)$ restricts to an isomorphism from $\operatorname{range} T = \operatorname{span}(Tv_1, \dots, Tv_n)$ onto the column span $\operatorname{span}(\mathcal{M}(T)_{\cdot, 1}, \dots, \mathcal{M}(T)_{\cdot, n})$ inside $\mathbb{F}^{m, 1}$, the coordinate-free dimension of $\operatorname{range} T$ matches the matrix rank defined in [[Chapter 3 - Matrices]] regardless of which bases are chosen:
+Because the coordinate-matrix map $w \mapsto \mathcal{M}(w)$ restricts to an isomorphism from $\operatorname{range} T = \operatorname{span}(Tv_1, \dots, Tv_n)$ onto the column span $\operatorname{span}(\mathcal{M}(T)_{\cdot, 1}, \dots, \mathcal{M}(T)_{\cdot, n})$ inside $\mathbb{F}^{m, 1}$, the coordinate-free dimension of $\operatorname{range} T$ matches the [[Chapter 3 - Matrices|matrix rank]] regardless of which bases are chosen:
 $$
 \begin{align}
 & \textbf{Theorem: Equality of Range Dimension and Matrix Rank} \\[5mm]
@@ -409,7 +409,7 @@ $$
 $$
 Notice that for every square matrix $A \in \mathbb{F}^{n, n}$, direct multiplication yields $A I_n = I_n A = A$, and with respect to any basis $(v_1, \dots, v_n)$ of an $n$-dimensional space $V$, $\mathcal{M}(I_V, (v_1, \dots, v_n)) = I_n$.
 
-Mirroring *Proposition: Uniqueness and Algebraic Laws of Operator Inverses* and *Proposition: Equivalence of Left and Right Inverses on Equidimensional Spaces* via *Theorem: Matrix of a Product of Linear Maps* in [[Chapter 3 - Matrices]] yields the algebraic laws of matrix inverses, the equivalence between operator invertibility and matrix invertibility, and one-sided invertibility for square matrices:
+Mirroring Uniqueness and Algebraic Laws of Operator Inverses and Equivalence of Left and Right Inverses on Equidimensional Spaces via [[Chapter 3 - Matrices|Matrix of a Product of Linear Maps]] yields the algebraic laws of matrix inverses, the equivalence between operator invertibility and matrix invertibility, and one-sided invertibility for square matrices:
 $$
 \begin{align}
 & \textbf{Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices} \\[5mm]
@@ -424,7 +424,7 @@ $$
 $$
 (see [[Proof of Algebraic Laws and One-Sided Invertibility of Square Matrices]])
 
-Consider next the matrix of the identity operator $I_V \in \mathcal{L}(V)$ with respect to *two different bases* $u_1, \dots, u_n$ and $v_1, \dots, v_n$ of $V$. By *Definition: Matrix of a Linear Map* in [[Chapter 3 - Matrices]], the $k$-th column of $\mathcal{M}(I_V, (u_1, \dots, u_n), (v_1, \dots, v_n))$ consists of the scalars expressing $I_V u_k = u_k$ as a linear combination of $v_1, \dots, v_n$. Applying *Theorem: Matrix of a Product of Linear Maps* to $I_V \circ I_V = I_V$ across the two bases shows that reversing the bases inverts the change-of-basis matrix:
+Consider next the matrix of the identity operator $I_V \in \mathcal{L}(V)$ with respect to *two different bases* $u_1, \dots, u_n$ and $v_1, \dots, v_n$ of $V$. By [[Chapter 3 - Matrices|the definition of the matrix of a linear map]], the $k$-th column of $\mathcal{M}(I_V, (u_1, \dots, u_n), (v_1, \dots, v_n))$ consists of the scalars expressing $I_V u_k = u_k$ as a linear combination of $v_1, \dots, v_n$. Applying [[Chapter 3 - Matrices|Matrix of a Product of Linear Maps]] to $I_V \circ I_V = I_V$ across the two bases shows that reversing the bases inverts the change-of-basis matrix:
 $$
 \begin{align}
 & \textbf{Proposition: Invertibility of Change-of-Basis Matrices} \\[5mm]
@@ -449,7 +449,7 @@ $$
 >\begin{pmatrix} 4 & 5 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} \frac{3}{2} & -\frac{5}{2} \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 6 - 5 & -10 + 10 \\ 3 - 3 & -5 + 6 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}. \tag{8}
 >\end{gather}
 >$$
->By item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices* and *Proposition: Invertibility of Change-of-Basis Matrices*, step 8 yields the reversed change-of-basis matrix directly:
+>By item 5 of Algebraic Laws and One-Sided Invertibility of Square Matrices and Invertibility of Change-of-Basis Matrices, step 8 yields the reversed change-of-basis matrix directly:
 >$$
 >\begin{gather}
 >\mathcal{M}\big(I_{\mathbb{F}^2}, ((1, 0), (0, 1)), ((4, 2), (5, 3))\big) = \begin{pmatrix} \frac{3}{2} & -\frac{5}{2} \\ -1 & 2 \end{pmatrix}. \tag{9}
@@ -458,7 +458,7 @@ $$
 >One verifies step 9 directly by checking $(1, 0) = \frac{3}{2}(4, 2) - 1(5, 3)$ and $(0, 1) = -\frac{5}{2}(4, 2) + 2(5, 3)$.
 
 ### Change-of-Basis Formula, Matrix Similarity, and Basis Invariance
-Using *Theorem: Matrix of a Product of Linear Maps* to factor $T = I_V \circ T \circ I_V$ across two bases $(u_1, \dots, u_n)$ and $(v_1, \dots, v_n)$ of $V$ relates the two matrix representations of $T$ by conjugation with the change-of-basis matrix:
+Using [[Chapter 3 - Matrices|Matrix of a Product of Linear Maps]] to factor $T = I_V \circ T \circ I_V$ across two bases $(u_1, \dots, u_n)$ and $(v_1, \dots, v_n)$ of $V$ relates the two matrix representations of $T$ by conjugation with the change-of-basis matrix:
 $$
 \begin{align}
 & \textbf{Theorem: Change-of-Basis Formula} \\[5mm]
@@ -504,12 +504,12 @@ write "$A = C^{-1}BC$" at (6.0, 3.55) in purple, above
 ```
 
 >[!info]+ Remark: Matrix Similarity as an Equivalence Relation on $\mathbb{F}^{n, n}$
->Two square matrices $A, B \in \mathbb{F}^{n, n}$ are called *similar*, written $A \sim B$, if there exists an invertible matrix $C \in \mathbb{F}^{n, n}$ such that $A = C^{-1} B C$. Verifying the three properties of *Definition: Equivalence Relation* in [[Chapter 3 - Cartesian Products and Relations]] shows that $\sim$ is an equivalence relation on $\mathbb{F}^{n, n}$:
+>Two square matrices $A, B \in \mathbb{F}^{n, n}$ are called *similar*, written $A \sim B$, if there exists an invertible matrix $C \in \mathbb{F}^{n, n}$ such that $A = C^{-1} B C$. Verifying the three properties of [[Chapter 3 - Cartesian Products and Relations|an equivalence relation]] shows that $\sim$ is an equivalence relation on $\mathbb{F}^{n, n}$:
 >1. **Reflexivity:** Taking $C = I_n$ gives $A = I_n^{-1} A I_n$, so $A \sim A$.
 >2. **Symmetry:** If $A = C^{-1} B C$, then multiplying on the left by $C$ and on the right by $C^{-1}$ yields $B = C A C^{-1} = (C^{-1})^{-1} A (C^{-1})$, so $B \sim A$.
->3. **Transitivity:** If $A = C_1^{-1} B C_1$ and $B = C_2^{-1} D C_2$, then $A = C_1^{-1} C_2^{-1} D C_2 C_1 = (C_2 C_1)^{-1} D (C_2 C_1)$ by item 3 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, so $A \sim D$.
+>3. **Transitivity:** If $A = C_1^{-1} B C_1$ and $B = C_2^{-1} D C_2$, then $A = C_1^{-1} C_2^{-1} D C_2 C_1 = (C_2 C_1)^{-1} D (C_2 C_1)$ by item 3 of Algebraic Laws and One-Sided Invertibility of Square Matrices, so $A \sim D$.
 >
->By *Theorem: Change-of-Basis Formula*, two square matrices $A, B \in \mathbb{F}^{n, n}$ are similar if and only if they represent the exact same linear operator $T \in \mathcal{L}(V)$ with respect to possibly different bases of an $n$-dimensional space $V$.
+>By the Change-of-Basis Formula, two square matrices $A, B \in \mathbb{F}^{n, n}$ are similar if and only if they represent the exact same linear operator $T \in \mathcal{L}(V)$ with respect to possibly different bases of an $n$-dimensional space $V$.
 
 When an operator $T \in \mathcal{L}(V)$ is invertible and a single basis $(v_1, \dots, v_n)$ of $V$ is fixed, passing to matrices converts the operator inverse $T^{-1}$ directly into the matrix inverse of $\mathcal{M}(T)$:
 $$
@@ -522,7 +522,7 @@ $$
 $$
 (see [[Proof of Matrix of an Inverse Operator]])
 
-Finally, *Theorem: Change-of-Basis Formula* together with *Theorem: Center of the Operator Algebra $\mathcal{L}(V)$* in [[Chapter 1 - Vector Space of Linear Maps]] shows that scalar multiples of the identity operator are the *only* operators whose matrix representation remains completely invariant across every choice of basis of $V$:
+Finally, the Change-of-Basis Formula together with the [[Chapter 1 - Vector Space of Linear Maps|Center of the Operator Algebra $\mathcal{L}(V)$]] shows that scalar multiples of the identity operator are the *only* operators whose matrix representation remains completely invariant across every choice of basis of $V$:
 $$
 \begin{align}
 & \textbf{Proposition: Basis-Invariance Characterization of Scalar Operators} \\[5mm]
@@ -547,22 +547,22 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Verify that $(u_1, u_2)$ is a basis of $\mathbb{R}^2$, compute the change-of-basis matrix $C := \mathcal{M}\big(I_{\mathbb{R}^2}, (u_1, u_2), (v_1, v_2)\big)$, and determine $C^{-1}$ via *Proposition: Invertibility of Change-of-Basis Matrices*.
->2. Apply *Theorem: Change-of-Basis Formula* to transform the global strain-rate matrix $B$ in step 10 into the material fiber-axis matrix $A := \mathcal{M}\big(T, (u_1, u_2)\big) = C^{-1} B C$, and verify the result directly by evaluating $T u_1$ and $T u_2$.
->3. For a fiber-aligned velocity field $w = 3 u_1 - u_2$, compute the coordinate matrix $\mathcal{M}(Tw)$ in the fiber basis $(u_1, u_2)$ using *Theorem: Action of a Linear Map via Matrix Multiplication* and confirm consistency with global laboratory coordinates.
+>1. Verify that $(u_1, u_2)$ is a basis of $\mathbb{R}^2$, compute the change-of-basis matrix $C := \mathcal{M}\big(I_{\mathbb{R}^2}, (u_1, u_2), (v_1, v_2)\big)$, and determine $C^{-1}$ via Invertibility of Change-of-Basis Matrices.
+>2. Apply the Change-of-Basis Formula to transform the global strain-rate matrix $B$ in step 10 into the material fiber-axis matrix $A := \mathcal{M}\big(T, (u_1, u_2)\big) = C^{-1} B C$, and verify the result directly by evaluating $T u_1$ and $T u_2$.
+>3. For a fiber-aligned velocity field $w = 3 u_1 - u_2$, compute the coordinate matrix $\mathcal{M}(Tw)$ in the fiber basis $(u_1, u_2)$ using Action of a Linear Map via Matrix Multiplication and confirm consistency with global laboratory coordinates.
 >
 >**Solution:**
 >
 >**Step 1: Basis Verification and Change-of-Basis Matrices $C$ and $C^{-1}$:**
->Suppose $c_1 u_1 + c_2 u_2 = (0, 0)$. Substituting $u_1 = (2, 1)$ and $u_2 = (1, 1)$ gives $(2c_1 + c_2,\, c_1 + c_2) = (0, 0)$, whence subtracting the second component from the first forces $c_1 = 0$, and then $c_2 = 0$. Because $\dim \mathbb{R}^2 = 2$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $(u_1, u_2)$ is a basis of $\mathbb{R}^2$.
+>Suppose $c_1 u_1 + c_2 u_2 = (0, 0)$. Substituting $u_1 = (2, 1)$ and $u_2 = (1, 1)$ gives $(2c_1 + c_2,\, c_1 + c_2) = (0, 0)$, whence subtracting the second component from the first forces $c_1 = 0$, and then $c_2 = 0$. Because $\dim \mathbb{R}^2 = 2$, the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] criterion certifies that $(u_1, u_2)$ is a basis of $\mathbb{R}^2$.
 >
->Because $I_{\mathbb{R}^2} u_1 = 2v_1 + 1v_2$ and $I_{\mathbb{R}^2} u_2 = 1v_1 + 1v_2$, *Definition: Matrix of a Linear Map* in [[Chapter 3 - Matrices]] gives:
+>Because $I_{\mathbb{R}^2} u_1 = 2v_1 + 1v_2$ and $I_{\mathbb{R}^2} u_2 = 1v_1 + 1v_2$, [[Chapter 3 - Matrices|the definition of the matrix of a linear map]] gives:
 >$$
 >\begin{gather}
 >C = \mathcal{M}\big(I_{\mathbb{R}^2}, (u_1, u_2), (v_1, v_2)\big) = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}. \tag{11}
 >\end{gather}
 >$$
->Expressing the global basis vectors in $(u_1, u_2)$ yields $v_1 = (1, 0) = 1u_1 - 1u_2$ and $v_2 = (0, 1) = -1u_1 + 2u_2$. By *Proposition: Invertibility of Change-of-Basis Matrices*:
+>Expressing the global basis vectors in $(u_1, u_2)$ yields $v_1 = (1, 0) = 1u_1 - 1u_2$ and $v_2 = (0, 1) = -1u_1 + 2u_2$. By Invertibility of Change-of-Basis Matrices:
 >$$
 >\begin{gather}
 >C^{-1} = \mathcal{M}\big(I_{\mathbb{R}^2}, (v_1, v_2), (u_1, u_2)\big) = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}. \tag{12}
@@ -571,7 +571,7 @@ $$
 >Multiplying step 11 and step 12 confirms $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2$.
 >
 >**Step 2: Application of the Change-of-Basis Formula $A = C^{-1}BC$:**
->Applying *Theorem: Change-of-Basis Formula* with step 10, step 11, and step 12 produces:
+>Applying the Change-of-Basis Formula with step 10, step 11, and step 12 produces:
 >$$
 >\begin{gather}
 >BC = \begin{pmatrix} 3 & 2 \\ -1 & 4 \end{pmatrix} \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 8 & 5 \\ 2 & 3 \end{pmatrix}, \tag{13}
@@ -586,7 +586,7 @@ $$
 >Cross-checking step 14 directly in the laboratory coordinates via $B$ gives $Tu_1 = (3\cdot 2 + 2\cdot 1,\, -1\cdot 2 + 4\cdot 1) = (8, 2) = 6u_1 - 4u_2$ and $Tu_2 = (3\cdot 1 + 2\cdot 1,\, -1\cdot 1 + 4\cdot 1) = (5, 3) = 2u_1 + 1u_2$, matching both columns of $A$ in step 14.
 >
 >**Step 3: Strain-Rate Action in Fiber and Laboratory Coordinates:**
->For $w = 3u_1 - u_2$, the coordinate matrix with respect to $(u_1, u_2)$ is $\mathcal{M}_u(w) = \begin{pmatrix} 3 \\ -1 \end{pmatrix}$. By *Theorem: Action of a Linear Map via Matrix Multiplication* applied to step 14:
+>For $w = 3u_1 - u_2$, the coordinate matrix with respect to $(u_1, u_2)$ is $\mathcal{M}_u(w) = \begin{pmatrix} 3 \\ -1 \end{pmatrix}$. By Action of a Linear Map via Matrix Multiplication applied to step 14:
 >$$
 >\begin{gather}
 >\mathcal{M}_u(Tw) = A\,\mathcal{M}_u(w) = \begin{pmatrix} 6 & 2 \\ -4 & 1 \end{pmatrix} \begin{pmatrix} 3 \\ -1 \end{pmatrix} = \begin{pmatrix} 16 \\ -13 \end{pmatrix}. \tag{15}
@@ -607,7 +607,7 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Prove that $\operatorname{null} T = \{0_{\mathcal{P}_3(\mathbb{R})}\}$ and invoke *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* and *Definition: Isomorphism and Isomorphic Vector Spaces* to conclude that $T$ is an isomorphism $\mathcal{P}_3(\mathbb{R}) \cong \mathbb{R}^4$.
+>1. Prove that $\operatorname{null} T = \{0_{\mathcal{P}_3(\mathbb{R})}\}$ and invoke the Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces and the Isomorphism and Isomorphic Vector Spaces definition to conclude that $T$ is an isomorphism $\mathcal{P}_3(\mathbb{R}) \cong \mathbb{R}^4$.
 >2. Compute the four Lagrange interpolation polynomials $L_k := T^{-1}(e_{k+1}) \in \mathcal{P}_3(\mathbb{R})$ ($k \in \{0, 1, 2, 3\}$) corresponding to the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$, and write the explicit formula for $T^{-1}(y_0, y_1, y_2, y_3)$.
 >3. Reconstruct the unique pulse $p = T^{-1}(2, 1, 2, 17)$, and verify that the matrices $\mathcal{M}\big(T, (1, x, x^2, x^3), (e_1, e_2, e_3, e_4)\big)$ and $\mathcal{M}\big(T^{-1}, (e_1, e_2, e_3, e_4), (1, x, x^2, x^3)\big)$ are inverses of each other.
 >
@@ -620,10 +620,10 @@ $$
 >-a_1 + a_2 - a_3 = 0, \qquad a_1 + a_2 + a_3 = 0, \qquad 2a_1 + 4a_2 + 8a_3 = 0. \tag{17}
 >\end{gather}
 >$$
->Adding the first two equations of step 17 yields $2a_2 = 0$, so $a_2 = 0$ and $a_3 = -a_1$. Substituting into the third equation gives $2a_1 - 8a_1 = -6a_1 = 0$, forcing $a_1 = 0$ and hence $a_3 = 0$. Thus $\operatorname{null} T = \{0_{\mathcal{P}_3(\mathbb{R})}\}$, so $T$ is injective by *Theorem: Null-Space Criterion for Injectivity* in [[Chapter 2 - Null Spaces and Ranges]]. Because $\dim \mathcal{P}_3(\mathbb{R}) = 4 = \dim \mathbb{R}^4$, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* certifies that $T$ is invertible; by *Definition: Isomorphism and Isomorphic Vector Spaces*, $T$ is an isomorphism $\mathcal{P}_3(\mathbb{R}) \cong \mathbb{R}^4$.
+>Adding the first two equations of step 17 yields $2a_2 = 0$, so $a_2 = 0$ and $a_3 = -a_1$. Substituting into the third equation gives $2a_1 - 8a_1 = -6a_1 = 0$, forcing $a_1 = 0$ and hence $a_3 = 0$. Thus $\operatorname{null} T = \{0_{\mathcal{P}_3(\mathbb{R})}\}$, so $T$ is injective by the [[Chapter 2 - Null Spaces and Ranges|Null-Space Criterion for Injectivity]]. Because $\dim \mathcal{P}_3(\mathbb{R}) = 4 = \dim \mathbb{R}^4$, the Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces certifies that $T$ is invertible; by the Isomorphism and Isomorphic Vector Spaces definition, $T$ is an isomorphism $\mathcal{P}_3(\mathbb{R}) \cong \mathbb{R}^4$.
 >
 >**Step 2: Explicit Inverse $T^{-1}$ via Lagrange Basis Polynomials:**
->By *Proposition: Uniqueness and Algebraic Laws of Operator Inverses*, $T^{-1} \in \mathcal{L}(\mathbb{R}^4, \mathcal{P}_3(\mathbb{R}))$ is uniquely determined by its action $L_k := T^{-1}(e_{k+1})$ on the standard basis of $\mathbb{R}^4$. Requiring $L_0$ to vanish at $0, 1, 2$ and satisfy $L_0(-1) = 1$, and analogously for $L_1, L_2, L_3$, produces:
+>By Uniqueness and Algebraic Laws of Operator Inverses, $T^{-1} \in \mathcal{L}(\mathbb{R}^4, \mathcal{P}_3(\mathbb{R}))$ is uniquely determined by its action $L_k := T^{-1}(e_{k+1})$ on the standard basis of $\mathbb{R}^4$. Requiring $L_0$ to vanish at $0, 1, 2$ and satisfy $L_0(-1) = 1$, and analogously for $L_1, L_2, L_3$, produces:
 >$$
 >\begin{align}
 >L_0(x) &= -\frac{1}{6} x(x - 1)(x - 2) = -\frac{1}{3} x + \frac{1}{2} x^2 - \frac{1}{6} x^3, \\[2mm]
@@ -632,7 +632,7 @@ $$
 >L_3(x) &= \frac{1}{6}(x + 1)x(x - 1) = -\frac{1}{6} x + \frac{1}{6} x^3. \tag{18}
 >\end{align}
 >$$
->Direct substitution confirms $T(L_k) = e_{k+1}$ for each $k \in \{0, 1, 2, 3\}$. By linearity (*Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* in [[Chapter 1 - Vector Space of Linear Maps]]):
+>Direct substitution confirms $T(L_k) = e_{k+1}$ for each $k \in \{0, 1, 2, 3\}$. By [[Chapter 1 - Vector Space of Linear Maps|linearity]]:
 >$$
 >\begin{gather}
 >T^{-1}(y_0, y_1, y_2, y_3) = y_0 L_0 + y_1 L_1 + y_2 L_2 + y_3 L_3. \tag{19}
@@ -656,7 +656,7 @@ $$
 >M := \mathcal{M}(T) = \begin{pmatrix} 1 & -1 & 1 & -1 \\ 1 & 0 & 0 & 0 \\ 1 & 1 & 1 & 1 \\ 1 & 2 & 4 & 8 \end{pmatrix}, \qquad N := \mathcal{M}(T^{-1}) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ -\frac{1}{3} & -\frac{1}{2} & 1 & -\frac{1}{6} \\ \frac{1}{2} & -1 & \frac{1}{2} & 0 \\ -\frac{1}{6} & \frac{1}{2} & -\frac{1}{2} & \frac{1}{6} \end{pmatrix}. \tag{21}
 >\end{gather}
 >$$
->Multiplying the matrices in step 21 yields $M N = I_4$; by item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, $N M = I_4$ as well, confirming $N = M^{-1}$.
+>Multiplying the matrices in step 21 yields $M N = I_4$; by item 5 of Algebraic Laws and One-Sided Invertibility of Square Matrices, $N M = I_4$ as well, confirming $N = M^{-1}$.
 >
 >---
 
@@ -677,9 +677,9 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Show that the homogeneous system $G v = 0_{3, 1}$ associated with step 22 admits only the zero solution $v_1 = v_2 = v_3 = 0$, and apply *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* to deduce that every current injection $(c_1, c_2, c_3) \in \mathbb{R}^3$ induces a unique nodal voltage vector.
->2. Construct a right inverse $B \in \mathbb{R}^{3, 3}$ satisfying $GB = I_3$, apply item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices* to conclude $BG = I_3$ and $B = G^{-1}$, and solve for $v$ when $c = (2, 11, 5)$.
->3. Exhibit a nontrivial solution to the homogeneous floating system for $G_{\text{float}}$ in step 23, and apply *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* to demonstrate an inconsistent current injection $(c_1, c_2, c_3) \in \mathbb{R}^3$.
+>1. Show that the homogeneous system $G v = 0_{3, 1}$ associated with step 22 admits only the zero solution $v_1 = v_2 = v_3 = 0$, and apply Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems to deduce that every current injection $(c_1, c_2, c_3) \in \mathbb{R}^3$ induces a unique nodal voltage vector.
+>2. Construct a right inverse $B \in \mathbb{R}^{3, 3}$ satisfying $GB = I_3$, apply item 5 of Algebraic Laws and One-Sided Invertibility of Square Matrices to conclude $BG = I_3$ and $B = G^{-1}$, and solve for $v$ when $c = (2, 11, 5)$.
+>3. Exhibit a nontrivial solution to the homogeneous floating system for $G_{\text{float}}$ in step 23, and apply Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems to demonstrate an inconsistent current injection $(c_1, c_2, c_3) \in \mathbb{R}^3$.
 >
 >**Solution:**
 >
@@ -690,7 +690,7 @@ $$
 >3v_1 - v_2 = 0, \qquad -v_1 + 4v_2 - v_3 = 0, \qquad -v_2 + 3v_3 = 0. \tag{24}
 >\end{gather}
 >$$
->The first equation in step 24 gives $v_2 = 3v_1$, and substituting into the second gives $v_3 = 4v_2 - v_1 = 11v_1$. Substituting both into the third equation yields $-3v_1 + 33v_1 = 30 v_1 = 0$, forcing $v_1 = 0$, whence $v_2 = 0$ and $v_3 = 0$. Because the zero solution is the unique solution to step 24, *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* implies that for every $(c_1, c_2, c_3) \in \mathbb{R}^3$, the system $\sum_{k=1}^3 G_{j, k} v_k = c_j$ ($j = 1, 2, 3$) possesses a unique solution.
+>The first equation in step 24 gives $v_2 = 3v_1$, and substituting into the second gives $v_3 = 4v_2 - v_1 = 11v_1$. Substituting both into the third equation yields $-3v_1 + 33v_1 = 30 v_1 = 0$, forcing $v_1 = 0$, whence $v_2 = 0$ and $v_3 = 0$. Because the zero solution is the unique solution to step 24, Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems implies that for every $(c_1, c_2, c_3) \in \mathbb{R}^3$, the system $\sum_{k=1}^3 G_{j, k} v_k = c_j$ ($j = 1, 2, 3$) possesses a unique solution.
 >
 >**Step 2: Explicit Matrix Inverse via One-Sided Invertibility and Voltage Solution:**
 >Solving $3v_1 - v_2 = c_1$, $-v_1 + 4v_2 - v_3 = c_2$, and $-v_2 + 3v_3 = c_3$ by forward elimination yields $v_2 = 3v_1 - c_1$, $v_3 = 11v_1 - 4c_1 - c_2$, and $30 v_1 = 11c_1 + 3c_2 + c_3$, leading to:
@@ -705,7 +705,7 @@ $$
 >GB = \frac{1}{30} \begin{pmatrix} 33 - 3 & 9 - 9 & 3 - 3 \\ -11 + 12 - 1 & -3 + 36 - 3 & -1 + 12 - 11 \\ -3 + 3 & -9 + 9 & -3 + 33 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I_3. \tag{26}
 >\end{gather}
 >$$
->By item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, step 26 forces $BG = I_3$, so $G$ is invertible with $G^{-1} = B$. For the current injection $c = (2, 11, 5)$:
+>By item 5 of Algebraic Laws and One-Sided Invertibility of Square Matrices, step 26 forces $BG = I_3$, so $G$ is invertible with $G^{-1} = B$. For the current injection $c = (2, 11, 5)$:
 >$$
 >\begin{gather}
 >\begin{pmatrix} v_1 \\ v_2 \\ v_3 \end{pmatrix} = G^{-1} \begin{pmatrix} 2 \\ 11 \\ 5 \end{pmatrix} = \frac{1}{30} \begin{pmatrix} 22 + 33 + 5 \\ 6 + 99 + 15 \\ 2 + 33 + 55 \end{pmatrix} = \frac{1}{30} \begin{pmatrix} 60 \\ 120 \\ 90 \end{pmatrix} = \begin{pmatrix} 2 \\ 4 \\ 3 \end{pmatrix}. \tag{27}
@@ -714,7 +714,7 @@ $$
 >Checking step 27 in step 22 confirms $(3\cdot 2 - 4,\, -2 + 4\cdot 4 - 3,\, -4 + 3\cdot 3) = (2, 11, 5)$.
 >
 >**Step 3: Homogeneous Floating Mode and Inconsistent Current Injection:**
->For the floating matrix $G_{\text{float}}$ in step 23, the uniform potential $(v_1, v_2, v_3) = (1, 1, 1) \neq (0, 0, 0)$ satisfies $1 - 1 = 0$, $-1 + 2 - 1 = 0$, and $-1 + 1 = 0$. Because the homogeneous system has a nontrivial solution, the contrapositive of *Corollary: Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems* guarantees the existence of unsolvable inhomogeneous systems. Indeed, summing the three equations of $G_{\text{float}} v = c$ yields:
+>For the floating matrix $G_{\text{float}}$ in step 23, the uniform potential $(v_1, v_2, v_3) = (1, 1, 1) \neq (0, 0, 0)$ satisfies $1 - 1 = 0$, $-1 + 2 - 1 = 0$, and $-1 + 1 = 0$. Because the homogeneous system has a nontrivial solution, the contrapositive of Equivalence of Unique Homogeneous Solution and Universal Solvability for Square Linear Systems guarantees the existence of unsolvable inhomogeneous systems. Indeed, summing the three equations of $G_{\text{float}} v = c$ yields:
 >$$
 >\begin{gather}
 >(v_1 - v_2) + (-v_1 + 2v_2 - v_3) + (-v_2 + v_3) = 0 = c_1 + c_2 + c_3, \tag{28}
@@ -735,9 +735,9 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Compute the standard-basis matrix $\mathcal{M}(T) \in \mathbb{R}^{3, 3}$ of $T$ in step 29, prove that $T$ is invertible via *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces*, and verify item 4 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*.
->2. Derive the explicit inverse operator $T^{-1} \in \mathcal{L}(\mathbb{R}^3)$, compute $\mathcal{M}(T^{-1})$, and verify directly that $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$ in accordance with *Proposition: Matrix of an Inverse Operator*.
->3. Use *Theorem: Action of a Linear Map via Matrix Multiplication* on $\mathcal{M}(T^{-1})$ to recover the true angular rate $\omega = T^{-1} y$ from a raw sensor readout $y = (0.4, 0.3, 0.1)\,\text{rad}\cdot\text{s}^{-1}$.
+>1. Compute the standard-basis matrix $\mathcal{M}(T) \in \mathbb{R}^{3, 3}$ of $T$ in step 29, prove that $T$ is invertible via the Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces, and verify item 4 of Algebraic Laws and One-Sided Invertibility of Square Matrices.
+>2. Derive the explicit inverse operator $T^{-1} \in \mathcal{L}(\mathbb{R}^3)$, compute $\mathcal{M}(T^{-1})$, and verify directly that $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$ in accordance with Matrix of an Inverse Operator.
+>3. Use Action of a Linear Map via Matrix Multiplication on $\mathcal{M}(T^{-1})$ to recover the true angular rate $\omega = T^{-1} y$ from a raw sensor readout $y = (0.4, 0.3, 0.1)\,\text{rad}\cdot\text{s}^{-1}$.
 >
 >**Solution:**
 >
@@ -748,7 +748,7 @@ $$
 >\mathcal{M}(T) = \begin{pmatrix} 3 & 2 & 0 \\ 1 & 7 & 3 \\ 0 & 2 & 1 \end{pmatrix} \in \mathbb{R}^{3, 3}. \tag{30}
 >\end{gather}
 >$$
->Suppose $\omega \in \operatorname{null} T$, so $3\omega_1 + 2\omega_2 = 0$, $\omega_1 + 7\omega_2 + 3\omega_3 = 0$, and $2\omega_2 + \omega_3 = 0$. Substituting $\omega_3 = -2\omega_2$ into the second equation gives $\omega_1 + \omega_2 = 0$, whence $\omega_1 = -\omega_2$. Substituting into the first equation yields $-3\omega_2 + 2\omega_2 = -\omega_2 = 0$, forcing $\omega_2 = 0$, $\omega_1 = 0$, and $\omega_3 = 0$. Thus $\operatorname{null} T = \{0_{\mathbb{R}^3}\}$, so $T$ is injective. Since $\mathbb{R}^3$ is finite-dimensional, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* establishes that $T$ is invertible, and item 4 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices* guarantees that $\mathcal{M}(T)$ in step 30 is an invertible matrix.
+>Suppose $\omega \in \operatorname{null} T$, so $3\omega_1 + 2\omega_2 = 0$, $\omega_1 + 7\omega_2 + 3\omega_3 = 0$, and $2\omega_2 + \omega_3 = 0$. Substituting $\omega_3 = -2\omega_2$ into the second equation gives $\omega_1 + \omega_2 = 0$, whence $\omega_1 = -\omega_2$. Substituting into the first equation yields $-3\omega_2 + 2\omega_2 = -\omega_2 = 0$, forcing $\omega_2 = 0$, $\omega_1 = 0$, and $\omega_3 = 0$. Thus $\operatorname{null} T = \{0_{\mathbb{R}^3}\}$, so $T$ is injective. Since $\mathbb{R}^3$ is finite-dimensional, the Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces establishes that $T$ is invertible, and item 4 of Algebraic Laws and One-Sided Invertibility of Square Matrices guarantees that $\mathcal{M}(T)$ in step 30 is an invertible matrix.
 >
 >**Step 2: Explicit Inverse Operator $T^{-1}$ and Verification of $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$:**
 >To solve $T(\omega_1, \omega_2, \omega_3) = (y_1, y_2, y_3)$ for arbitrary $(y_1, y_2, y_3) \in \mathbb{R}^3$, isolate $\omega_3 = y_3 - 2\omega_2$ from the third component of step 29 and substitute into the second component:
@@ -775,10 +775,10 @@ $$
 >\mathcal{M}(T)\mathcal{M}(T^{-1}) = \begin{pmatrix} 3 - 2 & -6 + 6 & 18 - 18 \\ 1 - 7 + 6 & -2 + 21 - 18 & 6 - 63 + 57 \\ -2 + 2 & 6 - 6 & -18 + 19 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I_3. \tag{34}
 >\end{gather}
 >$$
->By item 5 of *Proposition: Algebraic Laws and One-Sided Invertibility of Square Matrices*, step 34 confirms $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$, verifying *Proposition: Matrix of an Inverse Operator*.
+>By item 5 of Algebraic Laws and One-Sided Invertibility of Square Matrices, step 34 confirms $\mathcal{M}(T^{-1}) = (\mathcal{M}(T))^{-1}$, verifying Matrix of an Inverse Operator.
 >
 >**Step 3: Angular-Rate Recovery via Matrix Multiplication:**
->For the raw gyroscope readout $y = (0.4, 0.3, 0.1)$, its coordinate matrix is $\mathcal{M}(y) = \begin{pmatrix} 0.4 \\ 0.3 \\ 0.1 \end{pmatrix}$. Applying *Theorem: Action of a Linear Map via Matrix Multiplication* with step 33 gives:
+>For the raw gyroscope readout $y = (0.4, 0.3, 0.1)$, its coordinate matrix is $\mathcal{M}(y) = \begin{pmatrix} 0.4 \\ 0.3 \\ 0.1 \end{pmatrix}$. Applying Action of a Linear Map via Matrix Multiplication with step 33 gives:
 >$$
 >\begin{gather}
 >\mathcal{M}(T^{-1}y) = \mathcal{M}(T^{-1})\mathcal{M}(y) = \begin{pmatrix} 1 & -2 & 6 \\ -1 & 3 & -9 \\ 2 & -6 & 19 \end{pmatrix} \begin{pmatrix} 0.4 \\ 0.3 \\ 0.1 \end{pmatrix} = \begin{pmatrix} 0.4 - 0.6 + 0.6 \\ -0.4 + 0.9 - 0.9 \\ 0.8 - 1.8 + 1.9 \end{pmatrix} = \begin{pmatrix} 0.4 \\ -0.4 \\ 0.9 \end{pmatrix}. \tag{35}
@@ -805,14 +805,14 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. State the isomorphism between $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ and $\mathbb{R}^{2, 3}$ guaranteed by *Theorem: Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$*, compute $\dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ via *Corollary: Dimension of the Space of Linear Maps*, and determine $\mathcal{M}(T)$ with respect to the standard bases $(1, x, x^2)$ and $\big((1, 0), (0, 1)\big)$.
->2. Apply *Theorem: Equality of Range Dimension and Matrix Rank* to compute $\dim \operatorname{range} T$ from $\mathcal{M}(T)$ and determine whether $T$ is surjective.
->3. For the superoperator $\mathcal{A}$ in step 37, apply *Proposition: Nullity and Rank of the Left-Multiplication Operator on $\mathcal{L}(V)$* to compute $\dim \operatorname{null} \mathcal{A}$ and $\dim \operatorname{range} \mathcal{A}$, and exhibit an explicit basis of $\operatorname{null} \mathcal{A}$.
+>1. State the isomorphism between $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ and $\mathbb{R}^{2, 3}$ guaranteed by the Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$, compute $\dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$ via Dimension of the Space of Linear Maps, and determine $\mathcal{M}(T)$ with respect to the standard bases $(1, x, x^2)$ and $\big((1, 0), (0, 1)\big)$.
+>2. Apply Equality of Range Dimension and Matrix Rank to compute $\dim \operatorname{range} T$ from $\mathcal{M}(T)$ and determine whether $T$ is surjective.
+>3. For the superoperator $\mathcal{A}$ in step 37, apply Nullity and Rank of the Left-Multiplication Operator on $\mathcal{L}(V)$ to compute $\dim \operatorname{null} \mathcal{A}$ and $\dim \operatorname{range} \mathcal{A}$, and exhibit an explicit basis of $\operatorname{null} \mathcal{A}$.
 >
 >**Solution:**
 >
 >**Step 1: Matrix-Representation Isomorphism and Dimension of $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2)$:**
->Since $\dim \mathcal{P}_2(\mathbb{R}) = 3$ (standard basis $1, x, x^2$) and $\dim \mathbb{R}^2 = 2$ (standard basis $e_1, e_2$), *Theorem: Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$* establishes that $\mathcal{M} : \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \to \mathbb{R}^{2, 3}$ is an isomorphism, so $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \cong \mathbb{R}^{2, 3}$. By *Corollary: Dimension of the Space of Linear Maps*:
+>Since $\dim \mathcal{P}_2(\mathbb{R}) = 3$ (standard basis $1, x, x^2$) and $\dim \mathbb{R}^2 = 2$ (standard basis $e_1, e_2$), the Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$ establishes that $\mathcal{M} : \mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \to \mathbb{R}^{2, 3}$ is an isomorphism, so $\mathcal{L}(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2) \cong \mathbb{R}^{2, 3}$. By Dimension of the Space of Linear Maps:
 >$$
 >\begin{gather}
 >\dim \mathcal{L}\big(\mathcal{P}_2(\mathbb{R}), \mathbb{R}^2\big) = \big(\dim \mathcal{P}_2(\mathbb{R})\big)\big(\dim \mathbb{R}^2\big) = 3 \cdot 2 = 6. \tag{38}
@@ -826,23 +826,23 @@ $$
 >$$
 >
 >**Step 2: Range Dimension via Matrix Rank:**
->In step 39, the first two columns $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ \frac{1}{2} \end{pmatrix}$ are linearly independent in $\mathbb{R}^{2, 1}$ because neither is a scalar multiple of the other. Because $\dim \mathbb{R}^{2, 1} = 2$, the column rank of $\mathcal{M}(T)$ equals $2$. By *Theorem: Equality of Range Dimension and Matrix Rank*:
+>In step 39, the first two columns $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ \frac{1}{2} \end{pmatrix}$ are linearly independent in $\mathbb{R}^{2, 1}$ because neither is a scalar multiple of the other. Because $\dim \mathbb{R}^{2, 1} = 2$, the column rank of $\mathcal{M}(T)$ equals $2$. By Equality of Range Dimension and Matrix Rank:
 >$$
 >\begin{gather}
 >\dim \operatorname{range} T = \operatorname{rank} \mathcal{M}(T) = 2 = \dim \mathbb{R}^2, \tag{40}
 >\end{gather}
 >$$
->whence *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] implies $\operatorname{range} T = \mathbb{R}^2$, proving that every prescribed macroscopic observable pair in $\mathbb{R}^2$ is realized by a quadratic chain profile.
+>whence [[Chapter 3 - Dimension|Subspace of Full Dimension Equals the Ambient Space]] implies $\operatorname{range} T = \mathbb{R}^2$, proving that every prescribed macroscopic observable pair in $\mathbb{R}^2$ is realized by a quadratic chain profile.
 >
 >**Step 3: Nullity, Rank, and Basis of the Superoperator Null Space:**
->For $D \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ given by $Dp = p'$, $\operatorname{null} D = \operatorname{span}(1)$ has dimension $\dim \operatorname{null} D = 1$, and $\operatorname{range} D = \mathcal{P}_1(\mathbb{R}) = \operatorname{span}(1, x)$ has dimension $\dim \operatorname{range} D = 2$. Applying *Proposition: Nullity and Rank of the Left-Multiplication Operator on $\mathcal{L}(V)$* with $V = \mathcal{P}_2(\mathbb{R})$ ($\dim V = 3$) and $S = D$ to step 37 yields:
+>For $D \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ given by $Dp = p'$, $\operatorname{null} D = \operatorname{span}(1)$ has dimension $\dim \operatorname{null} D = 1$, and $\operatorname{range} D = \mathcal{P}_1(\mathbb{R}) = \operatorname{span}(1, x)$ has dimension $\dim \operatorname{range} D = 2$. Applying Nullity and Rank of the Left-Multiplication Operator on $\mathcal{L}(V)$ with $V = \mathcal{P}_2(\mathbb{R})$ ($\dim V = 3$) and $S = D$ to step 37 yields:
 >$$
 >\begin{align}
 >\dim \operatorname{null} \mathcal{A} &= \big(\dim \mathcal{P}_2(\mathbb{R})\big)(\dim \operatorname{null} D) = 3 \cdot 1 = 3, \\[2mm]
 >\dim \operatorname{range} \mathcal{A} &= \big(\dim \mathcal{P}_2(\mathbb{R})\big)(\dim \operatorname{range} D) = 3 \cdot 2 = 6. \tag{41}
 >\end{align}
 >$$
->Adding the two values in step 41 confirms $\dim \operatorname{null} \mathcal{A} + \dim \operatorname{range} \mathcal{A} = 3 + 6 = 9 = 3^2 = \dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$, matching *Theorem: The Fundamental Theorem of Linear Maps* in [[Chapter 2 - Null Spaces and Ranges]].
+>Adding the two values in step 41 confirms $\dim \operatorname{null} \mathcal{A} + \dim \operatorname{range} \mathcal{A} = 3 + 6 = 9 = 3^2 = \dim \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$, matching the [[Chapter 2 - Null Spaces and Ranges|Fundamental Theorem of Linear Maps]].
 >
 >An operator $R \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ satisfies $\mathcal{A}(R) = DR = 0$ if and only if $\operatorname{range} R \subseteq \operatorname{null} D = \operatorname{span}(1)$. Defining three rank-one operators $R_0, R_1, R_2 \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ on the basis $1, x, x^2$ by:
 >$$
@@ -850,4 +850,4 @@ $$
 >R_k(a_0 + a_1 x + a_2 x^2) := a_k \cdot 1 \qquad (k \in \{0, 1, 2\}), \tag{42}
 >\end{gather}
 >$$
->gives $\mathcal{A}(R_k) = D R_k = 0$ for each $k$. If $c_0 R_0 + c_1 R_1 + c_2 R_2 = 0$, evaluating on $1, x, x^2$ forces $c_0 = c_1 = c_2 = 0$. Because $R_0, R_1, R_2$ is a linearly independent list of length $3 = \dim \operatorname{null} \mathcal{A}$ inside $\operatorname{null} \mathcal{A}$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $R_0, R_1, R_2$ in step 42 forms a basis of $\operatorname{null} \mathcal{A}$.
+>gives $\mathcal{A}(R_k) = D R_k = 0$ for each $k$. If $c_0 R_0 + c_1 R_1 + c_2 R_2 = 0$, evaluating on $1, x, x^2$ forces $c_0 = c_1 = c_2 = 0$. Because $R_0, R_1, R_2$ is a linearly independent list of length $3 = \dim \operatorname{null} \mathcal{A}$ inside $\operatorname{null} \mathcal{A}$, the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] criterion certifies that $R_0, R_1, R_2$ in step 42 forms a basis of $\operatorname{null} \mathcal{A}$.

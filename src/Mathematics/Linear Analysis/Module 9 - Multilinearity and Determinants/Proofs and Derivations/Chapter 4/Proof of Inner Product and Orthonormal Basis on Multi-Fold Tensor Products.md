@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $m > 1$ be an integer, and let $V_1, \dots, V_m$ be finite-dimensional nonzero inner product spaces over $\mathbb{F}$ with $n_k := \dim V_k \ge 1$ for each $k \in \{1, \dots, m\}$ ([[Chapter 1 - Inner Products and Norms]], [[Chapter 3 - Dimension]]). For each $k \in \{1, \dots, m\}$, let $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ be an orthonormal basis of $V_k$, which exists by the Gram–Schmidt procedure ([[Chapter 2 - Orthonormal Bases]]). By [[Proof of Dimension, Basis, and Universal Property of Multi-Fold Tensor Products]], the multi-indexed list
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $m > 1$ be an integer, and let $V_1, \dots, V_m$ be finite-dimensional nonzero [[Chapter 1 - Inner Products and Norms|inner product spaces]] over $\mathbb{F}$ with [[Chapter 3 - Dimension|dimension]] $n_k := \dim V_k \ge 1$ for each $k \in \{1, \dots, m\}$. For each $k \in \{1, \dots, m\}$, let $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ be an orthonormal basis of $V_k$, which exists by the [[Chapter 2 - Orthonormal Bases|Gram–Schmidt procedure]]. By the [[Proof of Dimension, Basis, and Universal Property of Multi-Fold Tensor Products|basis theorem for multi-fold tensor products]], the multi-indexed list
 $$
 \bigl\{e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m}\bigr\}_{j_1=1,\dots,n_1;\,\dots;\, j_m=1,\dots,n_m}
 $$
@@ -17,7 +17,7 @@ $$
 $$
 where each multi-index sum runs over $1 \le j_k \le n_k$ for $k = 1, \dots, m$. Because $\bigl\{e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m}\bigr\}$ is a basis of $V_1 \otimes \cdots \otimes V_m$, the coefficient arrays $(b_{j_1,\dots,j_m})$ and $(c_{j_1,\dots,j_m})$ are uniquely determined, so step 1 is well-defined.
 
-Verify the five inner product axioms ([[Chapter 1 - Inner Products and Norms]]) for step 1:
+Verify the five [[Chapter 1 - Inner Products and Norms|inner product axioms]] for step 1:
 1. **Positivity**: For $z = \sum_{j_1,\dots,j_m} b_{j_1,\dots,j_m} \bigl(e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m}\bigr)$, $\langle z, z \rangle = \sum_{j_1,\dots,j_m} |b_{j_1,\dots,j_m}|^2 \ge 0$.
 2. **Definiteness**: $\langle z, z \rangle = 0$ if and only if $|b_{j_1,\dots,j_m}|^2 = 0$ for every multi-index $(j_1, \dots, j_m)$, which holds if and only if $b_{j_1,\dots,j_m} = 0$ for all $(j_1, \dots, j_m)$, i.e., $z = 0$.
 3. **Additivity in the first slot**: For $z_1 = \sum b^{(1)}_{j_1,\dots,j_m} (e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m})$, $z_2 = \sum b^{(2)}_{j_1,\dots,j_m} (e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m})$, and $y = \sum c_{j_1,\dots,j_m} (e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m})$,
@@ -33,7 +33,7 @@ Verify the five inner product axioms ([[Chapter 1 - Inner Products and Norms]]) 
    \langle y, z \rangle = \sum_{j_1,\dots,j_m} c_{j_1,\dots,j_m} \overline{b_{j_1,\dots,j_m}} = \overline{\sum_{j_1,\dots,j_m} b_{j_1,\dots,j_m} \overline{c_{j_1,\dots,j_m}}} = \overline{\langle z, y \rangle}.
    $$
 
-Next, let $v_k, u_k \in V_k$ for $k = 1, \dots, m$. Expanding in the orthonormal bases $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ gives $v_k = \sum_{j_k=1}^{n_k} v^{(k)}_{j_k} e^{(k)}_{j_k}$ and $u_k = \sum_{j_k=1}^{n_k} u^{(k)}_{j_k} e^{(k)}_{j_k}$ with $\langle v_k, u_k \rangle = \sum_{j_k=1}^{n_k} v^{(k)}_{j_k} \overline{u^{(k)}_{j_k}}$ ([[Chapter 2 - Orthonormal Bases]]). By $m$-linearity of the tensor product ([[Proof of Dimension, Basis, and Universal Property of Multi-Fold Tensor Products]]) and step 1,
+Next, let $v_k, u_k \in V_k$ for $k = 1, \dots, m$. Expanding in the [[Chapter 2 - Orthonormal Bases|orthonormal bases]] $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ gives $v_k = \sum_{j_k=1}^{n_k} v^{(k)}_{j_k} e^{(k)}_{j_k}$ and $u_k = \sum_{j_k=1}^{n_k} u^{(k)}_{j_k} e^{(k)}_{j_k}$ with $\langle v_k, u_k \rangle = \sum_{j_k=1}^{n_k} v^{(k)}_{j_k} \overline{u^{(k)}_{j_k}}$. By [[Proof of Dimension, Basis, and Universal Property of Multi-Fold Tensor Products|$m$-linearity of the tensor product]] and step 1,
 $$
 \begin{aligned}
 \langle v_1 \otimes \cdots \otimes v_m,\, u_1 \otimes \cdots \otimes u_m \rangle
@@ -67,7 +67,7 @@ $$
 
 ---
 ### Orthonormal Basis of $V_1 \otimes \cdots \otimes V_m$
-Now let $(f^{(k)}_1, \dots, f^{(k)}_{n_k})$ be any orthonormal basis of $V_k$ for each $k \in \{1, \dots, m\}$ (not necessarily the bases used in step 1). By [[Proof of Dimension, Basis, and Universal Property of Multi-Fold Tensor Products]], the multi-indexed list
+Now let $(f^{(k)}_1, \dots, f^{(k)}_{n_k})$ be any orthonormal basis of $V_k$ for each $k \in \{1, \dots, m\}$ (not necessarily the bases used in step 1). By the [[Proof of Dimension, Basis, and Universal Property of Multi-Fold Tensor Products|basis theorem for multi-fold tensor products]], the multi-indexed list
 $$
 \bigl\{f^{(1)}_{j_1} \otimes \cdots \otimes f^{(m)}_{j_m}\bigr\}_{j_1=1,\dots,n_1;\,\dots;\, j_m=1,\dots,n_m}
 $$
@@ -79,7 +79,7 @@ $$
 0 & \text{otherwise.}
 \end{cases}
 $$
-Hence $\bigl\{f^{(1)}_{j_1} \otimes \cdots \otimes f^{(m)}_{j_m}\bigr\}_{j_1=1,\dots,n_1;\,\dots;\, j_m=1,\dots,n_m}$ is an orthonormal basis of $V_1 \otimes \cdots \otimes V_m$ ([[Chapter 2 - Orthonormal Bases]]).
+Hence $\bigl\{f^{(1)}_{j_1} \otimes \cdots \otimes f^{(m)}_{j_m}\bigr\}_{j_1=1,\dots,n_1;\,\dots;\, j_m=1,\dots,n_m}$ is an [[Chapter 2 - Orthonormal Bases|orthonormal basis]] of $V_1 \otimes \cdots \otimes V_m$.
 $$
 \textbf{Q.E.D.}
 $$

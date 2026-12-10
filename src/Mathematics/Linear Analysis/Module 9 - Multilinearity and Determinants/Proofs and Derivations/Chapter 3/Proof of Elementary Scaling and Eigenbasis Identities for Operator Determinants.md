@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$ ([[Chapter 3 - Dimension]]), let $I_V \in \mathcal{L}(V)$ denote the identity operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]), let $T \in \mathcal{L}(V)$, and let $\lambda \in \mathbb{F}$. For any $S \in \mathcal{L}(V)$ and any $\alpha \in V^{(n)}_{\mathrm{alt}}$, $\alpha_S \in V^{(n)}_{\mathrm{alt}}$ is defined by $\alpha_S(v_1, \dots, v_n) := \alpha(Sv_1, \dots, Sv_n)$, and $\det S \in \mathbb{F}$ is the unique scalar satisfying $\alpha_S = (\det S)\alpha$ for all $\alpha \in V^{(n)}_{\mathrm{alt}}$ (well-defined and unique because $\dim V^{(n)}_{\mathrm{alt}} = 1$ by [[Proof of One-Dimensionality of Top-Degree Alternating Forms]]).
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with [[Chapter 3 - Dimension|dimension]] $n := \dim V \ge 1$, let $I_V \in \mathcal{L}(V)$ denote the [[Chapter 1 - Vector Space of Linear Maps|identity operator]] on $V$, let $T \in \mathcal{L}(V)$, and let $\lambda \in \mathbb{F}$. For any $S \in \mathcal{L}(V)$ and any $\alpha \in V^{(n)}_{\mathrm{alt}}$, $\alpha_S \in V^{(n)}_{\mathrm{alt}}$ is defined by $\alpha_S(v_1, \dots, v_n) := \alpha(Sv_1, \dots, Sv_n)$, and $\det S \in \mathbb{F}$ is the unique scalar satisfying $\alpha_S = (\det S)\alpha$ for all $\alpha \in V^{(n)}_{\mathrm{alt}}$ (well-defined and unique because $\dim V^{(n)}_{\mathrm{alt}} = 1$ by the [[Proof of One-Dimensionality of Top-Degree Alternating Forms|one-dimensionality of top-degree alternating forms]]).
 
 Taking $V = \mathbb{F}^2$ ($n = 2$) with standard basis $(e_1, e_2)$, $T(x_1, x_2) := (2x_1, 3x_2)$ (having eigenbasis $(e_1, e_2)$ with eigenvalues $\lambda_1 = 2$ and $\lambda_2 = 3$), and $\lambda = 5$ supplies an explicit **Non-Vacuity Witness**: $\det I_{\mathbb{F}^2} = 1$, $\det(5 I_{\mathbb{F}^2}) = 25 = 5^2$, $\det T = 2 \cdot 3 = 6$, and $\det(5T) = 10 \cdot 15 = 150 = 5^2 \cdot 6$.
 
@@ -30,9 +30,9 @@ Specializing this identity to $T = I_V$ and substituting $\det I_V = 1$ gives $\
 
 ---
 ### Eigenbasis Product Formula ($\det T = \lambda_1 \cdots \lambda_n$)
-Suppose now that there exists a basis $(e_1, \dots, e_n)$ of $V$ ([[Chapter 2 - Bases]]) consisting of eigenvectors of $T$, with corresponding eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{F}$ satisfying $T e_k = \lambda_k e_k$ for all $k \in \{1, \dots, n\}$.
+Suppose now that there exists a [[Chapter 2 - Bases|basis]] $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$, with corresponding eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{F}$ satisfying $T e_k = \lambda_k e_k$ for all $k \in \{1, \dots, n\}$.
 
-Because $\dim V^{(n)}_{\mathrm{alt}} = 1$ ([[Proof of One-Dimensionality of Top-Degree Alternating Forms]]), there exists a nonzero alternating $n$-linear form $\alpha \in V^{(n)}_{\mathrm{alt}}$. Because $(e_1, \dots, e_n)$ is a basis of $V$, it is linearly independent, so [[Proof of Top-Degree Alternating Form Criterion for Linear Independence]] implies $\alpha(e_1, \dots, e_n) \neq 0$.
+Because $\dim V^{(n)}_{\mathrm{alt}} = 1$ by the [[Proof of One-Dimensionality of Top-Degree Alternating Forms|one-dimensionality of top-degree alternating forms]], there exists a nonzero alternating $n$-linear form $\alpha \in V^{(n)}_{\mathrm{alt}}$. Because $(e_1, \dots, e_n)$ is a basis of $V$, it is linearly independent, so the [[Proof of Top-Degree Alternating Form Criterion for Linear Independence|top-degree alternating form criterion for linear independence]] implies $\alpha(e_1, \dots, e_n) \neq 0$.
 
 Evaluating $\alpha_T$ at $(e_1, \dots, e_n)$ and applying homogeneity of $\alpha$ in each of its $n$ slots yields
 $$

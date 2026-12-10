@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional inner product space over $\mathbb{F}$ with additive identity $0_V \in V$, inner product $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$, and induced norm $\|v\| := \sqrt{\langle v, v \rangle}$ ([[Chapter 1 - Inner Products and Norms]]), and let $I \in \mathcal{L}(V)$ denote the identity operator ([[Chapter 1 - Vector Space of Linear Maps]]). Recall that an operator $A \in \mathcal{L}(V)$ is called *skew-adjoint* (or *skew*) if $A^* = -A$, and an operator $U \in \mathcal{L}(V)$ is called *unitary* if $U$ is an invertible isometry, i.e., $U$ is invertible and $\|Uv\| = \|v\|$ for all $v \in V$ ([[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]]).
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product space]] over $\mathbb{F}$ with additive identity $0_V \in V$, inner product $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$, and induced norm $\|v\| := \sqrt{\langle v, v \rangle}$, and let $I \in \mathcal{L}(V)$ denote the [[Chapter 1 - Vector Space of Linear Maps|identity operator]]. Recall that an operator $A \in \mathcal{L}(V)$ is called *skew-adjoint* (or *skew*) if $A^* = -A$, and an operator $U \in \mathcal{L}(V)$ is called *unitary* if $U$ is an [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|invertible isometry]], i.e., $U$ is invertible and $\|Uv\| = \|v\|$ for all $v \in V$.
 
 Taking $V = \mathbb{C}^2$ with the Euclidean inner product (or $V = \mathbb{R}^2$ for the real cases):
 - The operator $T_1(z_1, z_2) := (-z_2, z_1)$ is unitary with $\ker(T_1 - I) = \{0_{\mathbb{C}^2}\}$, and $(T_1 + I)(T_1 - I)^{-1}(z_1, z_2) = (z_2, -z_1)$ is skew-adjoint;
@@ -12,11 +12,11 @@ This supplies an explicit **Non-Vacuity Witness** satisfying the hypotheses of a
 
 ---
 ### Boundary Case ($\dim V = 0$)
-If $\dim V = 0$, then $V = \{0_V\}$ ([[Proof of Uniqueness of Basis Classification]]) and $\mathcal{L}(V) = \{0_{\mathcal{L}(V)}\}$ with $I = 0_{\mathcal{L}(V)}$. Every operator $S \in \mathcal{L}(V)$ equals $0_{\mathcal{L}(V)}$, which is simultaneously unitary, self-adjoint, and skew-adjoint, and admits no eigenvalues. In all three parts, the inverses $(T - I)^{-1}$, $(T - iI)^{-1}$, and $(I + B)^{-1}$ equal $0_{\mathcal{L}(V)}$, and all claimed properties hold. Assume henceforth that $\dim V \ge 1$.
+If $\dim V = 0$, then [[Proof of Uniqueness of Basis Classification|$V = \{0_V\}$]] and $\mathcal{L}(V) = \{0_{\mathcal{L}(V)}\}$ with $I = 0_{\mathcal{L}(V)}$. Every operator $S \in \mathcal{L}(V)$ equals $0_{\mathcal{L}(V)}$, which is simultaneously unitary, self-adjoint, and skew-adjoint, and admits no eigenvalues. In all three parts, the inverses $(T - I)^{-1}$, $(T - iI)^{-1}$, and $(I + B)^{-1}$ equal $0_{\mathcal{L}(V)}$, and all claimed properties hold. Assume henceforth that $\dim V \ge 1$.
 
 ---
 ### Part 1: Cayley Transform of a Unitary Operator Without Eigenvalue $1$
-Suppose $T \in \mathcal{L}(V)$ is unitary and $1$ is not an eigenvalue of $T$. Because $1$ is not an eigenvalue of $T$, $\ker(T - I) = \{0_V\}$, so $T - I$ is injective. Because $V$ is finite-dimensional, injectivity implies that $T - I$ is invertible ([[Chapter 3 - Invertibility and Isomorphisms]]). Define
+Suppose $T \in \mathcal{L}(V)$ is unitary and $1$ is not an eigenvalue of $T$. Because $1$ is not an eigenvalue of $T$, $\ker(T - I) = \{0_V\}$, so $T - I$ is injective. Because $V$ is finite-dimensional, injectivity implies that [[Chapter 3 - Invertibility and Isomorphisms|$T - I$ is invertible]]. Define
 $$
 B := (T + I)(T - I)^{-1} \in \mathcal{L}(V).
 $$
@@ -26,17 +26,17 @@ $$
 (T + I)(T - I)^{-1} = (T - I)^{-1}(T + I). \tag{1}
 \end{gather}
 $$
-Because $T$ is unitary, $T$ is invertible and $\|Tv\| = \|v\|$ for all $v \in V$. In particular, for the self-adjoint operator $I - T^* T$ (self-adjoint by [[Proof of Algebraic Properties of the Adjoint]]), every $v \in V$ satisfies
+Because $T$ is unitary, $T$ is invertible and $\|Tv\| = \|v\|$ for all $v \in V$. In particular, for the operator $I - T^* T$, which is [[Proof of Algebraic Properties of the Adjoint|self-adjoint]], every $v \in V$ satisfies
 $$
 \langle (I - T^* T)v, v \rangle = \langle v, v \rangle - \langle T^* T v, v \rangle = \|v\|^2 - \langle Tv, Tv \rangle = \|v\|^2 - \|Tv\|^2 = 0.
 $$
-By [[Proof of Real and Complex Quadratic-Form Vanishing for Self-Adjoint Operators]], $I - T^* T = 0_{\mathcal{L}(V)}$, so $T^* T = I$. Multiplying on the right by $T^{-1}$ gives
+By [[Proof of Real and Complex Quadratic-Form Vanishing for Self-Adjoint Operators|quadratic-form vanishing for self-adjoint operators]], $I - T^* T = 0_{\mathcal{L}(V)}$, so $T^* T = I$. Multiplying on the right by $T^{-1}$ gives
 $$
 \begin{gather}
 T^* = T^{-1}. \tag{2}
 \end{gather}
 $$
-Applying the adjoint rules of [[Proof of Algebraic Properties of the Adjoint]] (linearity, product reversal, and $(P^{-1})^* = (P^*)^{-1}$ for the invertible operator $P = T - I$) together with step 2 gives
+Applying the [[Proof of Algebraic Properties of the Adjoint|algebraic properties of the adjoint]] (linearity, product reversal, and $(P^{-1})^* = (P^*)^{-1}$ for the invertible operator $P = T - I$) together with step 2 gives
 $$
 \begin{gather}
 B^* = \big((T + I)(T - I)^{-1}\big)^* = \big((T - I)^{-1}\big)^* (T + I)^* = (T^* - I)^{-1}(T^* + I) = (T^{-1} - I)^{-1}(T^{-1} + I). \tag{3}
@@ -48,7 +48,7 @@ B^* = \big(-(T - I)^{-1} T\big) \big(T^{-1}(T + I)\big) = -(T - I)^{-1}(T + I) =
 $$
 Thus $B = (T + I)(T - I)^{-1}$ is skew-adjoint.
 
-Furthermore, if $\mathbb{F} = \mathbb{C}$, let $A := iB = i(T + I)(T - I)^{-1}$. By conjugate homogeneity of the adjoint ([[Proof of Algebraic Properties of the Adjoint]]),
+Furthermore, if $\mathbb{F} = \mathbb{C}$, let $A := iB = i(T + I)(T - I)^{-1}$. By [[Proof of Algebraic Properties of the Adjoint|conjugate homogeneity of the adjoint]],
 $$
 A^* = (iB)^* = \overline{i}\, B^* = (-i)(-B) = iB = A,
 $$
@@ -56,7 +56,7 @@ so $i(T + I)(T - I)^{-1}$ is self-adjoint.
 
 ---
 ### Part 2: Complex Cayley Transform of a Self-Adjoint Operator
-Suppose $\mathbb{F} = \mathbb{C}$ and $T \in \mathcal{L}(V)$ is self-adjoint ($T^* = T$). By [[Proof of Reality of Eigenvalues of Self-Adjoint Operators]], every eigenvalue of $T$ is real. Because $i \notin \mathbb{R}$ and $-i \notin \mathbb{R}$, neither $i$ nor $-i$ is an eigenvalue of $T$, so $\ker(T - iI) = \{0_V\}$ and $\ker(T + iI) = \{0_V\}$. Since $V$ is finite-dimensional, both $T - iI$ and $T + iI$ are invertible ([[Chapter 3 - Invertibility and Isomorphisms]]). Define
+Suppose $\mathbb{F} = \mathbb{C}$ and $T \in \mathcal{L}(V)$ is self-adjoint ($T^* = T$). Since $T$ is self-adjoint, [[Proof of Reality of Eigenvalues of Self-Adjoint Operators|every eigenvalue of $T$ is real]]. Because $i \notin \mathbb{R}$ and $-i \notin \mathbb{R}$, neither $i$ nor $-i$ is an eigenvalue of $T$, so $\ker(T - iI) = \{0_V\}$ and $\ker(T + iI) = \{0_V\}$. Since $V$ is finite-dimensional, both $T - iI$ and $T + iI$ are [[Chapter 3 - Invertibility and Isomorphisms|invertible]]. Define
 $$
 U := (T + iI)(T - iI)^{-1} \in \mathcal{L}(V).
 $$
@@ -66,7 +66,7 @@ $$
 (T + iI)(T - iI)^{-1} = (T - iI)^{-1}(T + iI). \tag{4}
 \end{gather}
 $$
-Applying [[Proof of Algebraic Properties of the Adjoint]] and using $T^* = T$ yields $(T - iI)^* = T^* + iI = T + iI$ and $(T + iI)^* = T^* - iI = T - iI$, whence
+Applying the [[Proof of Algebraic Properties of the Adjoint|algebraic properties of the adjoint]] and using $T^* = T$ yields $(T - iI)^* = T^* + iI = T + iI$ and $(T + iI)^* = T^* - iI = T - iI$, whence
 $$
 U^* = \big((T - iI)^{-1}\big)^* (T + iI)^* = (T + iI)^{-1}(T - iI).
 $$
@@ -100,7 +100,7 @@ $$
 \|(I + B)v\|^2 = \langle v + Bv, v + Bv \rangle = \|v\|^2 - \langle Bv, v \rangle + \langle Bv, v \rangle + \|Bv\|^2 = \|v\|^2 + \|Bv\|^2 \ge \|v\|^2. \tag{6}
 \end{gather}
 $$
-If $(I + B)v = 0_V$, then step 6 yields $0 = \|(I + B)v\|^2 \ge \|v\|^2 \ge 0$, so $\|v\| = 0$ and $v = 0_V$. Thus $\ker(I + B) = \{0_V\}$. Replacing $B$ by $-B$ (which is also skew-adjoint) in step 6 likewise yields $\|(I - B)v\|^2 = \|v\|^2 + \|Bv\|^2 \ge \|v\|^2$, so $\ker(I - B) = \{0_V\}$. Because $V$ is finite-dimensional, both $I + B$ and $I - B$ are invertible ([[Chapter 3 - Invertibility and Isomorphisms]]). Define
+If $(I + B)v = 0_V$, then step 6 yields $0 = \|(I + B)v\|^2 \ge \|v\|^2 \ge 0$, so $\|v\| = 0$ and $v = 0_V$. Thus $\ker(I + B) = \{0_V\}$. Replacing $B$ by $-B$ (which is also skew-adjoint) in step 6 likewise yields $\|(I - B)v\|^2 = \|v\|^2 + \|Bv\|^2 \ge \|v\|^2$, so $\ker(I - B) = \{0_V\}$. Because $V$ is finite-dimensional, both $I + B$ and $I - B$ are [[Chapter 3 - Invertibility and Isomorphisms|invertible]]. Define
 $$
 W := (I - B)(I + B)^{-1} \in \mathcal{L}(V).
 $$
@@ -110,7 +110,7 @@ $$
 (I - B)(I + B)^{-1} = (I + B)^{-1}(I - B). \tag{7}
 \end{gather}
 $$
-Using [[Proof of Algebraic Properties of the Adjoint]] and $B^* = -B$ gives $(I + B)^* = I + B^* = I - B$ and $(I - B)^* = I - B^* = I + B$, whence
+Using the [[Proof of Algebraic Properties of the Adjoint|algebraic properties of the adjoint]] and $B^* = -B$ gives $(I + B)^* = I + B^* = I - B$ and $(I - B)^* = I - B^* = I + B$, whence
 $$
 W^* = \big((I + B)^{-1}\big)^* (I - B)^* = (I - B)^{-1}(I + B).
 $$

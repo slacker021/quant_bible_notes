@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $V$ be a real vector space over $\mathbb{R}$, with vector additive identity $0_V \in V$, real scalar additive identity $0 \in \mathbb{R}$, and real scalar multiplicative identity $1 \in \mathbb{R}$. Define the *complexification* of $V$ to be the Cartesian product $V_{\mathbb{C}} := V \times V$, writing each ordered pair $(u, v) \in V \times V$ formally as $u + iv$. By the ordered pair equality criterion established in [[Proof of the Fundamental Contract of Ordered Coordinates]], two elements $u_1 + iv_1, u_2 + iv_2 \in V_{\mathbb{C}}$ satisfy $u_1 + iv_1 = u_2 + iv_2$ if and only if $u_1 = u_2$ and $v_1 = v_2$ in $V$.
+Let $V$ be a real vector space over $\mathbb{R}$, with vector additive identity $0_V \in V$, real scalar additive identity $0 \in \mathbb{R}$, and real scalar multiplicative identity $1 \in \mathbb{R}$. Define the *complexification* of $V$ to be the Cartesian product $V_{\mathbb{C}} := V \times V$, writing each ordered pair $(u, v) \in V \times V$ formally as $u + iv$. By the [[Proof of the Fundamental Contract of Ordered Coordinates|ordered pair equality criterion]], two elements $u_1 + iv_1, u_2 + iv_2 \in V_{\mathbb{C}}$ satisfy $u_1 + iv_1 = u_2 + iv_2$ if and only if $u_1 = u_2$ and $v_1 = v_2$ in $V$.
 
-Because $0_V \in V$, the set $V_{\mathbb{C}}$ is non-empty, as witnessed by $0_V + i0_V = (0_V, 0_V) \in V_{\mathbb{C}}$. Moreover, taking $V = \mathbb{R}$ over $\mathbb{R}$ (verified in [[Proof of Algebraic Properties of Fn]]) provides a non-degenerate witness in which $1 + i0 \neq 0 + i0$.
+Because $0_V \in V$, the set $V_{\mathbb{C}}$ is non-empty, as witnessed by $0_V + i0_V = (0_V, 0_V) \in V_{\mathbb{C}}$. [[Proof of Algebraic Properties of Fn|Moreover]], taking $V = \mathbb{R}$ over $\mathbb{R}$, provides a non-degenerate witness in which $1 + i0 \neq 0 + i0$.
 
-Every complex scalar $\lambda \in \mathbb{C}$ admits a unique decomposition $\lambda = a + bi$ with $a, b \in \mathbb{R}$ (established in [[Chapter 5 - Complex Numbers and Elementary Functions]]). Let $z = u + iv$, $z_1 = u_1 + iv_1$, $z_2 = u_2 + iv_2$, and $z_3 = u_3 + iv_3$ be arbitrary elements of $V_{\mathbb{C}}$ (with $u, v, u_k, v_k \in V$), and let $\lambda = a + bi$, $\lambda_1 = a_1 + b_1 i$, $\lambda_2 = a_2 + b_2 i$, and $\mu = c + di$ be arbitrary scalars in $\mathbb{C}$ (with $a, b, c, d, a_k, b_k \in \mathbb{R}$). Addition and complex scalar multiplication on $V_{\mathbb{C}}$ are defined by:
+Every complex scalar $\lambda \in \mathbb{C}$ [[Chapter 5 - Complex Numbers and Elementary Functions|admits a unique decomposition]] $\lambda = a + bi$ with $a, b \in \mathbb{R}$.  Let $z = u + iv$, $z_1 = u_1 + iv_1$, $z_2 = u_2 + iv_2$, and $z_3 = u_3 + iv_3$ be arbitrary elements of $V_{\mathbb{C}}$ (with $u, v, u_k, v_k \in V$), and let $\lambda = a + bi$, $\lambda_1 = a_1 + b_1 i$, $\lambda_2 = a_2 + b_2 i$, and $\mu = c + di$ be arbitrary scalars in $\mathbb{C}$ (with $a, b, c, d, a_k, b_k \in \mathbb{R}$). Addition and complex scalar multiplication on $V_{\mathbb{C}}$ are defined by:
 $$
 \begin{gather}
 (u_1 + iv_1) + (u_2 + iv_2) := (u_1 + u_2) + i(v_1 + v_2) \tag{1} \\[2mm]
@@ -53,7 +53,7 @@ $$
 &= \big(a(cu - dv) - b(cv + du)\big) + i\big(a(cv + du) + b(cu - dv)\big) \tag{6}
 \end{align}
 $$
-By Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]] applied in $V$, $-w = (-1)w$ for every $w \in V$. Invoking this identity together with commutativity, associativity, scalar associativity, and both distributive laws in $V$, the first and second components of step 6 simplify to:
+By Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces|the elementary arithmetic properties of vector spaces]] applied in $V$, $-w = (-1)w$ for every $w \in V$. Invoking this identity together with commutativity, associativity, scalar associativity, and both distributive laws in $V$, the first and second components of step 6 simplify to:
 $$
 \begin{align}
 a(cu - dv) - b(cv + du) &= a(cu + (-1)(dv)) + (-1)b(cv + du) \\[2mm]
@@ -81,7 +81,7 @@ z + (-z) = (u + (-u)) + i(v + (-v)) = 0_V + i0_V = 0_{V_{\mathbb{C}}} \tag{10}
 \end{gather}
 $$
 
-6. **Multiplicative Identity:** The multiplicative identity of $\mathbb{C}$ is $1_{\mathbb{C}} = 1 + 0i$. Because $0_V + 0_V = 0_V$ implies $-0_V = 0_V$ by uniqueness of the additive inverse ([[Proof of Uniqueness of Additive Identity and Inverses]]), applying step 2, Proposition 1 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]] ($0u = 0v = 0_V$), the multiplicative identity axiom ($1u = u$, $1v = v$), and the additive identity axiom in $V$ gives:
+6. **Multiplicative Identity:** The multiplicative identity of $\mathbb{C}$ is $1_{\mathbb{C}} = 1 + 0i$. Because $0_V + 0_V = 0_V$ implies $-0_V = 0_V$ by [[Proof of Uniqueness of Additive Identity and Inverses|uniqueness of the additive inverse]], applying step 2, Proposition 1 of [[Proof of Elementary Arithmetic Properties of Vector Spaces|the arithmetic properties of vector spaces]] ($0u = 0v = 0_V$), the multiplicative identity axiom ($1u = u$, $1v = v$), and the additive identity axiom in $V$ gives:
 $$
 \begin{align}
 1_{\mathbb{C}} z = (1 + 0i)(u + iv) &= (1u - 0v) + i(1v + 0u) \\[2mm]
@@ -109,7 +109,7 @@ Thus $V_{\mathbb{C}}$ satisfies all vector space axioms over $\mathbb{C}$.
 
 ---
 # Real Embedding into $V_{\mathbb{C}}$
-Define the canonical map $\iota : V \to V_{\mathbb{C}}$ by $\iota(u) := u + i0_V$ for all $u \in V$. For arbitrary $u_1, u_2, u \in V$ and any real scalar $a \in \mathbb{R}$ (identified with $a + 0i \in \mathbb{C}$), applying step 1, step 2, $-0_V = 0_V$, and Propositions 1 and 2 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]] ($0u = 0_V$ and $a0_V = 0_V$) yields:
+Define the canonical map $\iota : V \to V_{\mathbb{C}}$ by $\iota(u) := u + i0_V$ for all $u \in V$. For arbitrary $u_1, u_2, u \in V$ and any real scalar $a \in \mathbb{R}$ (identified with $a + 0i \in \mathbb{C}$), applying step 1, step 2, $-0_V = 0_V$, and Propositions 1 and 2 of [[Proof of Elementary Arithmetic Properties of Vector Spaces|the arithmetic properties of vector spaces]] ($0u = 0_V$ and $a0_V = 0_V$) yields:
 $$
 \begin{align}
 \iota(u_1 + u_2) &= (u_1 + u_2) + i0_V = (u_1 + u_2) + i(0_V + 0_V) = (u_1 + i0_V) + (u_2 + i0_V) = \iota(u_1) + \iota(u_2) \tag{14} \\[2mm]

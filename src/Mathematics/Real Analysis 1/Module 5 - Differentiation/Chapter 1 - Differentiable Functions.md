@@ -478,7 +478,7 @@ $$
 ### The Differential Triangle and the Secant-to-Tangent Limit
 The geometric essence of differentiability lies in the decomposition of the functional change into the linear differential $df$ and the higher-order error $\alpha(h)$:
 ```easy-tikz
-title $\text{The Differential Triangle and Secant-to-Tangent Convergence}$
+title $\text{Differential Triangle and Secant-to-Tangent Convergence}$
 xlabel $x$
 ylabel $y$
 show x from 0 to 8.5 and y from 0 to 6.5
@@ -504,7 +504,6 @@ write "$\\text{Tangent } T$" at (7.63, 5.1) in green, below
 write "$dx = h$" at (4.75, 2.15) in gray, below
 write "$df = f'(x_0)h$" at (4.78, 2.85) in green, right
 write "$o(h)$" at (6.85, 5.7) in red, right
-
 ```
 
 ### The Pathology Gallery (Corners, Cusps, and Vertical Tangents)

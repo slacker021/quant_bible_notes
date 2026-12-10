@@ -14,7 +14,7 @@ $$
 
 ---
 ### Forward Direction (Real Factorization Implies $b^2 \ge 4c$)
-Prove the contrapositive: suppose $b^2 < 4c$. Then $c - \frac{b^2}{4} > 0$ in $\mathbb{R}$. Because $\left(x + \frac{b}{2}\right)^2 \ge 0$ for every $x \in \mathbb{R}$ ([[Chapter 1 - Basic Properties of Real Numbers]], [[Proof of Consequences of Order with Addition and Multiplication]]), step 1 implies:
+Prove the contrapositive: suppose $b^2 < 4c$. Then $c - \frac{b^2}{4} > 0$ in $\mathbb{R}$. Because [[Proof of Consequences of Order with Addition and Multiplication|every real square is non-negative]] in [[Chapter 1 - Basic Properties of Real Numbers|the real numbers]], $\left(x + \frac{b}{2}\right)^2 \ge 0$ for every $x \in \mathbb{R}$, so step 1 implies:
 $$
 \begin{gather}
 x^2 + bx + c \ge c - \frac{b^2}{4} > 0 \qquad \forall x \in \mathbb{R}. \tag{2}
@@ -24,7 +24,7 @@ Step 2 shows that $x^2 + bx + c$ has no zeros in $\mathbb{R}$. Yet if there exis
 
 ---
 ### Reverse Direction ($b^2 \ge 4c$ Implies Real Factorization)
-Suppose $b^2 \ge 4c$, so $\frac{b^2}{4} - c \ge 0$ in $\mathbb{R}$. By existence of non-negative real square roots in $\mathbb{R}$ ([[Chapter 1 - Basic Properties of Real Numbers]]), define $d := \sqrt{\frac{b^2}{4} - c} \ge 0$, so $d^2 = \frac{b^2}{4} - c$. Substituting $c - \frac{b^2}{4} = -d^2$ into step 1 and factoring the difference of squares yields for every $x \in \mathbb{R}$:
+Suppose $b^2 \ge 4c$, so $\frac{b^2}{4} - c \ge 0$ in $\mathbb{R}$. By [[Chapter 1 - Basic Properties of Real Numbers|existence of non-negative real square roots]] in $\mathbb{R}$, define $d := \sqrt{\frac{b^2}{4} - c} \ge 0$, so $d^2 = \frac{b^2}{4} - c$. Substituting $c - \frac{b^2}{4} = -d^2$ into step 1 and factoring the difference of squares yields for every $x \in \mathbb{R}$:
 $$
 \begin{gather}
 x^2 + bx + c = \left(x + \frac{b}{2}\right)^2 - d^2 = \left(x + \frac{b}{2} + d\right)\left(x + \frac{b}{2} - d\right) = (x - \lambda_1)(x - \lambda_2), \tag{3}

@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), noting that $\operatorname{char}(\mathbb{F}) \neq 2$ (so $2$ is invertible in $\mathbb{F}$). Let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$ ([[Chapter 3 - Dimension]]), and let $m$ be an integer satisfying $1 \le m \le n$. Let $(e_1, \dots, e_n)$ be a basis of $V$ ([[Chapter 2 - Bases]]) and let $(\varphi_1, \dots, \varphi_n)$ be its dual basis in $V'$ ([[Chapter 6 - Duality]]), so that $\varphi_j(e_k) = \delta_{j,k}$ for all $j, k \in \{1, \dots, n\}$ and $v = \sum_{j=1}^n \varphi_j(v) e_j$ for every $v \in V$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], noting that $\operatorname{char}(\mathbb{F}) \neq 2$ (so $2$ is invertible in $\mathbb{F}$). Let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with [[Chapter 3 - Dimension|dimension]] $n := \dim V \ge 1$, and let $m$ be an integer satisfying $1 \le m \le n$. Let $(e_1, \dots, e_n)$ be a [[Chapter 2 - Bases|basis]] of $V$ and let $(\varphi_1, \dots, \varphi_n)$ be its [[Chapter 6 - Duality|dual basis]] in $V'$, so that $\varphi_j(e_k) = \delta_{j,k}$ for all $j, k \in \{1, \dots, n\}$ and $v = \sum_{j=1}^n \varphi_j(v) e_j$ for every $v \in V$.
 
 Let $\mathcal{I}_{n,m} := \{I = (i_1, \dots, i_m) \in \{1, \dots, n\}^m : 1 \le i_1 < i_2 < \cdots < i_m \le n\}$ denote the set of strictly increasing $m$-tuples from $\{1, \dots, n\}$; because each $m$-element subset of $\{1, \dots, n\}$ admits a unique strictly increasing ordering, $|\mathcal{I}_{n,m}| = \binom{n}{m}$. For each $\pi = (\pi_1, \dots, \pi_m) \in \operatorname{perm}_m$, write $\pi(r) := \pi_r$ ($1 \le r \le m$), and for each $I = (i_1, \dots, i_m) \in \mathcal{I}_{n,m}$ define $\alpha_I : V^m \to \mathbb{F}$ by
 $$
@@ -12,7 +12,7 @@ Taking $V = \mathbb{F}^3$ ($n = 3$) and $m = 2$ with standard basis $(e_1, e_2, 
 
 ---
 ### Subspace Structure of $V^{(m)}_{\mathrm{alt}}$ and Membership of $\alpha_I$
-First, $V^{(m)}_{\mathrm{alt}}$ is a subspace of the vector space $V^{(m)}$ ([[Chapter 3 - Subspaces, Sums, and Direct Sums]]): the zero $m$-linear form $0_{V^{(m)}}$ vanishes on all tuples with repeated entries, and if $\beta_1, \beta_2 \in V^{(m)}_{\mathrm{alt}}$ and $\lambda \in \mathbb{F}$, then for any $v_1, \dots, v_m \in V$ with $v_a = v_b$ ($a \neq b$),
+First, $V^{(m)}_{\mathrm{alt}}$ is a [[Chapter 3 - Subspaces, Sums, and Direct Sums|subspace]] of the vector space $V^{(m)}$: the zero $m$-linear form $0_{V^{(m)}}$ vanishes on all tuples with repeated entries, and if $\beta_1, \beta_2 \in V^{(m)}_{\mathrm{alt}}$ and $\lambda \in \mathbb{F}$, then for any $v_1, \dots, v_m \in V$ with $v_a = v_b$ ($a \neq b$),
 $$
 (\beta_1 + \beta_2)(v_1, \dots, v_m) = 0 + 0 = 0 \qquad \text{and} \qquad (\lambda\beta_1)(v_1, \dots, v_m) = \lambda \cdot 0 = 0.
 $$
@@ -22,8 +22,8 @@ Next, fix $I = (i_1, \dots, i_m) \in \mathcal{I}_{n,m}$ and verify that $\alpha_
    $$
    \alpha_I(u_1, \dots, u_{s-1}, v_s, u_{s+1}, \dots, u_m) = \sum_{\pi \in \operatorname{perm}_m} \left(\operatorname{sign}(\pi) \prod_{r \neq s} \varphi_{i_{\pi(r)}}(u_r)\right) \varphi_{i_{\pi(s)}}(v_s),
    $$
-   which is a finite linear combination of the linear functionals $\varphi_{i_{\pi(s)}} \in V'$, hence a linear functional on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]). Thus $\alpha_I \in V^{(m)}$.
-2. *Alternating property*: Suppose $v_1, \dots, v_m \in V$ satisfy $v_a = v_b$ for some $1 \le a < b \le m$ (if $m = 1$, this condition holds vacuously). Define $\tau : \operatorname{perm}_m \to \operatorname{perm}_m$ by swapping the entries at positions $a$ and $b$: $\tau(\pi)(a) := \pi(b)$, $\tau(\pi)(b) := \pi(a)$, and $\tau(\pi)(r) := \pi(r)$ for $r \notin \{a, b\}$. Then $\tau$ is a bijection on $\operatorname{perm}_m$, $\operatorname{sign}(\tau(\pi)) = -\operatorname{sign}(\pi)$ ([[Chapter 2 - Alternating Multilinear Forms]]), and since $v_a = v_b$,
+   which is a finite linear combination of the linear functionals $\varphi_{i_{\pi(s)}} \in V'$, hence a [[Chapter 1 - Vector Space of Linear Maps|linear functional]] on $V$. Thus $\alpha_I \in V^{(m)}$.
+2. *Alternating property*: Suppose $v_1, \dots, v_m \in V$ satisfy $v_a = v_b$ for some $1 \le a < b \le m$ (if $m = 1$, this condition holds vacuously). Define $\tau : \operatorname{perm}_m \to \operatorname{perm}_m$ by swapping the entries at positions $a$ and $b$: $\tau(\pi)(a) := \pi(b)$, $\tau(\pi)(b) := \pi(a)$, and $\tau(\pi)(r) := \pi(r)$ for $r \notin \{a, b\}$. Then $\tau$ is a bijection on $\operatorname{perm}_m$, [[Chapter 2 - Alternating Multilinear Forms|$\operatorname{sign}(\tau(\pi)) = -\operatorname{sign}(\pi)$]], and since $v_a = v_b$,
    $$
    \varphi_{i_{\tau(\pi)(a)}}(v_a)\varphi_{i_{\tau(\pi)(b)}}(v_b) = \varphi_{i_{\pi(b)}}(v_b)\varphi_{i_{\pi(a)}}(v_a),
    $$
@@ -59,7 +59,7 @@ $$
 
 Now let $(j_1, \dots, j_m) \in \{1, \dots, n\}^m$ be an arbitrary $m$-tuple of indices:
 - If $j_a = j_b$ for some distinct $a, b \in \{1, \dots, m\}$, then $\gamma(e_{j_1}, \dots, e_{j_m}) = 0$ because $\gamma \in V^{(m)}_{\mathrm{alt}}$.
-- If $j_1, \dots, j_m$ are pairwise distinct, let $K = (k_1, \dots, k_m) \in \mathcal{I}_{n,m}$ be the unique strictly increasing ordering of $\{j_1, \dots, j_m\}$. Then there exists $\sigma \in \operatorname{perm}_m$ such that $(j_1, \dots, j_m) = (k_{\sigma(1)}, \dots, k_{\sigma(m)})$. By [[Proof of Permutation Equivariance of Alternating Multilinear Forms]] and step 3,
+- If $j_1, \dots, j_m$ are pairwise distinct, let $K = (k_1, \dots, k_m) \in \mathcal{I}_{n,m}$ be the unique strictly increasing ordering of $\{j_1, \dots, j_m\}$. Then there exists $\sigma \in \operatorname{perm}_m$ such that $(j_1, \dots, j_m) = (k_{\sigma(1)}, \dots, k_{\sigma(m)})$. By [[Proof of Permutation Equivariance of Alternating Multilinear Forms|permutation equivariance of alternating multilinear forms]] and step 3,
   $$
   \gamma(e_{j_1}, \dots, e_{j_m}) = \gamma(e_{k_{\sigma(1)}}, \dots, e_{k_{\sigma(m)}}) = \operatorname{sign}(\sigma)\,\gamma(e_{k_1}, \dots, e_{k_m}) = \operatorname{sign}(\sigma)\cdot 0 = 0.
   $$
@@ -68,7 +68,7 @@ Thus $\gamma(e_{j_1}, \dots, e_{j_m}) = 0$ for all $(j_1, \dots, j_m) \in \{1, \
 $$
 \gamma(v_1, \dots, v_m) = \sum_{j_1=1}^n \cdots \sum_{j_m=1}^n \varphi_{j_1}(v_1)\cdots \varphi_{j_m}(v_m)\,\gamma(e_{j_1}, \dots, e_{j_m}) = 0.
 $$
-Hence $\gamma = 0_{V^{(m)}}$, so $\alpha = \sum_{I \in \mathcal{I}_{n,m}} \alpha(e_{i_1}, \dots, e_{i_m})\,\alpha_I$. Therefore $(\alpha_I)_{I \in \mathcal{I}_{n,m}}$ spans $V^{(m)}_{\mathrm{alt}}$ and is a basis of $V^{(m)}_{\mathrm{alt}}$ ([[Chapter 2 - Bases]]). Consequently,
+Hence $\gamma = 0_{V^{(m)}}$, so $\alpha = \sum_{I \in \mathcal{I}_{n,m}} \alpha(e_{i_1}, \dots, e_{i_m})\,\alpha_I$. Therefore $(\alpha_I)_{I \in \mathcal{I}_{n,m}}$ spans $V^{(m)}_{\mathrm{alt}}$ and is a [[Chapter 2 - Bases|basis]] of $V^{(m)}_{\mathrm{alt}}$. Consequently,
 $$
 \dim V^{(m)}_{\mathrm{alt}} = |\mathcal{I}_{n,m}| = \binom{n}{m} = \binom{\dim V}{m}.
 $$

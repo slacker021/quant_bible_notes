@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, and let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{F}$ with inner product $\langle \cdot, \cdot \rangle$ ([[Chapter 1 - Inner Products and Norms]]). For any $T \in \mathcal{L}(V)$, define $\langle \cdot, \cdot \rangle_T : V \times V \to \mathbb{F}$ by $\langle u, v \rangle_T := \langle Tu, v \rangle$ for all $u, v \in V$. Taking $V = \mathbb{F}^2$ with the Euclidean inner product and $T(x_1, x_2) := (2x_1, 3x_2)$ yields an invertible positive operator on $V$ for which $\langle (x_1, x_2), (y_1, y_2) \rangle_T = 2x_1 \overline{y_1} + 3x_2 \overline{y_2}$ is an inner product on $V$, providing an explicit **Non-Vacuity Witness** satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, and let $V$ be a nonzero finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product space]] over $\mathbb{F}$ with inner product $\langle \cdot, \cdot \rangle$. For any $T \in \mathcal{L}(V)$, define $\langle \cdot, \cdot \rangle_T : V \times V \to \mathbb{F}$ by $\langle u, v \rangle_T := \langle Tu, v \rangle$ for all $u, v \in V$. Taking $V = \mathbb{F}^2$ with the Euclidean inner product and $T(x_1, x_2) := (2x_1, 3x_2)$ yields an invertible positive operator on $V$ for which $\langle (x_1, x_2), (y_1, y_2) \rangle_T = 2x_1 \overline{y_1} + 3x_2 \overline{y_2}$ is an inner product on $V$, providing an explicit **Non-Vacuity Witness** satisfying all hypotheses simultaneously.
 
 ---
 ### Part (a): Characterization of $\langle \cdot, \cdot \rangle_T$ as an Inner Product
@@ -13,7 +13,7 @@ Suppose $\langle \cdot, \cdot \rangle_T$ is an inner product on $V$.
    $$
    \langle Tu, v \rangle = \langle u, v \rangle_T = \overline{\langle v, u \rangle_T} = \overline{\langle Tv, u \rangle} = \langle u, Tv \rangle.
    $$
-   By uniqueness of the adjoint ([[Chapter 1 - Self-Adjoint and Normal Operators]]), $T^* = T$, so $T$ is self-adjoint. Hence $T$ is a positive operator on $V$ with respect to $\langle \cdot, \cdot \rangle$.
+   By [[Chapter 1 - Self-Adjoint and Normal Operators|uniqueness of the adjoint]], $T^* = T$, so $T$ is self-adjoint. Hence $T$ is a positive operator on $V$ with respect to $\langle \cdot, \cdot \rangle$.
 
 2. **Invertibility of $T$:** Let $v \in \operatorname{null} T$, so $Tv = 0_V$. Then:
    $$
@@ -22,10 +22,10 @@ Suppose $\langle \cdot, \cdot \rangle_T$ is an inner product on $V$.
    By definiteness of the inner product $\langle \cdot, \cdot \rangle_T$, $v = 0_V$. Thus $\operatorname{null} T = \{0_V\}$, so $T$ is injective. Because $V$ is finite-dimensional and $T \in \mathcal{L}(V)$, injectivity implies that $T$ is invertible.
 
 #### Reverse Direction ($T$ Is Positive and Invertible $\implies \langle \cdot, \cdot \rangle_T$ Is an Inner Product)
-Suppose $T \in \mathcal{L}(V)$ is a positive invertible operator with respect to $\langle \cdot, \cdot \rangle$. Verify each inner product axiom ([[Chapter 1 - Inner Products and Norms]]) for $\langle \cdot, \cdot \rangle_T$:
+Suppose $T \in \mathcal{L}(V)$ is a positive invertible operator with respect to $\langle \cdot, \cdot \rangle$. Verify each [[Chapter 1 - Inner Products and Norms|inner product axiom]] for $\langle \cdot, \cdot \rangle_T$:
 
 1. **Positivity:** Because $T$ is positive, $\langle v, v \rangle_T = \langle Tv, v \rangle \ge 0$ for all $v \in V$.
-2. **Definiteness:** If $v \in V$ satisfies $\langle v, v \rangle_T = 0$, then $\langle Tv, v \rangle = 0$. Because $T$ is positive, $T$ admits a unique positive square root $\sqrt{T}$ ([[Chapter 3 - Positive Operators]]), whence:
+2. **Definiteness:** If $v \in V$ satisfies $\langle v, v \rangle_T = 0$, then $\langle Tv, v \rangle = 0$. Because $T$ is positive, $T$ admits a unique [[Chapter 3 - Positive Operators|positive square root]] $\sqrt{T}$, whence:
    $$
    0 = \langle Tv, v \rangle = \langle \sqrt{T}\sqrt{T} v, v \rangle = \langle \sqrt{T} v, \sqrt{T} v \rangle = \|\sqrt{T} v\|^2,
    $$

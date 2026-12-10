@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{C}$ with inner product $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{C}$ and induced norm $\|v\| := \sqrt{\langle v, v \rangle}$ ([[Chapter 1 - Inner Products and Norms]]), let $T \in \mathcal{L}(V)$ be an operator with adjoint $T^* \in \mathcal{L}(V)$ ([[Proof of Linearity of the Adjoint Map]]), and let $S \in \mathcal{L}(V)$. Taking $V = \mathbb{C}^2$ with the Euclidean inner product, $T(z_1, z_2) := (i z_1, -i z_2)$ (normal with $T^* = -T = p(T)$ for $p(z) := -z \in \mathcal{P}(\mathbb{C})$), and $S(z_1, z_2) := (2z_1, 3z_2)$ (satisfying $ST = TS$ and $ST^* = T^*S$) provides an explicit **Non-Vacuity Witness** satisfying all hypotheses simultaneously.
+Let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{C}$ with [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{C}$ and induced norm $\|v\| := \sqrt{\langle v, v \rangle}$, let $T \in \mathcal{L}(V)$ be an operator with [[Proof of Linearity of the Adjoint Map|adjoint]] $T^* \in \mathcal{L}(V)$, and let $S \in \mathcal{L}(V)$. Taking $V = \mathbb{C}^2$ with the Euclidean inner product, $T(z_1, z_2) := (i z_1, -i z_2)$ (normal with $T^* = -T = p(T)$ for $p(z) := -z \in \mathcal{P}(\mathbb{C})$), and $S(z_1, z_2) := (2z_1, 3z_2)$ (satisfying $ST = TS$ and $ST^* = T^*S$) provides an explicit **Non-Vacuity Witness** satisfying all hypotheses simultaneously.
 
 ---
 ### Polynomial Characterization of Normal Operators ($T$ normal $\iff T^* = p(T)$)
@@ -11,10 +11,10 @@ Suppose there exists a polynomial $p(z) = \sum_{k=0}^m a_k z^k \in \mathcal{P}(\
 $$
 T T^* = T \left(\sum_{k=0}^m a_k T^k\right) = \sum_{k=0}^m a_k T^{k+1} = \left(\sum_{k=0}^m a_k T^k\right) T = T^* T.
 $$
-Thus $T$ commutes with $T^*$ and is therefore normal ([[Chapter 1 - Self-Adjoint and Normal Operators]]).
+Thus $T$ commutes with $T^*$ and is therefore [[Chapter 1 - Self-Adjoint and Normal Operators|normal]].
 
 #### Forward Direction ($T$ is normal $\implies T^* = p(T)$ for some $p \in \mathcal{P}(\mathbb{C})$)
-Suppose $T$ is normal. Because $V$ is a nonzero finite-dimensional complex inner product space, the Complex Spectral Theorem ([[Chapter 2 - The Spectral Theorem]]) applies and guarantees the existence of an orthonormal basis $(e_1, \dots, e_n)$ of $V$ ($n := \dim V \ge 1$) consisting of eigenvectors of $T$, with corresponding eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{C}$ satisfying $T e_j = \lambda_j e_j$ for every $j \in \{1, \dots, n\}$. Because $T$ is normal on $V$, [[Proof of Null Space, Range, Shift, and Eigenvector Properties of Normal Operators]] applies and yields:
+Suppose $T$ is normal. Because $V$ is a nonzero finite-dimensional complex inner product space, the [[Chapter 2 - The Spectral Theorem|Complex Spectral Theorem]] applies and guarantees the existence of an orthonormal basis $(e_1, \dots, e_n)$ of $V$ ($n := \dim V \ge 1$) consisting of eigenvectors of $T$, with corresponding eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{C}$ satisfying $T e_j = \lambda_j e_j$ for every $j \in \{1, \dots, n\}$. Because $T$ is normal on $V$, the [[Proof of Null Space, Range, Shift, and Eigenvector Properties of Normal Operators|eigenvector adjoint property of normal operators]] yields:
 $$
 \begin{gather}
 T^* e_j = \bar{\lambda}_j e_j \qquad \forall j \in \{1, \dots, n\}. \tag{1}

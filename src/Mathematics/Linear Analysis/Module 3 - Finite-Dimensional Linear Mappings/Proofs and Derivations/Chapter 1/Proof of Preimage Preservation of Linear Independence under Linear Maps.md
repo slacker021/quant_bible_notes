@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be vector spaces over $\mathbb{F}$ with unique additive identities $0_V \in V$ and $0_W \in W$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), let $T \in \mathcal{L}(V, W)$ be a linear map ([[Chapter 1 - Vector Space of Linear Maps]]), and let $v_1, \dots, v_m$ be a finite list of length $m \ge 0$ in $V$ such that $T v_1, \dots, T v_m$ is linearly independent in $W$ (where $m = 0$ denotes the empty list $()$). Taking $V = \mathbb{F}^3$ and $W = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2, x_3) := (x_1, x_2)$, $v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}}, 1_{\mathbb{F}})$, and $v_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}}, 1_{\mathbb{F}})$—whose images $T v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$ and $T v_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ are linearly independent in $\mathbb{F}^2$—supplies an explicit non-degenerate witness (even with $T$ non-injective) satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$, let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]], and let $v_1, \dots, v_m$ be a finite list of length $m \ge 0$ in $V$ such that $T v_1, \dots, T v_m$ is linearly independent in $W$ (where $m = 0$ denotes the empty list $()$). Taking $V = \mathbb{F}^3$ and $W = \mathbb{F}^2$ [[Proof of Algebraic Properties of Fn|over $\mathbb{F}$]] with $T(x_1, x_2, x_3) := (x_1, x_2)$, $v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}}, 1_{\mathbb{F}})$, and $v_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}}, 1_{\mathbb{F}})$—whose images $T v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$ and $T v_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ are linearly independent in $\mathbb{F}^2$—supplies an explicit non-degenerate witness (even with $T$ non-injective) satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Case ($m = 0$)
@@ -15,7 +15,7 @@ $$
 a_1 v_1 + \cdots + a_m v_m = 0_V \tag{1}
 \end{gather}
 $$
-Applying $T$ to both sides of step 1 and invoking Proposition 1 ($T(0_V) = 0_W$) and Proposition 3 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]] yields:
+Applying $T$ to both sides of step 1 and invoking [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero and linear combinations]] ($T(0_V) = 0_W$) yields:
 $$
 \begin{gather}
 a_1 (T v_1) + \cdots + a_m (T v_m) = T(a_1 v_1 + \cdots + a_m v_m) = T(0_V) = 0_W \tag{2}

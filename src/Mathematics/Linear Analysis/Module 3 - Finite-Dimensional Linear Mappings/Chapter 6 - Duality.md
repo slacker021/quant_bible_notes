@@ -2,9 +2,9 @@
 dg-publish: true
 ---
 # Duality
-The preceding chapters of Module 3 developed the theory of general linear mappings $T \in \mathcal{L}(V, W)$ between vector spaces $V$ and $W$ over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$: basis prescription and operator spaces in [[Chapter 1 - Vector Space of Linear Maps]], null spaces, ranges, and rank–nullity conservation in [[Chapter 2 - Null Spaces and Ranges]], matrix representations and rank invariants in [[Chapter 3 - Matrices]], invertibility and isomorphism classification in [[Chapter 4 - Invertibility and Isomorphisms]], and external products and internal quotients in [[Chapter 5 - Products and Quotients of Vector Spaces]].
+The preceding chapters of Module 3 developed the theory of general linear mappings $T \in \mathcal{L}(V, W)$ between vector spaces $V$ and $W$ over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$: [[Chapter 1 - Vector Space of Linear Maps|basis prescription and operator spaces]], [[Chapter 2 - Null Spaces and Ranges|null spaces, ranges, and rank–nullity conservation]], [[Chapter 3 - Matrices|matrix representations and rank invariants]], [[Chapter 4 - Invertibility and Isomorphisms|invertibility and isomorphism classification]], and [[Chapter 5 - Products and Quotients of Vector Spaces|external products and internal quotients]].
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Scalar Fields and Coordinate Spaces]], and $U$, $V$, and $W$ denote vector spaces over $\mathbb{F}$. Specializing the codomain of linear maps from an arbitrary vector space $W$ to the scalar field $\mathbb{F}$ itself shifts the focus from transforming vectors to *measuring* them. Collecting all scalar-valued linear maps into the *dual space* $V' := \mathcal{L}(V, \mathbb{F})$ produces dual bases that extract coordinates, contravariant *dual maps* $T' \in \mathcal{L}(W', V')$ whose matrices transpose $\mathcal{M}(T)$, *annihilators* $U^0 \subseteq V'$ that encode subspace constraints, exact pairings between $(\operatorname{null} T', \operatorname{range} T')$ and $((\operatorname{range} T)^0, (\operatorname{null} T)^0)$, natural quotient and subspace dual isomorphisms, and the canonical identification of a finite-dimensional space with its double dual $V''$.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (a [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]]), and $U$, $V$, and $W$ denote vector spaces over $\mathbb{F}$. Specializing the codomain of linear maps from an arbitrary vector space $W$ to the scalar field $\mathbb{F}$ itself shifts the focus from transforming vectors to *measuring* them. Collecting all scalar-valued linear maps into the *dual space* $V' := \mathcal{L}(V, \mathbb{F})$ produces dual bases that extract coordinates, contravariant *dual maps* $T' \in \mathcal{L}(W', V')$ whose matrices transpose $\mathcal{M}(T)$, *annihilators* $U^0 \subseteq V'$ that encode subspace constraints, exact pairings between $(\operatorname{null} T', \operatorname{range} T')$ and $((\operatorname{range} T)^0, (\operatorname{null} T)^0)$, natural quotient and subspace dual isomorphisms, and the canonical identification of a finite-dimensional space with its double dual $V''$.
 
 ---
 # Linear Functionals and the Dual Space
@@ -20,7 +20,7 @@ $$
 & \qquad \qquad V' := \mathcal{L}(V, \mathbb{F}).
 \end{align}
 $$
-Because $V' = \mathcal{L}(V, \mathbb{F})$ is a special case of the vector space of linear maps from [[Chapter 1 - Vector Space of Linear Maps]] (*Proposition: Vector Space Structure of $\mathcal{L}(V, W)$*), $V'$ is automatically a vector space over $\mathbb{F}$ under pointwise addition $(\varphi + \psi)(v) := \varphi(v) + \psi(v)$ and scalar multiplication $(\lambda \varphi)(v) := \lambda \varphi(v)$, with additive identity $0_{V'} := 0_{\mathcal{L}(V, \mathbb{F})}$.
+Because $V' = \mathcal{L}(V, \mathbb{F})$ is a special case of the [[Chapter 1 - Vector Space of Linear Maps|vector space structure of $\mathcal{L}(V, W)$]], $V'$ is automatically a vector space over $\mathbb{F}$ under pointwise addition $(\varphi + \psi)(v) := \varphi(v) + \psi(v)$ and scalar multiplication $(\lambda \varphi)(v) := \lambda \varphi(v)$, with additive identity $0_{V'} := 0_{\mathcal{L}(V, \mathbb{F})}$.
 
 >[!danger]+ Intuition: Linear Measurements and Scalar Observables
 >Whereas a vector $v \in V$ represents an abstract state inside a physical or algebraic system, a linear functional $\varphi \in V'$ represents a single scalar-valued linear probe applied to that state—such as reading one coordinate, evaluating a polynomial at a fixed point, computing a definite integral, or measuring a directional component of a force. Collecting all admissible linear probes into $V'$ turns the space of measurements into a vector space of the exact same dimension as $V$.
@@ -32,10 +32,10 @@ Because $V' = \mathcal{L}(V, \mathbb{F})$ is a special case of the vector space 
 >Each of the following mappings is additive and homogeneous into $\mathbb{F}$ and therefore belongs to the indicated dual space:
 >1. **Linear Functional on $\mathbb{R}^3$:** Defining $\varphi : \mathbb{R}^3 \to \mathbb{R}$ by $\varphi(x, y, z) := 4x - 5y + 2z$ yields $\varphi \in (\mathbb{R}^3)'$.
 >2. **Linear Functional on $\mathbb{F}^n$:** Fixing a coefficient tuple $(c_1, \dots, c_n) \in \mathbb{F}^n$ and defining $\varphi : \mathbb{F}^n \to \mathbb{F}$ by $\varphi(x_1, \dots, x_n) := c_1 x_1 + \cdots + c_n x_n$ yields $\varphi \in (\mathbb{F}^n)'$.
->3. **Point–Derivative Evaluation on $\mathcal{P}(\mathbb{R})$:** Defining $\varphi : \mathcal{P}(\mathbb{R}) \to \mathbb{R}$ by $\varphi(p) := 3p''(5) + 7p(4)$ yields $\varphi \in (\mathcal{P}(\mathbb{R}))'$ by [[Proof of The Linearity of Differentiation]].
->4. **Definite Integration on $\mathcal{P}(\mathbb{R})$:** Defining $\varphi : \mathcal{P}(\mathbb{R}) \to \mathbb{R}$ by $\varphi(p) := \int_0^1 p(x)\,dx$ yields $\varphi \in (\mathcal{P}(\mathbb{R}))'$ by [[Proof of the Linearity of the Riemann Integral]].
+>3. **Point–Derivative Evaluation on $\mathcal{P}(\mathbb{R})$:** Defining $\varphi : \mathcal{P}(\mathbb{R}) \to \mathbb{R}$ by $\varphi(p) := 3p''(5) + 7p(4)$ yields $\varphi \in (\mathcal{P}(\mathbb{R}))'$ by the [[Proof of The Linearity of Differentiation|linearity of differentiation]].
+>4. **Definite Integration on $\mathcal{P}(\mathbb{R})$:** Defining $\varphi : \mathcal{P}(\mathbb{R}) \to \mathbb{R}$ by $\varphi(p) := \int_0^1 p(x)\,dx$ yields $\varphi \in (\mathcal{P}(\mathbb{R}))'$ by the [[Proof of the Linearity of the Riemann Integral|linearity of the Riemann integral]].
 
-Because the codomain $\mathbb{F}$ of any linear functional has dimension $1$ over itself, the range of $\varphi \in V'$ is a subspace of a one-dimensional space, permitting only two possibilities. Moreover, when $V$ is finite-dimensional, *Corollary: Dimension of the Space of Linear Maps* in [[Chapter 4 - Invertibility and Isomorphisms]] equates $\dim V'$ with $\dim V$:
+Because the codomain $\mathbb{F}$ of any linear functional has dimension $1$ over itself, the range of $\varphi \in V'$ is a subspace of a one-dimensional space, permitting only two possibilities. Moreover, when $V$ is finite-dimensional, the [[Chapter 4 - Invertibility and Isomorphisms|Dimension of the Space of Linear Maps]] equates $\dim V'$ with $\dim V$:
 $$
 \begin{align}
 & \textbf{Proposition: Dichotomy of Linear Functionals and Dimension of the Dual Space} \\[5mm]
@@ -47,7 +47,7 @@ $$
 $$
 (see [[Proof of Dichotomy of Linear Functionals and Dimension of the Dual Space]])
 
-Combining *Theorem: Extension of a Linearly Independent List to a Basis* in [[Chapter 2 - Bases]] with *Lemma: The Linear Map Lemma* in [[Chapter 1 - Vector Space of Linear Maps]] guarantees that linear functionals in $V'$ separate nonzero vectors from zero and separate proper subspaces from vectors outside them. Furthermore, even without assuming finite-dimensionality, containment between null spaces of two functionals reduces entirely to scalar proportionality:
+Combining the [[Chapter 2 - Bases|basis extension theorem]] with the [[Chapter 1 - Vector Space of Linear Maps|Linear Map Lemma]] guarantees that linear functionals in $V'$ separate nonzero vectors from zero and separate proper subspaces from vectors outside them. Furthermore, even without assuming finite-dimensionality, containment between null spaces of two functionals reduces entirely to scalar proportionality:
 $$
 \begin{align}
 & \textbf{Proposition: Separation of Vectors and Proper Subspaces by Linear Functionals} \\[5mm]
@@ -61,7 +61,7 @@ $$
 $$
 (see [[Proof of Separation by Linear Functionals and Null-Space Proportionality]])
 
-Specializing item 1 of *Proposition: Universal-Property Isomorphisms for Linear Maps on and into Products* from [[Chapter 5 - Products and Quotients of Vector Spaces]] to the scalar codomain $W = \mathbb{F}$ shows that taking duals distributes across finite products of vector spaces:
+Specializing item 1 of the [[Chapter 5 - Products and Quotients of Vector Spaces|Universal-Property Isomorphisms for Linear Maps on and into Products]] to the scalar codomain $W = \mathbb{F}$ shows that taking duals distributes across finite products of vector spaces:
 $$
 \begin{align}
 & \textbf{Proposition: Dual of a Finite Product of Vector Spaces} \\[5mm]
@@ -72,7 +72,7 @@ $$
 (see [[Proof of Dual of a Finite Product of Vector Spaces]])
 
 ### Dual Bases and Coordinate Extraction
-When $v_1, \dots, v_n$ is a basis of a finite-dimensional vector space $V$, *Lemma: The Linear Map Lemma* from [[Chapter 1 - Vector Space of Linear Maps]] produces a unique list of linear functionals on $V$ that isolate one basis direction apiece while vanishing on all remaining basis vectors:
+When $v_1, \dots, v_n$ is a basis of a finite-dimensional vector space $V$, the [[Chapter 1 - Vector Space of Linear Maps|Linear Map Lemma]] produces a unique list of linear functionals on $V$ that isolate one basis direction apiece while vanishing on all remaining basis vectors:
 $$
 \begin{align}
 & \textbf{Definition: Dual Basis} \\[5mm]
@@ -103,7 +103,7 @@ $$
 >$$
 >where $p^{(0)} := p$ and $p^{(j)}$ denotes the $j$-th derivative of $p$. Because $\frac{d^j}{dx^j}(x^k)\big|_{x=0}$ equals $j!$ when $j = k$ and $0$ when $j \neq k$, step 2 satisfies $\varphi_j(x^k) = \delta_{j, k}$. Thus $\varphi_0, \varphi_1, \dots, \varphi_m$ is the dual basis of $1, x, \dots, x^m$.
 
-*Definition: Dual Basis* renders coordinate extraction symmetric between $V$ and $V'$: applying $\varphi_1, \dots, \varphi_n$ to a vector $v \in V$ recovers its expansion coefficients in $v_1, \dots, v_n$, and evaluating a functional $\psi \in V'$ on $v_1, \dots, v_n$ recovers its expansion coefficients in $\varphi_1, \dots, \varphi_n$:
+The definition of the dual basis renders coordinate extraction symmetric between $V$ and $V'$: applying $\varphi_1, \dots, \varphi_n$ to a vector $v \in V$ recovers its expansion coefficients in $v_1, \dots, v_n$, and evaluating a functional $\psi \in V'$ on $v_1, \dots, v_n$ recovers its expansion coefficients in $\varphi_1, \dots, \varphi_n$:
 $$
 \begin{align}
 & \textbf{Proposition: Coordinate Extraction and Dual-Basis Expansion} \\[5mm]
@@ -114,7 +114,7 @@ $$
 $$
 (see [[Proof of Coordinate Extraction and Dual-Basis Expansion]])
 
-Because evaluating $\sum_{j=1}^n a_j \varphi_j = 0_{V'}$ at $v_k$ isolates $a_k = 0_{\mathbb{F}}$, the dual basis is linearly independent in $V'$ and matches $\dim V'$ by *Proposition: Dichotomy of Linear Functionals and Dimension of the Dual Space*, certifying that the term *dual basis* is mathematically justified:
+Because evaluating $\sum_{j=1}^n a_j \varphi_j = 0_{V'}$ at $v_k$ isolates $a_k = 0_{\mathbb{F}}$, the dual basis is linearly independent in $V'$ and matches $\dim V'$ by the Dichotomy of Linear Functionals and Dimension of the Dual Space, certifying that the term *dual basis* is mathematically justified:
 $$
 \begin{gather}
 \textbf{Theorem: The Dual Basis Is a Basis of the Dual Space} \\[5mm]
@@ -147,17 +147,17 @@ $$
 & \quad \text{(explicitly, } (T'(\varphi))(v) = \varphi(Tv) \text{ for all } \varphi \in W' \text{ and } v \in V\text{).}
 \end{align}
 $$
-Notice why $T'(\varphi)$ belongs to $V'$: because $T : V \to W$ and $\varphi : W \to \mathbb{F}$ are both linear, their composition $\varphi \circ T$ is a linear map from $V$ to $\mathbb{F}$ by *Proposition: Linearity and Algebraic Properties of Products of Linear Maps* in [[Chapter 1 - Vector Space of Linear Maps]].
+Notice why $T'(\varphi)$ belongs to $V'$: because $T : V \to W$ and $\varphi : W \to \mathbb{F}$ are both linear, their composition $\varphi \circ T$ is a linear map from $V$ to $\mathbb{F}$ by the [[Chapter 1 - Vector Space of Linear Maps|Linearity and Algebraic Properties of Products of Linear Maps]].
 
 ```easy-tikz
-title $\text{Contravariant Pullback Definition of the Dual Map } T' : W' \to V'$
+title $\text{Contravariant Pullback Definition of Dual Map } T' : W' \to V'$
 xlabel $x_1$
 ylabel $x_2$
 show x from 0.0 to 12.2 and y from 0.0 to 6.2
 axes on the edges
 equal scale
 size 12 x 8
-draw a segment from (6.3, 0.3) to (6.3, 5.8) in gray, dashed
+draw a segment from (6.3, 1.1) to (6.3, 5.8) in gray, dashed
 draw an arrow from (1.6, 4.7) to (4.7, 4.7) in teal, very thick
 draw an arrow from (5.0, 4.3) to (3.4, 1.8) in orange, very thick
 draw an arrow from (1.3, 4.3) to (2.9, 1.8) in green, very thick
@@ -221,7 +221,7 @@ $$
 $$
 (see [[Proof of Algebraic Properties of Dual Maps]])
 
-Notice that items 2 and 3 of *Proposition: Linearity and Algebraic Properties of Dual Maps* establish that $T \mapsto T'$ is itself a linear map from $\mathcal{L}(V, W)$ to $\mathcal{L}(W', V')$. When $V$ and $W$ are finite-dimensional, separating nonzero vectors in $W$ by functionals in $W'$ (*Proposition: Separation of Vectors and Proper Subspaces by Linear Functionals*) renders $T \mapsto T'$ injective—and hence an isomorphism by dimension matching—while pairing invertibility of $T$ directly with invertibility of $T'$:
+Notice that items 2 and 3 of Linearity and Algebraic Properties of Dual Maps establish that $T \mapsto T'$ is itself a linear map from $\mathcal{L}(V, W)$ to $\mathcal{L}(W', V')$. When $V$ and $W$ are finite-dimensional, separating nonzero vectors in $W$ by functionals in $W'$ (via Separation of Vectors and Proper Subspaces by Linear Functionals) renders $T \mapsto T'$ injective—and hence an isomorphism by dimension matching—while pairing invertibility of $T$ directly with invertibility of $T'$:
 $$
 \begin{align}
 & \textbf{Proposition: Dual-Map Isomorphism and Invertibility Correspondence} \\[5mm]
@@ -262,14 +262,14 @@ Because $U^0$ is a subset of $V'$, the notation $U^0$ depends implicitly on the 
 >U := \operatorname{span}(e_1, e_2) = \{(x_1, x_2, 0, 0, 0) \in \mathbb{R}^5 : x_1, x_2 \in \mathbb{R}\}. \tag{5}
 >\end{gather}
 >$$
->Every $\varphi \in \operatorname{span}(\varphi_3, \varphi_4, \varphi_5)$ writes $\varphi = c_3 \varphi_3 + c_4 \varphi_4 + c_5 \varphi_5$, which vanishes on every $(x_1, x_2, 0, 0, 0) \in U$; hence $\operatorname{span}(\varphi_3, \varphi_4, \varphi_5) \subseteq U^0$. Conversely, any $\varphi \in U^0$ expands by *Proposition: Coordinate Extraction and Dual-Basis Expansion* as $\varphi = \sum_{j=1}^5 \varphi(e_j)\varphi_j$. Since $e_1, e_2 \in U$ force $\varphi(e_1) = \varphi(e_2) = 0$, only the last three terms survive, proving:
+>Every $\varphi \in \operatorname{span}(\varphi_3, \varphi_4, \varphi_5)$ writes $\varphi = c_3 \varphi_3 + c_4 \varphi_4 + c_5 \varphi_5$, which vanishes on every $(x_1, x_2, 0, 0, 0) \in U$; hence $\operatorname{span}(\varphi_3, \varphi_4, \varphi_5) \subseteq U^0$. Conversely, any $\varphi \in U^0$ expands by Coordinate Extraction and Dual-Basis Expansion as $\varphi = \sum_{j=1}^5 \varphi(e_j)\varphi_j$. Since $e_1, e_2 \in U$ force $\varphi(e_1) = \varphi(e_2) = 0$, only the last three terms survive, proving:
 >$$
 >\begin{gather}
 >U^0 = \operatorname{span}(\varphi_3, \varphi_4, \varphi_5). \tag{6}
 >\end{gather}
 >$$
 
-By *Theorem: Subspace Criterion* in [[Chapter 3 - Subspaces, Sums, and Direct Sums]], checking closure at every $u \in U$ shows that $U^0$ is always a subspace of $V'$:
+By the [[Chapter 3 - Subspaces, Sums, and Direct Sums|Subspace Criterion]], checking closure at every $u \in U$ shows that $U^0$ is always a subspace of $V'$:
 $$
 \begin{gather}
 \textbf{Proposition: The Annihilator Is a Subspace} \\[5mm]
@@ -288,7 +288,7 @@ $$
 $$
 (see [[Proof of Dimension of the Annihilator]])
 
-Comparing $\dim U^0$ against $0$ and $\dim V' = \dim V$ via *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]] provides sharp boundary criteria characterizing the full space $V$ and the zero subspace $\{0_V\}$:
+Comparing $\dim U^0$ against $0$ and $\dim V' = \dim V$ via the [[Chapter 3 - Dimension|Subspace of Full Dimension Equals the Ambient Space]] corollary provides sharp boundary criteria characterizing the full space $V$ and the zero subspace $\{0_V\}$:
 $$
 \begin{align}
 & \textbf{Corollary: Boundary Characterizations of the Annihilator} \\[5mm]
@@ -313,7 +313,7 @@ $$
 $$
 (see [[Proof of Lattice Duality and Double-Annihilator Recovery]])
 
-Specializing item 1 of *Theorem: Lattice Duality and Double-Annihilator Recovery* to $\Omega = \operatorname{span}(\varphi_1, \dots, \varphi_m) \subseteq V'$ characterizes every functional in $\operatorname{span}(\varphi_1, \dots, \varphi_m)$ by simultaneous vanishing on $\bigcap_{k=1}^m \operatorname{null} \varphi_k$ and computes the exact dimension of finite intersections of null hyperplanes—complementing *Proposition: Hyperplane-Intersection Representation of Proper Subspaces* in [[Chapter 3 - Dimension]] and *Proposition: Codimension-One Characterization of Hyperplanes* in [[Chapter 5 - Products and Quotients of Vector Spaces]]:
+Specializing item 1 of Lattice Duality and Double-Annihilator Recovery to $\Omega = \operatorname{span}(\varphi_1, \dots, \varphi_m) \subseteq V'$ characterizes every functional in $\operatorname{span}(\varphi_1, \dots, \varphi_m)$ by simultaneous vanishing on $\bigcap_{k=1}^m \operatorname{null} \varphi_k$ and computes the exact dimension of finite intersections of null hyperplanes—complementing [[Chapter 3 - Dimension|Hyperplane-Intersection Representation of Proper Subspaces]] and [[Chapter 5 - Products and Quotients of Vector Spaces|Codimension-One Characterization of Hyperplanes]]:
 $$
 \begin{align}
 & \textbf{Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes} \\[5mm]
@@ -325,7 +325,7 @@ $$
 $$
 (see [[Proof of Annihilator and Dimension of Finite Intersections of Hyperplanes]])
 
-Dualizing the synthesis-map characterization of spanning and linear independence from [[Chapter 2 - Null Spaces and Ranges]] (*Proposition: Synthesis-Map Characterization of Spanning and Linear Independence*), evaluating a finite list of vectors against all functionals—or evaluating a finite list of functionals against all vectors—converts spanning into injectivity and linear independence into surjectivity:
+Dualizing the [[Chapter 2 - Null Spaces and Ranges|synthesis-map characterization of spanning and linear independence]], evaluating a finite list of vectors against all functionals—or evaluating a finite list of functionals against all vectors—converts spanning into injectivity and linear independence into surjectivity:
 $$
 \begin{align}
 & \textbf{Proposition: Dual Evaluation-Map Criteria for Spanning and Linear Independence} \\[5mm]
@@ -356,7 +356,7 @@ $$
 $$
 (see [[Proof of Null Space and Nullity of the Dual Map]])
 
-Combining item 1 of *Theorem: Null Space and Nullity of the Dual Map* with item 1 of *Corollary: Boundary Characterizations of the Annihilator* and *Theorem: Null-Space Criterion for Injectivity* in [[Chapter 2 - Null Spaces and Ranges]] translates surjectivity of $T$ into injectivity of $T'$:
+Combining item 1 of Null Space and Nullity of the Dual Map with item 1 of Boundary Characterizations of the Annihilator and the [[Chapter 2 - Null Spaces and Ranges|Null-Space Criterion for Injectivity]] translates surjectivity of $T$ into injectivity of $T'$:
 $$
 \begin{gather}
 \textbf{Corollary: Duality Between Surjectivity of } T \textbf{ and Injectivity of } T' \\[5mm]
@@ -366,7 +366,7 @@ T \text{ is surjective} \iff T' \text{ is injective.}
 $$
 (see [[Proof of Duality Between Surjectivity and Dual Injectivity]])
 
-Symmetrically, applying *Theorem: The Fundamental Theorem of Linear Maps* from [[Chapter 2 - Null Spaces and Ranges]] to $T' \in \mathcal{L}(W', V')$ reveals that $T$ and $T'$ share the exact same rank, and identifies $\operatorname{range} T'$ with the annihilator of $\operatorname{null} T$:
+Symmetrically, applying the [[Chapter 2 - Null Spaces and Ranges|Fundamental Theorem of Linear Maps]] to $T' \in \mathcal{L}(W', V')$ reveals that $T$ and $T'$ share the exact same rank, and identifies $\operatorname{range} T'$ with the annihilator of $\operatorname{null} T$:
 $$
 \begin{align}
 & \textbf{Theorem: Range and Rank of the Dual Map} \\[5mm]
@@ -377,7 +377,7 @@ $$
 $$
 (see [[Proof of Range and Rank of the Dual Map]])
 
-Combining item 2 of *Theorem: Range and Rank of the Dual Map* with item 2 of *Corollary: Boundary Characterizations of the Annihilator* completes the dual equivalence between injectivity and surjectivity:
+Combining item 2 of Range and Rank of the Dual Map with item 2 of Boundary Characterizations of the Annihilator completes the dual equivalence between injectivity and surjectivity:
 $$
 \begin{gather}
 \textbf{Corollary: Duality Between Injectivity of } T \textbf{ and Surjectivity of } T' \\[5mm]
@@ -435,7 +435,7 @@ write "$T \\text{ surj.} \\iff T' \\text{ inj.}$" at (5.9, 2.85) in purple
 >The four fundamental subspaces associated with $T$ and $T'$ organize into two crossed annihilator pairs. Inside the domain pair $(V, V')$, the vectors collapsed by $T$ ($\operatorname{null} T$) are annihilated precisely by the functionals reachable via $T'$ ($\operatorname{range} T'$). Inside the codomain pair $(W, W')$, the vectors reached by $T$ ($\operatorname{range} T$) are annihilated precisely by the functionals collapsed by $T'$ ($\operatorname{null} T'$). Shrinking $\operatorname{null} T$ to $\{0_V\}$ expands $\operatorname{range} T'$ to all of $V'$, while expanding $\operatorname{range} T$ to all of $W$ shrinks $\operatorname{null} T'$ to $\{0_{W'}\}$.
 
 ### Matrix Transpose Identity and Duality Proof of Row-Rank Equality
-When bases are chosen for $V$ and $W$ and the corresponding dual bases are chosen for $V'$ and $W'$, passing from $T$ to $T'$ corresponds directly to matrix transposition (*Definition: Transpose of a Matrix* in [[Chapter 3 - Matrices]]):
+When bases are chosen for $V$ and $W$ and the corresponding dual bases are chosen for $V'$ and $W'$, passing from $T$ to $T'$ corresponds directly to [[Chapter 3 - Matrices|matrix transposition]]:
 $$
 \begin{align}
 & \textbf{Theorem: Matrix of the Dual Map Is the Transpose} \\[5mm]
@@ -450,20 +450,20 @@ $$
 (see [[Proof that the Matrix of the Dual Map Is the Transpose]])
 
 >[!info]+ Remark: Duality Proof of the Equality of Column Rank and Row Rank
->In [[Chapter 3 - Matrices]], *Theorem: Equality of Column Rank and Row Rank* (see [[Proof of Equality of Column Rank and Row Rank]]) was derived from *Theorem: Column–Row Factorization*. Duality yields an immediate second proof of that exact theorem for any $A \in \mathbb{F}^{m, n}$. Defining $T \in \mathcal{L}(\mathbb{F}^{n, 1}, \mathbb{F}^{m, 1})$ by $Tx := Ax$ gives $\mathcal{M}(T) = A$ with respect to the standard bases of $\mathbb{F}^{n, 1}$ and $\mathbb{F}^{m, 1}$. Applying *Theorem: Equality of Range Dimension and Matrix Rank* from [[Chapter 4 - Invertibility and Isomorphisms]], item 1 of *Theorem: Range and Rank of the Dual Map*, and *Theorem: Matrix of the Dual Map Is the Transpose* produces:
+>In [[Chapter 3 - Matrices]], [[Proof of Equality of Column Rank and Row Rank|Equality of Column Rank and Row Rank]] was derived from [[Chapter 3 - Matrices|Column–Row Factorization]]. Duality yields an immediate second proof of that exact theorem for any $A \in \mathbb{F}^{m, n}$. Defining $T \in \mathcal{L}(\mathbb{F}^{n, 1}, \mathbb{F}^{m, 1})$ by $Tx := Ax$ gives $\mathcal{M}(T) = A$ with respect to the standard bases of $\mathbb{F}^{n, 1}$ and $\mathbb{F}^{m, 1}$. Applying [[Chapter 4 - Invertibility and Isomorphisms|Equality of Range Dimension and Matrix Rank]], item 1 of Range and Rank of the Dual Map, and Matrix of the Dual Map Is the Transpose produces:
 >$$
 >\begin{align}
 >\text{column rank of } A &= \text{column rank of } \mathcal{M}(T) = \dim \operatorname{range} T = \dim \operatorname{range} T' \\[2mm]
 >&= \text{column rank of } \mathcal{M}(T') = \text{column rank of } A^{\mathrm{t}} = \text{row rank of } A, \tag{7}
 >\end{align}
 >$$
->recovering *Theorem: Equality of Column Rank and Row Rank* directly from $\dim \operatorname{range} T = \dim \operatorname{range} T'$ in step 7.
+>recovering Equality of Column Rank and Row Rank directly from $\dim \operatorname{range} T = \dim \operatorname{range} T'$ in step 7.
 
 ---
 # Canonical Dual Isomorphisms and the Double Dual
 
 ### Natural Isomorphisms for Subspace Duals and Quotient Duals
-Dualizing the canonical inclusion $i : U \to V$ and the canonical quotient map $\pi : V \to V/U$ of [[Chapter 5 - Products and Quotients of Vector Spaces]] identifies the dual space $U'$ of a subspace and the dual space $(V/U)'$ of a quotient space canonically—without choosing any basis or complement:
+Dualizing the canonical inclusion $i : U \to V$ and the [[Chapter 5 - Products and Quotients of Vector Spaces|canonical quotient map]] $\pi : V \to V/U$ identifies the dual space $U'$ of a subspace and the dual space $(V/U)'$ of a quotient space canonically—without choosing any basis or complement:
 $$
 \begin{align}
 & \textbf{Theorem: Natural Isomorphisms for Subspace Duals and Quotient Duals} \\[5mm]
@@ -471,7 +471,7 @@ $$
 & \qquad \text{1. \textit{Subspace Duals:}} \text{ Let } i \in \mathcal{L}(U, V) \text{ be the inclusion map defined by } i(u) := u \text{ for all } u \in U\text{,} \\[2mm]
 & \qquad \quad \text{so that } i' \in \mathcal{L}(V', U') \text{ acts by restriction } i'(\varphi) = \varphi|_U. \text{ Then } \operatorname{null} i' = U^0. \\[2mm]
 & \qquad \quad \text{Furthermore, if } V \text{ is finite-dimensional, then } \operatorname{range} i' = U' \text{ and the induced map} \\[2mm]
-& \qquad \quad \widetilde{i'} : V'/U^0 \to U' \text{ from } \textbf{Theorem: The First Isomorphism Theorem for Vector Spaces} \\[2mm]
+& \qquad \quad \widetilde{i'} : V'/U^0 \to U' \text{ from the First Isomorphism Theorem for Vector Spaces} \\[2mm]
 & \qquad \quad \text{is a natural isomorphism} \\[3.5mm]
 & \qquad \qquad V'/U^0 \cong U'. \\[3.5mm]
 & \qquad \text{2. \textit{Quotient Duals:}} \text{ Let } \pi \in \mathcal{L}(V, V/U) \text{ be the canonical quotient map } \pi(v) := v + U \\[2mm]
@@ -510,7 +510,7 @@ $$
 
 >[!info]+ Remark: Basis-Free Natural Isomorphisms Versus Basis-Dependent Dual Isomorphisms
 >A sharp structural distinction separates $V \cong V'$ from the three canonical isomorphisms established in this section:
->1. **Basis-Dependent Isomorphism ($V \cong V'$):** Whenever $V$ is finite-dimensional, $\dim V' = \dim V$ (*Proposition: Dichotomy of Linear Functionals and Dimension of the Dual Space*) guarantees $V \cong V'$ by *Theorem: Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism* in [[Chapter 4 - Invertibility and Isomorphisms]]. However, constructing an explicit isomorphism $V \to V'$ requires choosing an arbitrary basis $v_1, \dots, v_n$ of $V$ and sending each $v_k$ to its dual basis element $\varphi_k$. Changing the basis changes the resulting isomorphism, and no canonical identification exists without additional structure.
+>1. **Basis-Dependent Isomorphism ($V \cong V'$):** Whenever $V$ is finite-dimensional, $\dim V' = \dim V$ (by Dichotomy of Linear Functionals and Dimension of the Dual Space) guarantees $V \cong V'$ by [[Chapter 4 - Invertibility and Isomorphisms|Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism]]. However, constructing an explicit isomorphism $V \to V'$ requires choosing an arbitrary basis $v_1, \dots, v_n$ of $V$ and sending each $v_k$ to its dual basis element $\varphi_k$. Changing the basis changes the resulting isomorphism, and no canonical identification exists without additional structure.
 >2. **Basis-Free Natural Isomorphisms ($V \cong V''$, $V'/U^0 \cong U'$, and $(V/U)' \cong U^0$):** By contrast, the maps $\Lambda : V \to V''$, $\widetilde{i'} : V'/U^0 \to U'$, and $\pi' : (V/U)' \to U^0$ are defined *intrinsically* without choosing any basis of $V$, $U$, or $V'$. Moreover, $\Lambda$ obeys the naturality square $T'' \circ \Lambda = \Lambda \circ T$ for all $T \in \mathcal{L}(V)$, and the quotient dual isomorphism $(V/U)' \cong U^0$ holds even for infinite-dimensional vector spaces.
 
 ---
@@ -536,7 +536,7 @@ $$
 >
 >**Problem Statement:**
 >1. Verify that $\ell_0, \ell_1, \ell_2$ in step 8 is a basis of $\mathcal{P}_2(\mathbb{R})$, and prove that $\varphi_0, \varphi_1, \varphi_2$ in step 9 is its dual basis in $(\mathcal{P}_2(\mathbb{R}))'$.
->2. Apply *Proposition: Coordinate Extraction and Dual-Basis Expansion* to reconstruct the Lagrange interpolation formula for an arbitrary $p \in \mathcal{P}_2(\mathbb{R})$ and to expand $\psi$ in the dual basis $\varphi_0, \varphi_1, \varphi_2$, thereby deriving Simpson's quadrature rule on $[0, 1]$.
+>2. Apply Coordinate Extraction and Dual-Basis Expansion to reconstruct the Lagrange interpolation formula for an arbitrary $p \in \mathcal{P}_2(\mathbb{R})$ and to expand $\psi$ in the dual basis $\varphi_0, \varphi_1, \varphi_2$, thereby deriving Simpson's quadrature rule on $[0, 1]$.
 >3. Verify the resulting dual-basis quadrature expansion explicitly on $p(x) := 3x^2 - 2x + 5$.
 >
 >**Solution:**
@@ -548,16 +548,16 @@ $$
 >\varphi_j(\ell_k) = \ell_k(x_j) = \begin{cases} 1 & \text{if } j = k, \\ 0 & \text{if } j \neq k \end{cases} \qquad (0 \le j, k \le 2). \tag{10}
 >\end{gather}
 >$$
->Suppose $c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2 = 0_{\mathcal{P}_2(\mathbb{R})}$ for scalars $c_0, c_1, c_2 \in \mathbb{R}$. Applying $\varphi_j$ to both sides and using step 10 isolates $c_j = 0$ for each $j \in \{0, 1, 2\}$. Because $\dim \mathcal{P}_2(\mathbb{R}) = 3$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$. Consequently, step 10 matches *Definition: Dual Basis*, proving that $\varphi_0, \varphi_1, \varphi_2$ is the dual basis of $\ell_0, \ell_1, \ell_2$ (and hence a basis of $(\mathcal{P}_2(\mathbb{R}))'$ by *Theorem: The Dual Basis Is a Basis of the Dual Space*).
+>Suppose $c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2 = 0_{\mathcal{P}_2(\mathbb{R})}$ for scalars $c_0, c_1, c_2 \in \mathbb{R}$. Applying $\varphi_j$ to both sides and using step 10 isolates $c_j = 0$ for each $j \in \{0, 1, 2\}$. Because $\dim \mathcal{P}_2(\mathbb{R}) = 3$, the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] theorem certifies that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$. Consequently, step 10 matches the definition of a dual basis, proving that $\varphi_0, \varphi_1, \varphi_2$ is the dual basis of $\ell_0, \ell_1, \ell_2$ (and hence a basis of $(\mathcal{P}_2(\mathbb{R}))'$ by The Dual Basis Is a Basis of the Dual Space).
 >
 >**Step 2: Lagrange Interpolation and Dual-Basis Derivation of Simpson's Rule:**
->Applying item 1 of *Proposition: Coordinate Extraction and Dual-Basis Expansion* to any $p \in \mathcal{P}_2(\mathbb{R})$ gives the Lagrange interpolation identity:
+>Applying item 1 of Coordinate Extraction and Dual-Basis Expansion to any $p \in \mathcal{P}_2(\mathbb{R})$ gives the Lagrange interpolation identity:
 >$$
 >\begin{gather}
 >p = \varphi_0(p)\ell_0 + \varphi_1(p)\ell_1 + \varphi_2(p)\ell_2 = p(0)\ell_0 + p(\tfrac{1}{2})\ell_1 + p(1)\ell_2. \tag{11}
 >\end{gather}
 >$$
->Applying item 2 of *Proposition: Coordinate Extraction and Dual-Basis Expansion* to the integral functional $\psi \in (\mathcal{P}_2(\mathbb{R}))'$ gives:
+>Applying item 2 of Coordinate Extraction and Dual-Basis Expansion to the integral functional $\psi \in (\mathcal{P}_2(\mathbb{R}))'$ gives:
 >$$
 >\begin{gather}
 >\psi = \psi(\ell_0)\varphi_0 + \psi(\ell_1)\varphi_1 + \psi(\ell_2)\varphi_2. \tag{12}
@@ -600,8 +600,8 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Find an explicit basis and dimension of $U$ in step 15, and invoke *Theorem: Dimension of the Annihilator* to determine $\dim U^0$.
->2. Exhibit an explicit basis of $U^0$ in terms of $\varphi_1, \varphi_2, \varphi_3, \varphi_4$, and confirm agreement with item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*.
+>1. Find an explicit basis and dimension of $U$ in step 15, and invoke Dimension of the Annihilator to determine $\dim U^0$.
+>2. Exhibit an explicit basis of $U^0$ in terms of $\varphi_1, \varphi_2, \varphi_3, \varphi_4$, and confirm agreement with item 1 of Annihilator and Dimension of a Finite Intersection of Hyperplanes.
 >3. Determine which of $F_1$ and $F_2$ in step 16 belongs to $U^0$ (and can therefore be balanced in static equilibrium by an ideal constraint force $F_c = -F \in U^0$).
 >
 >**Solution:**
@@ -613,7 +613,7 @@ $$
 >\delta q = \delta q_3 (3, -1, 1, 0) + \delta q_4 (-4, 2, 0, 1). \tag{17}
 >\end{gather}
 >$$
->Setting $u_1 := (3, -1, 1, 0)$ and $u_2 := (-4, 2, 0, 1)$, step 17 shows that $u_1, u_2$ spans $U$, and examining the third and fourth coordinates shows that $a_1 u_1 + a_2 u_2 = 0_{\mathbb{R}^4}$ forces $a_1 = a_2 = 0$. Thus $u_1, u_2$ is a basis of $U$ with $\dim U = 2$. By *Theorem: Dimension of the Annihilator*,
+>Setting $u_1 := (3, -1, 1, 0)$ and $u_2 := (-4, 2, 0, 1)$, step 17 shows that $u_1, u_2$ spans $U$, and examining the third and fourth coordinates shows that $a_1 u_1 + a_2 u_2 = 0_{\mathbb{R}^4}$ forces $a_1 = a_2 = 0$. Thus $u_1, u_2$ is a basis of $U$ with $\dim U = 2$. By Dimension of the Annihilator,
 >$$
 >\begin{gather}
 >\dim U^0 = \dim \mathbb{R}^4 - \dim U = 4 - 2 = 2. \tag{18}
@@ -621,7 +621,7 @@ $$
 >$$
 >
 >**Step 2: Basis of the Annihilator $U^0$:**
->Define the two constraint functionals $\beta_1 := \varphi_1 + 2\varphi_2 - \varphi_3$ and $\beta_2 := \varphi_2 + \varphi_3 - 2\varphi_4$ in $V'$. By step 15, $U = \operatorname{null} \beta_1 \cap \operatorname{null} \beta_2$, so both $\beta_1 \in U^0$ and $\beta_2 \in U^0$. Because $\beta_1$ has coefficient $1$ on $\varphi_1$ while $\beta_2$ has coefficient $0$ on $\varphi_1$ and $-2$ on $\varphi_4$, neither is a scalar multiple of the other, making $\beta_1, \beta_2$ linearly independent in $U^0$. Since $\dim U^0 = 2$ by step 18, *Theorem: Linearly Independent List of Full Dimension Is a Basis* certifies that $\beta_1, \beta_2$ is a basis of $U^0$, matching $U^0 = (\operatorname{null} \beta_1 \cap \operatorname{null} \beta_2)^0 = \operatorname{span}(\beta_1, \beta_2)$ from item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*.
+>Define the two constraint functionals $\beta_1 := \varphi_1 + 2\varphi_2 - \varphi_3$ and $\beta_2 := \varphi_2 + \varphi_3 - 2\varphi_4$ in $V'$. By step 15, $U = \operatorname{null} \beta_1 \cap \operatorname{null} \beta_2$, so both $\beta_1 \in U^0$ and $\beta_2 \in U^0$. Because $\beta_1$ has coefficient $1$ on $\varphi_1$ while $\beta_2$ has coefficient $0$ on $\varphi_1$ and $-2$ on $\varphi_4$, neither is a scalar multiple of the other, making $\beta_1, \beta_2$ linearly independent in $U^0$. Since $\dim U^0 = 2$ by step 18, the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] theorem certifies that $\beta_1, \beta_2$ is a basis of $U^0$, matching $U^0 = (\operatorname{null} \beta_1 \cap \operatorname{null} \beta_2)^0 = \operatorname{span}(\beta_1, \beta_2)$ from item 1 of Annihilator and Dimension of a Finite Intersection of Hyperplanes.
 >
 >**Step 3: Static Equilibrium Classification of $F_1$ and $F_2$:**
 >By step 17, a functional $F \in V'$ belongs to $U^0$ if and only if $F(u_1) = 0$ and $F(u_2) = 0$. Evaluating step 16 on $u_1 = (3, -1, 1, 0)$ and $u_2 = (-4, 2, 0, 1)$ gives:
@@ -647,8 +647,8 @@ $$
 >
 >**Problem Statement:**
 >1. Compute the dual basis $\psi_1, \psi_2 \in W'$ of $(w_1, w_2)$ explicitly as functions of $(y_1, y_2) \in \mathbb{R}^2$, and compute the matrix $\mathcal{M}(T) := \mathcal{M}(T, (e_1, e_2, e_3), (w_1, w_2))$.
->2. Compute the pullback functionals $T'(\psi_1), T'(\psi_2) \in V'$ directly from *Definition: Dual Map*, write $\mathcal{M}(T') := \mathcal{M}(T', (\psi_1, \psi_2), (\varphi_1, \varphi_2, \varphi_3))$, and verify *Theorem: Matrix of the Dual Map Is the Transpose*.
->3. Use *Theorem: Null Space and Nullity of the Dual Map*, *Corollary: Duality Between Surjectivity of $T$ and Injectivity of $T'$*, and *Theorem: Range and Rank of the Dual Map* to determine $\operatorname{null} T'$, $\operatorname{range} T'$, and $\operatorname{null} T$.
+>2. Compute the pullback functionals $T'(\psi_1), T'(\psi_2) \in V'$ directly from the definition of the dual map, write $\mathcal{M}(T') := \mathcal{M}(T', (\psi_1, \psi_2), (\varphi_1, \varphi_2, \varphi_3))$, and verify Matrix of the Dual Map Is the Transpose.
+>3. Use Null Space and Nullity of the Dual Map, Duality Between Surjectivity of $T$ and Injectivity of $T'$, and Range and Rank of the Dual Map to determine $\operatorname{null} T'$, $\operatorname{range} T'$, and $\operatorname{null} T$.
 >
 >**Solution:**
 >
@@ -659,7 +659,7 @@ $$
 >\psi_1(y_1, y_2) = \frac{1}{2}(y_1 + y_2), \qquad \psi_2(y_1, y_2) = \frac{1}{2}(y_1 - y_2). \tag{21}
 >\end{gather}
 >$$
->Applying *Proposition: Coordinate Extraction and Dual-Basis Expansion* with step 21 to the basis images $Te_1 = (2, 4)$, $Te_2 = (1, -3)$, and $Te_3 = (-1, 5)$ from step 20 yields:
+>Applying Coordinate Extraction and Dual-Basis Expansion with step 21 to the basis images $Te_1 = (2, 4)$, $Te_2 = (1, -3)$, and $Te_3 = (-1, 5)$ from step 20 yields:
 >$$
 >\begin{align}
 >Te_1 &= 3 w_1 - 1 w_2, \qquad Te_2 = -1 w_1 + 2 w_2, \qquad Te_3 = 2 w_1 - 3 w_2, \tag{22}
@@ -673,7 +673,7 @@ $$
 >$$
 >
 >**Step 2: Pullback Functionals and Transpose Verification:**
->Using *Definition: Dual Map* ($T'(\psi) = \psi \circ T$) together with step 20 and step 21 produces:
+>Using the definition of the dual map ($T'(\psi) = \psi \circ T$) together with step 20 and step 21 produces:
 >$$
 >\begin{align}
 >\big(T'(\psi_1)\big)(x_1, x_2, x_3) &= \frac{1}{2}\big((2x_1 + x_2 - x_3) + (4x_1 - 3x_2 + 5x_3)\big) = 3x_1 - x_2 + 2x_3 = 3\varphi_1 - \varphi_2 + 2\varphi_3, \\[2mm]
@@ -686,12 +686,12 @@ $$
 >\mathcal{M}(T') = \begin{pmatrix} 3 & -1 \\ -1 & 2 \\ 2 & -3 \end{pmatrix} = \big(\mathcal{M}(T)\big)^{\mathrm{t}}, \tag{25}
 >\end{gather}
 >$$
->verifying *Theorem: Matrix of the Dual Map Is the Transpose* between step 23 and step 25.
+>verifying Matrix of the Dual Map Is the Transpose between step 23 and step 25.
 >
 >**Step 3: Dual Subspace Identification:**
->Because the first two columns $(3, -1)^{\mathrm{t}}$ and $(-1, 2)^{\mathrm{t}}$ of step 23 are not scalar multiples of each other, $\dim \operatorname{range} T = 2 = \dim \mathbb{R}^2$, so $T$ is surjective. By *Theorem: Null Space and Nullity of the Dual Map* and *Corollary: Duality Between Surjectivity of $T$ and Injectivity of $T'$*, $T'$ is injective and $\operatorname{null} T' = (\operatorname{range} T)^0 = (\mathbb{R}^2)^0 = \{0_{W'}\}$.
+>Because the first two columns $(3, -1)^{\mathrm{t}}$ and $(-1, 2)^{\mathrm{t}}$ of step 23 are not scalar multiples of each other, $\dim \operatorname{range} T = 2 = \dim \mathbb{R}^2$, so $T$ is surjective. By Null Space and Nullity of the Dual Map and Duality Between Surjectivity of $T$ and Injectivity of $T'$, $T'$ is injective and $\operatorname{null} T' = (\operatorname{range} T)^0 = (\mathbb{R}^2)^0 = \{0_{W'}\}$.
 >
->By *Theorem: Range and Rank of the Dual Map*, $\dim \operatorname{range} T' = \dim \operatorname{range} T = 2$ and $\operatorname{range} T' = (\operatorname{null} T)^0 = \operatorname{span}(T'(\psi_1), T'(\psi_2))$, while $\dim \operatorname{null} T = 3 - 2 = 1$. Testing $(x_1, x_2, x_3) = (-1, 7, 5)$ against step 24 gives $3(-1) - 7 + 2(5) = 0$ and $-(-1) + 2(7) - 3(5) = 0$; hence $\operatorname{null} T = \operatorname{span}((-1, 7, 5))$, confirming $\operatorname{range} T' = (\operatorname{null} T)^0$.
+>By Range and Rank of the Dual Map, $\dim \operatorname{range} T' = \dim \operatorname{range} T = 2$ and $\operatorname{range} T' = (\operatorname{null} T)^0 = \operatorname{span}(T'(\psi_1), T'(\psi_2))$, while $\dim \operatorname{null} T = 3 - 2 = 1$. Testing $(x_1, x_2, x_3) = (-1, 7, 5)$ against step 24 gives $3(-1) - 7 + 2(5) = 0$ and $-(-1) + 2(7) - 3(5) = 0$; hence $\operatorname{null} T = \operatorname{span}((-1, 7, 5))$, confirming $\operatorname{range} T' = (\operatorname{null} T)^0$.
 >
 >---
 
@@ -712,25 +712,25 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Using item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*, determine $(U_{\text{unobs}})^0$ and $\dim(U_{\text{unobs}})^0$ for step 26, deduce $\dim U_{\text{unobs}}$ via *Theorem: Dimension of the Annihilator*, and apply item 2 of *Proposition: Dual Evaluation-Map Criteria for Spanning and Linear Independence* to classify injectivity and surjectivity of $\Gamma_{V'} : \mathbb{R}^4 \to \mathbb{R}^3$ given by $\Gamma_{V'}(x) := (\varphi_1(x), \varphi_2(x), \varphi_3(x))$.
->2. Prove that $\varphi_1, \varphi_2, \varphi_4$ is linearly independent in $V'$, invoke item 2 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes* to compute $\dim(\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4)$, and use item 1 of that proposition to determine whether $\beta$ in step 27 vanishes on every state in $\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4$.
+>1. Using item 1 of Annihilator and Dimension of a Finite Intersection of Hyperplanes, determine $(U_{\text{unobs}})^0$ and $\dim(U_{\text{unobs}})^0$ for step 26, deduce $\dim U_{\text{unobs}}$ via Dimension of the Annihilator, and apply item 2 of Dual Evaluation-Map Criteria for Spanning and Linear Independence to classify injectivity and surjectivity of $\Gamma_{V'} : \mathbb{R}^4 \to \mathbb{R}^3$ given by $\Gamma_{V'}(x) := (\varphi_1(x), \varphi_2(x), \varphi_3(x))$.
+>2. Prove that $\varphi_1, \varphi_2, \varphi_4$ is linearly independent in $V'$, invoke item 2 of Annihilator and Dimension of a Finite Intersection of Hyperplanes to compute $\dim(\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4)$, and use item 1 of that proposition to determine whether $\beta$ in step 27 vanishes on every state in $\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4$.
 >
 >**Solution:**
 >
 >**Step 1: Unobservable Subspace Dimension and Sensor Evaluation Map for $(\varphi_1, \varphi_2, \varphi_3)$:**
->Inspecting step 26 reveals the linear dependence $\varphi_3 = \varphi_1 + \varphi_2$. By *Lemma: The Linear Dependence Lemma* in [[Chapter 1 - Span and Linear Independence]], $\operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = \operatorname{span}(\varphi_1, \varphi_2)$. Because $\varphi_1$ and $\varphi_2$ are not scalar multiples of each other, $\dim \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = 2$. Invoking item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes* yields:
+>Inspecting step 26 reveals the linear dependence $\varphi_3 = \varphi_1 + \varphi_2$. By the [[Chapter 1 - Span and Linear Independence|Linear Dependence Lemma]], $\operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = \operatorname{span}(\varphi_1, \varphi_2)$. Because $\varphi_1$ and $\varphi_2$ are not scalar multiples of each other, $\dim \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = 2$. Invoking item 1 of Annihilator and Dimension of a Finite Intersection of Hyperplanes yields:
 >$$
 >\begin{gather}
 >(U_{\text{unobs}})^0 = (\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_3)^0 = \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = \operatorname{span}(\varphi_1, \varphi_2), \tag{28}
 >\end{gather}
 >$$
->so $\dim(U_{\text{unobs}})^0 = 2$. By *Theorem: Dimension of the Annihilator*,
+>so $\dim(U_{\text{unobs}})^0 = 2$. By Dimension of the Annihilator,
 >$$
 >\begin{gather}
 >\dim U_{\text{unobs}} = \dim \mathbb{R}^4 - \dim(U_{\text{unobs}})^0 = 4 - 2 = 2. \tag{29}
 >\end{gather}
 >$$
->Because $\varphi_1, \varphi_2, \varphi_3$ neither spans $V'$ ($\dim \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = 2 < 4 = \dim V'$) nor is linearly independent, item 2 of *Proposition: Dual Evaluation-Map Criteria for Spanning and Linear Independence* certifies that $\Gamma_{V'}$ is neither injective nor surjective—confirming step 29 that a two-dimensional space of internal perturbations escapes detection while redundant measurements prevent arbitrary output tuples in $\mathbb{R}^3$.
+>Because $\varphi_1, \varphi_2, \varphi_3$ neither spans $V'$ ($\dim \operatorname{span}(\varphi_1, \varphi_2, \varphi_3) = 2 < 4 = \dim V'$) nor is linearly independent, item 2 of Dual Evaluation-Map Criteria for Spanning and Linear Independence certifies that $\Gamma_{V'}$ is neither injective nor surjective—confirming step 29 that a two-dimensional space of internal perturbations escapes detection while redundant measurements prevent arbitrary output tuples in $\mathbb{R}^3$.
 >
 >**Step 2: Linear Independence of $(\varphi_1, \varphi_2, \varphi_4)$ and Indicator Containment:**
 >Suppose scalars $c_1, c_2, c_4 \in \mathbb{R}$ satisfy $c_1 \varphi_1 + c_2 \varphi_2 + c_4 \varphi_4 = 0_{V'}$. Evaluating on $e_1 = (1, 0, 0, 0)$, $e_3 = (0, 0, 1, 0)$, and $e_4 = (0, 0, 0, 1)$ via step 26 and step 27 gives:
@@ -739,13 +739,13 @@ $$
 >c_1 + 2c_2 = 0, \qquad c_2 + 2c_4 = 0, \qquad c_1 - c_4 = 0. \tag{30}
 >\end{gather}
 >$$
->Substituting $c_1 = c_4$ and $c_2 = -2c_4$ into the first equation of step 30 forces $-3c_4 = 0$, whence $c_1 = c_2 = c_4 = 0$. Thus $\varphi_1, \varphi_2, \varphi_4$ is linearly independent in $V'$. By item 2 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*,
+>Substituting $c_1 = c_4$ and $c_2 = -2c_4$ into the first equation of step 30 forces $-3c_4 = 0$, whence $c_1 = c_2 = c_4 = 0$. Thus $\varphi_1, \varphi_2, \varphi_4$ is linearly independent in $V'$. By item 2 of Annihilator and Dimension of a Finite Intersection of Hyperplanes,
 >$$
 >\begin{gather}
 >\dim(\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4) = 4 - 3 = 1. \tag{31}
 >\end{gather}
 >$$
->By item 1 of *Proposition: Annihilator and Dimension of a Finite Intersection of Hyperplanes*, $\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4 \subseteq \operatorname{null} \beta$ holds if and only if $\beta \in \operatorname{span}(\varphi_1, \varphi_2, \varphi_4)$. Computing directly from step 26 and step 27 gives:
+>By item 1 of Annihilator and Dimension of a Finite Intersection of Hyperplanes, $\operatorname{null} \varphi_1 \cap \operatorname{null} \varphi_2 \cap \operatorname{null} \varphi_4 \subseteq \operatorname{null} \beta$ holds if and only if $\beta \in \operatorname{span}(\varphi_1, \varphi_2, \varphi_4)$. Computing directly from step 26 and step 27 gives:
 >$$
 >\begin{gather}
 >(2\varphi_1 - \varphi_2 + \varphi_4)(x) = 2(x_1 + x_2 + x_4) - (2x_1 - x_2 + x_3) + (x_2 + 2x_3 - x_4) = 4x_2 + x_3 + x_4 = \beta(x). \tag{32}
@@ -772,9 +772,9 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Prove that $\varphi_1, \varphi_2, \varphi_3$ in step 34 is a basis of $V'$, exhibit its unique pre-dual basis $q_1, q_2, q_3$ of $V$ guaranteed by *Proposition: Existence of a Pre-Dual Basis*, and explain how the natural evaluation isomorphism $\Lambda : V \to V''$ recovers $p \in \mathcal{P}_2(\mathbb{R})$ directly from $(\Lambda p)(\varphi_k)$ ($k \in \{1, 2, 3\}$).
+>1. Prove that $\varphi_1, \varphi_2, \varphi_3$ in step 34 is a basis of $V'$, exhibit its unique pre-dual basis $q_1, q_2, q_3$ of $V$ guaranteed by Existence of a Pre-Dual Basis, and explain how the natural evaluation isomorphism $\Lambda : V \to V''$ recovers $p \in \mathcal{P}_2(\mathbb{R})$ directly from $(\Lambda p)(\varphi_k)$ ($k \in \{1, 2, 3\}$).
 >2. Compute the dual-map functionals $T'(\varphi_1), T'(\varphi_2), T'(\varphi_3) \in V'$ acting on an arbitrary polynomial $p(x) = a_0 + a_1 x + a_2 x^2 \in \mathcal{P}_2(\mathbb{R})$.
->3. Verify the naturality identity $T'' \circ \Lambda = \Lambda \circ T$ from *Theorem: Natural Isomorphism Between a Finite-Dimensional Space and Its Double Dual* explicitly on $\varphi_1, \varphi_2, \varphi_3$ for the test polynomial $p(x) := 1 - 3x + 6x^2$.
+>3. Verify the naturality identity $T'' \circ \Lambda = \Lambda \circ T$ from Natural Isomorphism Between a Finite-Dimensional Space and Its Double Dual explicitly on $\varphi_1, \varphi_2, \varphi_3$ for the test polynomial $p(x) := 1 - 3x + 6x^2$.
 >
 >**Solution:**
 >
@@ -785,15 +785,15 @@ $$
 >c_1 + c_3 = 0, \qquad c_2 + \frac{1}{2}c_3 = 0, \qquad 2c_2 + \frac{1}{3}c_3 = 0. \tag{35}
 >\end{gather}
 >$$
->Substituting $c_2 = -\tfrac{1}{2}c_3$ into the third equation of step 35 yields $-\tfrac{2}{3}c_3 = 0$, forcing $c_3 = c_2 = c_1 = 0$. Because $\dim V' = \dim \mathcal{P}_2(\mathbb{R}) = 3$ (*Proposition: Dichotomy of Linear Functionals and Dimension of the Dual Space*), *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $\varphi_1, \varphi_2, \varphi_3$ is a basis of $V'$.
+>Substituting $c_2 = -\tfrac{1}{2}c_3$ into the third equation of step 35 yields $-\tfrac{2}{3}c_3 = 0$, forcing $c_3 = c_2 = c_1 = 0$. Because $\dim V' = \dim \mathcal{P}_2(\mathbb{R}) = 3$ (by Dichotomy of Linear Functionals and Dimension of the Dual Space), the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] theorem certifies that $\varphi_1, \varphi_2, \varphi_3$ is a basis of $V'$.
 >
->Solving $\varphi_j(q_k) = \delta_{j, k}$ for $q_k(x) = a_0 + a_1 x + a_2 x^2$ produces the unique pre-dual basis guaranteed by *Proposition: Existence of a Pre-Dual Basis*:
+>Solving $\varphi_j(q_k) = \delta_{j, k}$ for $q_k(x) = a_0 + a_1 x + a_2 x^2$ produces the unique pre-dual basis guaranteed by Existence of a Pre-Dual Basis:
 >$$
 >\begin{gather}
 >q_1(x) = 1 - 3x + \frac{3}{2}x^2, \qquad q_2(x) = -\frac{1}{2}x + \frac{3}{4}x^2, \qquad q_3(x) = 3x - \frac{3}{2}x^2. \tag{36}
 >\end{gather}
 >$$
->Because $\Lambda : V \to V''$ is an isomorphism (*Theorem: Natural Isomorphism Between a Finite-Dimensional Space and Its Double Dual*) and $\varphi_1, \varphi_2, \varphi_3$ spans $V'$, specifying the values $(\Lambda p)(\varphi_k) = \varphi_k(p)$ determines $\Lambda p \in V''$ uniquely and hence recovers $p = \varphi_1(p) q_1 + \varphi_2(p) q_2 + \varphi_3(p) q_3$ via step 36.
+>Because $\Lambda : V \to V''$ is an isomorphism (by Natural Isomorphism Between a Finite-Dimensional Space and Its Double Dual) and $\varphi_1, \varphi_2, \varphi_3$ spans $V'$, specifying the values $(\Lambda p)(\varphi_k) = \varphi_k(p)$ determines $\Lambda p \in V''$ uniquely and hence recovers $p = \varphi_1(p) q_1 + \varphi_2(p) q_2 + \varphi_3(p) q_3$ via step 36.
 >
 >**Step 2: Action of $T'$ on the Basis Functionals:**
 >For $p(x) = a_0 + a_1 x + a_2 x^2$, step 33 gives $(Tp)(x) = (a_1 + 2a_0) + (2a_2 + 2a_1)x + 2a_2 x^2$. Evaluating $T'(\varphi_k)(p) = \varphi_k(Tp)$ via step 34 yields:
@@ -806,7 +806,7 @@ $$
 >$$
 >
 >**Step 3: Verification of Naturality $T'' \circ \Lambda = \Lambda \circ T$:**
->For $p(x) = 1 - 3x + 6x^2$ ($a_0 = 1$, $a_1 = -3$, $a_2 = 6$), step 33 gives $(Tp)(x) = (-3 + 12x) + 2(1 - 3x + 6x^2) = -1 + 6x + 12x^2$. By *Definition: Dual Map* applied to $T'$, $\big(T''(\Lambda p)\big)(\varphi_k) = \big((\Lambda p) \circ T'\big)(\varphi_k) = (\Lambda p)(T'(\varphi_k)) = (T'(\varphi_k))(p)$. Using step 37 on the left-hand side and step 34 on $Tp$ on the right-hand side gives:
+>For $p(x) = 1 - 3x + 6x^2$ ($a_0 = 1$, $a_1 = -3$, $a_2 = 6$), step 33 gives $(Tp)(x) = (-3 + 12x) + 2(1 - 3x + 6x^2) = -1 + 6x + 12x^2$. By the definition of the dual map applied to $T'$, $\big(T''(\Lambda p)\big)(\varphi_k) = \big((\Lambda p) \circ T'\big)(\varphi_k) = (\Lambda p)(T'(\varphi_k)) = (T'(\varphi_k))(p)$. Using step 37 on the left-hand side and step 34 on $Tp$ on the right-hand side gives:
 >$$
 >\begin{align}
 >\big((T'' \circ \Lambda)(p)\big)(\varphi_1) &= 2(1) + (-3) = -1, \qquad &\big((\Lambda \circ T)(p)\big)(\varphi_1) &= (Tp)(0) = -1, \\[2mm]

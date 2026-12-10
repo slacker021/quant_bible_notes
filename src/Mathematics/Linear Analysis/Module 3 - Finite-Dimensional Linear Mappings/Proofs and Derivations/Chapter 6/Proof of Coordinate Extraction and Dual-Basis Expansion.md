@@ -1,22 +1,22 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a finite-dimensional vector space over $\mathbb{F}$ with unique additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), let $v_1, \dots, v_n$ be a basis of $V$ ($n := \dim V \ge 0$), and let $\varphi_1, \dots, \varphi_n \in V' = \mathcal{L}(V, \mathbb{F})$ be the dual basis of $v_1, \dots, v_n$ ([[Chapter 6 - Duality]]), where each $\varphi_j$ is well-defined by [[Proof of the Linear Map Lemma]] and satisfies $\varphi_j(v_k) = 1_{\mathbb{F}}$ for $k = j$ and $\varphi_j(v_k) = 0_{\mathbb{F}}$ for $k \neq j$. Fix an arbitrary vector $v \in V$ in Proposition 1 and an arbitrary linear functional $\psi \in V'$ in Proposition 2. Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with standard basis $e_1, e_2$, dual basis $\varphi_1, \varphi_2$ ($\varphi_j(x_1, x_2) = x_j$), $v = (3, -2) = \varphi_1(v)e_1 + \varphi_2(v)e_2$, and $\psi(x_1, x_2) := 4x_1 + 5x_2 = \psi(e_1)\varphi_1 + \psi(e_2)\varphi_2$—supplies an explicit non-degenerate witness satisfying the hypotheses of both propositions simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a finite-dimensional vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, let $v_1, \dots, v_n$ be a basis of $V$ ($n := \dim V \ge 0$), and let $\varphi_1, \dots, \varphi_n \in V' = \mathcal{L}(V, \mathbb{F})$ be the [[Chapter 6 - Duality|dual basis]] of $v_1, \dots, v_n$, where each $\varphi_j$ is well-defined by the [[Proof of the Linear Map Lemma|Linear Map Lemma]] and satisfies $\varphi_j(v_k) = 1_{\mathbb{F}}$ for $k = j$ and $\varphi_j(v_k) = 0_{\mathbb{F}}$ for $k \neq j$. Fix an arbitrary vector $v \in V$ in Proposition 1 and an arbitrary linear functional $\psi \in V'$ in Proposition 2. Taking [[Proof of Algebraic Properties of Fn|$V = \mathbb{F}^2$]] over $\mathbb{F}$ with standard basis $e_1, e_2$, dual basis $\varphi_1, \varphi_2$ ($\varphi_j(x_1, x_2) = x_j$), $v = (3, -2) = \varphi_1(v)e_1 + \varphi_2(v)e_2$, and $\psi(x_1, x_2) := 4x_1 + 5x_2 = \psi(e_1)\varphi_1 + \psi(e_2)\varphi_2$—supplies an explicit non-degenerate witness satisfying the hypotheses of both propositions simultaneously.
 
 ---
 # Proposition 1
 
 ### Boundary Case ($n = 0$)
-Suppose $n = 0$, so $v_1, \dots, v_n$ is the empty basis $()$ of $V$. By [[Proof of Uniqueness of Basis Classification]], $V = \{0_V\}$, forcing $v = 0_V$. Meanwhile, the empty linear combination $\sum_{j=1}^0 \varphi_j(v)v_j$ equals $0_V$ by convention ([[Chapter 1 - Span and Linear Independence]]). Hence $v = 0_V = \sum_{j=1}^0 \varphi_j(v)v_j$.
+Suppose $n = 0$, so $v_1, \dots, v_n$ is the empty basis $()$ of $V$. By [[Proof of Uniqueness of Basis Classification|uniqueness of basis classification]], $V = \{0_V\}$, forcing $v = 0_V$. Meanwhile, the empty linear combination $\sum_{j=1}^0 \varphi_j(v)v_j$ equals $0_V$ by [[Chapter 1 - Span and Linear Independence|convention]]. Hence $v = 0_V = \sum_{j=1}^0 \varphi_j(v)v_j$.
 
 ### General Case ($n \ge 1$)
-Suppose $n \ge 1$. Because $v_1, \dots, v_n$ is a basis of $V$, [[Proof of the Unique Representation Criterion for a Basis]] yields (unique) scalars $c_1, \dots, c_n \in \mathbb{F}$ such that:
+Suppose $n \ge 1$. Because $v_1, \dots, v_n$ is a basis of $V$, the [[Proof of the Unique Representation Criterion for a Basis|Unique Representation Criterion for a Basis]] yields (unique) scalars $c_1, \dots, c_n \in \mathbb{F}$ such that:
 $$
 \begin{gather}
 v = c_1 v_1 + \cdots + c_n v_n = \sum_{k=1}^n c_k v_k \tag{1}
 \end{gather}
 $$
-Fix an arbitrary index $j \in \{1, \dots, n\}$. Applying the linear functional $\varphi_j \in \mathcal{L}(V, \mathbb{F})$ to step 1, invoking Proposition 3 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]], and substituting $\varphi_j(v_k) = 1_{\mathbb{F}}$ for $k = j$ and $\varphi_j(v_k) = 0_{\mathbb{F}}$ for $k \neq j$ yields:
+Fix an arbitrary index $j \in \{1, \dots, n\}$. Applying the linear functional $\varphi_j \in \mathcal{L}(V, \mathbb{F})$ to step 1, invoking [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of linear combinations]], and substituting $\varphi_j(v_k) = 1_{\mathbb{F}}$ for $k = j$ and $\varphi_j(v_k) = 0_{\mathbb{F}}$ for $k \neq j$ yields:
 $$
 \begin{gather}
 \varphi_j(v) = \varphi_j\!\left(\sum_{k=1}^n c_k v_k\right) = \sum_{k=1}^n c_k \varphi_j(v_k) = c_j \cdot 1_{\mathbb{F}} + \sum_{\substack{1 \le k \le n \\ k \neq j}} c_k \cdot 0_{\mathbb{F}} = c_j \tag{2}
@@ -33,15 +33,15 @@ $$
 # Proposition 2
 
 ### Boundary Case ($n = 0$)
-Suppose $n = 0$, so $V = \{0_V\}$ by [[Proof of Uniqueness of Basis Classification]]. By Proposition 1 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]], $\psi(0_V) = 0_{\mathbb{F}}$, so $\psi = 0_{V'}$ by function equality ([[Chapter 4 - Functions and Cardinality]]). Meanwhile, the empty linear combination $\sum_{j=1}^0 \psi(v_j)\varphi_j$ in $V'$ equals $0_{V'}$, matching $\psi$.
+Suppose $n = 0$, so $V = \{0_V\}$ by [[Proof of Uniqueness of Basis Classification|uniqueness of basis classification]]. By [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero]], $\psi(0_V) = 0_{\mathbb{F}}$, so $\psi = 0_{V'}$ by [[Chapter 4 - Functions and Cardinality|function equality]]. Meanwhile, the empty linear combination $\sum_{j=1}^0 \psi(v_j)\varphi_j$ in $V'$ equals $0_{V'}$, matching $\psi$.
 
 ### General Case ($n \ge 1$)
-Suppose $n \ge 1$. Because $V'$ is a vector space over $\mathbb{F}$ under pointwise operations ([[Chapter 1 - Vector Space of Linear Maps]], [[Proof of Vector Space Structure of the Space of Linear Maps]]), the linear combination $\eta := \psi(v_1)\varphi_1 + \cdots + \psi(v_n)\varphi_n$ belongs to $V'$. Let $v \in V$ be arbitrary. By Proposition 1 (step 3), $v = \sum_{j=1}^n \varphi_j(v)v_j$. Applying linearity of $\psi$ (Proposition 3 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]]) together with pointwise addition and scalar multiplication in $V'$ gives:
+Suppose $n \ge 1$. Because $V'$ is a vector space over $\mathbb{F}$ under [[Chapter 1 - Vector Space of Linear Maps|pointwise]] [[Proof of Vector Space Structure of the Space of Linear Maps|operations]], the linear combination $\eta := \psi(v_1)\varphi_1 + \cdots + \psi(v_n)\varphi_n$ belongs to $V'$. Let $v \in V$ be arbitrary. By Proposition 1 (step 3), $v = \sum_{j=1}^n \varphi_j(v)v_j$. Applying linearity of $\psi$ via [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of linear combinations]] together with pointwise addition and scalar multiplication in $V'$ gives:
 $$
 \begin{align}
 \psi(v) &= \psi\!\left(\sum_{j=1}^n \varphi_j(v) v_j\right) = \sum_{j=1}^n \varphi_j(v) \psi(v_j) \\[2mm]
 &= \sum_{j=1}^n \psi(v_j)\varphi_j(v) = \big(\psi(v_1)\varphi_1 + \cdots + \psi(v_n)\varphi_n\big)(v) = \eta(v) \tag{4}
 \end{align}
 $$
-Because step 4 holds for every $v \in V$, function equality ([[Chapter 4 - Functions and Cardinality]]) yields $\psi = \psi(v_1)\varphi_1 + \cdots + \psi(v_n)\varphi_n$.
+Because step 4 holds for every $v \in V$, [[Chapter 4 - Functions and Cardinality|function equality]] yields $\psi = \psi(v_1)\varphi_1 + \cdots + \psi(v_n)\varphi_n$.
 $$\textbf{Q.E.D.}$$

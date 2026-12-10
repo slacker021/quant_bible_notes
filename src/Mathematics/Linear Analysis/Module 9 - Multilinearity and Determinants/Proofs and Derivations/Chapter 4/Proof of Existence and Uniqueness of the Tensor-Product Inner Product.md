@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), and let $V$ and $W$ be finite-dimensional nonzero inner product spaces over $\mathbb{F}$ with $m := \dim V \ge 1$ and $n := \dim W \ge 1$ ([[Chapter 1 - Inner Products and Norms]], [[Chapter 3 - Dimension]]). Let $(e_1, \dots, e_m)$ be an orthonormal basis of $V$ and $(f_1, \dots, f_n)$ be an orthonormal basis of $W$, both of which exist by the Gram–Schmidt procedure ([[Chapter 2 - Orthonormal Bases]]). By the basis theorem for tensor products ([[Chapter 4 - Tensor Products]]), $\{e_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V \otimes W$, so every element of $V \otimes W$ has a unique representation as a linear combination of the vectors $e_j \otimes f_k$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], and let $V$ and $W$ be finite-dimensional nonzero [[Chapter 1 - Inner Products and Norms|inner product spaces]] over $\mathbb{F}$ with [[Chapter 3 - Dimension|dimensions]] $m := \dim V \ge 1$ and $n := \dim W \ge 1$. Let $(e_1, \dots, e_m)$ be an orthonormal basis of $V$ and $(f_1, \dots, f_n)$ be an orthonormal basis of $W$, both of which exist by the [[Chapter 2 - Orthonormal Bases|Gram–Schmidt procedure]]. By the [[Chapter 4 - Tensor Products|basis theorem for tensor products]], $\{e_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V \otimes W$, so every element of $V \otimes W$ has a unique representation as a linear combination of the vectors $e_j \otimes f_k$.
 
 Taking $V = W = \mathbb{C}^2$ with the standard inner product and standard orthonormal basis $(e_1, e_2)$ supplies an explicit **Non-Vacuity Witness**: for $v = (1, i)$, $u = (2, 1)$, $w = (0, 1)$, and $x = (1, -i)$, expanding in $\{e_j \otimes e_k\}$ gives $v \otimes w = e_1 \otimes e_2 + i(e_2 \otimes e_2)$ and $u \otimes x = 2(e_1 \otimes e_1) - 2i(e_1 \otimes e_2) + e_2 \otimes e_1 - i(e_2 \otimes e_2)$, so the inner product yields $\langle v \otimes w, u \otimes x \rangle = 1 \cdot \overline{(-2i)} + i \cdot \overline{(-i)} = 2i - 1 = (2 + i)i = \langle v, u \rangle \langle w, x \rangle$.
 
@@ -13,7 +13,7 @@ $$
 $$
 for all scalars $b_{j,k}, c_{j,k} \in \mathbb{F}$. Because $\{e_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V \otimes W$, the coefficient lists $\{b_{j,k}\}$ and $\{c_{j,k}\}$ are uniquely determined by the two arguments, so step 1 is well-defined.
 
-Verify explicitly that step 1 satisfies all five inner product axioms ([[Chapter 1 - Inner Products and Norms]]):
+Verify explicitly that step 1 satisfies all five [[Chapter 1 - Inner Products and Norms|inner product axioms]]:
 1. **Positivity**: For any $z = \sum_{k=1}^n \sum_{j=1}^m b_{j,k} (e_j \otimes f_k) \in V \otimes W$,
    $$
    \langle z, z \rangle = \sum_{k=1}^n \sum_{j=1}^m b_{j,k} \overline{b_{j,k}} = \sum_{k=1}^n \sum_{j=1}^m |b_{j,k}|^2 \ge 0,
@@ -45,7 +45,7 @@ Let $v, u \in V$ and $w, x \in W$. Expanding these vectors in the orthonormal ba
 $$
 v = \sum_{j=1}^m v_j e_j, \qquad u = \sum_{j=1}^m u_j e_j, \qquad w = \sum_{k=1}^n w_k f_k, \qquad x = \sum_{k=1}^n x_k f_k
 $$
-for unique scalars $v_j, u_j, w_k, x_k \in \mathbb{F}$. By orthonormality of $(e_1, \dots, e_m)$ and $(f_1, \dots, f_n)$, $\langle v, u \rangle = \sum_{j=1}^m v_j \overline{u_j}$ and $\langle w, x \rangle = \sum_{k=1}^n w_k \overline{x_k}$ ([[Chapter 2 - Orthonormal Bases]]). By bilinearity of the tensor product ([[Chapter 4 - Tensor Products]]) and step 1,
+for unique scalars $v_j, u_j, w_k, x_k \in \mathbb{F}$. By [[Chapter 2 - Orthonormal Bases|orthonormality]] of $(e_1, \dots, e_m)$ and $(f_1, \dots, f_n)$, $\langle v, u \rangle = \sum_{j=1}^m v_j \overline{u_j}$ and $\langle w, x \rangle = \sum_{k=1}^n w_k \overline{x_k}$. By [[Chapter 4 - Tensor Products|bilinearity of the tensor product]] and step 1,
 $$
 \begin{aligned}
 \langle v \otimes w,\, u \otimes x \rangle &= \left\langle \sum_{k=1}^n \sum_{j=1}^m v_j w_k (e_j \otimes f_k),\; \sum_{k=1}^n \sum_{j=1}^m u_j x_k (e_j \otimes f_k) \right\rangle \\
@@ -62,7 +62,7 @@ Suppose $\langle \cdot, \cdot \rangle_1$ and $\langle \cdot, \cdot \rangle_2$ ar
 $$
 \langle v \otimes w,\, u \otimes x \rangle_1 = \langle v, u \rangle \langle w, x \rangle = \langle v \otimes w,\, u \otimes x \rangle_2
 $$
-for all $v, u \in V$ and $w, x \in W$. Let $z, y \in V \otimes W$ be arbitrary. Because $\{e_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V \otimes W$, there exist scalars $b_{j,k}, c_{r,s} \in \mathbb{F}$ such that $z = \sum_{k=1}^n \sum_{j=1}^m b_{j,k} (e_j \otimes f_k)$ and $y = \sum_{s=1}^n \sum_{r=1}^m c_{r,s} (e_r \otimes f_s)$. Using additivity and homogeneity in the first slot and additivity and conjugate homogeneity in the second slot ([[Chapter 1 - Inner Products and Norms]]),
+for all $v, u \in V$ and $w, x \in W$. Let $z, y \in V \otimes W$ be arbitrary. Because $\{e_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V \otimes W$, there exist scalars $b_{j,k}, c_{r,s} \in \mathbb{F}$ such that $z = \sum_{k=1}^n \sum_{j=1}^m b_{j,k} (e_j \otimes f_k)$ and $y = \sum_{s=1}^n \sum_{r=1}^m c_{r,s} (e_r \otimes f_s)$. Using [[Chapter 1 - Inner Products and Norms|additivity and homogeneity in the first slot and additivity and conjugate homogeneity in the second slot]],
 $$
 \begin{aligned}
 \langle z, y \rangle_1 &= \sum_{s=1}^n \sum_{r=1}^m \sum_{k=1}^n \sum_{j=1}^m b_{j,k} \overline{c_{r,s}} \langle e_j \otimes f_k,\, e_r \otimes f_s \rangle_1 \\

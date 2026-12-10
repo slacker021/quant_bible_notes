@@ -1,13 +1,13 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$ ([[Chapter 3 - Dimension]]), let $S, T \in \mathcal{L}(V)$, let $m \ge 1$ be a positive integer, and let $A, B \in \mathbb{F}^{m,m}$ be $m$-by-$m$ square matrices.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$, let $S, T \in \mathcal{L}(V)$, let $m \ge 1$ be a positive integer, and let $A, B \in \mathbb{F}^{m,m}$ be $m$-by-$m$ square matrices.
 
 Taking $V = \mathbb{F}^2$ ($n = m = 2$), $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$, and $B = \begin{pmatrix} 4 & 0 \\ 1 & 2 \end{pmatrix}$ supplies an explicit **Non-Vacuity Witness**: $AB = \begin{pmatrix} 6 & 4 \\ 3 & 6 \end{pmatrix}$, $\det A = 3$, $\det B = 8$, and $\det(AB) = 36 - 12 = 24 = 3 \cdot 8 = (\det A)(\det B)$.
 
 ---
 ### Multiplicativity for Linear Operators
-Because $\dim V^{(n)}_{\mathrm{alt}} = 1$ ([[Proof of One-Dimensionality of Top-Degree Alternating Forms]]), there exists a nonzero alternating $n$-linear form $\alpha \in V^{(n)}_{\mathrm{alt}}$. For any $v_1, \dots, v_n \in V$, applying the definitions of $\alpha_{ST}$, $\alpha_S$, $\det S$, $\alpha_T$, and $\det T$ in succession yields
+Because [[Proof of One-Dimensionality of Top-Degree Alternating Forms|$\dim V^{(n)}_{\mathrm{alt}} = 1$]], there exists a nonzero alternating $n$-linear form $\alpha \in V^{(n)}_{\mathrm{alt}}$. For any $v_1, \dots, v_n \in V$, applying the definitions of $\alpha_{ST}$, $\alpha_S$, $\det S$, $\alpha_T$, and $\det T$ in succession yields
 $$
 \begin{aligned}
 \alpha_{ST}(v_1, \dots, v_n) &= \alpha(ST v_1, \dots, ST v_n) \\
@@ -25,9 +25,9 @@ for all $v_1, \dots, v_n \in V$. Because $\alpha$ is not the zero function on $V
 
 ---
 ### Multiplicativity for Square Matrices
-Let $(e_1, \dots, e_m)$ denote the standard basis of $\mathbb{F}^m$ ([[Chapter 2 - Bases]]). Let $S_A, T_B \in \mathcal{L}(\mathbb{F}^m)$ be the unique operators whose matrices with respect to $(e_1, \dots, e_m)$ are $\mathcal{M}(S_A, (e_1, \dots, e_m)) = A$ and $\mathcal{M}(T_B, (e_1, \dots, e_m)) = B$ ([[Chapter 3 - Matrices]]).
+Let $(e_1, \dots, e_m)$ denote the [[Chapter 2 - Bases|standard basis]] of $\mathbb{F}^m$. Let $S_A, T_B \in \mathcal{L}(\mathbb{F}^m)$ be the unique operators whose [[Chapter 3 - Matrices|matrices]] with respect to $(e_1, \dots, e_m)$ are $\mathcal{M}(S_A, (e_1, \dots, e_m)) = A$ and $\mathcal{M}(T_B, (e_1, \dots, e_m)) = B$.
 
-By the multiplicativity of the matrix representation of a composition of linear operators ([[Chapter 3 - Matrices]]),
+By the [[Chapter 3 - Matrices|multiplicativity of the matrix representation of a composition of linear operators]],
 $$
 \mathcal{M}(S_A T_B, (e_1, \dots, e_m)) = \mathcal{M}(S_A, (e_1, \dots, e_m))\,\mathcal{M}(T_B, (e_1, \dots, e_m)) = AB.
 $$

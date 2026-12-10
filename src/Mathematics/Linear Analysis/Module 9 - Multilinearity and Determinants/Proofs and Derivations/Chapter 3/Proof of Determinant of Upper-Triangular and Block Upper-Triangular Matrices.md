@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), and let $n \ge 1$ be a positive integer.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], and let $n \ge 1$ be a positive integer.
 
 Taking $n = 3$ and $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 3 & 4 \\ 0 & 0 & 5 \end{pmatrix}$ (upper-triangular, and also block upper-triangular with $1$-by-$1$ block $A_1 = (2)$ and $2$-by-$2$ block $A_2 = \begin{pmatrix} 3 & 4 \\ 0 & 5 \end{pmatrix}$) supplies an explicit **Non-Vacuity Witness**: $\det A = 2 \cdot 3 \cdot 5 = 30 = (\det A_1)(\det A_2)$.
 
@@ -11,11 +11,11 @@ Let $A \in \mathbb{F}^{n,n}$ be an upper-triangular matrix (so $A_{j,k} = 0$ whe
 
 Let $(j_1, \dots, j_n) \in \operatorname{perm}_n$ be any permutation other than $(1, \dots, n)$. It is claimed that there exists $k \in \{1, \dots, n\}$ such that $j_k > k$. Indeed, if $j_k \le k$ held for every $k \in \{1, \dots, n\}$, then $j_1 \in \{1, \dots, n\}$ and $j_1 \le 1$ would force $j_1 = 1$; inductively, if $j_r = r$ for all $1 \le r < k$, then $j_k \notin \{j_1, \dots, j_{k-1}\} = \{1, \dots, k-1\}$ would force $j_k \ge k$, which together with $j_k \le k$ would give $j_k = k$, contradicting $(j_1, \dots, j_n) \neq (1, \dots, n)$.
 
-For this index $k$ with $j_k > k$, the upper-triangularity of $A$ gives $A_{j_k, k} = 0$, so the product $A_{j_1, 1} \cdots A_{j_n, n}$ vanishes. In the Leibniz expansion of $\det A$ ([[Proof of Leibniz Permutation Expansion Formula for the Matrix Determinant]]), every term with $(j_1, \dots, j_n) \neq (1, \dots, n)$ is therefore $0$, leaving only the identity permutation $(1, \dots, n)$:
+For this index $k$ with $j_k > k$, the upper-triangularity of $A$ gives $A_{j_k, k} = 0$, so the product $A_{j_1, 1} \cdots A_{j_n, n}$ vanishes. In the [[Proof of Leibniz Permutation Expansion Formula for the Matrix Determinant|Leibniz expansion]] of $\det A$, every term with $(j_1, \dots, j_n) \neq (1, \dots, n)$ is therefore $0$, leaving only the identity permutation $(1, \dots, n)$:
 $$
 \det A = \operatorname{sign}(1, \dots, n)\, A_{1,1} \cdots A_{n,n} = 1 \cdot \lambda_1 \cdots \lambda_n = \lambda_1 \cdots \lambda_n, \tag{1}
 $$
-where $\operatorname{sign}(1, \dots, n) = 1$ because $(1, \dots, n)$ has $0$ inversions ([[Chapter 2 - Alternating Multilinear Forms]]).
+where $\operatorname{sign}(1, \dots, n) = 1$ because $(1, \dots, n)$ has $0$ [[Chapter 2 - Alternating Multilinear Forms|inversions]].
 
 ---
 ### Two-Block Upper-Triangular Lemma
@@ -23,7 +23,7 @@ Let $p, q \ge 1$ be positive integers with $N := p + q$, and let $M \in \mathbb{
 $$
 M = \begin{pmatrix} P & Q \\ 0 & R \end{pmatrix},
 $$
-where $P \in \mathbb{F}^{p,p}$, $R \in \mathbb{F}^{q,q}$, and $Q \in \mathbb{F}^{p,q}$. By [[Proof of Leibniz Permutation Expansion Formula for the Matrix Determinant]],
+where $P \in \mathbb{F}^{p,p}$, $R \in \mathbb{F}^{q,q}$, and $Q \in \mathbb{F}^{p,q}$. By the [[Proof of Leibniz Permutation Expansion Formula for the Matrix Determinant|Leibniz permutation expansion formula]],
 $$
 \det M = \sum_{(j_1, \dots, j_N) \in \operatorname{perm}_N} \operatorname{sign}(j_1, \dots, j_N)\, M_{j_1, 1} \cdots M_{j_p, p}\, M_{j_{p+1}, p+1} \cdots M_{j_N, N}. \tag{2}
 $$
@@ -46,7 +46,7 @@ $$
 &= (\det P)(\det R),
 \end{aligned} \tag{4}
 $$
-where the final equality uses [[Proof of Leibniz Permutation Expansion Formula for the Matrix Determinant]] for $P$ and $R$.
+where the final equality uses the [[Proof of Leibniz Permutation Expansion Formula for the Matrix Determinant|Leibniz permutation expansion formula]] for $P$ and $R$.
 
 ---
 ### Induction for $m$-Block Upper-Triangular Matrices

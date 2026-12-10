@@ -1,17 +1,17 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be vector spaces over $\mathbb{F}$ with unique additive identities $0_V \in V$ and $0_W \in W$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), and let $\mathcal{L}(V, W) \subseteq W^V$ denote the set of all linear maps from $V$ to $W$ equipped with the pointwise addition and scalar multiplication defined in [[Chapter 1 - Vector Space of Linear Maps]]. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with the non-zero linear maps $T_1(x_1, x_2) := x_1$ and $T_2(x_1, x_2) := x_2$ in $\mathcal{L}(\mathbb{F}^2, \mathbb{F})$—for which $(T_1 + T_2)(x_1, x_2) = x_1 + x_2$ and $(1_{\mathbb{F}} + 1_{\mathbb{F}})T_1(x_1, x_2) = (1_{\mathbb{F}} + 1_{\mathbb{F}})x_1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$, and let $\mathcal{L}(V, W) \subseteq W^V$ denote the set of all linear maps from $V$ to $W$ equipped with the pointwise addition and scalar multiplication defined in [[Chapter 1 - Vector Space of Linear Maps|the chapter on the vector space of linear maps]]. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ as [[Proof of Algebraic Properties of Fn|vector spaces over $\mathbb{F}$]] with the non-zero linear maps $T_1(x_1, x_2) := x_1$ and $T_2(x_1, x_2) := x_2$ in $\mathcal{L}(\mathbb{F}^2, \mathbb{F})$—for which $(T_1 + T_2)(x_1, x_2) = x_1 + x_2$ and $(1_{\mathbb{F}} + 1_{\mathbb{F}})T_1(x_1, x_2) = (1_{\mathbb{F}} + 1_{\mathbb{F}})x_1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Ambient Function Space Structure
-Because $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), the domain $V$ is non-empty. Consequently, [[Proof of Vector Space Structure of Function Spaces]] establishes that the set $W^V := \{f : V \to W\}$ of all functions from $V$ to $W$ is a vector space over $\mathbb{F}$ under pointwise addition $(f + g)(v) := f(v) + g(v)$ and pointwise scalar multiplication $(\lambda f)(v) := \lambda(f(v))$, with additive identity the constant zero function $0_{W^V} : V \to W$ defined by $0_{W^V}(v) := 0_W$ for all $v \in V$.
+Because $0_V \in V$ [[Proof of Uniqueness of Additive Identity and Inverses|exists uniquely]], the domain $V$ is non-empty. Consequently, [[Proof of Vector Space Structure of Function Spaces|the vector space structure of function spaces]] establishes that the set $W^V := \{f : V \to W\}$ of all functions from $V$ to $W$ is a vector space over $\mathbb{F}$ under pointwise addition $(f + g)(v) := f(v) + g(v)$ and pointwise scalar multiplication $(\lambda f)(v) := \lambda(f(v))$, with additive identity the constant zero function $0_{W^V} : V \to W$ defined by $0_{W^V}(v) := 0_W$ for all $v \in V$.
 
-The operations of addition and scalar multiplication on $\mathcal{L}(V, W)$ specified in [[Chapter 1 - Vector Space of Linear Maps]] are precisely the restrictions of the pointwise operations on $W^V$ to the subset $\mathcal{L}(V, W) \subseteq W^V$. By [[Proof of the Subspace Criterion]], it therefore suffices to verify that $\mathcal{L}(V, W)$ contains $0_{W^V}$ and is closed under addition and scalar multiplication.
+The operations of addition and scalar multiplication on $\mathcal{L}(V, W)$ specified in [[Chapter 1 - Vector Space of Linear Maps|the chapter on the vector space of linear maps]] are precisely the restrictions of the pointwise operations on $W^V$ to the subset $\mathcal{L}(V, W) \subseteq W^V$. By [[Proof of the Subspace Criterion|the subspace criterion]], it therefore suffices to verify that $\mathcal{L}(V, W)$ contains $0_{W^V}$ and is closed under addition and scalar multiplication.
 
 ---
 ### Verification of the Subspace Conditions
-1. **Additive Identity:** Define $0_{\mathcal{L}(V, W)} := 0_{W^V}$, so $0_{\mathcal{L}(V, W)}(v) = 0_W$ for all $v \in V$. For arbitrary $u, v \in V$ and $\lambda \in \mathbb{F}$, the additive identity axiom in $W$ and Proposition 2 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]] ($\lambda 0_W = 0_W$) yield:
+1. **Additive Identity:** Define $0_{\mathcal{L}(V, W)} := 0_{W^V}$, so $0_{\mathcal{L}(V, W)}(v) = 0_W$ for all $v \in V$. For arbitrary $u, v \in V$ and $\lambda \in \mathbb{F}$, the additive identity axiom in $W$ and [[Proof of Elementary Arithmetic Properties of Vector Spaces|the elementary arithmetic property]] $\lambda 0_W = 0_W$ yield:
 $$
 \begin{gather}
 0_{\mathcal{L}(V, W)}(u + v) = 0_W = 0_W + 0_W = 0_{\mathcal{L}(V, W)}(u) + 0_{\mathcal{L}(V, W)}(v) \tag{1} \\[2mm]
@@ -62,5 +62,5 @@ $$
 $$
 Step 5 and step 6 verify that $\lambda T \in \mathcal{L}(V, W)$.
 
-By [[Proof of the Subspace Criterion]], $\mathcal{L}(V, W)$ is a subspace of $W^V$, and therefore $\mathcal{L}(V, W)$ is a vector space over $\mathbb{F}$ with additive identity $0_{\mathcal{L}(V, W)}$.
+By [[Proof of the Subspace Criterion|the subspace criterion]], $\mathcal{L}(V, W)$ is a subspace of $W^V$, and therefore $\mathcal{L}(V, W)$ is a vector space over $\mathbb{F}$ with additive identity $0_{\mathcal{L}(V, W)}$.
 $$\textbf{Q.E.D.}$$

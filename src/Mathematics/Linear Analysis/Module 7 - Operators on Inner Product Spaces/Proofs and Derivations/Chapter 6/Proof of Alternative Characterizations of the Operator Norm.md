@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ and $W$ be finite-dimensional inner product spaces over $\mathbb{F}$ with additive identities $0_V \in V$ and $0_W \in W$, inner products $\langle \cdot, \cdot \rangle_V$ and $\langle \cdot, \cdot \rangle_W$, and induced norms $\|\cdot\|_V$ and $\|\cdot\|_W$ ([[Chapter 1 - Inner Products and Norms]]), and let $T \in \mathcal{L}(V, W)$ be a linear map ([[Chapter 1 - Vector Space of Linear Maps]]). Recall from [[Proof of Norm Axioms and Metric Structure of the Operator Norm]] that $\|T\|_{\mathrm{op}} := \max\{\|Tv\|_W : v \in V \text{ and } \|v\|_V \le 1\}$. Taking $V = W = \mathbb{R}^2$ with the Euclidean inner product ([[Proof of Algebraic Properties of Fn]]) and $T(x_1, x_2) := (3x_1, 2x_2)$—which has largest singular value $s_1 = 3$, satisfies $\max_{\|v\|_V \le 1} \|Tv\|_W = \max_{\|v\|_V = 1} \|Tv\|_W = \|T(1, 0)\|_W = 3$, and has $c = 3$ as the smallest constant satisfying $\|Tv\|_W \le c\|v\|_V$ for all $v \in \mathbb{R}^2$—supplies an explicit non-degenerate **Non-Vacuity Witness** satisfying all characterizations simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ and $W$ be finite-dimensional inner product spaces over $\mathbb{F}$ with additive identities $0_V \in V$ and $0_W \in W$, [[Chapter 1 - Inner Products and Norms|inner products]] $\langle \cdot, \cdot \rangle_V$ and $\langle \cdot, \cdot \rangle_W$, and induced norms $\|\cdot\|_V$ and $\|\cdot\|_W$, and let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]]. Recall from the [[Proof of Norm Axioms and Metric Structure of the Operator Norm|operator norm definition]] that $\|T\|_{\mathrm{op}} := \max\{\|Tv\|_W : v \in V \text{ and } \|v\|_V \le 1\}$. Taking $V = W = \mathbb{R}^2$ with the [[Proof of Algebraic Properties of Fn|Euclidean inner product]] and $T(x_1, x_2) := (3x_1, 2x_2)$—which has largest singular value $s_1 = 3$, satisfies $\max_{\|v\|_V \le 1} \|Tv\|_W = \max_{\|v\|_V = 1} \|Tv\|_W = \|T(1, 0)\|_W = 3$, and has $c = 3$ as the smallest constant satisfying $\|Tv\|_W \le c\|v\|_V$ for all $v \in \mathbb{R}^2$—supplies an explicit non-degenerate **Non-Vacuity Witness** satisfying all characterizations simultaneously.
 
 ---
 ### Boundary Case ($\dim V = 0$)
@@ -9,7 +9,7 @@ If $\dim V = 0$, then $V = \{0_V\}$ and $T = 0_{\mathcal{L}(V, W)}$, so $\|T\|_{
 
 ---
 ### Part 1: Equality with the Largest Singular Value
-Let $s_1 \ge \dots \ge s_n \ge 0$ be the singular values of $T$, where $n := \dim V \ge 1$, so $s_1$ is the largest singular value of $T$. By [[Proof of Largest Singular Value Upper Bound]], $\|Tv\|_W \le s_1 \|v\|_V$ for all $v \in V$. Consequently, for every $v \in V$ with $\|v\|_V \le 1$:
+Let $s_1 \ge \dots \ge s_n \ge 0$ be the singular values of $T$, where $n := \dim V \ge 1$, so $s_1$ is the largest singular value of $T$. By the [[Proof of Largest Singular Value Upper Bound|largest singular value upper bound]], $\|Tv\|_W \le s_1 \|v\|_V$ for all $v \in V$. Consequently, for every $v \in V$ with $\|v\|_V \le 1$:
 $$
 \|Tv\|_W \le s_1 \|v\|_V \le s_1.
 $$
@@ -17,7 +17,7 @@ If $T = 0_{\mathcal{L}(V, W)}$, then $s_1 = 0$, and $0_V \in V$ satisfies $\|0_V
 $$
 Tv = \sum_{k=1}^m s_k \langle v, e_k \rangle_V f_k \qquad (\forall v \in V)
 $$
-be a singular value decomposition of $T$ with orthonormal lists $(e_1, \dots, e_m)$ in $V$ and $(f_1, \dots, f_m)$ in $W$ ([[Proof of Singular Value Decomposition for Linear Maps]]). Taking $v = e_1$ (which satisfies $\|e_1\|_V = 1 \le 1$) and using $\langle e_1, e_k \rangle_V = \delta_{1k}$ gives $Te_1 = s_1 f_1$, whence $\|Te_1\|_W = s_1 \|f_1\|_W = s_1$. In both cases, the maximum of $\{\|Tv\|_W : v \in V \text{ and } \|v\|_V \le 1\}$ exists and equals $s_1$:
+be a [[Proof of Singular Value Decomposition for Linear Maps|singular value decomposition]] of $T$ with orthonormal lists $(e_1, \dots, e_m)$ in $V$ and $(f_1, \dots, f_m)$ in $W$. Taking $v = e_1$ (which satisfies $\|e_1\|_V = 1 \le 1$) and using $\langle e_1, e_k \rangle_V = \delta_{1k}$ gives $Te_1 = s_1 f_1$, whence $\|Te_1\|_W = s_1 \|f_1\|_W = s_1$. In both cases, the maximum of $\{\|Tv\|_W : v \in V \text{ and } \|v\|_V \le 1\}$ exists and equals $s_1$:
 $$
 \begin{gather}
 \|T\|_{\mathrm{op}} = \max\{\|Tv\|_W : v \in V \text{ and } \|v\|_V \le 1\} = s_1. \tag{1}
@@ -26,9 +26,9 @@ $$
 
 ---
 ### Part 2: Unit-Sphere Characterization
-Because $\{v \in V : \|v\|_V = 1\} \subseteq \{v \in V : \|v\|_V \le 1\}$ and $\dim V \ge 1$ (so the unit sphere $\{v \in V : \|v\|_V = 1\}$ is nonempty, containing any vector of an orthonormal basis of $V$ guaranteed by [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces]]), every $u \in V$ with $\|u\|_V = 1$ satisfies $\|Tu\|_W \le \|T\|_{\mathrm{op}}$.
+Because $\{v \in V : \|v\|_V = 1\} \subseteq \{v \in V : \|v\|_V \le 1\}$ and $\dim V \ge 1$ (so the unit sphere $\{v \in V : \|v\|_V = 1\}$ is nonempty, containing any vector of an [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces|orthonormal basis]] of $V$), every $u \in V$ with $\|u\|_V = 1$ satisfies $\|Tu\|_W \le \|T\|_{\mathrm{op}}$.
 
-To show that $\|T\|_{\mathrm{op}}$ is attained on the unit sphere, let $v_0 \in V$ satisfy $\|v_0\|_V \le 1$ and $\|Tv_0\|_W = \|T\|_{\mathrm{op}}$ (by step 1). If $v_0 = 0_V$, then $\|T\|_{\mathrm{op}} = \|T 0_V\|_W = 0$, and for any unit vector $u \in V$ ($\|u\|_V = 1$), $0 \le \|Tu\|_W \le \|T\|_{\mathrm{op}} = 0$, so $\|Tu\|_W = 0 = \|T\|_{\mathrm{op}}$. If $v_0 \neq 0_V$, then $0 < \|v_0\|_V \le 1$. Setting $u := \frac{1}{\|v_0\|_V} v_0$ gives $\|u\|_V = 1$ ([[Proof of Elementary Properties of the Induced Norm]]) and:
+To show that $\|T\|_{\mathrm{op}}$ is attained on the unit sphere, let $v_0 \in V$ satisfy $\|v_0\|_V \le 1$ and $\|Tv_0\|_W = \|T\|_{\mathrm{op}}$ (by step 1). If $v_0 = 0_V$, then $\|T\|_{\mathrm{op}} = \|T 0_V\|_W = 0$, and for any unit vector $u \in V$ ($\|u\|_V = 1$), $0 \le \|Tu\|_W \le \|T\|_{\mathrm{op}} = 0$, so $\|Tu\|_W = 0 = \|T\|_{\mathrm{op}}$. If $v_0 \neq 0_V$, then $0 < \|v_0\|_V \le 1$. Setting $u := \frac{1}{\|v_0\|_V} v_0$ gives [[Proof of Elementary Properties of the Induced Norm|$\|u\|_V = 1$]] and:
 $$
 \|Tu\|_W = \left\| T\!\left(\frac{v_0}{\|v_0\|_V}\right) \right\|_W = \frac{\|Tv_0\|_W}{\|v_0\|_V} \ge \|Tv_0\|_W = \|T\|_{\mathrm{op}}.
 $$

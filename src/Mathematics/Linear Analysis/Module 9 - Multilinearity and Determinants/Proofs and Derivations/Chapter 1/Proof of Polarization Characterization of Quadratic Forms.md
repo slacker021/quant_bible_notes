@@ -1,20 +1,20 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), noting that $\operatorname{char}(\mathbb{F}) \neq 2$ so that $\frac{1}{2} \in \mathbb{F}$ exists. Let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ ([[Chapter 3 - Dimension]]), and let $q : V \to \mathbb{F}$ be a function.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], noting that $\operatorname{char}(\mathbb{F}) \neq 2$ so that $\frac{1}{2} \in \mathbb{F}$ exists. Let $V$ be a [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector space over $\mathbb{F}$, and let $q : V \to \mathbb{F}$ be a function.
 
 As an explicit **Non-Vacuity Witness**, taking $V = \mathbb{F}^2$ and $q_0(x_1, x_2) := x_1^2 + 4x_1 x_2 - x_2^2$, all four conditions hold simultaneously: $q_0$ is a quadratic form represented by the unique symmetric bilinear form $\rho_0((x_1, x_2), (y_1, y_2)) := x_1 y_1 + 2x_1 y_2 + 2x_2 y_1 - x_2 y_2 \in V^{(2)}_{\mathrm{sym}}$, satisfies $q_0(\lambda v) = \lambda^2 q_0(v)$ and $q_0(2v) = 4q_0(v)$, and satisfies $q_0(u + w) - q_0(u) - q_0(w) = 2\rho_0(u, w) \in V^{(2)}_{\mathrm{sym}}$.
 
 ---
 ### (a) Implies (b)
-Suppose $q$ is a quadratic form on $V$. By definition ([[Chapter 1 - Bilinear Forms and Quadratic Forms]]), there exists $\beta \in V^{(2)}$ such that $q = q_\beta$. By [[Proof of Direct-Sum Decomposition of Bilinear Forms into Symmetric and Alternating Parts]], $V^{(2)} = V^{(2)}_{\mathrm{sym}} \oplus V^{(2)}_{\mathrm{alt}}$, so there exist $\rho \in V^{(2)}_{\mathrm{sym}}$ and $\alpha \in V^{(2)}_{\mathrm{alt}}$ such that $\beta = \rho + \alpha$. Because $\alpha$ is alternating, $\alpha(v, v) = 0$ for every $v \in V$, and hence
+Suppose $q$ is a quadratic form on $V$. By [[Chapter 1 - Bilinear Forms and Quadratic Forms|definition]], there exists $\beta \in V^{(2)}$ such that $q = q_\beta$. By the [[Proof of Direct-Sum Decomposition of Bilinear Forms into Symmetric and Alternating Parts|direct-sum decomposition of bilinear forms]], $V^{(2)} = V^{(2)}_{\mathrm{sym}} \oplus V^{(2)}_{\mathrm{alt}}$, so there exist $\rho \in V^{(2)}_{\mathrm{sym}}$ and $\alpha \in V^{(2)}_{\mathrm{alt}}$ such that $\beta = \rho + \alpha$. Because $\alpha$ is alternating, $\alpha(v, v) = 0$ for every $v \in V$, and hence
 $$
 \begin{gather}
 q(v) = \beta(v, v) = \rho(v, v) + \alpha(v, v) = \rho(v, v) = q_\rho(v) \qquad \forall v \in V. \tag{1}
 \end{gather}
 Thus $q = q_\rho$ with $\rho \in V^{(2)}_{\mathrm{sym}}$. To establish uniqueness, suppose $\rho' \in V^{(2)}_{\mathrm{sym}}$ also satisfies $q = q_{\rho'}$. Then for every $v \in V$,
 $$(\rho' - \rho)(v, v) = \rho'(v, v) - \rho(v, v) = q_{\rho'}(v) - q_\rho(v) = q(v) - q(v) = 0,$$
-so $\rho' - \rho \in V^{(2)}_{\mathrm{alt}}$. Because $V^{(2)}_{\mathrm{sym}}$ is a subspace of $V^{(2)}$ ([[Proof of Direct-Sum Decomposition of Bilinear Forms into Symmetric and Alternating Parts]]), $\rho' - \rho \in V^{(2)}_{\mathrm{sym}}$ as well. Therefore $\rho' - \rho \in V^{(2)}_{\mathrm{sym}} \cap V^{(2)}_{\mathrm{alt}} = \{0_{V^{(2)}}\}$ by [[Proof of Direct-Sum Decomposition of Bilinear Forms into Symmetric and Alternating Parts]], which yields $\rho' = \rho$.
+so $\rho' - \rho \in V^{(2)}_{\mathrm{alt}}$. Because $V^{(2)}_{\mathrm{sym}}$ is a [[Proof of Direct-Sum Decomposition of Bilinear Forms into Symmetric and Alternating Parts|subspace]] of $V^{(2)}$, $\rho' - \rho \in V^{(2)}_{\mathrm{sym}}$ as well. Therefore $\rho' - \rho \in V^{(2)}_{\mathrm{sym}} \cap V^{(2)}_{\mathrm{alt}} = \{0_{V^{(2)}}\}$ by the [[Proof of Direct-Sum Decomposition of Bilinear Forms into Symmetric and Alternating Parts|direct-sum decomposition]], which yields $\rho' = \rho$.
 
 ---
 ### (b) Implies (c)

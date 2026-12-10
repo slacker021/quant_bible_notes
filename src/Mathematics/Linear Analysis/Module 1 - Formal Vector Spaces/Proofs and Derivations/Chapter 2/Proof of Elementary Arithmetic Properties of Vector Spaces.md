@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be a vector space over $\mathbb{F}$. By [[Proof of Uniqueness of Additive Identity and Inverses]], $V$ has a unique additive identity $0_V \in V$, and every vector $v \in V$ has a unique additive inverse $-v \in V$. Because $0_V \in V$ and $0_{\mathbb{F}}, 1_{\mathbb{F}} \in \mathbb{F}$ with $1_{\mathbb{F}} \neq 0_{\mathbb{F}}$, the domain $\mathbb{F} \times V$ is non-empty; taking $V = \mathbb{F}$ over $\mathbb{F}$ (established in [[Proof of Algebraic Properties of Fn]]) provides a non-degenerate witness satisfying all hypotheses.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be a vector space over $\mathbb{F}$. Because [[Proof of Uniqueness of Additive Identity and Inverses|of the uniqueness of the additive identity]], $V$ has a unique additive identity $0_V \in V$, and every vector $v \in V$ has a unique additive inverse $-v \in V$. Because $0_V \in V$ and $0_{\mathbb{F}}, 1_{\mathbb{F}} \in \mathbb{F}$ with $1_{\mathbb{F}} \neq 0_{\mathbb{F}}$, the domain $\mathbb{F} \times V$ is non-empty; taking $V = \mathbb{F}$ over $\mathbb{F}$ provides a non-degenerate witness satisfying all hypotheses.
 
 ---
 # Proposition 1
@@ -54,7 +54,7 @@ v + (-1_{\mathbb{F}})v &= 1_{\mathbb{F}} v + (-1_{\mathbb{F}})v \\[2mm]
 &= 0_V \tag{5}
 \end{align}
 $$
-Step 5 shows that $(-1_{\mathbb{F}})v \in V$ satisfies the defining equation for an additive inverse of $v$. By uniqueness of the additive inverse in [[Proof of Uniqueness of Additive Identity and Inverses]], $(-1_{\mathbb{F}})v = -v$ for every $v \in V$.
+Step 5 shows that $(-1_{\mathbb{F}})v \in V$ satisfies the defining equation for an additive inverse of $v$. By [[Proof of Uniqueness of Additive Identity and Inverses|uniqueness of the additive inverse]],  $(-1_{\mathbb{F}})v = -v$ for every $v \in V$.
 
 ---
 # Proposition 4
@@ -64,7 +64,7 @@ $$
 (-v) + v = v + (-v) = 0_V \tag{6}
 \end{gather}
 $$
-Step 6 shows that $v \in V$ is an additive inverse of $-v$. By uniqueness of the additive inverse in [[Proof of Uniqueness of Additive Identity and Inverses]], $-(-v) = v$ for every $v \in V$.
+Step 6 shows that $v \in V$ is an additive inverse of $-v$. By[[Proof of Uniqueness of Additive Identity and Inverses|uniqueness of the additive inverse]], $-(-v) = v$ for every $v \in V$.
 
 ---
 # Proposition 5

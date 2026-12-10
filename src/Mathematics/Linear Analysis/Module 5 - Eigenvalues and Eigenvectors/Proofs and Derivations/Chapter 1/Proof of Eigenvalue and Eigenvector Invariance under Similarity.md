@@ -1,19 +1,19 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Scalar Fields and Coordinate Spaces]]), let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), let $T \in \mathcal{L}(V)$ be a linear operator ([[Chapter 1 - Vector Space of Linear Maps]]), and let $S \in \mathcal{L}(V)$ be an invertible operator with unique inverse $S^{-1} \in \mathcal{L}(V)$ satisfying $S^{-1} S = S S^{-1} = I_V$ ([[Chapter 4 - Invertibility and Isomorphisms]], [[Proof of Uniqueness and Algebraic Laws of Operator Inverses]]). Because $\mathcal{L}(V)$ is closed under composition ([[Proof of Algebraic Properties of Products of Linear Maps]]), $S^{-1} T S \in \mathcal{L}(V)$. Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2) := (x_1, 2x_2)$ and $S(x_1, x_2) := (x_1 + x_2, x_2)$—where $S^{-1}(x_1, x_2) = (x_1 - x_2, x_2)$, $(S^{-1} T S)(x_1, x_2) = (x_1 - x_2, 2x_2)$, and $\sigma(S^{-1} T S) = \{1_{\mathbb{F}}, 2\} = \sigma(T)$—supplies an explicit non-degenerate witness satisfying the hypotheses of both parts simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|additive identity]] $0_V \in V$, let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator]], and let $S \in \mathcal{L}(V)$ be an [[Chapter 4 - Invertibility and Isomorphisms|invertible operator]] with [[Proof of Uniqueness and Algebraic Laws of Operator Inverses|unique inverse]] $S^{-1} \in \mathcal{L}(V)$ satisfying $S^{-1} S = S S^{-1} = I_V$. Because $\mathcal{L}(V)$ is [[Proof of Algebraic Properties of Products of Linear Maps|closed under composition]], $S^{-1} T S \in \mathcal{L}(V)$. Taking the [[Proof of Algebraic Properties of Fn|coordinate space]] $V = \mathbb{F}^2$ over $\mathbb{F}$ with $T(x_1, x_2) := (x_1, 2x_2)$ and $S(x_1, x_2) := (x_1 + x_2, x_2)$—where $S^{-1}(x_1, x_2) = (x_1 - x_2, x_2)$, $(S^{-1} T S)(x_1, x_2) = (x_1 - x_2, 2x_2)$, and $\sigma(S^{-1} T S) = \{1_{\mathbb{F}}, 2\} = \sigma(T)$—supplies an explicit non-degenerate witness satisfying the hypotheses of both parts simultaneously.
 
 ---
 ### Part 2 First (Bijective Eigenvector Correspondence)
 Let $\lambda \in \mathbb{F}$ and $v \in V$ be arbitrary, and set $w := S^{-1} v \in V$, so that $v = S(S^{-1}v) = Sw$.
 
-First, observe the zero-preservation equivalence: because $S^{-1} \in \mathcal{L}(V)$ and $S \in \mathcal{L}(V)$ are both linear and invertible (hence bijective by [[Proof of Equivalence of Invertibility and Bijectivity for Linear Maps]]), Proposition 1 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]] gives $S^{-1}(0_V) = 0_V$ and $S(0_V) = 0_V$, whence:
+First, observe the zero-preservation equivalence: because $S^{-1} \in \mathcal{L}(V)$ and $S \in \mathcal{L}(V)$ are both linear and invertible (hence [[Proof of Equivalence of Invertibility and Bijectivity for Linear Maps|bijective]]), [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|zero-preservation of linear maps]] gives $S^{-1}(0_V) = 0_V$ and $S(0_V) = 0_V$, whence:
 $$
 \begin{gather}
 v \neq 0_V \iff S^{-1} v \neq 0_V \quad \text{(equivalently, } w \neq 0_V \iff Sw \neq 0_V\text{)}. \tag{1}
 \end{gather}
 $$
-Next, using associativity of operator composition ([[Proof of Algebraic Properties of Products of Linear Maps]]), $S^{-1} S = I_V$, and homogeneity of $S^{-1}$ and $S$ ([[Chapter 1 - Vector Space of Linear Maps]]):
+Next, using [[Proof of Algebraic Properties of Products of Linear Maps|associativity of operator composition]], $S^{-1} S = I_V$, and [[Chapter 1 - Vector Space of Linear Maps|homogeneity]] of $S^{-1}$ and $S$:
 - If $Tv = \lambda v$, then applying $S^{-1}$ gives:
 $$
 \begin{gather}

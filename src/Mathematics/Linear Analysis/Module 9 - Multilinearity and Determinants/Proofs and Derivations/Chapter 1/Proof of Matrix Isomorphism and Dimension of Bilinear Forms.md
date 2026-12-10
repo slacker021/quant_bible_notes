@@ -1,13 +1,13 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), and let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$ ([[Chapter 3 - Dimension]]). Let $(e_1, \dots, e_n)$ be a basis of $V$ ([[Chapter 2 - Bases]]). Recall that $\mathbb{F}^{n,n}$ denotes the vector space of $n$-by-$n$ matrices with entries in $\mathbb{F}$, and $\dim \mathbb{F}^{n,n} = n^2$ ([[Chapter 3 - Matrices]]). By [[Proof of Vector Space Structure of Bilinear Forms and Linear-Bilinear Triviality]], $V^{(2)}$ is a vector space over $\mathbb{F}$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], and let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with [[Chapter 3 - Dimension|dimension]] $n := \dim V \ge 1$. Let $(e_1, \dots, e_n)$ be a [[Chapter 2 - Bases|basis]] of $V$. Recall that $\mathbb{F}^{n,n}$ denotes the [[Chapter 3 - Matrices|vector space of $n$-by-$n$ matrices]] with entries in $\mathbb{F}$, and $\dim \mathbb{F}^{n,n} = n^2$. By the [[Proof of Vector Space Structure of Bilinear Forms and Linear-Bilinear Triviality|vector space structure of bilinear forms]], $V^{(2)}$ is a vector space over $\mathbb{F}$.
 
 Define $\Phi : V^{(2)} \to \mathbb{F}^{n,n}$ by $\Phi(\beta) := \mathcal{M}(\beta)$, where $\mathcal{M}(\beta)_{j,k} := \beta(e_j, e_k)$ for all $j, k \in \{1, \dots, n\}$. Conversely, for each $A \in \mathbb{F}^{n,n}$, define $\beta_A : V \times V \to \mathbb{F}$ by
 $$
 \beta_A\!\left(\sum_{j=1}^n x_j e_j, \sum_{k=1}^n y_k e_k\right) := \sum_{k=1}^n \sum_{j=1}^n A_{j,k} x_j y_k
 $$
-for all $x_1, \dots, x_n, y_1, \dots, y_n \in \mathbb{F}$; this map is well-defined because every vector in $V$ has a unique coordinate representation with respect to the basis $(e_1, \dots, e_n)$ ([[Chapter 2 - Bases]]).
+for all $x_1, \dots, x_n, y_1, \dots, y_n \in \mathbb{F}$; this map is well-defined because every vector in $V$ has a [[Chapter 2 - Bases|unique coordinate representation]] with respect to the basis $(e_1, \dots, e_n)$.
 
 Taking $n = 2$, $V = \mathbb{F}^2$ with standard basis $(e_1, e_2)$, and $A = \begin{pmatrix} 1 & 2 \\ 0 & -3 \end{pmatrix} \in \mathbb{F}^{2,2}$ supplies an explicit **Non-Vacuity Witness**: $\beta_A((x_1, x_2), (y_1, y_2)) = x_1 y_1 + 2x_1 y_2 - 3x_2 y_2$ lies in $(\mathbb{F}^2)^{(2)}$, $\mathcal{M}(\beta_A) = A$, and $\dim (\mathbb{F}^2)^{(2)} = 2^2 = 4$.
 
@@ -62,7 +62,7 @@ Verify that $\Phi \circ \Psi = I_{\mathbb{F}^{n,n}}$ and $\Psi \circ \Phi = I_{V
    $$
    Thus $\Psi(\Phi(\beta)) = \beta_{\mathcal{M}(\beta)} = \beta$.
 
-Because $\Phi$ and $\Psi$ are linear maps that are mutual inverses, both $\beta \mapsto \mathcal{M}(\beta)$ and $A \mapsto \beta_A$ are isomorphisms between $V^{(2)}$ and $\mathbb{F}^{n,n}$ ([[Chapter 4 - Invertibility and Isomorphisms]]). Since isomorphic finite-dimensional vector spaces have equal dimension ([[Chapter 4 - Invertibility and Isomorphisms]]),
+Because $\Phi$ and $\Psi$ are linear maps that are mutual inverses, both $\beta \mapsto \mathcal{M}(\beta)$ and $A \mapsto \beta_A$ are [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]] between $V^{(2)}$ and $\mathbb{F}^{n,n}$. Since [[Chapter 4 - Invertibility and Isomorphisms|isomorphic finite-dimensional vector spaces have equal dimension]],
 $$
 \dim V^{(2)} = \dim \mathbb{F}^{n,n} = n^2 = (\dim V)^2.
 $$

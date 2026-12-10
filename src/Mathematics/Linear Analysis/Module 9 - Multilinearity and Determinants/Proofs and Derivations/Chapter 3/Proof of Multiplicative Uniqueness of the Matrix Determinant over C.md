@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $n \ge 1$ be a positive integer, and let $\delta : \mathbb{C}^{n,n} \to \mathbb{C}$ be a function ([[Chapter 1 - Formal Vector Fields]], [[Chapter 3 - Matrices]]) satisfying:
+Let $n \ge 1$ be a positive integer, and let $\delta : \mathbb{C}^{n,n} \to \mathbb{C}$ be a [[Chapter 1 - Formal Vector Fields|function]] on [[Chapter 3 - Matrices|complex matrices]] satisfying:
 1. $\delta(AB) = \delta(A)\delta(B)$ for all $A, B \in \mathbb{C}^{n,n}$;
 2. $\delta(D) = \prod_{k=1}^n D_{k,k}$ for every diagonal matrix $D \in \mathbb{C}^{n,n}$.
 
-Taking $n = 2$ and $\delta := \det : \mathbb{C}^{2,2} \to \mathbb{C}$ supplies an explicit **Non-Vacuity Witness**: by [[Chapter 3 - Determinants]], $\det(AB) = (\det A)(\det B)$ for all $A, B \in \mathbb{C}^{2,2}$ and $\det D = D_{1,1} D_{2,2}$ for every diagonal matrix $D \in \mathbb{C}^{2,2}$.
+Taking $n = 2$ and $\delta := \det : \mathbb{C}^{2,2} \to \mathbb{C}$ supplies an explicit **Non-Vacuity Witness**: by [[Chapter 3 - Determinants|the multiplicativity and diagonal-product properties of the determinant]], $\det(AB) = (\det A)(\det B)$ for all $A, B \in \mathbb{C}^{2,2}$ and $\det D = D_{1,1} D_{2,2}$ for every diagonal matrix $D \in \mathbb{C}^{2,2}$.
 
 If $n = 1$, every $A \in \mathbb{C}^{1,1}$ is a diagonal matrix, so property (2) immediately gives $\delta(A) = A_{1,1} = \det A$. Assume henceforth that $n \ge 2$.
 
@@ -20,11 +20,11 @@ $$
 \delta(P^{-1} A P) = \delta(P^{-1})\delta(A)\delta(P) = \delta(P)^{-1}\delta(P)\delta(A) = \delta(A). \tag{1}
 $$
 
-Suppose first that $A \in \mathbb{C}^{n,n}$ is not invertible. Let $T \in \mathcal{L}(\mathbb{C}^n)$ be the operator whose matrix with respect to the standard basis of $\mathbb{C}^n$ is $A$, and let $r := \dim(\operatorname{range} T) < n$ ([[Chapter 2 - Null Spaces and Ranges]], [[Chapter 4 - Invertibility and Isomorphisms]]). Choose a basis $(u_{r+1}, \dots, u_n)$ of $\operatorname{null} T$ and extend it to a basis $(u_1, \dots, u_n)$ of $\mathbb{C}^n$ ([[Chapter 2 - Bases]]). Then $(T u_1, \dots, T u_r)$ is a basis of $\operatorname{range} T$, which extends to a basis $(w_1, \dots, w_n)$ of $\mathbb{C}^n$ with $w_k := T u_k$ for $k \in \{1, \dots, r\}$. The matrix of $T$ with respect to $(u_1, \dots, u_n)$ and $(w_1, \dots, w_n)$ is the diagonal matrix $E_r := \operatorname{diag}(\underbrace{1, \dots, 1}_{r}, \underbrace{0, \dots, 0}_{n - r})$. By the change-of-basis formula ([[Chapter 3 - Matrices]]), there exist invertible matrices $P, Q \in \mathbb{C}^{n,n}$ such that $A = P E_r Q$. Because $r < n$, at least one diagonal entry of $E_r$ is $0$, so property (2) gives $\delta(E_r) = 0$. Property (1) then yields
+Suppose first that $A \in \mathbb{C}^{n,n}$ is not invertible. Let $T \in \mathcal{L}(\mathbb{C}^n)$ be the operator whose matrix with respect to the standard basis of $\mathbb{C}^n$ is $A$, and let $r := \dim(\operatorname{range} T) < n$ since $T$ is [[Chapter 4 - Invertibility and Isomorphisms|not invertible]] and hence [[Chapter 2 - Null Spaces and Ranges|not surjective]]. Choose a basis $(u_{r+1}, \dots, u_n)$ of $\operatorname{null} T$ and [[Chapter 2 - Bases|extend it to a basis]] $(u_1, \dots, u_n)$ of $\mathbb{C}^n$. Then $(T u_1, \dots, T u_r)$ is a basis of $\operatorname{range} T$, which extends to a basis $(w_1, \dots, w_n)$ of $\mathbb{C}^n$ with $w_k := T u_k$ for $k \in \{1, \dots, r\}$. The matrix of $T$ with respect to $(u_1, \dots, u_n)$ and $(w_1, \dots, w_n)$ is the diagonal matrix $E_r := \operatorname{diag}(\underbrace{1, \dots, 1}_{r}, \underbrace{0, \dots, 0}_{n - r})$. By [[Chapter 3 - Matrices|the change-of-basis formula]], there exist invertible matrices $P, Q \in \mathbb{C}^{n,n}$ such that $A = P E_r Q$. Because $r < n$, at least one diagonal entry of $E_r$ is $0$, so property (2) gives $\delta(E_r) = 0$. Property (1) then yields
 $$
 \delta(A) = \delta(P)\delta(E_r)\delta(Q) = \delta(P) \cdot 0 \cdot \delta(Q) = 0 = \det A,
 $$
-where $\det A = 0$ holds because $A$ is not invertible ([[Chapter 3 - Determinants]]).
+where $\det A = 0$ holds because $A$ is [[Chapter 3 - Determinants|not invertible]].
 
 ---
 ### Elementary Shear Matrices and Unitriangular Factorization
@@ -54,9 +54,9 @@ $$
 
 ---
 ### Invertible Matrices via Upper-Triangularization
-Suppose finally that $A \in \mathbb{C}^{n,n}$ is invertible. Because the scalar field is $\mathbb{C}$, the operator on $\mathbb{C}^n$ represented by $A$ has an upper-triangular matrix in some basis of $\mathbb{C}^n$ ([[Chapter 3 - Upper-Triangular Matrices]]); equivalently, by the change-of-basis formula ([[Chapter 3 - Matrices]]), there exists an invertible matrix $P \in \mathbb{C}^{n,n}$ such that $U := P^{-1} A P$ is upper-triangular. Let $\lambda_1, \dots, \lambda_n \in \mathbb{C}$ denote the diagonal entries of $U$. Since $A$ is invertible, $U$ is invertible, so $\det U = \prod_{k=1}^n \lambda_k \neq 0$ ([[Chapter 3 - Determinants]]) and hence $\lambda_k \neq 0$ for every $k \in \{1, \dots, n\}$.
+Suppose finally that $A \in \mathbb{C}^{n,n}$ is invertible. Because the scalar field is $\mathbb{C}$, the operator on $\mathbb{C}^n$ represented by $A$ [[Chapter 3 - Upper-Triangular Matrices|has an upper-triangular matrix in some basis]] of $\mathbb{C}^n$; equivalently, by [[Chapter 3 - Matrices|the change-of-basis formula]], there exists an invertible matrix $P \in \mathbb{C}^{n,n}$ such that $U := P^{-1} A P$ is upper-triangular. Let $\lambda_1, \dots, \lambda_n \in \mathbb{C}$ denote the diagonal entries of $U$. Since $A$ is invertible, $U$ is invertible, so [[Chapter 3 - Determinants|its determinant]] satisfies $\det U = \prod_{k=1}^n \lambda_k \neq 0$ and hence $\lambda_k \neq 0$ for every $k \in \{1, \dots, n\}$.
 
-Let $D := \operatorname{diag}(\lambda_1, \dots, \lambda_n) \in \mathbb{C}^{n,n}$. Then $D$ is invertible with $D^{-1} = \operatorname{diag}(\lambda_1^{-1}, \dots, \lambda_n^{-1})$, and $\widetilde{U} := D^{-1} U$ is upper-triangular with all diagonal entries equal to $1$. Factoring $U = D \widetilde{U}$ and applying step 1, property (1), property (2), step 3, and similarity invariance of the determinant ([[Chapter 3 - Determinants]]) yields
+Let $D := \operatorname{diag}(\lambda_1, \dots, \lambda_n) \in \mathbb{C}^{n,n}$. Then $D$ is invertible with $D^{-1} = \operatorname{diag}(\lambda_1^{-1}, \dots, \lambda_n^{-1})$, and $\widetilde{U} := D^{-1} U$ is upper-triangular with all diagonal entries equal to $1$. Factoring $U = D \widetilde{U}$ and applying step 1, property (1), property (2), step 3, and [[Chapter 3 - Determinants|similarity invariance of the determinant]] yields
 $$
 \delta(A) = \delta(U) = \delta(D)\delta(\widetilde{U}) = \left(\prod_{k=1}^n \lambda_k\right) \cdot 1 = \det U = \det A.
 $$

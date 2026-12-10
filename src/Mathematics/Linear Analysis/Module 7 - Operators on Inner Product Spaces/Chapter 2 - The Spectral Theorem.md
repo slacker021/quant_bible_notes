@@ -2,15 +2,15 @@
 dg-publish: true
 ---
 # The Spectral Theorem
-[[Chapter 1 - Self-Adjoint and Normal Operators]] established the adjoint $T^*$, fundamental subspace duality, and the defining properties of self-adjoint operators ($T = T^*$) and normal operators ($TT^* = T^*T$). Those structural properties—real eigenvalues, orthogonal eigenspaces for distinct eigenvalues, and norm equality $\|Tv\| = \|T^*v\|$—culminate in the *Spectral Theorem*, the central structure theorem for operators on finite-dimensional inner product spaces. Whereas [[Chapter 4 - Diagonalizable Operators]] characterized operators admitting *some* basis of eigenvectors, the Spectral Theorem characterizes the much stronger geometric condition that $V$ admits an *orthonormal* basis consisting of eigenvectors of $T$: over $\mathbb{R}$ these are precisely the self-adjoint operators, and over $\mathbb{C}$ these are precisely the normal operators.
+[[Chapter 1 - Self-Adjoint and Normal Operators|Self-adjoint and normal operators]] were established with the adjoint $T^*$, fundamental subspace duality, and the defining properties $T = T^*$ and $TT^* = T^*T$. Those structural properties—real eigenvalues, orthogonal eigenspaces for distinct eigenvalues, and norm equality $\|Tv\| = \|T^*v\|$—culminate in the *Spectral Theorem*, the central structure theorem for operators on finite-dimensional inner product spaces. Whereas [[Chapter 4 - Diagonalizable Operators|diagonalizability]] characterizes operators admitting *some* basis of eigenvectors, the Spectral Theorem characterizes the much stronger geometric condition that $V$ admits an *orthonormal* basis consisting of eigenvectors of $T$: over $\mathbb{R}$ these are precisely the self-adjoint operators, and over $\mathbb{C}$ these are precisely the normal operators.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Formal Vector Fields]], and $V$ denotes a nonzero finite-dimensional inner product space over $\mathbb{F}$ with inner product $\langle \cdot, \cdot \rangle$ and induced norm $\|\cdot\|$ as defined in [[Chapter 1 - Inner Products and Norms]]. Building upon [[Chapter 1 - Polynomials and Factorization]], [[Chapter 1 - Invariant Subspaces]], [[Chapter 2 - The Minimal Polynomial]], [[Chapter 3 - Upper-Triangular Matrices]], [[Chapter 4 - Diagonalizable Operators]], [[Chapter 5 - Commuting Operators]], [[Chapter 2 - Orthonormal Bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems]], and [[Chapter 1 - Self-Adjoint and Normal Operators]], this chapter develops the real and complex spectral theorems, orthogonal eigenspace decompositions and spectral resolutions, spectral characterizations of normal subclasses, Fuglede's theorem, invariant subspace reduction, simultaneous orthonormal diagonalization of commuting families, Rayleigh quotient bounds and spectral residual localization, and the spectral formula for the Moore–Penrose pseudoinverse.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (as [[Chapter 1 - Formal Vector Fields|scalar fields]]), and $V$ denotes a nonzero finite-dimensional inner product space over $\mathbb{F}$ with [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle$ and induced norm $\|\cdot\|$. Building upon [[Chapter 1 - Polynomials and Factorization|polynomial factorization]], [[Chapter 1 - Invariant Subspaces|invariant subspaces]], [[Chapter 2 - The Minimal Polynomial|minimal polynomials]], [[Chapter 3 - Upper-Triangular Matrices|upper-triangular matrices]], [[Chapter 4 - Diagonalizable Operators|diagonalizable operators]], [[Chapter 5 - Commuting Operators|commuting operators]], [[Chapter 2 - Orthonormal Bases|orthonormal bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal projections]], and [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjoint and normal operators]], this chapter develops the real and complex spectral theorems, orthogonal eigenspace decompositions and spectral resolutions, spectral characterizations of normal subclasses, Fuglede's theorem, invariant subspace reduction, simultaneous orthonormal diagonalization of commuting families, Rayleigh quotient bounds and spectral residual localization, and the spectral formula for the Moore–Penrose pseudoinverse.
 
 ---
 # The Real Spectral Theorem
 
 ### Preliminary Factorization Results for Self-Adjoint Operators
-On a complex inner product space, every operator has an upper-triangular matrix with respect to some orthonormal basis by Schur's theorem ([[Chapter 3 - Upper-Triangular Matrices]]). On a real inner product space, however, an arbitrary operator need not possess any real eigenvalues—for example, a nontrivial rotation on $\mathbb{R}^2$. To establish that every self-adjoint operator on a real inner product space admits an orthonormal basis of eigenvectors, two preliminary results eliminate irreducible quadratic factors from the minimal polynomial of $T$.
+On a complex inner product space, every operator has an upper-triangular matrix with respect to some orthonormal basis by [[Chapter 3 - Upper-Triangular Matrices|Schur's theorem]]. On a real inner product space, however, an arbitrary operator need not possess any real eigenvalues—for example, a nontrivial rotation on $\mathbb{R}^2$. To establish that every self-adjoint operator on a real inner product space admits an orthonormal basis of eigenvectors, two preliminary results eliminate irreducible quadratic factors from the minimal polynomial of $T$.
 
 For real numbers $b, c \in \mathbb{R}$ with $b^2 < 4c$, completing the square gives $x^2 + bx + c = (x + b/2)^2 + (c - b^2/4) > 0$ for all $x \in \mathbb{R}$, so $x^2 + bx + c$ is never zero. Replacing the real scalar $x$ with a self-adjoint operator $T \in \mathcal{L}(V)$ yields an analogous invertibility result:
 $$
@@ -25,12 +25,12 @@ $$
 (see [[Proof of Invertibility of Irreducible Real Quadratic Expressions in Self-Adjoint Operators]])
 
 >[!danger]+ Intuition: Completing the Square for Operators
->Because $T$ is self-adjoint, the quadratic form $\langle (T^2 + bT + cI)v, v \rangle$ simplifies to $\|Tv\|^2 + b\langle Tv, v \rangle + c\|v\|^2$. Applying the Cauchy–Schwarz inequality ([[Chapter 1 - Inner Products and Norms]]) bounds this expression below by $(\|Tv\| - |b|\|v\|/2)^2 + (c - b^2/4)\|v\|^2$, which is strictly positive for every $v \neq 0_V$ whenever $b^2 < 4c$. Positivity of the quadratic form forces $T^2 + bT + cI$ to be injective, hence invertible on a finite-dimensional space.
+>Because $T$ is self-adjoint, the quadratic form $\langle (T^2 + bT + cI)v, v \rangle$ simplifies to $\|Tv\|^2 + b\langle Tv, v \rangle + c\|v\|^2$. Applying the [[Chapter 1 - Inner Products and Norms|Cauchy–Schwarz inequality]] bounds this expression below by $(\|Tv\| - |b|\|v\|/2)^2 + (c - b^2/4)\|v\|^2$, which is strictly positive for every $v \neq 0_V$ whenever $b^2 < 4c$. Positivity of the quadratic form forces $T^2 + bT + cI$ to be injective, hence invertible on a finite-dimensional space.
 
 >[!warning]+ Warning: Self-Adjointness Cannot Be Omitted (Axler Exercise 7B.18)
->The hypothesis that $T$ is self-adjoint is indispensable in *Lemma: Invertibility of Irreducible Real Quadratic Expressions in Self-Adjoint Operators*, even over $\mathbb{R}$. Consider $V = \mathbb{R}^2$ with the standard inner product, $b = 0$, $c = 1$ (so $b^2 = 0 < 4 = 4c$), and the $90^\circ$ rotation operator $T(x_1, x_2) := (-x_2, x_1)$, which satisfies $T^* = -T \neq T$. Then $T^2 = -I$, so $T^2 + bT + cI = T^2 + I = 0$, which is not invertible.
+>The hypothesis that $T$ is self-adjoint is indispensable in [[Proof of Invertibility of Irreducible Real Quadratic Expressions in Self-Adjoint Operators|Invertibility of Irreducible Real Quadratic Expressions in Self-Adjoint Operators]], even over $\mathbb{R}$. Consider $V = \mathbb{R}^2$ with the standard inner product, $b = 0$, $c = 1$ (so $b^2 = 0 < 4 = 4c$), and the $90^\circ$ rotation operator $T(x_1, x_2) := (-x_2, x_1)$, which satisfies $T^* = -T \neq T$. Then $T^2 = -I$, so $T^2 + bT + cI = T^2 + I = 0$, which is not invertible.
 
-By [[Chapter 1 - Polynomials and Factorization]], every monic polynomial over $\mathbb{R}$ factors uniquely into monic linear factors and monic irreducible real quadratic factors $z^2 + bz + c$ with $b^2 < 4c$. Because every irreducible quadratic factor evaluates on a self-adjoint operator $T$ to an invertible operator, no irreducible quadratic factor can appear in the minimal polynomial of $T$ ([[Chapter 2 - The Minimal Polynomial]]):
+Every monic polynomial over $\mathbb{R}$ [[Chapter 1 - Polynomials and Factorization|factors uniquely]] into monic linear factors and monic irreducible real quadratic factors $z^2 + bz + c$ with $b^2 < 4c$. Because every irreducible quadratic factor evaluates on a self-adjoint operator $T$ to an invertible operator, no irreducible quadratic factor can appear in the [[Chapter 2 - The Minimal Polynomial|minimal polynomial]] of $T$:
 $$
 \begin{align}
 & \textbf{Theorem: Real Linear Factorization of the Minimal Polynomial of a Self-Adjoint Operator} \\[5mm]
@@ -43,10 +43,10 @@ $$
 (see [[Proof of Real Linear Factorization of the Minimal Polynomial of a Self-Adjoint Operator]])
 
 >[!danger]+ Intuition: Elimination of Nonreal Roots
->Over $\mathbb{C}$, all eigenvalues of a self-adjoint operator are real ([[Chapter 1 - Self-Adjoint and Normal Operators]]), so the minimal polynomial splits into real linear factors by the fundamental theorem of algebra. Over $\mathbb{R}$, any irreducible quadratic factor $z^2 + b_N z + c_N$ in the minimal polynomial would yield an invertible operator $T^2 + b_N T + c_N I$; cancelling that invertible factor on the right would produce a lower-degree annihilating polynomial, contradicting minimality.
+>Over $\mathbb{C}$, all eigenvalues of a self-adjoint operator are [[Proof of Reality of Eigenvalues of Self-Adjoint Operators|real]], so the minimal polynomial splits into real linear factors by the fundamental theorem of algebra. Over $\mathbb{R}$, any irreducible quadratic factor $z^2 + b_N z + c_N$ in the minimal polynomial would yield an invertible operator $T^2 + b_N T + c_N I$; cancelling that invertible factor on the right would produce a lower-degree annihilating polynomial, contradicting minimality.
 
 ### Statement and Canonical Illustration of the Real Spectral Theorem
-Because the minimal polynomial of a self-adjoint operator on a real inner product space splits into linear factors over $\mathbb{R}$, [[Chapter 3 - Upper-Triangular Matrices]] guarantees an orthonormal basis of $V$ with respect to which $T$ has an upper-triangular matrix. Self-adjointness forces that upper-triangular matrix to equal its own transpose, annihilating all strictly upper-triangular entries and leaving a diagonal matrix:
+Because the minimal polynomial of a self-adjoint operator on a real inner product space splits into linear factors over $\mathbb{R}$, [[Chapter 3 - Upper-Triangular Matrices|Schur's theorem]] guarantees an orthonormal basis of $V$ with respect to which $T$ has an upper-triangular matrix. Self-adjointness forces that upper-triangular matrix to equal its own transpose, annihilating all strictly upper-triangular entries and leaving a diagonal matrix:
 $$
 \begin{align}
 & \textbf{Theorem: The Real Spectral Theorem} \\[5mm]
@@ -60,7 +60,7 @@ $$
 (see [[Proof of The Real Spectral Theorem]])
 
 >[!danger]+ Intuition: Rigid Rotation to Principal Axes
->Over $\mathbb{R}$, a self-adjoint operator acts as pure stretching (possibly with sign reversal) along a mutually perpendicular set of axes. *Theorem: The Real Spectral Theorem* asserts that every symmetric real matrix represents pure coordinate-wise scaling once the standard axes are rotated by an orthogonal change of basis to the eigenbasis of $T$.
+>Over $\mathbb{R}$, a self-adjoint operator acts as pure stretching (possibly with sign reversal) along a mutually perpendicular set of axes. The [[Proof of The Real Spectral Theorem|Real Spectral Theorem]] asserts that every symmetric real matrix represents pure coordinate-wise scaling once the standard axes are rotated by an orthogonal change of basis to the eigenbasis of $T$.
 
 ##### Canonical Illustration (Axler 7.30)
 Consider the operator $T \in \mathcal{L}(\mathbb{R}^3)$ whose matrix with respect to the standard basis of $\mathbb{R}^3$ is
@@ -69,7 +69,7 @@ $$
 \mathcal{M}(T) = \begin{pmatrix} 14 & -13 & 8 \\ -13 & 14 & 8 \\ 8 & 8 & -7 \end{pmatrix}. \tag{1}
 \end{gather}
 $$
-This real matrix equals its transpose, so $T$ is self-adjoint by [[Chapter 1 - Self-Adjoint and Normal Operators]]. Direct computation verifies that
+This real matrix equals its transpose, so $T$ is [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjoint]]. Direct computation verifies that
 $$
 \begin{gather}
 e_1 = \frac{1}{\sqrt{2}}(1, -1, 0), \qquad e_2 = \frac{1}{\sqrt{3}}(1, 1, 1), \qquad e_3 = \frac{1}{\sqrt{6}}(1, 1, -2) \tag{2}
@@ -86,7 +86,7 @@ $$
 # The Complex Spectral Theorem
 
 ### Statement and Canonical Illustration of the Complex Spectral Theorem
-Over $\mathbb{C}$, self-adjoint operators are too restrictive to capture all operators diagonalizable by an orthonormal basis, because diagonal matrices with nonreal entries are normal without being self-adjoint. Applying Schur's theorem ([[Chapter 3 - Upper-Triangular Matrices]]) together with the normal norm-equality criterion $\|Te_k\| = \|T^*e_k\|$ ([[Chapter 1 - Self-Adjoint and Normal Operators]]) forces every off-diagonal entry of the upper-triangular Schur matrix to vanish row by row:
+Over $\mathbb{C}$, self-adjoint operators are too restrictive to capture all operators diagonalizable by an orthonormal basis, because diagonal matrices with nonreal entries are normal without being self-adjoint. Applying [[Chapter 3 - Upper-Triangular Matrices|Schur's theorem]] together with the [[Proof of Norm-Equality Characterization of Normal Operators|normal norm-equality criterion]] $\|Te_k\| = \|T^*e_k\|$ forces every off-diagonal entry of the upper-triangular Schur matrix to vanish row by row:
 $$
 \begin{align}
 & \textbf{Theorem: The Complex Spectral Theorem} \\[5mm]
@@ -103,7 +103,7 @@ $$
 >In an orthonormal Schur basis $(e_1, \dots, e_n)$, the squared norm $\|Te_1\|^2$ equals $|a_{1,1}|^2$ (the first column has zeros below the diagonal), whereas $\|T^*e_1\|^2$ equals $\sum_{j=1}^n |a_{1,j}|^2$ (the squared norm of the first row). Normality enforces $\|Te_1\| = \|T^*e_1\|$, which forces $a_{1,2} = \cdots = a_{1,n} = 0$. Repeating this comparison down the diagonal zeros out every strictly upper-triangular entry.
 
 >[!warning]+ Warning: Diagonalizability Over $\mathbb{C}$ Does Not Imply Normality (Axler Exercise 7B.5)
->An operator $T \in \mathcal{L}(\mathbb{C}^n)$ can be diagonalizable (admitting *some* basis of eigenvectors in the sense of [[Chapter 4 - Diagonalizable Operators]]) without being normal. For instance, define $T \in \mathcal{L}(\mathbb{C}^3)$ by the matrix
+>An operator $T \in \mathcal{L}(\mathbb{C}^n)$ can be diagonalizable (admitting *some* [[Chapter 4 - Diagonalizable Operators|basis of eigenvectors]]) without being normal. For instance, define $T \in \mathcal{L}(\mathbb{C}^3)$ by the matrix
 >$$
 >\mathcal{M}(T) = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}
 >$$
@@ -133,7 +133,7 @@ $$
 # Orthogonal Eigenspace Decomposition and Spectral Resolution
 
 ### Coordinate-Free Spectral Resolution
-Grouping eigenvectors that share a common eigenvalue eliminates the non-uniqueness of choosing an orthonormal basis inside a higher-dimensional eigenspace. Using orthogonal projections $P_{E(\lambda_k, T)}$ as defined in [[Chapter 3 - Orthogonal Complements and Minimization Problems]], the Real and Complex Spectral Theorems assume a canonical, basis-independent form:
+Grouping eigenvectors that share a common eigenvalue eliminates the non-uniqueness of choosing an orthonormal basis inside a higher-dimensional eigenspace. Using [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal projections]] $P_{E(\lambda_k, T)}$, the Real and Complex Spectral Theorems assume a canonical, basis-independent form:
 $$
 \begin{align}
 & \textbf{Corollary: Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution} \\[5mm]
@@ -153,37 +153,37 @@ $$
 >The identity $I = \sum_{k=1}^m P_{E(\lambda_k, T)}$ splits every vector $v \in V$ into pairwise orthogonal components $v_k := P_{E(\lambda_k, T)}v \in E(\lambda_k, T)$. The operator $T$ acts on each component $v_k$ solely by scalar multiplication by $\lambda_k$, without mixing distinct eigenspaces. Consequently, polynomial functions $p(T)$ act independently on each channel via $p(\lambda_k)$.
 
 ```easy-tikz
-title $\text{Spectral Resolution of a Vector and Operator Action}$
+title $\text{Spectral Resolution and Operator Action}$
 xlabel $x_1$
 ylabel $x_2$
-show x from -2.2 to 6.8 and y from -0.9 to 4.4
+show x from -2.8 to 6.8 and y from -1.1 to 4.4
 axes in the middle
 equal scale
 size 12 x 8
-draw a line from (-0.5, 0.0) to (6.2, 0.0) in teal, dashed
+draw a line from (-0.5, 0.0) to (6.3, 0.0) in teal, dashed
 draw a line from (0.0, -0.5) to (0.0, 4.1) in orange, dashed
-draw an arrow from (0.0, 0.0) to (2.8, 0.0) in teal, very thick
+draw an arrow from (0.0, 0.0) to (2.0, 0.0) in teal, very thick
 draw an arrow from (0.0, 0.0) to (0.0, 2.2) in orange, very thick
 draw a segment from (0.25, 0.0) to (0.25, 0.25) in gray, thin
 draw a segment from (0.25, 0.25) to (0.0, 0.25) in gray, thin
-draw a segment from (2.8, 0.0) to (2.8, 2.2) in gray, dashed
-draw a segment from (0.0, 2.2) to (2.8, 2.2) in gray, dashed
-draw an arrow from (0.0, 0.0) to (2.8, 2.2) in green, very thick
-draw an arrow from (2.8, 0.0) to (5.04, 0.0) in teal, thick
-draw an arrow from (0.0, 2.2) to (0.0, 3.52) in orange, thick
-draw a segment from (5.04, 0.0) to (5.04, 3.52) in purple, dashed
-draw a segment from (0.0, 3.52) to (5.04, 3.52) in purple, dashed
-draw an arrow from (0.0, 0.0) to (5.04, 3.52) in purple, very thick
-mark (2.8, 2.2), in green, large
-mark (5.04, 3.52), in purple, large
-write "$E(\\lambda_1, T)$" at (5.9, 0.2) in teal, above
-write "$E(\\lambda_2, T)$" at (0.12, 4.0) in orange, right
-write "$P_{E(\\lambda_1, T)}v$" at (1.4, -0.25) in teal, below
-write "$\\lambda_1 P_{E(\\lambda_1, T)}v$" at (4.1, -0.25) in teal, below
-write "$P_{E(\\lambda_2, T)}v$" at (-0.12, 1.1) in orange, left
-write "$\\lambda_2 P_{E(\\lambda_2, T)}v$" at (-0.12, 2.95) in orange, left
-write "$v = P_{E(\\lambda_1, T)}v + P_{E(\\lambda_2, T)}v$" at (3.4, 2.65) in green, left
-write "$Tv = \\lambda_1 P_{E(\\lambda_1, T)}v + \\lambda_2 P_{E(\\lambda_2, T)}v$" at (5.8, 3.95) in purple, left
+draw a segment from (2.0, 0.0) to (2.0, 2.2) in gray, dashed
+draw a segment from (0.0, 2.2) to (2.0, 2.2) in gray, dashed
+draw an arrow from (0.0, 0.0) to (2.0, 2.2) in green, very thick
+draw an arrow from (2.0, 0.0) to (5.0, 0.0) in teal, thick
+draw an arrow from (0.0, 2.2) to (0.0, 3.3) in orange, thick
+draw a segment from (5.0, 0.0) to (5.0, 3.3) in purple, dashed
+draw a segment from (0.0, 3.3) to (5.0, 3.3) in purple, dashed
+draw an arrow from (0.0, 0.0) to (5.0, 3.3) in purple, very thick
+mark (2.0, 2.2), in green, large
+mark (5.0, 3.3), in purple, large
+write "$E(\\lambda_1, T)$" at (5.9, 0.18) in teal, above
+write "$E(\\lambda_2, T)$" at (0.18, 3.95) in orange, right
+write "$v_1 = P_{E(\\lambda_1, T)}v$" at (1.15, -0.48) in teal, below
+write "$\\lambda_1 v_1$" at (3.7, -0.48) in teal, below
+write "$v_2 = P_{E(\\lambda_2, T)}v$" at (-0.45, 1.1) in orange, left
+write "$\\lambda_2 v_2$" at (-0.45, 2.75) in orange, left
+write "$v = v_1 + v_2$" at (2.0, 2.42) in green, above
+write "$Tv = \\lambda_1 v_1 + \\lambda_2 v_2$" at (5.0, 3.5) in purple, above
 ```
 
 ### Spectral Characterizations of Complex Normal Operator Subclasses
@@ -205,7 +205,7 @@ $$
 >Under the spectral resolution $T = \sum_{k=1}^m \lambda_k P_{E(\lambda_k, T)}$, taking the adjoint conjugates the eigenvalues ($\lambda_k \mapsto \overline{\lambda_k}$). Thus $T = T^*$ requires $\lambda_k = \overline{\lambda_k}$ (real), $T = -T^*$ requires $\lambda_k = -\overline{\lambda_k}$ (purely imaginary), and $T^2 = T$ requires $\lambda_k^2 = \lambda_k$ (in $\{0, 1\}$), mirroring the exact equations for complex scalars $z \in \mathbb{C}$.
 
 ### Polynomial Adjoint Characterization and Fuglede's Theorem
-For a complex normal operator $T$ with distinct eigenvalues $\lambda_1, \dots, \lambda_m$, Lagrange polynomial interpolation ([[Chapter 1 - Polynomials and Factorization]]) constructs a polynomial $p \in \mathcal{P}(\mathbb{C})$ satisfying $p(\lambda_k) = \overline{\lambda_k}$ for each $k \in \{1, \dots, m\}$, yielding $T^* = p(T)$. This polynomial representation immediately implies that any operator commuting with $T$ also commutes with $T^*$:
+For a complex normal operator $T$ with distinct eigenvalues $\lambda_1, \dots, \lambda_m$, [[Chapter 1 - Polynomials and Factorization|Lagrange polynomial interpolation]] constructs a polynomial $p \in \mathcal{P}(\mathbb{C})$ satisfying $p(\lambda_k) = \overline{\lambda_k}$ for each $k \in \{1, \dots, m\}$, yielding $T^* = p(T)$. This polynomial representation immediately implies that any operator commuting with $T$ also commutes with $T^*$:
 $$
 \begin{align}
 & \textbf{Theorem: Polynomial Adjoint Characterization and Fuglede's Theorem} \\[5mm]
@@ -225,7 +225,7 @@ $$
 # Invariant Subspaces, Simultaneous Diagonalization, and Localization
 
 ### Invariant Subspace Reduction
-In [[Chapter 1 - Invariant Subspaces]], an invariant subspace $U$ under $T$ need not possess a $T$-invariant complement. For self-adjoint and normal operators, however, the orthogonal complement $U^\perp$ is always $T$-invariant, decomposing $T$ cleanly into two independent operators on $U$ and $U^\perp$:
+In general, an [[Chapter 1 - Invariant Subspaces|invariant subspace]] $U$ under $T$ need not possess a $T$-invariant complement. For self-adjoint and normal operators, however, the orthogonal complement $U^\perp$ is always $T$-invariant, decomposing $T$ cleanly into two independent operators on $U$ and $U^\perp$:
 $$
 \begin{align}
 & \textbf{Proposition: Invariant Subspace Reduction for Self-Adjoint and Normal Operators} \\[5mm]
@@ -239,10 +239,10 @@ $$
 (see [[Proof of Invariant Subspace Reduction for Self-Adjoint and Normal Operators]])
 
 >[!danger]+ Intuition: Orthogonal Splitting of Invariant Subspaces
->When $T$ is self-adjoint, $T$-invariance of $U$ immediately implies $T$-invariance of $U^\perp$ by [[Chapter 1 - Self-Adjoint and Normal Operators]]. When $T$ is normal over $\mathbb{C}$, $U$ is spanned by a subset of the eigenvectors of $T$? Not necessarily if $T$ has repeated eigenvalues—rather, writing $T^* = p(T)$ via *Theorem: Polynomial Adjoint Characterization and Fuglede's Theorem* shows that $U$ is $T^*$-invariant whenever $U$ is $T$-invariant, which in turn forces $U^\perp$ to be $T$-invariant.
+>When $T$ is self-adjoint, $T$-invariance of $U$ immediately implies $T$-invariance of $U^\perp$ by [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjointness]]. When $T$ is normal over $\mathbb{C}$, $U$ is spanned by a subset of the eigenvectors of $T$? Not necessarily if $T$ has repeated eigenvalues—rather, writing $T^* = p(T)$ via [[Proof of Polynomial Adjoint Characterization and Fuglede's Theorem|Polynomial Adjoint Characterization and Fuglede's Theorem]] shows that $U$ is $T^*$-invariant whenever $U$ is $T$-invariant, which in turn forces $U^\perp$ to be $T$-invariant.
 
 ### Simultaneous Orthonormal Diagonalization
-In [[Chapter 5 - Commuting Operators]], a family of commuting diagonalizable operators admits a common basis of eigenvectors. Combining invariant subspace reduction with the Real and Complex Spectral Theorems extends that result to *orthonormal* bases for arbitrary commuting families of self-adjoint (over $\mathbb{R}$) or normal (over $\mathbb{C}$) operators:
+A family of [[Chapter 5 - Commuting Operators|commuting]] diagonalizable operators admits a common basis of eigenvectors. Combining invariant subspace reduction with the Real and Complex Spectral Theorems extends that result to *orthonormal* bases for arbitrary commuting families of self-adjoint (over $\mathbb{R}$) or normal (over $\mathbb{C}$) operators:
 $$
 \begin{align}
 & \textbf{Theorem: Simultaneous Orthonormal Diagonalization of Commuting Families} \\[5mm]
@@ -256,7 +256,7 @@ $$
 (see [[Proof of Simultaneous Orthonormal Diagonalization of Commuting Families]])
 
 >[!danger]+ Intuition: Recursive Refinement of Eigenspaces
->Given a commuting family $\mathcal{E}$, each eigenspace $E(\lambda, T_0)$ of a chosen operator $T_0 \in \mathcal{E}$ is invariant under every other $S \in \mathcal{E}$ because $ST_0 = T_0 S$ ([[Chapter 5 - Commuting Operators]]). By *Proposition: Invariant Subspace Reduction for Self-Adjoint and Normal Operators*, the restrictions $S|_{E(\lambda, T_0)}$ remain self-adjoint (or normal) and commuting, allowing recursive orthonormal diagonalization within each eigenspace until all operators in $\mathcal{E}$ are diagonalized simultaneously.
+>Given a commuting family $\mathcal{E}$, each eigenspace $E(\lambda, T_0)$ of a chosen operator $T_0 \in \mathcal{E}$ is invariant under every other $S \in \mathcal{E}$ because $ST_0 = T_0 S$ (by [[Chapter 5 - Commuting Operators|commutativity]]). By [[Proof of Invariant Subspace Reduction for Self-Adjoint and Normal Operators|Invariant Subspace Reduction for Self-Adjoint and Normal Operators]], the restrictions $S|_{E(\lambda, T_0)}$ remain self-adjoint (or normal) and commuting, allowing recursive orthonormal diagonalization within each eigenspace until all operators in $\mathcal{E}$ are diagonalized simultaneously.
 
 ### Rayleigh Quotients and Spectral Residual Localization
 For any operator $T \in \mathcal{L}(V)$ and any nonzero vector $v \in V \setminus \{0_V\}$, the *Rayleigh quotient* of $T$ at $v$ is the scalar
@@ -300,8 +300,8 @@ mark (3.3, -0.15), in teal, large
 mark (5.1, 1.1), in purple, large
 mark (0.7, -1.1), in purple, large
 write "$\\lambda$" at (2.48, 0.35) in orange, left
-write "$\\epsilon = \\|Tv - \\lambda v\\|$" at (2.95, 1.05) in brown
-write "$\\lambda' \\in \\sigma(T)$" at (2.42, -0.45) in teal, right
+write "$\\epsilon = \\|Tv - \\lambda v\\|$" at (2.45, 1.32) in brown
+write "$\\lambda' \\in \\sigma(T)$" at (2.78, -0.62) in teal
 write "$\\lambda_2 \\in \\sigma(T)$" at (5.1, 1.22) in purple, above
 write "$\\lambda_3 \\in \\sigma(T)$" at (0.8, -1.12) in purple, below
 ```
@@ -310,7 +310,7 @@ write "$\\lambda_3 \\in \\sigma(T)$" at (0.8, -1.12) in purple, below
 >For non-normal operators, $\|Tv - \lambda v\|$ can be arbitrarily small even when $\lambda$ is far from every eigenvalue of $T$. For example, on $\mathbb{C}^n$ with the standard basis, the nilpotent shift operator $N(x_1, \dots, x_n) := (x_2, \dots, x_n, 0)$ has $0$ as its only eigenvalue; yet for any $|\lambda| < 1$, the normalized vector $v = c(1, \lambda, \dots, \lambda^{n-1})$ satisfies $\|Nv - \lambda v\| = c|\lambda|^n$, which decays exponentially in $n$ even when $|\lambda| = 1/2$ is bounded away from $0$.
 
 ### Spectral Formula for the Moore–Penrose Pseudoinverse
-In [[Chapter 3 - Orthogonal Complements and Minimization Problems]], the Moore–Penrose pseudoinverse $T^\dagger \in \mathcal{L}(V)$ of an operator $T \in \mathcal{L}(V)$ was defined via the orthogonal restriction $(T|_{(\operatorname{null} T)^\perp})^{-1}$ on $\operatorname{range} T$ and $0$ on $(\operatorname{range} T)^\perp$. When $T$ admits an orthonormal basis of eigenvectors, $T^\dagger$ is given explicitly by inverting the nonzero eigenvalues on each eigenspace and annihilating $\operatorname{null} T = E(0, T)$:
+The [[Chapter 3 - Orthogonal Complements and Minimization Problems|Moore–Penrose pseudoinverse]] $T^\dagger \in \mathcal{L}(V)$ of an operator $T \in \mathcal{L}(V)$ is defined via the orthogonal restriction $(T|_{(\operatorname{null} T)^\perp})^{-1}$ on $\operatorname{range} T$ and $0$ on $(\operatorname{range} T)^\perp$. When $T$ admits an orthonormal basis of eigenvectors, $T^\dagger$ is given explicitly by inverting the nonzero eigenvalues on each eigenspace and annihilating $\operatorname{null} T = E(0, T)$:
 $$
 \begin{align}
 & \textbf{Proposition: Spectral Formula for the Moore–Penrose Pseudoinverse of Orthonormally Diagonalizable Operators} \\[5mm]
@@ -340,7 +340,7 @@ $$
 >Determine the principal moments of inertia (eigenvalues), an orthonormal basis of principal axes (eigenvectors), the spectral resolution of $J$, and the rotational kinetic energy $K(\omega) = \frac{1}{2}\langle J\omega, \omega \rangle$ for the angular velocity vector $\omega = (2, 0, 1)\,\mathrm{rad/s}$.
 >
 >**Step 1: Verify self-adjointness.**
->Because $J$ has real entries and equals its own transpose, $J$ is self-adjoint on $\mathbb{R}^3$. By *Theorem: The Real Spectral Theorem*, $\mathbb{R}^3$ admits an orthonormal basis of eigenvectors of $J$.
+>Because $J$ has real entries and equals its own transpose, $J$ is self-adjoint on $\mathbb{R}^3$. By the [[Proof of The Real Spectral Theorem|Real Spectral Theorem]], $\mathbb{R}^3$ admits an orthonormal basis of eigenvectors of $J$.
 >
 >**Step 2: Compute eigenvalues and orthonormal eigenvectors.**
 >Inspecting the symmetry of the first two rows and the row sums:
@@ -351,7 +351,7 @@ $$
 >Because $\lambda_1, \lambda_2, \lambda_3$ are distinct, $e_1, e_2, e_3$ are automatically mutually orthogonal; indeed, $\langle e_1, e_2 \rangle = 0$, $\langle e_1, e_3 \rangle = 0$, and $\langle e_2, e_3 \rangle = 0$.
 >
 >**Step 3: Formulate the spectral resolution and evaluate $K(\omega)$.**
->By *Corollary: Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution*,
+>By [[Proof of Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution|Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution]],
 >$$
 >J = 12 P_{E(12, J)} + 9 P_{E(9, J)} + 6 P_{E(6, J)},
 >$$
@@ -377,10 +377,10 @@ $$
 >$$
 >AB = \begin{pmatrix} 1/2 & -3i/2 & 0 \\ 3i/2 & 1/2 & 0 \\ 0 & 0 & -6 \end{pmatrix} = BA,
 >$$
->so $A$ and $B$ commute. By *Theorem: Simultaneous Orthonormal Diagonalization of Commuting Families*, $\mathbb{C}^3$ admits an orthonormal basis of joint eigenvectors of $A$ and $B$.
+>so $A$ and $B$ commute. By [[Proof of Simultaneous Orthonormal Diagonalization of Commuting Families|Simultaneous Orthonormal Diagonalization of Commuting Families]], $\mathbb{C}^3$ admits an orthonormal basis of joint eigenvectors of $A$ and $B$.
 >
 >**Step 2: Reduce via eigenspaces of $B$ to find the simultaneous orthonormal eigenbasis.**
->The eigenvalues of $B$ are $1$ and $-3$, with orthogonal eigenspaces $E(1, B) = \operatorname{span}((1, 0, 0), (0, 1, 0))$ and $E(-3, B) = \operatorname{span}((0, 0, 1))$. By *Proposition: Invariant Subspace Reduction for Self-Adjoint and Normal Operators* (and commutation $AB = BA$), $E(1, B)$ and $E(-3, B)$ are invariant under $A$.
+>The eigenvalues of $B$ are $1$ and $-3$, with orthogonal eigenspaces $E(1, B) = \operatorname{span}((1, 0, 0), (0, 1, 0))$ and $E(-3, B) = \operatorname{span}((0, 0, 1))$. By [[Proof of Invariant Subspace Reduction for Self-Adjoint and Normal Operators|Invariant Subspace Reduction for Self-Adjoint and Normal Operators]] (and commutation $AB = BA$), $E(1, B)$ and $E(-3, B)$ are invariant under $A$.
 >- On $E(1, B)$, $A|_{E(1, B)}$ has matrix $\frac{1}{2}\begin{pmatrix} 1 & -3i \\ 3i & 1 \end{pmatrix}$. Testing $e_1 = \frac{1}{\sqrt{2}}(1, i, 0)$ and $e_2 = \frac{1}{\sqrt{2}}(1, -i, 0)$:
 >  $$
 >  Ae_1 = \frac{1}{2\sqrt{2}}(1 - 3i^2, 3i + i, 0) = \frac{1}{\sqrt{2}}(2, 2i, 0) = 2e_1, \qquad Ae_2 = \frac{1}{2\sqrt{2}}(1 + 3i^2, 3i - i, 0) = \frac{1}{\sqrt{2}}(-1, i, 0) = -1 e_2.
@@ -404,7 +404,7 @@ $$
 >$$
 >K = \begin{pmatrix} 1 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 1 \end{pmatrix}.
 >$$
->Diagonalize $K$ orthonormally to decouple the vibrational modes, and use *Proposition: Spectral Formula for the Moore–Penrose Pseudoinverse of Orthonormally Diagonalizable Operators* to find the minimum-norm static displacement $x_{\mathrm{eq}}$ balancing an external self-equilibrated force $f = (1, 0, -1)$ via $Kx_{\mathrm{eq}} = f$.
+>Diagonalize $K$ orthonormally to decouple the vibrational modes, and use the [[Proof of Spectral Formula for the Moore-Penrose Pseudoinverse of Orthonormally Diagonalizable Operators|spectral formula for the Moore–Penrose pseudoinverse of orthonormally diagonalizable operators]] to find the minimum-norm static displacement $x_{\mathrm{eq}}$ balancing an external self-equilibrated force $f = (1, 0, -1)$ via $Kx_{\mathrm{eq}} = f$.
 >
 >**Step 1: Verify self-adjointness and compute the normal modes.**
 >Because $K$ is real symmetric, $K$ is self-adjoint on $\mathbb{R}^3$. Testing the symmetry-adapted orthogonal vectors:
@@ -415,14 +415,14 @@ $$
 >Verification of orthonormality: $\langle e_1, e_2 \rangle = 0$, $\langle e_1, e_3 \rangle = 0$, $\langle e_2, e_3 \rangle = 0$, and $\|e_k\| = 1$ for $k \in \{1, 2, 3\}$.
 >
 >**Step 2: Decouple the equations of motion.**
->Writing $x(t) = \sum_{k=1}^3 c_k(t) e_k$ with normal coordinates $c_k(t) := \langle x(t), e_k \rangle$, *Corollary: Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution* yields
+>Writing $x(t) = \sum_{k=1}^3 c_k(t) e_k$ with normal coordinates $c_k(t) := \langle x(t), e_k \rangle$, [[Proof of Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution|Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution]] yields
 >$$
 >\ddot{c}_1(t) = 0, \qquad \ddot{c}_2(t) = -c_2(t), \qquad \ddot{c}_3(t) = -3c_3(t).
 >$$
 >The two vibrational angular frequencies are $\omega_2 = \sqrt{\lambda_2} = 1\,\mathrm{rad/s}$ and $\omega_3 = \sqrt{\lambda_3} = \sqrt{3}\,\mathrm{rad/s}$, while $\lambda_1 = 0$ corresponds to uniform center-of-mass translation.
 >
 >**Step 3: Compute $K^\dagger f$ for the static force-balance problem.**
->Because $f = (1, 0, -1) = \sqrt{2}\,e_2$ lies in $(\operatorname{null} K)^\perp = E(1, K) \oplus E(3, K)$, *Proposition: Spectral Formula for the Moore–Penrose Pseudoinverse of Orthonormally Diagonalizable Operators* gives
+>Because $f = (1, 0, -1) = \sqrt{2}\,e_2$ lies in $(\operatorname{null} K)^\perp = E(1, K) \oplus E(3, K)$, the [[Proof of Spectral Formula for the Moore-Penrose Pseudoinverse of Orthonormally Diagonalizable Operators|spectral formula for the Moore–Penrose pseudoinverse of orthonormally diagonalizable operators]] gives
 >$$
 >K^\dagger = 1^{-1} P_{E(1, K)} + 3^{-1} P_{E(3, K)}.
 >$$
@@ -439,10 +439,10 @@ $$
 >$$
 >L_{\mathrm{sym}} = \frac{1}{4} \begin{pmatrix} 4 & -3 & 0 & -1 \\ -3 & 4 & -1 & 0 \\ 0 & -1 & 4 & -3 \\ -1 & 0 & -3 & 4 \end{pmatrix}.
 >$$
->Find the orthonormal eigenbasis of $L_{\mathrm{sym}}$, identify the Fiedler vector partitioning the network into two clusters, and illustrate *Theorem: Rayleigh Quotient Bounds and Spectral Residual Localization* on $E(0, L_{\mathrm{sym}})^\perp$.
+>Find the orthonormal eigenbasis of $L_{\mathrm{sym}}$, identify the Fiedler vector partitioning the network into two clusters, and illustrate [[Proof of Rayleigh Quotient Bounds and Spectral Residual Localization|Rayleigh Quotient Bounds and Spectral Residual Localization]] on $E(0, L_{\mathrm{sym}})^\perp$.
 >
 >**Step 1: Compute the orthonormal eigenbasis of $L_{\mathrm{sym}}$.**
->Because $L_{\mathrm{sym}}$ is real symmetric, *Theorem: The Real Spectral Theorem* guarantees an orthonormal basis of eigenvectors. Testing the four parity vectors on $\mathbb{R}^4$:
+>Because $L_{\mathrm{sym}}$ is real symmetric, the [[Proof of The Real Spectral Theorem|Real Spectral Theorem]] guarantees an orthonormal basis of eigenvectors. Testing the four parity vectors on $\mathbb{R}^4$:
 >- $e_1 = \frac{1}{2}(1, 1, 1, 1)$: $L_{\mathrm{sym}} e_1 = \frac{1}{8}(4 - 3 - 1, -3 + 4 - 1, -1 + 4 - 3, -1 - 3 + 4) = 0_V$, so $\lambda_1 = 0$.
 >- $e_2 = \frac{1}{2}(1, 1, -1, -1)$: $L_{\mathrm{sym}} e_2 = \frac{1}{8}(4 - 3 + 1, -3 + 4 + 1, -1 - 4 + 3, -1 - 3 - 4) = \frac{1}{8}(2, 2, -2, -2) = \frac{1}{2} e_2$, so $\lambda_2 = \frac{1}{2}$.
 >- $e_3 = \frac{1}{2}(1, -1, -1, 1)$: $L_{\mathrm{sym}} e_3 = \frac{1}{8}(4 + 3 - 1, -3 - 4 + 1, 1 - 4 - 3, -1 + 3 + 4) = \frac{1}{8}(6, -6, -6, 6) = \frac{3}{2} e_3$, so $\lambda_3 = \frac{3}{2}$.
@@ -454,7 +454,7 @@ $$
 >The smallest nonzero eigenvalue is $\lambda_2 = \frac{1}{2}$, with Fiedler eigenvector $e_2 = \frac{1}{2}(1, 1, -1, -1)$. Partitioning the vertices by the sign of the components of $e_2$ separates $\{1, 2\}$ (positive entries) from $\{3, 4\}$ (negative entries), recovering the two strongly coupled clusters.
 >
 >**Step 3: Apply Rayleigh quotient bounds on $U := E(0, L_{\mathrm{sym}})^\perp$.**
->By *Proposition: Invariant Subspace Reduction for Self-Adjoint and Normal Operators*, $U = \operatorname{span}(e_2, e_3, e_4)$ is invariant under $L_{\mathrm{sym}}$, and $L_{\mathrm{sym}}|_U$ is self-adjoint with minimum eigenvalue $\lambda_2 = \frac{1}{2}$ and maximum eigenvalue $\lambda_4 = 2$. By *Theorem: Rayleigh Quotient Bounds and Spectral Residual Localization*, every nonzero $u \in U$ satisfies $\frac{1}{2} \le R_{L_{\mathrm{sym}}}(u) \le 2$. For the trial vector $u = (1, 1, -2, 0) \in U$ (since $\langle u, e_1 \rangle = 0$), expanding $u = 2e_2 + e_3 - e_4$ gives $\|u\|^2 = 4 + 1 + 1 = 6$ and
+>By [[Proof of Invariant Subspace Reduction for Self-Adjoint and Normal Operators|Invariant Subspace Reduction for Self-Adjoint and Normal Operators]], $U = \operatorname{span}(e_2, e_3, e_4)$ is invariant under $L_{\mathrm{sym}}$, and $L_{\mathrm{sym}}|_U$ is self-adjoint with minimum eigenvalue $\lambda_2 = \frac{1}{2}$ and maximum eigenvalue $\lambda_4 = 2$. By [[Proof of Rayleigh Quotient Bounds and Spectral Residual Localization|Rayleigh Quotient Bounds and Spectral Residual Localization]], every nonzero $u \in U$ satisfies $\frac{1}{2} \le R_{L_{\mathrm{sym}}}(u) \le 2$. For the trial vector $u = (1, 1, -2, 0) \in U$ (since $\langle u, e_1 \rangle = 0$), expanding $u = 2e_2 + e_3 - e_4$ gives $\|u\|^2 = 4 + 1 + 1 = 6$ and
 >$$
 >R_{L_{\mathrm{sym}}}(u) = \frac{\frac{1}{2}(4) + \frac{3}{2}(1) + 2(1)}{6} = \frac{2 + 1.5 + 2}{6} = \frac{11}{12} \in \left[\frac{1}{2}, 2\right].
 >$$
@@ -473,7 +473,7 @@ $$
 >- $e_2 = \frac{1}{\sqrt{2}}(1, 0, -1)$: $\Sigma e_2 = \frac{1}{\sqrt{2}}(8, 0, -8) = 8 e_2$, so $\lambda_2 = 8\,(\%)^2$ (relative-value spread factor).
 >- $e_3 = \frac{1}{\sqrt{6}}(1, -2, 1)$: $\Sigma e_3 = \frac{1}{\sqrt{6}}(6, -12, 6) = 6 e_3$, so $\lambda_3 = 6\,(\%)^2$ (curvature factor).
 >
->Thus $(e_1, e_2, e_3)$ is an orthonormal eigenbasis of $\Sigma$, and by *Corollary: Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution*,
+>Thus $(e_1, e_2, e_3)$ is an orthonormal eigenbasis of $\Sigma$, and by [[Proof of Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution|Orthogonal Direct-Sum Decomposition into Eigenspaces and Spectral Resolution]],
 >$$
 >\Sigma = 18 P_{E(18, \Sigma)} + 8 P_{E(8, \Sigma)} + 6 P_{E(6, \Sigma)}.
 >$$
@@ -484,7 +484,7 @@ $$
 >- For the dollar-neutral spread portfolio $w_{\mathrm{sp}} = \left(\frac{1}{2}, 0, -\frac{1}{2}\right) = \frac{1}{\sqrt{2}} e_2$, $\sigma_p^2(w_{\mathrm{sp}}) = 8 \cdot \frac{1}{2} = 4\,(\%)^2$ (volatility $2\%$).
 >
 >**Step 3: Extremize variance over unit-norm portfolios.**
->For any unit-norm portfolio $\|w\| = 1$, the variance equals the Rayleigh quotient $R_\Sigma(w) = \langle \Sigma w, w \rangle$. By *Theorem: Rayleigh Quotient Bounds and Spectral Residual Localization*,
+>For any unit-norm portfolio $\|w\| = 1$, the variance equals the Rayleigh quotient $R_\Sigma(w) = \langle \Sigma w, w \rangle$. By [[Proof of Rayleigh Quotient Bounds and Spectral Residual Localization|Rayleigh Quotient Bounds and Spectral Residual Localization]],
 >$$
 >6 \le \sigma_p^2(w) \le 18 \qquad \text{for all } w \in \mathbb{R}^3 \text{ with } \|w\| = 1,
 >$$

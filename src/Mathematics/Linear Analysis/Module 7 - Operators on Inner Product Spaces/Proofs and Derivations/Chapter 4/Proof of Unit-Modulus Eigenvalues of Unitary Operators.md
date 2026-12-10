@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional inner product space over $\mathbb{F}$ with additive identity $0_V \in V$, inner product $\langle \cdot, \cdot \rangle$, and induced norm $\|\cdot\|$ ([[Chapter 1 - Inner Products and Norms]]), let $S \in \mathcal{L}(V)$ be a unitary operator, and let $\lambda \in \mathbb{F}$ be an eigenvalue of $S$. Taking $V = \mathbb{C}^2$ with the Euclidean inner product and $S(z_1, z_2) := (iz_1, -z_2)$—which is unitary ($S^* S = S S^* = I_{\mathbb{C}^2}$) and has eigenvalues $\lambda_1 = i$ and $\lambda_2 = -1$ satisfying $|\lambda_1| = |i| = 1$ and $|\lambda_2| = |-1| = 1$—supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product space]] over $\mathbb{F}$ with additive identity $0_V \in V$, inner product $\langle \cdot, \cdot \rangle$, and induced norm $\|\cdot\|$, let $S \in \mathcal{L}(V)$ be a unitary operator, and let $\lambda \in \mathbb{F}$ be an eigenvalue of $S$. Taking $V = \mathbb{C}^2$ with the Euclidean inner product and $S(z_1, z_2) := (iz_1, -z_2)$—which is unitary ($S^* S = S S^* = I_{\mathbb{C}^2}$) and has eigenvalues $\lambda_1 = i$ and $\lambda_2 = -1$ satisfying $|\lambda_1| = |i| = 1$ and $|\lambda_2| = |-1| = 1$—supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses.
 
 ---
 ### Derivation of Unit Modulus
@@ -11,7 +11,7 @@ $$
 Sv = \lambda v. \tag{1}
 \end{gather}
 $$
-(In particular, existence of an eigenvalue forces $\dim V \ge 1$.) Because $v \neq 0_V$, definiteness of the inner product ([[Chapter 1 - Inner Products and Norms]]) implies $\|v\| > 0$. Because $S$ is a unitary operator, $S$ is an isometry, so $\|Sv\| = \|v\|$. Applying the homogeneity of the norm ([[Proof of Elementary Properties of the Induced Norm]]) to step 1 yields:
+(In particular, existence of an eigenvalue forces $\dim V \ge 1$.) Because $v \neq 0_V$, [[Chapter 1 - Inner Products and Norms|definiteness of the inner product]] implies $\|v\| > 0$. Because $S$ is a unitary operator, $S$ is an isometry, so $\|Sv\| = \|v\|$. Applying [[Proof of Elementary Properties of the Induced Norm|homogeneity of the norm]] to step 1 yields:
 $$
 |\lambda|\|v\| = \|\lambda v\| = \|Sv\| = \|v\|.
 $$

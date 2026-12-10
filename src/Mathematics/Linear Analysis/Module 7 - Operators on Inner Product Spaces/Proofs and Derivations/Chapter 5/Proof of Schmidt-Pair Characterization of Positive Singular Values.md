@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ and $W$ be finite-dimensional inner product spaces over $\mathbb{F}$ with additive identities $0_V \in V$ and $0_W \in W$ ([[Chapter 1 - Inner Products and Norms]]), let $T \in \mathcal{L}(V, W)$ be a linear map with adjoint $T^* \in \mathcal{L}(W, V)$ ([[Proof of Linearity of the Adjoint Map]]), and let $s \in \mathbb{R}$ satisfy $s > 0$. Taking $V = W = \mathbb{R}^2$ with the Euclidean inner product, $T(x_1, x_2) := (3x_1, 0)$, and $s = 3 > 0$ yields $T^*(y_1, y_2) = (3y_1, 0)$ and $(T^*T)(x_1, x_2) = (9x_1, 0)$, so $s = 3 = \sqrt{9}$ is a singular value of $T$, and the nonzero vectors $v = (1, 0) \in \mathbb{R}^2$ and $w = (1, 0) \in \mathbb{R}^2$ satisfy $Tv = (3, 0) = 3w$ and $T^*w = (3, 0) = 3v$, providing an explicit **Non-Vacuity Witness**.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ and $W$ be [[Chapter 1 - Inner Products and Norms|finite-dimensional inner product spaces]] over $\mathbb{F}$ with additive identities $0_V \in V$ and $0_W \in W$, let $T \in \mathcal{L}(V, W)$ be a linear map with [[Proof of Linearity of the Adjoint Map|adjoint]] $T^* \in \mathcal{L}(W, V)$, and let $s \in \mathbb{R}$ satisfy $s > 0$. Taking $V = W = \mathbb{R}^2$ with the Euclidean inner product, $T(x_1, x_2) := (3x_1, 0)$, and $s = 3 > 0$ yields $T^*(y_1, y_2) = (3y_1, 0)$ and $(T^*T)(x_1, x_2) = (9x_1, 0)$, so $s = 3 = \sqrt{9}$ is a singular value of $T$, and the nonzero vectors $v = (1, 0) \in \mathbb{R}^2$ and $w = (1, 0) \in \mathbb{R}^2$ satisfy $Tv = (3, 0) = 3w$ and $T^*w = (3, 0) = 3v$, providing an explicit **Non-Vacuity Witness**.
 
 ---
 ### Boundary Case ($\dim V = 0$ or $\dim W = 0$)
@@ -9,7 +9,7 @@ If $\dim V = 0$, then $V = \{0_V\}$ contains no nonzero vectors and $T^*T = 0_{\
 
 ---
 ### ($\implies$) Singular Value Implies Existence of a Schmidt Pair
-Suppose $s > 0$ is a singular value of $T$. By definition ([[Chapter 5 - Singular Value Decomposition]]), $s^2 > 0$ is an eigenvalue of $T^*T \in \mathcal{L}(V)$. Therefore, there exists a nonzero vector $v \in V$ such that
+Suppose $s > 0$ is a singular value of $T$. By [[Chapter 5 - Singular Value Decomposition|definition]], $s^2 > 0$ is an eigenvalue of $T^*T \in \mathcal{L}(V)$. Therefore, there exists a nonzero vector $v \in V$ such that
 $$
 \begin{gather}
 (T^*T)v = s^2 v. \tag{1}
@@ -35,5 +35,5 @@ Suppose there exist nonzero vectors $v \in V$ and $w \in W$ such that $Tv = sw$ 
 $$
 (T^*T)v = T^*(Tv) = T^*(sw) = s(T^*w) = s(sv) = s^2 v.
 $$
-Because $v \neq 0_V$, $s^2$ is an eigenvalue of $T^*T$. Since $s > 0$, the nonnegative square root of $s^2$ is $\sqrt{s^2} = s$, and therefore $s$ is a singular value of $T$ ([[Chapter 5 - Singular Value Decomposition]]).
+Because $v \neq 0_V$, $s^2$ is an eigenvalue of $T^*T$. Since $s > 0$, the nonnegative square root of $s^2$ is $\sqrt{s^2} = s$, and therefore $s$ is a [[Chapter 5 - Singular Value Decomposition|singular value]] of $T$.
 $$\textbf{Q.E.D.}$$

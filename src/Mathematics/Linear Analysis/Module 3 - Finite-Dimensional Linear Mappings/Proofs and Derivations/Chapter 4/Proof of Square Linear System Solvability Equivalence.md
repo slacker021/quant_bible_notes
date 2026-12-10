@@ -5,7 +5,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with add
 
 ---
 ### Construction of the Associated Linear Operator
-By [[Proof of Algebraic Properties of Fn]], $\mathbb{F}^n$ is a finite-dimensional vector space over $\mathbb{F}$ with dimension $\dim \mathbb{F}^n = n \ge 1$ ([[Proof of Vector Space Structure and Dimension of Matrix Spaces]], or via the standard basis $e_1, \dots, e_n$ of length $n$ in [[Chapter 2 - Bases]]). Define $T : \mathbb{F}^n \to \mathbb{F}^n$ by:
+Since $\mathbb{F}^n$ is a [[Proof of Algebraic Properties of Fn|vector space over $\mathbb{F}$]] with [[Proof of Vector Space Structure and Dimension of Matrix Spaces|finite dimension]] $\dim \mathbb{F}^n = n \ge 1$ (for instance, via the [[Chapter 2 - Bases|standard basis]] $e_1, \dots, e_n$ of length $n$), we can define $T : \mathbb{F}^n \to \mathbb{F}^n$ by:
 $$
 \begin{gather}
 T(x_1, \dots, x_n) := \left(\sum_{k=1}^n A_{1, k} x_k,\; \dots,\; \sum_{k=1}^n A_{n, k} x_k\right) \tag{1}
@@ -17,13 +17,13 @@ $$
 \sum_{k=1}^n A_{j, k}(x_k + y_k) = \sum_{k=1}^n A_{j, k} x_k + \sum_{k=1}^n A_{j, k} y_k, \qquad \sum_{k=1}^n A_{j, k}(\lambda x_k) = \lambda \sum_{k=1}^n A_{j, k} x_k \tag{2}
 \end{gather}
 $$
-Step 2 confirms that $T(x + y) = Tx + Ty$ and $T(\lambda x) = \lambda Tx$, placing $T \in \mathcal{L}(\mathbb{F}^n)$ ([[Chapter 1 - Vector Space of Linear Maps]]).
+Step 2 confirms that $T(x + y) = Tx + Ty$ and $T(\lambda x) = \lambda Tx$, placing $T$ in the [[Chapter 1 - Vector Space of Linear Maps|space of linear operators]] $\mathcal{L}(\mathbb{F}^n)$.
 
 ---
 ### Equivalence via Injectivity and Surjectivity
 By step 1 and the definition of equality in $\mathbb{F}^n$:
-1. An $n$-tuple $(x_1, \dots, x_n) \in \mathbb{F}^n$ solves the homogeneous system $\sum_{k=1}^n A_{j, k} x_k = 0_{\mathbb{F}}$ ($1 \le j \le n$) if and only if $T(x_1, \dots, x_n) = 0_{\mathbb{F}^n}$, that is, $(x_1, \dots, x_n) \in \operatorname{null} T$ ([[Chapter 2 - Null Spaces and Ranges]]). Therefore, the zero solution $x_1 = \dots = x_n = 0_{\mathbb{F}}$ is the unique solution to the homogeneous system if and only if $\operatorname{null} T = \{0_{\mathbb{F}^n}\}$, which by [[Proof of Null-Space Criterion for Injectivity]] is equivalent to $T$ being injective.
-2. For given $(c_1, \dots, c_n) \in \mathbb{F}^n$, an $n$-tuple $(x_1, \dots, x_n) \in \mathbb{F}^n$ solves the inhomogeneous system $\sum_{k=1}^n A_{j, k} x_k = c_j$ ($1 \le j \le n$) if and only if $T(x_1, \dots, x_n) = (c_1, \dots, c_n)$. Therefore, a solution exists for every $(c_1, \dots, c_n) \in \mathbb{F}^n$ if and only if $\operatorname{range} T = \mathbb{F}^n$, which by definition means $T$ is surjective ([[Chapter 2 - Null Spaces and Ranges]]).
+1. An $n$-tuple $(x_1, \dots, x_n) \in \mathbb{F}^n$ solves the homogeneous system $\sum_{k=1}^n A_{j, k} x_k = 0_{\mathbb{F}}$ ($1 \le j \le n$) if and only if $T(x_1, \dots, x_n) = 0_{\mathbb{F}^n}$, that is, $(x_1, \dots, x_n) \in \operatorname{null} T$ in the [[Chapter 2 - Null Spaces and Ranges|null space]] of $T$. Therefore, the zero solution $x_1 = \dots = x_n = 0_{\mathbb{F}}$ is the unique solution to the homogeneous system if and only if $\operatorname{null} T = \{0_{\mathbb{F}^n}\}$, which by the [[Proof of Null-Space Criterion for Injectivity|null-space criterion for injectivity]] is equivalent to $T$ being injective.
+2. For given $(c_1, \dots, c_n) \in \mathbb{F}^n$, an $n$-tuple $(x_1, \dots, x_n) \in \mathbb{F}^n$ solves the inhomogeneous system $\sum_{k=1}^n A_{j, k} x_k = c_j$ ($1 \le j \le n$) if and only if $T(x_1, \dots, x_n) = (c_1, \dots, c_n)$. Therefore, a solution exists for every $(c_1, \dots, c_n) \in \mathbb{F}^n$ if and only if $\operatorname{range} T = \mathbb{F}^n$, meaning $T$ is [[Chapter 2 - Null Spaces and Ranges|surjective]].
 
-Because $\mathbb{F}^n$ is finite-dimensional and $T \in \mathcal{L}(\mathbb{F}^n, \mathbb{F}^n)$ maps between spaces of equal dimension $\dim \mathbb{F}^n = n$, [[Proof of Equivalence of Invertibility Injectivity and Surjectivity on Equidimensional Spaces]] establishes that $T$ is injective if and only if $T$ is surjective. Combining this equivalence with items 1 and 2 proves that condition (a) holds if and only if condition (b) holds.
+Because $\mathbb{F}^n$ is finite-dimensional and $T \in \mathcal{L}(\mathbb{F}^n, \mathbb{F}^n)$ maps between spaces of equal dimension $\dim \mathbb{F}^n = n$, the [[Proof of Equivalence of Invertibility Injectivity and Surjectivity on Equidimensional Spaces|equivalence of injectivity and surjectivity on equidimensional spaces]] establishes that $T$ is injective if and only if $T$ is surjective. Combining this equivalence with items 1 and 2 proves that condition (a) holds if and only if condition (b) holds.
 $$\textbf{Q.E.D.}$$

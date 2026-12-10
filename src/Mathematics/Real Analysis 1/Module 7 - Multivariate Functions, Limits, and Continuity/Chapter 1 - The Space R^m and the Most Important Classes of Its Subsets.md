@@ -130,17 +130,25 @@ $$
 title $\text{Open Ball Containment and Point Classification in } \mathbb{R}^2$
 xlabel $x^1$
 ylabel $x^2$
-show x from -1 to 7 and y from -1 to 5.5
+show x from 0 to 8.5 and y from 0 to 5.6
 axes on the edges
 size 12 x 8
-plot 2.5 + 1.5*sin(x) from x = 0.5 to 5.5, in teal, thick
-draw a circle at (2.8, 2.5) with radius 1.7, in teal, thick
-draw a circle at (2.4, 2.5) with radius 0.55, in orange, thick
-draw a point at (2.4, 2.5) with label $x \in \operatorname{int}(E)$, in orange
-draw a circle at (4.5, 2.5) with radius 0.45, in green, dashed
-draw a point at (4.5, 2.5) with label $b \in \partial E$, in green
-draw a circle at (5.8, 4.2) with radius 0.45, in red, thick
-draw a point at (5.8, 4.2) with label $y \in \operatorname{ext}(E)$, in red
+equal scale
+shade where (x - 2.8)^2 + (y - 2.7)^2 <= 3.24, in teal, opacity 0.12
+draw (x - 2.8)^2 + (y - 2.7)^2 = 3.24, in teal, thick
+write "$E$" at (2.8, 3.95) in teal, center
+shade where (x - 2.5)^2 + (y - 2.75)^2 <= 0.3025, in orange, opacity 0.12
+draw (x - 2.5)^2 + (y - 2.75)^2 = 0.3025, in orange, thick, dashed
+mark (2.5, 2.75) in orange
+write "$x \\in \\operatorname{int}(E)$" at (2.55, 2.02) in orange, below
+shade where (x - 4.6)^2 + (y - 2.7)^2 <= 0.3025, in green, opacity 0.12
+draw (x - 4.6)^2 + (y - 2.7)^2 = 0.3025, in green, thick, dashed
+mark (4.6, 2.7) in green
+write "$b \\in \\partial E$" at (5.3, 2.7) in green, right
+shade where (x - 6.6)^2 + (y - 4.1)^2 <= 0.3025, in red, opacity 0.12
+draw (x - 6.6)^2 + (y - 4.1)^2 = 0.3025, in red, thick, dashed
+mark (6.6, 4.1) in red
+write "$y \\in \\operatorname{ext}(E)$" at (6.6, 4.8) in red, above
 ```
 
 $$
@@ -237,17 +245,21 @@ $$
 title $\text{Dyadic Bisection of a Closed } 2\text{-Dimensional Block}$
 xlabel $x^1$
 ylabel $x^2$
-show x from 0 to 5 and y from 0 to 5
+show x from 0 to 5.5 and y from 0 to 5.5
 axes on the edges
 size 12 x 8
-draw a rectangle from (0.5, 0.5) to (4.5, 4.5), in teal, very thick
+equal scale
+draw a polygon through (0.5, 0.5), (4.5, 0.5), (4.5, 4.5) and (0.5, 4.5), in teal, very thick
+write "$I_0$" at (1.5, 1.5) in teal, center
 draw a line from (2.5, 0.5) to (2.5, 4.5), in orange, dashed
 draw a line from (0.5, 2.5) to (4.5, 2.5), in orange, dashed
-draw a rectangle from (2.5, 2.5) to (4.5, 4.5), in green, thick
+draw a polygon through (2.5, 2.5), (4.5, 2.5), (4.5, 4.5) and (2.5, 4.5), in green, thick
+write "$I_1$" at (4.1, 2.9) in green, center
 draw a line from (3.5, 2.5) to (3.5, 4.5), in red, dashed
 draw a line from (2.5, 3.5) to (4.5, 3.5), in red, dashed
-draw a circle at (3.25, 3.75) with radius 0.85, in purple, dashed
-draw a point at (3.25, 3.75) with label $\xi \in B(\xi; \delta) \subset G$, in purple
+draw (x - 3.25)^2 + (y - 3.75)^2 = 0.85^2, in purple, dashed
+mark (3.25, 3.75) in purple
+write "$\\xi \\in B(\\xi; \\delta) \\subset G$" at (3.25, 4.75) in purple, above
 ```
 
 Every compact subset of $\mathbb{R}^m$ is necessarily closed, and compactness passes downward to closed subsets: 
@@ -412,23 +424,25 @@ $$
 
 ##### Disjoint Closed Sets ($d = 0$) Versus Compact–Closed Separation ($d > 0$)
 ```easy-tikz
-title $\text{Asymptotic Zero Separation vs. Compact–Closed Positive Separation in } \mathbb{R}^2$
+title $\text{Asymptotic Zero vs. Compact–Closed Positive Separation}$
 xlabel $x^1$
 ylabel $x^2$
-show x from -1 to 8 and y from -0.5 to 3.5
+show x from -1 to 8 and y from -0.8 to 3.6
 axes on the edges
 size 12 x 8
+equal scale
 plot 0 from x = -0.8 to 4.2, in teal, very thick
 plot 1/(1 + x^2) + 0.02 from x = -0.8 to 4.2, in orange, very thick
 draw a line from (3.5, 0) to (3.5, 0.095), in red, dashed
-draw a point at (2.0, 0) with label $E_1$, in teal
-draw a point at (2.0, 0.22) with label $E_2 \; (d = 0)$, in orange
-draw a circle at (6.2, 2.1) with radius 0.7, in green, thick
-draw a point at (6.2, 2.1) with label $K$, in green
+write "$E_1$" at (2.0, -0.08) in teal, below
+write "$E_2 \\; (d = 0)$" at (2.3, 0.50) in orange, above
+shade where (x - 6.2)^2 + (y - 2.2)^2 <= 0.4225, in green, opacity 0.12
+draw (x - 6.2)^2 + (y - 2.2)^2 = 0.4225, in green, thick
+write "$K$" at (6.2, 2.2) in green, center
 draw a line from (4.8, 0.8) to (7.6, 0.8), in purple, very thick
-draw a point at (7.3, 0.8) with label $F$, in purple
-draw a line from (6.2, 1.4) to (6.2, 0.8), in red, thick
-draw a point at (6.2, 1.1) with label $d(K,F) > 0$, in red
+write "$F$" at (7.3, 0.72) in purple, below
+draw a line from (6.2, 1.55) to (6.2, 0.8), in red, thick
+write "$d(K, F) > 0$" at (6.05, 1.175) in red, left
 ```
 
 >[!example]- Example: Geometric Clearance in Molecular Biophysics Docking

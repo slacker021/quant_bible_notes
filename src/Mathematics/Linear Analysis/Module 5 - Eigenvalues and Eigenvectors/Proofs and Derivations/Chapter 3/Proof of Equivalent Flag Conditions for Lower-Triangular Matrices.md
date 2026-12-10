@@ -1,23 +1,23 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$ ([[Chapter 1 - Scalar Fields and Coordinate Spaces]]), let $V$ be a finite-dimensional vector space over $\mathbb{F}$ with $n := \dim V \ge 1$ and additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), let $T \in \mathcal{L}(V)$ be a linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]), let $v_1, \dots, v_n$ be a basis of $V$ ([[Chapter 2 - Bases]]), and set $A := \mathcal{M}\big(T, (v_1, \dots, v_n)\big) \in \mathbb{F}^{n, n}$ ([[Chapter 3 - Matrices]], [[Chapter 3 - Upper-Triangular Matrices]]). Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with the standard basis $(e_1, e_2)$ and $T(x_1, x_2) := (2x_1, 3x_1 + 5x_2)$—where $A = \begin{pmatrix} 2 & 0_{\mathbb{F}} \\ 3 & 5 \end{pmatrix}$ is lower triangular, $\operatorname{span}(e_2)$ and $\operatorname{span}(e_1, e_2)$ are $T$-invariant, and $Te_1 = 2e_1 + 3e_2 \in \operatorname{span}(e_1, e_2)$ while $Te_2 = 5e_2 \in \operatorname{span}(e_2)$—supplies an explicit non-degenerate witness satisfying all three conditions simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a finite-dimensional vector space over $\mathbb{F}$ with $n := \dim V \ge 1$ and [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator]] on $V$, let $v_1, \dots, v_n$ be a [[Chapter 2 - Bases|basis]] of $V$, and set $A := \mathcal{M}\big(T, (v_1, \dots, v_n)\big) \in \mathbb{F}^{n, n}$ as its [[Chapter 3 - Matrices|matrix]] in the [[Chapter 3 - Upper-Triangular Matrices|triangular-matrix]] setting. Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ with its [[Proof of Algebraic Properties of Fn|standard vector-space structure]], the standard basis $(e_1, e_2)$, and $T(x_1, x_2) := (2x_1, 3x_1 + 5x_2)$—where $A = \begin{pmatrix} 2 & 0_{\mathbb{F}} \\ 3 & 5 \end{pmatrix}$ is lower triangular, $\operatorname{span}(e_2)$ and $\operatorname{span}(e_1, e_2)$ are $T$-invariant, and $Te_1 = 2e_1 + 3e_2 \in \operatorname{span}(e_1, e_2)$ while $Te_2 = 5e_2 \in \operatorname{span}(e_2)$—supplies an explicit non-degenerate witness satisfying all three conditions simultaneously.
 
 ---
 ### Implication (a) $\implies$ (b)
-Assume $A$ is lower triangular, so $A_{r, j} = 0_{\mathbb{F}}$ whenever $1 \le r < j \le n$ ([[Chapter 3 - Upper-Triangular Matrices]]). Fix an arbitrary index $k \in \{1, \dots, n\}$. For any index $j \in \{k, \dots, n\}$, the definition of $A = \mathcal{M}\big(T, (v_1, \dots, v_n)\big)$ gives:
+Assume $A$ is [[Chapter 3 - Upper-Triangular Matrices|lower triangular]], so $A_{r, j} = 0_{\mathbb{F}}$ whenever $1 \le r < j \le n$. Fix an arbitrary index $k \in \{1, \dots, n\}$. For any index $j \in \{k, \dots, n\}$, the definition of $A = \mathcal{M}\big(T, (v_1, \dots, v_n)\big)$ gives:
 $$
 \begin{gather}
 T v_j = \sum_{r=1}^n A_{r, j} v_r = \sum_{r=1}^{j-1} 0_{\mathbb{F}} v_r + \sum_{r=j}^n A_{r, j} v_r = \sum_{r=j}^n A_{r, j} v_r \in \operatorname{span}(v_j, \dots, v_n). \tag{1}
 \end{gather}
-Because $k \le j$, monotonicity of span ([[Chapter 1 - Span and Linear Independence]]) gives $\operatorname{span}(v_j, \dots, v_n) \subseteq \operatorname{span}(v_k, \dots, v_n)$, so step 1 places $T v_j \in \operatorname{span}(v_k, \dots, v_n)$ for every $j \in \{k, \dots, n\}$.
+Because $k \le j$, [[Chapter 1 - Span and Linear Independence|monotonicity of span]] gives $\operatorname{span}(v_j, \dots, v_n) \subseteq \operatorname{span}(v_k, \dots, v_n)$, so step 1 places $T v_j \in \operatorname{span}(v_k, \dots, v_n)$ for every $j \in \{k, \dots, n\}$.
 
-Now let $u \in \operatorname{span}(v_k, \dots, v_n)$ be arbitrary. Then there exist scalars $c_k, \dots, c_n \in \mathbb{F}$ such that $u = \sum_{j=k}^n c_j v_j$. Applying Proposition 3 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]] yields:
+Now let $u \in \operatorname{span}(v_k, \dots, v_n)$ be arbitrary. Then there exist scalars $c_k, \dots, c_n \in \mathbb{F}$ such that $u = \sum_{j=k}^n c_j v_j$. Applying [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|linearity on linear combinations]] yields:
 $$
 \begin{gather}
 T u = T\!\left(\sum_{j=k}^n c_j v_j\right) = \sum_{j=k}^n c_j (T v_j). \tag{2}
 \end{gather}
-Because $\operatorname{span}(v_k, \dots, v_n)$ is a subspace of $V$ ([[Chapter 1 - Span and Linear Independence]], [[Chapter 3 - Subspaces, Sums, and Direct Sums]]) containing $T v_j$ for each $j \in \{k, \dots, n\}$, step 2 places $T u \in \operatorname{span}(v_k, \dots, v_n)$. Hence $\operatorname{span}(v_k, \dots, v_n)$ is invariant under $T$ for every $k \in \{1, \dots, n\}$.
+Because $\operatorname{span}(v_k, \dots, v_n)$ is a [[Chapter 1 - Span and Linear Independence|span]]—and hence a [[Chapter 3 - Subspaces, Sums, and Direct Sums|subspace]] of $V$—containing $T v_j$ for each $j \in \{k, \dots, n\}$, step 2 places $T u \in \operatorname{span}(v_k, \dots, v_n)$. Hence $\operatorname{span}(v_k, \dots, v_n)$ is invariant under $T$ for every $k \in \{1, \dots, n\}$.
 
 ---
 ### Implication (b) $\implies$ (c)
@@ -30,7 +30,7 @@ $$
 \begin{gather}
 T v_k = \sum_{j=k}^n c_j v_j = \sum_{j=1}^{k-1} 0_{\mathbb{F}} v_j + \sum_{j=k}^n c_j v_j. \tag{3}
 \end{gather}
-Comparing step 3 with the matrix column expansion $T v_k = \sum_{j=1}^n A_{j, k} v_j$ and invoking unique representation in the basis $v_1, \dots, v_n$ ([[Chapter 2 - Bases]]) forces $A_{j, k} = 0_{\mathbb{F}}$ for all $j \in \{1, \dots, k-1\}$. Because $k \in \{1, \dots, n\}$ was arbitrary, $A_{j, k} = 0_{\mathbb{F}}$ whenever $1 \le j < k \le n$, proving that $A$ is lower triangular.
+Comparing step 3 with the matrix column expansion $T v_k = \sum_{j=1}^n A_{j, k} v_j$ and invoking [[Chapter 2 - Bases|unique representation in the basis]] $v_1, \dots, v_n$ forces $A_{j, k} = 0_{\mathbb{F}}$ for all $j \in \{1, \dots, k-1\}$. Because $k \in \{1, \dots, n\}$ was arbitrary, $A_{j, k} = 0_{\mathbb{F}}$ whenever $1 \le j < k \le n$, proving that $A$ is lower triangular.
 
 Combining (a) $\implies$ (b) $\implies$ (c) $\implies$ (a) establishes the equivalence of all three conditions.
 $$\textbf{Q.E.D.}$$

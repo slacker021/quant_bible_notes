@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$ ([[Chapter 3 - Dimension]]), and let $(e_1, \dots, e_n)$ be a basis of $V$ ([[Chapter 2 - Bases]]). Let $\beta \in V^{(2)}$ be a bilinear form on $V$ and let $T \in \mathcal{L}(V)$ be a linear operator on $V$. Define functions $\alpha, \rho : V \times V \to \mathbb{F}$ by
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$, and let $(e_1, \dots, e_n)$ be a [[Chapter 2 - Bases|basis]] of $V$. Let $\beta \in V^{(2)}$ be a bilinear form on $V$ and let $T \in \mathcal{L}(V)$ be a linear operator on $V$. Define functions $\alpha, \rho : V \times V \to \mathbb{F}$ by
 $$
 \alpha(u, v) := \beta(u, Tv) \quad \text{and} \quad \rho(u, v) := \beta(Tu, v)
 $$
@@ -12,12 +12,12 @@ Taking $V = \mathbb{F}^2$ with standard basis $(e_1, e_2)$, $\beta((x_1, x_2), (
 ---
 ### Bilinearity of $\alpha$ and $\rho$
 First, verify that $\alpha, \rho \in V^{(2)}$. Fix $u \in V$:
-- The map $v \mapsto \alpha(u, v) = \beta(u, Tv)$ is the composition of the linear map $T \in \mathcal{L}(V)$ and the linear functional $w \mapsto \beta(u, w)$ on $V$, hence is a linear functional on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]). The map $v \mapsto \alpha(v, u) = \beta(v, Tu)$ is a linear functional on $V$ because $\beta \in V^{(2)}$ is linear in its first slot. Thus $\alpha \in V^{(2)}$.
-- The map $v \mapsto \rho(u, v) = \beta(Tu, v)$ is a linear functional on $V$ because $\beta \in V^{(2)}$ is linear in its second slot. The map $v \mapsto \rho(v, u) = \beta(Tv, u)$ is the composition of $T \in \mathcal{L}(V)$ and the linear functional $w \mapsto \beta(w, u)$ on $V$, hence is a linear functional on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]). Thus $\rho \in V^{(2)}$.
+- The map $v \mapsto \alpha(u, v) = \beta(u, Tv)$ is the [[Chapter 1 - Vector Space of Linear Maps|composition of the linear map]] $T \in \mathcal{L}(V)$ and the linear functional $w \mapsto \beta(u, w)$ on $V$, hence is a linear functional on $V$. The map $v \mapsto \alpha(v, u) = \beta(v, Tu)$ is a linear functional on $V$ because $\beta \in V^{(2)}$ is linear in its first slot. Thus $\alpha \in V^{(2)}$.
+- The map $v \mapsto \rho(u, v) = \beta(Tu, v)$ is a linear functional on $V$ because $\beta \in V^{(2)}$ is linear in its second slot. The map $v \mapsto \rho(v, u) = \beta(Tv, u)$ is the [[Chapter 1 - Vector Space of Linear Maps|composition]] of $T \in \mathcal{L}(V)$ and the linear functional $w \mapsto \beta(w, u)$ on $V$, hence is a linear functional on $V$. Thus $\rho \in V^{(2)}$.
 
 ---
 ### Matrix of $\alpha$
-By definition of the matrix of $T$ with respect to the basis $(e_1, \dots, e_n)$ ([[Chapter 3 - Matrices]]), for every index $r \in \{1, \dots, n\}$,
+By definition of the [[Chapter 3 - Matrices|matrix of $T$]] with respect to the basis $(e_1, \dots, e_n)$, for every index $r \in \{1, \dots, n\}$,
 $$
 \begin{gather}
 Te_r = \sum_{m=1}^n \mathcal{M}(T)_{m,r} e_m. \tag{1}
@@ -38,7 +38,7 @@ Because this equality holds for all $j, k \in \{1, \dots, n\}$, $\mathcal{M}(\al
 
 ---
 ### Matrix of $\rho$
-Let $j, k \in \{1, \dots, n\}$. Applying step 1 with $r = j$ gives $Te_j = \sum_{m=1}^n \mathcal{M}(T)_{m,j} e_m$. Using the linearity of $\beta$ in its first slot and the definition of the matrix transpose $\bigl(\mathcal{M}(T)^{\mathrm{t}}\bigr)_{j,m} = \mathcal{M}(T)_{m,j}$ ([[Chapter 3 - Matrices]]) yields
+Let $j, k \in \{1, \dots, n\}$. Applying step 1 with $r = j$ gives $Te_j = \sum_{m=1}^n \mathcal{M}(T)_{m,j} e_m$. Using the linearity of $\beta$ in its first slot and the definition of the [[Chapter 3 - Matrices|matrix transpose]] $\bigl(\mathcal{M}(T)^{\mathrm{t}}\bigr)_{j,m} = \mathcal{M}(T)_{m,j}$ yields
 $$
 \begin{aligned}
 \mathcal{M}(\rho)_{j,k} &= \rho(e_j, e_k) \\

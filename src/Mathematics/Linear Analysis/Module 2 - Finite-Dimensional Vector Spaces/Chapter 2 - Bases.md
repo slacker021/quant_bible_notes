@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # Bases
-In [[Chapter 1 - Span and Linear Independence]], two complementary properties of a finite list of vectors $v_1, \dots, v_m$ in a vector space $V$ over $\mathbb{F}$ were analyzed in isolation. When $\operatorname{span}(v_1, \dots, v_m) = V$, the list *spans* $V$, guaranteeing that every vector in $V$ can be synthesized as a linear combination $a_1 v_1 + \cdots + a_m v_m$, though potentially with redundant generators and conflicting scalar weights. Conversely, when $v_1, \dots, v_m$ is *linearly independent*, every vector inside $\operatorname{span}(v_1, \dots, v_m)$ admits at most one scalar representation, though the list may fail to reach the entirety of $V$.
+[[Chapter 1 - Span and Linear Independence|Two complementary properties of a finite list of vectors]] $v_1, \dots, v_m$ in a vector space $V$ over $\mathbb{F}$ were analyzed in isolation. When $\operatorname{span}(v_1, \dots, v_m) = V$, the list *spans* $V$, guaranteeing that every vector in $V$ can be synthesized as a linear combination $a_1 v_1 + \cdots + a_m v_m$, though potentially with redundant generators and conflicting scalar weights. Conversely, when $v_1, \dots, v_m$ is *linearly independent*, every vector inside $\operatorname{span}(v_1, \dots, v_m)$ admits at most one scalar representation, though the list may fail to reach the entirety of $V$.
 
 Uniting spanning and linear independence in a single list produces a *basis*—an exact generating scaffold containing enough vectors to synthesize every state in $V$ and no surplus vectors capable of creating ambiguity. Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$, and $V$ denotes a vector space over $\mathbb{F}$.
 
@@ -29,9 +29,9 @@ $$
 >A basis occupies the exact equilibrium between under-specification and over-specification. Dropping even a single vector from a basis breaks spanning and leaves part of $V$ unreachable; adjoining even a single extra vector breaks linear independence and introduces a redundant dependency. A basis therefore acts as a tightly calibrated coordinate frame: every element in the list is indispensable, and together the elements account for every degree of freedom in $V$.
 
 >[!example]- Example: Bases and Non-Bases in $\mathbb{F}^n$, Subspaces, and $\mathcal{P}_m(\mathbb{F})$
->Testing candidate lists against *Definition: Basis of a Vector Space* distinguishes true bases from lists that lack spanning, lack linear independence, or generate proper subspaces:
+>Testing candidate lists against the definition of a basis of a vector space distinguishes true bases from lists that lack spanning, lack linear independence, or generate proper subspaces:
 >1. **Standard Basis of $\mathbb{F}^n$:** By [[Chapter 1 - Span and Linear Independence]], the list $e_1, \dots, e_n$ spans $\mathbb{F}^n$ because every $(x_1, \dots, x_n) \in \mathbb{F}^n$ equals $x_1 e_1 + \cdots + x_n e_n$. Setting $a_1 e_1 + \cdots + a_n e_n = (a_1, \dots, a_n) = (0, \dots, 0)$ forces $a_1 = \cdots = a_n = 0_{\mathbb{F}}$, confirming linear independence. Thus $e_1, \dots, e_n$ is a basis of $\mathbb{F}^n$.
->2. **Alternative Bases of $\mathbb{F}^2$:** Consider $(1, 2), (3, 5)$ in $\mathbb{F}^2$. Neither vector is a scalar multiple of the other, so $(1, 2), (3, 5)$ is linearly independent by item 2 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence*. To verify spanning, take any $(x_1, x_2) \in \mathbb{F}^2$ and solve $a_1(1, 2) + a_2(3, 5) = (x_1, x_2)$:
+>2. **Alternative Bases of $\mathbb{F}^2$:** Consider $(1, 2), (3, 5)$ in $\mathbb{F}^2$. Neither vector is a scalar multiple of the other, so $(1, 2), (3, 5)$ is linearly independent by item 2 of the [[Proof of Elementary Characterizations of Linear Independence|unique representation and elementary characterizations of linear independence]]. To verify spanning, take any $(x_1, x_2) \in \mathbb{F}^2$ and solve $a_1(1, 2) + a_2(3, 5) = (x_1, x_2)$:
 >$$
 >\begin{gather}
 >a_1 = -5x_1 + 3x_2, \qquad a_2 = 2x_1 - x_2 \tag{1}
@@ -42,10 +42,10 @@ $$
 >4. **Spanning Non-Basis in $\mathbb{F}^2$:** The list $(1, 2), (3, 5), (4, 13)$ spans $\mathbb{F}^2$ because its first two terms already span $\mathbb{F}^2$ by step 1. However, it is not linearly independent—and therefore not a basis of $\mathbb{F}^2$—because substituting $(4, 13)$ into step 1 gives $a_1 = -5(4) + 3(13) = 19$ and $a_2 = 2(4) - 13 = -5$, producing the nontrivial zero combination $19(1, 2) - 5(3, 5) - (4, 13) = (0, 0)$.
 >5. **Basis of a Coordinate Subspace of $\mathbb{F}^3$:** Let $U_1 := \{(x, x, y) \in \mathbb{F}^3 : x, y \in \mathbb{F}\}$. Both $(1, 1, 0)$ and $(0, 0, 1)$ lie in $U_1$, and every $(x, x, y) \in U_1$ expands as $x(1, 1, 0) + y(0, 0, 1)$, so $(1, 1, 0), (0, 0, 1)$ spans $U_1$. Setting $a_1(1, 1, 0) + a_2(0, 0, 1) = (a_1, a_1, a_2) = (0, 0, 0)$ forces $a_1 = a_2 = 0_{\mathbb{F}}$, proving linear independence. Hence $(1, 1, 0), (0, 0, 1)$ is a basis of $U_1$.
 >6. **Basis of a Zero-Sum Plane in $\mathbb{F}^3$:** Let $U_2 := \{(x, y, z) \in \mathbb{F}^3 : x + y + z = 0\}$. Both $(1, -1, 0)$ and $(1, 0, -1)$ belong to $U_2$ because $1 + (-1) + 0 = 0$ and $1 + 0 + (-1) = 0$. Neither is a scalar multiple of the other, so the list is linearly independent. Moreover, every $(x, y, z) \in U_2$ satisfies $x = -y - z$, yielding $(x, y, z) = (-y)(1, -1, 0) + (-z)(1, 0, -1)$, so $(1, -1, 0), (1, 0, -1)$ spans $U_2$ and forms a basis of $U_2$.
->7. **Standard Basis of $\mathcal{P}_m(\mathbb{F})$:** By *Proposition: Vector Space Structure, Coefficient Uniqueness, and Dimensionality of Polynomial Spaces* in [[Chapter 1 - Span and Linear Independence]], $1, z, \dots, z^m$ spans $\mathcal{P}_m(\mathbb{F})$ and $a_0 + a_1 z + \cdots + a_m z^m = 0_{\mathcal{P}_m(\mathbb{F})}$ forces $a_0 = a_1 = \cdots = a_m = 0_{\mathbb{F}}$. Thus $1, z, \dots, z^m$ is a basis of $\mathcal{P}_m(\mathbb{F})$.
+>7. **Standard Basis of $\mathcal{P}_m(\mathbb{F})$:** By the [[Proof of Structure and Dimensionality of Polynomial Spaces|vector space structure, coefficient uniqueness, and dimensionality of polynomial spaces]], $1, z, \dots, z^m$ spans $\mathcal{P}_m(\mathbb{F})$ and $a_0 + a_1 z + \cdots + a_m z^m = 0_{\mathcal{P}_m(\mathbb{F})}$ forces $a_0 = a_1 = \cdots = a_m = 0_{\mathbb{F}}$. Thus $1, z, \dots, z^m$ is a basis of $\mathcal{P}_m(\mathbb{F})$.
 
 ### The Unique Representation Criterion and Coordinate Systems
-In [[Chapter 1 - Span and Linear Independence]], item 1 of *Proposition: Unique Representation and Elementary Characterizations of Linear Independence* established that linear independence characterizes uniqueness of representations inside $\operatorname{span}(v_1, \dots, v_n)$. Extending that requirement from the span of the list to the entire space $V$ yields an exact equivalence for bases:
+[[Chapter 1 - Span and Linear Independence|Item 1]] of the [[Proof of Elementary Characterizations of Linear Independence|unique representation and elementary characterizations of linear independence]] established that linear independence characterizes uniqueness of representations inside $\operatorname{span}(v_1, \dots, v_n)$. Extending that requirement from the span of the list to the entire space $V$ yields an exact equivalence for bases:
 $$
 \begin{gather}
 \textbf{Theorem: Unique Representation Criterion for a Basis} \\[5mm]
@@ -58,14 +58,14 @@ $$
 (see [[Proof of the Unique Representation Criterion for a Basis]])
 
 >[!danger]+ Intuition: Coordinate Dictionaries and Lossless State Encoding
->*Theorem: Unique Representation Criterion for a Basis* explains why bases sit at the center of finite-dimensional linear analysis. Once a basis $v_1, \dots, v_n$ of $V$ is fixed, every abstract vector $v \in V$ corresponds in a one-to-one fashion to an ordered coordinate tuple $(a_1, \dots, a_n) \in \mathbb{F}^n$. Existence of the representation guarantees that no state in $V$ escapes the dictionary; uniqueness guarantees that no two distinct coordinate tuples ever encode the same state.
+>The Unique Representation Criterion for a Basis explains why bases sit at the center of finite-dimensional linear analysis. Once a basis $v_1, \dots, v_n$ of $V$ is fixed, every abstract vector $v \in V$ corresponds in a one-to-one fashion to an ordered coordinate tuple $(a_1, \dots, a_n) \in \mathbb{F}^n$. Existence of the representation guarantees that no state in $V$ escapes the dictionary; uniqueness guarantees that no two distinct coordinate tuples ever encode the same state.
 
 Switching between bases alters the scalar coordinates of a fixed vector $v \in V$ without altering the underlying vector itself, as illustrated in $\mathbb{R}^2$ for the standard basis $e_1 = (1, 0), e_2 = (0, 1)$ and the skew basis $v_1 = (2, 1), v_2 = (1, 2)$:
 ```easy-tikz
-title $\text{Standard Basis versus Skew Basis Coordinates in } \mathbb{R}^2$
+title $\text{Standard Basis vs. Skew Basis Coordinates in } \mathbb{R}^2$
 xlabel $x_1$
 ylabel $x_2$
-show x from -0.8 to 5.8 and y from -0.8 to 4.8
+show x from -0.8 to 5.8 and y from -0.8 to 5.0
 axes in the middle
 equal scale
 size 12 x 8
@@ -86,27 +86,27 @@ mark (2.0, 1.0), in teal, large
 mark (4.0, 2.0), in teal, small
 mark (1.0, 2.0), in orange, large
 mark (5.0, 4.0), in black, large
-write "$e_1$" at (1.0, -0.22) in purple, below
-write "$e_2$" at (-0.22, 1.0) in purple, left
+write "$e_1$" at (1.15, 0.08) in purple, above
+write "$e_2$" at (0.10, 1.12) in purple, right
 write "$v_1$" at (2.05, 0.8) in teal, below
 write "$2v_1$" at (4.1, 1.8) in teal, below
 write "$v_2$" at (0.8, 2.1) in orange, left
-write "$w = 5e_1 + 4e_2 = 2v_1 + v_2$" at (3.25, 4.32) in black, above
+write "$w = 5e_1 + 4e_2 = 2v_1 + v_2$" at (3.25, 4.18) in black, above
 ```
 
 >[!question]+ Application: Unique Coordinate Parameterization in Physical State Spaces
->In continuum mechanics, electrical circuit analysis, and polynomial curve fitting, physical states live in abstract spaces of force configurations, current patterns, or interpolation polynomials rather than raw coordinate tuples. Selecting a basis $v_1, \dots, v_n$ converts every admissible physical configuration into a unique finite parameter vector $(a_1, \dots, a_n) \in \mathbb{F}^n$ via *Theorem: Unique Representation Criterion for a Basis*, ensuring that measured states determine model parameters without aliasing or non-uniqueness.
+>In continuum mechanics, electrical circuit analysis, and polynomial curve fitting, physical states live in abstract spaces of force configurations, current patterns, or interpolation polynomials rather than raw coordinate tuples. Selecting a basis $v_1, \dots, v_n$ converts every admissible physical configuration into a unique finite parameter vector $(a_1, \dots, a_n) \in \mathbb{F}^n$ via the Unique Representation Criterion for a Basis, ensuring that measured states determine model parameters without aliasing or non-uniqueness.
 
 >[!warning]+ Warning: The Missing-Degree Polynomial Fallacy
 >A list $p_0, p_1, p_2, p_3$ of four polynomials in $\mathcal{P}_3(\mathbb{F})$ can form a basis of $\mathcal{P}_3(\mathbb{F})$ even when *none* of the individual polynomials has degree $2$.
 >
->Consider the list $1,\, z,\, z^3,\, z^3 + z^2$ in $\mathcal{P}_3(\mathbb{F})$. By *Definition: Polynomial Spaces $\mathcal{P}(\mathbb{F})$ and $\mathcal{P}_m(\mathbb{F})$ and Polynomial Degree* in [[Chapter 1 - Span and Linear Independence]], the degrees of these four polynomials are $0$, $1$, $3$, and $3$, respectively—none equals $2$. Yet any polynomial $p(z) = a_0 + a_1 z + a_2 z^2 + a_3 z^3 \in \mathcal{P}_3(\mathbb{F})$ decomposes uniquely as:
+>Consider the list $1,\, z,\, z^3,\, z^3 + z^2$ in $\mathcal{P}_3(\mathbb{F})$. By the [[Chapter 1 - Span and Linear Independence|definition of polynomial spaces and polynomial degree]], the degrees of these four polynomials are $0$, $1$, $3$, and $3$, respectively—none equals $2$. Yet any polynomial $p(z) = a_0 + a_1 z + a_2 z^2 + a_3 z^3 \in \mathcal{P}_3(\mathbb{F})$ decomposes uniquely as:
 >$$
 >\begin{gather}
 >p(z) = a_0(1) + a_1(z) + (a_3 - a_2)(z^3) + a_2(z^3 + z^2) \tag{2}
 >\end{gather}
 >$$
->because $z^2 = (z^3 + z^2) - z^3$. Moreover, if $c_0(1) + c_1(z) + c_2(z^3) + c_3(z^3 + z^2) = 0_{\mathcal{P}_3(\mathbb{F})}$, collecting powers yields $c_0 + c_1 z + c_3 z^2 + (c_2 + c_3)z^3 = 0_{\mathcal{P}_3(\mathbb{F})}$, forcing $c_0 = c_1 = c_3 = 0_{\mathbb{F}}$ and $c_2 = -c_3 = 0_{\mathbb{F}}$ by coefficient uniqueness. By *Theorem: Unique Representation Criterion for a Basis* and step 2, $1, z, z^3, z^3 + z^2$ is a valid basis of $\mathcal{P}_3(\mathbb{F})$ despite having no degree-$2$ member.
+>because $z^2 = (z^3 + z^2) - z^3$. Moreover, if $c_0(1) + c_1(z) + c_2(z^3) + c_3(z^3 + z^2) = 0_{\mathcal{P}_3(\mathbb{F})}$, collecting powers yields $c_0 + c_1 z + c_3 z^2 + (c_2 + c_3)z^3 = 0_{\mathcal{P}_3(\mathbb{F})}$, forcing $c_0 = c_1 = c_3 = 0_{\mathbb{F}}$ and $c_2 = -c_3 = 0_{\mathbb{F}}$ by coefficient uniqueness. By the Unique Representation Criterion for a Basis and step 2, $1, z, z^3, z^3 + z^2$ is a valid basis of $\mathcal{P}_3(\mathbb{F})$ despite having no degree-$2$ member.
 
 ---
 # Reduction, Extension, and Basis Construction
@@ -123,7 +123,7 @@ $$
 (see [[Proof that Every Spanning List Contains a Basis]])
 
 >[!danger]+ Intuition: Pruning Redundant Generators Without Losing Reach
->Think of a spanning list $v_1, \dots, v_n$ as a sequence of candidate propulsion directions reviewed one by one. Whenever the $k$-th candidate $v_k$ can already be synthesized out of the retained directions preceding it, deleting $v_k$ leaves the reachable workspace completely untouched. Once the scan reaches the end of the list, every remaining vector lies outside the span of its predecessors, so *Lemma: The Linear Dependence Lemma* guarantees that no redundancy survives.
+>Think of a spanning list $v_1, \dots, v_n$ as a sequence of candidate propulsion directions reviewed one by one. Whenever the $k$-th candidate $v_k$ can already be synthesized out of the retained directions preceding it, deleting $v_k$ leaves the reachable workspace completely untouched. Once the scan reaches the end of the list, every remaining vector lies outside the span of its predecessors, so the [[Proof of the Linear Dependence Lemma|Linear Dependence Lemma]] guarantees that no redundancy survives.
 
 >[!example]- Example: Reducing a Spanning List to a Basis in $\mathbb{F}^2$
 >Consider the list $v_1, v_2, v_3, v_4$ in $\mathbb{F}^2$ given by:
@@ -132,7 +132,7 @@ $$
 >(1, 2),\; (3, 6),\; (4, 7),\; (5, 9) \tag{3}
 >\end{gather}
 >$$
->To confirm that step 3 spans $\mathbb{F}^2$, note that $(1, 2), (4, 7)$ already produces any $(x_1, x_2) \in \mathbb{F}^2$ via $(-7x_1 + 4x_2)(1, 2) + (2x_1 - x_2)(4, 7) = (x_1, x_2)$. Applying the sequential reduction procedure of [[Proof that Every Spanning List Contains a Basis]] to step 3 proceeds through four inspections, starting with $B$ equal to $(1, 2), (3, 6), (4, 7), (5, 9)$:
+>To confirm that step 3 spans $\mathbb{F}^2$, note that $(1, 2), (4, 7)$ already produces any $(x_1, x_2) \in \mathbb{F}^2$ via $(-7x_1 + 4x_2)(1, 2) + (2x_1 - x_2)(4, 7) = (x_1, x_2)$. Applying the sequential reduction procedure of [[Proof that Every Spanning List Contains a Basis|spanning list containing a basis]] to step 3 proceeds through four inspections, starting with $B$ equal to $(1, 2), (3, 6), (4, 7), (5, 9)$:
 >1. **Step 1 ($v_1 = (1, 2)$):** Because $(1, 2) \neq (0, 0)$, retain $v_1$ in $B$.
 >2. **Step 2 ($v_2 = (3, 6)$):** Because $(3, 6) = 3(1, 2) \in \operatorname{span}((1, 2))$, delete $(3, 6)$ from $B$.
 >3. **Step 3 ($v_3 = (4, 7)$):** Any scalar $c \in \mathbb{F}$ satisfying $c(1, 2) = (4, 7)$ would require $c = 4$ and $2c = 7$, which is impossible; hence $(4, 7) \notin \operatorname{span}((1, 2))$, and $(4, 7)$ is retained in $B$.
@@ -140,7 +140,7 @@ $$
 >
 >Deleting the second and fourth entries leaves the reduced list $(1, 2), (4, 7)$, which spans $\mathbb{F}^2$ and is linearly independent, forming a basis of $\mathbb{F}^2$.
 
-Because every finite-dimensional vector space possesses at least one spanning list by *Definition: Finite-Dimensional and Infinite-Dimensional Vector Spaces* in [[Chapter 1 - Span and Linear Independence]], *Theorem: Spanning-List Reduction to a Basis* guarantees that bases always exist inside finite-dimensional spaces:
+Because every finite-dimensional vector space possesses at least one spanning list by the [[Chapter 1 - Span and Linear Independence|definition of finite-dimensional and infinite-dimensional vector spaces]], Spanning-List Reduction to a Basis guarantees that bases always exist inside finite-dimensional spaces:
 $$
 \begin{gather}
 \textbf{Corollary: Existence of a Basis in Finite-Dimensional Vector Spaces} \\[5mm]
@@ -149,7 +149,7 @@ $$
 $$
 (see [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces]])
 
-While *Corollary: Existence of a Basis in Finite-Dimensional Vector Spaces* guarantees at least one basis in every finite-dimensional space, nonzero spaces over $\mathbb{R}$ or $\mathbb{C}$ admit infinitely many bases (obtained, for instance, by rescaling any basis vector by a nonzero scalar $\lambda \neq 1_{\mathbb{F}}$). Only the zero space possesses a single basis:
+While Existence of a Basis in Finite-Dimensional Vector Spaces guarantees at least one basis in every finite-dimensional space, nonzero spaces over $\mathbb{R}$ or $\mathbb{C}$ admit infinitely many bases (obtained, for instance, by rescaling any basis vector by a nonzero scalar $\lambda \neq 1_{\mathbb{F}}$). Only the zero space possesses a single basis:
 $$
 \begin{gather}
 \textbf{Proposition: Uniqueness of Basis Classification} \\[5mm]
@@ -161,7 +161,7 @@ $$
 (see [[Proof of Uniqueness of Basis Classification]])
 
 ### Extending Linearly Independent Lists to a Basis
-*Theorem: Spanning-List Reduction to a Basis* prunes an oversized spanning list down to a basis. The dual construction starts from an undersized linearly independent list $u_1, \dots, u_m$ inside a finite-dimensional space $V$ and adjoins vectors from a spanning list $w_1, \dots, w_n$ until the entire space is spanned without violating linear independence:
+Spanning-List Reduction to a Basis prunes an oversized spanning list down to a basis. The dual construction starts from an undersized linearly independent list $u_1, \dots, u_m$ inside a finite-dimensional space $V$ and adjoins vectors from a spanning list $w_1, \dots, w_n$ until the entire space is spanned without violating linear independence:
 $$
 \begin{gather}
 \textbf{Theorem: Extension of a Linearly Independent List to a Basis} \\[5mm]
@@ -201,10 +201,10 @@ $$
 >The surviving list $(2, 3, 4), (9, 6, 8), (0, 1, 0)$ extends the original list to a basis of $\mathbb{F}^3$.
 
 >[!info]+ Remark: Finite-Dimensionality Hypothesis and Infinite-Dimensional Contrast
->Notice the structural asymmetry in the hypotheses of this section. *Theorem: Spanning-List Reduction to a Basis* makes no explicit assumption that $V$ is finite-dimensional, because any spanning list $v_1, \dots, v_n$ has finite length by definition and therefore automatically forces $V$ to be finite-dimensional. By contrast, *Corollary: Existence of a Basis in Finite-Dimensional Vector Spaces*, *Theorem: Extension of a Linearly Independent List to a Basis*, and *Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces* depend directly on finite-dimensionality: infinite-dimensional spaces such as $\mathcal{P}(\mathbb{F})$, $\mathbb{F}^\infty$, and $C([0, 1])$ admit no finite spanning list and therefore possess no basis in the sense of *Definition: Basis of a Vector Space*.
+>Notice the structural asymmetry in the hypotheses of this section. Spanning-List Reduction to a Basis makes no explicit assumption that $V$ is finite-dimensional, because any spanning list $v_1, \dots, v_n$ has finite length by definition and therefore automatically forces $V$ to be finite-dimensional. By contrast, Existence of a Basis in Finite-Dimensional Vector Spaces, Extension of a Linearly Independent List to a Basis, and Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces depend directly on finite-dimensionality: infinite-dimensional spaces such as $\mathcal{P}(\mathbb{F})$, $\mathbb{F}^\infty$, and $C([0, 1])$ admit no finite spanning list and therefore possess no basis in the sense of the definition of a basis of a vector space.
 
 >[!question]+ Application: Minimal Sensor Selection and Mode Completion in Experimental Design
->When an engineering workspace is spanned by a redundant catalog of actuator commands or modal profiles, *Theorem: Spanning-List Reduction to a Basis* systematically isolates a minimal, non-redundant basis without sacrificing reachable control authority. Conversely, when a physical model already incorporates a verified set of linearly independent modes $u_1, \dots, u_m$ (such as conservation-constrained modes inside a subspace $U \subseteq V$), *Theorem: Extension of a Linearly Independent List to a Basis* certifies that additional independent modes exist to complete the frame across the entire ambient space $V$.
+>When an engineering workspace is spanned by a redundant catalog of actuator commands or modal profiles, Spanning-List Reduction to a Basis systematically isolates a minimal, non-redundant basis without sacrificing reachable control authority. Conversely, when a physical model already incorporates a verified set of linearly independent modes $u_1, \dots, u_m$ (such as conservation-constrained modes inside a subspace $U \subseteq V$), Extension of a Linearly Independent List to a Basis certifies that additional independent modes exist to complete the frame across the entire ambient space $V$.
 
 >[!warning]+ Warning: The Partial Basis Containment Fallacy
 >If $v_1, v_2, v_3, v_4$ is a basis of $V$ and $U$ is a subspace of $V$ satisfying $v_1, v_2 \in U$ while $v_3 \notin U$ and $v_4 \notin U$, it does *not* follow that $v_1, v_2$ is a basis of $U$.
@@ -215,7 +215,7 @@ $$
 # Complementary Subspaces, Direct Sums, and Basis Transformations
 
 ### Complementary Subspaces in Finite-Dimensional Vector Spaces
-In [[Chapter 3 - Subspaces, Sums, and Direct Sums]], a direct sum $V = U \oplus W$ required checking both $V = U + W$ and $U \cap W = \{0_V\}$. Combining *Theorem: Subspaces of Finite-Dimensional Vector Spaces are Finite-Dimensional* from [[Chapter 1 - Span and Linear Independence]] with *Theorem: Extension of a Linearly Independent List to a Basis* proves that every subspace $U$ of a finite-dimensional vector space $V$ can always be paired with a complementary subspace $W$ splitting $V$ as a direct sum:
+A [[Chapter 3 - Subspaces, Sums, and Direct Sums|direct sum]] $V = U \oplus W$ required checking both $V = U + W$ and $U \cap W = \{0_V\}$. Combining the fact that [[Proof that Every Subspace of a Finite-Dimensional Vector Space is Finite-Dimensional|subspaces of finite-dimensional vector spaces are finite-dimensional]] with Extension of a Linearly Independent List to a Basis proves that every subspace $U$ of a finite-dimensional vector space $V$ can always be paired with a complementary subspace $W$ splitting $V$ as a direct sum:
 $$
 \begin{gather}
 \textbf{Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces} \\[5mm]
@@ -246,10 +246,10 @@ $$
 >\end{gather}
 >$$
 >Hence $u_1, u_2, u_3, w_1, w_2$ is a basis of $\mathbb{R}^5$ extending $u_1, u_2, u_3$.
->3. **Complementary Subspace $W$:** Define $W := \operatorname{span}(w_1, w_2) = \{(s, 0, t, 0, 0) : s, t \in \mathbb{R}\}$. Step 9 writes every vector in $\mathbb{R}^5$ as a sum of an element of $U$ and an element of $W$, so $\mathbb{R}^5 = U + W$. If $v \in U \cap W$, then $v = (s, 0, t, 0, 0)$ satisfies $s = 3(0) = 0$ and $t = 7(0) = 0$, forcing $v = 0_{\mathbb{R}^5}$. By *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* in [[Chapter 3 - Subspaces, Sums, and Direct Sums]], $\mathbb{R}^5 = U \oplus W$.
+>3. **Complementary Subspace $W$:** Define $W := \operatorname{span}(w_1, w_2) = \{(s, 0, t, 0, 0) : s, t \in \mathbb{R}\}$. Step 9 writes every vector in $\mathbb{R}^5$ as a sum of an element of $U$ and an element of $W$, so $\mathbb{R}^5 = U + W$. If $v \in U \cap W$, then $v = (s, 0, t, 0, 0)$ satisfies $s = 3(0) = 0$ and $t = 7(0) = 0$, forcing $v = 0_{\mathbb{R}^5}$. By the [[Proof of Intersection Criterion for Direct Sums of Two Subspaces|Intersection Criterion for Direct Sums of Two Subspaces]], $\mathbb{R}^5 = U \oplus W$.
 
 >[!warning]+ Warning: Non-Uniqueness of Complementary Subspaces
->Although *Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces* guarantees that at least one complementary subspace $W$ exists for any subspace $U \subseteq V$, that complement is almost never unique. Whenever $U \neq \{0_V\}$ and $U \neq V$, distinct basis extensions yield genuinely different complementary subspaces $W_1 \neq W_2$ both satisfying $V = U \oplus W_1 = U \oplus W_2$.
+>Although Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces guarantees that at least one complementary subspace $W$ exists for any subspace $U \subseteq V$, that complement is almost never unique. Whenever $U \neq \{0_V\}$ and $U \neq V$, distinct basis extensions yield genuinely different complementary subspaces $W_1 \neq W_2$ both satisfying $V = U \oplus W_1 = U \oplus W_2$.
 >
 >In $\mathbb{R}^2$, let $U := \operatorname{span}((1, 0)) = \{(x, 0) : x \in \mathbb{R}\}$, and compare the two subspaces:
 >$$
@@ -257,7 +257,7 @@ $$
 >W_1 := \operatorname{span}((0, 1)) = \{(0, y) : y \in \mathbb{R}\}, \qquad W_2 := \operatorname{span}((1, 1)) = \{(t, t) : t \in \mathbb{R}\} \tag{10}
 >\end{gather}
 >$$
->Every $(x, y) \in \mathbb{R}^2$ decomposes both as $(x, 0) + (0, y) \in U + W_1$ and as $(x - y, 0) + (y, y) \in U + W_2$, while $U \cap W_1 = \{0_{\mathbb{R}^2}\}$ and $U \cap W_2 = \{0_{\mathbb{R}^2}\}$. By *Theorem: Intersection Criterion for Direct Sums of Two Subspaces*, step 10 satisfies $\mathbb{R}^2 = U \oplus W_1 = U \oplus W_2$ even though $W_1 \neq W_2$ (and notice that the $U$-component of $(3, 2)$ shifts from $(3, 0)$ under $W_1$ to $(1, 0)$ under $W_2$).
+>Every $(x, y) \in \mathbb{R}^2$ decomposes both as $(x, 0) + (0, y) \in U + W_1$ and as $(x - y, 0) + (y, y) \in U + W_2$, while $U \cap W_1 = \{0_{\mathbb{R}^2}\}$ and $U \cap W_2 = \{0_{\mathbb{R}^2}\}$. By the [[Proof of Intersection Criterion for Direct Sums of Two Subspaces|Intersection Criterion for Direct Sums of Two Subspaces]], step 10 satisfies $\mathbb{R}^2 = U \oplus W_1 = U \oplus W_2$ even though $W_1 \neq W_2$ (and notice that the $U$-component of $(3, 2)$ shifts from $(3, 0)$ under $W_1$ to $(1, 0)$ under $W_2$).
 
 ```easy-tikz
 title $\text{Non-Uniqueness of Complementary Subspaces in } \mathbb{R}^2$
@@ -273,7 +273,6 @@ draw a line from (-1.1, -1.1) to (3.4, 3.4) in purple, very thick
 draw a segment from (3.0, 0.0) to (3.0, 2.0), in orange, dashed
 draw a segment from (0.0, 2.0) to (3.0, 2.0), in gray, dashed
 draw a segment from (1.0, 0.0) to (3.0, 2.0), in purple, dashed
-draw a segment from (2.0, 2.0) to (3.0, 2.0), in gray, dashed
 draw an arrow from (0.0, 0.0) to (3.0, 2.0) in black, very thick
 mark (0.0, 0.0), in black, small
 mark (3.0, 0.0), in teal, large
@@ -281,20 +280,20 @@ mark (1.0, 0.0), in teal, large
 mark (0.0, 2.0), in orange, large
 mark (2.0, 2.0), in purple, large
 mark (3.0, 2.0), in black, large
-write "$U$" at (4.15, -0.25) in teal, below
-write "$W_1$" at (-0.25, 3.25) in orange, left
-write "$W_2$" at (3.2, 3.65) in purple, right
-write "$(3, 0)$" at (3.0, -0.25) in teal, below
-write "$(1, 0)$" at (1.0, -0.25) in teal, below
-write "$(0, 2)$" at (-0.22, 2.0) in orange, left
-write "$(2, 2)$" at (2.25, 2.35) in purple, left
+write "$U$" at (4.15, 0.22) in teal, above
+write "$W_1$" at (0.18, 3.25) in orange, right
+write "$W_2$" at (3.48, 3.35) in purple, right
+write "$(3, 0)$" at (3.0, -0.58) in teal, below
+write "$(1, 0)$" at (1.0, -0.58) in teal, below
+write "$(0, 2)$" at (-0.48, 2.0) in orange, left
+write "$(2, 2)$" at (1.82, 2.28) in purple, left
 write "$v = (3, 2)$" at (3.15, 2.1) in black, right
 ```
 
 ### Bases from Subspace Sums, Direct Sums, and Partial Sums
 When a finite-dimensional space is decomposed into subspaces—either as a general sum $V = U + W$ or as a direct sum $V = V_1 \oplus \cdots \oplus V_m$—bases of the whole space can be assembled directly from vectors inside the constituent subspaces.
 
-First, even when $U + W = V$ is not a direct sum, pooling spanning bases of $U$ and $W$ yields a spanning list inside $U \cup W$, which *Theorem: Spanning-List Reduction to a Basis* trims to a basis of $V$ drawn solely from $U \cup W$:
+First, even when $U + W = V$ is not a direct sum, pooling spanning bases of $U$ and $W$ yields a spanning list inside $U \cup W$, which Spanning-List Reduction to a Basis trims to a basis of $V$ drawn solely from $U \cup W$:
 $$
 \begin{gather}
 \textbf{Proposition: Existence of a Basis within the Union of Spanning Subspaces} \\[5mm]
@@ -304,7 +303,7 @@ $$
 $$
 (see [[Proof of Existence of a Basis within the Union of Spanning Subspaces]])
 
-Second, invertible recombinations of a list preserve both spanning and linear independence. In particular, *Proposition: Invariance of Span and Linear Independence under Partial-Sum Transformations* from [[Chapter 1 - Span and Linear Independence]] translates directly to basis preservation:
+Second, invertible recombinations of a list preserve both spanning and linear independence. In particular, the [[Proof of Invariance of Span and Linear Independence under Partial-Sum Transformations|invariance of span and linear independence under partial-sum transformations]] translates directly to basis preservation:
 $$
 \begin{gather}
 \textbf{Corollary: Basis Preservation under Partial-Sum Transformations} \\[5mm]
@@ -315,9 +314,9 @@ $$
 (see [[Proof of Basis Preservation under Partial-Sum Transformations]])
 
 >[!info]+ Remark: Adjacent-Sum and Triangular Basis Transformations
->Two structural observations refine *Corollary: Basis Preservation under Partial-Sum Transformations*:
+>Two structural observations refine Basis Preservation under Partial-Sum Transformations:
 >1. **Empty-List Boundary Case ($m = 0$):** When $m = 0$, the list $v_1, \dots, v_m$ is the empty list $()$ and the transformed list $w_1, \dots, w_m$ is also $()$, so both are bases of $V$ if and only if $V = \{0_V\}$.
->2. **Adjacent-Sum Triangular Replacements:** If $v_1, v_2, v_3, v_4$ is a basis of $V$, then the adjacent-sum list $u_1 := v_1 + v_2$, $u_2 := v_2 + v_3$, $u_3 := v_3 + v_4$, $u_4 := v_4$ is also a basis of $V$. Indeed, every original basis vector recovers explicitly as $v_4 = u_4$, $v_3 = u_3 - u_4$, $v_2 = u_2 - u_3 + u_4$, and $v_1 = u_1 - u_2 + u_3 - u_4$, guaranteeing $\operatorname{span}(u_1, u_2, u_3, u_4) = V$ by *Theorem: Span as the Smallest Containing Subspace*. Furthermore, setting $c_1 u_1 + c_2 u_2 + c_3 u_3 + c_4 u_4 = 0_V$ regroups into $c_1 v_1 + (c_1 + c_2)v_2 + (c_2 + c_3)v_3 + (c_3 + c_4)v_4 = 0_V$, which forces $c_1 = 0$, $c_2 = -c_1 = 0$, $c_3 = -c_2 = 0$, and $c_4 = -c_3 = 0$ by linear independence of $v_1, v_2, v_3, v_4$.
+>2. **Adjacent-Sum Triangular Replacements:** If $v_1, v_2, v_3, v_4$ is a basis of $V$, then the adjacent-sum list $u_1 := v_1 + v_2$, $u_2 := v_2 + v_3$, $u_3 := v_3 + v_4$, $u_4 := v_4$ is also a basis of $V$. Indeed, every original basis vector recovers explicitly as $v_4 = u_4$, $v_3 = u_3 - u_4$, $v_2 = u_2 - u_3 + u_4$, and $v_1 = u_1 - u_2 + u_3 - u_4$, guaranteeing $\operatorname{span}(u_1, u_2, u_3, u_4) = V$ by the fact that [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]]. Furthermore, setting $c_1 u_1 + c_2 u_2 + c_3 u_3 + c_4 u_4 = 0_V$ regroups into $c_1 v_1 + (c_1 + c_2)v_2 + (c_2 + c_3)v_3 + (c_3 + c_4)v_4 = 0_V$, which forces $c_1 = 0$, $c_2 = -c_1 = 0$, $c_3 = -c_2 = 0$, and $c_4 = -c_3 = 0$ by linear independence of $v_1, v_2, v_3, v_4$.
 
 Third, when a sum $V = V_1 \oplus \cdots \oplus V_m$ *is* a direct sum, *no reduction is needed*: concatenating bases of the individual summands produces a basis of $V$ with zero redundancy:
 $$
@@ -334,7 +333,7 @@ $$
 (see [[Proof of Concatenation of Bases for Direct Sums]])
 
 ### Bases under Complexification
-In [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]], any real vector space $V$ was embedded into its complexification $V_{\mathbb{C}}$ consisting of elements $u + iv$ ($u, v \in V$) under $(a + bi)(u + iv) := (au - bv) + i(av + bu)$, identifying each $u \in V$ with $u + i0_V$ inside the real slice of $V_{\mathbb{C}}$. Every real basis of $V$ passes cleanly to a complex basis of $V_{\mathbb{C}}$:
+[[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|Any real vector space]] $V$ was embedded into its complexification $V_{\mathbb{C}}$ consisting of elements $u + iv$ ($u, v \in V$) under $(a + bi)(u + iv) := (au - bv) + i(av + bu)$, identifying each $u \in V$ with $u + i0_V$ inside the real slice of $V_{\mathbb{C}}$. Every real basis of $V$ passes cleanly to a complex basis of $V_{\mathbb{C}}$:
 $$
 \begin{gather}
 \textbf{Proposition: Basis Preservation under Complexification} \\[5mm]
@@ -346,7 +345,7 @@ $$
 (see [[Proof of Basis Preservation under Complexification]])
 
 >[!question]+ Application: Subspace Splitting and Complexified Bases in Signal and Modal Analysis
->Combining *Proposition: Concatenation of Bases for Direct Sums* with *Proposition: Basis Preservation under Complexification* turns structural decompositions into immediate coordinate bases. When a multi-body mechanical system or multi-channel signal space splits into decoupled direct-sum modes $V = V_1 \oplus \cdots \oplus V_m$, concatenating modal bases of each $V_k$ yields a global basis of $V$ automatically; when a real spatial configuration space $V$ is lifted to harmonic phasors in $V_{\mathbb{C}}$, the embedded real basis $v_1 + i0_V, \dots, v_n + i0_V$ spans every complexified state uniquely without requiring new spatial modes.
+>Combining Concatenation of Bases for Direct Sums with Basis Preservation under Complexification turns structural decompositions into immediate coordinate bases. When a multi-body mechanical system or multi-channel signal space splits into decoupled direct-sum modes $V = V_1 \oplus \cdots \oplus V_m$, concatenating modal bases of each $V_k$ yields a global basis of $V$ automatically; when a real spatial configuration space $V$ is lifted to harmonic phasors in $V_{\mathbb{C}}$, the embedded real basis $v_1 + i0_V, \dots, v_n + i0_V$ spans every complexified state uniquely without requiring new spatial modes.
 
 ---
 # Applications of Vector Spaces
@@ -363,9 +362,9 @@ $$
 >A lattice dislocation exhibits the planar Burgers vector $b := (4, 2\sqrt{3}) \in \mathbb{R}^2$. When modeling spatial crystal stacking in $\mathbb{R}^3$, basal vectors in $\mathbb{R}^2$ embed into the horizontal plane via $(x_1, x_2) \mapsto (x_1, x_2, 0)$.
 >
 >**Problem Statement:**
->1. Verify that $j_1, j_2, j_3, j_4$ in step 11 spans $\mathbb{R}^2$, and apply *Theorem: Spanning-List Reduction to a Basis* sequentially to reduce step 11 to a minimal crystallographic basis of $\mathbb{R}^2$.
->2. Using *Theorem: Unique Representation Criterion for a Basis*, determine the unique crystallographic coordinates $(c_1, c_2)$ of the Burgers vector $b = (4, 2\sqrt{3})$ relative to the reduced basis from item 1.
->3. Embed the surviving basis vectors into $\mathbb{R}^3$ as $\tilde{j}_1 := (1, 0, 0)$ and $\tilde{j}_3 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right)$, confirm linear independence, and execute the construction of *Theorem: Extension of a Linearly Independent List to a Basis* against the standard basis $e_1, e_2, e_3$ of $\mathbb{R}^3$ to obtain a full spatial crystal basis.
+>1. Verify that $j_1, j_2, j_3, j_4$ in step 11 spans $\mathbb{R}^2$, and apply Spanning-List Reduction to a Basis sequentially to reduce step 11 to a minimal crystallographic basis of $\mathbb{R}^2$.
+>2. Using the Unique Representation Criterion for a Basis, determine the unique crystallographic coordinates $(c_1, c_2)$ of the Burgers vector $b = (4, 2\sqrt{3})$ relative to the reduced basis from item 1.
+>3. Embed the surviving basis vectors into $\mathbb{R}^3$ as $\tilde{j}_1 := (1, 0, 0)$ and $\tilde{j}_3 := \left(\frac{1}{2}, \frac{\sqrt{3}}{2}, 0\right)$, confirm linear independence, and execute the construction of Extension of a Linearly Independent List to a Basis against the standard basis $e_1, e_2, e_3$ of $\mathbb{R}^3$ to obtain a full spatial crystal basis.
 >
 >**Solution:**
 >
@@ -376,7 +375,7 @@ $$
 >\left(x_1 - \frac{x_2}{\sqrt{3}}\right)(1, 0) + \frac{2x_2}{\sqrt{3}}\left(\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = (x_1, x_2) \tag{12}
 >\end{gather}
 >$$
->Hence $j_1, j_2, j_3, j_4$ spans $\mathbb{R}^2$. Initialize $B$ as the list $j_1, j_2, j_3, j_4$ and apply the sequential pruning rule of [[Proof that Every Spanning List Contains a Basis]]:
+>Hence $j_1, j_2, j_3, j_4$ spans $\mathbb{R}^2$. Initialize $B$ as the list $j_1, j_2, j_3, j_4$ and apply the sequential pruning rule that is a result of [[Proof that Every Spanning List Contains a Basis|every spanning list containing a basis]]:
 >- *Inspection of $j_1$:* Because $j_1 = (1, 0) \neq (0, 0)$, retain $j_1$.
 >- *Inspection of $j_2$:* Because $j_2 = (2, 0) = 2j_1 \in \operatorname{span}(j_1)$, delete $j_2$.
 >- *Inspection of $j_3$:* Every vector in $\operatorname{span}(j_1)$ has second coordinate $0$, whereas $j_3$ has second coordinate $\frac{\sqrt{3}}{2} \neq 0$; thus $j_3 \notin \operatorname{span}(j_1)$, so retain $j_3$.
@@ -385,7 +384,7 @@ $$
 >The surviving list $j_1, j_3$ is a basis of $\mathbb{R}^2$.
 >
 >**Step 2: Unique Burgers Vector Coordinates:**
->Because $j_1, j_3$ is a basis of $\mathbb{R}^2$, *Theorem: Unique Representation Criterion for a Basis* guarantees a unique pair $(c_1, c_2) \in \mathbb{R}^2$ such that $b = c_1 j_1 + c_2 j_3$. Evaluating step 12 at $(x_1, x_2) = (4, 2\sqrt{3})$ gives:
+>Because $j_1, j_3$ is a basis of $\mathbb{R}^2$, the Unique Representation Criterion for a Basis guarantees a unique pair $(c_1, c_2) \in \mathbb{R}^2$ such that $b = c_1 j_1 + c_2 j_3$. Evaluating step 12 at $(x_1, x_2) = (4, 2\sqrt{3})$ gives:
 >$$
 >\begin{gather}
 >c_2 = \frac{2(2\sqrt{3})}{\sqrt{3}} = 4, \qquad c_1 = 4 - \frac{2\sqrt{3}}{\sqrt{3}} = 2 \tag{13}
@@ -419,14 +418,14 @@ $$
 >Under an insulation fault, sensor readings record the non-conserving branch current vector $I_{\text{meas}} := (5, 3, -1, 4) \in \mathbb{R}^4$.
 >
 >**Problem Statement:**
->1. Verify via *Theorem: Subspace Criterion* that $U$ in step 14 is a subspace of $\mathbb{R}^4$, confirm that $c_1, c_2, c_3, c_4$ in step 15 spans $U$, and apply *Theorem: Spanning-List Reduction to a Basis* to prune step 15 to a basis of $U$.
->2. Apply *Theorem: Extension of a Linearly Independent List to a Basis* to the reduced basis from item 1 together with the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$ to construct a basis of $\mathbb{R}^4$.
->3. Form a complementary fault-leakage subspace $W \subseteq \mathbb{R}^4$ satisfying $\mathbb{R}^4 = U \oplus W$ via *Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces*, and compute the unique decomposition $I_{\text{meas}} = I_U + I_W$ ($I_U \in U$, $I_W \in W$) and its unique basis coordinates.
+>1. Verify via the [[Proof of the Subspace Criterion|Subspace Criterion]] that $U$ in step 14 is a subspace of $\mathbb{R}^4$, confirm that $c_1, c_2, c_3, c_4$ in step 15 spans $U$, and apply Spanning-List Reduction to a Basis to prune step 15 to a basis of $U$.
+>2. Apply Extension of a Linearly Independent List to a Basis to the reduced basis from item 1 together with the standard basis $e_1, e_2, e_3, e_4$ of $\mathbb{R}^4$ to construct a basis of $\mathbb{R}^4$.
+>3. Form a complementary fault-leakage subspace $W \subseteq \mathbb{R}^4$ satisfying $\mathbb{R}^4 = U \oplus W$ via Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces, and compute the unique decomposition $I_{\text{meas}} = I_U + I_W$ ($I_U \in U$, $I_W \in W$) and its unique basis coordinates.
 >
 >**Solution:**
 >
 >**Step 1: Subspace Verification, Spanning, and Mesh-Current Reduction:**
->The zero vector $(0, 0, 0, 0)$ satisfies both equations of step 14, and because each equation is linear and homogeneous, closure under addition and scalar multiplication holds directly by *Theorem: Subspace Criterion*. Every $I = (I_1, I_2, I_3, I_4) \in U$ satisfies $I_1 = I_2 - I_3$ and $I_4 = I_2 + I_3$. Direct evaluation verifies $c_1, c_2, c_3, c_4 \in U$, and any $I \in U$ satisfies:
+>The zero vector $(0, 0, 0, 0)$ satisfies both equations of step 14, and because each equation is linear and homogeneous, closure under addition and scalar multiplication holds directly by the [[Proof of the Subspace Criterion|Subspace Criterion]]. Every $I = (I_1, I_2, I_3, I_4) \in U$ satisfies $I_1 = I_2 - I_3$ and $I_4 = I_2 + I_3$. Direct evaluation verifies $c_1, c_2, c_3, c_4 \in U$, and any $I \in U$ satisfies:
 >$$
 >\begin{gather}
 >(I_2 + I_3)c_1 - I_3 c_2 = (I_2 + I_3)(1, 1, 0, 1) - I_3(2, 1, -1, 0) = (I_2 - I_3, I_2, I_3, I_2 + I_3) = I \tag{16}
@@ -450,7 +449,7 @@ $$
 >The resulting list $c_1, c_2, e_1, e_2$ is a basis of $\mathbb{R}^4$.
 >
 >**Step 3: Complementary Fault Subspace and Unique Decomposition:**
->Define $W := \operatorname{span}(e_1, e_2) = \{(s, t, 0, 0) : s, t \in \mathbb{R}\}$. By the proof construction of *Theorem: Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces*, $\mathbb{R}^4 = U \oplus W$ (indeed, any $(s, t, 0, 0) \in U \cap W$ satisfies $s - t + 0 = 0$ and $t + 0 - 0 = 0$, forcing $s = t = 0$). Writing $I_{\text{meas}} = (5, 3, -1, 4)$ in the extended basis $c_1, c_2, e_1, e_2$ gives:
+>Define $W := \operatorname{span}(e_1, e_2) = \{(s, t, 0, 0) : s, t \in \mathbb{R}\}$. By the proof construction of Existence of Complementary Subspaces in Finite-Dimensional Vector Spaces, $\mathbb{R}^4 = U \oplus W$ (indeed, any $(s, t, 0, 0) \in U \cap W$ satisfies $s - t + 0 = 0$ and $t + 0 - 0 = 0$, forcing $s = t = 0$). Writing $I_{\text{meas}} = (5, 3, -1, 4)$ in the extended basis $c_1, c_2, e_1, e_2$ gives:
 >$$
 >\begin{gather}
 >(a_1 + 2a_2 + b_1,\; a_1 + a_2 + b_2,\; -a_2,\; a_1) = (5, 3, -1, 4) \tag{17}
@@ -462,7 +461,7 @@ $$
 >I_U = 4c_1 + c_2 = (6, 5, -1, 4) \in U, \qquad I_W = -e_1 - 2e_2 = (-1, -2, 0, 0) \in W \tag{18}
 >\end{gather}
 >$$
->By *Theorem: Unique Representation Criterion for a Basis*, $(4, 1, -1, -2)$ are the unique basis coordinates of $I_{\text{meas}}$, and step 18 uniquely isolates the conserved circulating current $I_U$ from the fault leakage $I_W$.
+>By the Unique Representation Criterion for a Basis, $(4, 1, -1, -2)$ are the unique basis coordinates of $I_{\text{meas}}$, and step 18 uniquely isolates the conserved circulating current $I_U$ from the fault leakage $I_W$.
 
 >[!example]- Example: Lagrange Interpolation Basis for Thermal Sensor Calibration (Aerospace Telemetry)
 >
@@ -476,9 +475,9 @@ $$
 >Flight telemetry records the three station temperatures $T(-1) = 120\text{ K}$, $T(0) = 160\text{ K}$, and $T(1) = 240\text{ K}$.
 >
 >**Problem Statement:**
->1. Prove directly via *Theorem: Unique Representation Criterion for a Basis* that $\ell_0, \ell_1, \ell_2$ in step 19 is a basis of $\mathcal{P}_2(\mathbb{R})$.
+>1. Prove directly via the Unique Representation Criterion for a Basis that $\ell_0, \ell_1, \ell_2$ in step 19 is a basis of $\mathcal{P}_2(\mathbb{R})$.
 >2. Determine the unique calibration polynomial $T \in \mathcal{P}_2(\mathbb{R})$ matching the telemetry readings, and express $T$ in both the Lagrange basis $\ell_0, \ell_1, \ell_2$ and the standard monomial basis $1, z, z^2$.
->3. Define the cumulative partial-sum polynomials $w_1 := \ell_0$, $w_2 := \ell_0 + \ell_1$, and $w_3 := \ell_0 + \ell_1 + \ell_2$. Invoke *Corollary: Basis Preservation under Partial-Sum Transformations* to prove that $w_1, w_2, w_3$ is a basis of $\mathcal{P}_2(\mathbb{R})$, simplify $w_3(z)$ explicitly, and find the unique coordinates $(d_1, d_2, d_3)$ of $T$ in the basis $w_1, w_2, w_3$.
+>3. Define the cumulative partial-sum polynomials $w_1 := \ell_0$, $w_2 := \ell_0 + \ell_1$, and $w_3 := \ell_0 + \ell_1 + \ell_2$. Invoke Basis Preservation under Partial-Sum Transformations to prove that $w_1, w_2, w_3$ is a basis of $\mathcal{P}_2(\mathbb{R})$, simplify $w_3(z)$ explicitly, and find the unique coordinates $(d_1, d_2, d_3)$ of $T$ in the basis $w_1, w_2, w_3$.
 >
 >**Solution:**
 >
@@ -495,7 +494,7 @@ $$
 >(a_0 - a_1 + a_2)\left(\frac{1}{2}z^2 - \frac{1}{2}z\right) + a_0(1 - z^2) + (a_0 + a_1 + a_2)\left(\frac{1}{2}z^2 + \frac{1}{2}z\right) &= a_0 + a_1 z + a_2 z^2 = p(z) \tag{21}
 >\end{align}
 >$$
->Because step 20 and step 21 show that every $p \in \mathcal{P}_2(\mathbb{R})$ has one and only one representation as a linear combination of $\ell_0, \ell_1, \ell_2$, *Theorem: Unique Representation Criterion for a Basis* establishes that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$.
+>Because step 20 and step 21 show that every $p \in \mathcal{P}_2(\mathbb{R})$ has one and only one representation as a linear combination of $\ell_0, \ell_1, \ell_2$, the Unique Representation Criterion for a Basis establishes that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$.
 >
 >**Step 2: Unique Telemetry Reconstruction:**
 >Substituting the measured temperatures $T(-1) = 120$, $T(0) = 160$, and $T(1) = 240$ into step 20 gives the unique Lagrange-basis expansion:
@@ -513,7 +512,7 @@ $$
 >Evaluating step 23 confirms $T(-1) = 120$, $T(0) = 160$, and $T(1) = 240$.
 >
 >**Step 3: Partial-Sum Basis Transformation:**
->Because $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$, *Corollary: Basis Preservation under Partial-Sum Transformations* proves immediately that $w_1 = \ell_0$, $w_2 = \ell_0 + \ell_1$, and $w_3 = \ell_0 + \ell_1 + \ell_2$ form a basis of $\mathcal{P}_2(\mathbb{R})$. Adding the three formulas in step 19 gives:
+>Because $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$, Basis Preservation under Partial-Sum Transformations proves immediately that $w_1 = \ell_0$, $w_2 = \ell_0 + \ell_1$, and $w_3 = \ell_0 + \ell_1 + \ell_2$ form a basis of $\mathcal{P}_2(\mathbb{R})$. Adding the three formulas in step 19 gives:
 >$$
 >\begin{gather}
 >w_3(z) = \left(\frac{1}{2}z^2 - \frac{1}{2}z\right) + (1 - z^2) + \left(\frac{1}{2}z^2 + \frac{1}{2}z\right) = 1 \tag{24}
@@ -540,8 +539,8 @@ $$
 >
 >**Problem Statement:**
 >1. Exhibit a basis of $U$ in step 25, a basis of $W_1$, and a basis of $W_2$ in step 26, and verify that $W_1 \neq W_2$.
->2. Prove via *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* that both $\mathbb{R}^3 = U \oplus W_1$ and $\mathbb{R}^3 = U \oplus W_2$ hold.
->3. Apply *Proposition: Concatenation of Bases for Direct Sums* to construct two resulting bases $B_1$ and $B_2$ of $\mathbb{R}^3$, and compare the unique decompositions of $x = (2, 5, 8)$ across $U \oplus W_1$ and $U \oplus W_2$.
+>2. Prove via the [[Proof of Intersection Criterion for Direct Sums of Two Subspaces|Intersection Criterion for Direct Sums of Two Subspaces]] that both $\mathbb{R}^3 = U \oplus W_1$ and $\mathbb{R}^3 = U \oplus W_2$ hold.
+>3. Apply Concatenation of Bases for Direct Sums to construct two resulting bases $B_1$ and $B_2$ of $\mathbb{R}^3$, and compare the unique decompositions of $x = (2, 5, 8)$ across $U \oplus W_1$ and $U \oplus W_2$.
 >
 >**Solution:**
 >
@@ -549,7 +548,7 @@ $$
 >Because $(1, 1, 1) \neq (0, 0, 0)$, the single-vector list $u_1 := (1, 1, 1)$ is linearly independent and spans $U$ in step 25, forming a basis of $U$. From item 6 of *Example: Bases and Non-Bases in $\mathbb{F}^n$, Subspaces, and $\mathcal{P}_m(\mathbb{F})$*, the list $w_1 := (1, -1, 0), w_2 := (1, 0, -1)$ is a basis of the zero-sum vibrational subspace $W_1$. For $W_2$ in step 26, every $(0, x_2, x_3) \in W_2$ equals $x_2(0, 1, 0) + x_3(0, 0, 1)$ and $a_2(0, 1, 0) + a_3(0, 0, 1) = (0, 0, 0)$ forces $a_2 = a_3 = 0$, so $e_2 := (0, 1, 0), e_3 := (0, 0, 1)$ is a basis of $W_2$. Because $w_1 = (1, -1, 0) \in W_1$ has first coordinate $1 \neq 0$, $w_1 \notin W_2$, proving $W_1 \neq W_2$.
 >
 >**Step 2: Direct-Sum Proofs for Both Complements:**
->Apply *Theorem: Intersection Criterion for Direct Sums of Two Subspaces* to both pairs:
+>Apply the [[Proof of Intersection Criterion for Direct Sums of Two Subspaces|Intersection Criterion for Direct Sums of Two Subspaces]] to both pairs:
 >- *Pair $(U, W_1)$:* For any $(x_1, x_2, x_3) \in \mathbb{R}^3$, setting $c := \frac{x_1 + x_2 + x_3}{3}$ decomposes:
 >$$
 >\begin{gather}
@@ -566,7 +565,7 @@ $$
 >If $(c, c, c) \in U \cap W_2$, membership in $W_2$ forces the first coordinate $c = 0$, giving $U \cap W_2 = \{0_{\mathbb{R}^3}\}$. Thus $\mathbb{R}^3 = U \oplus W_2$.
 >
 >**Step 3: Concatenated Bases and Distinct Rigid-Body Projections:**
->By *Proposition: Concatenation of Bases for Direct Sums*, concatenating the bases of $U$ with those of $W_1$ and $W_2$ certifies both:
+>By Concatenation of Bases for Direct Sums, concatenating the bases of $U$ with those of $W_1$ and $W_2$ certifies both:
 >- $B_1$: $(1, 1, 1),\, (1, -1, 0),\, (1, 0, -1)$
 >- $B_2$: $(1, 1, 1),\, (0, 1, 0),\, (0, 0, 1)$
 >
@@ -587,7 +586,7 @@ $$
 >[!example]- Example: Complexified Harmonic Polarization Phasors (Electromagnetism and Optics)
 >
 >**Premise:**
->Monochromatic plane-wave electric fields transverse to the propagation axis have real instantaneous transverse amplitudes in $V := \mathbb{R}^2$ and harmonic complex phasor representations in the complexification $(\mathbb{R}^2)_{\mathbb{C}}$ defined in [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]], whose elements are written $u + iv$ ($u, v \in \mathbb{R}^2$) with zero vector $0_{\mathbb{R}^2} + i0_{\mathbb{R}^2}$ and complex scalar multiplication $(a + bi)(u + iv) = (au - bv) + i(av + bu)$.
+>Monochromatic plane-wave electric fields transverse to the propagation axis have real instantaneous transverse amplitudes in $V := \mathbb{R}^2$ and harmonic complex phasor representations in the [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|complexification]] $(\mathbb{R}^2)_{\mathbb{C}}$, whose elements are written $u + iv$ ($u, v \in \mathbb{R}^2$) with zero vector $0_{\mathbb{R}^2} + i0_{\mathbb{R}^2}$ and complex scalar multiplication $(a + bi)(u + iv) = (au - bv) + i(av + bu)$.
 >
 >Consider the diagonal real linear-polarization vectors $p_1 := (1, 1)$ and $p_2 := (1, -1)$ in $\mathbb{R}^2$, the standard vectors $e_1 := (1, 0)$ and $e_2 := (0, 1)$ in $\mathbb{R}^2$, and the concrete elliptically polarized phasor:
 >$$
@@ -597,14 +596,14 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Prove that $p_1, p_2$ is a basis of $\mathbb{R}^2$ (as a real vector space), and apply *Proposition: Basis Preservation under Complexification* to conclude that $\tilde{p}_1 := p_1 + i0_{\mathbb{R}^2}$ and $\tilde{p}_2 := p_2 + i0_{\mathbb{R}^2}$ form a basis of $(\mathbb{R}^2)_{\mathbb{C}}$ (as a complex vector space).
+>1. Prove that $p_1, p_2$ is a basis of $\mathbb{R}^2$ (as a real vector space), and apply Basis Preservation under Complexification to conclude that $\tilde{p}_1 := p_1 + i0_{\mathbb{R}^2}$ and $\tilde{p}_2 := p_2 + i0_{\mathbb{R}^2}$ form a basis of $(\mathbb{R}^2)_{\mathbb{C}}$ (as a complex vector space).
 >2. Find the unique complex coordinates $(z_1, z_2) \in \mathbb{C}^2$ representing the phasor $E$ in step 31 relative to the complexified basis $\tilde{p}_1, \tilde{p}_2$.
->3. Define the helical polarization vectors $c_+ := e_1 + i e_2 = (1, 0) + i(0, 1)$ and $c_- := e_1 + i(-e_2) = (1, 0) + i(0, -1)$ and the complex subspaces $V_+ := \operatorname{span}(c_+)$ and $V_- := \operatorname{span}(c_-)$ of $(\mathbb{R}^2)_{\mathbb{C}}$. Prove that $(\mathbb{R}^2)_{\mathbb{C}} = V_+ \oplus V_-$, deduce via *Proposition: Concatenation of Bases for Direct Sums* that $c_+, c_-$ is a basis of $(\mathbb{R}^2)_{\mathbb{C}}$, and decompose $E$ in step 31 uniquely across $V_+ \oplus V_-$.
+>3. Define the helical polarization vectors $c_+ := e_1 + i e_2 = (1, 0) + i(0, 1)$ and $c_- := e_1 + i(-e_2) = (1, 0) + i(0, -1)$ and the complex subspaces $V_+ := \operatorname{span}(c_+)$ and $V_- := \operatorname{span}(c_-)$ of $(\mathbb{R}^2)_{\mathbb{C}}$. Prove that $(\mathbb{R}^2)_{\mathbb{C}} = V_+ \oplus V_-$, deduce via Concatenation of Bases for Direct Sums that $c_+, c_-$ is a basis of $(\mathbb{R}^2)_{\mathbb{C}}$, and decompose $E$ in step 31 uniquely across $V_+ \oplus V_-$.
 >
 >**Solution:**
 >
 >**Step 1: Real Diagonal Basis and Complexified Lift:**
->Every $(x_1, x_2) \in \mathbb{R}^2$ expands as $\frac{x_1 + x_2}{2}(1, 1) + \frac{x_1 - x_2}{2}(1, -1)$, so $p_1, p_2$ spans $\mathbb{R}^2$. Because $(1, -1)$ is not a real scalar multiple of $(1, 1)$, $p_1, p_2$ is linearly independent and hence a basis of $\mathbb{R}^2$. By *Proposition: Basis Preservation under Complexification*, the embedded real-slice vectors:
+>Every $(x_1, x_2) \in \mathbb{R}^2$ expands as $\frac{x_1 + x_2}{2}(1, 1) + \frac{x_1 - x_2}{2}(1, -1)$, so $p_1, p_2$ spans $\mathbb{R}^2$. Because $(1, -1)$ is not a real scalar multiple of $(1, 1)$, $p_1, p_2$ is linearly independent and hence a basis of $\mathbb{R}^2$. By Basis Preservation under Complexification, the embedded real-slice vectors:
 >$$
 >\begin{gather}
 >\tilde{p}_1 := (1, 1) + i(0, 0), \qquad \tilde{p}_2 := (1, -1) + i(0, 0) \tag{32}
@@ -619,7 +618,7 @@ $$
 >\big(a_1(1, 1) + a_2(1, -1)\big) + i\big(b_1(1, 1) + b_2(1, -1)\big) = (3, 1) + i(-1, 5) \tag{33}
 >\end{gather}
 >$$
->Equating real and imaginary channels in step 33 gives $a_1 + a_2 = 3$, $a_1 - a_2 = 1$ (forcing $a_1 = 2$, $a_2 = 1$) and $b_1 + b_2 = -1$, $b_1 - b_2 = 5$ (forcing $b_1 = 2$, $b_2 = -3$). By *Theorem: Unique Representation Criterion for a Basis*, the unique complex coordinates of $E$ in $\tilde{p}_1, \tilde{p}_2$ are $z_1 = 2 + 2i$ and $z_2 = 1 - 3i$, giving:
+>Equating real and imaginary channels in step 33 gives $a_1 + a_2 = 3$, $a_1 - a_2 = 1$ (forcing $a_1 = 2$, $a_2 = 1$) and $b_1 + b_2 = -1$, $b_1 - b_2 = 5$ (forcing $b_1 = 2$, $b_2 = -3$). By the Unique Representation Criterion for a Basis, the unique complex coordinates of $E$ in $\tilde{p}_1, \tilde{p}_2$ are $z_1 = 2 + 2i$ and $z_2 = 1 - 3i$, giving:
 >$$
 >\begin{gather}
 >E = (2 + 2i)\tilde{p}_1 + (1 - 3i)\tilde{p}_2 \tag{34}
@@ -639,7 +638,7 @@ $$
 >\alpha_+ = \frac{u_1 + v_2}{2}, \quad \alpha_- = \frac{u_1 - v_2}{2}, \quad \beta_+ = \frac{v_1 - u_2}{2}, \quad \beta_- = \frac{v_1 + u_2}{2} \tag{36}
 >\end{gather}
 >$$
->Because step 36 generates every element of $(\mathbb{R}^2)_{\mathbb{C}}$ as a sum in $V_+ + V_-$ and forces $z_+ = z_- = 0$ when $u + iv = 0_{\mathbb{R}^2} + i0_{\mathbb{R}^2}$, *Theorem: Zero-Representation Criterion for Direct Sums* in [[Chapter 3 - Subspaces, Sums, and Direct Sums]] proves $(\mathbb{R}^2)_{\mathbb{C}} = V_+ \oplus V_-$. Since $c_+$ is a nonzero vector spanning $V_+$ and $c_-$ is a nonzero vector spanning $V_-$, $c_+$ is a basis of $V_+$ and $c_-$ is a basis of $V_-$, so *Proposition: Concatenation of Bases for Direct Sums* confirms that $c_+, c_-$ is a basis of $(\mathbb{R}^2)_{\mathbb{C}}$. Finally, evaluating step 36 on $E = (3, 1) + i(-1, 5)$ produces $\alpha_+ = 4$, $\beta_+ = -1$, $\alpha_- = -1$, and $\beta_- = 0$, giving the unique helical decomposition:
+>Because step 36 generates every element of $(\mathbb{R}^2)_{\mathbb{C}}$ as a sum in $V_+ + V_-$ and forces $z_+ = z_- = 0$ when $u + iv = 0_{\mathbb{R}^2} + i0_{\mathbb{R}^2}$, the [[Proof of Zero-Representation Criterion for Direct Sums|Zero-Representation Criterion for Direct Sums]] proves $(\mathbb{R}^2)_{\mathbb{C}} = V_+ \oplus V_-$. Since $c_+$ is a nonzero vector spanning $V_+$ and $c_-$ is a nonzero vector spanning $V_-$, $c_+$ is a basis of $V_+$ and $c_-$ is a basis of $V_-$, so Concatenation of Bases for Direct Sums confirms that $c_+, c_-$ is a basis of $(\mathbb{R}^2)_{\mathbb{C}}$. Finally, evaluating step 36 on $E = (3, 1) + i(-1, 5)$ produces $\alpha_+ = 4$, $\beta_+ = -1$, $\alpha_- = -1$, and $\beta_- = 0$, giving the unique helical decomposition:
 >$$
 >\begin{gather}
 >E = (4 - i)c_+ + (-1)c_- = \big((4, 1) + i(-1, 4)\big) + \big((-1, 0) + i(0, 1)\big) \tag{37}

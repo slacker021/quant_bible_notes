@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional inner product space over $\mathbb{F}$ with $n := \dim V \ge 0$ and additive identity $0_V \in V$ ([[Chapter 1 - Inner Products and Norms]]), let $B := \{v \in V : \|v\|_V < 1\}$ denote the open unit ball in $V$, and let $T \in \mathcal{L}(V)$ be an invertible operator. Recall that for any orthonormal basis $(f_1, \dots, f_n)$ of $V$ and positive real numbers $s_1, \dots, s_n > 0$, the ellipsoid with principal axes $s_1 f_1, \dots, s_n f_n$ is
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product space]] over $\mathbb{F}$ with $n := \dim V \ge 0$ and additive identity $0_V \in V$, let $B := \{v \in V : \|v\|_V < 1\}$ denote the open unit ball in $V$, and let $T \in \mathcal{L}(V)$ be an invertible operator. Recall that for any orthonormal basis $(f_1, \dots, f_n)$ of $V$ and positive real numbers $s_1, \dots, s_n > 0$, the ellipsoid with principal axes $s_1 f_1, \dots, s_n f_n$ is
 $$
 \mathcal{E}(s_1 f_1, \dots, s_n f_n) := \left\{v \in V : \sum_{k=1}^n \frac{|\langle v, f_k \rangle_V|^2}{s_k^2} < 1\right\}.
 $$
@@ -9,17 +9,17 @@ Taking $V = \mathbb{R}^2$ with the Euclidean inner product and $T(x_1, x_2) := (
 
 ---
 ### Boundary Case ($n = 0$)
-If $n = \dim V = 0$, then $V = \{0_V\}$ ([[Proof of Uniqueness of Basis Classification]]), $B = \{0_V\}$, and the empty-sum convention yields $\mathcal{E}() = \{0_V\}$ as the unique ellipsoid in $V$. Because $T 0_V = 0_V$, $T(B) = \{0_V\} = \mathcal{E}()$ and $T(\mathcal{E}()) = \{0_V\} = \mathcal{E}()$. Assume henceforth that $n \ge 1$.
+If $n = \dim V = 0$, then [[Proof of Uniqueness of Basis Classification|$V = \{0_V\}$]], $B = \{0_V\}$, and the empty-sum convention yields $\mathcal{E}() = \{0_V\}$ as the unique ellipsoid in $V$. Because $T 0_V = 0_V$, $T(B) = \{0_V\} = \mathcal{E}()$ and $T(\mathcal{E}()) = \{0_V\} = \mathcal{E}()$. Assume henceforth that $n \ge 1$.
 
 ---
 ### Image of the Unit Ball $B$
-Because $T \in \mathcal{L}(V)$ is invertible on the $n$-dimensional space $V$, part (b) of [[Proof of Rank, Injectivity, and Surjectivity via Positive Singular Values]] implies that $T$ has exactly $n$ positive singular values $s_1 \ge \dots \ge s_n > 0$. By [[Proof of Singular Value Decomposition for Linear Maps]], there exist orthonormal bases $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ of $V$ such that
+Because $T \in \mathcal{L}(V)$ is invertible on the $n$-dimensional space $V$, [[Proof of Rank, Injectivity, and Surjectivity via Positive Singular Values|the rank-singular-value characterization]] implies that $T$ has exactly $n$ positive singular values $s_1 \ge \dots \ge s_n > 0$. By [[Proof of Singular Value Decomposition for Linear Maps|the singular value decomposition]], there exist orthonormal bases $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ of $V$ such that
 $$
 \begin{gather}
 Tv = \sum_{k=1}^n s_k \langle v, e_k \rangle_V f_k \qquad \forall v \in V. \tag{1}
 \end{gather}
 $$
-To prove $T(B) \subseteq \mathcal{E}(s_1 f_1, \dots, s_n f_n)$, let $v \in B$, so $\|v\|_V < 1$. By step 1 and orthonormality of $(f_1, \dots, f_n)$, $\langle Tv, f_k \rangle_V = s_k \langle v, e_k \rangle_V$ for every $k \in \{1, \dots, n\}$. Dividing by $s_k > 0$ and applying Parseval's identity for $(e_1, \dots, e_n)$ ([[Proof of Fourier Expansion, Parseval's Identity, and Inner-Product Coordinates]]) yields
+To prove $T(B) \subseteq \mathcal{E}(s_1 f_1, \dots, s_n f_n)$, let $v \in B$, so $\|v\|_V < 1$. By step 1 and orthonormality of $(f_1, \dots, f_n)$, $\langle Tv, f_k \rangle_V = s_k \langle v, e_k \rangle_V$ for every $k \in \{1, \dots, n\}$. Dividing by $s_k > 0$ and applying [[Proof of Fourier Expansion, Parseval's Identity, and Inner-Product Coordinates|Parseval's identity]] for $(e_1, \dots, e_n)$ yields
 $$
 \sum_{k=1}^n \frac{|\langle Tv, f_k \rangle_V|^2}{s_k^2} = \sum_{k=1}^n |\langle v, e_k \rangle_V|^2 = \|v\|_V^2 < 1,
 $$
@@ -33,7 +33,7 @@ By orthonormality of $(e_1, \dots, e_n)$ and the defining inequality of $\mathca
 $$
 \|v\|_V^2 = \sum_{k=1}^n \frac{|\langle w, f_k \rangle_V|^2}{s_k^2} < 1,
 $$
-so $\|v\|_V < 1$ and $v \in B$. Applying step 1 to $v$ and invoking Fourier expansion in the orthonormal basis $(f_1, \dots, f_n)$ ([[Proof of Fourier Expansion, Parseval's Identity, and Inner-Product Coordinates]]) produces
+so $\|v\|_V < 1$ and $v \in B$. Applying step 1 to $v$ and invoking [[Proof of Fourier Expansion, Parseval's Identity, and Inner-Product Coordinates|Fourier expansion]] in the orthonormal basis $(f_1, \dots, f_n)$ produces
 $$
 Tv = \sum_{k=1}^n s_k \langle v, e_k \rangle_V f_k = \sum_{k=1}^n s_k \left(\frac{\langle w, f_k \rangle_V}{s_k}\right) f_k = \sum_{k=1}^n \langle w, f_k \rangle_V f_k = w,
 $$

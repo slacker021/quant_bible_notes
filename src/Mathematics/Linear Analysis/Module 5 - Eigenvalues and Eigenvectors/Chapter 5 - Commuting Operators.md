@@ -2,9 +2,9 @@
 dg-publish: true
 ---
 # Commuting Operators
-Unlike scalar multiplication in $\mathbb{R}$ or $\mathbb{C}$, operator composition in $\mathcal{L}(V)$ fails to commute whenever $\dim V \ge 2$ ([[Proof of Noncommutativity of the Operator Space in Dimension Exceeding One]]); indeed, only scalar multiples $\lambda I_V$ commute with every operator on $V$ ([[Proof of Center of the Operator Algebra]]). When two or more operators *do* happen to commute, however, their spectral geometries lock together: every eigenspace, polynomial null space, and polynomial range of one operator becomes invariant under the other, unlocking simultaneous diagonalization of diagonalizable families, common eigenvectors and simultaneous upper-triangularization over $\mathbb{C}$, and exact spectral additivity and multiplicativity.
+Unlike scalar multiplication in $\mathbb{R}$ or $\mathbb{C}$, operator composition in $\mathcal{L}(V)$ [[Proof of Noncommutativity of the Operator Space in Dimension Exceeding One|fails to commute]] whenever $\dim V \ge 2$; indeed, only scalar multiples $\lambda I_V$ [[Proof of Center of the Operator Algebra|commute with every operator]] on $V$. When two or more operators *do* happen to commute, however, their spectral geometries lock together: every eigenspace, polynomial null space, and polynomial range of one operator becomes invariant under the other, unlocking simultaneous diagonalization of diagonalizable families, common eigenvectors and simultaneous upper-triangularization over $\mathbb{C}$, and exact spectral additivity and multiplicativity.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Scalar Fields and Coordinate Spaces]], $V$ denotes a vector space over $\mathbb{F}$ (assumed finite-dimensional whenever matrix representations or dimensions are invoked), and $\mathcal{L}(V)$, $I_V$, $\sigma(T)$, $p(T)$, $p_T$, $\mathcal{M}\big(T, (v_1, \dots, v_n)\big)$, and $E(\lambda, T)$ retain their meanings from [[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 1 - Invariant Subspaces]], [[Chapter 2 - The Minimal Polynomial]], [[Chapter 3 - Upper-Triangular Matrices]], and [[Chapter 4 - Diagonalizable Operators]]. Building upon [[Chapter 3 - Subspaces, Sums, and Direct Sums]], [[Chapter 1 - Span and Linear Independence]], [[Chapter 2 - Bases]], [[Chapter 3 - Dimension]], [[Chapter 2 - Null Spaces and Ranges]], [[Chapter 3 - Matrices]], [[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 6 - Duality]], [[Chapter 1 - Polynomials and Factorization]], and Chapters 1–4 of Module 5, this chapter formalizes commutativity and the commutator bracket, establishes matrix and dual equivalences, proves subspace invariance and simultaneous diagonalizability for pairs and arbitrary families, derives common-eigenvector and simultaneous upper-triangular canonical forms over $\mathbb{C}$, and characterizes the spectra and joint range defects of commuting complex operators.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (as [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar fields]]), $V$ denotes a vector space over $\mathbb{F}$ (assumed finite-dimensional whenever matrix representations or dimensions are invoked), and $\mathcal{L}(V)$, $I_V$, $\sigma(T)$, $p(T)$, $p_T$, $\mathcal{M}\big(T, (v_1, \dots, v_n)\big)$, and $E(\lambda, T)$ retain their meanings from [[Chapter 1 - Vector Space of Linear Maps|linear maps]], [[Chapter 1 - Invariant Subspaces|invariant subspaces]], [[Chapter 2 - The Minimal Polynomial|minimal polynomials]], [[Chapter 3 - Upper-Triangular Matrices|upper-triangular matrices]], and [[Chapter 4 - Diagonalizable Operators|diagonalizable operators]]. Building upon [[Chapter 3 - Subspaces, Sums, and Direct Sums|direct sums]], [[Chapter 1 - Span and Linear Independence|linear independence]], [[Chapter 2 - Bases|bases]], [[Chapter 3 - Dimension|dimension]], [[Chapter 2 - Null Spaces and Ranges|null spaces and ranges]], [[Chapter 3 - Matrices|matrices]], [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]], [[Chapter 6 - Duality|duality]], [[Chapter 1 - Polynomials and Factorization|polynomials]], and Chapters 1–4 of Module 5, this chapter formalizes commutativity and the commutator bracket, establishes matrix and dual equivalences, proves subspace invariance and simultaneous diagonalizability for pairs and arbitrary families, derives common-eigenvector and simultaneous upper-triangular canonical forms over $\mathbb{C}$, and characterizes the spectra and joint range defects of commuting complex operators.
 
 ---
 # Commutativity, the Commutator Bracket, and Equivalences
@@ -23,7 +23,7 @@ $$
 \end{align}
 $$
 
-Two canonical sources of commutativity arise immediately from Module 5 Chapter 1: the identity operator $I_V$ (and more generally every scalar operator $\lambda I_V$, forming the center of $\mathcal{L}(V)$ by [[Proof of Center of the Operator Algebra]]) commutes with every $T \in \mathcal{L}(V)$, and for any fixed $T \in \mathcal{L}(V)$ and polynomials $p, q \in \mathcal{P}(\mathbb{F})$, the polynomial operators $p(T)$ and $q(T)$ commute by *Theorem: Linearity, Multiplicativity, and Similarity Equivariance of Operator Polynomial Evaluation* in [[Chapter 1 - Invariant Subspaces]]. To measure the exact failure of two operators or matrices to commute, introduce their *commutator bracket*:
+Two canonical sources of commutativity arise immediately from Module 5 Chapter 1: the identity operator $I_V$ (and more generally every scalar operator $\lambda I_V$, forming the [[Proof of Center of the Operator Algebra|center]] of $\mathcal{L}(V)$) commutes with every $T \in \mathcal{L}(V)$, and for any fixed $T \in \mathcal{L}(V)$ and polynomials $p, q \in \mathcal{P}(\mathbb{F})$, the polynomial operators $p(T)$ and $q(T)$ commute by [[Chapter 1 - Invariant Subspaces|linearity, multiplicativity, and similarity equivariance of operator polynomial evaluation]]. To measure the exact failure of two operators or matrices to commute, introduce their *commutator bracket*:
 $$
 \begin{align}
 & \textbf{Definition: Commutator Bracket of Linear Operators} \\[5mm]
@@ -81,10 +81,10 @@ $$
 $$
 (see [[Proof of Subspace Invariance under Commuting Operators]])
 
-Setting $S = T$ in *Proposition: Subspace Invariance under Commuting Operators* recovers *Proposition: Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials* in [[Chapter 1 - Invariant Subspaces]] for $\operatorname{null} p(T)$ and $\operatorname{range} p(T)$. Here, however, the invariance crosses between *distinct* operators $S$ and $T$, preventing $T$ from scattering vectors out of the eigenspace slices of $S$.
+Setting $S = T$ in Subspace Invariance under Commuting Operators recovers [[Chapter 1 - Invariant Subspaces|invariance of null spaces, ranges, and subspaces under operator polynomials]] for $\operatorname{null} p(T)$ and $\operatorname{range} p(T)$. Here, however, the invariance crosses between *distinct* operators $S$ and $T$, preventing $T$ from scattering vectors out of the eigenspace slices of $S$.
 
 ### Simultaneous Diagonalizability for Pairs and Arbitrary Families
-By *Theorem: Equivalent Geometric Characterizations of Diagonalizability* ([[Chapter 4 - Diagonalizable Operators]]), a single diagonalizable operator $S$ splits $V$ as a direct sum $V = E(\lambda_1, S) \oplus \cdots \oplus E(\lambda_m, S)$. If a second diagonalizable operator $T$ commutes with $S$, *Proposition: Subspace Invariance under Commuting Operators* forces each slice $E(\lambda_k, S)$ to be $T$-invariant, and *Theorem: Restriction, Invariant Lattice, Quotient, and Dual Diagonalizability* ([[Chapter 4 - Diagonalizable Operators]]) certifies that $T|_{E(\lambda_k, S)}$ remains diagonalizable, supplying a basis of joint eigenvectors inside each eigenspace slice. By exploiting the finite dimensionality of $\mathcal{L}(V)$ ($\dim \mathcal{L}(V) = (\dim V)^2$), this pairwise argument extends seamlessly to arbitrary—even uncountably infinite—pairwise commuting families of diagonalizable operators:
+By the [[Chapter 4 - Diagonalizable Operators|equivalent geometric characterizations of diagonalizability]], a single diagonalizable operator $S$ splits $V$ as a direct sum $V = E(\lambda_1, S) \oplus \cdots \oplus E(\lambda_m, S)$. If a second diagonalizable operator $T$ commutes with $S$, Subspace Invariance under Commuting Operators forces each slice $E(\lambda_k, S)$ to be $T$-invariant, and [[Chapter 4 - Diagonalizable Operators|restriction, invariant lattice, quotient, and dual diagonalizability]] certifies that $T|_{E(\lambda_k, S)}$ remains diagonalizable, supplying a basis of joint eigenvectors inside each eigenspace slice. By exploiting the finite dimensionality of $\mathcal{L}(V)$ ($\dim \mathcal{L}(V) = (\dim V)^2$), this pairwise argument extends seamlessly to arbitrary—even uncountably infinite—pairwise commuting families of diagonalizable operators:
 $$
 \begin{align}
 & \textbf{Theorem: Simultaneous Diagonalizability of Commuting Families} \\[5mm]
@@ -99,7 +99,7 @@ $$
 (see [[Proof of Simultaneous Diagonalizability of Commuting Families]])
 
 ```easy-tikz
-title $\text{Commuting Operator } T \text{ Preserving Eigenspace Slices } E(\lambda_k, S)$
+title $\text{Commuting } T \text{ Preserves Eigenspaces } E(\lambda_k, S)$
 xlabel $x_1$
 ylabel $x_2$
 show x from -1.0 to 6.8 and y from -0.8 to 4.8
@@ -116,16 +116,16 @@ mark (2.4, 0.8), in teal, large
 mark (5.1, 1.7), in teal, large
 mark (0.9, 1.8), in orange, large
 mark (1.8, 3.6), in orange, large
-write "$E(\\lambda_1, S)$" at (6.0, 2.25) in teal, above
-write "$E(\\lambda_2, S)$" at (2.05, 4.25) in orange, right
+write "$E(\\lambda_1, S)$" at (5.4, 2.15) in teal, above
+write "$E(\\lambda_2, S)$" at (2.35, 4.35) in orange, right
 write "$v_1$" at (2.3, 0.45) in teal, below
-write "$Tv_1 = \\mu_1 v_1 \\in E(\\lambda_1, S)$" at (4.85, 1.3) in teal, below
+write "$Tv_1 = \\mu_1 v_1 \\in E(\\lambda_1, S)$" at (4.85, 0.95) in teal, below
 write "$v_2$" at (0.55, 1.8) in orange, left
-write "$Tv_2 = \\mu_2 v_2 \\in E(\\lambda_2, S)$" at (1.55, 3.55) in orange, left
+write "$Tv_2 = \\mu_2 v_2 \\in E(\\lambda_2, S)$" at (2.05, 3.5) in orange, right
 ```
 
 >[!danger]+ Intuition: Refining Coarse Eigenspaces Without Crossing Slices
->An operator $S$ with a repeated eigenvalue $\lambda_k$ ($\dim E(\lambda_k, S) \ge 2$) leaves a degree of rotational freedom inside $E(\lambda_k, S)$: any basis of $E(\lambda_k, S)$ diagonalizes $S|_{E(\lambda_k, S)}$. When $T$ commutes with $S$, *Proposition: Subspace Invariance under Commuting Operators* prevents $T$ from mapping vectors out of $E(\lambda_k, S)$, so diagonalizing $T|_{E(\lambda_k, S)}$ merely selects a *preferred* basis inside each slice without disturbing the diagonal action of $S$.
+>An operator $S$ with a repeated eigenvalue $\lambda_k$ ($\dim E(\lambda_k, S) \ge 2$) leaves a degree of rotational freedom inside $E(\lambda_k, S)$: any basis of $E(\lambda_k, S)$ diagonalizes $S|_{E(\lambda_k, S)}$. When $T$ commutes with $S$, Subspace Invariance under Commuting Operators prevents $T$ from mapping vectors out of $E(\lambda_k, S)$, so diagonalizing $T|_{E(\lambda_k, S)}$ merely selects a *preferred* basis inside each slice without disturbing the diagonal action of $S$.
 
 >[!warning]+ Warning: What Commutativity Does Not Guarantee
 >Even when $S, T \in \mathcal{L}(V)$ commute and are simultaneously diagonalizable, two natural assumptions fail in general:
@@ -136,7 +136,7 @@ write "$Tv_2 = \\mu_2 v_2 \\in E(\\lambda_2, S)$" at (1.55, 3.55) in orange, lef
 # Common Eigenvectors and Simultaneous Triangularization over $\mathbb{C}$
 
 ### Common Eigenvectors for Commuting Complex Families
-Over $\mathbb{C}$, non-diagonalizable commuting operators need not admit a common eigenbasis, because neither operator need have an eigenbasis at all. Nevertheless, because every operator on a finite-dimensional nonzero complex vector space possesses at least one eigenvalue (*Theorem: Existence of Eigenvalues on Finite-Dimensional Complex Vector Spaces* in [[Chapter 2 - The Minimal Polynomial]]), restricting $T$ to a single nonzero eigenspace $E(\lambda, S)$ immediately yields a *common eigenvector*—a conclusion that extends via finite dimensionality of $\mathcal{L}(V)$ to any pairwise commuting subset of $\mathcal{L}(V)$:
+Over $\mathbb{C}$, non-diagonalizable commuting operators need not admit a common eigenbasis, because neither operator need have an eigenbasis at all. Nevertheless, because every operator on a finite-dimensional nonzero complex vector space possesses at least one eigenvalue by the [[Chapter 2 - The Minimal Polynomial|existence of eigenvalues on finite-dimensional complex vector spaces]], restricting $T$ to a single nonzero eigenspace $E(\lambda, S)$ immediately yields a *common eigenvector*—a conclusion that extends via finite dimensionality of $\mathcal{L}(V)$ to any pairwise commuting subset of $\mathcal{L}(V)$:
 $$
 \begin{align}
 & \textbf{Theorem: Common Eigenvector for Complex Commuting Families} \\[5mm]
@@ -163,7 +163,7 @@ $$
 $$
 (see [[Proof of Simultaneous Upper-Triangularizability over C]])
 
-When one of two commuting complex operators is diagonalizable while the other is arbitrary (possibly defective), combining eigenspace invariance with single-operator complex upper-triangularization (*Theorem: Complex Upper- and Lower-Triangularizability* in [[Chapter 3 - Upper-Triangular Matrices]]) yields a sharper *mixed* canonical form:
+When one of two commuting complex operators is diagonalizable while the other is arbitrary (possibly defective), combining eigenspace invariance with single-operator [[Chapter 3 - Upper-Triangular Matrices|complex upper- and lower-triangularizability]] yields a sharper *mixed* canonical form:
 $$
 \begin{align}
 & \textbf{Proposition: Mixed Diagonal and Upper-Triangular Canonical Form} \\[5mm]
@@ -178,7 +178,7 @@ $$
 # Spectra and Joint Range Defects of Commuting Operators
 
 ### Eigenvalues of Sums and Products over $\mathbb{C}$
-Because *Proposition: Subalgebra and Inverse Closure of Upper-Triangular Matrices* ([[Chapter 3 - Upper-Triangular Matrices]]) guarantees that sums and products of upper-triangular matrices remain upper triangular with entrywise sums and products on the main diagonal, placing commuting complex operators $S$ and $T$ into a single simultaneous upper-triangular basis locks every eigenvalue of $S + T$ and $ST$ to paired diagonal entries:
+Because [[Chapter 3 - Upper-Triangular Matrices|subalgebra and inverse closure of upper-triangular matrices]] guarantees that sums and products of upper-triangular matrices remain upper triangular with entrywise sums and products on the main diagonal, placing commuting complex operators $S$ and $T$ into a single simultaneous upper-triangular basis locks every eigenvalue of $S + T$ and $ST$ to paired diagonal entries:
 $$
 \begin{align}
 & \textbf{Theorem: Eigenvalues of Sums and Products of Commuting Operators} \\[5mm]
@@ -192,10 +192,10 @@ $$
 (see [[Proof of Eigenvalues of Sums and Products of Commuting Operators]])
 
 ```easy-tikz
-title $\text{Aligned Invariant Flag } V_k \text{ and Diagonal Extraction for } S + T \text{ and } ST$
+title $\text{Invariant Flag } V_k \text{ and Diagonals of } S + T, ST$
 xlabel $x_1$
 ylabel $x_2$
-show x from 0.0 to 13.0 and y from 0.0 to 6.8
+show x from 0.0 to 13.5 and y from 0.0 to 6.8
 axes on the edges
 equal scale
 size 12 x 8
@@ -233,23 +233,24 @@ write "$0$" at (9.35, 4.2) in orange, above
 write "$*$" at (10.4, 5.2) in orange, above
 draw an arrow from (6.7, 3.6) to (8.0, 2.8) in teal, thick
 draw an arrow from (9.9, 3.6) to (8.6, 2.8) in orange, thick
-draw a segment from (7.0, 0.6) to (7.0, 2.6) in purple, very thick
-draw a segment from (9.6, 0.6) to (9.6, 2.6) in purple, very thick
-draw a segment from (7.0, 2.6) to (7.25, 2.6) in purple, very thick
-draw a segment from (9.35, 2.6) to (9.6, 2.6) in purple, very thick
-draw a segment from (7.0, 0.6) to (7.25, 0.6) in purple, very thick
-draw a segment from (9.35, 0.6) to (9.6, 0.6) in purple, very thick
-draw a line from (7.25, 2) to (9.05, 0.7) in purple, dashed
-write "$\\alpha_k + \\beta_k,\\; \\alpha_k \\beta_k$" at (8.4, 1.75) in purple, small
-write "$0$" at (7.55, 0.9) in purple, above
-write "$\\mathcal{M}(S+T),\\; \\mathcal{M}(ST)$" at (9.5, 1.5) in purple, right
+draw a segment from (7.2, 0.6) to (7.2, 2.6) in purple, very thick
+draw a segment from (9.4, 0.6) to (9.4, 2.6) in purple, very thick
+draw a segment from (7.2, 2.6) to (7.45, 2.6) in purple, very thick
+draw a segment from (9.15, 2.6) to (9.4, 2.6) in purple, very thick
+draw a segment from (7.2, 0.6) to (7.45, 0.6) in purple, very thick
+draw a segment from (9.15, 0.6) to (9.4, 0.6) in purple, very thick
+draw a segment from (7.6, 2.3) to (9.0, 0.9) in purple, dashed
+write "$0$" at (7.75, 1.0) in purple, above
+write "$*$" at (8.8, 1.9) in purple, above
+write "$\\mathcal{M}(S+T):\\; \\alpha_k + \\beta_k$" at (9.65, 1.95) in purple, right
+write "$\\mathcal{M}(ST):\\; \\alpha_k \\beta_k$" at (9.65, 1.2) in purple, right
 ```
 
 >[!info]+ Remark: Strict Inclusion in Spectral Sum and Product Sets
->The inclusions in *Theorem: Eigenvalues of Sums and Products of Commuting Operators* can be strict, because $\sigma(S + T) = \{\alpha_k + \beta_k : 1 \le k \le n\}$ and $\sigma(ST) = \{\alpha_k \beta_k : 1 \le k \le n\}$ pair diagonal entries at the *same* basis index $k$ rather than across all Cartesian combinations $(\alpha_j, \beta_k)$. On $\mathbb{C}^2$, the commuting operators $S(z_1, z_2) := (z_1, 0)$ and $T(z_1, z_2) := (0, z_2)$ have $\sigma(S) = \sigma(T) = \{0, 1\}$, whereas $S + T = I_{\mathbb{C}^2}$ has $\sigma(S + T) = \{1\} \subsetneq \{0, 1, 2\}$ and $ST = 0_{\mathcal{L}(\mathbb{C}^2)}$ has $\sigma(ST) = \{0\} \subsetneq \{0, 1\}$.
+>The inclusions in Eigenvalues of Sums and Products of Commuting Operators can be strict, because $\sigma(S + T) = \{\alpha_k + \beta_k : 1 \le k \le n\}$ and $\sigma(ST) = \{\alpha_k \beta_k : 1 \le k \le n\}$ pair diagonal entries at the *same* basis index $k$ rather than across all Cartesian combinations $(\alpha_j, \beta_k)$. On $\mathbb{C}^2$, the commuting operators $S(z_1, z_2) := (z_1, 0)$ and $T(z_1, z_2) := (0, z_2)$ have $\sigma(S) = \sigma(T) = \{0, 1\}$, whereas $S + T = I_{\mathbb{C}^2}$ has $\sigma(S + T) = \{1\} \subsetneq \{0, 1, 2\}$ and $ST = 0_{\mathcal{L}(\mathbb{C}^2)}$ has $\sigma(ST) = \{0\} \subsetneq \{0, 1\}$.
 
 ### Joint Range Defect via Duality
-Dualizing a commuting complex pair $S, T \in \mathcal{L}(V)$ produces a commuting dual pair $S', T' \in \mathcal{L}(V')$ (*Proposition: Matrix and Dual Equivalence of Commutativity*). Extracting a common eigenvector $\varphi \in V' \setminus \{0_{V'}\}$ of $S'$ and $T'$ via *Theorem: Common Eigenvector for Complex Commuting Families* places $\varphi$ in the joint annihilator of $\operatorname{range}(S - \alpha I_V)$ and $\operatorname{range}(T - \lambda I_V)$, forcing the sum of those two ranges to remain strictly smaller than $V$:
+Dualizing a commuting complex pair $S, T \in \mathcal{L}(V)$ produces a commuting dual pair $S', T' \in \mathcal{L}(V')$ by Matrix and Dual Equivalence of Commutativity. Extracting a common eigenvector $\varphi \in V' \setminus \{0_{V'}\}$ of $S'$ and $T'$ via Common Eigenvector for Complex Commuting Families places $\varphi$ in the joint annihilator of $\operatorname{range}(S - \alpha I_V)$ and $\operatorname{range}(T - \lambda I_V)$, forcing the sum of those two ranges to remain strictly smaller than $V$:
 $$
 \begin{align}
 & \textbf{Corollary: Joint Range Defect of Commuting Complex Operators} \\[5mm]
@@ -261,9 +262,9 @@ $$
 (see [[Proof of Joint Range Defect of Commuting Complex Operators]])
 
 >[!warning]+ Warning: Failure Over $\mathbb{R}$, Failure Without Commutativity, and Diagonal vs. Upper-Triangular Matrices
->1. **Failure of Spectral Additivity and Multiplicativity Over $\mathbb{R}$:** *Theorem: Eigenvalues of Sums and Products of Commuting Operators* fails on real vector spaces even when $\sigma(S)$ and $\sigma(T)$ are nonempty. On $\mathbb{R}^3$, define $S(x, y, z) := (-y, x, z)$ and $T(x, y, z) := (y, -x, 2z)$. Direct computation gives $(ST)(x, y, z) = (x, y, 2z) = (TS)(x, y, z)$ and $(S + T)(x, y, z) = (0, 0, 3z)$. Because a $90^\circ$ rotation in the $(x, y)$-plane has no real eigenvalues, $\sigma(S) = \{1\}$ and $\sigma(T) = \{2\}$; yet $\sigma(S + T) = \{0, 3\}$ contains $0 \neq 1 + 2$, and $\sigma(ST) = \{1, 2\}$ contains $1 \neq 1 \cdot 2$.
+>1. **Failure of Spectral Additivity and Multiplicativity Over $\mathbb{R}$:** Eigenvalues of Sums and Products of Commuting Operators fails on real vector spaces even when $\sigma(S)$ and $\sigma(T)$ are nonempty. On $\mathbb{R}^3$, define $S(x, y, z) := (-y, x, z)$ and $T(x, y, z) := (y, -x, 2z)$. Direct computation gives $(ST)(x, y, z) = (x, y, 2z) = (TS)(x, y, z)$ and $(S + T)(x, y, z) = (0, 0, 3z)$. Because a $90^\circ$ rotation in the $(x, y)$-plane has no real eigenvalues, $\sigma(S) = \{1\}$ and $\sigma(T) = \{2\}$; yet $\sigma(S + T) = \{0, 3\}$ contains $0 \neq 1 + 2$, and $\sigma(ST) = \{1, 2\}$ contains $1 \neq 1 \cdot 2$.
 >2. **Failure Without Commutativity Over $\mathbb{C}$:** On $\mathbb{C}^2$, define non-commuting operators $S(z_1, z_2) := (z_1 + z_2, z_2)$ and $T(z_1, z_2) := (z_1, z_1 + z_2)$, whose standard-basis matrices $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $B = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$ are triangular with $\sigma(S) = \sigma(T) = \{1\}$. Because $A + B = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ satisfies $(A + B)(1, -1)^{\mathrm{t}} = 1(1, -1)^{\mathrm{t}}$, $1 \in \sigma(S + T)$ even though $1 + 1 = 2$ is the sole sum of eigenvalues; likewise, $AB = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ has eigenvalues $\frac{3 \pm \sqrt{5}}{2} \notin \{1 \cdot 1\} = \{1\}$.
->3. **Diagonal Plus Upper-Triangular Matrices Need Not Commute:** In *Proposition: Mixed Diagonal and Upper-Triangular Canonical Form*, the basis making $S$ diagonal and $T$ upper triangular must be chosen specifically from the commutativity hypothesis $ST = TS$. In general, a diagonal matrix $D$ and an upper-triangular matrix $U$ of the same size need not commute: for $D := \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ and $U := \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $[D, U] = DU - UD = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} - \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix} \neq 0_{\mathbb{F}^{2, 2}}$.
+>3. **Diagonal Plus Upper-Triangular Matrices Need Not Commute:** In Mixed Diagonal and Upper-Triangular Canonical Form, the basis making $S$ diagonal and $T$ upper triangular must be chosen specifically from the commutativity hypothesis $ST = TS$. In general, a diagonal matrix $D$ and an upper-triangular matrix $U$ of the same size need not commute: for $D := \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ and $U := \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $[D, U] = DU - UD = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} - \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix} \neq 0_{\mathbb{F}^{2, 2}}$.
 
 ---
 # Applications of Commuting Operators
@@ -277,7 +278,7 @@ $$
 >R(z_1, z_2, z_3, z_4) &:= (z_2, z_1, z_4, z_3). \tag{3}
 >\end{align}
 >$$
->Verify that $[S, T] = 0_{\mathcal{L}(\mathbb{C}^4)}$, construct a simultaneous eigenbasis for $S$ and $T$ using *Theorem: Simultaneous Diagonalizability of Commuting Families*, and prove via $[S, R]$ that $S$ and $R$ admit no common eigenbasis.
+>Verify that $[S, T] = 0_{\mathcal{L}(\mathbb{C}^4)}$, construct a simultaneous eigenbasis for $S$ and $T$ using Simultaneous Diagonalizability of Commuting Families, and prove via $[S, R]$ that $S$ and $R$ admit no common eigenbasis.
 >
 >**Step 1 (Verify Commutativity $[S, T] = 0_{\mathcal{L}(\mathbb{C}^4)}$):**
 >Evaluating $ST$ and $TS$ on an arbitrary vector $z = (z_1, z_2, z_3, z_4) \in \mathbb{C}^4$ via step 1 and step 2 yields:
@@ -290,13 +291,13 @@ $$
 >Comparison of step 4 and step 5 establishes $[S, T] = ST - TS = 0_{\mathcal{L}(\mathbb{C}^4)}$.
 >
 >**Step 2 (Decompose $\mathbb{C}^4$ into $S$-Eigenspaces and Diagonalize $T$ on Each Slice):**
->Because $S^2 = I_{\mathbb{C}^4}$ and $S \neq \pm I_{\mathbb{C}^4}$, *Theorem: Minimal-Polynomial Characterization of Diagonalizability* ([[Chapter 4 - Diagonalizable Operators]]) guarantees that $S$ is diagonalizable with $p_S(z) = (z - 1)(z + 1)$ and $\sigma(S) = \{1, -1\}$. Direct inspection of step 1 gives:
+>Because $S^2 = I_{\mathbb{C}^4}$ and $S \neq \pm I_{\mathbb{C}^4}$, the [[Chapter 4 - Diagonalizable Operators|minimal-polynomial characterization of diagonalizability]] guarantees that $S$ is diagonalizable with $p_S(z) = (z - 1)(z + 1)$ and $\sigma(S) = \{1, -1\}$. Direct inspection of step 1 gives:
 >$$
 >\begin{gather}
 >E(1, S) = \operatorname{span}\big((1, 0, 0, 0),\; (0, 0, 1, 0),\; (0, 1, 0, 1)\big), \qquad E(-1, S) = \operatorname{span}\big((0, 1, 0, -1)\big). \tag{6}
 >\end{gather}
 >$$
->By *Proposition: Subspace Invariance under Commuting Operators*, both $E(1, S)$ and $E(-1, S)$ in step 6 are $T$-invariant:
+>By Subspace Invariance under Commuting Operators, both $E(1, S)$ and $E(-1, S)$ in step 6 are $T$-invariant:
 >- On the $1$-dimensional slice $E(-1, S)$, $T(0, 1, 0, -1) = (0, 3, 0, -3) = 3(0, 1, 0, -1)$ immediately provides the joint eigenvector $v_4 := (0, 1, 0, -1)$ with eigenvalues $-1$ (for $S$) and $3$ (for $T$).
 >- On the $3$-dimensional slice $E(1, S)$, $T$ maps $(0, 1, 0, 1) \mapsto 3(0, 1, 0, 1)$ and acts on $(1, 0, 0, 0)$ and $(0, 0, 1, 0)$ by $(1, 0, 0, 0) \mapsto (2, 0, 1, 0)$ and $(0, 0, 1, 0) \mapsto (1, 0, 2, 0)$. Forming the sum and difference yields $v_1 := (1, 0, 1, 0)$ ($T v_1 = (3, 0, 3, 0) = 3 v_1$), $v_2 := (1, 0, -1, 0)$ ($T v_2 = (1, 0, -1, 0) = 1 \cdot v_2$), and $v_3 := (0, 1, 0, 1)$ ($T v_3 = 3 v_3$).
 >
@@ -306,7 +307,7 @@ $$
 >\mathcal{M}\big(S, (v_1, v_2, v_3, v_4)\big) = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}, \qquad \mathcal{M}\big(T, (v_1, v_2, v_3, v_4)\big) = \begin{pmatrix} 3 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 3 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}. \tag{7}
 >\end{gather}
 >$$
->Notice that $T$ itself is diagonalizable because $p_T(z) = (z - 3)(z - 1)$, matching *Theorem: Simultaneous Diagonalizability of Commuting Families* in step 7.
+>Notice that $T$ itself is diagonalizable because $p_T(z) = (z - 3)(z - 1)$, matching Simultaneous Diagonalizability of Commuting Families in step 7.
 >
 >**Step 3 (Diagnose Simultaneous Non-Diagonalizability of $S$ and $R$):**
 >For $R$ in step 3, evaluating $[S, R]$ at $e_1 = (1, 0, 0, 0)$ gives:
@@ -315,7 +316,7 @@ $$
 >[S, R](e_1) = S(Re_1) - R(Se_1) = S(e_2) - R(e_1) = e_4 - e_2 = (0, -1, 0, 1) \neq 0_{\mathbb{C}^4}. \tag{8}
 >\end{gather}
 >$$
->Even though $R$ is also diagonalizable ($R^2 = I_{\mathbb{C}^4}$), step 8 gives $SR \neq RS$, so *Theorem: Simultaneous Diagonalizability of Commuting Families* certifies that no basis of $\mathbb{C}^4$ diagonalizes both $S$ and $R$.
+>Even though $R$ is also diagonalizable ($R^2 = I_{\mathbb{C}^4}$), step 8 gives $SR \neq RS$, so Simultaneous Diagonalizability of Commuting Families certifies that no basis of $\mathbb{C}^4$ diagonalizes both $S$ and $R$.
 
 >[!example]- Example: Discrete Circulant Convolution Filters via the Algebraic Fourier Basis (Electrical Engineering)
 >In $3$-point discrete circular signal processing on $\mathbb{C}^3$, let $W \in \mathcal{L}(\mathbb{C}^3)$ denote the cyclic shift operator $W(z_0, z_1, z_2) := (z_2, z_0, z_1)$, and define two circular finite-impulse-response filter operators $H_1, H_2 \in \mathcal{L}(\mathbb{C}^3)$ as polynomials in $W$:
@@ -324,10 +325,10 @@ $$
 >H_1 := 4I_{\mathbb{C}^3} + 2W - W^2, \qquad H_2 := I_{\mathbb{C}^3} - 3W + 2W^2. \tag{9}
 >\end{gather}
 >$$
->Simultaneously diagonalize the entire family $\{W, H_1, H_2\}$ via *Theorem: Simultaneous Diagonalizability of Commuting Families*, and verify *Theorem: Eigenvalues of Sums and Products of Commuting Operators* for $H_1 + H_2$ and $H_1 H_2$.
+>Simultaneously diagonalize the entire family $\{W, H_1, H_2\}$ via Simultaneous Diagonalizability of Commuting Families, and verify Eigenvalues of Sums and Products of Commuting Operators for $H_1 + H_2$ and $H_1 H_2$.
 >
 >**Step 1 (Verify Pairwise Commutativity and Diagonalizability of $W$):**
->Because $H_1 = p_1(W)$ and $H_2 = p_2(W)$ for $p_1(z) := 4 + 2z - z^2$ and $p_2(z) := 1 - 3z + 2z^2$, *Theorem: Linearity, Multiplicativity, and Similarity Equivariance of Operator Polynomial Evaluation* ([[Chapter 1 - Invariant Subspaces]]) guarantees that $W$, $H_1$, and $H_2$ pairwise commute. Direct evaluation shows $W^3 = I_{\mathbb{C}^3}$, while $I_{\mathbb{C}^3}, W, W^2$ send $(1, 0, 0)$ to $(1, 0, 0), (0, 1, 0), (0, 0, 1)$, so $p_W(z) = z^3 - 1$. Setting $\omega := -\frac{1}{2} + i\frac{\sqrt{3}}{2}$ (satisfying $\omega^3 = 1$ and $\omega^2 + \omega + 1 = 0$), $p_W(z) = (z - 1)(z - \omega)(z - \omega^2)$ has three distinct complex zeros. By *Theorem: Minimal-Polynomial Characterization of Diagonalizability* ([[Chapter 4 - Diagonalizable Operators]]), $W$ is diagonalizable with $\sigma(W) = \{1, \omega, \omega^2\}$, and direct checking yields the three eigenvectors:
+>Because $H_1 = p_1(W)$ and $H_2 = p_2(W)$ for $p_1(z) := 4 + 2z - z^2$ and $p_2(z) := 1 - 3z + 2z^2$, [[Chapter 1 - Invariant Subspaces|linearity, multiplicativity, and similarity equivariance of operator polynomial evaluation]] guarantees that $W$, $H_1$, and $H_2$ pairwise commute. Direct evaluation shows $W^3 = I_{\mathbb{C}^3}$, while $I_{\mathbb{C}^3}, W, W^2$ send $(1, 0, 0)$ to $(1, 0, 0), (0, 1, 0), (0, 0, 1)$, so $p_W(z) = z^3 - 1$. Setting $\omega := -\frac{1}{2} + i\frac{\sqrt{3}}{2}$ (satisfying $\omega^3 = 1$ and $\omega^2 + \omega + 1 = 0$), $p_W(z) = (z - 1)(z - \omega)(z - \omega^2)$ has three distinct complex zeros. By the [[Chapter 4 - Diagonalizable Operators|minimal-polynomial characterization of diagonalizability]], $W$ is diagonalizable with $\sigma(W) = \{1, \omega, \omega^2\}$, and direct checking yields the three eigenvectors:
 >$$
 >\begin{gather}
 >f_0 := (1, 1, 1), \qquad f_1 := (1, \omega^2, \omega), \qquad f_2 := (1, \omega, \omega^2), \tag{10}
@@ -336,7 +337,7 @@ $$
 >satisfying $W f_0 = f_0$, $W f_1 = (\omega, 1, \omega^2) = \omega f_1$, and $W f_2 = (\omega^2, 1, \omega) = \omega^2 f_2$.
 >
 >**Step 2 (Simultaneously Diagonalize $H_1$ and $H_2$ in $(f_0, f_1, f_2)$):**
->Because each eigenspace $E(\omega^k, W) = \operatorname{span}(f_k)$ is $1$-dimensional and invariant under both $H_1$ and $H_2$ by *Proposition: Subspace Invariance under Commuting Operators*, every vector $f_k$ in step 10 is automatically a joint eigenvector of $H_1$ and $H_2$. Using step 9 and $\omega^2 = -1 - \omega$ computes the frequency-domain eigenvalues:
+>Because each eigenspace $E(\omega^k, W) = \operatorname{span}(f_k)$ is $1$-dimensional and invariant under both $H_1$ and $H_2$ by Subspace Invariance under Commuting Operators, every vector $f_k$ in step 10 is automatically a joint eigenvector of $H_1$ and $H_2$. Using step 9 and $\omega^2 = -1 - \omega$ computes the frequency-domain eigenvalues:
 >$$
 >\begin{align}
 >p_1(1) &= 5, & p_1(\omega) &= 4 + 2\omega - (-1 - \omega) = 5 + 3\omega, & p_1(\omega^2) &= 5 + 3\omega^2, \tag{11} \\[2mm]
@@ -358,7 +359,7 @@ $$
 >(p_1 p_2)(1) &= 5 \cdot 0 = 0, & (p_1 p_2)(\omega) &= 11 - 12\omega + \omega^2 = 10 - 13\omega = (5 + 3\omega)(-1 - 5\omega), \tag{15}
 >\end{align}
 >$$
->with conjugate values $4 - 2\omega^2$ and $10 - 13\omega^2$ at $f_2$. Step 14 and step 15 confirm $\sigma(H_1 + H_2) = \{5, 4 - 2\omega, 4 - 2\omega^2\}$ and $\sigma(H_1 H_2) = \{0, 10 - 13\omega, 10 - 13\omega^2\}$, matching the paired diagonal sums and products predicted by *Theorem: Eigenvalues of Sums and Products of Commuting Operators*.
+>with conjugate values $4 - 2\omega^2$ and $10 - 13\omega^2$ at $f_2$. Step 14 and step 15 confirm $\sigma(H_1 + H_2) = \{5, 4 - 2\omega, 4 - 2\omega^2\}$ and $\sigma(H_1 H_2) = \{0, 10 - 13\omega, 10 - 13\omega^2\}$, matching the paired diagonal sums and products predicted by Eigenvalues of Sums and Products of Commuting Operators.
 
 >[!example]- Example: Molecular Reflection-Symmetry Mode Decoupling (Chemistry)
 >For small displacement coordinates $(q_1, q_2, q_3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ of a symmetric triatomic $ABA$ molecular fragment, let $S \in \mathcal{L}(\mathbb{R}^{3, 1})$ be the reflection-exchange symmetry swapping the two outer $A$-atoms, and let $T \in \mathcal{L}(\mathbb{R}^{3, 1})$ be a bond-coupling force operator, represented in the standard basis by:
@@ -367,7 +368,7 @@ $$
 >A_S := \begin{pmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix}, \qquad A_T := \begin{pmatrix} 5 & -2 & 1 \\ -1 & 4 & -1 \\ 1 & -2 & 5 \end{pmatrix}. \tag{16}
 >\end{gather}
 >$$
->Verify that $S$ and $T$ commute via *Proposition: Matrix and Dual Equivalence of Commutativity*, partition $\mathbb{R}^{3, 1}$ into symmetric and antisymmetric $S$-eigenspaces, and use *Proposition: Subspace Invariance under Commuting Operators* to decouple and simultaneously diagonalize $S$ and $T$ over $\mathbb{R}$.
+>Verify that $S$ and $T$ commute via Matrix and Dual Equivalence of Commutativity, partition $\mathbb{R}^{3, 1}$ into symmetric and antisymmetric $S$-eigenspaces, and use Subspace Invariance under Commuting Operators to decouple and simultaneously diagonalize $S$ and $T$ over $\mathbb{R}$.
 >
 >**Step 1 (Verify Matrix Commutativity):**
 >Multiplying the standard-basis matrices in step 16 yields:
@@ -376,7 +377,7 @@ $$
 >A_S A_T = \begin{pmatrix} 1 & -2 & 5 \\ -1 & 4 & -1 \\ 5 & -2 & 1 \end{pmatrix} = A_T A_S. \tag{17}
 >\end{gather}
 >$$
->By step 17 and *Proposition: Matrix and Dual Equivalence of Commutativity*, $ST = TS$.
+>By step 17 and Matrix and Dual Equivalence of Commutativity, $ST = TS$.
 >
 >**Step 2 (Decompose $\mathbb{R}^{3, 1}$ by Reflection Parity and Restrict $T$):**
 >Because $A_S^2 = I_3$ and $A_S \neq \pm I_3$, $S$ is diagonalizable with minimal polynomial $p_S(z) = (z - 1)(z + 1)$ and eigenspaces:
@@ -385,7 +386,7 @@ $$
 >E(1, S) = \operatorname{span}\big((1, 0, 1)^{\mathrm{t}},\; (0, 1, 0)^{\mathrm{t}}\big), \qquad E(-1, S) = \operatorname{span}\big((1, 0, -1)^{\mathrm{t}}\big). \tag{18}
 >\end{gather}
 >$$
->By *Proposition: Subspace Invariance under Commuting Operators*, $T$ preserves both subspaces in step 18:
+>By Subspace Invariance under Commuting Operators, $T$ preserves both subspaces in step 18:
 >- On the $1$-dimensional antisymmetric subspace $E(-1, S)$:
 >$$
 >\begin{gather}
@@ -405,13 +406,13 @@ $$
 >Step 20 decouples the $3$-mode coupled vibration algebra completely into one antisymmetric mode and two symmetric modes.
 
 >[!example]- Example: Commuting Differential and Finite-Difference Operators on $\mathcal{P}_2(\mathbb{C})$ (Computer Science / Numerical Algebra)
->Let $V = \mathcal{P}_2(\mathbb{C})$ be the $3$-dimensional complex vector space of univariate polynomials of degree at most $2$. Define the formal derivative $D \in \mathcal{L}(\mathcal{P}_2(\mathbb{C}))$ ([[Chapter 1 - Polynomials and Factorization]]) by $D(a_0 + a_1 x + a_2 x^2) := a_1 + 2a_2 x$ and the forward finite-difference operator $\Delta \in \mathcal{L}(\mathcal{P}_2(\mathbb{C}))$ by $(\Delta p)(x) := p(x + 1) - p(x)$, and consider the shifted operators:
+>Let $V = \mathcal{P}_2(\mathbb{C})$ be the $3$-dimensional complex vector space of univariate polynomials of degree at most $2$. Define the [[Chapter 1 - Polynomials and Factorization|formal derivative]] $D \in \mathcal{L}(\mathcal{P}_2(\mathbb{C}))$ by $D(a_0 + a_1 x + a_2 x^2) := a_1 + 2a_2 x$ and the forward finite-difference operator $\Delta \in \mathcal{L}(\mathcal{P}_2(\mathbb{C}))$ by $(\Delta p)(x) := p(x + 1) - p(x)$, and consider the shifted operators:
 >$$
 >\begin{gather}
 >S := D + 2I_{\mathcal{P}_2(\mathbb{C})}, \qquad T := \Delta + 3I_{\mathcal{P}_2(\mathbb{C})}. \tag{21}
 >\end{gather}
 >$$
->Verify that $S$ and $T$ commute despite neither being diagonalizable, construct their simultaneous upper-triangular matrices in the standard monomial basis $(1, x, x^2)$ (*Theorem: Simultaneous Upper-Triangularizability over C*), verify *Theorem: Eigenvalues of Sums and Products of Commuting Operators*, and exhibit an explicit joint range defect realizing *Corollary: Joint Range Defect of Commuting Complex Operators*.
+>Verify that $S$ and $T$ commute despite neither being diagonalizable, construct their simultaneous upper-triangular matrices in the standard monomial basis $(1, x, x^2)$ using Simultaneous Upper-Triangularizability over $\mathbb{C}$, verify Eigenvalues of Sums and Products of Commuting Operators, and exhibit an explicit joint range defect realizing Joint Range Defect of Commuting Complex Operators.
 >
 >**Step 1 (Verify Commutativity and Non-Diagonalizability):**
 >For any $p(x) = a_0 + a_1 x + a_2 x^2 \in \mathcal{P}_2(\mathbb{C})$, direct algebraic expansion gives:
@@ -426,7 +427,7 @@ $$
 >ST = (D + 2I_{\mathcal{P}_2(\mathbb{C})})(\Delta + 3I_{\mathcal{P}_2(\mathbb{C})}) = D\Delta + 3D + 2\Delta + 6I_{\mathcal{P}_2(\mathbb{C})} = TS. \tag{23}
 >\end{gather}
 >$$
->Because $(S - 2I)^3 = D^3 = 0$ with $(S - 2I)^2(x^2) = D^2(x^2) = 2 \neq 0$, the minimal polynomial of $S$ is $p_S(z) = (z - 2)^3$; similarly, $(T - 3I)^3 = \Delta^3 = 0$ with $(T - 3I)^2(x^2) = \Delta^2(x^2) = 2 \neq 0$ gives $p_T(z) = (z - 3)^3$. By *Theorem: Minimal-Polynomial Characterization of Diagonalizability* ([[Chapter 4 - Diagonalizable Operators]]), neither $S$ nor $T$ is diagonalizable.
+>Because $(S - 2I)^3 = D^3 = 0$ with $(S - 2I)^2(x^2) = D^2(x^2) = 2 \neq 0$, the minimal polynomial of $S$ is $p_S(z) = (z - 2)^3$; similarly, $(T - 3I)^3 = \Delta^3 = 0$ with $(T - 3I)^2(x^2) = \Delta^2(x^2) = 2 \neq 0$ gives $p_T(z) = (z - 3)^3$. By the [[Chapter 4 - Diagonalizable Operators|minimal-polynomial characterization of diagonalizability]], neither $S$ nor $T$ is diagonalizable.
 >
 >**Step 2 (Simultaneous Upper-Triangular Representation and Spectral Verification):**
 >In the standard monomial basis $B := (1, x, x^2)$, evaluating $S(1) = 2$, $S(x) = 1 + 2x$, $S(x^2) = 2x + 2x^2$ and $T(1) = 3$, $T(x) = 1 + 3x$, $T(x^2) = 1 + 2x + 3x^2$ produces simultaneous upper-triangular matrices:
@@ -441,7 +442,7 @@ $$
 >\mathcal{M}(S + T, B) = \begin{pmatrix} 5 & 2 & 1 \\ 0 & 5 & 4 \\ 0 & 0 & 5 \end{pmatrix}, \qquad \mathcal{M}(ST, B) = \begin{pmatrix} 6 & 5 & 4 \\ 0 & 6 & 10 \\ 0 & 0 & 6 \end{pmatrix}. \tag{25}
 >\end{gather}
 >$$
->Applying *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* ([[Chapter 3 - Upper-Triangular Matrices]]) to step 24 and step 25 yields $\sigma(S) = \{2\}$, $\sigma(T) = \{3\}$, $\sigma(S + T) = \{5\} = \{2 + 3\}$, and $\sigma(ST) = \{6\} = \{2 \cdot 3\}$, confirming *Theorem: Eigenvalues of Sums and Products of Commuting Operators* and illustrating step 23 directly on upper-triangular matrices.
+>Applying the [[Chapter 3 - Upper-Triangular Matrices|determination of eigenvalues from an upper-triangular matrix]] to step 24 and step 25 yields $\sigma(S) = \{2\}$, $\sigma(T) = \{3\}$, $\sigma(S + T) = \{5\} = \{2 + 3\}$, and $\sigma(ST) = \{6\} = \{2 \cdot 3\}$, confirming Eigenvalues of Sums and Products of Commuting Operators and illustrating step 23 directly on upper-triangular matrices.
 >
 >**Step 3 (Verify the Joint Range Defect via the Dual Common Eigenvector):**
 >Define $\varphi \in (\mathcal{P}_2(\mathbb{C}))'$ by $\varphi(a_0 + a_1 x + a_2 x^2) := a_2$. Because $\operatorname{range}(S - 2I_{\mathcal{P}_2(\mathbb{C})}) = \operatorname{range} D = \mathcal{P}_1(\mathbb{C})$ and $\operatorname{range}(T - 3I_{\mathcal{P}_2(\mathbb{C})}) = \operatorname{range} \Delta = \mathcal{P}_1(\mathbb{C})$, setting $\alpha := 2$ and $\lambda := 3$ yields:
@@ -450,7 +451,7 @@ $$
 >\operatorname{range}(S - 2I_{\mathcal{P}_2(\mathbb{C})}) + \operatorname{range}(T - 3I_{\mathcal{P}_2(\mathbb{C})}) = \mathcal{P}_1(\mathbb{C}) \neq \mathcal{P}_2(\mathbb{C}), \tag{26}
 >\end{gather}
 >$$
->realizing *Corollary: Joint Range Defect of Commuting Complex Operators* in step 26 with $\varphi$ serving as the common dual eigenvector ($S'\varphi = 2\varphi$, $T'\varphi = 3\varphi$) annihilating $\mathcal{P}_1(\mathbb{C})$.
+>realizing Joint Range Defect of Commuting Complex Operators in step 26 with $\varphi$ serving as the common dual eigenvector ($S'\varphi = 2\varphi$, $T'\varphi = 3\varphi$) annihilating $\mathcal{P}_1(\mathbb{C})$.
 
 >[!example]- Example: Deterministic Multi-Factor Risk-Transformation Algebra (Quantitative Finance)
 >In deterministic three-factor equity, rates, and credit sensitivity analysis on $\mathbb{R}^{3, 1}$, suppose two linear factor-rebalancing operators $S, T \in \mathcal{L}(\mathbb{R}^{3, 1})$ act on factor exposure vectors $x = (x_1, x_2, x_3)^{\mathrm{t}}$ with standard-basis matrices:
@@ -459,7 +460,7 @@ $$
 >A_S := \begin{pmatrix} 3 & 0 & 0 \\ 0 & 3 & -4 \\ 0 & 0 & -1 \end{pmatrix}, \qquad A_T := \begin{pmatrix} -1 & 3 & -3 \\ 3 & -1 & 6 \\ 0 & 0 & 5 \end{pmatrix}. \tag{27}
 >\end{gather}
 >$$
->Verify that $S$ and $T$ commute, construct a basis of simultaneous eigen-portfolios via *Theorem: Simultaneous Diagonalizability of Commuting Families*, compute $\mathcal{M}(S + T)$ and $\mathcal{M}(ST)$ in that basis, and contrast with a non-commuting factor tilt $R(x_1, x_2, x_3)^{\mathrm{t}} := (x_1 + x_3, x_2, x_3)^{\mathrm{t}}$.
+>Verify that $S$ and $T$ commute, construct a basis of simultaneous eigen-portfolios via Simultaneous Diagonalizability of Commuting Families, compute $\mathcal{M}(S + T)$ and $\mathcal{M}(ST)$ in that basis, and contrast with a non-commuting factor tilt $R(x_1, x_2, x_3)^{\mathrm{t}} := (x_1 + x_3, x_2, x_3)^{\mathrm{t}}$.
 >
 >**Step 1 (Verify Commutativity in the Standard Basis):**
 >Multiplying the matrices in step 27 gives:
@@ -468,16 +469,16 @@ $$
 >A_S A_T = \begin{pmatrix} -3 & 9 & -9 \\ 9 & -3 & -2 \\ 0 & 0 & -5 \end{pmatrix} = A_T A_S. \tag{28}
 >\end{gather}
 >$$
->By step 28 and *Proposition: Matrix and Dual Equivalence of Commutativity*, $ST = TS$.
+>By step 28 and Matrix and Dual Equivalence of Commutativity, $ST = TS$.
 >
 >**Step 2 (Extract $S$-Eigenspaces and Refine with $T$):**
->Because $A_S$ in step 27 is upper triangular, *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* ([[Chapter 3 - Upper-Triangular Matrices]]) yields $\sigma(S) = \{3, -1\}$. Direct computation of $\operatorname{null}(A_S - \lambda I_3)$ gives:
+>Because $A_S$ in step 27 is upper triangular, [[Chapter 3 - Upper-Triangular Matrices|determination of eigenvalues from an upper-triangular matrix]] yields $\sigma(S) = \{3, -1\}$. Direct computation of $\operatorname{null}(A_S - \lambda I_3)$ gives:
 >$$
 >\begin{gather}
 >E(3, S) = \operatorname{span}\big((1, 0, 0)^{\mathrm{t}},\; (0, 1, 0)^{\mathrm{t}}\big), \qquad E(-1, S) = \operatorname{span}\big((0, 1, 1)^{\mathrm{t}}\big). \tag{29}
 >\end{gather}
 >$$
->Because $\dim E(3, S) + \dim E(-1, S) = 2 + 1 = 3$, *Theorem: Equivalent Geometric Characterizations of Diagonalizability* ([[Chapter 4 - Diagonalizable Operators]]) certifies that $S$ is diagonalizable. By *Proposition: Subspace Invariance under Commuting Operators*, $T$ leaves both slices in step 29 invariant:
+>Because $\dim E(3, S) + \dim E(-1, S) = 2 + 1 = 3$, the [[Chapter 4 - Diagonalizable Operators|equivalent geometric characterizations of diagonalizability]] certifies that $S$ is diagonalizable. By Subspace Invariance under Commuting Operators, $T$ leaves both slices in step 29 invariant:
 >- On $E(-1, S)$, $A_T (0, 1, 1)^{\mathrm{t}} = (0, 5, 5)^{\mathrm{t}} = 5(0, 1, 1)^{\mathrm{t}}$, giving the joint eigen-portfolio $v_3 := (0, 1, 1)^{\mathrm{t}}$ with $T$-eigenvalue $5$.
 >- On $E(3, S)$, $A_T$ acts as the $2$-by-$2$ block $\begin{pmatrix} -1 & 3 \\ 3 & -1 \end{pmatrix}$, which has eigenvalues $2$ and $-4$ with eigenvectors $v_1 := (1, 1, 0)^{\mathrm{t}}$ ($A_T v_1 = (2, 2, 0)^{\mathrm{t}} = 2 v_1$) and $v_2 := (1, -1, 0)^{\mathrm{t}}$ ($A_T v_2 = (-4, 4, 0)^{\mathrm{t}} = -4 v_2$).
 >

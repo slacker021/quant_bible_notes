@@ -2,15 +2,15 @@
 dg-publish: true
 ---
 # Diagonalizable Operators
-[[Chapter 3 - Upper-Triangular Matrices]] established that every linear operator on a finite-dimensional complex vector space—and every operator over $\mathbb{R}$ whose minimal polynomial splits completely into linear factors—admits an upper-triangular matrix representation in a suitable basis. Yet upper-triangular matrices still couple coordinates through nonzero entries above the main diagonal, complicating high powers $T^N$, invariant subspace classification, and spectral projection decompositions. The cleanest coordinate representations eliminate all off-diagonal coupling entirely, leaving a *diagonal matrix* whose basis vectors are eigenvectors of $T$.
+[[Chapter 3 - Upper-Triangular Matrices|Upper-triangular matrices]] established that every linear operator on a finite-dimensional complex vector space—and every operator over $\mathbb{R}$ whose minimal polynomial splits completely into linear factors—admits an upper-triangular matrix representation in a suitable basis. Yet upper-triangular matrices still couple coordinates through nonzero entries above the main diagonal, complicating high powers $T^N$, invariant subspace classification, and spectral projection decompositions. The cleanest coordinate representations eliminate all off-diagonal coupling entirely, leaving a *diagonal matrix* whose basis vectors are eigenvectors of $T$.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Scalar Fields and Coordinate Spaces]], $V$ denotes a finite-dimensional vector space over $\mathbb{F}$ unless explicitly stated otherwise, and $\mathcal{L}(V)$, $I_V$, $\sigma(T)$, $p(T)$, $p_T$, and $\mathcal{M}\big(T, (v_1, \dots, v_n)\big)$ retain their meanings from [[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 1 - Invariant Subspaces]], [[Chapter 2 - The Minimal Polynomial]], and [[Chapter 3 - Upper-Triangular Matrices]]. Building upon [[Chapter 3 - Subspaces, Sums, and Direct Sums]], [[Chapter 1 - Span and Linear Independence]], [[Chapter 2 - Bases]], [[Chapter 3 - Dimension]], [[Chapter 2 - Null Spaces and Ranges]], [[Chapter 3 - Matrices]], [[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 5 - Products and Quotients of Vector Spaces]], [[Chapter 6 - Duality]], [[Chapter 1 - Polynomials and Factorization]], and Chapters 1–3 of Module 5, this chapter develops diagonalizable operators and eigenspaces, establishes geometric, minimal-polynomial, derivative, coprimality, Lagrange-projection, and null-range characterizations, analyzes inheritance across invariant subspaces, quotients, and duals, constructs a basis of diagonalizable operators for $\mathcal{L}(V)$, and proves the row and column Gershgorin disk localization theorems together with the Levy–Desplanques strict diagonal dominance criterion.
+Throughout this chapter, $\mathbb{F}$ denotes a [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] ($\mathbb{R}$ or $\mathbb{C}$), $V$ denotes a finite-dimensional vector space over $\mathbb{F}$ unless explicitly stated otherwise, and the [[Chapter 1 - Vector Space of Linear Maps|operator space]] $\mathcal{L}(V)$, $I_V$, [[Chapter 1 - Invariant Subspaces|spectrum]] $\sigma(T)$, $p(T)$, [[Chapter 2 - The Minimal Polynomial|minimal polynomial]] $p_T$, and [[Chapter 3 - Upper-Triangular Matrices|matrix representation]] $\mathcal{M}\big(T, (v_1, \dots, v_n)\big)$ retain their standard meanings. Building upon [[Chapter 3 - Subspaces, Sums, and Direct Sums|direct sums]], [[Chapter 1 - Span and Linear Independence|linear independence]], [[Chapter 2 - Bases|bases]], [[Chapter 3 - Dimension|dimension]], [[Chapter 2 - Null Spaces and Ranges|null spaces and ranges]], [[Chapter 3 - Matrices|matrices]], [[Chapter 4 - Invertibility and Isomorphisms|invertibility]], [[Chapter 5 - Products and Quotients of Vector Spaces|quotient spaces]], [[Chapter 6 - Duality|duality]], [[Chapter 1 - Polynomials and Factorization|polynomial factorization]], and Chapters 1–3 of Module 5, this chapter develops diagonalizable operators and eigenspaces, establishes geometric, minimal-polynomial, derivative, coprimality, Lagrange-projection, and null-range characterizations, analyzes inheritance across invariant subspaces, quotients, and duals, constructs a basis of diagonalizable operators for $\mathcal{L}(V)$, and proves the row and column Gershgorin disk localization theorems together with the Levy–Desplanques strict diagonal dominance criterion.
 
 ---
 # Diagonal Matrices, Diagonalizability, and Eigenspaces
 
 ### Diagonal Matrices and Diagonalizable Operators
-Specializing *Definition: Main Diagonal, Upper-Triangular, and Lower-Triangular Matrices* in [[Chapter 3 - Upper-Triangular Matrices]] to matrices that are simultaneously upper triangular and lower triangular isolates the *diagonal matrices* and the *diagonalizable* operators they represent:
+Specializing the [[Chapter 3 - Upper-Triangular Matrices|definition of main diagonal, upper-triangular, and lower-triangular matrices]] to matrices that are simultaneously upper triangular and lower triangular isolates the *diagonal matrices* and the *diagonalizable* operators they represent:
 $$
 \begin{align}
 & \textbf{Definition: Diagonal Matrix and Diagonalizable Operator} \\[5mm]
@@ -29,7 +29,7 @@ $$
 A = \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix}, \tag{1}
 \end{gather}
 $$
-where the large $0$ entries above and below the main diagonal signify that every off-diagonal entry equals $0_{\mathbb{F}}$. Because every diagonal matrix is upper triangular, *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* in [[Chapter 3 - Upper-Triangular Matrices]] guarantees immediately that if $\mathcal{M}\big(T, (v_1, \dots, v_n)\big)$ has the form in step 1, then $\sigma(T) = \{\lambda_1, \dots, \lambda_n\}$. Moreover, diagonalizability is basis-dependent: an operator whose matrix is dense in the standard basis may become diagonal in another basis. For instance, $T \in \mathcal{L}(\mathbb{R}^2)$ defined by $T(x, y) := (41x + 7y, -20x + 74y)$ has standard-basis matrix $\begin{pmatrix} 41 & 7 \\ -20 & 74 \end{pmatrix}$, yet in the basis $\big((1, 4), (7, 5)\big)$ it satisfies $T(1, 4) = 69(1, 4)$ and $T(7, 5) = 46(7, 5)$, yielding $\mathcal{M}\big(T, ((1, 4), (7, 5))\big) = \begin{pmatrix} 69 & 0 \\ 0 & 46 \end{pmatrix}$.
+where the large $0$ entries above and below the main diagonal signify that every off-diagonal entry equals $0_{\mathbb{F}}$. Because every diagonal matrix is upper triangular, the [[Proof of Determination of Eigenvalues from an Upper-Triangular Matrix|Determination of Eigenvalues from an Upper-Triangular Matrix]] guarantees immediately that if $\mathcal{M}\big(T, (v_1, \dots, v_n)\big)$ has the form in step 1, then $\sigma(T) = \{\lambda_1, \dots, \lambda_n\}$. Moreover, diagonalizability is basis-dependent: an operator whose matrix is dense in the standard basis may become diagonal in another basis. For instance, $T \in \mathcal{L}(\mathbb{R}^2)$ defined by $T(x, y) := (41x + 7y, -20x + 74y)$ has standard-basis matrix $\begin{pmatrix} 41 & 7 \\ -20 & 74 \end{pmatrix}$, yet in the basis $\big((1, 4), (7, 5)\big)$ it satisfies $T(1, 4) = 69(1, 4)$ and $T(7, 5) = 46(7, 5)$, yielding $\mathcal{M}\big(T, ((1, 4), (7, 5))\big) = \begin{pmatrix} 69 & 0 \\ 0 & 46 \end{pmatrix}$.
 
 ### Eigenspaces and Geometric Multiplicity Bounds
 To organize all eigenvectors corresponding to a single scalar $\lambda \in \mathbb{F}$ into a subspace of $V$, adjoin the zero vector $0_V$ to form the *eigenspace* of $T$ at $\lambda$:
@@ -44,10 +44,10 @@ $$
 
 >[!info]+ Remark: Invariance, Spectral Criterion, and Scalar Action on $E(\lambda, T)$
 >For every operator $T \in \mathcal{L}(V)$ on an arbitrary vector space $V$ and every scalar $\lambda \in \mathbb{F}$:
->1. **Subspace and $T$-Invariance:** Because $E(\lambda, T) = \operatorname{null}(T - \lambda I_V)$ is the null space of the polynomial operator $p(T)$ for $p(z) := z - \lambda$, item 1 of *Proposition: Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials* in [[Chapter 1 - Invariant Subspaces]] guarantees that $E(\lambda, T)$ is a $T$-invariant subspace of $V$.
->2. **Eigenvalue Criterion:** By *Definition: Eigenvalue and Eigenvector of a Linear Operator* in [[Chapter 1 - Invariant Subspaces]], $\lambda \in \sigma(T)$ if and only if $E(\lambda, T) \neq \{0_V\}$; when $\lambda \in \sigma(T)$, $E(\lambda, T) \setminus \{0_V\}$ is precisely the set of all eigenvectors of $T$ corresponding to $\lambda$, and the restriction $T|_{E(\lambda, T)}$ equals the scalar multiplication operator $\lambda I_{E(\lambda, T)}$.
+>1. **Subspace and $T$-Invariance:** Because $E(\lambda, T) = \operatorname{null}(T - \lambda I_V)$ is the null space of the polynomial operator $p(T)$ for $p(z) := z - \lambda$, item 1 of [[Proof of Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials|Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials]] guarantees that $E(\lambda, T)$ is a $T$-invariant subspace of $V$.
+>2. **Eigenvalue Criterion:** By the [[Chapter 1 - Invariant Subspaces|definition of eigenvalue and eigenvector of a linear operator]], $\lambda \in \sigma(T)$ if and only if $E(\lambda, T) \neq \{0_V\}$; when $\lambda \in \sigma(T)$, $E(\lambda, T) \setminus \{0_V\}$ is precisely the set of all eigenvectors of $T$ corresponding to $\lambda$, and the restriction $T|_{E(\lambda, T)}$ equals the scalar multiplication operator $\lambda I_{E(\lambda, T)}$.
 
-By *Theorem: Linear Independence of Eigenvectors for Distinct Eigenvalues* in [[Chapter 1 - Invariant Subspaces]], nonzero vectors drawn from eigenspaces corresponding to distinct eigenvalues are linearly independent. Consequently, the sum of eigenspaces for distinct eigenvalues is always a direct sum (in the sense of [[Chapter 3 - Subspaces, Sums, and Direct Sums]]), bounding the sum of their dimensions by $\dim V$, bounding the dimensions of nonzero-eigenvalue eigenspaces by $\dim \operatorname{range} T$, and identifying the *geometric multiplicity* $\dim E(\lambda, T)$ with the exact diagonal-entry count of $\lambda$ whenever $\mathcal{M}(T)$ is diagonal:
+By [[Proof of Linear Independence of Eigenvectors for Distinct Eigenvalues|Linear Independence of Eigenvectors for Distinct Eigenvalues]], nonzero vectors drawn from eigenspaces corresponding to distinct eigenvalues are linearly independent. Consequently, the sum of eigenspaces for distinct eigenvalues is always a [[Chapter 3 - Subspaces, Sums, and Direct Sums|direct sum]], bounding the sum of their dimensions by $\dim V$, bounding the dimensions of nonzero-eigenvalue eigenspaces by $\dim \operatorname{range} T$, and identifying the *geometric multiplicity* $\dim E(\lambda, T)$ with the exact diagonal-entry count of $\lambda$ whenever $\mathcal{M}(T)$ is diagonal:
 $$
 \begin{align}
 & \textbf{Theorem: Direct Sum of Eigenspaces and Geometric Multiplicity Bound} \\[5mm]
@@ -85,7 +85,7 @@ $$
 (see [[Proof of Equivalent Geometric Characterizations of Diagonalizability]])
 
 ```easy-tikz
-title $\text{Direct-Sum Decomposition } V = E(\lambda_1, T) \oplus E(\lambda_2, T) \text{ and Decoupled Scaling}$
+title $V = E(\lambda_1, T) \oplus E(\lambda_2, T) \text{ and Decoupled Scaling}$
 xlabel $x_1$
 ylabel $x_2$
 show x from -1.0 to 6.8 and y from -0.8 to 4.8
@@ -121,9 +121,9 @@ write "$Tv = \\lambda_1 v_1 + \\lambda_2 v_2$" at (5.1, 3.7) in purple, above
 ```
 
 >[!danger]+ Intuition: Decoupling Coupled Dynamics Along Oblique Eigenaxes
->Even when the eigenspaces $E(\lambda_1, T)$ and $E(\lambda_2, T)$ do not align with the standard coordinate axes, condition (c) of *Theorem: Equivalent Geometric Characterizations of Diagonalizability* expresses every vector $v \in V$ uniquely as $v = v_1 + \cdots + v_m$ with $v_k \in E(\lambda_k, T)$. Under iteration, each component evolves strictly along its own eigenline via $T^r v_k = \lambda_k^r v_k$ without mixing into any other eigenspace, turning $T^r v = \sum_{k=1}^m \lambda_k^r v_k$ into pure scalar scaling along each invariant axis.
+>Even when the eigenspaces $E(\lambda_1, T)$ and $E(\lambda_2, T)$ do not align with the standard coordinate axes, condition (c) of Equivalent Geometric Characterizations of Diagonalizability expresses every vector $v \in V$ uniquely as $v = v_1 + \cdots + v_m$ with $v_k \in E(\lambda_k, T)$. Under iteration, each component evolves strictly along its own eigenline via $T^r v_k = \lambda_k^r v_k$ without mixing into any other eigenspace, turning $T^r v = \sum_{k=1}^m \lambda_k^r v_k$ into pure scalar scaling along each invariant axis.
 
-Whenever an operator $T \in \mathcal{L}(V)$ attains the maximum number of distinct eigenvalues permitted by *Corollary: Finite-Dimensional Upper Bound on Distinct Eigenvalues* in [[Chapter 1 - Invariant Subspaces]], choosing one eigenvector per eigenvalue immediately spans $V$:
+Whenever an operator $T \in \mathcal{L}(V)$ attains the maximum number of distinct eigenvalues permitted by the [[Proof of Finite-Dimensional Upper Bound on Distinct Eigenvalues|Finite-Dimensional Upper Bound on Distinct Eigenvalues]], choosing one eigenvector per eigenvalue immediately spans $V$:
 $$
 \begin{align}
 & \textbf{Corollary: Distinct-Eigenvalue Sufficiency for Diagonalizability} \\[5mm]
@@ -133,10 +133,10 @@ $$
 $$
 (see [[Proof of Distinct-Eigenvalue Sufficiency for Diagonalizability]])
 
-The converse of *Corollary: Distinct-Eigenvalue Sufficiency for Diagonalizability* is false: the operator $T(x, y, z) := (6x, 6y, 7z)$ on $\mathbb{F}^3$ is diagonalizable (in the standard basis) despite having only two distinct eigenvalues $6$ and $7$ on a three-dimensional space, because $\dim E(6, T) + \dim E(7, T) = 2 + 1 = 3$ satisfies condition (d) of *Theorem: Equivalent Geometric Characterizations of Diagonalizability*.
+The converse of Distinct-Eigenvalue Sufficiency for Diagonalizability is false: the operator $T(x, y, z) := (6x, 6y, 7z)$ on $\mathbb{F}^3$ is diagonalizable (in the standard basis) despite having only two distinct eigenvalues $6$ and $7$ on a three-dimensional space, because $\dim E(6, T) + \dim E(7, T) = 2 + 1 = 3$ satisfies condition (d) of Equivalent Geometric Characterizations of Diagonalizability.
 
 ### Minimal-Polynomial, Derivative, and Coprimality Characterizations
-Comparing *Theorem: Minimal-Polynomial Splitting Criterion for Upper-Triangularizability* in [[Chapter 3 - Upper-Triangular Matrices]] with diagonalizability reveals a sharp algebraic distinction: upper-triangularizability requires the minimal polynomial $p_T$ to split into linear factors over $\mathbb{F}$ (possibly with repetitions), whereas diagonalizability requires $p_T$ to split into *distinct* linear factors over $\mathbb{F}$:
+Comparing the [[Proof of Minimal-Polynomial Splitting Criterion for Upper-Triangularizability|Minimal-Polynomial Splitting Criterion for Upper-Triangularizability]] with diagonalizability reveals a sharp algebraic distinction: upper-triangularizability requires the minimal polynomial $p_T$ to split into linear factors over $\mathbb{F}$ (possibly with repetitions), whereas diagonalizability requires $p_T$ to split into *distinct* linear factors over $\mathbb{F}$:
 $$
 \begin{align}
 & \textbf{Theorem: Minimal-Polynomial Characterization of Diagonalizability} \\[5mm]
@@ -148,7 +148,7 @@ $$
 $$
 (see [[Proof of Minimal-Polynomial Characterization of Diagonalizability]])
 
-Over $\mathbb{C}$, *Theorem: Unique Linear Factorization of Complex Polynomials* in [[Chapter 1 - Polynomials and Factorization]] guarantees that $p_T$ always factors completely into linear factors. Consequently, testing diagonalizability over $\mathbb{C}$ reduces to testing whether $p_T$ has any repeated zero—a property detected purely algebraically via the formal derivative $p_T'$ (*Definition: Formal Derivative of a Polynomial* in [[Chapter 1 - Polynomials and Factorization]]) and the greatest common divisor $\gcd(p_T, p_T')$, defined as the unique monic polynomial $g \in \mathcal{P}(\mathbb{C})$ of largest degree dividing both $p_T$ and $p_T'$:
+Over $\mathbb{C}$, [[Proof of Unique Linear Factorization of Complex Polynomials|Unique Linear Factorization of Complex Polynomials]] guarantees that $p_T$ always factors completely into linear factors. Consequently, testing diagonalizability over $\mathbb{C}$ reduces to testing whether $p_T$ has any repeated zero—a property detected purely algebraically via the [[Chapter 1 - Polynomials and Factorization|formal derivative]] $p_T'$ and the greatest common divisor $\gcd(p_T, p_T')$, defined as the unique monic polynomial $g \in \mathcal{P}(\mathbb{C})$ of largest degree dividing both $p_T$ and $p_T'$:
 $$
 \begin{align}
 & \textbf{Theorem: Derivative and Coprimality Criteria for Complex Diagonalizability} \\[5mm]
@@ -164,12 +164,12 @@ $$
 (see [[Proof of Derivative and Coprimality Criteria for Complex Diagonalizability]])
 
 >[!info]+ Remark: Testing Diagonalizability Without Computing Eigenvalues
->Because no radical formula exists for the zeros of general polynomials of degree $5$ or higher (*Remark: Abel–Ruffini Obstruction to Exact Algebraic Eigenvalue Formulas* in [[Chapter 2 - The Minimal Polynomial]]), *Theorem: Derivative and Coprimality Criteria for Complex Diagonalizability* is computationally indispensable:
->1. **Algorithmic Coprimality Test:** Repeated polynomial division (the Euclidean algorithm based on *Theorem: Division Algorithm for Polynomials* in [[Chapter 1 - Polynomials and Factorization]]) computes $\gcd(p_T, p_T')$ using only exact field arithmetic on the coefficients of $p_T$, deciding complex diagonalizability without approximating a single eigenvalue.
+>Because no radical formula exists for the zeros of general polynomials of degree $5$ or higher (the [[Chapter 2 - The Minimal Polynomial|Abel–Ruffini obstruction to exact algebraic eigenvalue formulas]]), Derivative and Coprimality Criteria for Complex Diagonalizability is computationally indispensable:
+>1. **Algorithmic Coprimality Test:** Repeated polynomial division (the Euclidean algorithm based on the [[Proof of the Division Algorithm for Polynomials|Division Algorithm for Polynomials]]) computes $\gcd(p_T, p_T')$ using only exact field arithmetic on the coefficients of $p_T$, deciding complex diagonalizability without approximating a single eigenvalue.
 >2. **Certification from Approximate Roots:** Conversely, for the companion-type operator $T \in \mathcal{L}(\mathbb{C}^5)$ defined by $T(z_1, z_2, z_3, z_4, z_5) := (-3z_5, z_1 + 6z_5, z_2, z_3, z_4)$ with minimal polynomial $p_T(z) = z^5 - 6z + 3$, formal differentiation yields $p_T'(z) = 5z^4 - 6$. Any common root $\lambda$ would satisfy $5\lambda^4 = 6$ and hence $\lambda(\frac{6}{5}) - 6\lambda + 3 = -\frac{24}{5}\lambda + 3 = 0$, giving $\lambda = \frac{5}{8}$; since $5(\frac{5}{8})^4 = \frac{3125}{4096} \neq 6$, $p_T$ and $p_T'$ share no zeros, certifying immediately that $T$ is diagonalizable over $\mathbb{C}$ even though its five eigenvalues cannot be expressed in radicals.
 
 ### Spectral Projection Decomposition and Null-Range Characterization
-Whenever $T \in \mathcal{L}(V)$ ($\dim V \ge 1$) is diagonalizable with distinct eigenvalues $\lambda_1, \dots, \lambda_m \in \mathbb{F}$, evaluating the Lagrange basis polynomials (*Theorem: Lagrange Polynomial Interpolation* in [[Chapter 1 - Polynomials and Factorization]]) at $T$ constructs the canonical idempotent projections onto each eigenspace $E(\lambda_k, T)$ explicitly as polynomials in $T$, decomposing $I_V$ and every polynomial $q(T)$ into independent eigenspace channels:
+Whenever $T \in \mathcal{L}(V)$ ($\dim V \ge 1$) is diagonalizable with distinct eigenvalues $\lambda_1, \dots, \lambda_m \in \mathbb{F}$, evaluating the Lagrange basis polynomials (from [[Proof of Lagrange Polynomial Interpolation|Lagrange Polynomial Interpolation]]) at $T$ constructs the canonical idempotent projections onto each eigenspace $E(\lambda_k, T)$ explicitly as polynomials in $T$, decomposing $I_V$ and every polynomial $q(T)$ into independent eigenspace channels:
 $$
 \begin{align}
 & \textbf{Theorem: Spectral Projection Decomposition via Lagrange Interpolation} \\[5mm]
@@ -188,7 +188,7 @@ $$
 $$
 (see [[Proof of Spectral Projection Decomposition via Lagrange Interpolation]])
 
-In [[Chapter 2 - Null Spaces and Ranges]], *Proposition: Direct-Sum Decomposition Induced by Idempotent Operators* showed that every idempotent $P$ splits $V = \operatorname{null} P \oplus \operatorname{range} P$. For general operators $T$ on finite-dimensional spaces, the direct-sum condition $V = \operatorname{null} T \oplus \operatorname{range} T$ is equivalent to $\operatorname{null} T + \operatorname{range} T = V$ and to $\operatorname{null} T \cap \operatorname{range} T = \{0_V\}$. Requiring this null-range splitting at every shift $T - \lambda I_V$ is necessary for diagonalizability over both $\mathbb{R}$ and $\mathbb{C}$, and is *sufficient* over $\mathbb{C}$:
+By [[Proof of Direct-Sum Decomposition Induced by Idempotent Operators|Direct-Sum Decomposition Induced by Idempotent Operators]], every idempotent $P$ splits $V = \operatorname{null} P \oplus \operatorname{range} P$. For general operators $T$ on finite-dimensional spaces, the direct-sum condition $V = \operatorname{null} T \oplus \operatorname{range} T$ is equivalent to $\operatorname{null} T + \operatorname{range} T = V$ and to $\operatorname{null} T \cap \operatorname{range} T = \{0_V\}$. Requiring this null-range splitting at every shift $T - \lambda I_V$ is necessary for diagonalizability over both $\mathbb{R}$ and $\mathbb{C}$, and is *sufficient* over $\mathbb{C}$:
 $$
 \begin{align}
 & \textbf{Theorem: Null-Range Direct-Sum Characterization of Diagonalizability} \\[5mm]
@@ -205,13 +205,13 @@ $$
 $$
 (see [[Proof of Null-Range Direct-Sum Characterization of Diagonalizability]])
 
-Over $\mathbb{R}$, Part 3 of *Theorem: Null-Range Direct-Sum Characterization of Diagonalizability* fails because of real operators without eigenvalues: for the $90^\circ$ rotation $R(x, y) := (-y, x)$ on $\mathbb{R}^2$, $R - \lambda I_{\mathbb{R}^2}$ is invertible for every $\lambda \in \mathbb{R}$, so $\operatorname{null}(R - \lambda I_{\mathbb{R}^2}) = \{0_{\mathbb{R}^2}\}$ and $\operatorname{range}(R - \lambda I_{\mathbb{R}^2}) = \mathbb{R}^2$ yield $\mathbb{R}^2 = \{0_{\mathbb{R}^2}\} \oplus \mathbb{R}^2$ at every $\lambda \in \mathbb{R}$, yet $R$ is not diagonalizable over $\mathbb{R}$.
+Over $\mathbb{R}$, Part 3 of Null-Range Direct-Sum Characterization of Diagonalizability fails because of real operators without eigenvalues: for the $90^\circ$ rotation $R(x, y) := (-y, x)$ on $\mathbb{R}^2$, $R - \lambda I_{\mathbb{R}^2}$ is invertible for every $\lambda \in \mathbb{R}$, so $\operatorname{null}(R - \lambda I_{\mathbb{R}^2}) = \{0_{\mathbb{R}^2}\}$ and $\operatorname{range}(R - \lambda I_{\mathbb{R}^2}) = \mathbb{R}^2$ yield $\mathbb{R}^2 = \{0_{\mathbb{R}^2}\} \oplus \mathbb{R}^2$ at every $\lambda \in \mathbb{R}$, yet $R$ is not diagonalizable over $\mathbb{R}$.
 
 ---
 # Invariant Subspaces, Quotients, Duals, and Operator Bases
 
 ### Restriction, Invariant Lattice, Quotient, and Dual Diagonalizability
-Combining *Theorem: Minimal-Polynomial Characterization of Diagonalizability* with the divisibility relations $p_{T|_U} \mid p_T$, $p_{T/U} \mid p_T$, and $p_{T'} = p_T$ from [[Chapter 2 - The Minimal Polynomial]] reveals that diagonalizability is preserved by invariant restrictions, invariant quotients, and dual operators—and yields a complete structural classification of every $T$-invariant subspace of a diagonalizable operator:
+Combining Minimal-Polynomial Characterization of Diagonalizability with the [[Chapter 2 - The Minimal Polynomial|minimal-polynomial divisibility relations]] $p_{T|_U} \mid p_T$, $p_{T/U} \mid p_T$, and $p_{T'} = p_T$ reveals that diagonalizability is preserved by invariant restrictions, invariant quotients, and dual operators—and yields a complete structural classification of every $T$-invariant subspace of a diagonalizable operator:
 $$
 \begin{align}
 & \textbf{Theorem: Restriction, Invariant Lattice, Quotient, and Dual Diagonalizability} \\[5mm]
@@ -231,10 +231,10 @@ $$
 (see [[Proof of Restriction, Invariant Lattice, Quotient, and Dual Diagonalizability]])
 
 >[!warning]+ Warning: Three Structural Obstructions to Diagonalizability
->Unlike upper-triangularizability (*Theorem: Inheritance, Quotient Lifting, and Duality of Upper-Triangularizability* in [[Chapter 3 - Upper-Triangular Matrices]]), diagonalizability fails several natural extension and power-root operations:
+>Unlike upper-triangularizability (which satisfies [[Proof of Inheritance, Quotient Lifting, and Duality of Upper-Triangularizability|Inheritance, Quotient Lifting, and Duality of Upper-Triangularizability]]), diagonalizability fails several natural extension and power-root operations:
 >1. **Extension from Subspace and Quotient Fails:** If $U$ is $T$-invariant and *both* $T|_U$ and $T/U$ are diagonalizable, $T$ itself need *not* be diagonalizable. On $\mathbb{F}^2$, define $T(x, y) := (y, 0)$ with standard-basis matrix $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ and $T$-invariant subspace $U := \operatorname{span}(e_1)$. Then $T|_U = 0_{\mathcal{L}(U)}$ and $(T/U)(e_2 + U) = e_1 + U = 0_{\mathbb{F}^2/U}$ are zero operators on $1$-dimensional spaces (hence diagonalizable), whereas $T \neq 0_{\mathcal{L}(\mathbb{F}^2)}$ and $T^2 = 0_{\mathcal{L}(\mathbb{F}^2)}$ give $p_T(z) = z^2$, which is not a product of distinct linear factors.
 >2. **Diagonalizable Powers Do Not Imply a Diagonalizable Operator:** On $\mathbb{C}^2$, the same operator $T(z_1, z_2) := (z_2, 0)$ satisfies $T^2 = 0_{\mathcal{L}(\mathbb{C}^2)}$ (diagonalizable), yet $T$ is not diagonalizable because $p_T(z) = z^2$. Over $\mathbb{R}$, the $90^\circ$ rotation $R(x, y) := (-y, x)$ is invertible with $R^2 = -I_{\mathbb{R}^2}$ (diagonalizable), yet $R$ is not diagonalizable over $\mathbb{R}$ because $\sigma(R) = \emptyset$. Only when $\mathbb{F} = \mathbb{C}$ and $T$ is invertible does diagonalizability of $T^k$ ($k \ge 1$) imply diagonalizability of $T$: if $p_{T^k}(z) = \prod_{j=1}^r (z - \mu_j)$ with distinct nonzero $\mu_j \in \mathbb{C} \setminus \{0\}$ (as $0 \notin \sigma(T^k)$), then $q(z) := p_{T^k}(z^k) = \prod_{j=1}^r (z^k - \mu_j)$ annihilates $T$ and has formal derivative $q'(z) = k z^{k-1} p_{T^k}'(z^k)$ sharing no zeros with $q$ (because every zero $\lambda$ of $q$ satisfies $\lambda^k = \mu_j \neq 0$, whence $\lambda \neq 0$ and $p_{T^k}'(\mu_j) \neq 0$), forcing every factor in $p_T \mid q$ to be simple.
->3. **Upper-Triangular Operators Need Not Be Diagonalizable:** Define $T \in \mathcal{L}(\mathbb{F}^3)$ by $T(z_1, z_2, z_3) := (6z_1 + 3z_2 + 4z_3,\, 6z_2 + 2z_3,\, 7z_3)$, whose standard-basis matrix $\begin{pmatrix} 6 & 3 & 4 \\ 0 & 6 & 2 \\ 0 & 0 & 7 \end{pmatrix}$ is upper triangular. By *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* and *Proposition: Annihilating Polynomial of an Upper-Triangular Operator* ([[Chapter 3 - Upper-Triangular Matrices]]), $\sigma(T) = \{6, 7\}$ and $(T - 6I_{\mathbb{F}^3})^2(T - 7I_{\mathbb{F}^3}) = 0_{\mathcal{L}(\mathbb{F}^3)}$. Direct evaluation gives $(T - 6I_{\mathbb{F}^3})(T - 7I_{\mathbb{F}^3})(0, 0, 1) = (T - 6I_{\mathbb{F}^3})(4, 2, 0) = (6, 0, 0) \neq 0_{\mathbb{F}^3}$, forcing $p_T(z) = (z - 6)^2(z - 7)$ and certifying via *Theorem: Minimal-Polynomial Characterization of Diagonalizability* that $T$ is non-diagonalizable (*defective*).
+>3. **Upper-Triangular Operators Need Not Be Diagonalizable:** Define $T \in \mathcal{L}(\mathbb{F}^3)$ by $T(z_1, z_2, z_3) := (6z_1 + 3z_2 + 4z_3,\, 6z_2 + 2z_3,\, 7z_3)$, whose standard-basis matrix $\begin{pmatrix} 6 & 3 & 4 \\ 0 & 6 & 2 \\ 0 & 0 & 7 \end{pmatrix}$ is upper triangular. By [[Proof of Determination of Eigenvalues from an Upper-Triangular Matrix|Determination of Eigenvalues from an Upper-Triangular Matrix]] and [[Proof of Annihilating Polynomial of an Upper-Triangular Operator|Annihilating Polynomial of an Upper-Triangular Operator]], $\sigma(T) = \{6, 7\}$ and $(T - 6I_{\mathbb{F}^3})^2(T - 7I_{\mathbb{F}^3}) = 0_{\mathcal{L}(\mathbb{F}^3)}$. Direct evaluation gives $(T - 6I_{\mathbb{F}^3})(T - 7I_{\mathbb{F}^3})(0, 0, 1) = (T - 6I_{\mathbb{F}^3})(4, 2, 0) = (6, 0, 0) \neq 0_{\mathbb{F}^3}$, forcing $p_T(z) = (z - 6)^2(z - 7)$ and certifying via Minimal-Polynomial Characterization of Diagonalizability that $T$ is non-diagonalizable (*defective*).
 
 ### Basis of Diagonalizable Operators for $\mathcal{L}(V)$
 Even though non-diagonalizable operators exist whenever $\dim V \ge 2$ (and the set of diagonalizable operators is not closed under addition or multiplication), diagonalizable operators span the entire operator algebra $\mathcal{L}(V)$—in fact, $\mathcal{L}(V)$ always possesses a basis consisting exclusively of diagonalizable operators:
@@ -251,7 +251,7 @@ $$
 # Gershgorin Disk Localization and Diagonal Dominance
 
 ### Row and Column Gershgorin Disks
-Computing exact eigenvalues of high-dimensional operators is generally impossible in closed form (*Remark: Abel–Ruffini Obstruction to Exact Algebraic Eigenvalue Formulas* in [[Chapter 2 - The Minimal Polynomial]]). Remarkably, however, the entries of *any* matrix representation $A = \mathcal{M}\big(T, (v_1, \dots, v_n)\big)$ localize every eigenvalue of $T$ inside explicit closed disks (or intervals over $\mathbb{R}$) centered at the main diagonal entries of $A$, with radii given by the off-diagonal row or column absolute-value sums:
+Computing exact eigenvalues of high-dimensional operators is generally impossible in closed form (the [[Chapter 2 - The Minimal Polynomial|Abel–Ruffini obstruction to exact algebraic eigenvalue formulas]]). Remarkably, however, the entries of *any* matrix representation $A = \mathcal{M}\big(T, (v_1, \dots, v_n)\big)$ localize every eigenvalue of $T$ inside explicit closed disks (or intervals over $\mathbb{R}$) centered at the main diagonal entries of $A$, with radii given by the off-diagonal row or column absolute-value sums:
 $$
 \begin{align}
 & \textbf{Definition: Row and Column Gershgorin Disks} \\[5mm]
@@ -297,7 +297,7 @@ $$
 (see [[Proof of Levy-Desplanques Strict Diagonal Dominance Invertibility Criterion]])
 
 ```easy-tikz
-title $\text{Gershgorin Disks in } \mathbb{C} \text{ Enclosing } \sigma(T) \text{ and Bounded Away from } 0$
+title $\text{Disks in } \mathbb{C} \text{ Enclosing } \sigma(T) \text{ and Bounded Away from } 0$
 xlabel $\operatorname{Re}(z)$
 ylabel $\operatorname{Im}(z)$
 show x from -0.955 to 8.245 and y from -3.452 to 3.648
@@ -320,7 +320,7 @@ mark (4.2, -1.6), in purple, large
 mark (2.1, 1.9), in green, large
 mark (6.1, 0.4), in green, large
 mark (4.5, -1.2), in green, large
-write "$0 \\notin \\bigcup D_j$" at (-0.15, -0.4) in red, left
+write "$0 \\notin \\bigcup D_j$" at (0.1, -0.75) in red, right
 write "$A_{1,1}$" at (2.45, 1.2) in teal, below
 write "$D_1$" at (2.5, 2.95) in teal, above
 write "$A_{2,2}$" at (5.9, 1.9) in orange, below
@@ -342,10 +342,10 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >T(E_x, E_y) := \left(\frac{7}{10} E_x + \frac{3}{10} E_y,\; \frac{1}{10} E_x + \frac{9}{10} E_y\right). \tag{2}
 >\end{gather}
 >$$
->Diagonalize $T$ in an explicit eigenbasis of $\mathbb{R}^2$ via *Theorem: Equivalent Geometric Characterizations of Diagonalizability*, verify *Theorem: Direct Sum of Eigenspaces and Geometric Multiplicity Bound*, and derive the exact $N$-pass output $T^N(1, 0)$ for an initially horizontally polarized beam.
+>Diagonalize $T$ in an explicit eigenbasis of $\mathbb{R}^2$ via Equivalent Geometric Characterizations of Diagonalizability, verify Direct Sum of Eigenspaces and Geometric Multiplicity Bound, and derive the exact $N$-pass output $T^N(1, 0)$ for an initially horizontally polarized beam.
 >
 >**Step 1 (Determine Eigenvalues and Oblique Eigenvectors):**
->With respect to the standard polarization basis $(e_1, e_2)$, step 2 has dense matrix $A := \begin{pmatrix} \frac{7}{10} & \frac{3}{10} \\ \frac{1}{10} & \frac{9}{10} \end{pmatrix}$. By *Theorem: Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces* ([[Chapter 1 - Invariant Subspaces]]), $\lambda \in \mathbb{R}$ is an eigenvalue of $T$ if and only if $(7 - 10\lambda)E_x + 3E_y = 0$ and $E_x + (9 - 10\lambda)E_y = 0$ admits a nonzero solution. Substituting $E_x = (10\lambda - 9)E_y$ into the first equation yields:
+>With respect to the standard polarization basis $(e_1, e_2)$, step 2 has dense matrix $A := \begin{pmatrix} \frac{7}{10} & \frac{3}{10} \\ \frac{1}{10} & \frac{9}{10} \end{pmatrix}$. By [[Proof of Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces|Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces]], $\lambda \in \mathbb{R}$ is an eigenvalue of $T$ if and only if $(7 - 10\lambda)E_x + 3E_y = 0$ and $E_x + (9 - 10\lambda)E_y = 0$ admits a nonzero solution. Substituting $E_x = (10\lambda - 9)E_y$ into the first equation yields:
 >$$
 >\begin{gather}
 >\big((7 - 10\lambda)(10\lambda - 9) + 3\big)E_y = \big(-100\lambda^2 + 160\lambda - 60\big)E_y = -100(\lambda - 1)\left(\lambda - \frac{3}{5}\right)E_y = 0. \tag{3}
@@ -356,7 +356,7 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >- For $\lambda_2 = \frac{3}{5}$: $E_x = (6 - 9)E_y = -3E_y$, giving the attenuated eigenmode $v_2 := (3, -1)$ with $T v_2 = (\frac{18}{10}, -\frac{6}{10}) = \frac{3}{5}v_2$ and $E(\frac{3}{5}, T) = \operatorname{span}(v_2)$.
 >
 >**Step 2 (Diagonalize $T$ in the Eigenbasis $(v_1, v_2)$):**
->Because $T$ has $2 = \dim \mathbb{R}^2$ distinct eigenvalues, *Corollary: Distinct-Eigenvalue Sufficiency for Diagonalizability* guarantees that $(v_1, v_2)$ is a basis of $\mathbb{R}^2$, verifying $\mathbb{R}^2 = E(1, T) \oplus E(\frac{3}{5}, T)$ (*Theorem: Direct Sum of Eigenspaces and Geometric Multiplicity Bound* and *Theorem: Equivalent Geometric Characterizations of Diagonalizability*). With respect to the oblique eigenbasis $(v_1, v_2)$:
+>Because $T$ has $2 = \dim \mathbb{R}^2$ distinct eigenvalues, Distinct-Eigenvalue Sufficiency for Diagonalizability guarantees that $(v_1, v_2)$ is a basis of $\mathbb{R}^2$, verifying $\mathbb{R}^2 = E(1, T) \oplus E(\frac{3}{5}, T)$ (Direct Sum of Eigenspaces and Geometric Multiplicity Bound and Equivalent Geometric Characterizations of Diagonalizability). With respect to the oblique eigenbasis $(v_1, v_2)$:
 >$$
 >\begin{gather}
 >\mathcal{M}\big(T, (v_1, v_2)\big) = \begin{pmatrix} 1 & 0 \\ 0 & \frac{3}{5} \end{pmatrix}. \tag{4}
@@ -380,10 +380,10 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >A := \begin{pmatrix} \frac{4}{5} & 0 & 0 \\ \frac{1}{5} & \frac{1}{2} & 0 \\ 0 & \frac{1}{4} & \frac{1}{5} \end{pmatrix}. \tag{6}
 >\end{gather}
 >$$
->Compute the spectral projections $P_1, P_2, P_3$ explicitly as polynomials in $T$ using *Theorem: Spectral Projection Decomposition via Lagrange Interpolation*, verify all projection identities, and obtain the closed-form $n$-day infectious count $I_n$ starting from $(S_0, 0, 0)^{\mathrm{t}}$.
+>Compute the spectral projections $P_1, P_2, P_3$ explicitly as polynomials in $T$ using Spectral Projection Decomposition via Lagrange Interpolation, verify all projection identities, and obtain the closed-form $n$-day infectious count $I_n$ starting from $(S_0, 0, 0)^{\mathrm{t}}$.
 >
 >**Step 1 (Extract Eigenvalues and Minimal Polynomial):**
->Because $A$ in step 6 is lower triangular, *Remark: Basis-Reversal Duality Between Upper and Lower Triangularity* and *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix* in [[Chapter 3 - Upper-Triangular Matrices]] identify the eigenvalues directly as $\lambda_1 = \frac{4}{5}$, $\lambda_2 = \frac{1}{2}$, and $\lambda_3 = \frac{1}{5}$. Because $T$ has $3 = \dim \mathbb{R}^{3, 1}$ distinct eigenvalues, *Corollary: Distinct-Eigenvalue Sufficiency for Diagonalizability* guarantees $T$ is diagonalizable, and *Theorem: Minimal-Polynomial Characterization of Diagonalizability* gives $p_T(z) = (z - \frac{4}{5})(z - \frac{1}{2})(z - \frac{1}{5})$.
+>Because $A$ in step 6 is lower triangular, [[Chapter 3 - Upper-Triangular Matrices|basis-reversal duality between upper and lower triangularity]] and [[Proof of Determination of Eigenvalues from an Upper-Triangular Matrix|Determination of Eigenvalues from an Upper-Triangular Matrix]] identify the eigenvalues directly as $\lambda_1 = \frac{4}{5}$, $\lambda_2 = \frac{1}{2}$, and $\lambda_3 = \frac{1}{5}$. Because $T$ has $3 = \dim \mathbb{R}^{3, 1}$ distinct eigenvalues, Distinct-Eigenvalue Sufficiency for Diagonalizability guarantees $T$ is diagonalizable, and Minimal-Polynomial Characterization of Diagonalizability gives $p_T(z) = (z - \frac{4}{5})(z - \frac{1}{2})(z - \frac{1}{5})$.
 >
 >**Step 2 (Construct the Lagrange Basis Polynomials and Evaluate $P_k = L_k(T)$):**
 >The three Lagrange basis polynomials for the nodes $\frac{4}{5}, \frac{1}{2}, \frac{1}{5}$ are:
@@ -403,7 +403,7 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >Direct multiplication on step 10 confirms $P_k^2 = P_k$, $P_j P_k = 0$ for $j \neq k$, $P_1 + P_2 + P_3 = I_3$, and $\frac{4}{5}P_1 + \frac{1}{2}P_2 + \frac{1}{5}P_3 = A$, with $\operatorname{range} P_1 = \operatorname{span}((1, \frac{2}{3}, \frac{5}{18})^{\mathrm{t}}) = E(\frac{4}{5}, T)$, $\operatorname{range} P_2 = \operatorname{span}((0, 1, \frac{5}{6})^{\mathrm{t}}) = E(\frac{1}{2}, T)$, and $\operatorname{range} P_3 = \operatorname{span}((0, 0, 1)^{\mathrm{t}}) = E(\frac{1}{5}, T)$.
 >
 >**Step 3 (Extract the Closed-Form $n$-Day Infectious Trajectory):**
->Applying item 4 of *Theorem: Spectral Projection Decomposition via Lagrange Interpolation* to $x_0 = (S_0, 0, 0)^{\mathrm{t}}$ yields:
+>Applying item 4 of Spectral Projection Decomposition via Lagrange Interpolation to $x_0 = (S_0, 0, 0)^{\mathrm{t}}$ yields:
 >$$
 >\begin{gather}
 >T^n(S_0, 0, 0)^{\mathrm{t}} = \left(\frac{4}{5}\right)^n P_1 x_0 + \left(\frac{1}{2}\right)^n P_2 x_0 + \left(\frac{1}{5}\right)^n P_3 x_0 = S_0 \begin{pmatrix} \left(\frac{4}{5}\right)^n \\ \frac{2}{3}\left(\frac{4}{5}\right)^n - \frac{2}{3}\left(\frac{1}{2}\right)^n \\ \frac{5}{18}\left(\frac{4}{5}\right)^n - \frac{5}{9}\left(\frac{1}{2}\right)^n + \frac{5}{18}\left(\frac{1}{5}\right)^n \end{pmatrix}. \tag{11}
@@ -430,7 +430,7 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >completing the induction.
 >
 >**Step 2 (Find the Eigenvalues and Eigenbasis of $T$):**
->Solving $T(x, y) = \lambda(x, y)$ yields $y = \lambda x$ and $x + y = \lambda y$. Because $(x, y) \neq (0, 0)$ forces $x \neq 0$, substituting $y = \lambda x$ into $x + y = \lambda y$ and dividing by $x$ gives $\lambda^2 - \lambda - 1 = 0$, whose two distinct real roots are the golden ratio $\varphi_+ := \frac{1 + \sqrt{5}}{2}$ and its conjugate $\varphi_- := \frac{1 - \sqrt{5}}{2}$. Choosing $x = 1$ yields the eigenvectors $v_+ := (1, \varphi_+)$ ($T v_+ = \varphi_+ v_+$) and $v_- := (1, \varphi_-)$ ($T v_- = \varphi_- v_-$). By *Corollary: Distinct-Eigenvalue Sufficiency for Diagonalizability*, $(v_+, v_-)$ is a basis of $\mathbb{R}^2$ in which $\mathcal{M}(T) = \begin{pmatrix} \varphi_+ & 0 \\ 0 & \varphi_- \end{pmatrix}$.
+>Solving $T(x, y) = \lambda(x, y)$ yields $y = \lambda x$ and $x + y = \lambda y$. Because $(x, y) \neq (0, 0)$ forces $x \neq 0$, substituting $y = \lambda x$ into $x + y = \lambda y$ and dividing by $x$ gives $\lambda^2 - \lambda - 1 = 0$, whose two distinct real roots are the golden ratio $\varphi_+ := \frac{1 + \sqrt{5}}{2}$ and its conjugate $\varphi_- := \frac{1 - \sqrt{5}}{2}$. Choosing $x = 1$ yields the eigenvectors $v_+ := (1, \varphi_+)$ ($T v_+ = \varphi_+ v_+$) and $v_- := (1, \varphi_-)$ ($T v_- = \varphi_- v_-$). By Distinct-Eigenvalue Sufficiency for Diagonalizability, $(v_+, v_-)$ is a basis of $\mathbb{R}^2$ in which $\mathcal{M}(T) = \begin{pmatrix} \varphi_+ & 0 \\ 0 & \varphi_- \end{pmatrix}$.
 >
 >**Step 3 (Derive Binet's Formula and the Nearest-Integer Bound):**
 >Expanding $(0, 1) = c_+ (1, \varphi_+) + c_- (1, \varphi_-)$ gives $c_+ + c_- = 0$ and $c_+ \varphi_+ + c_- \varphi_- = 1$, whence $c_+(\varphi_+ - \varphi_-) = c_+ \sqrt{5} = 1$, so $c_+ = \frac{1}{\sqrt{5}}$ and $c_- = -\frac{1}{\sqrt{5}}$. Applying $T^n$ and using step 13 yields:
@@ -460,7 +460,7 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >Y := \begin{pmatrix} 5 + 2i & -1 + i & 0 \\ -2 & 4 - 3i & -1 \\ -1 & -1 + i & 6 + i \end{pmatrix}. \tag{17}
 >\end{gather}
 >$$
->Certify unique solvability of the nodal equations via *Corollary: Levy–Desplanques Strict Diagonal Dominance Invertibility Criterion*, and combine the row and column forms of *Theorem: Gershgorin Disk Theorem (Row and Column Forms)* to obtain a tightened lower bound on $\operatorname{Re}(\lambda)$ across $\sigma(T)$.
+>Certify unique solvability of the nodal equations via the Levy–Desplanques Strict Diagonal Dominance Invertibility Criterion, and combine the row and column forms of the Gershgorin Disk Theorem (Row and Column Forms) to obtain a tightened lower bound on $\operatorname{Re}(\lambda)$ across $\sigma(T)$.
 >
 >**Step 1 (Compute Diagonal Moduli and Off-Diagonal Row and Column Radii):**
 >The diagonal entries of $Y$ in step 17 have moduli:
@@ -483,10 +483,10 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >$$
 >
 >**Step 2 (Certify Invertibility via Levy–Desplanques):**
->Comparing step 18 against step 19 shows $\sqrt{29} > \sqrt{2}$, $5 > 3$, and $\sqrt{37} > 1 + \sqrt{2}$ (since $\sqrt{37} > 6 > 1 + \sqrt{2}$), establishing strict row diagonal dominance; likewise, comparing step 18 against step 20 confirms strict column diagonal dominance ($\sqrt{29} > 3$, $5 > 2\sqrt{2}$, $\sqrt{37} > 1$). By *Corollary: Levy–Desplanques Strict Diagonal Dominance Invertibility Criterion*, $0 \notin \sigma(T)$ and $T$ is invertible, guaranteeing a unique nodal voltage vector $v = Y^{-1} j_{\mathrm{src}}$ for every source current $j_{\mathrm{src}} \in \mathbb{C}^{3, 1}$.
+>Comparing step 18 against step 19 shows $\sqrt{29} > \sqrt{2}$, $5 > 3$, and $\sqrt{37} > 1 + \sqrt{2}$ (since $\sqrt{37} > 6 > 1 + \sqrt{2}$), establishing strict row diagonal dominance; likewise, comparing step 18 against step 20 confirms strict column diagonal dominance ($\sqrt{29} > 3$, $5 > 2\sqrt{2}$, $\sqrt{37} > 1$). By the Levy–Desplanques Strict Diagonal Dominance Invertibility Criterion, $0 \notin \sigma(T)$ and $T$ is invertible, guaranteeing a unique nodal voltage vector $v = Y^{-1} j_{\mathrm{src}}$ for every source current $j_{\mathrm{src}} \in \mathbb{C}^{3, 1}$.
 >
 >**Step 3 (Tighten the Spectral Passivity Bound by Intersecting Row and Column Unions):**
->By *Theorem: Gershgorin Disk Theorem (Row and Column Forms)*, every eigenvalue $\lambda \in \sigma(T)$ belongs simultaneously to $\bigcup_{j=1}^3 D_j^{\mathrm{row}}(Y)$ and to $\bigcup_{k=1}^3 D_k^{\mathrm{col}}(Y)$. Because $|\operatorname{Re}(z) - \operatorname{Re}(A_{j, j})| \le |z - A_{j, j}|$ (*Proposition: Algebraic and Modulus Identities for Complex Conjugation* in [[Chapter 1 - Polynomials and Factorization]]), the row disks guarantee:
+>By the Gershgorin Disk Theorem (Row and Column Forms), every eigenvalue $\lambda \in \sigma(T)$ belongs simultaneously to $\bigcup_{j=1}^3 D_j^{\mathrm{row}}(Y)$ and to $\bigcup_{k=1}^3 D_k^{\mathrm{col}}(Y)$. Because $|\operatorname{Re}(z) - \operatorname{Re}(A_{j, j})| \le |z - A_{j, j}|$ by [[Proof of Algebraic and Modulus Identities for Complex Conjugation|modulus inequalities for complex numbers]], the row disks guarantee:
 >$$
 >\begin{gather}
 >\operatorname{Re}(\lambda) \ge \min\{5 - \sqrt{2},\; 4 - 3,\; 6 - (1 + \sqrt{2})\} = 1, \tag{21}
@@ -498,10 +498,10 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >\operatorname{Re}(\lambda) \ge \min\{5 - 3,\; 4 - 2\sqrt{2},\; 6 - 1\} = 4 - 2\sqrt{2} \approx 1.1716 > 1, \tag{22}
 >\end{gather}
 >$$
->demonstrating how combining the row and column forms of *Theorem: Gershgorin Disk Theorem (Row and Column Forms)* sharpens the spectral localization region without computing any eigenvalues directly.
+>demonstrating how combining the row and column forms of the Gershgorin Disk Theorem (Row and Column Forms) sharpens the spectral localization region without computing any eigenvalues directly.
 
 >[!example]- Example: Credit-Rating Migration Powers vs. Defective Cascade Diagnosis (Quantitative Finance)
->Consider two deterministic three-bucket credit-rating migration operators on $\mathbb{C}^{3, 1}$ acting on bucket weight vectors $x = (x_1, x_2, x_3)^{\mathrm{t}}$ (Investment Grade, High Yield, and Default), each satisfying unit column sums ($1 \in \sigma$ by *Proposition: Unit Eigenvalue for Row-Unit-Sum and Column-Unit-Sum Operators* in [[Chapter 1 - Invariant Subspaces]]). First, let $T x := A x$ with:
+>Consider two deterministic three-bucket credit-rating migration operators on $\mathbb{C}^{3, 1}$ acting on bucket weight vectors $x = (x_1, x_2, x_3)^{\mathrm{t}}$ (Investment Grade, High Yield, and Default), each satisfying unit column sums ($1 \in \sigma$ by [[Proof of Unit Eigenvalue for Row-Unit-Sum and Column-Unit-Sum Operators|Unit Eigenvalue for Row-Unit-Sum and Column-Unit-Sum Operators]]). First, let $T x := A x$ with:
 >$$
 >\begin{gather}
 >A := \begin{pmatrix} \frac{4}{5} & \frac{1}{10} & 0 \\ \frac{1}{5} & \frac{7}{10} & 0 \\ 0 & \frac{1}{5} & 1 \end{pmatrix}. \tag{23}
@@ -513,7 +513,7 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >B := \begin{pmatrix} \frac{4}{5} & 0 & 0 \\ \frac{1}{5} & \frac{4}{5} & 0 \\ 0 & \frac{1}{5} & 1 \end{pmatrix}. \tag{24}
 >\end{gather}
 >$$
->Diagonalize $T$ via spectral projections to obtain a closed-form expression for $A^k$, and diagnose non-diagonalizability of $S$ via *Theorem: Derivative and Coprimality Criteria for Complex Diagonalizability*.
+>Diagonalize $T$ via spectral projections to obtain a closed-form expression for $A^k$, and diagnose non-diagonalizability of $S$ via Derivative and Coprimality Criteria for Complex Diagonalizability.
 >
 >**Step 1 (Spectral Decomposition of the Diagonalizable Migration Operator $T$):**
 >Direct evaluation of step 23 verifies three eigenvectors with distinct eigenvalues:
@@ -522,13 +522,13 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >A\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} = 1\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}, \qquad A\begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix} = \frac{9}{10}\begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix}, \qquad A\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix} = \frac{3}{5}\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}. \tag{25}
 >\end{gather}
 >$$
->Because $\sigma(T) = \{1, \frac{9}{10}, \frac{3}{5}\}$ has $3 = \dim \mathbb{C}^{3, 1}$ distinct eigenvalues, $T$ is diagonalizable by *Corollary: Distinct-Eigenvalue Sufficiency for Diagonalizability*. Evaluating the Lagrange basis polynomials at $A$ (or enforcing $P_k v_j = \delta_{k, j} v_j$ on the eigenbasis $v_1, v_2, v_3$ in step 25) yields the three spectral projections:
+>Because $\sigma(T) = \{1, \frac{9}{10}, \frac{3}{5}\}$ has $3 = \dim \mathbb{C}^{3, 1}$ distinct eigenvalues, $T$ is diagonalizable by Distinct-Eigenvalue Sufficiency for Diagonalizability. Evaluating the Lagrange basis polynomials at $A$ (or enforcing $P_k v_j = \delta_{k, j} v_j$ on the eigenbasis $v_1, v_2, v_3$ in step 25) yields the three spectral projections:
 >$$
 >\begin{gather}
 >P_1 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 1 & 1 & 1 \end{pmatrix}, \qquad P_2 = \frac{1}{3}\begin{pmatrix} 2 & 1 & 0 \\ 2 & 1 & 0 \\ -4 & -2 & 0 \end{pmatrix}, \qquad P_3 = \frac{1}{3}\begin{pmatrix} 1 & -1 & 0 \\ -2 & 2 & 0 \\ 1 & -1 & 0 \end{pmatrix}. \tag{26}
 >\end{gather}
 >$$
->Checking $P_1 + P_2 + P_3 = I_3$ and $P_1 + \frac{9}{10}P_2 + \frac{3}{5}P_3 = A$, *Theorem: Spectral Projection Decomposition via Lagrange Interpolation* produces the exact $k$-period migration matrix for all $k \ge 0$:
+>Checking $P_1 + P_2 + P_3 = I_3$ and $P_1 + \frac{9}{10}P_2 + \frac{3}{5}P_3 = A$, Spectral Projection Decomposition via Lagrange Interpolation produces the exact $k$-period migration matrix for all $k \ge 0$:
 >$$
 >\begin{gather}
 >A^k = P_1 + \left(\frac{9}{10}\right)^k P_2 + \left(\frac{3}{5}\right)^k P_3. \tag{27}
@@ -536,7 +536,7 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >$$
 >
 >**Step 2 (Diagnose Non-Diagonalizability of $S$ via $\gcd(p_S, p_S')$):**
->In step 24, $B$ is lower triangular with diagonal entries $\frac{4}{5}, \frac{4}{5}, 1$, so $\sigma(S) = \{\frac{4}{5}, 1\}$ and $(S - \frac{4}{5}I_{\mathbb{C}^{3, 1}})^2(S - I_{\mathbb{C}^{3, 1}}) = 0$ by *Remark: Basis-Reversal Duality Between Upper and Lower Triangularity*, *Theorem: Determination of Eigenvalues from an Upper-Triangular Matrix*, and *Proposition: Annihilating Polynomial of an Upper-Triangular Operator* ([[Chapter 3 - Upper-Triangular Matrices]]). Applying $(B - \frac{4}{5}I_3)(B - I_3)$ to $e_1 = (1, 0, 0)^{\mathrm{t}}$ yields $(B - \frac{4}{5}I_3)(-\frac{1}{5}, \frac{1}{5}, 0)^{\mathrm{t}} = (0, -\frac{1}{25}, \frac{1}{25})^{\mathrm{t}} \neq 0_{\mathbb{C}^{3, 1}}$, forcing:
+>In step 24, $B$ is lower triangular with diagonal entries $\frac{4}{5}, \frac{4}{5}, 1$, so $\sigma(S) = \{\frac{4}{5}, 1\}$ and $(S - \frac{4}{5}I_{\mathbb{C}^{3, 1}})^2(S - I_{\mathbb{C}^{3, 1}}) = 0$ by [[Chapter 3 - Upper-Triangular Matrices|basis-reversal duality between upper and lower triangularity]], [[Proof of Determination of Eigenvalues from an Upper-Triangular Matrix|Determination of Eigenvalues from an Upper-Triangular Matrix]], and [[Proof of Annihilating Polynomial of an Upper-Triangular Operator|Annihilating Polynomial of an Upper-Triangular Operator]]. Applying $(B - \frac{4}{5}I_3)(B - I_3)$ to $e_1 = (1, 0, 0)^{\mathrm{t}}$ yields $(B - \frac{4}{5}I_3)(-\frac{1}{5}, \frac{1}{5}, 0)^{\mathrm{t}} = (0, -\frac{1}{25}, \frac{1}{25})^{\mathrm{t}} \neq 0_{\mathbb{C}^{3, 1}}$, forcing:
 >$$
 >\begin{gather}
 >p_S(z) = \left(z - \frac{4}{5}\right)^2 (z - 1) = z^3 - \frac{13}{5}z^2 + \frac{56}{25}z - \frac{16}{25}. \tag{28}
@@ -548,4 +548,4 @@ write "$\\lambda_3$" at (4.2, -0.9) in green, right
 >p_S'\left(\frac{4}{5}\right) = 3\left(\frac{16}{25}\right) - \frac{26}{5}\left(\frac{4}{5}\right) + \frac{56}{25} = \frac{48 - 104 + 56}{25} = 0. \tag{29}
 >\end{gather}
 >$$
->By step 29, $p_S$ and $p_S'$ share the common zero $\frac{4}{5}$ and satisfy $\gcd(p_S, p_S') = z - \frac{4}{5} \neq 1_{\mathbb{C}}$, so *Theorem: Derivative and Coprimality Criteria for Complex Diagonalizability* certifies that $S$ is not diagonalizable (corresponding to $\dim E(\frac{4}{5}, S) + \dim E(1, S) = 1 + 1 = 2 < 3$).
+>By step 29, $p_S$ and $p_S'$ share the common zero $\frac{4}{5}$ and satisfy $\gcd(p_S, p_S') = z - \frac{4}{5} \neq 1_{\mathbb{C}}$, so Derivative and Coprimality Criteria for Complex Diagonalizability certifies that $S$ is not diagonalizable (corresponding to $\dim E(\frac{4}{5}, S) + \dim E(1, S) = 1 + 1 = 2 < 3$).

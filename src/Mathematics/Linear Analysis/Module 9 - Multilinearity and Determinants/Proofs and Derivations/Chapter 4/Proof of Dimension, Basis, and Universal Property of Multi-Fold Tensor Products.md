@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $m > 1$ be an integer, and let $V_1, \dots, V_m$ be finite-dimensional nonzero vector spaces over $\mathbb{F}$ with $n_k := \dim V_k \ge 1$ for each $k \in \{1, \dots, m\}$ ([[Chapter 3 - Dimension]]). For each $k \in \{1, \dots, m\}$, let $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ be a basis of $V_k$ ([[Chapter 2 - Bases]]). Let $\mathcal{B}(V_1, \dots, V_m)$ denote the vector space of $m$-linear functionals on $V_1 \times \cdots \times V_m$, and let $V_1 \otimes \cdots \otimes V_m := \mathcal{B}(V_1', \dots, V_m')$ denote the $m$-fold tensor product, where $(v_1 \otimes \cdots \otimes v_m)(\varphi_1, \dots, \varphi_m) := \varphi_1(v_1) \cdots \varphi_m(v_m)$ for all $v_k \in V_k$ and $\varphi_k \in V_k'$ ([[Chapter 4 - Tensor Products]]).
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $m > 1$ be an integer, and let $V_1, \dots, V_m$ be finite-dimensional nonzero vector spaces over $\mathbb{F}$ with [[Chapter 3 - Dimension|dimension]] $n_k := \dim V_k \ge 1$ for each $k \in \{1, \dots, m\}$. For each $k \in \{1, \dots, m\}$, let $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ be a [[Chapter 2 - Bases|basis]] of $V_k$. Let $\mathcal{B}(V_1, \dots, V_m)$ denote the vector space of $m$-linear functionals on $V_1 \times \cdots \times V_m$, and let $V_1 \otimes \cdots \otimes V_m := \mathcal{B}(V_1', \dots, V_m')$ denote the $m$-fold [[Chapter 4 - Tensor Products|tensor product]], where $(v_1 \otimes \cdots \otimes v_m)(\varphi_1, \dots, \varphi_m) := \varphi_1(v_1) \cdots \varphi_m(v_m)$ for all $v_k \in V_k$ and $\varphi_k \in V_k'$.
 
 Taking $m = 3$ and $V_1 = V_2 = V_3 = \mathbb{F}^2$ with standard basis $(e_1, e_2)$ supplies an explicit **Non-Vacuity Witness**: $\dim \mathcal{B}(\mathbb{F}^2, \mathbb{F}^2, \mathbb{F}^2) = 2 \cdot 2 \cdot 2 = 8 = \dim(\mathbb{F}^2 \otimes \mathbb{F}^2 \otimes \mathbb{F}^2)$, $\{e_{j_1} \otimes e_{j_2} \otimes e_{j_3}\}_{j_1, j_2, j_3 \in \{1, 2\}}$ is an $8$-element basis of $\mathbb{F}^2 \otimes \mathbb{F}^2 \otimes \mathbb{F}^2$, and the $3$-linear map $\Gamma : (\mathbb{F}^2)^3 \to \mathbb{F}$ defined by $\Gamma(v_1, v_2, v_3) := (v_1)_1 (v_2)_2 (v_3)_1$ induces the unique linear functional $\widehat{\Gamma} \in (\mathbb{F}^2 \otimes \mathbb{F}^2 \otimes \mathbb{F}^2)'$ sending $e_1 \otimes e_2 \otimes e_1 \mapsto 1$ and the remaining seven basis tensors to $0$.
 
@@ -23,7 +23,7 @@ Conversely, for each $C \in \mathbb{F}^{n_1 \times \dots \times n_m}$, define $\
 $$
 \beta_C\!\left(\sum_{j_1=1}^{n_1} a^{(1)}_{j_1} e^{(1)}_{j_1}, \dots, \sum_{j_m=1}^{n_m} a^{(m)}_{j_m} e^{(m)}_{j_m}\right) := \sum_{j_1=1}^{n_1} \cdots \sum_{j_m=1}^{n_m} C_{j_1, \dots, j_m} a^{(1)}_{j_1} \cdots a^{(m)}_{j_m}. \tag{2}
 $$
-Because coordinate expansions in the bases $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ are unique ([[Chapter 2 - Bases]]), $\beta_C$ is well-defined. Fixing all slots except the $r$-th slot ($1 \le r \le m$), the expression in step 2 is a linear combination of the coordinates $a^{(r)}_1, \dots, a^{(r)}_{n_r}$, which depends linearly on the $r$-th vector argument; hence $\beta_C \in \mathcal{B}(V_1, \dots, V_m)$. Moreover, $\beta_{C + \lambda D} = \beta_C + \lambda \beta_D$ for all $C, D \in \mathbb{F}^{n_1 \times \dots \times n_m}$ and $\lambda \in \mathbb{F}$, so the map $\Psi : \mathbb{F}^{n_1 \times \dots \times n_m} \to \mathcal{B}(V_1, \dots, V_m)$ given by $\Psi(C) := \beta_C$ is linear.
+Because coordinate expansions in the [[Chapter 2 - Bases|bases]] $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ are unique, $\beta_C$ is well-defined. Fixing all slots except the $r$-th slot ($1 \le r \le m$), the expression in step 2 is a linear combination of the coordinates $a^{(r)}_1, \dots, a^{(r)}_{n_r}$, which depends linearly on the $r$-th vector argument; hence $\beta_C \in \mathcal{B}(V_1, \dots, V_m)$. Moreover, $\beta_{C + \lambda D} = \beta_C + \lambda \beta_D$ for all $C, D \in \mathbb{F}^{n_1 \times \dots \times n_m}$ and $\lambda \in \mathbb{F}$, so the map $\Psi : \mathbb{F}^{n_1 \times \dots \times n_m} \to \mathcal{B}(V_1, \dots, V_m)$ given by $\Psi(C) := \beta_C$ is linear.
 
 Verify that $\mathcal{M}$ and $\Psi$ are mutual inverses:
 - For $C \in \mathbb{F}^{n_1 \times \dots \times n_m}$ and any tuple $(r_1, \dots, r_m)$ with $1 \le r_k \le n_k$, writing $e^{(k)}_{r_k} = \sum_{j_k=1}^{n_k} \delta_{j_k, r_k} e^{(k)}_{j_k}$ in step 2 yields
@@ -37,21 +37,21 @@ Verify that $\mathcal{M}$ and $\Psi$ are mutual inverses:
   $$
   so $\Psi(\mathcal{M}(\beta)) = \beta$.
 
-Therefore $\mathcal{M}$ and $\Psi$ are isomorphisms between $\mathcal{B}(V_1, \dots, V_m)$ and $\mathbb{F}^{n_1 \times \dots \times n_m}$ ([[Chapter 4 - Invertibility and Isomorphisms]]), whence
+Therefore $\mathcal{M}$ and $\Psi$ are [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]] between $\mathcal{B}(V_1, \dots, V_m)$ and $\mathbb{F}^{n_1 \times \dots \times n_m}$, whence
 $$
 \dim \mathcal{B}(V_1, \dots, V_m) = \dim \mathbb{F}^{n_1 \times \dots \times n_m} = n_1 \cdots n_m = (\dim V_1) \cdots (\dim V_m). \tag{3}
 $$
 
 ---
 ### Dimension of $V_1 \otimes \cdots \otimes V_m$ (Axler 9.89)
-By definition, $V_1 \otimes \cdots \otimes V_m = \mathcal{B}(V_1', \dots, V_m')$. Because each $V_k$ is finite-dimensional, $\dim V_k' = \dim V_k = n_k \ge 1$ for every $k \in \{1, \dots, m\}$ ([[Chapter 6 - Duality]]). Applying step 3 to the dual spaces $V_1', \dots, V_m'$ yields
+By definition, $V_1 \otimes \cdots \otimes V_m = \mathcal{B}(V_1', \dots, V_m')$. Because each $V_k$ is finite-dimensional, the [[Chapter 6 - Duality|dual space]] satisfies $\dim V_k' = \dim V_k = n_k \ge 1$ for every $k \in \{1, \dots, m\}$. Applying step 3 to the dual spaces $V_1', \dots, V_m'$ yields
 $$
 \dim(V_1 \otimes \cdots \otimes V_m) = \dim \mathcal{B}(V_1', \dots, V_m') = (\dim V_1') \cdots (\dim V_m') = (\dim V_1) \cdots (\dim V_m). \tag{4}
 $$
 
 ---
 ### Basis of $V_1 \otimes \cdots \otimes V_m$ (Axler 9.90)
-For each $k \in \{1, \dots, m\}$, let $(\varphi^{(k)}_1, \dots, \varphi^{(k)}_{n_k})$ be the dual basis of $V_k'$ corresponding to $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$, so that $\varphi^{(k)}_r\bigl(e^{(k)}_j\bigr) = \delta_{r,j}$ for all $r, j \in \{1, \dots, n_k\}$ ([[Chapter 6 - Duality]]). Suppose scalars $a_{j_1, \dots, j_m} \in \mathbb{F}$ satisfy
+For each $k \in \{1, \dots, m\}$, let $(\varphi^{(k)}_1, \dots, \varphi^{(k)}_{n_k})$ be the [[Chapter 6 - Duality|dual basis]] of $V_k'$ corresponding to $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$, so that $\varphi^{(k)}_r\bigl(e^{(k)}_j\bigr) = \delta_{r,j}$ for all $r, j \in \{1, \dots, n_k\}$. Suppose scalars $a_{j_1, \dots, j_m} \in \mathbb{F}$ satisfy
 $$
 \sum_{j_1=1}^{n_1} \cdots \sum_{j_m=1}^{n_m} a_{j_1, \dots, j_m} \bigl(e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m}\bigr) = 0. \tag{5}
 $$
@@ -63,7 +63,7 @@ which equals $1$ if $(j_1, \dots, j_m) = (r_1, \dots, r_m)$ and $0$ otherwise. E
 $$
 \bigl\{e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m}\bigr\}_{j_1=1,\dots,n_1;\,\dots;\, j_m=1,\dots,n_m} \tag{6}
 $$
-is linearly independent in $V_1 \otimes \cdots \otimes V_m$. Because this linearly independent list has length $n_1 \cdots n_m = \dim(V_1 \otimes \cdots \otimes V_m)$ by step 4, it is a basis of $V_1 \otimes \cdots \otimes V_m$ ([[Chapter 3 - Dimension]]).
+is linearly independent in $V_1 \otimes \cdots \otimes V_m$. Because this linearly independent list has length $n_1 \cdots n_m = \dim(V_1 \otimes \cdots \otimes V_m)$ by step 4, it is a [[Chapter 3 - Dimension|basis]] of $V_1 \otimes \cdots \otimes V_m$.
 
 ---
 ### Universal Property for $m$-Linear Maps (Axler 9.92)
@@ -80,7 +80,7 @@ so $\tau$ is linear in the $r$-th slot. Thus $\tau$ is $m$-linear.
 
 Let $U$ be a vector space over $\mathbb{F}$.
 
-**Part (a):** Suppose $\Gamma : V_1 \times \cdots \times V_m \to U$ is an $m$-linear map. By the linear map lemma ([[Chapter 3 - Linear Maps]]) and the basis in step 6, there exists a unique linear map $\widehat{\Gamma} : V_1 \otimes \cdots \otimes V_m \to U$ such that
+**Part (a):** Suppose $\Gamma : V_1 \times \cdots \times V_m \to U$ is an $m$-linear map. By the [[Chapter 3 - Linear Maps|linear map lemma]] and the basis in step 6, there exists a unique linear map $\widehat{\Gamma} : V_1 \otimes \cdots \otimes V_m \to U$ such that
 $$
 \widehat{\Gamma}\bigl(e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m}\bigr) = \Gamma\bigl(e^{(1)}_{j_1}, \dots, e^{(m)}_{j_m}\bigr) \tag{7}
 $$

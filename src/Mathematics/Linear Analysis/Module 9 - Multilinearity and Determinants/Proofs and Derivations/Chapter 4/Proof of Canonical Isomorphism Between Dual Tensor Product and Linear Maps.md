@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), and let $V$ and $W$ be finite-dimensional nonzero vector spaces over $\mathbb{F}$ with $m := \dim V \ge 1$ and $n := \dim W \ge 1$ ([[Chapter 3 - Dimension]]). Let $V' := \mathcal{L}(V, \mathbb{F})$ denote the dual space of $V$ ([[Chapter 6 - Duality]]), and let $V' \otimes W$ denote the tensor product of $V'$ and $W$ ([[Chapter 4 - Tensor Products]]).
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], and let $V$ and $W$ be finite-dimensional nonzero vector spaces over $\mathbb{F}$ with [[Chapter 3 - Dimension|dimensions]] $m := \dim V \ge 1$ and $n := \dim W \ge 1$. Let $V' := \mathcal{L}(V, \mathbb{F})$ denote the [[Chapter 6 - Duality|dual space]] of $V$, and let $V' \otimes W$ denote the [[Chapter 4 - Tensor Products|tensor product]] of $V'$ and $W$.
 
 Taking $V = W = \mathbb{F}^2$ with standard basis $(e_1, e_2)$ and dual basis $(\varphi_1, \varphi_2)$ supplies an explicit **Non-Vacuity Witness**: for $\varphi = \varphi_1 + 2\varphi_2 \in (\mathbb{F}^2)'$ and $w = (3, -1) \in \mathbb{F}^2$, the map $\Phi(\varphi \otimes w) \in \mathcal{L}(\mathbb{F}^2)$ sends $(x_1, x_2) \mapsto (x_1 + 2x_2)(3, -1)$, which has one-dimensional range $\operatorname{span}((3, -1))$, and $\dim((\mathbb{F}^2)' \otimes \mathbb{F}^2) = 4 = \dim \mathcal{L}(\mathbb{F}^2)$.
 
@@ -15,7 +15,7 @@ First, verify that $\Gamma(\varphi, w) \in \mathcal{L}(V, W)$ for every $(\varph
 $$
 \Gamma(\varphi, w)(u + \lambda v) = \varphi(u + \lambda v) w = \bigl(\varphi(u) + \lambda \varphi(v)\bigr) w = \varphi(u) w + \lambda \varphi(v) w = \Gamma(\varphi, w)(u) + \lambda \Gamma(\varphi, w)(v),
 $$
-so $\Gamma(\varphi, w)$ is a linear map from $V$ to $W$ ([[Chapter 3 - Linear Maps]]).
+so $\Gamma(\varphi, w)$ is a [[Chapter 3 - Linear Maps|linear map]] from $V$ to $W$.
 
 Next, verify that $\Gamma$ is bilinear:
 - For $\varphi_1, \varphi_2 \in V'$, $\lambda \in \mathbb{F}$, $w \in W$, and $v \in V$,
@@ -29,7 +29,7 @@ Next, verify that $\Gamma$ is bilinear:
   $$
   so $w \mapsto \Gamma(\varphi, w)$ is linear.
 
-By the universal property of the tensor product ([[Chapter 4 - Tensor Products]]), there exists a unique linear map $\Phi := \widehat{\Gamma} : V' \otimes W \to \mathcal{L}(V, W)$ such that
+By the [[Chapter 4 - Tensor Products|universal property of the tensor product]], there exists a unique linear map $\Phi := \widehat{\Gamma} : V' \otimes W \to \mathcal{L}(V, W)$ such that
 $$
 \Phi(\varphi \otimes w) = \Gamma(\varphi, w) \qquad (\varphi \in V',\; w \in W), \tag{2}
 $$
@@ -45,7 +45,7 @@ In all cases, $\dim \operatorname{range} \Phi(\varphi \otimes w) \le 1$, so $\Ph
 
 ---
 ### Proof that $\Phi$ is an Isomorphism
-Let $(e_1, \dots, e_m)$ be a basis of $V$ ([[Chapter 2 - Bases]]), let $(\varphi_1, \dots, \varphi_m)$ be the corresponding dual basis of $V'$ satisfying $\varphi_j(e_r) = \delta_{j,r}$ ([[Chapter 6 - Duality]]), and let $(f_1, \dots, f_n)$ be a basis of $W$. By the basis theorem for tensor products ([[Chapter 4 - Tensor Products]]), $\{\varphi_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V' \otimes W$.
+Let $(e_1, \dots, e_m)$ be a [[Chapter 2 - Bases|basis]] of $V$, let $(\varphi_1, \dots, \varphi_m)$ be the corresponding [[Chapter 6 - Duality|dual basis]] of $V'$ satisfying $\varphi_j(e_r) = \delta_{j,r}$, and let $(f_1, \dots, f_n)$ be a basis of $W$. By the [[Chapter 4 - Tensor Products|basis theorem for tensor products]], $\{\varphi_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V' \otimes W$.
 
 Suppose $z \in \operatorname{null} \Phi$. There exist unique scalars $a_{j,k} \in \mathbb{F}$ ($1 \le j \le m$, $1 \le k \le n$) such that
 $$
@@ -55,13 +55,13 @@ For each $r \in \{1, \dots, m\}$, linearity of $\Phi$ and step 2 give
 $$
 0 = \Phi(z)(e_r) = \sum_{k=1}^n \sum_{j=1}^m a_{j,k} \Phi(\varphi_j \otimes f_k)(e_r) = \sum_{k=1}^n \sum_{j=1}^m a_{j,k} \varphi_j(e_r) f_k = \sum_{k=1}^n a_{r,k} f_k.
 $$
-Because $(f_1, \dots, f_n)$ is linearly independent, $a_{r,k} = 0$ for all $k \in \{1, \dots, n\}$. Since $r \in \{1, \dots, m\}$ was arbitrary, $a_{j,k} = 0$ for all $j$ and $k$, so $z = 0$. Therefore $\operatorname{null} \Phi = \{0\}$, which implies that $\Phi$ is injective ([[Chapter 3 - Null Space and Range]]).
+Because $(f_1, \dots, f_n)$ is linearly independent, $a_{r,k} = 0$ for all $k \in \{1, \dots, n\}$. Since $r \in \{1, \dots, m\}$ was arbitrary, $a_{j,k} = 0$ for all $j$ and $k$, so $z = 0$. Therefore $\operatorname{null} \Phi = \{0\}$, which implies that $\Phi$ is [[Chapter 3 - Null Space and Range|injective]].
 
-Finally, because $\dim V' = \dim V = m$ ([[Chapter 6 - Duality]]), the dimension formula for tensor products ([[Chapter 4 - Tensor Products]]) and the dimension formula for $\mathcal{L}(V, W)$ ([[Chapter 3 - Matrices]]) give
+Finally, because [[Chapter 6 - Duality|$\dim V' = \dim V = m$]], the [[Chapter 4 - Tensor Products|dimension formula for tensor products]] and the [[Chapter 3 - Matrices|dimension formula for $\mathcal{L}(V, W)$]] give
 $$
 \dim(V' \otimes W) = (\dim V')(\dim W) = mn = (\dim V)(\dim W) = \dim \mathcal{L}(V, W).
 $$
-An injective linear map between finite-dimensional vector spaces of equal dimension is bijective ([[Chapter 4 - Invertibility and Isomorphisms]]). Hence $\Phi$ is a canonical isomorphism from $V' \otimes W$ onto $\mathcal{L}(V, W)$.
+An injective linear map between finite-dimensional vector spaces of equal dimension is [[Chapter 4 - Invertibility and Isomorphisms|bijective]]. Hence $\Phi$ is a canonical isomorphism from $V' \otimes W$ onto $\mathcal{L}(V, W)$.
 $$
 \textbf{Q.E.D.}
 $$

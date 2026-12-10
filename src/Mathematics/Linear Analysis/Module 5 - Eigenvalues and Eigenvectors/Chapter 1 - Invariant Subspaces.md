@@ -2,15 +2,15 @@
 dg-publish: true
 ---
 # Invariant Subspaces
-Modules 1 through 4 established the axiomatic structure of vector spaces over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$, the invariants of dimension, the theory of linear maps, matrices, isomorphisms, quotients, and duality, and the factorization architecture of polynomials in $\mathcal{P}(\mathbb{F})$. Whereas [[Chapter 1 - Vector Space of Linear Maps]] and [[Chapter 2 - Null Spaces and Ranges]] studied general linear maps $T \in \mathcal{L}(V, W)$ between potentially distinct vector spaces, the deepest structural theory arises when the domain and codomain coincide—that is, when $T \in \mathcal{L}(V)$ is a *linear operator* on $V$. Because a linear operator maps $V$ back into $V$, it can be iterated to form powers $T^m$, combined into operator polynomials $p(T)$, and restricted to subspaces that $T$ preserves.
+Modules 1 through 4 established the axiomatic structure of vector spaces over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$, the invariants of dimension, the theory of linear maps, matrices, isomorphisms, quotients, and duality, and the factorization architecture of polynomials in $\mathcal{P}(\mathbb{F})$. Whereas [[Chapter 1 - Vector Space of Linear Maps|earlier]] [[Chapter 2 - Null Spaces and Ranges|chapters]] studied general linear maps $T \in \mathcal{L}(V, W)$ between potentially distinct vector spaces, the deepest structural theory arises when the domain and codomain coincide—that is, when $T \in \mathcal{L}(V)$ is a *linear operator* on $V$. Because a linear operator maps $V$ back into $V$, it can be iterated to form powers $T^m$, combined into operator polynomials $p(T)$, and restricted to subspaces that $T$ preserves.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Scalar Fields and Coordinate Spaces]], $V$ denotes a vector space over $\mathbb{F}$ (not necessarily finite-dimensional unless explicitly stated), and $\mathcal{L}(V) := \mathcal{L}(V, V)$ and $I_V \in \mathcal{L}(V)$ denote the space of linear operators and the identity operator introduced in [[Chapter 1 - Vector Space of Linear Maps]]. Building upon [[Chapter 3 - Subspaces, Sums, and Direct Sums]], [[Chapter 1 - Span and Linear Independence]], [[Chapter 3 - Dimension]], [[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 5 - Products and Quotients of Vector Spaces]], [[Chapter 6 - Duality]], and [[Chapter 1 - Polynomials and Factorization]], this chapter develops invariant subspaces, eigenvalues and eigenvectors, finite-dimensional spectral bounds, quotient operators, similarity and duality invariance, complexification symmetry, operator polynomials, and the breakdown of finite-dimensional spectral equivalences in infinite dimensions.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ as the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], $V$ denotes a vector space over $\mathbb{F}$ (not necessarily finite-dimensional unless explicitly stated), and $\mathcal{L}(V) := \mathcal{L}(V, V)$ and $I_V \in \mathcal{L}(V)$ denote the space of [[Chapter 1 - Vector Space of Linear Maps|linear operators]] and the identity operator. Building upon [[Chapter 3 - Subspaces, Sums, and Direct Sums|direct sums]], [[Chapter 1 - Span and Linear Independence|linear independence]], [[Chapter 3 - Dimension|dimension]], [[Chapter 4 - Invertibility and Isomorphisms|invertibility]], [[Chapter 5 - Products and Quotients of Vector Spaces|quotient spaces]], [[Chapter 6 - Duality|duality]], and [[Chapter 1 - Polynomials and Factorization|polynomials]], this chapter develops invariant subspaces, eigenvalues and eigenvectors, finite-dimensional spectral bounds, quotient operators, similarity and duality invariance, complexification symmetry, operator polynomials, and the breakdown of finite-dimensional spectral equivalences in infinite dimensions.
 
 ---
 # Invariant Subspaces and One-Dimensional Geometry
 
 ### Invariant Subspaces, Operator Restrictions, and Canonical Examples
-To analyze a complicated operator $T \in \mathcal{L}(V)$ by decomposing $V = V_1 \oplus \cdots \oplus V_m$ into smaller subspaces (in the sense of [[Chapter 3 - Subspaces, Sums, and Direct Sums]]), the restriction of $T$ to each summand $V_k$ can be iterated as an operator on $V_k$ only if $T$ sends every vector of $V_k$ back into $V_k$. This self-containment requirement defines an *invariant subspace*:
+To analyze a complicated operator $T \in \mathcal{L}(V)$ by decomposing $V = V_1 \oplus \cdots \oplus V_m$ into a [[Chapter 3 - Subspaces, Sums, and Direct Sums|direct sum]] of smaller subspaces, the restriction of $T$ to each summand $V_k$ can be iterated as an operator on $V_k$ only if $T$ sends every vector of $V_k$ back into $V_k$. This self-containment requirement defines an *invariant subspace*:
 $$
 \begin{align}
 & \textbf{Definition: Invariant Subspace and Operator Restriction} \\[5mm]
@@ -24,7 +24,7 @@ $$
 >[!danger]+ Intuition: Self-Contained Subsystems Under Repeated Evolution
 >Viewing $v \mapsto Tv$ as one discrete step of a linear dynamical law on $V$, an invariant subspace $U$ is a closed sub-regime: any state starting inside $U$ remains inside $U$ after one step $Tu \in U$, after two steps $T^2 u \in U$, and after any number of steps. Restricting $T$ to $U$ therefore yields a genuine self-contained operator $T|_U \in \mathcal{L}(U)$ on a smaller vector space.
 
-Every linear operator $T \in \mathcal{L}(V)$ admits four canonical invariant subspaces—some of which may coincide, for instance when $T$ is invertible so that $\operatorname{null} T = \{0_V\}$ and $\operatorname{range} T = V$—alongside two sufficient inclusion conditions expressed in terms of $\operatorname{null} T$ and $\operatorname{range} T$ from [[Chapter 2 - Null Spaces and Ranges]]:
+Every linear operator $T \in \mathcal{L}(V)$ admits four canonical invariant subspaces—some of which may coincide, for instance when $T$ is invertible so that $\operatorname{null} T = \{0_V\}$ and $\operatorname{range} T = V$—alongside two sufficient inclusion conditions expressed in terms of [[Chapter 2 - Null Spaces and Ranges|$\operatorname{null} T$ and $\operatorname{range} T$]]:
 $$
 \begin{align}
 & \textbf{Proposition: Canonical Invariant Subspaces of a Linear Operator} \\[5mm]
@@ -36,7 +36,7 @@ $$
 $$
 (see [[Proof of Canonical Invariant Subspaces of a Linear Operator]])
 
-Furthermore, the collection of all $T$-invariant subspaces of $V$ is closed under finite sums and arbitrary intersections (in the sense of [[Chapter 3 - Subspaces, Sums, and Direct Sums]]), forming a complete sublattice of the lattice of subspaces of $V$:
+Furthermore, the collection of all $T$-invariant subspaces of $V$ is closed under finite [[Chapter 3 - Subspaces, Sums, and Direct Sums|sums]] and arbitrary intersections, forming a complete sublattice of the lattice of subspaces of $V$:
 $$
 \begin{align}
 & \textbf{Proposition: Lattice Closure of Invariant Subspaces under Sums and Arbitrary Intersections} \\[5mm]
@@ -48,7 +48,7 @@ $$
 (see [[Proof of Lattice Closure of Invariant Subspaces under Sums and Arbitrary Intersections]])
 
 ### Eigenvalues, Eigenvectors, and One-Dimensional Invariant Subspaces
-In contrast to the minimal and maximal invariant subspaces $\{0_V\}$ and $V$, the simplest nontrivial invariant subspaces have dimension $1$. Because every one-dimensional subspace of $V$ has the form $U = \operatorname{span}(v) = \{\lambda v : \lambda \in \mathbb{F}\}$ for some nonzero vector $v \in V \setminus \{0_V\}$ ([[Chapter 1 - Span and Linear Independence]]), invariance of $U$ under $T$ requires $Tv \in \operatorname{span}(v)$—meaning $Tv = \lambda v$ for a scalar $\lambda \in \mathbb{F}$. This geometric condition isolates the *eigenvalues* and *eigenvectors* of $T$:
+In contrast to the minimal and maximal invariant subspaces $\{0_V\}$ and $V$, the simplest nontrivial invariant subspaces have dimension $1$. Because every one-dimensional subspace of $V$ has the form $U = [[Chapter 1 - Span and Linear Independence|\operatorname{span}(v)]] = \{\lambda v : \lambda \in \mathbb{F}\}$ for some nonzero vector $v \in V \setminus \{0_V\}$, invariance of $U$ under $T$ requires $Tv \in \operatorname{span}(v)$—meaning $Tv = \lambda v$ for a scalar $\lambda \in \mathbb{F}$. This geometric condition isolates the *eigenvalues* and *eigenvectors* of $T$:
 $$
 \begin{align}
 & \textbf{Definition: Eigenvalue and Eigenvector of a Linear Operator} \\[5mm]
@@ -64,8 +64,8 @@ $$
 >In finite dimensions, $\sigma(T)$ coincides with the full spectrum of $T$, namely the set of all scalars $\lambda \in \mathbb{F}$ for which $T - \lambda I_V$ fails to be invertible. On infinite-dimensional spaces, $\sigma(T)$ as defined above denotes the *eigenvalue set* (or *point spectrum*) of $T$, which can be strictly smaller than the set of scalars $\lambda$ for which $T - \lambda I_V$ is not invertible.
 
 >[!warning]+ Warning: Exclusion of the Zero Vector and Real-Field Rotations
->Two structural restrictions in *Definition: Eigenvalue and Eigenvector of a Linear Operator* require careful attention:
->1. **Zero Vector Never an Eigenvector:** By item 1 of *Proposition: Preservation of Additive Identity, Inverses, and Finite Linear Combinations* in [[Chapter 1 - Vector Space of Linear Maps]], $T(0_V) = 0_V = \lambda 0_V$ for every scalar $\lambda \in \mathbb{F}$. Permitting $v = 0_V$ would make every scalar in $\mathbb{F}$ an eigenvalue of every operator. Accordingly, eigenvectors are strictly nonzero vectors, whereas $\lambda = 0_{\mathbb{F}}$ is a valid eigenvalue whenever $\operatorname{null} T \neq \{0_V\}$.
+>Two structural restrictions in the definition of eigenvalues and eigenvectors require careful attention:
+>1. **Zero Vector Never an Eigenvector:** By item 1 of [[Chapter 1 - Vector Space of Linear Maps|Preservation of Additive Identity, Inverses, and Finite Linear Combinations]], $T(0_V) = 0_V = \lambda 0_V$ for every scalar $\lambda \in \mathbb{F}$. Permitting $v = 0_V$ would make every scalar in $\mathbb{F}$ an eigenvalue of every operator. Accordingly, eigenvectors are strictly nonzero vectors, whereas $\lambda = 0_{\mathbb{F}}$ is a valid eigenvalue whenever $\operatorname{null} T \neq \{0_V\}$.
 >2. **Real Operators Need Not Possess Eigenvalues:** Consider the counterclockwise $90^\circ$ rotation $R \in \mathcal{L}(\mathbb{R}^2)$ defined by $R(x, y) := (-y, x)$. For any $(x, y) \in \mathbb{R}^2$ and $\lambda \in \mathbb{R}$, the equation $R(x, y) = \lambda(x, y)$ forces $-y = \lambda x$ and $x = \lambda y$, whence $-y = \lambda^2 y$, i.e., $(1 + \lambda^2)y = 0$. Since $1 + \lambda^2 \ge 1 > 0$ for all $\lambda \in \mathbb{R}$, this forces $y = 0$ and hence $x = 0$. Thus $\sigma(R) = \emptyset$ over $\mathbb{R}$ (and $R$ admits no one-dimensional invariant subspaces in $\mathbb{R}^2$). Passing to $\mathbb{C}^2$ via $T(w, z) := (-z, w)$ yields $\lambda^2 = -1$, producing eigenvalues $\lambda = i$ and $\lambda = -i$ with eigenvectors $(w, -iw)$ and $(w, iw)$ ($w \in \mathbb{C} \setminus \{0\}$).
 
 The geometric equivalence between one-dimensional invariant subspaces and eigenvectors holds over arbitrary vector spaces without dimensional hypotheses:
@@ -80,30 +80,34 @@ $$
 (see [[Proof of One-Dimensional Invariant Subspace Correspondence]])
 
 ```easy-tikz
-title $\text{One-Dimensional Invariant Eigenline vs. } 90^\circ \text{ Rotation in } \mathbb{R}^2$
+title $\text{1D Invariant Subspace } U = \operatorname{span}(v) \text{ vs. } \operatorname{span}(w)$
 xlabel $x_1$
 ylabel $x_2$
-show x from -3.5 to 3.5 and y from -3.0 to 3.2
+show x from -5.2 to 5.3 and y from -3.0 to 4.0
 axes in the middle
 equal scale
 size 12 x 8
-draw a line from (-3.0, -1.5) to (3.0, 1.5) in teal, dashed
-draw an arrow from (0.0, 0.0) to (1.4, 0.7) in teal, very thick
-draw an arrow from (0.0, 0.0) to (2.6, 1.3) in green, thick
+draw a line from (-4.4, -2.2) to (5.0, 2.5) in teal
+draw a line from (-2.1, 3.5) to (1.5, -2.5) in orange, dashed
+draw an arrow from (0.0, 0.0) to (4.0, 2.0) in green, very thick
+draw an arrow from (0.0, 0.0) to (2.0, 1.0) in teal, very thick
 draw an arrow from (0.0, 0.0) to (-1.2, 2.0) in orange, very thick
-draw an arrow from (0.0, 0.0) to (-2.0, -1.2) in red, very thick
-mark (1.4, 0.7), in teal, large
-mark (2.6, 1.3), in green, large
+draw an arrow from (0.0, 0.0) to (-3.6, 1.2) in red, very thick
+mark (0.0, 0.0), in black, small
+mark (2.0, 1.0), in teal, large
+mark (4.0, 2.0), in green, large
 mark (-1.2, 2.0), in orange, large
-mark (-2.0, -1.2), in red, large
-write "$v$" at (1.35, 0.45) in teal, below
-write "$Tv = \\lambda v \\in \\operatorname{span}(v)$" at (1.45, 1.45) in green
-write "$w$" at (-1, 2.3) in orange, left
-write "$Rw = (-w_2, w_1) \\notin \\operatorname{span}(w)$" at (-2.65, -1.45) in red, below
+mark (-3.6, 1.2), in red, large
+write "$v$" at (2.0, 0.72) in teal, below
+write "$Tv = \\lambda v \\in U$" at (4.0, 2.3) in green, above
+write "$U = \\operatorname{span}(v)$" at (-3.0, -1.9) in teal, below
+write "$w$" at (-0.95, 2.05) in orange, right
+write "$\\operatorname{span}(w)$" at (1.45, -2.0) in orange, right
+write "$Tw \\notin \\operatorname{span}(w)$" at (-3.5, 1.55) in red, above
 ```
 
 ### Equivalent Conditions and Spectral Upper Bounds in Finite Dimensions
-Because $Tv = \lambda v$ is equivalent to $(T - \lambda I_V)v = 0_V$, the existence of an eigenvector for $\lambda$ is equivalent to non-injectivity of $T - \lambda I_V$ ([[Chapter 2 - Null Spaces and Ranges]]). When $V$ is finite-dimensional, *Theorem: Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces* in [[Chapter 4 - Invertibility and Isomorphisms]] equates non-injectivity of $T - \lambda I_V$ with non-surjectivity and non-invertibility:
+Because $Tv = \lambda v$ is equivalent to $(T - \lambda I_V)v = 0_V$, the existence of an eigenvector for $\lambda$ is equivalent to [[Chapter 2 - Null Spaces and Ranges|non-injectivity]] of $T - \lambda I_V$. When $V$ is finite-dimensional, [[Proof of Equivalence of Invertibility Injectivity and Surjectivity on Equidimensional Spaces|the equivalence of invertibility, injectivity, and surjectivity on equidimensional spaces]] equates non-injectivity of $T - \lambda I_V$ with non-surjectivity and non-invertibility:
 $$
 \begin{align}
 & \textbf{Theorem: Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces} \\[5mm]
@@ -128,7 +132,7 @@ $$
 $$
 (see [[Proof of Linear Independence of Eigenvectors for Distinct Eigenvalues]])
 
-Combining *Theorem: Linear Independence of Eigenvectors for Distinct Eigenvalues* with the dimension bound in *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* ([[Chapter 1 - Span and Linear Independence]]) immediately caps the number of distinct eigenvalues of any operator on a finite-dimensional space by $\dim V$:
+Combining Linear Independence of Eigenvectors for Distinct Eigenvalues with the dimension bound in [[Chapter 1 - Span and Linear Independence|Length of a Linearly Independent List Bounds the Length of a Spanning List]] immediately caps the number of distinct eigenvalues of any operator on a finite-dimensional space by $\dim V$:
 $$
 \begin{align}
 & \textbf{Corollary: Finite-Dimensional Upper Bound on Distinct Eigenvalues} \\[5mm]
@@ -155,10 +159,10 @@ $$
 >K(x_1, x_2) := (5x_1 - 3x_2,\; -3x_1 + 5x_2). \tag{1}
 >\end{gather}
 >$$
->Determine all eigenvalues and eigenvectors of $K$, verify *Theorem: Linear Independence of Eigenvectors for Distinct Eigenvalues* and *Corollary: Finite-Dimensional Upper Bound on Distinct Eigenvalues*, and exhibit the resulting one-dimensional invariant subspaces of $\mathbb{R}^2$.
+>Determine all eigenvalues and eigenvectors of $K$, verify Linear Independence of Eigenvectors for Distinct Eigenvalues and the Finite-Dimensional Upper Bound on Distinct Eigenvalues, and exhibit the resulting one-dimensional invariant subspaces of $\mathbb{R}^2$.
 >
 >**Step 1 (Set Up the Eigenvalue System via Non-Injectivity):**
->By *Theorem: Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces*, $\lambda \in \mathbb{R}$ is an eigenvalue of $K$ if and only if $(K - \lambda I_{\mathbb{R}^2})(x_1, x_2) = (0, 0)$ admits a nonzero solution $(x_1, x_2) \neq (0, 0)$. Using step 1, this homogeneous system reads:
+>By Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces, $\lambda \in \mathbb{R}$ is an eigenvalue of $K$ if and only if $(K - \lambda I_{\mathbb{R}^2})(x_1, x_2) = (0, 0)$ admits a nonzero solution $(x_1, x_2) \neq (0, 0)$. Using step 1, this homogeneous system reads:
 >$$
 >\begin{gather}
 >(5 - \lambda)x_1 - 3x_2 = 0, \qquad -3x_1 + (5 - \lambda)x_2 = 0. \tag{2}
@@ -177,13 +181,13 @@ $$
 >- For $\lambda_2 = 8$: step 2 yields $-3x_1 - 3x_2 = 0$, so $x_2 = -x_1$. Selecting $v_2 := (1, -1)$ gives $K(1, -1) = (8, -8) = 8(1, -1)$, representing the antisymmetric out-of-phase normal mode in which the masses move in opposite directions.
 >
 >**Step 3 (Verify Linear Independence, Spectral Bound, and Invariant Line Decomposition):**
->The operator $K$ has $2 = \dim \mathbb{R}^2$ distinct eigenvalues $\sigma(K) = \{2, 8\}$, saturating *Corollary: Finite-Dimensional Upper Bound on Distinct Eigenvalues*. Because $2 \neq 8$, *Theorem: Linear Independence of Eigenvectors for Distinct Eigenvalues* guarantees that $v_1, v_2$ is linearly independent in $\mathbb{R}^2$ (and forms a basis by [[Chapter 3 - Dimension]]). By *Proposition: One-Dimensional Invariant Subspace Correspondence*, $U_1 := \operatorname{span}(v_1)$ and $U_2 := \operatorname{span}(v_2)$ are $K$-invariant one-dimensional subspaces yielding $\mathbb{R}^2 = U_1 \oplus U_2$, decoupling the two-mass dynamics into two independent one-dimensional harmonic equations.
+>The operator $K$ has $2 = \dim \mathbb{R}^2$ distinct eigenvalues $\sigma(K) = \{2, 8\}$, saturating the Finite-Dimensional Upper Bound on Distinct Eigenvalues. Because $2 \neq 8$, Linear Independence of Eigenvectors for Distinct Eigenvalues guarantees that $v_1, v_2$ is linearly independent in $\mathbb{R}^2$ (and forms a [[Chapter 3 - Dimension|basis]]). By the One-Dimensional Invariant Subspace Correspondence, $U_1 := \operatorname{span}(v_1)$ and $U_2 := \operatorname{span}(v_2)$ are $K$-invariant one-dimensional subspaces yielding $\mathbb{R}^2 = U_1 \oplus U_2$, decoupling the two-mass dynamics into two independent one-dimensional harmonic equations.
 
 ---
 # Quotient Operators, Similarity, Duality, Products, and Complexification
 
 ### Quotient Operators on Invariant Subspaces
-In [[Chapter 5 - Products and Quotients of Vector Spaces]], quotienting $V$ by a subspace $U$ collapses every translate $v + U$ to a single coset in $V/U$ via the canonical quotient map $\pi(v) := v + U$. When $U$ is invariant under $T \in \mathcal{L}(V)$, two vectors in the same coset differ by $u \in U$, so their images under $T$ differ by $Tu \in U$ and therefore lie in the same coset. Consequently, $T$ induces a well-defined linear operator on $V/U$:
+Quotienting $V$ by a subspace $U$ collapses every translate $v + U$ to a single coset in the [[Chapter 5 - Products and Quotients of Vector Spaces|quotient space]] $V/U$ via the canonical quotient map $\pi(v) := v + U$. When $U$ is invariant under $T \in \mathcal{L}(V)$, two vectors in the same coset differ by $u \in U$, so their images under $T$ differ by $Tu \in U$ and therefore lie in the same coset. Consequently, $T$ induces a well-defined linear operator on $V/U$:
 $$
 \begin{align}
 & \textbf{Definition: Quotient Operator on an Invariant Subspace} \\[5mm]
@@ -206,16 +210,16 @@ $$
 (see [[Proof of Well-Definedness, Linearity, and Spectral Inclusion of Quotient Operators]])
 
 ```easy-tikz
-title $\text{Commutative Diagram of the Quotient Operator } T/U \text{ via } (T/U) \circ \pi = \pi \circ T$
+title $\text{Quotient Operator } T/U\text{: } (T/U) \circ \pi = \pi \circ T$
 xlabel $x_1$
 ylabel $x_2$
-show x from 0.0 to 12.0 and y from 0.0 to 6.8
+show x from 0.0 to 12.0 and y from -0.2 to 6.6
 axes on the edges
 equal scale
 size 12 x 8
 draw an arrow from (3.0, 5.2) to (9.0, 5.2) in teal, very thick
-draw an arrow from (2.2, 4.4) to (2.2, 1.8) in orange, very thick
-draw an arrow from (9.8, 4.4) to (9.8, 1.8) in orange, very thick
+draw an arrow from (2.2, 4.5) to (2.2, 1.9) in orange, very thick
+draw an arrow from (9.8, 4.5) to (9.8, 1.9) in orange, very thick
 draw an arrow from (3.2, 1.2) to (8.8, 1.2) in green, very thick
 draw a segment from (4.2, 3.2) to (7.8, 3.2) in purple, dashed
 mark (2.2, 5.2), in teal, large
@@ -231,14 +235,14 @@ write "$Tv$" at (9.8, 5.7) in black, above
 write "$v + U$" at (2.2, 0.7) in black, below
 write "$Tv + U$" at (9.8, 0.7) in black, below
 write "$T$" at (6.0, 5.5) in teal, above
-write "$\\pi$" at (1.75, 3.1) in orange, left
-write "$\\pi$" at (10.25, 3.1) in orange, right
+write "$\\pi$" at (1.75, 3.2) in orange, left
+write "$\\pi$" at (10.25, 3.2) in orange, right
 write "$T/U$" at (6.0, 0.85) in green, below
 write "$(T/U) \\circ \\pi = \\pi \\circ T$" at (6.0, 3.45) in purple, above
 ```
 
 >[!warning]+ Warning: Finite-Dimensionality Is Required for $\sigma(T/U) \subseteq \sigma(T)$
->In item 3 of *Proposition: Well-Definedness, Linearity, and Spectral Inclusion of Quotient Operators*, dropping the finite-dimensionality hypothesis on $V$ invalidates the inclusion $\sigma(T/U) \subseteq \sigma(T)$. On $\mathbb{F}^\infty$, the forward shift $R(z_1, z_2, \dots) := (0_{\mathbb{F}}, z_1, z_2, \dots)$ has $\sigma(R) = \emptyset$ (as proved below in *Proposition: Spectral Divergence of Shift Operators in Infinite Dimensions*), yet $U := \operatorname{range} R = \{(0_{\mathbb{F}}, w_1, w_2, \dots)\}$ is $R$-invariant and satisfies $(R/U)(e_1 + U) = R e_1 + U = U = 0_{\mathbb{F}^\infty / U}$ with $e_1 + U \neq 0_{\mathbb{F}^\infty / U}$, making $0_{\mathbb{F}} \in \sigma(R/U) \setminus \sigma(R)$.
+>In item 3 of Well-Definedness, Linearity, and Spectral Inclusion of Quotient Operators, dropping the finite-dimensionality hypothesis on $V$ invalidates the inclusion $\sigma(T/U) \subseteq \sigma(T)$. On $\mathbb{F}^\infty$, the forward shift $R(z_1, z_2, \dots) := (0_{\mathbb{F}}, z_1, z_2, \dots)$ has $\sigma(R) = \emptyset$ (as proved below in Spectral Divergence of Shift Operators in Infinite Dimensions), yet $U := \operatorname{range} R = \{(0_{\mathbb{F}}, w_1, w_2, \dots)\}$ is $R$-invariant and satisfies $(R/U)(e_1 + U) = R e_1 + U = U = 0_{\mathbb{F}^\infty / U}$ with $e_1 + U \neq 0_{\mathbb{F}^\infty / U}$, making $0_{\mathbb{F}} \in \sigma(R/U) \setminus \sigma(R)$.
 
 ### Similarity, Operator Products, and Dual Operators
 Conjugating an operator $T \in \mathcal{L}(V)$ by an invertible operator $S \in \mathcal{L}(V)$ changes the coordinate representation of $T$ without altering its intrinsic spectral geometry:
@@ -254,7 +258,7 @@ $$
 $$
 (see [[Proof of Eigenvalue and Eigenvector Invariance under Similarity]])
 
-Although linear operators on spaces of dimension at least two do not commute in general ([[Chapter 1 - Vector Space of Linear Maps]]), reversing the order of two operators $S, T \in \mathcal{L}(V)$ on a finite-dimensional space leaves the eigenvalue set unchanged. Likewise, passing from $T \in \mathcal{L}(V)$ to its dual operator $T' \in \mathcal{L}(V')$ (in the sense of [[Chapter 6 - Duality]]) preserves all eigenvalues:
+Although [[Chapter 1 - Vector Space of Linear Maps|linear operators]] on spaces of dimension at least two do not commute in general, reversing the order of two operators $S, T \in \mathcal{L}(V)$ on a finite-dimensional space leaves the eigenvalue set unchanged. Likewise, passing from $T \in \mathcal{L}(V)$ to its [[Chapter 6 - Duality|dual operator]] $T' \in \mathcal{L}(V')$ preserves all eigenvalues:
 $$
 \begin{align}
 & \textbf{Proposition: Spectral Invariance of Operator Products and Dual Operators} \\[5mm]
@@ -266,7 +270,7 @@ $$
 (see [[Proof of Spectral Invariance of Operator Products and Dual Operators]])
 
 ### Complexification and Unit-Sum Matrix Operators
-In [[Chapter 2 - Null Spaces and Ranges]], every real linear operator $T \in \mathcal{L}(V)$ on a real vector space $V$ lifts to its complexification $T_{\mathbb{C}} \in \mathcal{L}(V_{\mathbb{C}})$ via $T_{\mathbb{C}}(u + iv) := Tu + iTv$ ($u, v \in V$). Complexification faithfully preserves all real eigenvalues of $T$ while forcing any nonreal eigenvalues of $T_{\mathbb{C}}$ to appear in complex-conjugate pairs:
+Every real linear operator $T \in \mathcal{L}(V)$ on a real vector space $V$ lifts to its [[Chapter 2 - Null Spaces and Ranges|complexification]] $T_{\mathbb{C}} \in \mathcal{L}(V_{\mathbb{C}})$ via $T_{\mathbb{C}}(u + iv) := Tu + iTv$ ($u, v \in V$). Complexification faithfully preserves all real eigenvalues of $T$ while forcing any nonreal eigenvalues of $T_{\mathbb{C}}$ to appear in complex-conjugate pairs:
 $$
 \begin{align}
 & \textbf{Proposition: Eigenvalue Correspondence under Complexification and Conjugate Symmetry} \\[5mm]
@@ -279,7 +283,7 @@ $$
 $$
 (see [[Proof of Eigenvalue Correspondence under Complexification and Conjugate Symmetry]])
 
-When an operator $T \in \mathcal{L}(\mathbb{F}^{n, 1})$ acts on column vectors by $Tx := Ax$ for a square matrix $A \in \mathbb{F}^{n, n}$ ([[Chapter 3 - Matrices]], [[Chapter 4 - Invertibility and Isomorphisms]]), unit row sums produce an explicit eigenvector of $T$ at $\lambda = 1_{\mathbb{F}}$, while unit column sums produce an explicit eigenvector of $T'$ at $\lambda = 1_{\mathbb{F}}$ and hence guarantee $1_{\mathbb{F}} \in \sigma(T)$ by duality invariance:
+When an operator $T \in \mathcal{L}(\mathbb{F}^{n, 1})$ acts on column vectors by $Tx := Ax$ for a [[Chapter 3 - Matrices|square]] [[Chapter 4 - Invertibility and Isomorphisms|matrix]] $A \in \mathbb{F}^{n, n}$, unit row sums produce an explicit eigenvector of $T$ at $\lambda = 1_{\mathbb{F}}$, while unit column sums produce an explicit eigenvector of $T'$ at $\lambda = 1_{\mathbb{F}}$ and hence guarantee $1_{\mathbb{F}} \in \sigma(T)$ by duality invariance:
 $$
 \begin{align}
 & \textbf{Proposition: Unit Eigenvalue for Row-Unit-Sum and Column-Unit-Sum Operators} \\[5mm]
@@ -297,7 +301,7 @@ $$
 >A := \begin{pmatrix} 0 & 4 & 16 \\ \frac{1}{2} & 0 & 0 \\ 0 & \frac{1}{2} & 0 \end{pmatrix}. \tag{4}
 >\end{gather}
 >$$
->Find all real eigenvalues and eigenvectors of $L$, pass to the complexification $L_{\mathbb{C}} \in \mathcal{L}((\mathbb{R}^{3, 1})_{\mathbb{C}})$ to determine all complex eigenvalues and conjugate eigenvector pairs guaranteed by *Proposition: Eigenvalue Correspondence under Complexification and Conjugate Symmetry*, and verify *Theorem: Linear Independence of Eigenvectors for Distinct Eigenvalues*.
+>Find all real eigenvalues and eigenvectors of $L$, pass to the complexification $L_{\mathbb{C}} \in \mathcal{L}((\mathbb{R}^{3, 1})_{\mathbb{C}})$ to determine all complex eigenvalues and conjugate eigenvector pairs guaranteed by Eigenvalue Correspondence under Complexification and Conjugate Symmetry, and verify Linear Independence of Eigenvectors for Distinct Eigenvalues.
 >
 >**Step 1 (Solve $Lx = \lambda x$ over $\mathbb{R}$):**
 >For $x = (x_1, x_2, x_3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ and $\lambda \in \mathbb{R}$, step 4 writes $Lx = \lambda x$ as the coupled system:
@@ -315,16 +319,16 @@ $$
 >Completing the square gives $\lambda^2 + 2\lambda + 2 = (\lambda + 1)^2 + 1 \ge 1 > 0$ for all $\lambda \in \mathbb{R}$, so $\lambda_1 = 2$ is the sole real eigenvalue of $L$. Setting $x_3 = 1$ gives $x_2 = 2\lambda_1 x_3 = 4$ and $x_1 = 2\lambda_1 x_2 = 16$, so the stable age-distribution eigenvector is $v_1 := (16, 4, 1)^{\mathrm{t}}$ ($L v_1 = (32, 8, 2)^{\mathrm{t}} = 2v_1$).
 >
 >**Step 2 (Pass to the Complexification $L_{\mathbb{C}}$):**
->By *Proposition: Eigenvalue Correspondence under Complexification and Conjugate Symmetry*, $\lambda_1 = 2$ remains an eigenvalue of $L_{\mathbb{C}}$ with eigenvector $v_1 + i0_{\mathbb{R}^{3, 1}}$. Solving $\lambda^2 + 2\lambda + 2 = 0$ over $\mathbb{C}$ yields the nonreal conjugate pair $\lambda_2 := -1 + i$ and $\lambda_3 := \overline{\lambda_2} = -1 - i$. Evaluating $x_2 = 2\lambda x_3$ and $x_1 = 4\lambda^2 x_3$ at $x_3 = 1$ and $\lambda_2 = -1 + i$ (with $\lambda_2^2 = -2i$) produces:
+>By Eigenvalue Correspondence under Complexification and Conjugate Symmetry, $\lambda_1 = 2$ remains an eigenvalue of $L_{\mathbb{C}}$ with eigenvector $v_1 + i0_{\mathbb{R}^{3, 1}}$. Solving $\lambda^2 + 2\lambda + 2 = 0$ over $\mathbb{C}$ yields the nonreal conjugate pair $\lambda_2 := -1 + i$ and $\lambda_3 := \overline{\lambda_2} = -1 - i$. Evaluating $x_2 = 2\lambda x_3$ and $x_1 = 4\lambda^2 x_3$ at $x_3 = 1$ and $\lambda_2 = -1 + i$ (with $\lambda_2^2 = -2i$) produces:
 >$$
 >\begin{gather}
 >w := (-8i,\; -2 + 2i,\; 1)^{\mathrm{t}} = (0, -2, 1)^{\mathrm{t}} + i(-8, 2, 0)^{\mathrm{t}} =: u + iv \in (\mathbb{R}^{3, 1})_{\mathbb{C}}. \tag{7}
 >\end{gather}
 >$$
->Direct computation verifies $L_{\mathbb{C}} w = (8 + 8i, -4i, -1 + i)^{\mathrm{t}} = (-1 + i)w$. By item 2 of *Proposition: Eigenvalue Correspondence under Complexification and Conjugate Symmetry*, the conjugate vector $\overline{w} := u - iv = (8i, -2 - 2i, 1)^{\mathrm{t}}$ satisfies $L_{\mathbb{C}}\overline{w} = (-1 - i)\overline{w}$.
+>Direct computation verifies $L_{\mathbb{C}} w = (8 + 8i, -4i, -1 + i)^{\mathrm{t}} = (-1 + i)w$. By item 2 of Eigenvalue Correspondence under Complexification and Conjugate Symmetry, the conjugate vector $\overline{w} := u - iv = (8i, -2 - 2i, 1)^{\mathrm{t}}$ satisfies $L_{\mathbb{C}}\overline{w} = (-1 - i)\overline{w}$.
 >
 >**Step 3 (Verify Linear Independence Across the Three Distinct Complex Eigenvalues):**
->Because $2$, $-1 + i$, and $-1 - i$ are distinct eigenvalues of $L_{\mathbb{C}}$ in $\mathbb{C}$, *Theorem: Linear Independence of Eigenvectors for Distinct Eigenvalues* guarantees that $(16, 4, 1)^{\mathrm{t}}$, $(-8i, -2 + 2i, 1)^{\mathrm{t}}$, and $(8i, -2 - 2i, 1)^{\mathrm{t}}$ are linearly independent in $(\mathbb{R}^{3, 1})_{\mathbb{C}}$, accounting for all $3 = \dim_{\mathbb{C}}(\mathbb{R}^{3, 1})_{\mathbb{C}}$ eigenvalues permitted by *Corollary: Finite-Dimensional Upper Bound on Distinct Eigenvalues*. Over $\mathbb{R}$, the real and imaginary parts $u = (0, -2, 1)^{\mathrm{t}}$ and $v = (-8, 2, 0)^{\mathrm{t}}$ span a two-dimensional $L$-invariant subspace supporting damped age-cohort oscillations.
+>Because $2$, $-1 + i$, and $-1 - i$ are distinct eigenvalues of $L_{\mathbb{C}}$ in $\mathbb{C}$, Linear Independence of Eigenvectors for Distinct Eigenvalues guarantees that $(16, 4, 1)^{\mathrm{t}}$, $(-8i, -2 + 2i, 1)^{\mathrm{t}}$, and $(8i, -2 - 2i, 1)^{\mathrm{t}}$ are linearly independent in $(\mathbb{R}^{3, 1})_{\mathbb{C}}$, accounting for all $3 = \dim_{\mathbb{C}}(\mathbb{R}^{3, 1})_{\mathbb{C}}$ eigenvalues permitted by the Finite-Dimensional Upper Bound on Distinct Eigenvalues. Over $\mathbb{R}$, the real and imaginary parts $u = (0, -2, 1)^{\mathrm{t}}$ and $v = (-8, 2, 0)^{\mathrm{t}}$ span a two-dimensional $L$-invariant subspace supporting damped age-cohort oscillations.
 
 >[!example]- Example: Conservation Mass-Balance Duality and Rank-Tight Spectrum in Chemical Kinetics (Chemistry)
 >Consider a closed three-species reversible first-order isomerization network $A \rightleftharpoons B \rightleftharpoons C$ whose concentration deviations $x = (x_1, x_2, x_3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ evolve under the kinetic rate operator $K \in \mathcal{L}(\mathbb{R}^{3, 1})$ defined by $Kx := Rx$, where:
@@ -333,24 +337,24 @@ $$
 >R := \begin{pmatrix} -2 & 1 & 0 \\ 2 & -3 & 2 \\ 0 & 2 & -2 \end{pmatrix}. \tag{8}
 >\end{gather}
 >$$
->Exploit the dual operator $K'$ to prove $0 \in \sigma(K)$, identify the $K$-invariant zero-net-mass hyperplane $U = \operatorname{range} K$, compute all remaining eigenvalues and eigenvectors of $K$, and verify *Proposition: Rank-Tight Upper Bound on Distinct Eigenvalues*.
+>Exploit the dual operator $K'$ to prove $0 \in \sigma(K)$, identify the $K$-invariant zero-net-mass hyperplane $U = \operatorname{range} K$, compute all remaining eigenvalues and eigenvectors of $K$, and verify the Rank-Tight Upper Bound on Distinct Eigenvalues.
 >
->**Step 1 (Extract the Conservation Law via $K'$ and *Proposition: Spectral Invariance of Operator Products and Dual Operators*):**
+>**Step 1 (Extract the Conservation Law via $K'$ and Spectral Invariance of Operator Products and Dual Operators):**
 >Every column of $R$ in step 8 sums to $0$. Define the total-mass linear functional $\psi \in (\mathbb{R}^{3, 1})'$ by $\psi(x_1, x_2, x_3) := x_1 + x_2 + x_3$, which is nonzero since $\psi(1, 0, 0) = 1$. For every $x \in \mathbb{R}^{3, 1}$:
 >$$
 >\begin{gather}
 >(K'\psi)(x) = \psi(Rx) = (-2x_1 + x_2) + (2x_1 - 3x_2 + 2x_3) + (2x_2 - 2x_3) = 0 = 0\cdot \psi(x). \tag{9}
 >\end{gather}
 >$$
->Thus $K'\psi = 0\psi$, so $0 \in \sigma(K')$. By item 2 of *Proposition: Spectral Invariance of Operator Products and Dual Operators*, $0 \in \sigma(K)$ as well. Solving $Rx = 0_{\mathbb{R}^{3, 1}}$ gives $x_2 = 2x_1$ and $x_3 = x_2 = 2x_1$, yielding the steady-state equilibrium eigenvector $v_1 := (1, 2, 2)^{\mathrm{t}}$ ($K v_1 = 0_{\mathbb{R}^{3, 1}}$).
+>Thus $K'\psi = 0\psi$, so $0 \in \sigma(K')$. By item 2 of Spectral Invariance of Operator Products and Dual Operators, $0 \in \sigma(K)$ as well. Solving $Rx = 0_{\mathbb{R}^{3, 1}}$ gives $x_2 = 2x_1$ and $x_3 = x_2 = 2x_1$, yielding the steady-state equilibrium eigenvector $v_1 := (1, 2, 2)^{\mathrm{t}}$ ($K v_1 = 0_{\mathbb{R}^{3, 1}}$).
 >
 >**Step 2 (Restrict to the $K$-Invariant Subspace $U = \operatorname{range} K$):**
->By step 9, $\operatorname{range} K \subseteq \operatorname{null} \psi = \{x \in \mathbb{R}^{3, 1} : x_1 + x_2 + x_3 = 0\}$. Because $\operatorname{null} K = \operatorname{span}(v_1)$ has dimension $1$, *Theorem: The Fundamental Theorem of Linear Maps* in [[Chapter 2 - Null Spaces and Ranges]] gives $\dim \operatorname{range} K = 3 - 1 = 2 = \dim \operatorname{null} \psi$, forcing $\operatorname{range} K = \operatorname{null} \psi$ by *Corollary: Subspace of Full Dimension Equals the Ambient Space* in [[Chapter 3 - Dimension]]. By item 2 of *Proposition: Canonical Invariant Subspaces of a Linear Operator*, $U := \operatorname{range} K$ is $K$-invariant. Solving $Rx = \lambda x$ for $\lambda \neq 0$ gives $x_2 = (\lambda + 2)x_1$ and $(\lambda + 2)x_3 = 2(\lambda + 2)x_1$:
+>By step 9, $\operatorname{range} K \subseteq \operatorname{null} \psi = \{x \in \mathbb{R}^{3, 1} : x_1 + x_2 + x_3 = 0\}$. Because $\operatorname{null} K = \operatorname{span}(v_1)$ has dimension $1$, the [[Proof of the Fundamental Theorem of Linear Maps|Fundamental Theorem of Linear Maps]] gives $\dim \operatorname{range} K = 3 - 1 = 2 = \dim \operatorname{null} \psi$, forcing $\operatorname{range} K = \operatorname{null} \psi$ by [[Chapter 3 - Dimension|Subspace of Full Dimension Equals the Ambient Space]]. By item 2 of Canonical Invariant Subspaces of a Linear Operator, $U := \operatorname{range} K$ is $K$-invariant. Solving $Rx = \lambda x$ for $\lambda \neq 0$ gives $x_2 = (\lambda + 2)x_1$ and $(\lambda + 2)x_3 = 2(\lambda + 2)x_1$:
 >- If $\lambda = -2$: $x_2 = 0$ and the second row gives $2x_1 + 2x_3 = 0 \implies x_3 = -x_1$, yielding $v_2 := (1, 0, -1)^{\mathrm{t}} \in U$ with $K v_2 = (-2, 0, 2)^{\mathrm{t}} = -2v_2$.
 >- If $\lambda \neq -2$: $x_3 = 2x_1$, and substituting into the second row yields $2x_1 - 3(\lambda + 2)x_1 + 4x_1 = \lambda(\lambda + 2)x_1$, so $(\lambda^2 + 5\lambda)x_1 = 0$. Since $\lambda \neq 0$ and $x_1 \neq 0$, this forces $\lambda = -5$, giving $x_2 = -3x_1$ and $x_3 = 2x_1$, i.e., $v_3 := (1, -3, 2)^{\mathrm{t}} \in U$ with $K v_3 = (-5, 15, -10)^{\mathrm{t}} = -5v_3$.
 >
 >**Step 3 (Verify the Rank-Tight Spectral Bound):**
->The eigenvalues of $K$ are $\sigma(K) = \{0, -2, -5\}$, comprising $3$ distinct scalars. Because $\dim \operatorname{range} K = 2$, *Proposition: Rank-Tight Upper Bound on Distinct Eigenvalues* asserts that $K$ can have at most $1 + \dim \operatorname{range} K = 3$ distinct eigenvalues, demonstrating that the rank-tight bound is achieved with exact equality.
+>The eigenvalues of $K$ are $\sigma(K) = \{0, -2, -5\}$, comprising $3$ distinct scalars. Because $\dim \operatorname{range} K = 2$, the Rank-Tight Upper Bound on Distinct Eigenvalues asserts that $K$ can have at most $1 + \dim \operatorname{range} K = 3$ distinct eigenvalues, demonstrating that the rank-tight bound is achieved with exact equality.
 
 >[!example]- Example: Three-Regime Volatility Transition Weights and Unit-Eigenvalue Duality (Quantitative Finance)
 >Consider a discrete three-regime volatility model whose transition-weight matrix $P \in \mathbb{R}^{3, 3}$ maps current regime weight vectors $x = (x_1, x_2, x_3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ (low, medium, and high volatility weights) to next-period weights via $Tx := Px$, where:
@@ -359,26 +363,26 @@ $$
 >P := \begin{pmatrix} \frac{1}{2} & \frac{1}{4} & 0 \\ \frac{1}{2} & \frac{1}{2} & \frac{1}{2} \\ 0 & \frac{1}{4} & \frac{1}{2} \end{pmatrix}. \tag{10}
 >\end{gather}
 >$$
->Apply *Proposition: Unit Eigenvalue for Row-Unit-Sum and Column-Unit-Sum Operators* to both $T$ and the transposed operator $T^{\mathrm{t}} x := P^{\mathrm{t}} x$, determine all eigenvalues and eigenvectors of $T$, and exhibit the invariant quotient action $T/\operatorname{span}(v_1)$.
+>Apply the Unit Eigenvalue for Row-Unit-Sum and Column-Unit-Sum Operators criterion to both $T$ and the transposed operator $T^{\mathrm{t}} x := P^{\mathrm{t}} x$, determine all eigenvalues and eigenvectors of $T$, and exhibit the invariant quotient action $T/\operatorname{span}(v_1)$.
 >
 >**Step 1 (Apply the Unit-Sum Criterion):**
->The row sums of $P$ in step 10 equal $\frac{3}{4}$, $\frac{3}{2}$, and $\frac{3}{4}$, so $(1, 1, 1)^{\mathrm{t}}$ is not an eigenvector of $T$. However, every column of $P$ sums to $1$: $\frac{1}{2} + \frac{1}{2} + 0 = 1$, $\frac{1}{4} + \frac{1}{2} + \frac{1}{4} = 1$, and $0 + \frac{1}{2} + \frac{1}{2} = 1$. By item 2 of *Proposition: Unit Eigenvalue for Row-Unit-Sum and Column-Unit-Sum Operators*, $1 \in \sigma(T)$. Correspondingly, every row of $P^{\mathrm{t}}$ sums to $1$, so item 1 guarantees $P^{\mathrm{t}}(1, 1, 1)^{\mathrm{t}} = (1, 1, 1)^{\mathrm{t}}$.
+>The row sums of $P$ in step 10 equal $\frac{3}{4}$, $\frac{3}{2}$, and $\frac{3}{4}$, so $(1, 1, 1)^{\mathrm{t}}$ is not an eigenvector of $T$. However, every column of $P$ sums to $1$: $\frac{1}{2} + \frac{1}{2} + 0 = 1$, $\frac{1}{4} + \frac{1}{2} + \frac{1}{4} = 1$, and $0 + \frac{1}{2} + \frac{1}{2} = 1$. By item 2 of Unit Eigenvalue for Row-Unit-Sum and Column-Unit-Sum Operators, $1 \in \sigma(T)$. Correspondingly, every row of $P^{\mathrm{t}}$ sums to $1$, so item 1 guarantees $P^{\mathrm{t}}(1, 1, 1)^{\mathrm{t}} = (1, 1, 1)^{\mathrm{t}}$.
 >
 >**Step 2 (Compute the Stationary and Transient Eigenvectors of $T$):**
 >Solving $Px = 1\cdot x$ from step 10 gives $\frac{1}{2}x_1 + \frac{1}{4}x_2 = x_1 \implies x_2 = 2x_1$ and $\frac{1}{4}x_2 + \frac{1}{2}x_3 = x_3 \implies x_3 = \frac{1}{2}x_2 = x_1$, yielding the stationary regime vector $v_1 := (1, 2, 1)^{\mathrm{t}}$ (with unit-sum normalization $\frac{1}{4}(1, 2, 1)^{\mathrm{t}}$). Solving $Px = \lambda x$ for the remaining modes reveals two additional eigenvectors:
 >- For $v_2 := (1, 0, -1)^{\mathrm{t}}$: $P v_2 = (\frac{1}{2}, 0, -\frac{1}{2})^{\mathrm{t}} = \frac{1}{2} v_2$, so $\lambda_2 = \frac{1}{2}$.
 >- For $v_3 := (1, -2, 1)^{\mathrm{t}}$: $P v_3 = (0, 0, 0)^{\mathrm{t}} = 0 \cdot v_3$, so $\lambda_3 = 0$.
 >
->Thus $\sigma(T) = \{1, \frac{1}{2}, 0\}$, saturating *Corollary: Finite-Dimensional Upper Bound on Distinct Eigenvalues* since $\dim \mathbb{R}^{3, 1} = 3$, while $\operatorname{null} T = \operatorname{span}(v_3)$ and $\dim \operatorname{range} T = 2$ saturate *Proposition: Rank-Tight Upper Bound on Distinct Eigenvalues* ($1 + 2 = 3$).
+>Thus $\sigma(T) = \{1, \frac{1}{2}, 0\}$, saturating the Finite-Dimensional Upper Bound on Distinct Eigenvalues since $\dim \mathbb{R}^{3, 1} = 3$, while $\operatorname{null} T = \operatorname{span}(v_3)$ and $\dim \operatorname{range} T = 2$ saturate the Rank-Tight Upper Bound on Distinct Eigenvalues ($1 + 2 = 3$).
 >
 >**Step 3 (Verify Quotient Spectral Inclusion on $V/U$):**
->Set $U := \operatorname{span}(v_1)$, which is $T$-invariant by *Proposition: One-Dimensional Invariant Subspace Correspondence*. The quotient space $\mathbb{R}^{3, 1}/U$ has dimension $3 - 1 = 2$ ([[Chapter 5 - Products and Quotients of Vector Spaces]]) with basis $v_2 + U, v_3 + U$. Under *Definition: Quotient Operator on an Invariant Subspace*:
+>Set $U := \operatorname{span}(v_1)$, which is $T$-invariant by the One-Dimensional Invariant Subspace Correspondence. The [[Chapter 5 - Products and Quotients of Vector Spaces|quotient space]] $\mathbb{R}^{3, 1}/U$ has dimension $3 - 1 = 2$ with basis $v_2 + U, v_3 + U$. Under the definition of the quotient operator on an invariant subspace:
 >$$
 >\begin{gather}
 >(T/U)(v_2 + U) = Tv_2 + U = \frac{1}{2}(v_2 + U), \qquad (T/U)(v_3 + U) = Tv_3 + U = 0(v_3 + U). \tag{11}
 >\end{gather}
 >$$
->Step 11 shows that $T/U$ has eigenvalues $\sigma(T/U) = \{\frac{1}{2}, 0\} \subseteq \{1, \frac{1}{2}, 0\} = \sigma(T)$, illustrating item 3 of *Proposition: Well-Definedness, Linearity, and Spectral Inclusion of Quotient Operators* while isolating the transient decay rates away from the stationary equilibrium $U$.
+>Step 11 shows that $T/U$ has eigenvalues $\sigma(T/U) = \{\frac{1}{2}, 0\} \subseteq \{1, \frac{1}{2}, 0\} = \sigma(T)$, illustrating item 3 of Well-Definedness, Linearity, and Spectral Inclusion of Quotient Operators while isolating the transient decay rates away from the stationary equilibrium $U$.
 
 ---
 # Polynomials Applied to Operators and Infinite-Dimensional Divergence
@@ -406,7 +410,7 @@ $$
 $$
 (see [[Proof of Exponent Laws for Linear Operators]])
 
-Using nonnegative powers of $T$, every polynomial $p \in \mathcal{P}(\mathbb{F})$ (in the sense of [[Chapter 1 - Span and Linear Independence]] and [[Chapter 1 - Polynomials and Factorization]]) can be evaluated at $T$ to produce an operator $p(T) \in \mathcal{L}(V)$:
+Using nonnegative powers of $T$, every [[Chapter 1 - Span and Linear Independence|polynomial]] $p \in [[Chapter 1 - Polynomials and Factorization|\mathcal{P}(\mathbb{F})]]$ can be evaluated at $T$ to produce an operator $p(T) \in \mathcal{L}(V)$:
 $$
 \begin{align}
 & \textbf{Definition: Polynomial Evaluation at a Linear Operator} \\[5mm]
@@ -420,7 +424,7 @@ $$
 >[!danger]+ Intuition: Polynomial Calculus Commutes Inside $\mathcal{L}(V)$
 >Because addition of scalars in $\mathbb{F}$ corresponds to pointwise addition in $\mathcal{L}(V)$ and multiplication of $z^j$ by $z^k$ corresponds to composition $T^j T^k = T^{j+k}$, replacing the indeterminate $z$ by $T$ (with $z^0 = 1_{\mathbb{F}}$ replaced by $T^0 = I_V$) transports the entire commutative polynomial algebra $\mathcal{P}(\mathbb{F})$ into $\mathcal{L}(V)$. Even though two distinct operators $S$ and $T$ rarely commute, any two polynomials $p(T)$ and $q(T)$ in the *same* operator $T$ always commute.
 
-Evaluating polynomials at a fixed operator $T$ is linear, preserves polynomial multiplication (defined pointwise in [[Chapter 1 - Polynomials and Factorization]]), makes all operators of the form $p(T)$ commute pairwise, and interacts cleanly with similarity conjugation:
+Evaluating polynomials at a fixed operator $T$ is linear, preserves [[Chapter 1 - Polynomials and Factorization|polynomial multiplication]], makes all operators of the form $p(T)$ commute pairwise, and interacts cleanly with similarity conjugation:
 $$
 \begin{align}
 & \textbf{Theorem: Linearity, Multiplicativity, and Similarity Equivariance of Operator Polynomial Evaluation} \\[5mm]
@@ -453,16 +457,16 @@ $$
 >S(x_1, x_2, x_3, x_4) := (x_4, x_1, x_2, x_3). \tag{12}
 >\end{gather}
 >$$
->Apply the finite-impulse-response filter polynomial $p(z) := z^2 - 3z + 2 = (z - 1)(z - 2) \in \mathcal{P}(\mathbb{R})$ to obtain $p(S) \in \mathcal{L}(\mathbb{R}^4)$, verify the factorization $(S - I_{\mathbb{R}^4})(S - 2I_{\mathbb{R}^4}) = p(S)$ via *Theorem: Linearity, Multiplicativity, and Similarity Equivariance of Operator Polynomial Evaluation*, and analyze the $S$-invariant subspaces $\operatorname{null} p(S)$ and $\operatorname{range} p(S)$ guaranteed by *Proposition: Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials*.
+>Apply the finite-impulse-response filter polynomial $p(z) := z^2 - 3z + 2 = (z - 1)(z - 2) \in \mathcal{P}(\mathbb{R})$ to obtain $p(S) \in \mathcal{L}(\mathbb{R}^4)$, verify the factorization $(S - I_{\mathbb{R}^4})(S - 2I_{\mathbb{R}^4}) = p(S)$ via Linearity, Multiplicativity, and Similarity Equivariance of Operator Polynomial Evaluation, and analyze the $S$-invariant subspaces $\operatorname{null} p(S)$ and $\operatorname{range} p(S)$ guaranteed by Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials.
 >
 >**Step 1 (Evaluate $p(S)$ and Factor via Operator Polynomial Multiplicativity):**
->By *Definition: Integer Powers of a Linear Operator*, $S^2(x_1, x_2, x_3, x_4) = (x_3, x_4, x_1, x_2)$ and $S^4 = I_{\mathbb{R}^4}$. Using *Definition: Polynomial Evaluation at a Linear Operator*:
+>By Integer Powers of a Linear Operator, $S^2(x_1, x_2, x_3, x_4) = (x_3, x_4, x_1, x_2)$ and $S^4 = I_{\mathbb{R}^4}$. Using Polynomial Evaluation at a Linear Operator:
 >$$
 >\begin{gather}
 >p(S)(x_1, x_2, x_3, x_4) = (S^2 - 3S + 2I_{\mathbb{R}^4})(x_1, x_2, x_3, x_4) = (x_3 - 3x_4 + 2x_1,\; x_4 - 3x_1 + 2x_2,\; x_1 - 3x_2 + 2x_3,\; x_2 - 3x_3 + 2x_4). \tag{13}
 >\end{gather}
 >$$
->Because $p(z) = (z - 1)(z - 2)$, item 2 of *Theorem: Linearity, Multiplicativity, and Similarity Equivariance of Operator Polynomial Evaluation* certifies $p(S) = (S - I_{\mathbb{R}^4})(S - 2I_{\mathbb{R}^4}) = (S - 2I_{\mathbb{R}^4})(S - I_{\mathbb{R}^4})$.
+>Because $p(z) = (z - 1)(z - 2)$, item 2 of Linearity, Multiplicativity, and Similarity Equivariance of Operator Polynomial Evaluation certifies $p(S) = (S - I_{\mathbb{R}^4})(S - 2I_{\mathbb{R}^4}) = (S - 2I_{\mathbb{R}^4})(S - I_{\mathbb{R}^4})$.
 >
 >**Step 2 (Analyze Real Eigenvalues and an Oscillatory Invariant Subspace of $S$):**
 >By direct inspection of step 12:
@@ -471,10 +475,10 @@ $$
 >- Set $w_1 := (1, 0, -1, 0)$ and $w_2 := (0, 1, 0, -1)$, spanning the two-dimensional subspace $U := \operatorname{span}(w_1, w_2)$. Because $Sw_1 = w_2$ and $Sw_2 = -w_1$, $U$ is $S$-invariant and $S|_U$ acts as a $90^\circ$ rotation on the coordinates $(a, b)$ of $aw_1 + bw_2$, possessing no real eigenvalues (since $a^2 + b^2 = 0$ would force $a = b = 0$).
 >
 >**Step 3 (Verify Subspace Invariance and Spectral Action of $p(S)$):**
->By item 3 of *Proposition: Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials*, $p(S)v_+ = p(1)v_+ = 0_{\mathbb{R}^4}$ and $p(S)v_- = p(-1)v_- = 6v_-$. Moreover, because $S^2|_U = -I_U$, item 2 of the same proposition ensures that $U$ is $p(S)$-invariant with $p(S)|_U = (S^2 - 3S + 2I_{\mathbb{R}^4})|_U = I_U - 3S|_U$. On $U$, $(I_U - 3S|_U)(aw_1 + bw_2) = (a + 3b)w_1 + (b - 3a)w_2 = 0_{\mathbb{R}^4}$ forces $a = -3b$ and $b = 3a$, hence $10a = 0$, so $p(S)|_U$ is injective (hence invertible on $U$). Because $\mathbb{R}^4 = \operatorname{span}(v_+) \oplus \operatorname{span}(v_-) \oplus U$, this forces $\operatorname{null} p(S) = \operatorname{span}(v_+)$ and $\operatorname{range} p(S) = \operatorname{span}(v_-) \oplus U$—both explicitly invariant under $S$ in agreement with item 1 of *Proposition: Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials*.
+>By item 3 of Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials, $p(S)v_+ = p(1)v_+ = 0_{\mathbb{R}^4}$ and $p(S)v_- = p(-1)v_- = 6v_-$. Moreover, because $S^2|_U = -I_U$, item 2 of the same proposition ensures that $U$ is $p(S)$-invariant with $p(S)|_U = (S^2 - 3S + 2I_{\mathbb{R}^4})|_U = I_U - 3S|_U$. On $U$, $(I_U - 3S|_U)(aw_1 + bw_2) = (a + 3b)w_1 + (b - 3a)w_2 = 0_{\mathbb{R}^4}$ forces $a = -3b$ and $b = 3a$, hence $10a = 0$, so $p(S)|_U$ is injective (hence invertible on $U$). Because $\mathbb{R}^4 = \operatorname{span}(v_+) \oplus \operatorname{span}(v_-) \oplus U$, this forces $\operatorname{null} p(S) = \operatorname{span}(v_+)$ and $\operatorname{range} p(S) = \operatorname{span}(v_-) \oplus U$—both explicitly invariant under $S$ in agreement with item 1 of Invariance of Null Spaces, Ranges, and Subspaces under Operator Polynomials.
 
 ### Infinite-Dimensional Divergence: Shift Operators on $\mathbb{F}^\infty$
-In finite dimensions, *Theorem: Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces* locks together non-injectivity, non-surjectivity, and non-invertibility of $T - \lambda I_V$, while *Corollary: Finite-Dimensional Upper Bound on Distinct Eigenvalues* keeps the eigenvalue set finite. On the infinite-dimensional sequence space $\mathbb{F}^\infty$ ([[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]], [[Chapter 1 - Span and Linear Independence]]), both pillars collapse completely, as demonstrated by the forward and backward shift operators:
+In finite dimensions, Equivalent Conditions for Eigenvalues on Finite-Dimensional Spaces locks together non-injectivity, non-surjectivity, and non-invertibility of $T - \lambda I_V$, while the Finite-Dimensional Upper Bound on Distinct Eigenvalues keeps the eigenvalue set finite. On the [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|infinite-dimensional]] [[Chapter 1 - Span and Linear Independence|sequence space]] $\mathbb{F}^\infty$, both pillars collapse completely, as demonstrated by the forward and backward shift operators:
 $$
 \begin{align}
 & \textbf{Proposition: Spectral Divergence of Shift Operators in Infinite Dimensions} \\[5mm]
@@ -488,4 +492,4 @@ $$
 $$
 (see [[Proof of Spectral Divergence of Shift Operators in Infinite Dimensions]])
 
-Notice the stark contrast between *Proposition: Spectral Divergence of Shift Operators in Infinite Dimensions* and the finite-dimensional theory: for $\lambda = 0_{\mathbb{F}}$, $R - 0_{\mathbb{F}} I_{\mathbb{F}^\infty} = R$ fails to be surjective and fails to be invertible yet is injective, so $0_{\mathbb{F}}$ is not an eigenvalue of $R$; meanwhile, $L$ possesses an uncountable continuum $\mathbb{F}$ of distinct eigenvalues and a corresponding uncountable family of geometric sequence eigenvectors $\{(1_{\mathbb{F}}, \lambda, \lambda^2, \dots) : \lambda \in \mathbb{F}\}$, every finite sublist of which is linearly independent by *Theorem: Linear Independence of Eigenvectors for Distinct Eigenvalues*.
+Notice the stark contrast between Spectral Divergence of Shift Operators in Infinite Dimensions and the finite-dimensional theory: for $\lambda = 0_{\mathbb{F}}$, $R - 0_{\mathbb{F}} I_{\mathbb{F}^\infty} = R$ fails to be surjective and fails to be invertible yet is injective, so $0_{\mathbb{F}}$ is not an eigenvalue of $R$; meanwhile, $L$ possesses an uncountable continuum $\mathbb{F}$ of distinct eigenvalues and a corresponding uncountable family of geometric sequence eigenvectors $\{(1_{\mathbb{F}}, \lambda, \lambda^2, \dots) : \lambda \in \mathbb{F}\}$, every finite sublist of which is linearly independent by Linear Independence of Eigenvectors for Distinct Eigenvalues.

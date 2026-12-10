@@ -1,30 +1,30 @@
 ---
 dg-publish: true
 ---
-Let $n \ge 1$ be a positive integer, let $\mathbb{R}^n$ be equipped with the standard Euclidean inner product $\langle \cdot, \cdot \rangle$ and induced norm $\|\cdot\|$ ([[Chapter 1 - Inner Products and Norms]]), let $T \in \mathcal{L}(\mathbb{R}^n)$ be a linear operator on $\mathbb{R}^n$ ([[Chapter 1 - Vector Space of Linear Maps]]), and let $\Omega \subseteq \mathbb{R}^n$ be a subset with well-defined $n$-dimensional volume $\operatorname{volume}(\Omega) \in [0, \infty]$ (under the standard measure-theoretic convention $0 \cdot \infty = 0$).
+Let $n \ge 1$ be a positive integer, let $\mathbb{R}^n$ be equipped with the [[Chapter 1 - Inner Products and Norms|standard Euclidean inner product]] $\langle \cdot, \cdot \rangle$ and induced norm $\|\cdot\|$, let $T \in \mathcal{L}(\mathbb{R}^n)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator]] on $\mathbb{R}^n$, and let $\Omega \subseteq \mathbb{R}^n$ be a subset with well-defined $n$-dimensional volume $\operatorname{volume}(\Omega) \in [0, \infty]$ (under the standard measure-theoretic convention $0 \cdot \infty = 0$).
 
 Taking $n = 2$, $T_0 \in \mathcal{L}(\mathbb{R}^2)$ defined by $T_0(x_1, x_2) := (2x_1, 3x_2)$, and $\Omega_0 := (0, 1) \times (0, 1)$ supplies an explicit **Non-Vacuity Witness**: $\operatorname{volume}(\Omega_0) = 1$, $T_0(\Omega_0) = (0, 2) \times (0, 3)$ has $\operatorname{volume} T_0(\Omega_0) = 6$, and $|\det T_0| = |2 \cdot 3| = 6 = |\det T_0|\,(\operatorname{volume} \Omega_0)$.
 
 ---
 ### Case 1: $T$ Is Not Invertible
-Suppose that $T$ is not invertible. Then $\operatorname{null} T \neq \{0\}$ ([[Chapter 4 - Invertibility and Isomorphisms]]), so there exists a nonzero vector $v \in \mathbb{R}^n$ with $Tv = 0$, whence $T^* T v = 0$. Consequently, $0$ is an eigenvalue of $T^* T$, so at least one singular value of $T$ equals $0$ ([[Chapter 5 - Singular Value Decomposition]]): $s_1 \cdots s_n = 0$. By [[Proof of Singular-Value Product Formula for Determinant Modulus]],
+Suppose that $T$ is not invertible. Then [[Chapter 4 - Invertibility and Isomorphisms|$\operatorname{null} T \neq \{0\}$]], so there exists a nonzero vector $v \in \mathbb{R}^n$ with $Tv = 0$, whence $T^* T v = 0$. Consequently, $0$ is an eigenvalue of $T^* T$, so at least one [[Chapter 5 - Singular Value Decomposition|singular value]] of $T$ equals $0$: $s_1 \cdots s_n = 0$. By the [[Proof of Singular-Value Product Formula for Determinant Modulus|singular-value product formula for determinant modulus]],
 $$
 |\det T| = s_1 \cdots s_n = 0. \tag{1}
 $$
-Meanwhile, $\operatorname{range} T$ is a proper subspace of $\mathbb{R}^n$ of dimension $r := \dim(\operatorname{range} T) \le n - 1$ ([[Chapter 3 - Dimension]]). Choosing an orthonormal basis $(f_1, \dots, f_n)$ of $\mathbb{R}^n$ whose first $r$ vectors span $\operatorname{range} T$ ([[Chapter 2 - Orthonormal Bases]]), every point of $T(\Omega) \subseteq \operatorname{range} T$ has $f_n$-coordinate equal to $0$. Because any subset of an $(n - 1)$-dimensional hyperplane in $\mathbb{R}^n$ is covered by countably many $(f_1, \dots, f_n)$-aligned orthogonal boxes of arbitrarily small total volume, $\operatorname{volume} T(\Omega) = 0$. Combining this with step 1 (and $0 \cdot \infty = 0$ if $\operatorname{volume}(\Omega) = \infty$) yields
+Meanwhile, $\operatorname{range} T$ is a proper subspace of $\mathbb{R}^n$ of [[Chapter 3 - Dimension|dimension]] $r := \dim(\operatorname{range} T) \le n - 1$. Choosing an [[Chapter 2 - Orthonormal Bases|orthonormal basis]] $(f_1, \dots, f_n)$ of $\mathbb{R}^n$ whose first $r$ vectors span $\operatorname{range} T$, every point of $T(\Omega) \subseteq \operatorname{range} T$ has $f_n$-coordinate equal to $0$. Because any subset of an $(n - 1)$-dimensional hyperplane in $\mathbb{R}^n$ is covered by countably many $(f_1, \dots, f_n)$-aligned orthogonal boxes of arbitrarily small total volume, $\operatorname{volume} T(\Omega) = 0$. Combining this with step 1 (and $0 \cdot \infty = 0$ if $\operatorname{volume}(\Omega) = \infty$) yields
 $$
 \operatorname{volume} T(\Omega) = 0 = |\det T|\,(\operatorname{volume} \Omega).
 $$
 
 ---
 ### Case 2: $T$ Is Invertible
-Suppose now that $T$ is invertible. By [[Chapter 5 - Singular Value Decomposition]] and [[Chapter 6 - Consequences of Singular Value Decomposition]], $T$ has positive singular values $s_1 \ge \dots \ge s_n > 0$ and a singular value decomposition
+Suppose now that $T$ is invertible. By the [[Chapter 5 - Singular Value Decomposition|singular value decomposition]] and its [[Chapter 6 - Consequences of Singular Value Decomposition|consequences]], $T$ has positive singular values $s_1 \ge \dots \ge s_n > 0$ and a singular value decomposition
 $$
 Tv = \sum_{j=1}^n s_j \langle v, e_j \rangle f_j \qquad \text{for all } v \in \mathbb{R}^n,
 $$
 where $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ are orthonormal bases of $\mathbb{R}^n$.
 
-By the Theorem on Image of Parallelepipeds and SVD-Aligned Boxes under Invertible Operators ([[Chapter 6 - Consequences of Singular Value Decomposition]]), for every $u \in \mathbb{R}^n$ and every list of positive numbers $r_1, \dots, r_n > 0$,
+By the [[Chapter 6 - Consequences of Singular Value Decomposition|Theorem on Image of Parallelepipeds and SVD-Aligned Boxes under Invertible Operators]], for every $u \in \mathbb{R}^n$ and every list of positive numbers $r_1, \dots, r_n > 0$,
 $$
 T\bigl(u + \Pi(r_1 e_1, \dots, r_n e_n)\bigr) = Tu + \Pi(r_1 s_1 f_1, \dots, r_n s_n f_n). \tag{2}
 $$
@@ -41,7 +41,7 @@ by step 3. Taking the infimum over all such coverings of $\Omega$ gives $\operat
 $$
 \operatorname{volume} T(\Omega) = (s_1 \cdots s_n)(\operatorname{volume} \Omega). \tag{4}
 $$
-Finally, [[Proof of Singular-Value Product Formula for Determinant Modulus]] states that $|\det T| = s_1 \cdots s_n$. Substituting this identity into step 4 yields
+Finally, the [[Proof of Singular-Value Product Formula for Determinant Modulus|singular-value product formula for determinant modulus]] states that $|\det T| = s_1 \cdots s_n$. Substituting this identity into step 4 yields
 $$
 \operatorname{volume} T(\Omega) = |\det T|\,(\operatorname{volume} \Omega).
 $$

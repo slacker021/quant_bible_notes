@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $U, V, W, Z$ be vector spaces over $\mathbb{F}$ with unique additive identities $0_U, 0_V, 0_W, 0_Z$ ([[Proof of Uniqueness of Additive Identity and Inverses]]). Taking $U = V = W = Z = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2) := (x_1 + x_2, x_2)$, $S(x_1, x_2) := (x_1, 0_{\mathbb{F}})$, $R := I_{\mathbb{F}^2}$, and $\lambda := 1_{\mathbb{F}} + 1_{\mathbb{F}}$—where $(ST)(1_{\mathbb{F}}, 0_{\mathbb{F}}) = (1_{\mathbb{F}}, 0_{\mathbb{F}}) \neq (0_{\mathbb{F}}, 0_{\mathbb{F}})$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously. Note that when any of $U, V, W, Z$ equals the zero space $\{0\}$, every pointwise function equality below still holds at the sole element $0$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $U, V, W, Z$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_U, 0_V, 0_W, 0_Z$. Taking $U = V = W = Z = \mathbb{F}^2$ as a [[Proof of Algebraic Properties of Fn|vector space over $\mathbb{F}$]] with $T(x_1, x_2) := (x_1 + x_2, x_2)$, $S(x_1, x_2) := (x_1, 0_{\mathbb{F}})$, $R := I_{\mathbb{F}^2}$, and $\lambda := 1_{\mathbb{F}} + 1_{\mathbb{F}}$—where $(ST)(1_{\mathbb{F}}, 0_{\mathbb{F}}) = (1_{\mathbb{F}}, 0_{\mathbb{F}}) \neq (0_{\mathbb{F}}, 0_{\mathbb{F}})$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously. Note that when any of $U, V, W, Z$ equals the zero space $\{0\}$, every pointwise function equality below still holds at the sole element $0$.
 
 ---
 # Proposition 1
-Let $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$, and define the product $ST : U \to W$ by $(ST)(u) := S(T u)$ for all $u \in U$ ([[Chapter 1 - Vector Space of Linear Maps]]).
+Let $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$, and define the [[Chapter 1 - Vector Space of Linear Maps|product]] $ST : U \to W$ by $(ST)(u) := S(T u)$ for all $u \in U$.
 
 1. **Additivity:** For arbitrary $u_1, u_2 \in U$, applying additivity of $T$ followed by additivity of $S$ yields:
 $$
@@ -32,13 +32,13 @@ Step 1 and step 2 verify that $ST \in \mathcal{L}(U, W)$.
 # Proposition 2
 Let $T_3 \in \mathcal{L}(U, V)$, $T_2 \in \mathcal{L}(V, W)$, and $T_1 \in \mathcal{L}(W, Z)$. By Proposition 1, $T_2 T_3 \in \mathcal{L}(U, W)$ and $T_1 T_2 \in \mathcal{L}(V, Z)$, and applying Proposition 1 once more places both $(T_1 T_2) T_3$ and $T_1 (T_2 T_3)$ in $\mathcal{L}(U, Z)$.
 
-Because the product of linear maps is function composition ([[Chapter 1 - Vector Space of Linear Maps]]), Theorem: Associativity of Composite Functions in [[Chapter 4 - Functions and Cardinality]] directly gives $(T_1 T_2) T_3 = T_1 (T_2 T_3)$. Equivalently, evaluating at an arbitrary $u \in U$ yields:
+Because the [[Chapter 1 - Vector Space of Linear Maps|product of linear maps]] is function composition, [[Chapter 4 - Functions and Cardinality|Associativity of Composite Functions]] directly gives $(T_1 T_2) T_3 = T_1 (T_2 T_3)$. Equivalently, evaluating at an arbitrary $u \in U$ yields:
 $$
 \begin{gather}
 ((T_1 T_2) T_3)(u) = (T_1 T_2)(T_3 u) = T_1(T_2(T_3 u)) = T_1((T_2 T_3)(u)) = (T_1 (T_2 T_3))(u) \tag{3}
 \end{gather}
 $$
-Because step 3 holds for every $u \in U$, the criterion for function equality ([[Chapter 4 - Functions and Cardinality]]) gives $(T_1 T_2) T_3 = T_1 (T_2 T_3)$.
+Because step 3 holds for every $u \in U$, the criterion for [[Chapter 4 - Functions and Cardinality|function equality]] gives $(T_1 T_2) T_3 = T_1 (T_2 T_3)$.
 
 ---
 # Proposition 3
@@ -50,13 +50,13 @@ $$
 (T I_V)(v) = T(I_V v) = T v, \qquad (I_W T)(v) = I_W(T v) = T v \tag{4}
 \end{gather}
 $$
-Because step 4 holds for all $v \in V$, function equality ([[Chapter 4 - Functions and Cardinality]]) establishes $T I_V = T = I_W T$.
+Because step 4 holds for all $v \in V$, [[Chapter 4 - Functions and Cardinality|function equality]] establishes $T I_V = T = I_W T$.
 
 ---
 # Proposition 4
-Let $T, T_1, T_2 \in \mathcal{L}(U, V)$ and $S, S_1, S_2 \in \mathcal{L}(V, W)$ be arbitrary. By [[Proof of Vector Space Structure of the Space of Linear Maps]] and Proposition 1, $(S_1 + S_2)T$, $S_1 T + S_2 T$, $S(T_1 + T_2)$, and $S T_1 + S T_2$ all belong to $\mathcal{L}(U, W)$. Let $u \in U$ be arbitrary.
+Let $T, T_1, T_2 \in \mathcal{L}(U, V)$ and $S, S_1, S_2 \in \mathcal{L}(V, W)$ be arbitrary. By the [[Proof of Vector Space Structure of the Space of Linear Maps|vector space structure of linear maps]] and Proposition 1, $(S_1 + S_2)T$, $S_1 T + S_2 T$, $S(T_1 + T_2)$, and $S T_1 + S T_2$ all belong to $\mathcal{L}(U, W)$. Let $u \in U$ be arbitrary.
 
-1. **Right Distributivity:** Applying pointwise addition on $\mathcal{L}(V, W)$ and $\mathcal{L}(U, W)$ ([[Chapter 1 - Vector Space of Linear Maps]]) yields:
+1. **Right Distributivity:** Applying [[Chapter 1 - Vector Space of Linear Maps|pointwise addition]] on $\mathcal{L}(V, W)$ and $\mathcal{L}(U, W)$ yields:
 $$
 \begin{align}
 ((S_1 + S_2)T)(u) &= (S_1 + S_2)(T u) \\[2mm]
@@ -76,16 +76,16 @@ $$
 \end{align}
 $$
 
-Because step 5 and step 6 hold for every $u \in U$, function equality ([[Chapter 4 - Functions and Cardinality]]) gives $(S_1 + S_2)T = S_1 T + S_2 T$ and $S(T_1 + T_2) = S T_1 + S T_2$.
+Because step 5 and step 6 hold for every $u \in U$, [[Chapter 4 - Functions and Cardinality|function equality]] gives $(S_1 + S_2)T = S_1 T + S_2 T$ and $S(T_1 + T_2) = S T_1 + S T_2$.
 
 ---
 # Proposition 5
-Let $T \in \mathcal{L}(U, V)$, $S \in \mathcal{L}(V, W)$, and $\lambda \in \mathbb{F}$ be arbitrary. By [[Proof of Vector Space Structure of the Space of Linear Maps]] and Proposition 1, $(\lambda S)T$, $S(\lambda T)$, and $\lambda(ST)$ all belong to $\mathcal{L}(U, W)$. For every $u \in U$, applying pointwise scalar multiplication and homogeneity of $S$ yields:
+Let $T \in \mathcal{L}(U, V)$, $S \in \mathcal{L}(V, W)$, and $\lambda \in \mathbb{F}$ be arbitrary. By the [[Proof of Vector Space Structure of the Space of Linear Maps|vector space structure of linear maps]] and Proposition 1, $(\lambda S)T$, $S(\lambda T)$, and $\lambda(ST)$ all belong to $\mathcal{L}(U, W)$. For every $u \in U$, applying pointwise scalar multiplication and homogeneity of $S$ yields:
 $$
 \begin{gather}
 ((\lambda S)T)(u) = (\lambda S)(T u) = \lambda (S(T u)) = \lambda ((ST)(u)) = (\lambda (ST))(u) \tag{7} \\[2mm]
 (S(\lambda T))(u) = S((\lambda T)(u)) = S(\lambda (T u)) = \lambda (S(T u)) = (\lambda (ST))(u) \tag{8}
 \end{gather}
 $$
-Because step 7 and step 8 hold for every $u \in U$, function equality ([[Chapter 4 - Functions and Cardinality]]) establishes $(\lambda S)T = S(\lambda T) = \lambda(ST)$.
+Because step 7 and step 8 hold for every $u \in U$, [[Chapter 4 - Functions and Cardinality|function equality]] establishes $(\lambda S)T = S(\lambda T) = \lambda(ST)$.
 $$\textbf{Q.E.D.}$$

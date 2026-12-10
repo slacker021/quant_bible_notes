@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $p(z) = \sum_{k=0}^m a_k z^k \in \mathcal{P}(\mathbb{C})$ have degree $m \in \mathbb{N}$ ($m \ge 1$), so $a_m \neq 0$ ([[Chapter 1 - Span and Linear Independence]], [[Proof of Structure and Dimensionality of Polynomial Spaces]]). By [[Proof of Unique Linear Factorization of Complex Polynomials]], $p$ admits the unique factorization $p(z) = a_m \prod_{j=1}^m (z - \lambda_j)$ with $\lambda_1, \dots, \lambda_m \in \mathbb{C}$. Taking $m = 2$, $p(z) = 2z^2 - 10z + 12 = 2(z - 2)(z - 3)$—where $\lambda_1 + \lambda_2 = 5 = -(-10)/2$ and $\lambda_1 \lambda_2 = 6 = 12/2$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $p(z) = \sum_{k=0}^m a_k z^k \in \mathcal{P}(\mathbb{C})$ have [[Chapter 1 - Span and Linear Independence|degree]] $m \in \mathbb{N}$ ($m \ge 1$), so $a_m \neq 0$ by the [[Proof of Structure and Dimensionality of Polynomial Spaces|structure of polynomial spaces]]. By [[Proof of Unique Linear Factorization of Complex Polynomials|unique linear factorization of complex polynomials]], $p$ admits the unique factorization $p(z) = a_m \prod_{j=1}^m (z - \lambda_j)$ with $\lambda_1, \dots, \lambda_m \in \mathbb{C}$. Taking $m = 2$, $p(z) = 2z^2 - 10z + 12 = 2(z - 2)(z - 3)$—where $\lambda_1 + \lambda_2 = 5 = -(-10)/2$ and $\lambda_1 \lambda_2 = 6 = 12/2$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Inductive Polynomial Expansion of $\prod_{j=1}^m (z - \lambda_j)$
@@ -11,7 +11,7 @@ $$
 e_{k, r} := \sum_{1 \le j_1 < j_2 < \cdots < j_k \le r} \lambda_{j_1} \lambda_{j_2} \cdots \lambda_{j_k}. \tag{1}
 \end{gather}
 $$
-It is proved by mathematical induction ([[Proof that Induction Works]]) on $r \in \{1, \dots, m\}$ that:
+It is proved by [[Proof that Induction Works|mathematical induction]] on $r \in \{1, \dots, m\}$ that:
 $$
 \begin{gather}
 \prod_{j=1}^r (z - \lambda_j) = \sum_{k=0}^r (-1)^k e_{k, r} z^{r - k} \qquad \forall z \in \mathbb{C}. \tag{2}
@@ -41,7 +41,7 @@ $$
 p(z) = a_m \prod_{j=1}^m (z - \lambda_j) = \sum_{k=0}^m (-1)^k a_m e_{k, m} z^{m - k} \qquad \forall z \in \mathbb{C}. \tag{5}
 \end{gather}
 $$
-Comparing step 5 with $p(z) = \sum_{k=0}^m a_{m-k} z^{m-k}$ via coefficient uniqueness (Proposition 2 of [[Proof of Structure and Dimensionality of Polynomial Spaces]]) equates the coefficients of $z^{m-k}$ for every $k \in \{1, \dots, m\}$:
+Comparing step 5 with $p(z) = \sum_{k=0}^m a_{m-k} z^{m-k}$ via [[Proof of Structure and Dimensionality of Polynomial Spaces|coefficient uniqueness]] equates the coefficients of $z^{m-k}$ for every $k \in \{1, \dots, m\}$:
 $$
 \begin{gather}
 (-1)^k a_m e_{k, m} = a_{m - k} \implies e_{k, m} = (-1)^k \frac{a_{m - k}}{a_m}, \tag{6}

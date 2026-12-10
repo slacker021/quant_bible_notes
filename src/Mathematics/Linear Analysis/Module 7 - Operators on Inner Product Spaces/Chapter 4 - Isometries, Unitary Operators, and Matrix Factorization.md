@@ -2,9 +2,9 @@
 dg-publish: true
 ---
 # Isometries, Unitary Operators, and Matrix Factorization
-[[Chapter 1 - Self-Adjoint and Normal Operators]] established the fundamental analogy between $\mathcal{L}(V)$ and the complex field $\mathbb{C}$, identifying self-adjoint operators with the real line $\mathbb{R}$, and [[Chapter 3 - Positive Operators]] developed the operator analogue of the nonnegative half-line $\mathbb{R}_{\ge 0}$. The third distinguished subset of $\mathbb{C}$ is the unit circle $S^1 = \{z \in \mathbb{C} : |z| = 1\} = \{z \in \mathbb{C} : \overline{z}z = 1\}$. The corresponding operators are the *isometries* and *unitary operators*, which preserve norms, inner products, and orthonormal geometry, and whose matrix counterparts—unitary and orthogonal matrices—power the QR and Cholesky factorizations at the foundation of numerical linear algebra.
+The [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjoint and normal operator]] framework established the fundamental analogy between $\mathcal{L}(V)$ and the complex field $\mathbb{C}$, identifying self-adjoint operators with the real line $\mathbb{R}$, while [[Chapter 3 - Positive Operators|positive operators]] developed the operator analogue of the nonnegative half-line $\mathbb{R}_{\ge 0}$. The third distinguished subset of $\mathbb{C}$ is the unit circle $S^1 = \{z \in \mathbb{C} : |z| = 1\} = \{z \in \mathbb{C} : \overline{z}z = 1\}$. The corresponding operators are the *isometries* and *unitary operators*, which preserve norms, inner products, and orthonormal geometry, and whose matrix counterparts—unitary and orthogonal matrices—power the QR and Cholesky factorizations at the foundation of numerical linear algebra.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Formal Vector Fields]], and $V, W$ denote nonzero finite-dimensional inner product spaces over $\mathbb{F}$ with inner products $\langle \cdot, \cdot \rangle$ and induced norms $\|\cdot\|$ as defined in [[Chapter 1 - Inner Products and Norms]]. Building upon [[Chapter 3 - Matrices]], [[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 2 - Orthonormal Bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems]], [[Chapter 1 - Self-Adjoint and Normal Operators]], [[Chapter 2 - The Spectral Theorem]], and [[Chapter 3 - Positive Operators]], this chapter develops the theory of isometries between inner product spaces, unitary operators and their spectral and Cayley-transform characterizations, unitary matrices, the QR and RQ factorizations, and the Cholesky factorization of positive definite matrices.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (as a [[Chapter 1 - Formal Vector Fields|scalar field]]), and $V, W$ denote nonzero finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product spaces]] over $\mathbb{F}$ with inner products $\langle \cdot, \cdot \rangle$ and induced norms $\|\cdot\|$. Building upon [[Chapter 3 - Matrices|matrix representations]], [[Chapter 4 - Invertibility and Isomorphisms|invertibility]], [[Chapter 2 - Orthonormal Bases|orthonormal bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complements]], [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjoint and normal operators]], [[Chapter 2 - The Spectral Theorem|the spectral theorem]], and [[Chapter 3 - Positive Operators|positive operators]], this chapter develops the theory of isometries between inner product spaces, unitary operators and their spectral and Cayley-transform characterizations, unitary matrices, the QR and RQ factorizations, and the Cholesky factorization of positive definite matrices.
 
 ---
 # Isometries
@@ -25,7 +25,7 @@ $$
 >An isometry embeds the geometry of $V$ into $W$ without stretching, compressing, or collapsing any vector. If $Sv = 0_W$, then $\|v\| = \|Sv\| = 0$, so $v = 0_V$; consequently, every isometry is automatically injective and embeds $V$ as an isometric copy inside $W$, even when $\dim W > \dim V$.
 
 ##### Canonical Illustration: Mapping an Orthonormal Basis to an Orthonormal List (Axler 7.45)
-Let $(e_1, \dots, e_n)$ be an orthonormal basis of $V$ ([[Chapter 2 - Orthonormal Bases]]), and let $(g_1, \dots, g_n)$ be any orthonormal list in $W$. Define $S \in \mathcal{L}(V, W)$ as the unique linear map satisfying $Se_k = g_k$ for each $k \in \{1, \dots, n\}$. For any $v \in V$, orthonormal expansion in $V$ gives
+Let $(e_1, \dots, e_n)$ be an [[Chapter 2 - Orthonormal Bases|orthonormal basis]] of $V$, and let $(g_1, \dots, g_n)$ be any orthonormal list in $W$. Define $S \in \mathcal{L}(V, W)$ as the unique linear map satisfying $Se_k = g_k$ for each $k \in \{1, \dots, n\}$. For any $v \in V$, orthonormal expansion in $V$ gives
 $$
 \begin{gather}
 v = \sum_{k=1}^n \langle v, e_k \rangle e_k, \qquad \|v\|^2 = \sum_{k=1}^n |\langle v, e_k \rangle|^2. \tag{1}
@@ -40,7 +40,7 @@ $$
 Hence $\|Sv\| = \|v\|$ for all $v \in V$, so $S$ is an isometry.
 
 ### Equivalent Characterizations and Orthogonality Preservation
-Because norm preservation interacts directly with the adjoint $S^* \in \mathcal{L}(W, V)$ ([[Chapter 1 - Self-Adjoint and Normal Operators]]) and orthonormal expansions, isometries admit five equivalent operator, inner-product, basis, and matrix characterizations:
+Because norm preservation interacts directly with the [[Chapter 1 - Self-Adjoint and Normal Operators|adjoint]] $S^* \in \mathcal{L}(W, V)$ and orthonormal expansions, isometries admit five equivalent operator, inner-product, basis, and matrix characterizations:
 $$
 \begin{align}
 & \textbf{Theorem: Equivalent Characterizations of Isometries} \\[5mm]
@@ -88,48 +88,60 @@ $$
 $$
 
 >[!info]+ Remark: Isometries versus Unitary Operators in Finite and Infinite Dimensions
->On a finite-dimensional inner product space $V$, every isometry $S \in \mathcal{L}(V)$ is injective and therefore automatically invertible by [[Chapter 4 - Invertibility and Isomorphisms]]. Hence, for operators on finite-dimensional spaces, the terms *isometry* and *unitary operator* coincide. The word *invertible* is retained in the definition for consistency with infinite-dimensional Hilbert spaces, where an isometry need not be surjective: for instance, the unilateral right shift $(z_1, z_2, \dots) \mapsto (0, z_1, z_2, \dots)$ on $\ell^2$ is an isometry that is not surjective and therefore not unitary.
+>On a finite-dimensional inner product space $V$, every isometry $S \in \mathcal{L}(V)$ is injective and therefore automatically [[Chapter 4 - Invertibility and Isomorphisms|invertible]]. Hence, for operators on finite-dimensional spaces, the terms *isometry* and *unitary operator* coincide. The word *invertible* is retained in the definition for consistency with infinite-dimensional Hilbert spaces, where an isometry need not be surjective: for instance, the unilateral right shift $(z_1, z_2, \dots) \mapsto (0, z_1, z_2, \dots)$ on $\ell^2$ is an isometry that is not surjective and therefore not unitary.
 
 ```easy-tikz
 title $\text{Isometry vs. Unitary Action on Orthonormal Frames}$
-show x from -0.3 to 11.0 and y from 0.0 to 5.0
+show x from -0.2 to 12.2 and y from 0.0 to 5.4
 no axes
 equal scale
 size 12 x 7
-draw a rectangle from (0.0, 2.7) to (3.2, 4.7) in teal, thick, not filled
-write "$V \\; (\\dim V = 2)$" at (1.6, 4.25) in teal, above
-draw an arrow from (0.8, 3.0) to (2.0, 3.0) in teal, very thick
-draw an arrow from (0.8, 3.0) to (0.8, 4.0) in teal, very thick
-write "$e_1$" at (2.05, 3.0) in teal, right
-write "$e_2$" at (0.75, 3.85) in teal, left
-draw an arrow from (3.4, 3.7) to (5.8, 3.7) in orange, very thick
-write "$S \\in \\mathcal{L}(V, W)$" at (4.6, 3.8) in orange, above
-write "$\\text{Isometry } (S^*S = I_V)$" at (4.6, 3.6) in orange, below
-draw a rectangle from (6.0, 2.7) to (10.8, 4.7) in orange, thick, not filled
-write "$W \\; (\\dim W = 3)$" at (8.6, 4.25) in orange, above
-draw an arrow from (7.6, 3.0) to (8.7, 3.0) in orange, very thick
-draw an arrow from (7.6, 3.0) to (7.6, 3.95) in orange, very thick
-write "$Se_1$" at (8.75, 3.0) in orange, right
-write "$Se_2$" at (7.65, 3.85) in orange, right
-draw an arrow from (7.6, 3.0) to (6.9, 3.6) in purple, thick, dashed
-write "$(\\operatorname{range} S)^\\perp$" at (6.85, 3.65) in purple, above
-write "$\\text{Orthonormal list}$" at (9.6, 3.8) in purple, below
-draw a rectangle from (0.0, 0.2) to (3.2, 2.2) in teal, thick, not filled
-write "$V \\; (\\dim V = 2)$" at (1.6, 1.75) in teal, above
-draw an arrow from (0.8, 0.5) to (2.0, 0.5) in teal, very thick
-draw an arrow from (0.8, 0.5) to (0.8, 1.5) in teal, very thick
-write "$e_1$" at (2.05, 0.5) in teal, right
-write "$e_2$" at (0.75, 1.35) in teal, left
-draw an arrow from (3.4, 1.2) to (5.8, 1.2) in green, very thick
-write "$U \\in \\mathcal{L}(V)$" at (4.6, 1.3) in green, above
-write "$\\text{Unitary } (U^*U = UU^* = I)$" at (4.6, 1.1) in green, below
-draw a rectangle from (6.0, 0.2) to (10.8, 2.2) in green, thick, not filled
-write "$V \\; (\\dim V = 2)$" at (8.4, 1.75) in green, above
-draw an arrow from (7.5, 0.5) to (8.45, 1.25) in green, very thick
-draw an arrow from (7.5, 0.5) to (6.75, 1.45) in green, very thick
-write "$Ue_1$" at (8.5, 1.25) in green, right
-write "$Ue_2$" at (6.7, 1.45) in green, left
-write "$\\text{Orthonormal basis}$" at (9.6, 0.75) in green, above
+draw a segment from (0.0, 2.9) to (2.8, 2.9) in teal, thick
+draw a segment from (2.8, 2.9) to (2.8, 5.1) in teal, thick
+draw a segment from (2.8, 5.1) to (0.0, 5.1) in teal, thick
+draw a segment from (0.0, 5.1) to (0.0, 2.9) in teal, thick
+write "$V \\; (\\dim V = 2)$" at (1.4, 4.55) in teal, above
+draw an arrow from (0.85, 3.25) to (1.95, 3.25) in teal, very thick
+draw an arrow from (0.85, 3.25) to (0.85, 4.25) in teal, very thick
+write "$e_1$" at (2.0, 3.25) in teal, right
+write "$e_2$" at (0.8, 4.1) in teal, left
+draw an arrow from (3.4, 4.0) to (6.2, 4.0) in orange, very thick
+write "$S \\in \\mathcal{L}(V, W)$" at (4.8, 4.1) in orange, above
+write "$\\text{Isometry } (S^*S = I_V)$" at (4.8, 3.9) in orange, below
+draw a segment from (6.8, 2.9) to (12.0, 2.9) in orange, thick
+draw a segment from (12.0, 2.9) to (12.0, 5.1) in orange, thick
+draw a segment from (12.0, 5.1) to (6.8, 5.1) in orange, thick
+draw a segment from (6.8, 5.1) to (6.8, 2.9) in orange, thick
+write "$W \\; (\\dim W = 3)$" at (9.4, 4.55) in orange, above
+draw an arrow from (8.7, 3.25) to (9.8, 3.25) in orange, very thick
+draw an arrow from (8.7, 3.25) to (8.7, 4.2) in orange, very thick
+write "$Se_1$" at (9.85, 3.25) in orange, right
+write "$Se_2$" at (8.75, 4.1) in orange, right
+draw an arrow from (8.7, 3.25) to (7.9, 3.8) in purple, thick, dashed
+write "$(\\operatorname{range} S)^\\perp$" at (7.7, 3.85) in purple, above
+write "$\\text{Orthonormal list}$" at (10.75, 3.95) in purple, below
+draw a segment from (0.0, 0.2) to (2.8, 0.2) in teal, thick
+draw a segment from (2.8, 0.2) to (2.8, 2.4) in teal, thick
+draw a segment from (2.8, 2.4) to (0.0, 2.4) in teal, thick
+draw a segment from (0.0, 2.4) to (0.0, 0.2) in teal, thick
+write "$V \\; (\\dim V = 2)$" at (1.4, 1.85) in teal, above
+draw an arrow from (0.85, 0.55) to (1.95, 0.55) in teal, very thick
+draw an arrow from (0.85, 0.55) to (0.85, 1.55) in teal, very thick
+write "$e_1$" at (2.0, 0.55) in teal, right
+write "$e_2$" at (0.8, 1.4) in teal, left
+draw an arrow from (3.4, 1.3) to (6.2, 1.3) in green, very thick
+write "$U \\in \\mathcal{L}(V)$" at (4.8, 1.4) in green, above
+write "$\\text{Unitary } (U^*U = UU^* = I)$" at (4.8, 1.2) in green, below
+draw a segment from (6.8, 0.2) to (12.0, 0.2) in green, thick
+draw a segment from (12.0, 0.2) to (12.0, 2.4) in green, thick
+draw a segment from (12.0, 2.4) to (6.8, 2.4) in green, thick
+draw a segment from (6.8, 2.4) to (6.8, 0.2) in green, thick
+write "$V \\; (\\dim V = 2)$" at (9.4, 1.85) in green, above
+draw an arrow from (8.4, 0.5) to (9.3, 1.2) in green, very thick
+draw an arrow from (8.4, 0.5) to (7.7, 1.4) in green, very thick
+write "$Ue_1$" at (9.35, 1.25) in green, right
+write "$Ue_2$" at (7.65, 1.4) in green, left
+write "$\\text{Orthonormal basis}$" at (10.65, 0.55) in green, above
 ```
 
 ##### Canonical Illustration: Planar Rotation on $\mathbb{F}^2$ (Axler 7.52)
@@ -139,7 +151,7 @@ $$
 \mathcal{M}(S) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}. \tag{3}
 \end{gather}
 $$
-The two columns $(\cos\theta, \sin\theta)$ and $(-\sin\theta, \cos\theta)$ satisfy $\cos^2\theta + \sin^2\theta = 1$ and $-\cos\theta\sin\theta + \sin\theta\cos\theta = 0$, so they form an orthonormal list in $\mathbb{F}^2$. By *Theorem: Equivalent Characterizations of Isometries*, $S$ is an isometry on $\mathbb{F}^2$, and hence a unitary operator. When $\mathbb{F} = \mathbb{R}$, $S$ is counterclockwise rotation by $\theta$ radians about the origin of $\mathbb{R}^2$.
+The two columns $(\cos\theta, \sin\theta)$ and $(-\sin\theta, \cos\theta)$ satisfy $\cos^2\theta + \sin^2\theta = 1$ and $-\cos\theta\sin\theta + \sin\theta\cos\theta = 0$, so they form an orthonormal list in $\mathbb{F}^2$. By the [[Proof of Equivalent Characterizations of Isometries|equivalent characterizations of isometries]], $S$ is an isometry on $\mathbb{F}^2$, and hence a unitary operator. When $\mathbb{F} = \mathbb{R}$, $S$ is counterclockwise rotation by $\theta$ radians about the origin of $\mathbb{R}^2$.
 
 Because unitary operators map $V$ bijectively onto itself, the characterizations of isometries tighten into symmetric two-sided conditions:
 $$
@@ -159,7 +171,7 @@ $$
 (see [[Proof of Equivalent Characterizations of Unitary Operators]])
 
 >[!danger]+ Intuition: Two-Sided Symmetry and Normal Structure
->Condition (b) shows that every unitary operator commutes with its adjoint ($S^*S = SS^* = I$), placing all unitary operators inside the class of normal operators studied in [[Chapter 1 - Self-Adjoint and Normal Operators]]. Moreover, $S^{-1} = S^*$ means that undoing a unitary transformation requires only taking its adjoint—an operation that replaces matrix inversion by conjugate transposition.
+>Condition (b) shows that every unitary operator commutes with its adjoint ($S^*S = SS^* = I$), placing all unitary operators inside the class of [[Chapter 1 - Self-Adjoint and Normal Operators|normal operators]]. Moreover, $S^{-1} = S^*$ means that undoing a unitary transformation requires only taking its adjoint—an operation that replaces matrix inversion by conjugate transposition.
 
 The set of all unitary operators on $V$, denoted $\mathcal{U}(V)$, is closed under composition and inversion:
 $$
@@ -186,7 +198,7 @@ $$
 $$
 (see [[Proof of Unit-Modulus Eigenvalues of Unitary Operators]])
 
-When $\mathbb{F} = \mathbb{C}$, combining *Theorem: The Complex Spectral Theorem* ([[Chapter 2 - The Spectral Theorem]]) with the normality condition $S^*S = SS^* = I$ yields a complete spectral characterization of complex unitary operators:
+When $\mathbb{F} = \mathbb{C}$, combining the [[Chapter 2 - The Spectral Theorem|Complex Spectral Theorem]] with the normality condition $S^*S = SS^* = I$ yields a complete spectral characterization of complex unitary operators:
 $$
 \begin{align}
 & \textbf{Theorem: Spectral Characterization of Complex Unitary Operators} \\[5mm]
@@ -218,7 +230,7 @@ $$
 >[!example]- Example: 3D Attitude Rotation and Orthogonal Reflection Decomposition on $\mathbb{R}^3$
 >In spacecraft attitude control and robotics, rigid orientations in $\mathbb{R}^3$ are represented by real unitary operators, which can be synthesized from orthogonal reflections across planes.
 >
->1. **Orthogonal Reflection Across a Plane:** Let $u_1 = (1, 0, 0) \in \mathbb{R}^3$ and $u_2 = \frac{1}{3}(2, 2, 1) \in \mathbb{R}^3$, both unit vectors ($\|u_1\| = 1$ and $\|u_2\|^2 = \frac{4+4+1}{9} = 1$). Define $U_1 = \operatorname{span}(u_1)^\perp$ and $U_2 = \operatorname{span}(u_2)^\perp$. By *Proposition: Self-Adjoint Unitary Operators as Orthogonal Reflections*, the orthogonal reflections $H_1 = 2P_{U_1} - I$ and $H_2 = 2P_{U_2} - I$ fix $U_1$ and $U_2$ respectively while negating $u_1$ and $u_2$. In the standard orthonormal basis of $\mathbb{R}^3$, their matrices are $H_1 = I - 2u_1 u_1^{\mathsf{T}}$ and $H_2 = I - 2u_2 u_2^{\mathsf{T}}$:
+>1. **Orthogonal Reflection Across a Plane:** Let $u_1 = (1, 0, 0) \in \mathbb{R}^3$ and $u_2 = \frac{1}{3}(2, 2, 1) \in \mathbb{R}^3$, both unit vectors ($\|u_1\| = 1$ and $\|u_2\|^2 = \frac{4+4+1}{9} = 1$). Define $U_1 = \operatorname{span}(u_1)^\perp$ and $U_2 = \operatorname{span}(u_2)^\perp$. By the [[Proof of Self-Adjoint Unitary Operators as Orthogonal Reflections|characterization of self-adjoint unitary operators as orthogonal reflections]], the orthogonal reflections $H_1 = 2P_{U_1} - I$ and $H_2 = 2P_{U_2} - I$ fix $U_1$ and $U_2$ respectively while negating $u_1$ and $u_2$. In the standard orthonormal basis of $\mathbb{R}^3$, their matrices are $H_1 = I - 2u_1 u_1^{\mathsf{T}}$ and $H_2 = I - 2u_2 u_2^{\mathsf{T}}$:
 >$$
 >\begin{gather}
 >H_1 = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \qquad H_2 = I - \frac{2}{9}\begin{pmatrix} 4 & 4 & 2 \\ 4 & 4 & 2 \\ 2 & 2 & 1 \end{pmatrix} = \frac{1}{9}\begin{pmatrix} 1 & -8 & -4 \\ -8 & 1 & -4 \\ -4 & -4 & 7 \end{pmatrix}.
@@ -232,7 +244,7 @@ $$
 >$$
 >so $H_1$ and $H_2$ are self-adjoint unitary operators on $\mathbb{R}^3$.
 >
->3. **Composite 3D Attitude Rotation:** By *Proposition: Group Structure of the Unitary Group*, the composition $Q = H_2 H_1$ is unitary:
+>3. **Composite 3D Attitude Rotation:** By the [[Proof of Group Structure of the Unitary Group|group structure of the unitary group]], the composition $Q = H_2 H_1$ is unitary:
 >$$
 >\begin{gather}
 >Q = H_2 H_1 = \frac{1}{9}\begin{pmatrix} -1 & -8 & -4 \\ 8 & 1 & -4 \\ 4 & -4 & 7 \end{pmatrix}.
@@ -267,45 +279,45 @@ $$
 >The scalar fractional linear map $\phi(z) = (z + 1)(z - 1)^{-1}$ satisfies $\phi(\phi(z)) = z$ and sends pure imaginary numbers $z = i\omega$ ($\omega \in \mathbb{R}$) to points on $S^1 \setminus \{1\}$ because $|i\omega + 1| = |i\omega - 1| = \sqrt{\omega^2 + 1}$. Lifting $\phi$ to operators converts the linear subspace of skew-adjoint generators into the curved group of unitary operators without requiring exponential series.
 
 ```easy-tikz
-title $\text{Cayley Transform Stereographic Correspondence } (i\mathbb{R} \to S^1 \setminus \{1\})$
-show x from -0.2 to 10.6 and y from -0.2 to 4.9
+title $\text{Cayley Transform Correspondence } (i\mathbb{R} \to S^1 \setminus \{1\})$
+show x from -0.2 to 11.5 and y from -0.2 to 4.9
 no axes
 equal scale
 size 12 x 7
-draw an arrow from (0.4, 2.1) to (3.5, 2.1) in gray, thin
-write "$\\operatorname{Re} z$" at (3.55, 2.1) in gray, right
-draw an arrow from (2.0, 0.2) to (2.0, 4.1) in teal, very thick
-write "$i\\mathbb{R} \\; (\\text{Skew-Adjoint})$" at (2.0, 4.2) in teal, above
-mark (2.0, 2.1), in teal, large
-mark (2.0, 3.1), in purple, large
-mark (2.0, 1.1), in brown, large
-mark (2.0, 3.65), in green, large
-write "$0$" at (1.88, 1.95) in teal, left
-write "$i$" at (1.88, 3.1) in purple, left
-write "$-i$" at (1.88, 1.1) in brown, left
-write "$i\\omega$" at (1.88, 3.65) in green, left
-draw an arrow from (5.8, 2.1) to (9.8, 2.1) in gray, thin
-write "$\\operatorname{Re} w$" at (9.85, 2.1) in gray, right
-draw an arrow from (7.8, 0.2) to (7.8, 4.1) in gray, thin
-write "$\\operatorname{Im} w$" at (7.8, 4.15) in gray, above
-plot unitcircle(t) = (7.8 + 1.4*cos(t), 2.1 + 1.4*sin(t)), from t = 0 to 6.283185, in orange, very thick
-write "$S^1 \\setminus \\{1\\} \\; (\\text{Unitary})$" at (8.95, 3.3) in orange, right
-mark (9.2, 2.1), in red, large
-write "$1 \\; (\\text{excluded})$" at (9.3, 1.85) in red, right
-mark (6.4, 2.1), in teal, large
-write "$-1$" at (6.32, 2.25) in teal, left
-mark (7.8, 0.7), in purple, large
-write "$-i$" at (7.7, 0.55) in purple, left
-mark (7.8, 3.5), in brown, large
-write "$i$" at (7.7, 3.65) in brown, left
-mark (8.377, 0.824), in green, large
-write "$\\frac{i\\omega + 1}{i\\omega - 1}$" at (8.5, 0.75) in green, right
-draw an arrow from (2.15, 2.1) to (6.25, 2.1) in teal, thick, dashed
-write "$0 \\mapsto -1$" at (3.5, 2.18) in teal, above
-draw an arrow from (2.15, 3.05) to (7.65, 0.75) in purple, thick, dashed
-write "$i \\mapsto -i$" at (6.5, 1.23) in purple, below
-draw an arrow from (2.15, 1.15) to (7.65, 3.45) in brown, thick, dashed
-write "$-i \\mapsto i$" at (6.5, 2.97) in brown, above
+draw an arrow from (0.3, 2.1) to (3.1, 2.1) in gray, thin
+write "$\\operatorname{Re} z$" at (2.55, 1.96) in gray, below
+draw an arrow from (1.8, 0.2) to (1.8, 4.1) in teal, very thick
+write "$i\\mathbb{R} \\; (\\text{Skew-Adjoint})$" at (1.8, 4.2) in teal, above
+mark (1.8, 2.1), in teal, large
+mark (1.8, 3.1), in purple, large
+mark (1.8, 1.1), in brown, large
+mark (1.8, 3.65), in green, large
+write "$0$" at (1.68, 1.95) in teal, left
+write "$i$" at (1.68, 3.1) in purple, left
+write "$-i$" at (1.68, 1.1) in brown, left
+write "$i\\omega$" at (1.68, 3.65) in green, left
+draw an arrow from (6.0, 2.1) to (10.0, 2.1) in gray, thin
+write "$\\operatorname{Re} w$" at (10.05, 2.1) in gray, right
+draw an arrow from (8.0, 0.2) to (8.0, 4.1) in gray, thin
+write "$\\operatorname{Im} w$" at (8.0, 4.15) in gray, above
+plot unitcircle(t) = (8.0 + 1.4*cos(t), 2.1 + 1.4*sin(t)), from t = 0 to 6.283185, in orange, very thick
+write "$S^1 \\setminus \\{1\\} \\; (\\text{Unitary})$" at (10.1, 3.4) in orange, center
+mark (9.4, 2.1), in red, large
+write "$1 \\; (\\text{excluded})$" at (10.35, 1.72) in red, center
+mark (6.6, 2.1), in teal, large
+write "$-1$" at (6.95, 2.34) in teal, center
+mark (8.0, 0.7), in purple, large
+write "$-i$" at (7.85, 0.55) in purple, left
+mark (8.0, 3.5), in brown, large
+write "$i$" at (7.85, 3.65) in brown, left
+mark (8.577, 0.824), in green, large
+write "$\\frac{i\\omega + 1}{i\\omega - 1}$" at (8.75, 0.75) in green, right
+draw an arrow from (1.95, 2.1) to (6.45, 2.1) in teal, thick, dashed
+write "$0 \\mapsto -1$" at (2.75, 2.18) in teal, above
+draw an arrow from (1.95, 3.05) to (7.85, 0.75) in purple, thick, dashed
+write "$i \\mapsto -i$" at (5.75, 1.22) in purple, below
+draw an arrow from (1.95, 1.15) to (7.85, 3.45) in brown, thick, dashed
+write "$-i \\mapsto i$" at (5.75, 2.98) in brown, above
 ```
 
 >[!example]- Example: Unitary 4-Point Discrete Fourier Transform ($\mathcal{F}_4$) on $\mathbb{C}^4$
@@ -333,7 +345,7 @@ write "$-i \\mapsto i$" at (6.5, 2.97) in brown, above
 >(F_4^* F_4)_{r, s} = \frac{1}{4}\sum_{j=0}^3 i^{rj}(-i)^{js} = \frac{1}{4}\sum_{j=0}^3 (-i)^{j(s-r)} = \begin{cases} 1 & \text{if } r = s, \\ 0 & \text{if } r \neq s, \end{cases}
 >\end{gather}
 >$$
->since $1 + (-i)^k + (-i)^{2k} + (-i)^{3k} = 0$ for $k \in \{1, 2, 3\}$. Thus $F_4^* F_4 = F_4 F_4^* = I_4$, so $\mathcal{F}_4$ is unitary by *Theorem: Equivalent Characterizations of Unitary Operators*.
+>since $1 + (-i)^k + (-i)^{2k} + (-i)^{3k} = 0$ for $k \in \{1, 2, 3\}$. Thus $F_4^* F_4 = F_4 F_4^* = I_4$, so $\mathcal{F}_4$ is unitary by the [[Proof of Equivalent Characterizations of Unitary Operators|equivalent characterizations of unitary operators]].
 >
 >3. **Energy Conservation (Parseval's Identity) and Periodicity:** For the discrete signal $z = (2, 0, -2, 0)^{\mathsf{T}} \in \mathbb{C}^4$,
 >$$
@@ -347,7 +359,7 @@ write "$-i \\mapsto i$" at (6.5, 2.97) in brown, above
 >F_4^2 = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix},
 >\end{gather}
 >$$
->so $\mathcal{F}_4^4 = I$. Every eigenvalue $\lambda$ of $\mathcal{F}_4$ satisfies $\lambda^4 = 1$, confirming that all eigenvalues lie in $\{1, -1, i, -i\} \subset S^1$ in accordance with *Proposition: Unit-Modulus Eigenvalues of Unitary Operators*.
+>so $\mathcal{F}_4^4 = I$. Every eigenvalue $\lambda$ of $\mathcal{F}_4$ satisfies $\lambda^4 = 1$, confirming that all eigenvalues lie in $\{1, -1, i, -i\} \subset S^1$ in accordance with the [[Proof of Unit-Modulus Eigenvalues of Unitary Operators|unit-modulus eigenvalue property of unitary operators]].
 
 >[!example]- Example: Cayley Transform from a Skew-Adjoint Generator to a Unitary Quantum Gate on $\mathbb{C}^2$
 >In quantum computing, single-qubit logic gates are unitary operators on $\mathbb{C}^2$, often constructed from skew-adjoint (or Hermitian) Hamiltonian generators via the Cayley transform.
@@ -390,7 +402,7 @@ write "$-i \\mapsto i$" at (6.5, 2.97) in brown, above
 # Unitary Matrices and QR Factorization
 
 ### Unitary Matrices
-When working directly with square matrices in $\mathbb{F}^{n, n}$ (identifying $\mathbb{F}^n$ with $n \times 1$ column vectors under the standard Euclidean inner product, as in [[Chapter 3 - Matrices]]), the notion of a unitary operator translates directly to matrices:
+When working directly with square [[Chapter 3 - Matrices|matrices]] in $\mathbb{F}^{n, n}$ (identifying $\mathbb{F}^n$ with $n \times 1$ column vectors under the standard Euclidean inner product), the notion of a unitary operator translates directly to matrices:
 $$
 \begin{align}
 & \textbf{Definition: Unitary Matrix} \\[5mm]
@@ -402,7 +414,7 @@ $$
 >[!info]+ Remark: Real Unitary Matrices as Orthogonal Matrices $O(n)$
 >When $\mathbb{F} = \mathbb{R}$, the conjugate transpose $Q^*$ reduces to the transpose $Q^{\mathsf{T}}$. Real unitary matrices are universally called *orthogonal matrices*, and the group of all $n \times n$ real orthogonal matrices is denoted $O(n)$ (satisfying $Q^{\mathsf{T}} Q = Q Q^{\mathsf{T}} = I$). Over $\mathbb{C}$, the corresponding group of $n \times n$ complex unitary matrices is denoted $U(n)$.
 
-Translating *Theorem: Equivalent Characterizations of Unitary Operators* into matrix notation gives:
+Translating the [[Proof of Equivalent Characterizations of Unitary Operators|equivalent characterizations of unitary operators]] into matrix notation gives:
 $$
 \begin{align}
 & \textbf{Theorem: Equivalent Characterizations of Unitary Matrices} \\[5mm]
@@ -430,7 +442,7 @@ $$
 (see [[Proof of QR Factorization]])
 
 >[!danger]+ Intuition: Matrix Encoding of the Gram–Schmidt Procedure
->Applying the Gram–Schmidt procedure ([[Chapter 2 - Orthonormal Bases]]) to the columns $v_1, \dots, v_n$ of $A$ produces an orthonormal basis $(e_1, \dots, e_n)$ of $\mathbb{F}^n$ such that $\operatorname{span}(v_1, \dots, v_k) = \operatorname{span}(e_1, \dots, e_k)$ for each $k$. Placing $e_1, \dots, e_n$ as the columns of $Q$ and setting $R_{j, k} = \langle v_k, e_j \rangle$ records the change-of-basis coefficients from $(e_1, \dots, e_n)$ back to $(v_1, \dots, v_n)$. Orthogonality forces $R_{j, k} = 0$ for $j > k$ (upper triangularity), and the normalization step in Gram–Schmidt forces $R_{k, k} = \langle v_k, e_k \rangle > 0$.
+>Applying the [[Chapter 2 - Orthonormal Bases|Gram–Schmidt procedure]] to the columns $v_1, \dots, v_n$ of $A$ produces an orthonormal basis $(e_1, \dots, e_n)$ of $\mathbb{F}^n$ such that $\operatorname{span}(v_1, \dots, v_k) = \operatorname{span}(e_1, \dots, e_k)$ for each $k$. Placing $e_1, \dots, e_n$ as the columns of $Q$ and setting $R_{j, k} = \langle v_k, e_j \rangle$ records the change-of-basis coefficients from $(e_1, \dots, e_n)$ back to $(v_1, \dots, v_n)$. Orthogonality forces $R_{j, k} = 0$ for $j > k$ (upper triangularity), and the normalization step in Gram–Schmidt forces $R_{k, k} = \langle v_k, e_k \rangle > 0$.
 
 ##### Canonical Illustration: QR Factorization of a $3 \times 3$ Matrix (Axler 7.60)
 Consider the matrix
@@ -454,7 +466,7 @@ $$
 Direct multiplication confirms $QR = A$, with $Q$ unitary and $R$ upper triangular with positive diagonal entries $1, \sqrt{10}, \frac{7\sqrt{10}}{5}$.
 
 ##### Solving Linear Systems $Ax = b$ via QR Factorization
-When a QR factorization $A = QR$ is available for a square matrix $A \in \mathbb{F}^{n, n}$ with linearly independent columns, the linear system $Ax = b$ ($b \in \mathbb{F}^n$) can be solved without Gaussian elimination. Substituting $A = QR$ gives $QRx = b$; multiplying both sides on the left by $Q^*$ and using $Q^* Q = I$ (*Theorem: Equivalent Characterizations of Unitary Matrices*) yields
+When a QR factorization $A = QR$ is available for a square matrix $A \in \mathbb{F}^{n, n}$ with linearly independent columns, the linear system $Ax = b$ ($b \in \mathbb{F}^n$) can be solved without Gaussian elimination. Substituting $A = QR$ gives $QRx = b$; multiplying both sides on the left by $Q^*$ and using $Q^* Q = I$ (by the [[Proof of Equivalent Characterizations of Unitary Matrices|equivalent characterizations of unitary matrices]]) yields
 $$
 \begin{gather}
 Rx = Q^* b. \tag{7}
@@ -463,7 +475,7 @@ $$
 Because $R$ is upper triangular with strictly positive diagonal entries, the system $Rx = Q^* b$ is solved directly by back-substitution: first solving for $x_n$ from row $n$, then for $x_{n-1}$ from row $n - 1$, and continuing upward to $x_1$.
 
 >[!info]+ Remark: Numerical Stability of Householder Reflections versus Classical Gram–Schmidt
->Although the constructive proof of *Theorem: QR Factorization* uses the Gram–Schmidt procedure, finite-precision floating-point arithmetic can cause classical Gram–Schmidt to lose orthogonality among the computed columns of $Q$ when the columns of $A$ are nearly linearly dependent. In numerical linear algebra, QR factorizations are instead computed using sequences of *Householder reflections* (self-adjoint unitary matrices of the form $H = I - 2uu^*$) or *Givens rotations*. Because every unitary transformation preserves the Euclidean norm, multiplying by Householder reflections avoids amplifying rounding errors and achieves backward numerical stability.
+>Although the constructive proof of [[Proof of QR Factorization|QR factorization]] uses the Gram–Schmidt procedure, finite-precision floating-point arithmetic can cause classical Gram–Schmidt to lose orthogonality among the computed columns of $Q$ when the columns of $A$ are nearly linearly dependent. In numerical linear algebra, QR factorizations are instead computed using sequences of *Householder reflections* (self-adjoint unitary matrices of the form $H = I - 2uu^*$) or *Givens rotations*. Because every unitary transformation preserves the Euclidean norm, multiplying by Householder reflections avoids amplifying rounding errors and achieves backward numerical stability.
 
 Applying QR factorization to $A^*$ (after verifying invertibility) yields a dual *RQ factorization* with a lower-triangular factor on the left:
 $$
@@ -484,7 +496,7 @@ $$
 >M = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}, \qquad y = \begin{pmatrix} 1 \\ -1 \\ 1 \\ 1 \end{pmatrix}.
 >\end{gather}
 >$$
->1. **Normal Equations ([[Chapter 3 - Orthogonal Complements and Minimization Problems]]):** Because the columns of $M$ are linearly independent, the least-squares solution minimizes $\|Mx - y\|$ and satisfies the $3 \times 3$ normal equations $Ax = b$, where $A = M^{\mathsf{T}} M$ and $b = M^{\mathsf{T}} y$:
+>1. **[[Chapter 3 - Orthogonal Complements and Minimization Problems|Normal Equations]]:** Because the columns of $M$ are linearly independent, the least-squares solution minimizes $\|Mx - y\|$ and satisfies the $3 \times 3$ normal equations $Ax = b$, where $A = M^{\mathsf{T}} M$ and $b = M^{\mathsf{T}} y$:
 >$$
 >\begin{gather}
 >A = M^{\mathsf{T}} M = \begin{pmatrix} 2 & 2 & 0 \\ 2 & 3 & 2 \\ 0 & 2 & 5 \end{pmatrix}, \qquad b = M^{\mathsf{T}} y = \begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix}.
@@ -544,7 +556,7 @@ $$
 # Positive Definite Matrices and Cholesky Factorization
 
 ### Strict Positivity and Positive Definite Matrices
-[[Chapter 3 - Positive Operators]] established that a self-adjoint operator $T \in \mathcal{L}(V)$ is positive if $\langle Tv, v \rangle \ge 0$ for all $v \in V$. Requiring strict inequality on all nonzero vectors characterizes the positive invertible operators:
+A self-adjoint operator $T \in \mathcal{L}(V)$ is [[Chapter 3 - Positive Operators|positive]] if $\langle Tv, v \rangle \ge 0$ for all $v \in V$. Requiring strict inequality on all nonzero vectors characterizes the positive invertible operators:
 $$
 \begin{align}
 & \textbf{Theorem: Strict Quadratic-Form Characterization of Positive Invertible Operators} \\[5mm]
@@ -567,10 +579,10 @@ $$
 $$
 
 >[!warning]+ Warning: Positive Definite versus Positive Semidefinite Terminology
->As noted in [[Chapter 3 - Positive Operators]], operator theory uses *positive* for $\langle Tv, v \rangle \ge 0$, whereas matrix analysis and statistics distinguish *positive semidefinite* ($\langle Bx, x \rangle \ge 0$ for all $x \in \mathbb{F}^n$) from *positive definite* ($\langle Bx, x \rangle > 0$ for all nonzero $x \in \mathbb{F}^n$). Every positive definite matrix is invertible and has strictly positive eigenvalues, whereas a positive semidefinite matrix may be singular with zero eigenvalues.
+>In [[Chapter 3 - Positive Operators|operator theory]], *positive* means $\langle Tv, v \rangle \ge 0$, whereas matrix analysis and statistics distinguish *positive semidefinite* ($\langle Bx, x \rangle \ge 0$ for all $x \in \mathbb{F}^n$) from *positive definite* ($\langle Bx, x \rangle > 0$ for all nonzero $x \in \mathbb{F}^n$). Every positive definite matrix is invertible and has strictly positive eigenvalues, whereas a positive semidefinite matrix may be singular with zero eigenvalues.
 
 ### Cholesky Factorization
-Because a matrix $R$ is upper triangular if and only if its conjugate transpose $R^*$ is lower triangular (all entries above the diagonal equal $0$), combining *Theorem: Equivalent Characterizations of Positive Operators* ([[Chapter 3 - Positive Operators]]) with *Theorem: QR Factorization* yields the Cholesky factorization of every positive definite matrix:
+Because a matrix $R$ is upper triangular if and only if its conjugate transpose $R^*$ is lower triangular (all entries above the diagonal equal $0$), combining the [[Chapter 3 - Positive Operators|equivalent characterizations of positive operators]] with [[Proof of QR Factorization|QR factorization]] yields the Cholesky factorization of every positive definite matrix:
 $$
 \begin{align}
 & \textbf{Theorem: Cholesky Factorization} \\[5mm]
@@ -582,7 +594,7 @@ $$
 (see [[Proof of Cholesky Factorization]])
 
 >[!danger]+ Intuition: Triangular Square Root of a Positive Definite Matrix
->Unlike the self-adjoint positive square root $\sqrt{B}$ from [[Chapter 3 - Positive Operators]], the Cholesky factor $R$ is upper triangular rather than self-adjoint, making $B = R^* R$ an exact lower-times-upper triangular factorization. For any nonzero $x \in \mathbb{F}^n$, $B = R^* R$ immediately exhibits the quadratic form as a sum of squares $\langle Bx, x \rangle = \|Rx\|^2 > 0$. Moreover, solving $Bx = b$ reduces to two triangular solves ($R^* y = b$ by forward substitution, followed by $Rx = y$ by back-substitution) at roughly half the computational cost of general Gaussian elimination.
+>Unlike the self-adjoint [[Chapter 3 - Positive Operators|positive square root]] $\sqrt{B}$, the Cholesky factor $R$ is upper triangular rather than self-adjoint, making $B = R^* R$ an exact lower-times-upper triangular factorization. For any nonzero $x \in \mathbb{F}^n$, $B = R^* R$ immediately exhibits the quadratic form as a sum of squares $\langle Bx, x \rangle = \|Rx\|^2 > 0$. Moreover, solving $Bx = b$ reduces to two triangular solves ($R^* y = b$ by forward substitution, followed by $Rx = y$ by back-substitution) at roughly half the computational cost of general Gaussian elimination.
 
 >[!example]- Example: Cholesky Factorization of a 3-Asset Correlation Matrix for Correlated Factor Generation on $\mathbb{R}^3$
 >In Monte Carlo portfolio simulation, correlated asset shocks $y = (y_1, y_2, y_3)^{\mathsf{T}}$ with target correlation matrix $B \in \mathbb{R}^{3, 3}$ are generated from independent standard normal draws $z = (z_1, z_2, z_3)^{\mathsf{T}}$ via the Cholesky factor $R$. Consider the 3-asset correlation matrix

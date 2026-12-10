@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be a vector space over $\mathbb{F}$. By the additive identity axiom, $V$ contains at least one additive identity $0_V \in V$, ensuring that $V$ is non-empty. In particular, taking $V = \mathbb{F}$ over $\mathbb{F}$ (verified in [[Proof of Algebraic Properties of Fn]], where $0_V = 0_{\mathbb{F}}$ and $1_{\mathbb{F}} \neq 0_{\mathbb{F}}$) supplies a non-degenerate witness satisfying all vector space axioms simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be a vector space over $\mathbb{F}$. By the additive identity axiom, $V$ contains at least one additive identity $0_V \in V$, ensuring that $V$ is non-empty. In particular, taking $V = \mathbb{F}$ over $\mathbb{F}$ supplies a non-degenerate witness satisfying all vector space axioms simultaneously.
 
 ---
 # Proposition 1

@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # The Inverse Function Theorem and Local Coordinate Systems
-[[Previously|Chapter 5 - The Implicit Function Theorem|]], a nonlinear system $F(x, y) = 0$ is resolved locally for the dependent variables $y$ as a smooth function of $x$ whenever the partial Jacobi matrix $F'_y(x_0, y_0)$ is invertible. Specializing this principle to the explicit equation $f(x) - y = 0$ turns local implicit solvability into local invertibility of a mapping $f : G \subseteq \mathbb{R}^m \to \mathbb{R}^m$, revealing when nonlinear transformations act locally as genuine smooth changes of coordinates and when an incomplete list of scalar functions can be completed into a curvilinear coordinate system.
+[[Chapter 5 - The Implicit Function Theorem|Previously]], a nonlinear system $F(x, y) = 0$ is resolved locally for the dependent variables $y$ as a smooth function of $x$ whenever the partial Jacobi matrix $F'_y(x_0, y_0)$ is invertible. Specializing this principle to the explicit equation $f(x) - y = 0$ turns local implicit solvability into local invertibility of a mapping $f : G \subseteq \mathbb{R}^m \to \mathbb{R}^m$, revealing when nonlinear transformations act locally as genuine smooth changes of coordinates and when an incomplete list of scalar functions can be completed into a curvilinear coordinate system.
 
 ### $C^p$-Diffeomorphisms and Homeomorphisms
 Before establishing sufficient conditions for local invertibility, it is essential to distinguish mappings whose inverse is merely continuous from mappings whose inverse preserves the full $C^p$ differential structure of [[Chapter 4 - The Basic Facts of Multivariate Differentiation|the basic facts of multivariate differention]]: 
@@ -49,27 +49,35 @@ $$
 
 ##### Local Diffeomorphism Versus Global Fold in $\mathbb{R}^2$
 ```easy-tikz
-title $\text{Inverse Function Theorem: Local } C^p\text{-Diffeomorphism vs. Global Fold}$
+title $\text{Inverse Function: Local } C^p\text{-Diffeomorphism vs. Global Fold}$
 xlabel $x^1 / y^1$
 ylabel $x^2 / y^2$
 show x from 0.0 to 12.0 and y from 0.0 to 8.0
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (2.4, 5.2) with radius 1.45, in teal, thick
-draw a point at (2.4, 5.2) with label $x_0 \in U(x_0)$, in teal
-draw a point at (1.5, 6.85) with label $\det J_f(x_0) \neq 0$, in teal
-draw a circle at (2.4, 1.8) with radius 1.05, in orange, thick
-draw a point at (2.4, 1.8) with label $x_1 \in U(x_1)$, in orange
-draw a circle at (9.4, 4.6) with radius 1.65, in green, thick
-draw a point at (9.4, 4.6) with label $y_0 = f(x_0) = f(x_1) \in V(y_0)$, in green
+shade where (x - 2.4)^2 + (y - 5.2)^2 <= 1.45^2, in teal, opacity 0.12
+shade where (x - 2.4)^2 + (y - 1.8)^2 <= 1.05^2, in orange, opacity 0.12
+shade where (x - 9.4)^2 + (y - 4.6)^2 <= 1.65^2, in green, opacity 0.12
+draw (x - 2.4)^2 + (y - 5.2)^2 = 1.45^2, in teal, thick
+draw (x - 2.4)^2 + (y - 1.8)^2 = 1.05^2, in orange, thick
+draw (x - 9.4)^2 + (y - 4.6)^2 = 1.65^2, in green, thick
 draw an arrow from (4.05, 5.45) to (7.55, 5.05), in teal, very thick
-draw a point at (5.8, 5.65) with label $f|_{U(x_0)} : U(x_0) \to V(y_0)$, in teal
 draw an arrow from (7.55, 4.35) to (4.05, 4.75), in purple, very thick
-draw a point at (5.8, 4.15) with label $(f|_{U(x_0)})^{-1} \in C^p$, in purple
 draw an arrow from (3.55, 2.05) to (7.75, 4.05), in orange, very thick
-draw a point at (5.9, 2.65) with label $\text{Global non-injectivity (second sheet)}$, in orange
-draw a line from (7.6, 1.1) to (11.2, 2.2), in red, dashed
-draw a point at (9.4, 1.15) with label $\text{Fold locus } \det J_f = 0 \text{ (IFT fails)}$, in red
+draw a line from (7, 0.95) to (10.6, 2.05) in red, dashed
+mark (2.4, 5.2) in teal
+mark (2.4, 1.8) in orange
+mark (9.4, 4.6) in green
+write "$x_0 \\in U(x_0)$" at (2.4, 5.2) in teal, below
+write "$\\det J_f(x_0) \\neq 0$" at (2.4, 7.0) in teal, above
+write "$x_1 \\in U(x_1)$" at (2.4, 1.8) in orange, below
+write "$y_0$" at (9.4, 4.6) in green, below
+write "$y_0 = f(x_0) = f(x_1) \\in V(y_0)$" at (9.2, 6.85) in green, center
+write "$f|_{U(x_0)} : U(x_0) \to V(y_0)$" at (5.9, 5.55) in teal, small
+write "$(f|_{U(x_0)})^{-1} \in C^p$" at (5.45, 4.5) in purple, below
+write "$\text{Global non-injectivity (second sheet)}$" at (7.9, 2.85) in orange, below, small
+write "$\\text{Fold locus } \\det J_f = 0 \\text{ (IFT fails)}$" at (9.4, 0.95) in red, below
 ```
 
 >[!danger]+ Intuition: Local Invertibility from Invertible Tangent Linearization
@@ -223,30 +231,35 @@ $$
 
 ##### Commutative Rectification Square of the Constant Rank Theorem
 ```easy-tikz
-title $\text{Constant Rank Theorem: Commutative } C^p \text{ Rectification Square}$
+title $\text{Constant Rank: Commutative } C^p \text{ Rectification Square}$
 xlabel $x / u$
 ylabel $y / v$
 show x from 0.0 to 12.0 and y from 0.0 to 8.0
+equal scale
 axes on the edges
 size 12 x 8
-draw a circle at (2.5, 5.8) with radius 1.25, in teal, thick
-draw a point at (2.5, 5.8) with label $x_0 \in O(x_0) \subseteq \mathbb{R}^m$, in teal
-draw a circle at (9.5, 5.8) with radius 1.25, in orange, thick
-draw a point at (9.5, 5.8) with label $y_0 = f(x_0) \in O(y_0) \subseteq \mathbb{R}^n$, in orange
+draw (x - 2.5)^2 + (y - 5.8)^2 = 1.5625, in teal, thick
+mark (2.5, 5.8) in teal
+write "$x_0 \\in O(x_0) \\subseteq \\mathbb{R}^m$" at (2.5, 7.2) in teal, above
+draw (x - 9.5)^2 + (y - 5.8)^2 = 1.5625, in orange, thick
+mark (9.5, 5.8) in orange
+write "$y_0 = f(x_0) \\in O(y_0) \\subseteq \\mathbb{R}^n$" at (9.5, 7.2) in orange, above
 draw an arrow from (3.95, 5.8) to (8.05, 5.8), in green, very thick
-draw a point at (6.0, 6.25) with label $f \in C^p \;\; (\operatorname{rank} f \equiv k)$, in green
+write "$f \\in C^p \\;\\; (\\operatorname{rank} f \\equiv k)$" at (6.0, 6.05) in green, above
 draw an arrow from (2.5, 4.35) to (2.5, 2.65), in purple, very thick
-draw a point at (1.35, 3.5) with label $\phi \; (C^p\text{-diff.})$, in purple
+write "$\\phi \\; (C^p\\text{-diff.})$" at (2.3, 3.5) in purple, left
 draw an arrow from (9.5, 4.35) to (9.5, 2.65), in brown, very thick
-draw a point at (10.65, 3.5) with label $\psi \; (C^p\text{-diff.})$, in brown
-draw a rectangle from (1.2, 0.8) to (3.8, 2.4), in teal, very thick
-draw a point at (2.5, 1.6) with label $u_0 \in O(u_0) = B_1 \times B_2$, in teal
-draw a rectangle from (8.2, 0.8) to (10.8, 2.4), in orange, very thick
+write "$\\psi \\; (C^p\\text{-diff.})$" at (9.7, 3.5) in brown, right
+draw a polygon through (1.2, 0.8), (3.8, 0.8), (3.8, 2.4) and (1.2, 2.4), in teal, very thick
+mark (2.5, 1.6) in teal
+write "$u_0 \\in O(u_0) = B_1 \\times B_2$" at (2.5, 0.6) in teal, below
+draw a polygon through (8.2, 0.8), (10.8, 0.8), (10.8, 2.4) and (8.2, 2.4), in orange, very thick
 draw a line from (8.3, 1.6) to (10.7, 1.6), in red, very thick
-draw a point at (9.5, 1.95) with label $v_0 \in O(v_0) \subseteq \mathbb{R}^n$, in orange
-draw a point at (9.5, 1.15) with label $\text{Slice } v^{k+1}=\dots=v^n=0$, in red
+mark (9.5, 1.6) in orange
+write "$v_0 \in O(v_0) \subseteq \mathbb{R}^n$" at (9.5, 2.05) in orange, center, small
+write "$\\text{Slice } v^{k+1}=\\dots=v^n=0$" at (9.5, 0.6) in red, below
 draw an arrow from (4.05, 1.6) to (7.95, 1.6), in red, very thick
-draw a point at (6.0, 2.05) with label $\psi \circ f \circ \phi^{-1} : (u^1,\dots,u^m) \mapsto (u^1,\dots,u^k, 0,\dots,0)$, in red
+write "$\psi \circ f \circ \phi^{-1} : (u^1,\dots,u^m) \mapsto (u^1,\dots,u^k, 0,\dots,0)$" at (6.2, 2.75) in red, small
 ```
 
 >[!danger]+ Intuition: Straightening Nonlinear Coordinates to Expose Linear Rank
@@ -668,30 +681,34 @@ $$
 
 ##### Morse Coordinate Rectification ($k = 0$, $k = 1$) Versus Degenerate Monkey Saddle
 ```easy-tikz
-title $\text{Morse Canonical Forms (} k = 0, \, k = 1 \text{) vs. Degenerate Monkey Saddle}$
+title $\text{Morse Canonical Forms vs. Degenerate Monkey Saddle}$
 xlabel $y^1 / x^1$
 ylabel $y^2 / x^2$
 show x from 0.0 to 12.0 and y from 0.0 to 8.0
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (2.0, 4.2) with radius 0.65, in teal, very thick
-draw a circle at (2.0, 4.2) with radius 1.25, in teal, dashed
-draw a point at (2.0, 4.2) with label $0 \; (k = 0)$, in teal
-draw a point at (2.0, 2.2) with label $\text{Elliptic } (y^1)^2 + (y^2)^2 = c$, in teal
-draw a point at (2.0, 6.2) with label $\text{Strict Min } (\det H_f > 0)$, in teal
+draw (x - 2.0)^2 + (y - 4.2)^2 = 0.4225, in teal, very thick
+draw (x - 2.0)^2 + (y - 4.2)^2 = 1.5625, in teal, dashed
+mark (2.0, 4.2) in teal
+write "$0 \; (k = 0)$" at (2, 4.7) in teal, small
+write "$\text{Elliptic } (y^1)^2 + (y^2)^2 = c$" at (2.35, 0.8) in teal, center
+write "$\\text{Strict Min } (\\det H_f > 0)$" at (2.0, 6.2) in teal, center
 draw a line from (4.7, 2.9) to (7.3, 5.5), in orange, dashed
 draw a line from (4.7, 5.5) to (7.3, 2.9), in orange, dashed
 plot 4.65 + 0.55*(x - 6.0)^2 from x = 5.0 to 7.0, in green, very thick
 plot 3.75 - 0.55*(x - 6.0)^2 from x = 5.0 to 7.0, in green, very thick
-draw a point at (6.0, 4.2) with label $0 \; (k = 1)$, in orange
-draw a point at (6.0, 2.2) with label $\text{Hyperbolic } -(y^1)^2 + (y^2)^2 = c$, in orange
-draw a point at (6.0, 6.2) with label $\text{Morse Saddle } (\det H_f < 0)$, in green
+mark (6.0, 4.2) in orange
+write "$0 \\; (k = 1)$" at (6.25, 4.2) in orange, right
+write "$\text{Hyperbolic } -(y^1)^2 + (y^2)^2 = c$" at (6.1, 1.5) in orange, center
+write "$\text{Morse Saddle } (\det H_f < 0)$" at (6.2, 6.85) in green, center
 draw a line from (10.0, 2.75) to (10.0, 5.65), in red, dashed
 draw a line from (8.7, 3.45) to (11.3, 4.95), in red, dashed
 draw a line from (8.7, 4.95) to (11.3, 3.45), in red, dashed
-draw a point at (10.0, 4.2) with label $0 \; (\det H_f = 0)$, in red
-draw a point at (10.0, 2.2) with label $\text{Monkey Saddle } (x^1)^3 - 3x^1(x^2)^2 = 0$, in red
-draw a point at (10.0, 6.2) with label $\text{6 Sectors (Morse Fails)}$, in red
+mark (10.0, 4.2) in red
+write "$0 \; (\det H_f = 0)$" at (10.1, 5.4) in red, left, small
+write "$\\text{Monkey Saddle } (x^1)^3 - 3x^1(x^2)^2 = 0$" at (10.0, 2.2) in red, center
+write "$\text{6 Sectors (Morse Fails)}$" at (9.95, 7.6) in red, center
 ```
 
 >[!danger]+ Intuition: Absorbing Higher-Order Remainders into Nonlinear Axes

@@ -2,15 +2,15 @@
 dg-publish: true
 ---
 # Singular Value Decomposition
-[[Chapter 2 - The Spectral Theorem]] established that every self-adjoint operator on a real inner product space and every normal operator on a complex inner product space admits an orthonormal basis of eigenvectors, reducing the operator to a diagonal matrix with respect to a single orthonormal basis. Arbitrary linear maps $T \in \mathcal{L}(V, W)$ between distinct finite-dimensional inner product spaces, however, need not be normal, need not map $V$ to itself, and may possess no eigenvalues at all when $\mathbb{F} = \mathbb{R}$. The *singular value decomposition* (SVD) resolves this limitation completely: by allowing distinct orthonormal bases in the domain $V$ and the codomain $W$, every linear map $T \in \mathcal{L}(V, W)$ is represented by a nonnegative rectangular diagonal matrix whose diagonal entries are the *singular values* of $T$.
+The [[Chapter 2 - The Spectral Theorem|spectral theorem]] established that every self-adjoint operator on a real inner product space and every normal operator on a complex inner product space admits an orthonormal basis of eigenvectors, reducing the operator to a diagonal matrix with respect to a single orthonormal basis. Arbitrary linear maps $T \in \mathcal{L}(V, W)$ between distinct finite-dimensional inner product spaces, however, need not be normal, need not map $V$ to itself, and may possess no eigenvalues at all when $\mathbb{F} = \mathbb{R}$. The *singular value decomposition* (SVD) resolves this limitation completely: by allowing distinct orthonormal bases in the domain $V$ and the codomain $W$, every linear map $T \in \mathcal{L}(V, W)$ is represented by a nonnegative rectangular diagonal matrix whose diagonal entries are the *singular values* of $T$.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Formal Vector Fields]], and $V, W$ denote nonzero finite-dimensional inner product spaces over $\mathbb{F}$ with inner products $\langle \cdot, \cdot \rangle$ and induced norms $\|\cdot\|$ as defined in [[Chapter 1 - Inner Products and Norms]]. Building upon [[Chapter 3 - Matrices]], [[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 2 - Orthonormal Bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems]], [[Chapter 1 - Self-Adjoint and Normal Operators]], [[Chapter 2 - The Spectral Theorem]], [[Chapter 3 - Positive Operators]], and [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]], this chapter develops the Gram operator $T^*T$, singular values and Schmidt pairs, the singular value decomposition for linear maps and for the adjoint and pseudoinverse, reduced and full matrix SVDs, norm and eigenvalue containment bounds, the Hilbert–Schmidt norm, and the unitary equivalence criterion.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ as a [[Chapter 1 - Formal Vector Fields|scalar field]], and $V, W$ denote nonzero finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product spaces]] over $\mathbb{F}$ with inner products $\langle \cdot, \cdot \rangle$ and induced norms $\|\cdot\|$. Building upon [[Chapter 3 - Matrices|matrices]], [[Chapter 4 - Invertibility and Isomorphisms|invertibility]], [[Chapter 2 - Orthonormal Bases|orthonormal bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complements]], [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjoint and normal operators]], the [[Chapter 2 - The Spectral Theorem|spectral theorem]], [[Chapter 3 - Positive Operators|positive operators]], and [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|unitary operators]], this chapter develops the Gram operator $T^*T$, singular values and Schmidt pairs, the singular value decomposition for linear maps and for the adjoint and pseudoinverse, reduced and full matrix SVDs, norm and eigenvalue containment bounds, the Hilbert–Schmidt norm, and the unitary equivalence criterion.
 
 ---
 # Singular Values and the Gram Operator
 
 ### The Gram Operator $T^*T$
-Given any linear map $T \in \mathcal{L}(V, W)$, its adjoint $T^* \in \mathcal{L}(W, V)$ ([[Chapter 1 - Self-Adjoint and Normal Operators]]) composes with $T$ to form the operator $T^*T \in \mathcal{L}(V)$, known as the *Gram operator* of $T$. Even when $T$ maps between different spaces and lacks any symmetry, $T^*T$ is always a positive operator on $V$ ([[Chapter 3 - Positive Operators]]) whose null space and range encode the fundamental subspaces of $T$:
+Given any linear map $T \in \mathcal{L}(V, W)$, its [[Chapter 1 - Self-Adjoint and Normal Operators|adjoint]] $T^* \in \mathcal{L}(W, V)$ composes with $T$ to form the operator $T^*T \in \mathcal{L}(V)$, known as the *Gram operator* of $T$. Even when $T$ maps between different spaces and lacks any symmetry, $T^*T$ is always a [[Chapter 3 - Positive Operators|positive operator]] on $V$ whose null space and range encode the fundamental subspaces of $T$:
 $$
 \begin{align}
 & \textbf{Theorem: Structural Properties of the Gram Operator } T^*T \\[5mm]
@@ -25,10 +25,10 @@ $$
 (see [[Proof of Structural Properties of the Gram Operator]])
 
 >[!danger]+ Intuition: Symmetrizing an Arbitrary Linear Map
->For every $v \in V$, the quadratic form of $T^*T$ satisfies $\langle T^*T v, v \rangle = \langle Tv, Tv \rangle = \|Tv\|^2 \ge 0$. This single identity explains both positivity (a) and the kernel equality (b): $T^*Tv = 0$ forces $\|Tv\|^2 = 0$, so $Tv = 0$. Passing to orthogonal complements via [[Chapter 1 - Self-Adjoint and Normal Operators]] immediately identifies $\operatorname{range}(T^*T) = (\operatorname{null}(T^*T))^\perp = (\operatorname{null} T)^\perp = \operatorname{range} T^*$, preserving the rank of $T$.
+>For every $v \in V$, the quadratic form of $T^*T$ satisfies $\langle T^*T v, v \rangle = \langle Tv, Tv \rangle = \|Tv\|^2 \ge 0$. This single identity explains both positivity (a) and the kernel equality (b): $T^*Tv = 0$ forces $\|Tv\|^2 = 0$, so $Tv = 0$. Passing to orthogonal complements via [[Chapter 1 - Self-Adjoint and Normal Operators|adjoint properties]] immediately identifies $\operatorname{range}(T^*T) = (\operatorname{null}(T^*T))^\perp = (\operatorname{null} T)^\perp = \operatorname{range} T^*$, preserving the rank of $T$.
 
 ### Singular Values of a Linear Map
-Because $T^*T \in \mathcal{L}(V)$ is positive, [[Chapter 2 - The Spectral Theorem]] and [[Chapter 3 - Positive Operators]] guarantee that $T^*T$ is diagonalizable with respect to an orthonormal basis of $V$ and that all eigenvalues of $T^*T$ are nonnegative real numbers. Taking nonnegative square roots of these eigenvalues yields the singular values of $T$:
+Because $T^*T \in \mathcal{L}(V)$ is positive, the [[Chapter 2 - The Spectral Theorem|spectral theorem]] and [[Chapter 3 - Positive Operators|properties of positive operators]] guarantee that $T^*T$ is diagonalizable with respect to an orthonormal basis of $V$ and that all eigenvalues of $T^*T$ are nonnegative real numbers. Taking nonnegative square roots of these eigenvalues yields the singular values of $T$:
 $$
 \begin{align}
 & \textbf{Definition: Singular Values of a Linear Map} \\[5mm]
@@ -109,7 +109,7 @@ $$
 >[!danger]+ Intuition: Coupled Action of $T$ and $T^*$
 >A pair $(v, w)$ satisfying $Tv = sw$ and $T^*w = sv$ is called a *Schmidt pair*. Substituting the first equation into the second gives $T^*Tv = s T^*w = s^2 v$, so $v$ is an eigenvector of $T^*T$ with eigenvalue $s^2$; symmetrically, $TT^*w = s^2 w$.
 
-Isometries ([[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]]) are characterized among all linear maps by having every singular value equal to $1$:
+[[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|Isometries]] are characterized among all linear maps by having every singular value equal to $1$:
 $$
 \begin{align}
 & \textbf{Theorem: Characterization of Isometries via Unit Singular Values} \\[5mm]
@@ -120,7 +120,7 @@ $$
 (see [[Proof of Characterization of Isometries via Unit Singular Values]])
 
 >[!danger]+ Intuition: Rigid Maps Have Unit Stretching Factors
->By [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]], $S$ is an isometry if and only if $S^*S = I_V$. Since $S^*S$ is self-adjoint, $S^*S = I_V$ holds if and only if $1$ is the sole eigenvalue of $S^*S$, which is equivalent to all singular values of $S$ being $1$.
+>$S$ is an [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|isometry]] if and only if $S^*S = I_V$. Since $S^*S$ is self-adjoint, $S^*S = I_V$ holds if and only if $1$ is the sole eigenvalue of $S^*S$, which is equivalent to all singular values of $S$ being $1$.
 
 ---
 # Singular Value Decomposition for Linear Maps
@@ -143,48 +143,57 @@ $$
 >The expansion $Tv = \sum_{k=1}^m s_k \langle v, e_k \rangle f_k$ shows that any linear map $T$ acts in three elementary stages: first, project $v$ onto the orthonormal input directions $(e_1, \dots, e_m)$ in $V$ (discarding components in $\operatorname{null} T$); second, scale the $k$-th coordinate by the nonnegative factor $s_k$; third, map the scaled coordinates onto the orthonormal output directions $(f_1, \dots, f_m)$ in $W$. Geometrically, the image under $T$ of the unit sphere in $V$ is a hyperellipse (possibly degenerate) in $W$ whose semi-axes have lengths $s_1, \dots, s_m$ aligned with $f_1, \dots, f_m$.
 
 ```easy-tikz
-title $\text{Geometric Pipeline of the Singular Value Decomposition}$
-show x from -0.2 to 12.6 and y from 0.0 to 4.6
+title $\text{Geometric Pipeline of Singular Value Decomposition}$
+show x from -0.2 to 15.2 and y from -0.2 to 5.0
 no axes
 equal scale
-size 12 x 5
-draw a rectangle from (0.0, 0.3) to (3.4, 4.3) in teal, thick, not filled
-write "$\\text{Domain } V \\ (\\dim V = 2)$" at (1.7, 3.85) in teal, above
-draw an arrow from (0.3, 2.1) to (3.1, 2.1) in gray, thin
-draw an arrow from (1.7, 0.7) to (1.7, 3.5) in gray, thin
-plot unitcircle(t) = (1.7 + 1.05*cos(t), 2.1 + 1.05*sin(t)), from t = 0 to 6.283185, in teal, very thick
-draw an arrow from (1.7, 2.1) to (2.4425, 2.8425) in orange, very thick
-write "$e_1$" at (2.48, 2.88) in orange, right
-draw an arrow from (1.7, 2.1) to (0.9575, 2.8425) in purple, very thick
-write "$e_2$" at (0.92, 2.88) in purple, left
-write "$\\text{Unit circle } \\|v\\| = 1$" at (1.7, 0.42) in teal, above
-draw an arrow from (3.55, 2.3) to (4.45, 2.3) in brown, very thick
-write "$\\langle v, e_k \\rangle$" at (4.0, 2.45) in brown, above
-draw a rectangle from (4.6, 0.3) to (7.8, 4.3) in orange, thick, not filled
-write "$\\text{Scaling by } s_1, s_2$" at (6.2, 3.85) in orange, above
-draw an arrow from (4.9, 2.1) to (7.5, 2.1) in gray, thin
-draw an arrow from (6.2, 0.7) to (6.2, 3.5) in gray, thin
-plot scaledellipse(t) = (6.2 + 1.15*cos(t), 2.1 + 0.55*sin(t)), from t = 0 to 6.283185, in orange, very thick
-draw an arrow from (6.2, 2.1) to (7.35, 2.1) in orange, very thick
-write "$s_1$" at (6.85, 2.0) in orange, below
-draw an arrow from (6.2, 2.1) to (6.2, 2.65) in purple, very thick
-write "$s_2$" at (6.2, 2.7) in purple, above
-write "$\\text{Semi-axes } s_1 \\ge s_2$" at (6.2, 0.42) in orange, above
-draw an arrow from (7.95, 2.3) to (8.85, 2.3) in brown, very thick
-write "$\\sum s_k \\langle v, e_k \\rangle f_k$" at (8.4, 2.45) in brown, above
-draw a rectangle from (9.0, 0.3) to (12.4, 4.3) in green, thick, not filled
-write "$\\text{Codomain } W$" at (10.7, 3.85) in green, above
-draw an arrow from (9.3, 2.1) to (12.1, 2.1) in gray, thin
-draw an arrow from (10.7, 0.7) to (10.7, 3.5) in gray, thin
-plot imageellipse(t) = (10.7 + 1.042254*cos(t) + 0.232440*sin(t), 2.1 - 0.486011*cos(t) + 0.498469*sin(t)), from t = 0 to 6.283185, in green, very thick
-draw an arrow from (10.7, 2.1) to (11.7423, 1.6140) in orange, very thick
-write "$s_1 f_1$" at (11.65, 1.50) in orange, below
-draw an arrow from (10.7, 2.1) to (10.9324, 2.5985) in purple, very thick
-write "$s_2 f_2$" at (10.95, 2.65) in purple, above
-write "$\\text{Image ellipse } T(S_V)$" at (10.7, 0.42) in green, above
+size 14.5 x 5
+draw a segment from (0.0, 0.0) to (3.5, 0.0) in teal, thick
+draw a segment from (3.5, 0.0) to (3.5, 4.8) in teal, thick
+draw a segment from (3.5, 4.8) to (0.0, 4.8) in teal, thick
+draw a segment from (0.0, 4.8) to (0.0, 0.0) in teal, thick
+write "$\\text{Domain } V \\ (\\dim V = 2)$" at (1.75, 4.40) in teal, center
+draw an arrow from (0.35, 2.40) to (3.15, 2.40) in gray, thin
+draw an arrow from (1.75, 1.05) to (1.75, 3.75) in gray, thin
+plot unitcircle(t) = (1.75 + 1.0*cos(t), 2.40 + 1.0*sin(t)), from t = 0 to 6.283185, in teal, very thick
+draw an arrow from (1.75, 2.40) to (2.4571, 3.1071) in orange, very thick
+write "$e_1$" at (2.55, 3.18) in orange, right
+draw an arrow from (1.75, 2.40) to (1.0429, 3.1071) in purple, very thick
+write "$e_2$" at (0.95, 3.18) in purple, left
+write "$\\text{Unit circle } \\|v\\| = 1$" at (1.75, 0.42) in teal, center
+draw an arrow from (3.75, 2.40) to (4.95, 2.40) in brown, very thick
+write "$\\langle v, e_k \\rangle$" at (4.35, 2.60) in brown, above
+draw a segment from (5.2, 0.0) to (8.7, 0.0) in orange, thick
+draw a segment from (8.7, 0.0) to (8.7, 4.8) in orange, thick
+draw a segment from (8.7, 4.8) to (5.2, 4.8) in orange, thick
+draw a segment from (5.2, 4.8) to (5.2, 0.0) in orange, thick
+write "$\\text{Scaling by } s_1, s_2$" at (6.95, 4.40) in orange, center
+draw an arrow from (5.55, 2.40) to (8.35, 2.40) in gray, thin
+draw an arrow from (6.95, 1.05) to (6.95, 3.75) in gray, thin
+plot scaledellipse(t) = (6.95 + 1.15*cos(t), 2.40 + 0.55*sin(t)), from t = 0 to 6.283185, in orange, very thick
+draw an arrow from (6.95, 2.40) to (8.10, 2.40) in orange, very thick
+write "$s_1$" at (7.60, 1.55) in orange, center
+draw an arrow from (6.95, 2.40) to (6.95, 2.95) in purple, very thick
+write "$s_2$" at (6.60, 3.25) in purple, center
+write "$\\text{Semi-axes } s_1 \\ge s_2$" at (6.95, 0.42) in orange, center
+draw an arrow from (9.40, 2.40) to (10.80, 2.40) in brown, very thick
+write "$\\sum s_k \\langle v, e_k \\rangle f_k$" at (10.10, 2.60) in brown, above
+draw a segment from (11.5, 0.0) to (15.0, 0.0) in green, thick
+draw a segment from (15.0, 0.0) to (15.0, 4.8) in green, thick
+draw a segment from (15.0, 4.8) to (11.5, 4.8) in green, thick
+draw a segment from (11.5, 4.8) to (11.5, 0.0) in green, thick
+write "$\\text{Codomain } W$" at (13.25, 4.40) in green, center
+draw an arrow from (11.85, 2.40) to (14.65, 2.40) in gray, thin
+draw an arrow from (13.25, 1.05) to (13.25, 3.75) in gray, thin
+plot imageellipse(t) = (13.25 + 1.042254*cos(t) + 0.232440*sin(t), 2.40 - 0.486011*cos(t) + 0.498469*sin(t)), from t = 0 to 6.283185, in green, very thick
+draw an arrow from (13.25, 2.40) to (14.2923, 1.9140) in orange, very thick
+write "$s_1 f_1$" at (14.20, 1.38) in orange, center
+draw an arrow from (13.25, 2.40) to (13.4824, 2.8985) in purple, very thick
+write "$s_2 f_2$" at (13.95, 3.25) in purple, center
+write "$\\text{Image ellipse } T(S_V)$" at (13.25, 0.42) in green, center
 ```
 
-Extending $(e_1, \dots, e_m)$ to an orthonormal basis $(e_1, \dots, e_n)$ of $V$ and $(f_1, \dots, f_m)$ to an orthonormal basis $(f_1, \dots, f_M)$ of $W$ ([[Chapter 2 - Orthonormal Bases]]), the SVD formula yields $Te_k = s_k f_k$ for $1 \le k \le m$ and $Te_k = 0$ for $m < k \le n$. Thus the matrix of $T$ with respect to these orthonormal bases has entries
+Extending $(e_1, \dots, e_m)$ to an orthonormal basis $(e_1, \dots, e_n)$ of $V$ and $(f_1, \dots, f_m)$ to an [[Chapter 2 - Orthonormal Bases|orthonormal basis]] $(f_1, \dots, f_M)$ of $W$, the SVD formula yields $Te_k = s_k f_k$ for $1 \le k \le m$ and $Te_k = 0$ for $m < k \le n$. Thus the matrix of $T$ with respect to these orthonormal bases has entries
 $$
 \begin{gather}
 \mathcal{M}(T, (e_1, \dots, e_n), (f_1, \dots, f_M))_{j, k} = \begin{cases} s_k & \text{if } 1 \le j = k \le m, \\ 0 & \text{otherwise.} \end{cases} \tag{4}
@@ -200,7 +209,7 @@ $$
 \end{align}
 $$
 
-With this definition, every linear map $T \in \mathcal{L}(V, W)$ has a rectangular diagonal matrix with respect to suitable orthonormal bases of $V$ and $W$. The table below contrasts the spectral theorem ([[Chapter 2 - The Spectral Theorem]]) with the singular value decomposition:
+With this definition, every linear map $T \in \mathcal{L}(V, W)$ has a rectangular diagonal matrix with respect to suitable orthonormal bases of $V$ and $W$. The table below contrasts the [[Chapter 2 - The Spectral Theorem|spectral theorem]] with the singular value decomposition:
 
 | Aspect | Spectral Theorem | Singular Value Decomposition |
 | :--- | :--- | :--- |
@@ -245,7 +254,7 @@ Tv = 5 \langle v, e_1 \rangle f_1 + \sqrt{2} \langle v, e_2 \rangle f_2. \tag{6}
 $$
 
 ### SVD of the Adjoint and the Pseudoinverse
-Recall from [[Chapter 3 - Orthogonal Complements and Minimization Problems]] that the *pseudoinverse* $T^\dagger \in \mathcal{L}(W, V)$ of $T \in \mathcal{L}(V, W)$ maps $w \in W$ to the unique vector $v \in (\operatorname{null} T)^\perp$ such that $Tv = P_{\operatorname{range} T} w$, and that $T^\dagger = T^{-1}$ whenever $T$ is invertible. An SVD of $T$ immediately yields SVDs for both $T^*$ and $T^\dagger$:
+Recall that the [[Chapter 3 - Orthogonal Complements and Minimization Problems|*pseudoinverse*]] $T^\dagger \in \mathcal{L}(W, V)$ of $T \in \mathcal{L}(V, W)$ maps $w \in W$ to the unique vector $v \in (\operatorname{null} T)^\perp$ such that $Tv = P_{\operatorname{range} T} w$, and that $T^\dagger = T^{-1}$ whenever $T$ is invertible. An SVD of $T$ immediately yields SVDs for both $T^*$ and $T^\dagger$:
 $$
 \begin{align}
 & \textbf{Theorem: Singular Value Decomposition of the Adjoint and the Pseudoinverse} \\[5mm]
@@ -264,7 +273,7 @@ $$
 >[!danger]+ Intuition: Reversing Roles and Inverting Positive Gains
 >Passing from $T$ to $T^*$ simply swaps the input list $(e_1, \dots, e_m)$ and output list $(f_1, \dots, f_m)$ while keeping the same stretching factors $s_k$. Passing from $T$ to $T^\dagger$ likewise swaps $(e_k)$ and $(f_k)$, but replaces each positive singular value $s_k$ with its reciprocal $1/s_k$ while annihilating $(\operatorname{range} T)^\perp$. Consequently, small positive singular values $s_m \ll 1$ produce large amplification factors $1/s_m \gg 1$ in $T^\dagger$.
 
-From the SVD expansions of $T^*$, $T^{-1}$, and normal operators ([[Chapter 1 - Self-Adjoint and Normal Operators]]), the singular values of these derived maps follow directly:
+From the SVD expansions of $T^*$, $T^{-1}$, and [[Chapter 1 - Self-Adjoint and Normal Operators|normal operators]], the singular values of these derived maps follow directly:
 $$
 \begin{align}
 & \textbf{Proposition: Singular Values of Adjoints, Inverses, and Normal Operators} \\[5mm]
@@ -286,7 +295,7 @@ $$
 # Matrix Singular Value Decomposition
 
 ### Reduced and Full Matrix Factorizations
-Translating the SVD of a linear map $T \in \mathcal{L}(\mathbb{F}^n, \mathbb{F}^M)$ into matrix multiplication with respect to the standard bases ([[Chapter 3 - Matrices]]) yields both the *reduced* (thin) matrix SVD and the *full* matrix SVD:
+Translating the SVD of a linear map $T \in \mathcal{L}(\mathbb{F}^n, \mathbb{F}^M)$ into [[Chapter 3 - Matrices|matrix multiplication]] with respect to the standard bases yields both the *reduced* (thin) matrix SVD and the *full* matrix SVD:
 $$
 \begin{align}
 & \textbf{Theorem: Reduced and Full Matrix Singular Value Decomposition} \\[5mm]
@@ -305,61 +314,102 @@ $$
 (see [[Proof of Reduced and Full Matrix Singular Value Decomposition]])
 
 >[!danger]+ Intuition: Column-Space Compression vs. Unitary Equivalence
->In the reduced SVD $A = BDC^*$, the columns of $B$ form an orthonormal basis of $\operatorname{range} A \subseteq \mathbb{F}^M$ and the columns of $C$ form an orthonormal basis of $(\operatorname{null} A)^\perp \subseteq \mathbb{F}^n$, discarding all zero singular directions. In the full SVD $A = U\Sigma V^*$, $B$ and $C$ are padded with orthonormal bases of $\operatorname{null} A^*$ and $\operatorname{null} A$ respectively to form square unitary matrices $U$ and $V$ ([[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]]), while $\Sigma$ is padded with zeros to size $M \times n$.
+>In the reduced SVD $A = BDC^*$, the columns of $B$ form an orthonormal basis of $\operatorname{range} A \subseteq \mathbb{F}^M$ and the columns of $C$ form an orthonormal basis of $(\operatorname{null} A)^\perp \subseteq \mathbb{F}^n$, discarding all zero singular directions. In the full SVD $A = U\Sigma V^*$, $B$ and $C$ are padded with orthonormal bases of $\operatorname{null} A^*$ and $\operatorname{null} A$ respectively to form square [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|unitary matrices]] $U$ and $V$, while $\Sigma$ is padded with zeros to size $M \times n$.
 
 ```easy-tikz
-title $\text{Reduced } (BDC^*) \text{ vs. Full } (U\Sigma V^*) \text{ Matrix SVD Block Anatomy}$
-show x from 0.0 to 12.2 and y from -0.2 to 5.4
+title $\text{Reduced } (BDC^*) \text{ vs. Full } (U\Sigma V^*) \text{ Matrix SVD}$
+show x from 0.0 to 13.0 and y from 0.0 to 6.4
 no axes
 equal scale
-size 12 x 6
-write "$\\text{Reduced SVD } (m = \\operatorname{rank} A \\le \\min\\{M, n\\}):$" at (0.1, 4.7) in teal, right
-draw a rectangle from (0.2, 3.2) to (1.6, 4.4) in teal, thick, not filled
-write "$A$" at (0.9, 3.65) in teal, above
-write "$M \\times n$" at (0.9, 2.75) in teal, above
-write "$=$" at (1.95, 3.65) in black, above
-draw a rectangle from (2.3, 3.2) to (3.1, 4.4) in orange, thick, not filled
-write "$B$" at (2.7, 3.65) in orange, above
-write "$M \\times m$" at (2.7, 2.75) in orange, above
-draw a rectangle from (3.35, 3.6) to (4.15, 4.4) in green, thick, not filled
-draw a segment from (3.4, 4.35) to (4.1, 3.65) in green, very thick
-write "$D$" at (3.75, 3.85) in green, above
-write "$m \\times m$" at (3.75, 3.15) in green, above
-draw a rectangle from (4.4, 3.6) to (5.8, 4.4) in purple, thick, not filled
-write "$C^*$" at (5.1, 3.85) in purple, above
-write "$m \\times n$" at (5.1, 3.15) in purple, above
-draw a rectangle from (6.3, 3.15) to (11.9, 4.45) in brown, thick, not filled
-write "$\\text{Low-Rank Compression}$" at (9.1, 4.0) in brown, above
-write "$\\text{Full matrix } A\\text{: } Mn \\text{ entries}$" at (9.1, 3.6) in black, above
-write "$\\text{Reduced } B, D, C\\text{: } m(M + m + n) \\text{ entries}$" at (9.1, 3.22) in black, above
-write "$\\text{Full SVD (Unitary } U \\text{ and } V\\text{):}$" at (0.1, 2.15) in teal, right
-draw a rectangle from (0.2, 0.5) to (1.6, 1.7) in teal, thick, not filled
-write "$A$" at (0.9, 0.95) in teal, above
-write "$M \\times n$" at (0.9, 0.05) in teal, above
-write "$=$" at (1.95, 0.95) in black, above
-draw a rectangle from (2.3, 0.5) to (3.1, 1.7) in orange, thick, not filled
-draw a rectangle from (3.1, 0.5) to (3.5, 1.7) in orange, dashed
-write "$B$" at (2.7, 0.95) in orange, above
-write "$B_\\perp$" at (3.3, 0.95) in orange, above
-write "$U \\ (M \\times M)$" at (2.9, 0.05) in orange, above
-draw a rectangle from (3.75, 0.9) to (4.55, 1.7) in green, thick, not filled
-draw a segment from (3.8, 1.65) to (4.5, 0.95) in green, very thick
-draw a rectangle from (4.55, 0.9) to (5.15, 1.7) in green, dashed
-draw a rectangle from (3.75, 0.5) to (5.15, 0.9) in green, dashed
-write "$D$" at (4.15, 1.15) in green, above
-write "$0$" at (4.85, 1.15) in green, above
-write "$0$" at (4.45, 0.55) in green, above
-write "$\\Sigma \\ (M \\times n)$" at (4.45, 0.05) in green, above
-draw a rectangle from (5.4, 0.9) to (6.8, 1.7) in purple, thick, not filled
-draw a rectangle from (5.4, 0.3) to (6.8, 0.9) in purple, dashed
-write "$C^*$" at (6.1, 1.15) in purple, above
-write "$C_\\perp^*$" at (6.1, 0.45) in purple, above
-write "$V^* \\ (n \\times n)$" at (6.1, -0.15) in purple, above
-draw a rectangle from (7.2, 0.3) to (11.9, 1.8) in brown, thick, not filled
-write "$\\text{Subspace Roles}$" at (9.55, 1.42) in brown, above
-write "$\\operatorname{col}(B) = \\operatorname{range} A,\\ \\operatorname{col}(B_\\perp) = \\operatorname{null} A^*$" at (9.55, 1.05) in black, above
-write "$\\operatorname{col}(C) = (\\operatorname{null} A)^\\perp,\\ \\operatorname{col}(C_\\perp) = \\operatorname{null} A$" at (9.55, 0.7) in black, above
-write "$\\text{Note: } B \\text{ and } C \\text{ need not be square.}$" at (9.55, 0.36) in black, above
+size 13 x 6.4
+write "$\\text{Reduced SVD } (m = \\operatorname{rank} A \\le \\min\\{M, n\\}):$" at (0.2, 5.85) in teal, right
+draw a segment from (0.2, 4.1) to (1.7, 4.1) in teal, thick
+draw a segment from (1.7, 4.1) to (1.7, 5.4) in teal, thick
+draw a segment from (1.7, 5.4) to (0.2, 5.4) in teal, thick
+draw a segment from (0.2, 5.4) to (0.2, 4.1) in teal, thick
+write "$A$" at (0.95, 4.75) in teal, center
+write "$M \\times n$" at (0.95, 3.75) in teal, center
+write "$=$" at (2.0, 4.75) in black, center
+draw a segment from (2.3, 4.1) to (3.05, 4.1) in orange, thick
+draw a segment from (3.05, 4.1) to (3.05, 5.4) in orange, thick
+draw a segment from (3.05, 5.4) to (2.3, 5.4) in orange, thick
+draw a segment from (2.3, 5.4) to (2.3, 4.1) in orange, thick
+write "$B$" at (2.675, 4.75) in orange, center
+write "$M \\times m$" at (2.675, 3.75) in orange, center
+draw a segment from (3.45, 4.65) to (4.2, 4.65) in green, thick
+draw a segment from (4.2, 4.65) to (4.2, 5.4) in green, thick
+draw a segment from (4.2, 5.4) to (3.45, 5.4) in green, thick
+draw a segment from (3.45, 5.4) to (3.45, 4.65) in green, thick
+draw a segment from (3.52, 5.33) to (3.66, 5.19) in green, thick
+draw a segment from (3.99, 4.86) to (4.13, 4.72) in green, thick
+write "$D$" at (3.825, 5.025) in green, center
+write "$m \\times m$" at (3.825, 4.3) in green, center
+draw a segment from (4.6, 4.65) to (6.1, 4.65) in purple, thick
+draw a segment from (6.1, 4.65) to (6.1, 5.4) in purple, thick
+draw a segment from (6.1, 5.4) to (4.6, 5.4) in purple, thick
+draw a segment from (4.6, 5.4) to (4.6, 4.65) in purple, thick
+write "$C^*$" at (5.35, 5.025) in purple, center
+write "$m \\times n$" at (5.35, 4.3) in purple, center
+draw a segment from (8.5, 3.85) to (12.8, 3.85) in brown, thick
+draw a segment from (12.8, 3.85) to (12.8, 5.55) in brown, thick
+draw a segment from (12.8, 5.55) to (8.5, 5.55) in brown, thick
+draw a segment from (8.5, 5.55) to (8.5, 3.85) in brown, thick
+write "$\\text{Low-Rank Compression}$" at (10.65, 5.25) in brown, center
+write "$\\text{Full } A\\text{: } Mn \\text{ entries}$" at (10.65, 4.78) in black, center
+write "$\\text{Reduced: } m(M + m + n)$" at (10.65, 4.34) in black, center
+write "$\\text{Full SVD (Unitary } U \\text{ and } V\\text{):}$" at (0.2, 2.75) in teal, right
+draw a segment from (0.2, 1.0) to (1.7, 1.0) in teal, thick
+draw a segment from (1.7, 1.0) to (1.7, 2.3) in teal, thick
+draw a segment from (1.7, 2.3) to (0.2, 2.3) in teal, thick
+draw a segment from (0.2, 2.3) to (0.2, 1.0) in teal, thick
+write "$A$" at (0.95, 1.65) in teal, center
+write "$M \\times n$" at (0.95, 0.65) in teal, center
+write "$=$" at (2.0, 1.65) in black, center
+draw a segment from (2.3, 1.0) to (3.05, 1.0) in orange, thick
+draw a segment from (3.05, 1.0) to (3.05, 2.3) in orange, thick
+draw a segment from (3.05, 2.3) to (2.3, 2.3) in orange, thick
+draw a segment from (2.3, 2.3) to (2.3, 1.0) in orange, thick
+draw a segment from (3.05, 2.3) to (3.6, 2.3) in orange, dashed
+draw a segment from (3.6, 2.3) to (3.6, 1.0) in orange, dashed
+draw a segment from (3.6, 1.0) to (3.05, 1.0) in orange, dashed
+write "$B$" at (2.675, 1.65) in orange, center
+write "$B_\\perp$" at (3.325, 1.65) in orange, center
+write "$U \\ (M \\times M)$" at (2.95, 0.65) in orange, center
+draw a segment from (4.4, 1.55) to (5.15, 1.55) in green, thick
+draw a segment from (5.15, 1.55) to (5.15, 2.3) in green, thick
+draw a segment from (5.15, 2.3) to (4.4, 2.3) in green, thick
+draw a segment from (4.4, 2.3) to (4.4, 1.55) in green, thick
+draw a segment from (4.47, 2.23) to (4.61, 2.09) in green, thick
+draw a segment from (4.94, 1.76) to (5.08, 1.62) in green, thick
+draw a segment from (5.15, 2.3) to (5.9, 2.3) in green, dashed
+draw a segment from (5.9, 2.3) to (5.9, 1.55) in green, dashed
+draw a segment from (5.9, 1.55) to (5.15, 1.55) in green, dashed
+draw a segment from (4.4, 1.55) to (4.4, 1.0) in green, dashed
+draw a segment from (4.4, 1.0) to (5.9, 1.0) in green, dashed
+draw a segment from (5.9, 1.0) to (5.9, 1.55) in green, dashed
+write "$D$" at (4.775, 1.925) in green, center
+write "$0$" at (5.525, 1.925) in green, center
+write "$0$" at (5.15, 1.275) in green, center
+write "$\\Sigma \\ (M \\times n)$" at (5.15, 0.65) in green, center
+draw a segment from (6.6, 1.55) to (8.1, 1.55) in purple, thick
+draw a segment from (8.1, 1.55) to (8.1, 2.3) in purple, thick
+draw a segment from (8.1, 2.3) to (6.6, 2.3) in purple, thick
+draw a segment from (6.6, 2.3) to (6.6, 1.55) in purple, thick
+draw a segment from (6.6, 1.55) to (6.6, 0.8) in purple, dashed
+draw a segment from (6.6, 0.8) to (8.1, 0.8) in purple, dashed
+draw a segment from (8.1, 0.8) to (8.1, 1.55) in purple, dashed
+write "$C^*$" at (7.35, 1.925) in purple, center
+write "$C_\\perp^*$" at (7.35, 1.175) in purple, center
+write "$V^* \\ (n \\times n)$" at (7.35, 0.45) in purple, center
+draw a segment from (8.5, 0.35) to (12.8, 0.35) in brown, thick
+draw a segment from (12.8, 0.35) to (12.8, 2.65) in brown, thick
+draw a segment from (12.8, 2.65) to (8.5, 2.65) in brown, thick
+draw a segment from (8.5, 2.65) to (8.5, 0.35) in brown, thick
+write "$\\text{Subspace Roles}$" at (10.65, 2.35) in brown, center
+write "$\\operatorname{col}(B) = \\operatorname{range} A$" at (10.65, 1.9) in black, center
+write "$\\operatorname{col}(B_\\perp) = \\operatorname{null} A^*$" at (10.65, 1.48) in black, center
+write "$\\operatorname{col}(C) = (\\operatorname{null} A)^\\perp$" at (10.65, 1.06) in black, center
+write "$\\operatorname{col}(C_\\perp) = \\operatorname{null} A$" at (10.65, 0.64) in black, center
 ```
 
 >[!info]+ Remark: Storage Efficiency of the Reduced SVD
@@ -402,7 +452,7 @@ $$
 >Although singular values satisfy $|\lambda| \in [s_n, s_1]$ and coincide with $|\lambda_k|$ for normal operators, the singular values of $T^2$ need not equal $s_1^2, \dots, s_n^2$ when $T$ is non-normal. For example, if $T \in \mathcal{L}(\mathbb{C}^2)$ is the nilpotent shift $T(z_1, z_2) = (z_2, 0)$, then $T$ has singular values $1, 0$, whereas $T^2 = 0$ has singular values $0, 0$. Only when $T$ is normal do the singular values of $T^2$ always equal the squares of the singular values of $T$.
 
 ### Unitary Equivalence Criterion
-Two operators on $V$ have identical singular values if and only if they differ by pre- and post-composition with unitary operators ([[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]]):
+Two operators on $V$ have identical singular values if and only if they differ by pre- and post-composition with [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|unitary operators]]:
 $$
 \begin{align}
 & \textbf{Proposition: Unitary Equivalence Criterion via Singular Values} \\[5mm]

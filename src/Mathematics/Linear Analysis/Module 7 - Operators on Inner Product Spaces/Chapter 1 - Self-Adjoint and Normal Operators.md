@@ -2,15 +2,15 @@
 dg-publish: true
 ---
 # Self-Adjoint and Normal Operators
-[[Chapter 1 - Inner Products and Norms]], [[Chapter 2 - Orthonormal Bases]], and [[Chapter 3 - Orthogonal Complements and Minimization Problems]] equipped finite-dimensional vector spaces over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ with inner products $\langle \cdot, \cdot \rangle$, induced norms $\|\cdot\|$, orthonormal bases, orthogonal complements $U^\perp$, and the Riesz representation theorem. Those tools describe vectors and subspaces within inner product spaces, yet linear maps $T \in \mathcal{L}(V, W)$ and operators $T \in \mathcal{L}(V)$ interact with inner-product geometry through a canonical dual construction: the *adjoint* $T^* \in \mathcal{L}(W, V)$. Just as complex conjugation structures $\mathbb{C}$ by isolating real numbers ($z = \overline{z}$) and organizing polar symmetry, the adjoint operation $T \mapsto T^*$ on $\mathcal{L}(V)$ isolates *self-adjoint* operators ($T = T^*$) and *normal* operators ($TT^* = T^*T$), laying the foundation for orthogonal eigenspace decompositions and spectral theory.
+Finite-dimensional vector spaces over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ are equipped with [[Chapter 1 - Inner Products and Norms|inner products]] $\langle \cdot, \cdot \rangle$, induced norms $\|\cdot\|$, [[Chapter 2 - Orthonormal Bases|orthonormal bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complements]] $U^\perp$, and the Riesz representation theorem. Those tools describe vectors and subspaces within inner product spaces, yet linear maps $T \in \mathcal{L}(V, W)$ and operators $T \in \mathcal{L}(V)$ interact with inner-product geometry through a canonical dual construction: the *adjoint* $T^* \in \mathcal{L}(W, V)$. Just as complex conjugation structures $\mathbb{C}$ by isolating real numbers ($z = \overline{z}$) and organizing polar symmetry, the adjoint operation $T \mapsto T^*$ on $\mathcal{L}(V)$ isolates *self-adjoint* operators ($T = T^*$) and *normal* operators ($TT^* = T^*T$), laying the foundation for orthogonal eigenspace decompositions and spectral theory.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Scalar Fields and Coordinate Spaces]], and $V$, $W$, and $U$ denote nonzero finite-dimensional inner product spaces over $\mathbb{F}$ unless explicitly stated otherwise, with inner products $\langle \cdot, \cdot \rangle$ and induced norms $\|\cdot\|$ as defined in [[Chapter 1 - Inner Products and Norms]]. Building upon [[Chapter 3 - Subspaces, Sums, and Direct Sums]], [[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 2 - Null Spaces and Ranges]], [[Chapter 3 - Matrices]], [[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 6 - Duality]], [[Chapter 1 - Invariant Subspaces]], [[Chapter 2 - The Minimal Polynomial]], [[Chapter 1 - Inner Products and Norms]], [[Chapter 2 - Orthonormal Bases]], and [[Chapter 3 - Orthogonal Complements and Minimization Problems]], this chapter develops the adjoint of a linear map and its subspace duality, matrix representations via conjugate transposes, self-adjoint and skew-adjoint operators with their reality and quadratic-form characterizations, and normal operators with their norm-equality, eigenspace-orthogonality, and Cartesian decomposition characterizations.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (as [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar fields]]), and $V$, $W$, and $U$ denote nonzero finite-dimensional inner product spaces over $\mathbb{F}$ unless explicitly stated otherwise, with [[Chapter 1 - Inner Products and Norms|inner products]] $\langle \cdot, \cdot \rangle$ and induced norms $\|\cdot\|$. Building upon [[Chapter 3 - Subspaces, Sums, and Direct Sums|subspaces and direct sums]], [[Chapter 1 - Vector Space of Linear Maps|linear maps]], [[Chapter 2 - Null Spaces and Ranges|null spaces and ranges]], [[Chapter 3 - Matrices|matrices]], [[Chapter 4 - Invertibility and Isomorphisms|invertibility]], [[Chapter 6 - Duality|duality]], [[Chapter 1 - Invariant Subspaces|invariant subspaces]], [[Chapter 2 - The Minimal Polynomial|minimal polynomials]], [[Chapter 2 - Orthonormal Bases|orthonormal bases]], and [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complements]], this chapter develops the adjoint of a linear map and its subspace duality, matrix representations via conjugate transposes, self-adjoint and skew-adjoint operators with their reality and quadratic-form characterizations, and normal operators with their norm-equality, eigenspace-orthogonality, and Cartesian decomposition characterizations.
 
 ---
 # The Adjoint of a Linear Map
 
 ### Definition, Existence, and Algebraic Structure of the Adjoint
-Given $T \in \mathcal{L}(V, W)$ and a fixed vector $w \in W$, the assignment $v \mapsto \langle Tv, w \rangle$ defines a linear functional on $V$ because $T$ is linear and the inner product is linear in the first slot. By the Riesz representation theorem ([[Chapter 2 - Orthonormal Bases]] and [[Chapter 3 - Orthogonal Complements and Minimization Problems]]), there exists a unique vector in $V$—denoted $T^* w$—such that $\langle Tv, w \rangle = \langle v, T^* w \rangle$ for all $v \in V$. Varying $w \in W$ produces a well-defined map $T^* : W \to V$:
+Given $T \in \mathcal{L}(V, W)$ and a fixed vector $w \in W$, the assignment $v \mapsto \langle Tv, w \rangle$ defines a linear functional on $V$ because $T$ is linear and the inner product is linear in the first slot. By the [[Chapter 3 - Orthogonal Complements and Minimization Problems|Riesz representation theorem]], there exists a unique vector in $V$—denoted $T^* w$—such that $\langle Tv, w \rangle = \langle v, T^* w \rangle$ for all $v \in V$. Varying $w \in W$ produces a well-defined map $T^* : W \to V$:
 $$
 \begin{align}
 & \textbf{Definition: Adjoint of a Linear Map} \\[5mm]
@@ -36,7 +36,7 @@ $$
 \langle T(x_1, x_2, x_3), (y_1, y_2) \rangle = (x_2 + 3x_3)y_1 + 2x_1 y_2 = \langle (x_1, x_2, x_3), (2y_2, y_1, 3y_1) \rangle. \tag{1}
 \end{gather}
 $$
-  By uniqueness in *Definition: Adjoint of a Linear Map*, $T^*(y_1, y_2) = (2y_2, y_1, 3y_1)$.
+  By uniqueness in the definition of the adjoint of a linear map, $T^*(y_1, y_2) = (2y_2, y_1, 3y_1)$.
 - **Rank-At-Most-One Map (Axler 7.3):** Fix $u \in V$ and $x \in W$, and define $T \in \mathcal{L}(V, W)$ by $Tv := \langle v, u \rangle x$ for each $v \in V$. For every $v \in V$ and $w \in W$, conjugate symmetry and linearity give
 $$
 \begin{gather}
@@ -45,7 +45,7 @@ $$
 $$
   Hence $T^* w = \langle w, x \rangle u$ for all $w \in W$.
 
-Although *Definition: Adjoint of a Linear Map* initially specifies $T^*$ merely as a function $W \to V$, additivity and conjugate homogeneity of the inner product force $T^*$ to be a linear map:
+Although the definition of the adjoint initially specifies $T^*$ merely as a function $W \to V$, additivity and conjugate homogeneity of the inner product force $T^*$ to be a linear map:
 $$
 \begin{align}
 & \textbf{Proposition: Linearity of the Adjoint Map} \\[5mm]
@@ -71,7 +71,7 @@ $$
 (see [[Proof of Algebraic Properties of the Adjoint]])
 
 >[!info]+ Remark: Real Linearity vs. Conjugate Linearity of $T \mapsto T^*$
->When $\mathbb{F} = \mathbb{R}$, parts (a) and (b) of *Theorem: Algebraic Properties of the Adjoint* show that the assignment $T \mapsto T^*$ is a linear isomorphism from $\mathcal{L}(V, W)$ onto $\mathcal{L}(W, V)$. When $\mathbb{F} = \mathbb{C}$, however, the complex conjugate $\overline{\lambda}$ in part (b) prevents $T \mapsto T^*$ from being $\mathbb{C}$-linear; instead, it is *conjugate-linear* (antilinear).
+>When $\mathbb{F} = \mathbb{R}$, parts (a) and (b) of the [[Proof of Algebraic Properties of the Adjoint|Algebraic Properties of the Adjoint]] theorem show that the assignment $T \mapsto T^*$ is a linear isomorphism from $\mathcal{L}(V, W)$ onto $\mathcal{L}(W, V)$. When $\mathbb{F} = \mathbb{C}$, however, the complex conjugate $\overline{\lambda}$ in part (b) prevents $T \mapsto T^*$ from being $\mathbb{C}$-linear; instead, it is *conjugate-linear* (antilinear).
 
 For any linear map $T \in \mathcal{L}(V, W)$, the compositions $T^*T \in \mathcal{L}(V)$ and $TT^* \in \mathcal{L}(W)$ act as self-adjoint Gram-type operators whose vanishing detects whether $T$ itself is the zero map:
 $$
@@ -85,7 +85,7 @@ $$
 (see [[Proof of Zero-Operator Equivalence for the Adjoint and Gram Products]])
 
 ### Fundamental Subspace Duality and Invariance
-In [[Chapter 2 - Null Spaces and Ranges]], $\operatorname{null} T \subseteq V$ and $\operatorname{range} T \subseteq W$ captured the kernel and image of $T \in \mathcal{L}(V, W)$. Combining the adjoint with orthogonal complements ([[Chapter 3 - Orthogonal Complements and Minimization Problems]]) reveals a symmetric four-way duality linking the null spaces and ranges of $T$ and $T^*$:
+The [[Chapter 2 - Null Spaces and Ranges|null space and range]] $\operatorname{null} T \subseteq V$ and $\operatorname{range} T \subseteq W$ capture the kernel and image of $T \in \mathcal{L}(V, W)$. Combining the adjoint with [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complements]] reveals a symmetric four-way duality linking the null spaces and ranges of $T$ and $T^*$:
 $$
 \begin{align}
 & \textbf{Theorem: Four Fundamental Subspace Relations for the Adjoint} \\[5mm]
@@ -104,34 +104,52 @@ show x from -0.2 to 12.2 and y from -0.1 to 5.4
 no axes
 equal scale
 size 12 x 6
-draw a rectangle from (0.0, 0.2) to (4.2, 5.2) in teal, thick
-draw a rectangle from (0.3, 2.8) to (3.9, 4.4) in orange, thick
-draw a rectangle from (0.3, 0.5) to (3.9, 2.0) in purple, thick
-draw a rectangle from (7.8, 0.2) to (12.0, 5.2) in teal, thick
-draw a rectangle from (8.1, 2.8) to (11.7, 4.4) in green, thick
-draw a rectangle from (8.1, 0.5) to (11.7, 2.0) in red, thick
-draw an arrow from (4.3, 4.2) to (7.7, 4.2) in orange, very thick
-draw an arrow from (7.7, 3.5) to (4.3, 3.5) in green, very thick
-draw an arrow from (4.3, 1.65) to (7.7, 2.9) in purple, dashed
-draw an arrow from (7.7, 0.85) to (4.3, 2.9) in red, dashed
-write "$\\text{Domain } V$" at (2.1, 4.85) in teal, center
-write "$\\operatorname{range} T^* = (\\operatorname{null} T)^\\perp$" at (2.1, 3.6) in orange, center
-write "$\\perp \\quad (\\oplus)$" at (2.1, 2.4) in teal, center
-write "$\\operatorname{null} T = (\\operatorname{range} T^*)^\\perp$" at (2.1, 1.25) in purple, center
-write "$\\text{Codomain } W$" at (9.9, 4.85) in teal, center
-write "$\\operatorname{range} T = (\\operatorname{null} T^*)^\\perp$" at (9.9, 3.6) in green, center
-write "$\\perp \\quad (\\oplus)$" at (9.9, 2.25) in teal, center
-write "$\\operatorname{null} T^* = (\\operatorname{range} T)^\\perp$" at (9.8, 1.25) in red, center
-write "$T$" at (6.0, 4.35) in orange, above
+draw a segment from (0.0, 0.2) to (4.5, 0.2) in teal, thick
+draw a segment from (4.5, 0.2) to (4.5, 5.2) in teal, thick
+draw a segment from (4.5, 5.2) to (0.0, 5.2) in teal, thick
+draw a segment from (0.0, 5.2) to (0.0, 0.2) in teal, thick
+draw a segment from (0.25, 2.85) to (4.25, 2.85) in orange, thick
+draw a segment from (4.25, 2.85) to (4.25, 4.45) in orange, thick
+draw a segment from (4.25, 4.45) to (0.25, 4.45) in orange, thick
+draw a segment from (0.25, 4.45) to (0.25, 2.85) in orange, thick
+draw a segment from (0.25, 0.4) to (4.25, 0.4) in purple, thick
+draw a segment from (4.25, 0.4) to (4.25, 2.0) in purple, thick
+draw a segment from (4.25, 2.0) to (0.25, 2.0) in purple, thick
+draw a segment from (0.25, 2.0) to (0.25, 0.4) in purple, thick
+draw a segment from (7.5, 0.2) to (12.0, 0.2) in teal, thick
+draw a segment from (12.0, 0.2) to (12.0, 5.2) in teal, thick
+draw a segment from (12.0, 5.2) to (7.5, 5.2) in teal, thick
+draw a segment from (7.5, 5.2) to (7.5, 0.2) in teal, thick
+draw a segment from (7.75, 2.85) to (11.75, 2.85) in green, thick
+draw a segment from (11.75, 2.85) to (11.75, 4.45) in green, thick
+draw a segment from (11.75, 4.45) to (7.75, 4.45) in green, thick
+draw a segment from (7.75, 4.45) to (7.75, 2.85) in green, thick
+draw a segment from (7.75, 0.4) to (11.75, 0.4) in red, thick
+draw a segment from (11.75, 0.4) to (11.75, 2.0) in red, thick
+draw a segment from (11.75, 2.0) to (7.75, 2.0) in red, thick
+draw a segment from (7.75, 2.0) to (7.75, 0.4) in red, thick
+draw an arrow from (4.6, 4.15) to (7.4, 4.15) in orange, very thick
+draw an arrow from (7.4, 3.45) to (4.6, 3.45) in green, very thick
+draw an arrow from (4.6, 1.55) to (7.4, 2.45) in purple, dashed
+draw an arrow from (7.4, 1.55) to (4.6, 2.45) in red, dashed
+write "$\\text{Domain } V$" at (2.25, 4.85) in teal, center
+write "$\\operatorname{range} T^* = (\\operatorname{null} T)^\\perp$" at (2.25, 3.65) in orange, center
+write "$\\perp \\quad (\\oplus)$" at (2.25, 2.425) in teal, center
+write "$\\operatorname{null} T = (\\operatorname{range} T^*)^\\perp$" at (2.25, 1.2) in purple, center
+write "$\\text{Codomain } W$" at (9.75, 4.85) in teal, center
+write "$\\operatorname{range} T = (\\operatorname{null} T^*)^\\perp$" at (9.75, 3.65) in green, center
+write "$\\perp \\quad (\\oplus)$" at (9.75, 2.425) in teal, center
+write "$\\operatorname{null} T^* = (\\operatorname{range} T)^\\perp$" at (9.75, 1.2) in red, center
+write "$T$" at (6.0, 4.25) in orange, above
 write "$T^*$" at (6.0, 3.35) in green, below
-write "$T(\\operatorname{null} T) = \\{0_W\\}$" at (9.7, 2.5) in purple
-write "$T^*(\\operatorname{null} T^*) = \\{0_V\\}$" at (6.0, 0.95) in red, below
+write "$T(\\operatorname{null} T) = \\{0_W\\}$" at (6.0, 1.05) in purple, center
+write "$T^*(\\operatorname{null} T^*) = \\{0_V\\}$" at (6.0, 0.45) in red, center
 ```
 
 >[!danger]+ Intuition: Orthogonal Splitting of Domain and Codomain
->Because $V = \operatorname{null} T \oplus (\operatorname{null} T)^\perp$ and $W = \operatorname{range} T \oplus (\operatorname{range} T)^\perp$ by [[Chapter 3 - Orthogonal Complements and Minimization Problems]], *Theorem: Four Fundamental Subspace Relations for the Adjoint* splits both spaces into orthogonal pairs: $V = \operatorname{null} T \oplus \operatorname{range} T^*$ and $W = \operatorname{range} T \oplus \operatorname{null} T^*$. Every vector in $\operatorname{null} T$ is annihilated by $T$, while $T$ maps $\operatorname{range} T^*$ injectively onto $\operatorname{range} T$; symmetrically, $T^*$ annihilates $\operatorname{null} T^*$ and maps $\operatorname{range} T$ injectively onto $\operatorname{range} T^*$.
+>Because $V = \operatorname{null} T \oplus (\operatorname{null} T)^\perp$ and $W = \operatorname{range} T \oplus (\operatorname{range} T)^\perp$ by [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complement decomposition]], the [[Proof of Four Fundamental Subspace Relations for the Adjoint|Four Fundamental Subspace Relations for the Adjoint]] split both spaces into orthogonal pairs: $V = \operatorname{null} T \oplus \operatorname{range} T^*$ and $W = \operatorname{range} T \oplus \operatorname{null} T^*$. Every vector in $\operatorname{null} T$ is annihilated by $T$, while $T$ maps $\operatorname{range} T^*$ injectively onto $\operatorname{range} T$; symmetrically, $T^*$ annihilates $\operatorname{null} T^*$ and maps $\operatorname{range} T$ injectively onto $\operatorname{range} T^*$.
 
-Combining *Theorem: Four Fundamental Subspace Relations for the Adjoint* with the Fundamental Theorem of Linear Maps ([[Chapter 2 - Null Spaces and Ranges]]) and the dimension formula for orthogonal complements ([[Chapter 3 - Orthogonal Complements and Minimization Problems]]) yields immediate duality laws for injectivity, surjectivity, and dimension:
+Combining the [[Proof of Four Fundamental Subspace Relations for the Adjoint|Four Fundamental Subspace Relations for the Adjoint]] with the [[Chapter 2 - Null Spaces and Ranges|Fundamental Theorem of Linear Maps]] and the [[Chapter 3 - Orthogonal Complements and Minimization Problems|dimension formula for orthogonal complements]] yields immediate duality laws for injectivity, surjectivity, and dimension:
 $$
 \begin{align}
 & \textbf{Corollary: Injectivity, Surjectivity, and Rank–Nullity Duality of the Adjoint} \\[5mm]
@@ -144,7 +162,7 @@ $$
 $$
 (see [[Proof of Injectivity, Surjectivity, and Rank-Nullity Duality of the Adjoint]])
 
-When $T \in \mathcal{L}(V)$ is an operator on a single inner product space, invariant subspaces ([[Chapter 1 - Invariant Subspaces]]) pass to orthogonal complements under the adjoint:
+When $T \in \mathcal{L}(V)$ is an operator on a single inner product space, [[Chapter 1 - Invariant Subspaces|invariant subspaces]] pass to orthogonal complements under the adjoint:
 $$
 \begin{align}
 & \textbf{Proposition: Invariant Subspace Complementarity under the Adjoint} \\[5mm]
@@ -156,7 +174,7 @@ $$
 (see [[Proof of Invariant Subspace Complementarity under the Adjoint]])
 
 ### Matrix Representation, Dual Correspondence, and Spectral Conjugation
-In [[Chapter 3 - Matrices]], a linear map $T \in \mathcal{L}(V, W)$ was represented by a matrix $\mathcal{M}(T)$ relative to chosen bases. To translate the adjoint $T^*$ into matrix algebra, rows and columns are interchanged and entries are complex-conjugated:
+A linear map $T \in \mathcal{L}(V, W)$ is represented by a [[Chapter 3 - Matrices|matrix]] $\mathcal{M}(T)$ relative to chosen bases. To translate the adjoint $T^*$ into matrix algebra, rows and columns are interchanged and entries are complex-conjugated:
 $$
 \begin{align}
 & \textbf{Definition: Conjugate Transpose of a Matrix} \\[5mm]
@@ -165,7 +183,7 @@ $$
 & \qquad \qquad (A^*)_{j, k} := \overline{A_{k, j}} \qquad \text{for all } j \in \{1, \dots, n\} \text{ and } k \in \{1, \dots, m\}.
 \end{align}
 $$
-If $A$ has exclusively real entries, then $\overline{A_{k, j}} = A_{k, j}$, so the conjugate transpose reduces to the ordinary transpose: $A^* = A^{\mathrm{t}}$ ([[Chapter 3 - Matrices]]). For a complex matrix (Axler 7.8),
+If $A$ has exclusively real entries, then $\overline{A_{k, j}} = A_{k, j}$, so the conjugate transpose reduces to the ordinary [[Chapter 3 - Matrices|transpose]]: $A^* = A^{\mathrm{t}}$. For a complex matrix (Axler 7.8),
 $$
 \begin{gather}
 A = \begin{pmatrix} 2 & 3 + 4i & 7 \\ 6 & 5 & 8i \end{pmatrix} \quad \Longrightarrow \quad A^* = \begin{pmatrix} 2 & 6 \\ 3 - 4i & 5 \\ 7 & -8i \end{pmatrix}. \tag{3}
@@ -185,7 +203,7 @@ $$
 (see [[Proof of Matrix Representation of the Adjoint in Orthonormal Bases]])
 
 >[!warning]+ Warning: Failure of $\mathcal{M}(T^*) = \mathcal{M}(T)^*$ in Non-Orthonormal Bases (Axler Ex. 7A.14)
->Orthonormality of both bases in *Theorem: Matrix Representation of the Adjoint in Orthonormal Bases* is indispensable. Consider $V = \mathcal{P}_2(\mathbb{R})$ with the $L^2$ inner product $\langle p, q \rangle := \int_0^1 p(x)q(x)\,dx$, and define $T \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ by $T(ax^2 + bx + c) := bx$. With respect to the non-orthonormal basis $(1, x, x^2)$, the matrix of $T$ is
+>Orthonormality of both bases in the [[Proof of Matrix Representation of the Adjoint in Orthonormal Bases|Matrix Representation of the Adjoint in Orthonormal Bases]] theorem is indispensable. Consider $V = \mathcal{P}_2(\mathbb{R})$ with the $L^2$ inner product $\langle p, q \rangle := \int_0^1 p(x)q(x)\,dx$, and define $T \in \mathcal{L}(\mathcal{P}_2(\mathbb{R}))$ by $T(ax^2 + bx + c) := bx$. With respect to the non-orthonormal basis $(1, x, x^2)$, the matrix of $T$ is
 >$$
 >\begin{gather}
 >\mathcal{M}(T) = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \notag
@@ -193,7 +211,7 @@ $$
 >$$
 >which equals its own transpose. Nevertheless, $T$ is not self-adjoint: $\langle T(1), x \rangle = \langle 0, x \rangle = 0$, whereas $\langle 1, Tx \rangle = \int_0^1 x\,dx = \frac{1}{2} \neq 0$, so $T \neq T^*$ and $\mathcal{M}(T^*) \neq \mathcal{M}(T)^*$.
 
-In [[Chapter 6 - Duality]], a linear map $T \in \mathcal{L}(V, W)$ induced a dual map $T' \in \mathcal{L}(W', V')$ on dual spaces, and in [[Chapter 3 - Orthogonal Complements and Minimization Problems]], the Riesz representation theorem identified $V$ with $V'$ via the map $v \mapsto \varphi_v$ (where $\varphi_v(u) := \langle u, v \rangle$). Under this identification, the adjoint $T^*$ is the inner-product realization of the dual map $T'$:
+A linear map $T \in \mathcal{L}(V, W)$ induces a [[Chapter 6 - Duality|dual map]] $T' \in \mathcal{L}(W', V')$ on dual spaces, and the [[Chapter 3 - Orthogonal Complements and Minimization Problems|Riesz representation theorem]] identifies $V$ with $V'$ via the map $v \mapsto \varphi_v$ (where $\varphi_v(u) := \langle u, v \rangle$). Under this identification, the adjoint $T^*$ is the inner-product realization of the dual map $T'$:
 $$
 \begin{align}
 & \textbf{Proposition: Correspondence Between the Adjoint and the Dual Map} \\[5mm]
@@ -205,9 +223,9 @@ $$
 $$
 (see [[Proof of Correspondence Between the Adjoint and the Dual Map]])
 
-Through *Proposition: Correspondence Between the Adjoint and the Dual Map*, the duality identities for $\operatorname{null} T'$ and $\operatorname{range} T'$ in [[Chapter 6 - Duality]] translate directly into *Theorem: Four Fundamental Subspace Relations for the Adjoint*, while *Corollary: Injectivity, Surjectivity, and Rank–Nullity Duality of the Adjoint*(d) yields a short inner-product proof that the row rank of any matrix $A \in \mathbb{F}^{m, n}$ equals its column rank.
+Through the [[Proof of Correspondence Between the Adjoint and the Dual Map|Correspondence Between the Adjoint and the Dual Map]], the [[Chapter 6 - Duality|duality identities]] for $\operatorname{null} T'$ and $\operatorname{range} T'$ translate directly into the [[Proof of Four Fundamental Subspace Relations for the Adjoint|Four Fundamental Subspace Relations for the Adjoint]], while part (d) of the [[Proof of Injectivity, Surjectivity, and Rank-Nullity Duality of the Adjoint|Injectivity, Surjectivity, and Rank–Nullity Duality of the Adjoint]] corollary yields a short inner-product proof that the row rank of any matrix $A \in \mathbb{F}^{m, n}$ equals its column rank.
 
-Finally, for an operator $T \in \mathcal{L}(V)$, taking the adjoint conjugates the coefficients of its minimal polynomial ([[Chapter 2 - The Minimal Polynomial]]) and conjugates its eigenvalues ([[Chapter 1 - Invariant Subspaces]]):
+Finally, for an operator $T \in \mathcal{L}(V)$, taking the adjoint conjugates the coefficients of its [[Chapter 2 - The Minimal Polynomial|minimal polynomial]] and conjugates its [[Chapter 1 - Invariant Subspaces|eigenvalues]]:
 $$
 \begin{align}
 & \textbf{Proposition: Minimal Polynomial and Eigenvalue Conjugation of the Adjoint} \\[5mm]
@@ -232,7 +250,7 @@ $$
 & \qquad \text{(b) } T \text{ is called \textit{skew-adjoint} (or \textit{skew}) if } T^* = -T.
 \end{align}
 $$
-Equivalently, $T \in \mathcal{L}(V)$ is self-adjoint if and only if $\langle Tv, w \rangle = \langle v, Tw \rangle$ for all $v, w \in V$, and skew-adjoint if and only if $\langle Tv, w \rangle = -\langle v, Tw \rangle$ for all $v, w \in V$. By *Theorem: Matrix Representation of the Adjoint in Orthonormal Bases*, an operator $T \in \mathcal{L}(V)$ is self-adjoint if and only if its matrix $\mathcal{M}(T)$ with respect to any orthonormal basis satisfies $\mathcal{M}(T) = \mathcal{M}(T)^*$.
+Equivalently, $T \in \mathcal{L}(V)$ is self-adjoint if and only if $\langle Tv, w \rangle = \langle v, Tw \rangle$ for all $v, w \in V$, and skew-adjoint if and only if $\langle Tv, w \rangle = -\langle v, Tw \rangle$ for all $v, w \in V$. By the [[Proof of Matrix Representation of the Adjoint in Orthonormal Bases|Matrix Representation of the Adjoint in Orthonormal Bases]] theorem, an operator $T \in \mathcal{L}(V)$ is self-adjoint if and only if its matrix $\mathcal{M}(T)$ with respect to any orthonormal basis satisfies $\mathcal{M}(T) = \mathcal{M}(T)^*$.
 
 ##### Canonical Matrix Criterion for Self-Adjointness (Axler 7.11)
 Let $c \in \mathbb{F}$ and let $T \in \mathcal{L}(\mathbb{F}^2)$ be the operator whose matrix with respect to the standard orthonormal basis is
@@ -268,7 +286,7 @@ $$
 >\mathcal{M}(H^*) = \mathcal{M}(H)^* = \begin{pmatrix} \overline{3} & \overline{1 + 2i} \\ \overline{1 - 2i} & \overline{3} \end{pmatrix} = \begin{pmatrix} 3 & 1 - 2i \\ 1 + 2i & 3 \end{pmatrix} = \mathcal{M}(H). \tag{6}
 >\end{gather}
 >$$
->By *Theorem: Matrix Representation of the Adjoint in Orthonormal Bases*, $H^* = H$, so $H$ is self-adjoint (Hermitian).
+>By the [[Proof of Matrix Representation of the Adjoint in Orthonormal Bases|Matrix Representation of the Adjoint in Orthonormal Bases]] theorem, $H^* = H$, so $H$ is self-adjoint (Hermitian).
 >
 >**Step 2 (Verify Real Energy Expectation Values):**
 >For any normalized quantum state $\psi = (\psi_1, \psi_2) \in \mathbb{C}^2$ with $\|\psi\|^2 = |\psi_1|^2 + |\psi_2|^2 = 1$, the quadratic form $\langle H\psi, \psi \rangle$ evaluates to
@@ -294,7 +312,7 @@ $$
 >\left(-\frac{(1 + 2i)(1 - 2i)}{3 - \lambda} + (3 - \lambda)\right)\psi_2 = 0 \quad \Longrightarrow \quad (3 - \lambda)^2 = 1^2 + 2^2 = 5, \tag{8}
 >\end{gather}
 >$$
->because $\psi_2 = 0$ would again force $\psi_1 = 0$. Therefore, the energy eigenvalues are $\lambda_1 = 3 + \sqrt{5}$ and $\lambda_2 = 3 - \sqrt{5}$, both strictly real in accordance with *Theorem: Reality of Eigenvalues of Self-Adjoint Operators*.
+>because $\psi_2 = 0$ would again force $\psi_1 = 0$. Therefore, the energy eigenvalues are $\lambda_1 = 3 + \sqrt{5}$ and $\lambda_2 = 3 - \sqrt{5}$, both strictly real in accordance with the [[Proof of Reality of Eigenvalues of Self-Adjoint Operators|Reality of Eigenvalues of Self-Adjoint Operators]] theorem.
 >
 >Substituting $\lambda_1 = 3 + \sqrt{5}$ into $\psi_1 = -\frac{1 - 2i}{3 - \lambda}\psi_2$ yields $\psi_1 = \frac{1 - 2i}{\sqrt{5}}\psi_2$; choosing $\psi_2 = \sqrt{5}$ gives the eigenvector $v_1 := (1 - 2i, \sqrt{5})$. Similarly, $\lambda_2 = 3 - \sqrt{5}$ yields $\psi_1 = -\frac{1 - 2i}{\sqrt{5}}\psi_2$; choosing $\psi_2 = \sqrt{5}$ gives $v_2 := (-1 + 2i, \sqrt{5})$. Their inner product is
 >$$
@@ -315,7 +333,7 @@ $$
 $$
 (see [[Proof of Complex Quadratic-Form Vanishing Criterion]])
 
-Applying *Lemma: Complex Quadratic-Form Vanishing Criterion* to the difference $T - T^*$ yields a complete characterization of Hermitian operators via the reality of their quadratic forms:
+Applying the [[Proof of Complex Quadratic-Form Vanishing Criterion|Complex Quadratic-Form Vanishing Criterion]] to the difference $T - T^*$ yields a complete characterization of Hermitian operators via the reality of their quadratic forms:
 $$
 \begin{align}
 & \textbf{Theorem: Complex Quadratic-Form Characterization of Self-Adjointness} \\[5mm]
@@ -326,7 +344,7 @@ $$
 (see [[Proof of Complex Quadratic-Form Characterization of Self-Adjointness]])
 
 >[!warning]+ Warning: Failure of Quadratic-Form Criteria for General Operators over $\mathbb{R}$
->Both *Lemma: Complex Quadratic-Form Vanishing Criterion* and *Theorem: Complex Quadratic-Form Characterization of Self-Adjointness* fail on real inner product spaces ($\mathbb{F} = \mathbb{R}$):
+>Both the [[Proof of Complex Quadratic-Form Vanishing Criterion|Complex Quadratic-Form Vanishing Criterion]] and the [[Proof of Complex Quadratic-Form Characterization of Self-Adjointness|Complex Quadratic-Form Characterization of Self-Adjointness]] fail on real inner product spaces ($\mathbb{F} = \mathbb{R}$):
 >1. Let $R \in \mathcal{L}(\mathbb{R}^2)$ be counterclockwise rotation by $90^\circ$, defined by $R(x, y) := (-y, x)$. Then $\langle R(x, y), (x, y) \rangle = -yx + xy = 0$ for every $(x, y) \in \mathbb{R}^2$, yet $R \neq 0$.
 >2. Every operator $T \in \mathcal{L}(V)$ on a real inner product space automatically satisfies $\langle Tv, v \rangle \in \mathbb{R}$ for all $v \in V$, regardless of whether $T$ is self-adjoint.
 
@@ -394,25 +412,37 @@ show x from -0.2 to 9.2 and y from -0.2 to 4.9
 no axes
 equal scale
 size 12 x 7
-draw a rectangle from (0.0, 0.0) to (9.0, 4.7) in brown, thick
-draw a rectangle from (0.5, 0.35) to (8.5, 3.9) in teal, thick
-draw a rectangle from (0.95, 0.9) to (4.2, 3.0) in orange, thick
-draw a rectangle from (4.8, 0.9) to (8.05, 3.0) in purple, thick
+draw a segment from (0.0, 0.0) to (9.0, 0.0) in brown, thick
+draw a segment from (0.0, 4.7) to (9.0, 4.7) in brown, thick
+draw a segment from (0.0, 0.0) to (0.0, 4.7) in brown, thick
+draw a segment from (9.0, 0.0) to (9.0, 4.7) in brown, thick
+draw a segment from (0.4, 0.3) to (8.6, 0.3) in teal, thick
+draw a segment from (0.4, 3.9) to (8.6, 3.9) in teal, thick
+draw a segment from (0.4, 0.3) to (0.4, 3.9) in teal, thick
+draw a segment from (8.6, 0.3) to (8.6, 3.9) in teal, thick
+draw a segment from (0.8, 1.0) to (4.25, 1.0) in orange, thick
+draw a segment from (0.8, 3.05) to (4.25, 3.05) in orange, thick
+draw a segment from (0.8, 1.0) to (0.8, 3.05) in orange, thick
+draw a segment from (4.25, 1.0) to (4.25, 3.05) in orange, thick
+draw a segment from (4.75, 1.0) to (8.2, 1.0) in purple, thick
+draw a segment from (4.75, 3.05) to (8.2, 3.05) in purple, thick
+draw a segment from (4.75, 1.0) to (4.75, 3.05) in purple, thick
+draw a segment from (8.2, 1.0) to (8.2, 3.05) in purple, thick
 write "$\\text{All Linear Operators } \\mathcal{L}(V)$" at (4.5, 4.3) in brown, center
 write "$\\text{Normal Operators } (TT^* = T^*T)$" at (4.5, 3.5) in teal, center
-write "$\\text{Self-Adjoint}$" at (2.575, 2.5) in orange, center
-write "$T^* = T$" at (2.575, 1.95) in orange, center
-write "$\\text{Real eigenvalues}$" at (2.575, 1.35) in orange, center
-write "$\\text{Skew-Adjoint}$" at (6.425, 2.5) in purple, center
-write "$T^* = -T$" at (6.425, 1.95) in purple, center
-write "$\\text{Imaginary eigenvalues}$" at (6.425, 1.35) in purple, center
-write "$\\text{Intersection: } \\{0\\}$" at (4.5, 0.62) in red, center
+write "$\\text{Self-Adjoint}$" at (2.525, 2.55) in orange, center
+write "$T^* = T$" at (2.525, 2.0) in orange, center
+write "$\\text{Real eigenvalues}$" at (2.525, 1.45) in orange, center
+write "$\\text{Skew-Adjoint}$" at (6.475, 2.55) in purple, center
+write "$T^* = -T$" at (6.475, 2.0) in purple, center
+write "$\\text{Imaginary eigenvalues}$" at (6.475, 1.45) in purple, center
+write "$\\text{Intersection: } \\{0\\}$" at (4.5, 0.65) in red, center
 ```
 
 >[!warning]+ Warning: The Set of Normal Operators Is Not a Subspace (Axler Ex. 7A.18)
 >Whenever $\dim V \ge 2$, the set of normal operators on $V$ is not closed under addition and therefore is not a subspace of $\mathcal{L}(V)$. In an orthonormal basis containing two vectors $e_1, e_2$, the operators with upper-left $2 \times 2$ blocks $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ and $B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ (extended by zero) are normal—$A$ is self-adjoint and $B$ is skew-adjoint—yet $A + B$ has block $\begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$, for which $(A+B)(A+B)^* = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} \neq \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix} = (A+B)^*(A+B)$.
 
-Applying *Proposition: Real and Complex Quadratic-Form Vanishing for Self-Adjoint Operators* to the self-adjoint commutator $T^*T - TT^*$ reveals that normality is completely equivalent to $T$ and $T^*$ having equal action norms on every vector:
+Applying the [[Proof of Real and Complex Quadratic-Form Vanishing for Self-Adjoint Operators|Real and Complex Quadratic-Form Vanishing for Self-Adjoint Operators]] criterion to the self-adjoint commutator $T^*T - TT^*$ reveals that normality is completely equivalent to $T$ and $T^*$ having equal action norms on every vector:
 $$
 \begin{align}
 & \textbf{Theorem: Norm-Equality Characterization of Normal Operators} \\[5mm]
@@ -423,9 +453,9 @@ $$
 (see [[Proof of Norm-Equality Characterization of Normal Operators]])
 
 >[!danger]+ Intuition: Symmetry of Stretching Under $T$ and $T^*$
->An arbitrary operator $T$ can stretch a vector $v$ while $T^*$ contracts it, or vice versa. *Theorem: Norm-Equality Characterization of Normal Operators* states that an operator is normal precisely when $T$ and its adjoint $T^*$ preserve the exact same length $\|Tv\| = \|T^*v\|$ on every vector $v \in V$. In particular, $Tv = 0_V$ if and only if $T^*v = 0_V$.
+>An arbitrary operator $T$ can stretch a vector $v$ while $T^*$ contracts it, or vice versa. The [[Proof of Norm-Equality Characterization of Normal Operators|Norm-Equality Characterization of Normal Operators]] theorem states that an operator is normal precisely when $T$ and its adjoint $T^*$ preserve the exact same length $\|Tv\| = \|T^*v\|$ on every vector $v \in V$. In particular, $Tv = 0_V$ if and only if $T^*v = 0_V$.
 
-From *Theorem: Norm-Equality Characterization of Normal Operators* and *Theorem: Four Fundamental Subspace Relations for the Adjoint*, normal operators inherit matching null spaces, matching ranges, orthogonal direct-sum splitting of $V$, and shared eigenvectors with conjugate eigenvalues:
+From the [[Proof of Norm-Equality Characterization of Normal Operators|Norm-Equality Characterization of Normal Operators]] and the [[Proof of Four Fundamental Subspace Relations for the Adjoint|Four Fundamental Subspace Relations for the Adjoint]], normal operators inherit matching null spaces, matching ranges, orthogonal direct-sum splitting of $V$, and shared eigenvectors with conjugate eigenvalues:
 $$
 \begin{align}
 & \textbf{Theorem: Null Space, Range, Shift, and Eigenvector Properties of Normal Operators} \\[5mm]
@@ -442,7 +472,7 @@ $$
 >[!info]+ Remark: One-Sided Inequality (Hyponormal Operators) in Finite Dimensions (Axler Ex. 7A.19)
 >In finite dimensions, even the one-sided inequality $\|T^* v\| \le \|Tv\|$ for all $v \in V$ forces $T$ to be normal (by taking norms over an orthonormal basis or analyzing the non-negative self-adjoint operator $T^*T - TT^*$). In infinite-dimensional Hilbert spaces, this implication fails, giving rise to *hyponormal operators* such as the unilateral shift.
 
-Part (e) of *Theorem: Null Space, Range, Shift, and Eigenvector Properties of Normal Operators* immediately forces eigenvectors corresponding to distinct eigenvalues of a normal (and hence of any self-adjoint) operator to be orthogonal:
+Part (e) of the [[Proof of Null Space, Range, Shift, and Eigenvector Properties of Normal Operators|Null Space, Range, Shift, and Eigenvector Properties of Normal Operators]] theorem immediately forces eigenvectors corresponding to distinct eigenvalues of a normal (and hence of any self-adjoint) operator to be orthogonal:
 $$
 \begin{align}
 & \textbf{Theorem: Orthogonality of Eigenvectors for Distinct Eigenvalues of Normal Operators} \\[5mm]
@@ -482,7 +512,7 @@ $$
 >\|Tz\|^2 = 1^2 + 1^2 + (-2)^2 = 6 = 2^2 + (-1)^2 + (-1)^2 = \|T^*z\|^2, \tag{15}
 >\end{gather}
 >$$
->illustrating *Theorem: Norm-Equality Characterization of Normal Operators*.
+>illustrating the [[Proof of Norm-Equality Characterization of Normal Operators|Norm-Equality Characterization of Normal Operators]].
 >
 >**Step 3 (Diagonalize via Discrete Fourier Modes and Verify Shared Eigenvectors):**
 >Let $\omega := e^{2\pi i / 3} = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$, so that $\omega^3 = 1$, $1 + \omega + \omega^2 = 0$, and $\overline{\omega} = \omega^2$. Define the three discrete Fourier basis vectors $f_0 := (1, 1, 1)$, $f_1 := (1, \omega, \omega^2)$, and $f_2 := (1, \omega^2, \omega)$. Evaluating $T$ and $T^*$ on each mode gives:
@@ -490,7 +520,7 @@ $$
 >- $T f_1 = (2 + \omega^2, \, 2\omega + 1, \, 2\omega^2 + \omega) = (2 + \omega^2)(1, \omega, \omega^2) = \lambda_1 f_1$, where $\lambda_1 := 2 + \omega^2 = \frac{3}{2} - i\frac{\sqrt{3}}{2}$, and $T^* f_1 = (2 + \omega, \, 2\omega + \omega^2, \, 2\omega^2 + 1) = (2 + \omega) f_1 = \overline{\lambda_1} f_1$.
 >- $T f_2 = (2 + \omega, \, 2\omega^2 + 1, \, 2\omega + \omega^2) = (2 + \omega) f_2 = \lambda_2 f_2$, where $\lambda_2 := 2 + \omega = \frac{3}{2} + i\frac{\sqrt{3}}{2}$, and $T^* f_2 = (2 + \omega^2) f_2 = \overline{\lambda_2} f_2$.
 >
->All three modes satisfy *Theorem: Null Space, Range, Shift, and Eigenvector Properties of Normal Operators*(e). Moreover, because $3, \lambda_1, \lambda_2$ are distinct, *Theorem: Orthogonality of Eigenvectors for Distinct Eigenvalues of Normal Operators* guarantees mutual orthogonality, verified directly by $\langle f_0, f_1 \rangle = 1 + \overline{\omega} + \overline{\omega^2} = 1 + \omega^2 + \omega = 0$ and $\langle f_1, f_2 \rangle = 1 + \omega\overline{\omega^2} + \omega^2\overline{\omega} = 1 + \omega^2 + \omega = 0$.
+>All three modes satisfy part (e) of the [[Proof of Null Space, Range, Shift, and Eigenvector Properties of Normal Operators|Null Space, Range, Shift, and Eigenvector Properties of Normal Operators]] theorem. Moreover, because $3, \lambda_1, \lambda_2$ are distinct, the [[Proof of Orthogonality of Eigenvectors for Distinct Eigenvalues of Normal Operators|Orthogonality of Eigenvectors for Distinct Eigenvalues of Normal Operators]] theorem guarantees mutual orthogonality, verified directly by $\langle f_0, f_1 \rangle = 1 + \overline{\omega} + \overline{\omega^2} = 1 + \omega^2 + \omega = 0$ and $\langle f_1, f_2 \rangle = 1 + \omega\overline{\omega^2} + \omega^2\overline{\omega} = 1 + \omega^2 + \omega = 0$.
 
 ### Cartesian Decomposition and Orthogonal Projections
 Every complex number $z \in \mathbb{C}$ decomposes uniquely as $z = a + ib$ with real and imaginary parts $a = \frac{1}{2}(z + \overline{z})$ and $b = \frac{1}{2i}(z - \overline{z})$. On a complex inner product space, every operator $T \in \mathcal{L}(V)$ admits the same Cartesian decomposition $T = A + iB$ into self-adjoint parts, and $T$ is normal precisely when those parts commute:
@@ -539,9 +569,9 @@ $$
 >\mathcal{M}(AB) = \begin{pmatrix} -4 & 4 & 0 \\ 8 & -2 & -6 \\ -8 & 2 & 6 \end{pmatrix}, \qquad \mathcal{M}(BA) = \begin{pmatrix} 4 & -8 & 8 \\ -4 & 2 & -2 \\ 0 & 6 & -6 \end{pmatrix}. \tag{19}
 >\end{gather}
 >$$
->Because $AB \neq BA$, the strain-rate and spin operators do not commute, so $L$ is not normal. Indeed, for $e_1 = (1, 0, 0)$, $Le_1 = (2, 0, 2)$ satisfies $\|Le_1\|^2 = 8$, whereas $L^* e_1 = (2, 4, -2)$ satisfies $\|L^* e_1\|^2 = 24 \neq 8$, violating *Theorem: Norm-Equality Characterization of Normal Operators*.
+>Because $AB \neq BA$, the strain-rate and spin operators do not commute, so $L$ is not normal. Indeed, for $e_1 = (1, 0, 0)$, $Le_1 = (2, 0, 2)$ satisfies $\|Le_1\|^2 = 8$, whereas $L^* e_1 = (2, 4, -2)$ satisfies $\|L^* e_1\|^2 = 24 \neq 8$, violating the [[Proof of Norm-Equality Characterization of Normal Operators|Norm-Equality Characterization of Normal Operators]].
 
-In [[Chapter 3 - Orthogonal Complements and Minimization Problems]], an orthogonal projection $P_U$ onto a subspace $U \subseteq V$ was shown to be an idempotent ($P_U^2 = P_U$) that is self-adjoint. Conversely, self-adjointness and normality each single out orthogonal projections among all idempotent operators on $V$:
+An [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal projection]] $P_U$ onto a subspace $U \subseteq V$ is an idempotent ($P_U^2 = P_U$) that is self-adjoint. Conversely, self-adjointness and normality each single out orthogonal projections among all idempotent operators on $V$:
 $$
 \begin{align}
 & \textbf{Proposition: Characterization of Orthogonal Projections via Self-Adjoint and Normal Idempotents} \\[5mm]
@@ -577,13 +607,13 @@ $$
 >Thus $D_+^*(y_1, y_2, y_3, y_4) = (y_4 - y_1, \, y_1 - y_2, \, y_2 - y_3, \, y_3 - y_4) = -D_- y$, where $D_-$ is the backward finite-difference operator.
 >
 >**Step 2 (Apply the Four Fundamental Subspace Relations):**
->Setting $D_+ x = 0$ gives $x_1 = x_2 = x_3 = x_4$, so $\operatorname{null} D_+ = \operatorname{span}\big((1, 1, 1, 1)\big)$ (rigid-body translations, $\dim \operatorname{null} D_+ = 1$). Similarly, $D_+^* y = 0$ gives $y_1 = y_2 = y_3 = y_4$, so $\operatorname{null} D_+^* = \operatorname{span}\big((1, 1, 1, 1)\big)$ ($\dim \operatorname{null} D_+^* = 1$). By *Theorem: Four Fundamental Subspace Relations for the Adjoint*(d),
+>Setting $D_+ x = 0$ gives $x_1 = x_2 = x_3 = x_4$, so $\operatorname{null} D_+ = \operatorname{span}\big((1, 1, 1, 1)\big)$ (rigid-body translations, $\dim \operatorname{null} D_+ = 1$). Similarly, $D_+^* y = 0$ gives $y_1 = y_2 = y_3 = y_4$, so $\operatorname{null} D_+^* = \operatorname{span}\big((1, 1, 1, 1)\big)$ ($\dim \operatorname{null} D_+^* = 1$). By part (d) of the [[Proof of Four Fundamental Subspace Relations for the Adjoint|Four Fundamental Subspace Relations for the Adjoint]],
 >$$
 >\begin{gather}
 >\operatorname{range} D_+ = (\operatorname{null} D_+^*)^\perp = \{(z_1, z_2, z_3, z_4) \in \mathbb{R}^4 : z_1 + z_2 + z_3 + z_4 = 0\}, \tag{21}
 >\end{gather}
 >$$
->which characterizes the $3$-dimensional subspace of self-equilibrated (zero-net-force) loads. In accordance with *Corollary: Injectivity, Surjectivity, and Rank–Nullity Duality of the Adjoint*, $\dim \operatorname{range} D_+ = 3 = \dim \operatorname{range} D_+^*$.
+>which characterizes the $3$-dimensional subspace of self-equilibrated (zero-net-force) loads. In accordance with the [[Proof of Injectivity, Surjectivity, and Rank-Nullity Duality of the Adjoint|Injectivity, Surjectivity, and Rank–Nullity Duality of the Adjoint]] corollary, $\dim \operatorname{range} D_+ = 3 = \dim \operatorname{range} D_+^*$.
 >
 >**Step 3 (Verify Normality of $D_+$ and Self-Adjointness of the Discrete Laplacian):**
 >Writing $D_+ = S - I$ where $S(x_1, x_2, x_3, x_4) := (x_2, x_3, x_4, x_1)$ satisfies $S^* = S^{-1}$, one obtains
@@ -592,7 +622,7 @@ $$
 >D_+^* D_+ = (S^{-1} - I)(S - I) = 2I - S - S^{-1} = (S - I)(S^{-1} - I) = D_+ D_+^*, \tag{22}
 >\end{gather}
 >$$
->showing that $D_+$ is normal. Furthermore, the discrete periodic Laplacian $L := D_+^* D_+ = -D_- D_+$ is self-adjoint by *Theorem: Algebraic Properties of the Adjoint*(c)–(d): $L^* = (D_+^* D_+)^* = D_+^* (D_+^*)^* = D_+^* D_+ = L$.
+>showing that $D_+$ is normal. Furthermore, the discrete periodic Laplacian $L := D_+^* D_+ = -D_- D_+$ is self-adjoint by parts (c)–(d) of the [[Proof of Algebraic Properties of the Adjoint|Algebraic Properties of the Adjoint]] theorem: $L^* = (D_+^* D_+)^* = D_+^* (D_+^*)^* = D_+^* D_+ = L$.
 
 >[!example]- Example: Symmetric vs. Asymmetric Cross-Impact Liquidity Operator on $\mathbb{R}^3$ (Quantitative Finance)
 >In optimal execution modeling across three correlated assets over $\mathbb{R}^3$ with the standard Euclidean inner product, a trade-rate vector $q = (q_1, q_2, q_3) \in \mathbb{R}^3$ generates instantaneous price impact $Tq \in \mathbb{R}^3$ via a linear market-impact operator $T \in \mathcal{L}(\mathbb{R}^3)$.
@@ -634,5 +664,5 @@ $$
 >\|T_2 e_1\|^2 = 4^2 + (-1)^2 + (-1)^2 = 18 \neq 26 = 4^2 + 3^2 + (-1)^2 = \|T_2^* e_1\|^2. \tag{27}
 >\end{gather}
 >$$
->By *Theorem: Norm-Equality Characterization of Normal Operators*, $T_2$ is not normal.
+>By the [[Proof of Norm-Equality Characterization of Normal Operators|Norm-Equality Characterization of Normal Operators]], $T_2$ is not normal.
 

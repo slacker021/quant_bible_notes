@@ -1,13 +1,13 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m, n \in \mathbb{N}$ ($m, n \ge 1$) be positive integers, let $\mathbb{F}^n$ and $\mathbb{F}^m$ be the coordinate vector spaces over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]), and let $T \in \mathcal{L}(\mathbb{F}^n, \mathbb{F}^m)$ be a linear map ([[Chapter 1 - Vector Space of Linear Maps]]). Taking $m = n = 2$ and $T(x_1, x_2) := (x_1 + x_2, x_1)$—which satisfies additivity and homogeneity by field axioms—gives $A_{1,1} = 1_{\mathbb{F}}$, $A_{1,2} = 1_{\mathbb{F}}$, $A_{2,1} = 1_{\mathbb{F}}$, and $A_{2,2} = 0_{\mathbb{F}}$, furnishing an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m, n \in \mathbb{N}$ ($m, n \ge 1$) be positive integers, let $\mathbb{F}^n$ and $\mathbb{F}^m$ be the [[Proof of Algebraic Properties of Fn|coordinate vector spaces]] over $\mathbb{F}$, and let $T \in \mathcal{L}(\mathbb{F}^n, \mathbb{F}^m)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]]. Taking $m = n = 2$ and $T(x_1, x_2) := (x_1 + x_2, x_1)$—which satisfies additivity and homogeneity by field axioms—gives $A_{1,1} = 1_{\mathbb{F}}$, $A_{1,2} = 1_{\mathbb{F}}$, $A_{2,1} = 1_{\mathbb{F}}$, and $A_{2,2} = 0_{\mathbb{F}}$, furnishing an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Evaluation on the Standard Basis of $\mathbb{F}^n$
-Because $n \ge 1$, let $e_1, \dots, e_n$ denote the standard basis of $\mathbb{F}^n$ ([[Chapter 2 - Bases]]), where for each $k \in \{1, \dots, n\}$, $e_k \in \mathbb{F}^n$ has $k$-th coordinate equal to $1_{\mathbb{F}}$ and all remaining coordinates equal to $0_{\mathbb{F}}$.
+Because $n \ge 1$, let $e_1, \dots, e_n$ denote the [[Chapter 2 - Bases|standard basis]] of $\mathbb{F}^n$, where for each $k \in \{1, \dots, n\}$, $e_k \in \mathbb{F}^n$ has $k$-th coordinate equal to $1_{\mathbb{F}}$ and all remaining coordinates equal to $0_{\mathbb{F}}$.
 
-For each $k \in \{1, \dots, n\}$, the image vector $T e_k$ belongs to $\mathbb{F}^m$. By definition of $\mathbb{F}^m$ ([[Proof of Algebraic Properties of Fn]]), $T e_k$ is an ordered $m$-tuple of scalars, so there exist scalars $A_{1,k}, A_{2,k}, \dots, A_{m,k} \in \mathbb{F}$ such that:
+For each $k \in \{1, \dots, n\}$, the image vector $T e_k$ belongs to $\mathbb{F}^m$. By [[Proof of Algebraic Properties of Fn|definition of $\mathbb{F}^m$]], $T e_k$ is an ordered $m$-tuple of scalars, so there exist scalars $A_{1,k}, A_{2,k}, \dots, A_{m,k} \in \mathbb{F}$ such that:
 $$
 \begin{gather}
 T e_k = (A_{1,k}, A_{2,k}, \dots, A_{m,k}) \tag{1}
@@ -17,7 +17,7 @@ Repeating this for each $k \in \{1, \dots, n\}$ yields $mn$ scalars $A_{j,k} \in
 
 ---
 ### Coordinate Expansion for Arbitrary Vectors
-Let $(x_1, \dots, x_n) \in \mathbb{F}^n$ be arbitrary. By coordinatewise scalar multiplication and coordinatewise vector addition in $\mathbb{F}^n$ ([[Proof of Algebraic Properties of Fn]], extended to sums of $n$ terms via [[Proof that Induction Works]]), together with the multiplicative identity, zero multiplication, and additive identity properties in $\mathbb{F}$:
+Let $(x_1, \dots, x_n) \in \mathbb{F}^n$ be arbitrary. By [[Proof of Algebraic Properties of Fn|coordinatewise scalar multiplication and coordinatewise vector addition]] in $\mathbb{F}^n$ (extended to sums of $n$ terms via [[Proof that Induction Works|induction]]), together with the multiplicative identity, zero multiplication, and additive identity properties in $\mathbb{F}$:
 $$
 \begin{gather}
 (x_1, \dots, x_n) = \sum_{k=1}^n x_k e_k \tag{2}
@@ -25,7 +25,7 @@ $$
 $$
 (Notice that at the minimal boundary $n = 1$, step 2 reduces directly to $(x_1) = x_1 (1_{\mathbb{F}}) = x_1 e_1$.)
 
-Applying $T$ to step 2 and invoking Proposition 3 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]], followed by substituting step 1, produces:
+Applying $T$ to step 2 and invoking [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of linear combinations by linear maps]], followed by substituting step 1, produces:
 $$
 \begin{align}
 T(x_1, \dots, x_n) &= T\left(\sum_{k=1}^n x_k e_k\right) \\[2mm]
@@ -33,7 +33,7 @@ T(x_1, \dots, x_n) &= T\left(\sum_{k=1}^n x_k e_k\right) \\[2mm]
 &= \sum_{k=1}^n x_k (A_{1,k}, A_{2,k}, \dots, A_{m,k}) \tag{3}
 \end{align}
 $$
-By coordinatewise scalar multiplication and coordinatewise vector addition in $\mathbb{F}^m$ ([[Proof of Algebraic Properties of Fn]], extended to $n$-term sums via [[Proof that Induction Works]]) and commutativity of multiplication in $\mathbb{F}$ ($x_k A_{j,k} = A_{j,k} x_k$), step 3 evaluates to:
+By [[Proof of Algebraic Properties of Fn|coordinatewise scalar multiplication and coordinatewise vector addition]] in $\mathbb{F}^m$ (extended to $n$-term sums via [[Proof that Induction Works|induction]]) and commutativity of multiplication in $\mathbb{F}$ ($x_k A_{j,k} = A_{j,k} x_k$), step 3 evaluates to:
 $$
 \begin{align}
 T(x_1, \dots, x_n) &= \sum_{k=1}^n (A_{1,k} x_k, A_{2,k} x_k, \dots, A_{m,k} x_k) \\[2mm]

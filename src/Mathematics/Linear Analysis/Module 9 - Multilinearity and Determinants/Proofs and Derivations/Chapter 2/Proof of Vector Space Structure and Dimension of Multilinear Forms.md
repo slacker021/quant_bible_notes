@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$ ([[Chapter 3 - Dimension]]), and let $m$ be a positive integer. Denote by $V^m := V \times \cdots \times V$ the $m$-fold Cartesian product of $V$, and let $V^{(m)}$ denote the set of all $m$-linear forms on $V$, namely functions $\beta : V^m \to \mathbb{F}$ such that for every $k \in \{1, \dots, m\}$ and every fixed choice of $u_1, \dots, u_m \in V$, the single-slot map
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$, and let $m$ be a positive integer. Denote by $V^m := V \times \cdots \times V$ the $m$-fold Cartesian product of $V$, and let $V^{(m)}$ denote the set of all $m$-linear forms on $V$, namely functions $\beta : V^m \to \mathbb{F}$ such that for every $k \in \{1, \dots, m\}$ and every fixed choice of $u_1, \dots, u_m \in V$, the single-slot map
 $$
 v \longmapsto \beta(u_1, \dots, u_{k-1}, v, u_{k+1}, \dots, u_m)
 $$
-is a linear functional on $V$ (an element of $V'$, [[Chapter 6 - Duality]]). Equip $\mathbb{F}^{V^m}$, the set of all functions from $V^m$ to $\mathbb{F}$, with the usual pointwise vector space operations ([[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]]): for $f, g \in \mathbb{F}^{V^m}$, $\lambda \in \mathbb{F}$, and $(v_1, \dots, v_m) \in V^m$,
+is a [[Chapter 6 - Duality|linear functional]] on $V$ (an element of $V'$). Equip $\mathbb{F}^{V^m}$, the set of all functions from $V^m$ to $\mathbb{F}$, with the usual [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|pointwise vector space operations]]: for $f, g \in \mathbb{F}^{V^m}$, $\lambda \in \mathbb{F}$, and $(v_1, \dots, v_m) \in V^m$,
 $$
 (f + g)(v_1, \dots, v_m) := f(v_1, \dots, v_m) + g(v_1, \dots, v_m), \qquad (\lambda f)(v_1, \dots, v_m) := \lambda f(v_1, \dots, v_m).
 $$
@@ -14,9 +14,9 @@ Taking $V = \mathbb{F}^2$ (so $n = 2$), $m = 2$, and $\beta : (\mathbb{F}^2)^2 \
 
 ---
 ### Subspace Structure of $V^{(m)}$
-Because $V^{(m)} \subseteq \mathbb{F}^{V^m}$ and $\mathbb{F}^{V^m}$ is a vector space over $\mathbb{F}$ under pointwise addition and scalar multiplication ([[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]]), by the subspace criterion ([[Chapter 3 - Subspaces, Sums, and Direct Sums]]) it suffices to verify that $V^{(m)}$ contains the zero function and is closed under addition and scalar multiplication.
+Because $V^{(m)} \subseteq \mathbb{F}^{V^m}$ and $\mathbb{F}^{V^m}$ is a [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|vector space]] over $\mathbb{F}$ under pointwise addition and scalar multiplication, by the [[Chapter 3 - Subspaces, Sums, and Direct Sums|subspace criterion]] it suffices to verify that $V^{(m)}$ contains the zero function and is closed under addition and scalar multiplication.
 
-1. **Zero element.** Let $0 : V^m \to \mathbb{F}$ denote the zero function, $0(v_1, \dots, v_m) := 0$ for all $(v_1, \dots, v_m) \in V^m$. For every $k \in \{1, \dots, m\}$ and all $u_1, \dots, u_m \in V$, the map $v \mapsto 0(u_1, \dots, u_{k-1}, v, u_{k+1}, \dots, u_m) = 0$ is the zero linear functional on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]). Hence $0 \in V^{(m)}$.
+1. **Zero element.** Let $0 : V^m \to \mathbb{F}$ denote the zero function, $0(v_1, \dots, v_m) := 0$ for all $(v_1, \dots, v_m) \in V^m$. For every $k \in \{1, \dots, m\}$ and all $u_1, \dots, u_m \in V$, the map $v \mapsto 0(u_1, \dots, u_{k-1}, v, u_{k+1}, \dots, u_m) = 0$ is the [[Chapter 1 - Vector Space of Linear Maps|zero linear functional]] on $V$. Hence $0 \in V^{(m)}$.
 
 2. **Closure under addition.** Let $\alpha, \beta \in V^{(m)}$, fix $k \in \{1, \dots, m\}$, and fix $u_1, \dots, u_m \in V$. For all $v, w \in V$ and $\lambda \in \mathbb{F}$, linearity of $\alpha$ and $\beta$ in the $k$-th slot yields
    $$
@@ -48,13 +48,13 @@ Therefore $V^{(m)}$ is a subspace of $\mathbb{F}^{V^m}$, and hence is a vector s
 
 ---
 ### Explicit Isomorphism $V^{(m)} \cong \mathbb{F}^{\{1, \dots, n\}^m}$ and Dimension
-Let $(e_1, \dots, e_n)$ be a basis of $V$ ([[Chapter 2 - Bases]]), and let $I := \{1, \dots, n\}^m$ be the finite set of $m$-tuples $\mathbf{j} = (j_1, \dots, j_m)$ with $j_1, \dots, j_m \in \{1, \dots, n\}$. The cardinality of $I$ is $|I| = n^m$. Equip $\mathbb{F}^I$, the set of all functions $c : I \to \mathbb{F}$, with pointwise addition and scalar multiplication ([[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]]). For each $\mathbf{j} \in I$, define the indicator function $\mathbf{1}_{\{\mathbf{j}\}} \in \mathbb{F}^I$ by $\mathbf{1}_{\{\mathbf{j}\}}(\mathbf{k}) := 1$ if $\mathbf{k} = \mathbf{j}$ and $0$ otherwise. Every $c \in \mathbb{F}^I$ satisfies $c = \sum_{\mathbf{j} \in I} c(\mathbf{j}) \mathbf{1}_{\{\mathbf{j}\}}$, and if $\sum_{\mathbf{j} \in I} a_{\mathbf{j}} \mathbf{1}_{\{\mathbf{j}\}} = 0$, evaluating at each $\mathbf{k} \in I$ gives $a_{\mathbf{k}} = 0$. Thus $(\mathbf{1}_{\{\mathbf{j}\}})_{\mathbf{j} \in I}$ is a basis of $\mathbb{F}^I$ of length $n^m$, so $\dim \mathbb{F}^I = n^m$ ([[Chapter 3 - Dimension]]).
+Let $(e_1, \dots, e_n)$ be a [[Chapter 2 - Bases|basis]] of $V$, and let $I := \{1, \dots, n\}^m$ be the finite set of $m$-tuples $\mathbf{j} = (j_1, \dots, j_m)$ with $j_1, \dots, j_m \in \{1, \dots, n\}$. The cardinality of $I$ is $|I| = n^m$. Equip $\mathbb{F}^I$, the set of all functions $c : I \to \mathbb{F}$, with [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|pointwise addition and scalar multiplication]]. For each $\mathbf{j} \in I$, define the indicator function $\mathbf{1}_{\{\mathbf{j}\}} \in \mathbb{F}^I$ by $\mathbf{1}_{\{\mathbf{j}\}}(\mathbf{k}) := 1$ if $\mathbf{k} = \mathbf{j}$ and $0$ otherwise. Every $c \in \mathbb{F}^I$ satisfies $c = \sum_{\mathbf{j} \in I} c(\mathbf{j}) \mathbf{1}_{\{\mathbf{j}\}}$, and if $\sum_{\mathbf{j} \in I} a_{\mathbf{j}} \mathbf{1}_{\{\mathbf{j}\}} = 0$, evaluating at each $\mathbf{k} \in I$ gives $a_{\mathbf{k}} = 0$. Thus $(\mathbf{1}_{\{\mathbf{j}\}})_{\mathbf{j} \in I}$ is a basis of $\mathbb{F}^I$ of length $n^m$, so [[Chapter 3 - Dimension|$\dim \mathbb{F}^I = n^m$]].
 
 Define $\Phi : V^{(m)} \to \mathbb{F}^I$ by
 $$
 \Phi(\beta)(j_1, \dots, j_m) := \beta(e_{j_1}, \dots, e_{j_m}) \qquad \text{for all } \beta \in V^{(m)} \text{ and } (j_1, \dots, j_m) \in I.
 $$
-Conversely, given $c \in \mathbb{F}^I$ and any $(v_1, \dots, v_m) \in V^m$, each vector $v_r$ has a unique coordinate representation $v_r = \sum_{j_r = 1}^n x_{j_r, r} e_{j_r}$ with $x_{j_r, r} \in \mathbb{F}$ for $r \in \{1, \dots, m\}$ ([[Chapter 2 - Bases]]). Define $\beta_c : V^m \to \mathbb{F}$ by
+Conversely, given $c \in \mathbb{F}^I$ and any $(v_1, \dots, v_m) \in V^m$, each vector $v_r$ has a [[Chapter 2 - Bases|unique coordinate representation]] $v_r = \sum_{j_r = 1}^n x_{j_r, r} e_{j_r}$ with $x_{j_r, r} \in \mathbb{F}$ for $r \in \{1, \dots, m\}$. Define $\beta_c : V^m \to \mathbb{F}$ by
 $$
 \beta_c(v_1, \dots, v_m) := \sum_{j_1 = 1}^n \cdots \sum_{j_m = 1}^n c(j_1, \dots, j_m) x_{j_1, 1} \cdots x_{j_m, m}.
 $$
@@ -107,7 +107,7 @@ Finally, verify that $\Phi \circ \Psi = I_{\mathbb{F}^I}$ and $\Psi \circ \Phi =
    $$
    Hence $\Psi(\Phi(\beta)) = \beta$, so $\Psi \circ \Phi = I_{V^{(m)}}$.
 
-Because $\Phi$ and $\Psi$ are linear maps that are mutual inverses, $\Phi : V^{(m)} \to \mathbb{F}^I$ is an isomorphism ([[Chapter 4 - Invertibility and Isomorphisms]]). Since isomorphic finite-dimensional vector spaces have equal dimension ([[Chapter 4 - Invertibility and Isomorphisms]]),
+Because $\Phi$ and $\Psi$ are linear maps that are mutual inverses, $\Phi : V^{(m)} \to \mathbb{F}^I$ is an [[Chapter 4 - Invertibility and Isomorphisms|isomorphism]]. Since [[Chapter 4 - Invertibility and Isomorphisms|isomorphic finite-dimensional vector spaces have equal dimension]],
 $$
 \dim V^{(m)} = \dim \mathbb{F}^{\{1, \dots, n\}^m} = n^m = (\dim V)^m.
 $$

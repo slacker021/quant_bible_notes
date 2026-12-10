@@ -2,15 +2,15 @@
 dg-publish: true
 ---
 # Consequences of Singular Value Decomposition
-[[Chapter 5 - Singular Value Decomposition]] established that every linear map $T \in \mathcal{L}(V, W)$ between finite-dimensional inner product spaces admits a singular value decomposition with nonnegative singular values $s_1 \ge \dots \ge s_n \ge 0$ and orthonormal bases of singular vectors. This chapter develops the structural, analytic, and geometric consequences of that decomposition. Specifically, the largest singular value defines the *operator norm* on $\mathcal{L}(V, W)$, turning the space of linear maps into a metric space in which invertible operators form an open and dense subset. Truncating the singular value decomposition after $k$ terms yields the *Eckart–Young–Mirsky* best rank-$k$ approximation, while restricting $T$ to subspaces of controlled dimension yields the *Courant–Fischer* min-max characterization of singular values. Factoring $T$ into a unitary operator and a positive operator produces the *polar decomposition* and the *orthogonal Procrustes* nearest unitary operator. Finally, invertible operators map balls to ellipsoids and SVD-aligned orthogonal boxes to orthogonal boxes, and the eigenvalues of a complex normal operator completely classify its operator-theoretic properties.
+As established in [[Chapter 5 - Singular Value Decomposition|the previous chapter]], every linear map $T \in \mathcal{L}(V, W)$ between finite-dimensional inner product spaces admits a singular value decomposition with nonnegative singular values $s_1 \ge \dots \ge s_n \ge 0$ and orthonormal bases of singular vectors. This chapter develops the structural, analytic, and geometric consequences of that decomposition. Specifically, the largest singular value defines the *operator norm* on $\mathcal{L}(V, W)$, turning the space of linear maps into a metric space in which invertible operators form an open and dense subset. Truncating the singular value decomposition after $k$ terms yields the *Eckart–Young–Mirsky* best rank-$k$ approximation, while restricting $T$ to subspaces of controlled dimension yields the *Courant–Fischer* min-max characterization of singular values. Factoring $T$ into a unitary operator and a positive operator produces the *polar decomposition* and the *orthogonal Procrustes* nearest unitary operator. Finally, invertible operators map balls to ellipsoids and SVD-aligned orthogonal boxes to orthogonal boxes, and the eigenvalues of a complex normal operator completely classify its operator-theoretic properties.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Formal Vector Fields]], and $V, W$ denote nonzero finite-dimensional inner product spaces over $\mathbb{F}$ with inner products $\langle \cdot, \cdot \rangle$ and induced norms $\|\cdot\|$ as defined in [[Chapter 1 - Inner Products and Norms]]. Building upon [[Chapter 3 - Matrices]], [[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 2 - Orthonormal Bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems]], [[Chapter 1 - Self-Adjoint and Normal Operators]], [[Chapter 2 - The Spectral Theorem]], [[Chapter 3 - Positive Operators]], [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]], and [[Chapter 5 - Singular Value Decomposition]], this chapter develops the operator norm, low-rank approximation, polar decomposition, geometric image theorems for ellipsoids and parallelepipeds, and spectral classification of complex normal operators.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (a [[Chapter 1 - Formal Vector Fields|scalar field]]), and $V, W$ denote nonzero finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product spaces]] over $\mathbb{F}$ with inner products $\langle \cdot, \cdot \rangle$ and induced norms $\|\cdot\|$. Building upon [[Chapter 3 - Matrices|matrices]], [[Chapter 4 - Invertibility and Isomorphisms|invertible operators]], [[Chapter 2 - Orthonormal Bases|orthonormal bases]], [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complements]], [[Chapter 1 - Self-Adjoint and Normal Operators|self-adjoint and normal operators]], the [[Chapter 2 - The Spectral Theorem|spectral theorem]], [[Chapter 3 - Positive Operators|positive operators]], [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|unitary operators]], and the [[Chapter 5 - Singular Value Decomposition|singular value decomposition]], this chapter develops the operator norm, low-rank approximation, polar decomposition, geometric image theorems for ellipsoids and parallelepipeds, and spectral classification of complex normal operators.
 
 ---
 # The Operator Norm and Its Algebraic Structure
 
 ### Upper Bound and Definition of the Operator Norm
-By [[Chapter 5 - Singular Value Decomposition]], every linear map $T \in \mathcal{L}(V, W)$ stretches a vector $v \in V$ by at most its largest singular value $s_1$:
+By the [[Chapter 5 - Singular Value Decomposition|singular value decomposition]], every linear map $T \in \mathcal{L}(V, W)$ stretches a vector $v \in V$ by at most its largest singular value $s_1$:
 $$
 \begin{align}
 & \textbf{Lemma: Largest Singular Value Upper Bound} \\[5mm]
@@ -22,7 +22,7 @@ $$
 (see [[Proof of Largest Singular Value Upper Bound]])
 
 >[!danger]+ Intuition: Worst-Case Directional Stretching
->Writing $Tv = \sum_{j=1}^m s_j \langle v, e_j \rangle f_j$ in a singular value decomposition of $T$ gives $\|Tv\|^2 = \sum_{j=1}^m s_j^2 |\langle v, e_j \rangle|^2 \le s_1^2 \sum_{j=1}^m |\langle v, e_j \rangle|^2 \le s_1^2 \|v\|^2$ by Bessel's inequality ([[Chapter 2 - Orthonormal Bases]]). Because $Te_1 = s_1 f_1$ with $\|e_1\| = \|f_1\| = 1$, the bound $s_1$ is attained on the unit sphere $\{v \in V : \|v\| \le 1\}$.
+>Writing $Tv = \sum_{j=1}^m s_j \langle v, e_j \rangle f_j$ in a singular value decomposition of $T$ gives $\|Tv\|^2 = \sum_{j=1}^m s_j^2 |\langle v, e_j \rangle|^2 \le s_1^2 \sum_{j=1}^m |\langle v, e_j \rangle|^2 \le s_1^2 \|v\|^2$ by [[Chapter 2 - Orthonormal Bases|Bessel's inequality]]. Because $Te_1 = s_1 f_1$ with $\|e_1\| = \|f_1\| = 1$, the bound $s_1$ is attained on the unit sphere $\{v \in V : \|v\| \le 1\}$.
 
 Because the maximum of $\|Tv\|$ over the closed unit ball $\{v \in V : \|v\| \le 1\}$ always exists and equals $s_1$, the norm of a linear map can be defined intrinsically without referencing singular values:
 $$
@@ -35,7 +35,7 @@ $$
 $$
 
 >[!info]+ Remark: Notation for the Operator Norm
->In Axler's exposition, the operator norm of $T \in \mathcal{L}(V, W)$ is written simply as $\|T\|$ when the context distinguishes it from the vector norm $\|v\|$ on $V$ or $\|w\|$ on $W$. In this text, $\|T\|_{\mathrm{op}}$ is used systematically to separate the operator norm from vector norms and from the Hilbert–Schmidt norm $\|T\|_{\mathrm{HS}}$ introduced in [[Chapter 5 - Singular Value Decomposition]].
+>In Axler's exposition, the operator norm of $T \in \mathcal{L}(V, W)$ is written simply as $\|T\|$ when the context distinguishes it from the vector norm $\|v\|$ on $V$ or $\|w\|$ on $W$. In this text, $\|T\|_{\mathrm{op}}$ is used systematically to separate the operator norm from vector norms and from the [[Chapter 5 - Singular Value Decomposition|Hilbert–Schmidt norm]] $\|T\|_{\mathrm{HS}}$.
 
 The operator norm satisfies the standard norm axioms on the vector space $\mathcal{L}(V, W)$ and induces a natural metric structure:
 $$
@@ -54,7 +54,7 @@ $$
 (see [[Proof of Norm Axioms and Metric Structure of the Operator Norm]])
 
 >[!danger]+ Intuition: Measuring Proximity of Linear Maps
->The operator norm axioms mirror those of an inner product norm ([[Chapter 1 - Inner Products and Norms]]). In particular, the metric $d(S, T) = \|S - T\|_{\mathrm{op}}$ quantifies how closely two linear maps approximate one another across the entire unit ball of $V$: if $\|S - T\|_{\mathrm{op}} < \varepsilon$, then $\|Sv - Tv\| < \varepsilon \|v\|$ for every nonzero $v \in V$.
+>The operator norm axioms mirror those of an [[Chapter 1 - Inner Products and Norms|inner product norm]]. In particular, the metric $d(S, T) = \|S - T\|_{\mathrm{op}}$ quantifies how closely two linear maps approximate one another across the entire unit ball of $V$: if $\|S - T\|_{\mathrm{op}} < \varepsilon$, then $\|Sv - Tv\| < \varepsilon \|v\|$ for every nonzero $v \in V$.
 
 ### Alternative Characterizations and Algebraic Identities
 Several equivalent characterizations of $\|T\|_{\mathrm{op}}$ are indispensable for both theoretical arguments and numerical computation:
@@ -75,8 +75,8 @@ $$
 
 ##### Illustrative Example: Operator Norms of Standard Maps (Axler 7.90)
 - **Identity operator**: If $I \in \mathcal{L}(V)$ is the identity operator on a nonzero inner product space $V$, then $\|Iv\| = \|v\|$ for all $v \in V$, so $\|I\|_{\mathrm{op}} = 1$.
-- **All-ones matrix**: If $T \in \mathcal{L}(\mathbb{F}^n)$ has matrix with respect to the standard basis consisting entirely of $1$'s, then for any $v = (z_1, \dots, z_n) \in \mathbb{F}^n$, Cauchy–Schwarz ([[Chapter 1 - Inner Products and Norms]]) gives $\|Tv\|^2 = n |z_1 + \dots + z_n|^2 \le n^2 \|v\|^2$, with equality at $v = (1/\sqrt{n}, \dots, 1/\sqrt{n})$; hence $\|T\|_{\mathrm{op}} = n$.
-- **Unitarily diagonalizable operator**: If $T \in \mathcal{L}(V)$ has an orthonormal basis of eigenvectors with corresponding eigenvalues $\lambda_1, \dots, \lambda_n$, then by [[Chapter 5 - Singular Value Decomposition]] the singular values of $T$ are $|\lambda_1|, \dots, |\lambda_n|$ sorted in decreasing order, so $\|T\|_{\mathrm{op}} = \max\{|\lambda_1|, \dots, |\lambda_n|\}$.
+- **All-ones matrix**: If $T \in \mathcal{L}(\mathbb{F}^n)$ has matrix with respect to the standard basis consisting entirely of $1$'s, then for any $v = (z_1, \dots, z_n) \in \mathbb{F}^n$, the [[Chapter 1 - Inner Products and Norms|Cauchy–Schwarz inequality]] gives $\|Tv\|^2 = n |z_1 + \dots + z_n|^2 \le n^2 \|v\|^2$, with equality at $v = (1/\sqrt{n}, \dots, 1/\sqrt{n})$; hence $\|T\|_{\mathrm{op}} = n$.
+- **Unitarily diagonalizable operator**: If $T \in \mathcal{L}(V)$ has an orthonormal basis of eigenvectors with corresponding eigenvalues $\lambda_1, \dots, \lambda_n$, then by the [[Chapter 5 - Singular Value Decomposition|singular value decomposition]] the singular values of $T$ are $|\lambda_1|, \dots, |\lambda_n|$ sorted in decreasing order, so $\|T\|_{\mathrm{op}} = \max\{|\lambda_1|, \dots, |\lambda_n|\}$.
 - **Ill-conditioned Hilbert-type operator**: Let $T \in \mathcal{L}(\mathbb{R}^5)$ be the operator whose standard matrix has $(j, k)$-entry $1/(j^2 + k)$ for $1 \le j, k \le 5$. Numerical computation of the singular values of $T$ gives $s_1 \approx 0.8$ and $s_5 \approx 10^{-6}$, so $\|T\|_{\mathrm{op}} \approx 0.8$ and $\|T^{-1}\|_{\mathrm{op}} = 1/s_5 \approx 10^6$; no closed-form radical expression exists for these norms.
 
 Taking the adjoint preserves the operator norm, composition is submultiplicative, and the operator norm satisfies the $C^*$-identity linking $\|T^*T\|_{\mathrm{op}}$ to $\|T\|_{\mathrm{op}}^2$:
@@ -95,7 +95,7 @@ $$
 >[!danger]+ Intuition: Algebraic Compatibility with Adjoints and Composition
 >Applying $\|S(Tv)\| \le \|S\|_{\mathrm{op}} \|Tv\| \le \|S\|_{\mathrm{op}} \|T\|_{\mathrm{op}} \|v\|$ yields submultiplicativity immediately. Combining submultiplicativity with $\|T^*\|_{\mathrm{op}} = \|T\|_{\mathrm{op}}$ gives $\|T^*T\|_{\mathrm{op}} \le \|T\|_{\mathrm{op}}^2$, while evaluating $\langle T^*Tv, v \rangle = \|Tv\|^2$ at a unit vector $v$ maximizing $\|Tv\|$ forces equality. The identity $\|T^*T\|_{\mathrm{op}} = \|T\|_{\mathrm{op}}^2$ is the defining axiom of $C^*$-algebras.
 
-Unlike the Hilbert–Schmidt norm $\|T\|_{\mathrm{HS}}$ ([[Chapter 5 - Singular Value Decomposition]]), the operator norm does not arise from an inner product on $\mathcal{L}(V, W)$ whenever both spaces have dimension at least $2$:
+Unlike the [[Chapter 5 - Singular Value Decomposition|Hilbert–Schmidt norm]] $\|T\|_{\mathrm{HS}}$, the operator norm does not arise from an inner product on $\mathcal{L}(V, W)$ whenever both spaces have dimension at least $2$:
 $$
 \begin{align}
 & \textbf{Proposition: Non-Euclidean Nature of the Operator Norm} \\[5mm]
@@ -107,7 +107,7 @@ $$
 (see [[Proof of Non-Euclidean Nature of the Operator Norm]])
 
 >[!danger]+ Intuition: Failure of the Parallelogram Equality
->By [[Chapter 1 - Inner Products and Norms]], a norm arises from an inner product if and only if it satisfies the parallelogram equality $\|S + T\|_{\mathrm{op}}^2 + \|S - T\|_{\mathrm{op}}^2 = 2(\|S\|_{\mathrm{op}}^2 + \|T\|_{\mathrm{op}}^2)$. Choosing rank-$1$ maps $S$ and $T$ sending orthonormal vectors $e_1, e_2 \in V$ to orthonormal vectors $f_1, f_2 \in W$ gives $\|S\|_{\mathrm{op}} = \|T\|_{\mathrm{op}} = \|S+T\|_{\mathrm{op}} = \|S-T\|_{\mathrm{op}} = 1$, so the left side is $2$ while the right side is $4$.
+>A norm arises from an [[Chapter 1 - Inner Products and Norms|inner product]] if and only if it satisfies the parallelogram equality $\|S + T\|_{\mathrm{op}}^2 + \|S - T\|_{\mathrm{op}}^2 = 2(\|S\|_{\mathrm{op}}^2 + \|T\|_{\mathrm{op}}^2)$. Choosing rank-$1$ maps $S$ and $T$ sending orthonormal vectors $e_1, e_2 \in V$ to orthonormal vectors $f_1, f_2 \in W$ gives $\|S\|_{\mathrm{op}} = \|T\|_{\mathrm{op}} = \|S+T\|_{\mathrm{op}} = \|S-T\|_{\mathrm{op}} = 1$, so the left side is $2$ while the right side is $4$.
 
 ### Openness and Density of Invertible Operators
 The operator norm metric makes it possible to analyze the topological structure of invertible operators inside $\mathcal{L}(V)$. Every invertible operator $S \in \mathcal{L}(V)$ is surrounded by an open ball of invertible operators of radius $1/\|S^{-1}\|_{\mathrm{op}}$, and every operator in $\mathcal{L}(V)$ can be approximated arbitrarily closely by invertible operators:
@@ -153,7 +153,7 @@ $$
 >The eigenvalues of $S^*S$ are $\lambda_1 = 45$ and $\lambda_2 = 5$, so the singular values of $S$ are $s_1 = 3\sqrt{5}$ and $s_2 = \sqrt{5}$.
 >
 >**Step 2: Compute $\|S^{-1}\|_{\mathrm{op}}$ and the invertibility radius $r$.**
->Because $S$ is invertible with positive singular values $s_1, s_2$, the singular values of $S^{-1}$ are $1/s_2 = 1/\sqrt{5}$ and $1/s_1 = 1/(3\sqrt{5})$ ([[Chapter 5 - Singular Value Decomposition]]). Hence
+>Because $S$ is invertible with positive singular values $s_1, s_2$, the [[Chapter 5 - Singular Value Decomposition|singular values]] of $S^{-1}$ are $1/s_2 = 1/\sqrt{5}$ and $1/s_1 = 1/(3\sqrt{5})$. Hence
 >$$
 >\begin{gather}
 >\|S^{-1}\|_{\mathrm{op}} = \frac{1}{\sqrt{5}}, \qquad r = \frac{1}{\|S^{-1}\|_{\mathrm{op}}} = \sqrt{5} \approx 2.236.
@@ -268,13 +268,13 @@ $$
 (see [[Proof of Courant-Fischer Min-Max Characterization of Singular Values]])
 
 >[!danger]+ Intuition: Dimensional Pigeonhole Intersection
->Taking $U = \operatorname{span}(e_{n-k+1}, \dots, e_n)$ spanned by the last $k$ right singular vectors gives $\|T|_U\|_{\mathrm{op}} = s_{n-k+1}$. Conversely, any $k$-dimensional subspace $U \subseteq V$ must intersect the $(n - k + 1)$-dimensional subspace $\operatorname{span}(e_1, \dots, e_{n-k+1})$ nontrivially by dimension counting ([[Chapter 2 - Orthonormal Bases]]), and on any unit vector in that intersection, $\|Tv\| \ge s_{n-k+1}$.
+>Taking $U = \operatorname{span}(e_{n-k+1}, \dots, e_n)$ spanned by the last $k$ right singular vectors gives $\|T|_U\|_{\mathrm{op}} = s_{n-k+1}$. Conversely, any $k$-dimensional subspace $U \subseteq V$ must intersect the $(n - k + 1)$-dimensional subspace $\operatorname{span}(e_1, \dots, e_{n-k+1})$ nontrivially by [[Chapter 2 - Orthonormal Bases|dimension counting]], and on any unit vector in that intersection, $\|Tv\| \ge s_{n-k+1}$.
 
 ---
 # Polar Decomposition and Orthogonal Procrustes Alignment
 
 ### Polar Decomposition
-Every nonzero complex number $z \in \mathbb{C}$ factors in polar form as $z = (z/|z|)\sqrt{\bar{z}z}$, the product of a complex number of modulus $1$ and a nonnegative real number. Because unitary operators generalize complex numbers of modulus $1$ and positive operators generalize nonnegative real numbers ([[Chapter 3 - Positive Operators]], [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]]), every operator $T \in \mathcal{L}(V)$ admits an analogous factorization:
+Every nonzero complex number $z \in \mathbb{C}$ factors in polar form as $z = (z/|z|)\sqrt{\bar{z}z}$, the product of a complex number of modulus $1$ and a nonnegative real number. Because [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|unitary operators]] generalize complex numbers of modulus $1$ and [[Chapter 3 - Positive Operators|positive operators]] generalize nonnegative real numbers, every operator $T \in \mathcal{L}(V)$ admits an analogous factorization:
 $$
 \begin{align}
 & \textbf{Theorem: Polar Decomposition} \\[5mm]
@@ -289,7 +289,7 @@ $$
 >If $Tv = \sum_{j=1}^m s_j \langle v, e_j \rangle f_j$ is an SVD of $T$, extending $e_1, \dots, e_m$ and $f_1, \dots, f_m$ to orthonormal bases $e_1, \dots, e_n$ and $f_1, \dots, f_n$ of $V$ allows defining $S \in \mathcal{L}(V)$ by $Se_j = f_j$. Then $S$ is unitary, while $\sqrt{T^*T}v = \sum_{j=1}^m s_j \langle v, e_j \rangle e_j$ stretches along the $e_j$ axes by $s_j$ (annihilating $e_{m+1}, \dots, e_n$). Composing them gives $S\sqrt{T^*T} = T$. When $T$ is invertible, $m = n$ and the unitary factor $S = T(\sqrt{T^*T})^{-1}$ is unique.
 
 >[!warning]+ Warning: Simultaneous Diagonalization Fails for Non-Normal Operators
->When $\mathbb{F} = \mathbb{C}$ and $T = S\sqrt{T^*T}$ is a polar decomposition of $T \in \mathcal{L}(V)$, [[Chapter 2 - The Spectral Theorem]] and [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization]] guarantee that $S$ has a diagonal matrix with respect to some orthonormal basis of $V$ and $\sqrt{T^*T}$ has a diagonal matrix with respect to some orthonormal basis of $V$. However, there need not exist a *single* orthonormal basis of $V$ that simultaneously diagonalizes both $S$ and $\sqrt{T^*T}$. Simultaneous unitary diagonalizability holds if and only if $T$ is normal: if $T$ is normal, an orthonormal basis of $V$ can be chosen so that both $S$ and $\sqrt{T^*T}$ have diagonal matrices with respect to that basis; conversely, if both have diagonal matrices with respect to the same orthonormal basis, then their product $T = S\sqrt{T^*T}$ has a diagonal matrix with respect to that basis and is therefore normal ([[Chapter 2 - The Spectral Theorem]]).
+>When $\mathbb{F} = \mathbb{C}$ and $T = S\sqrt{T^*T}$ is a polar decomposition of $T \in \mathcal{L}(V)$, the [[Chapter 2 - The Spectral Theorem|spectral theorem]] and [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|unitary operator theory]] guarantee that $S$ has a diagonal matrix with respect to some orthonormal basis of $V$ and $\sqrt{T^*T}$ has a diagonal matrix with respect to some orthonormal basis of $V$. However, there need not exist a *single* orthonormal basis of $V$ that simultaneously diagonalizes both $S$ and $\sqrt{T^*T}$. Simultaneous unitary diagonalizability holds if and only if $T$ is normal: if $T$ is normal, an orthonormal basis of $V$ can be chosen so that both $S$ and $\sqrt{T^*T}$ have diagonal matrices with respect to that basis; conversely, if both have diagonal matrices with respect to the same orthonormal basis, then their product $T = S\sqrt{T^*T}$ has a diagonal matrix with respect to that basis and is therefore [[Chapter 2 - The Spectral Theorem|normal]].
 
 >[!example]- Example: Continuum Mechanics — Polar Decomposition of a 2D Simple-Shear Deformation Gradient
 >In finite-strain elasticity, a two-dimensional simple-shear deformation of a continuum body is governed by the deformation gradient $F \in \mathcal{L}(\mathbb{R}^2)$ with standard matrix
@@ -320,7 +320,7 @@ $$
 >For $\lambda_2 = \frac{1}{4}$, $(F^*F - \frac{1}{4}I)v = \begin{pmatrix} \frac{3}{4} & \frac{3}{2} \\ \frac{3}{2} & 3 \end{pmatrix} v = 0$ gives the unit eigenvector $e_2 = \frac{1}{\sqrt{5}}(-2, 1)^T$.
 >
 >**Step 3: Construct the right stretch operator $U = \sqrt{F^*F}$ and its inverse.**
->By [[Chapter 3 - Positive Operators]], $U v = 2\langle v, e_1 \rangle e_1 + \frac{1}{2}\langle v, e_2 \rangle e_2$, so
+>By the [[Chapter 3 - Positive Operators|square root of a positive operator]], $U v = 2\langle v, e_1 \rangle e_1 + \frac{1}{2}\langle v, e_2 \rangle e_2$, so
 >$$
 >\begin{gather}
 >\mathcal{M}(U) = \frac{2}{5}\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} + \frac{1}{10}\begin{pmatrix} 4 & -2 \\ -2 & 1 \end{pmatrix} = \frac{1}{10}\begin{pmatrix} 8 & 6 \\ 6 & 17 \end{pmatrix}.
@@ -421,7 +421,7 @@ $$
 $$
 
 ##### Illustrative Example: Ellipsoids in $\mathbb{R}^2$ and $\mathbb{R}^3$ (Axler 7.97)
-- When $s_1 = \dots = s_n = 1$, Parseval's identity ([[Chapter 2 - Orthonormal Bases]]) gives $\sum_{j=1}^n |\langle v, f_j \rangle|^2 = \|v\|^2$, so $\mathcal{E}(f_1, \dots, f_n) = B$ for every orthonormal basis $f_1, \dots, f_n$ of $V$.
+- When $s_1 = \dots = s_n = 1$, [[Chapter 2 - Orthonormal Bases|Parseval's identity]] gives $\sum_{j=1}^n |\langle v, f_j \rangle|^2 = \|v\|^2$, so $\mathcal{E}(f_1, \dots, f_n) = B$ for every orthonormal basis $f_1, \dots, f_n$ of $V$.
 - In $\mathbb{R}^2$ with standard basis $f_1, f_2$, the ellipsoid $\mathcal{E}(2f_1, f_2)$ is the open interior of the ellipse $\frac{x_1^2}{4} + x_2^2 < 1$ aligned with the coordinate axes.
 - In $\mathbb{R}^2$ with rotated orthonormal basis $f_1 = \left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right)$ and $f_2 = \left(-\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right)$, the ellipsoid $\mathcal{E}(2f_1, f_2)$ has semi-major axis of length $2$ along $f_1$ and semi-minor axis of length $1$ along $f_2$.
 - In $\mathbb{R}^3$ with standard basis $f_1, f_2, f_3$, the ellipsoid $\mathcal{E}(4f_1, 3f_2, 2f_3)$ is the open region $\frac{x_1^2}{16} + \frac{x_2^2}{9} + \frac{x_3^2}{4} < 1$.
@@ -511,40 +511,40 @@ $$
 
 ```easy-tikz
 title $\text{SVD-Aligned Orthogonal Box Mapping}$
-show x from 0.0 to 11.0 and y from 0.0 to 4.2
+show x from 0.0 to 11.2 and y from 0.0 to 4.2
 no axes
 equal scale
 size 12 x 5
-draw an arrow from (0.3, 1.0) to (3.8, 1.0) in gray, thin
+draw an arrow from (0.3, 1.0) to (4.0, 1.0) in gray, thin
 draw an arrow from (0.8, 0.5) to (0.8, 3.8) in gray, thin
-draw an arrow from (0.8, 1.0) to (1.6, 1.7) in brown, very thick
-draw an arrow from (1.6, 1.7) to (2.7, 2.25) in teal, very thick
-draw an arrow from (1.6, 1.7) to (1.2, 2.5) in orange, very thick
-draw a segment from (2.7, 2.25) to (2.3, 3.05) in teal, dashed
-draw a segment from (1.2, 2.5) to (2.3, 3.05) in orange, dashed
-mark (1.6, 1.7), in brown, large
-mark (2.7, 2.25), in teal, large
-mark (1.2, 2.5), in orange, large
-write "$u$" at (1.25, 1.3) in brown, below
-write "$r_1 e_1$" at (2.75, 2.15) in teal, right
-write "$r_2 e_2$" at (1.15, 2.55) in orange, left
-write "$u + \\Pi(r_1 e_1, r_2 e_2)$" at (2.1, 0.45) in teal, below
-draw an arrow from (3.5, 2.8) to (5.6, 2.8) in purple, very thick
-write "$T$" at (4.55, 2.95) in purple, above
-draw an arrow from (5.7, 1.0) to (10.5, 1.0) in gray, thin
+draw an arrow from (0.8, 1.0) to (1.8, 1.7) in brown, very thick
+draw an arrow from (1.8, 1.7) to (2.9, 2.25) in teal, very thick
+draw an arrow from (1.8, 1.7) to (1.4, 2.5) in orange, very thick
+draw a segment from (2.9, 2.25) to (2.5, 3.05) in teal, dashed
+draw a segment from (1.4, 2.5) to (2.5, 3.05) in orange, dashed
+mark (1.8, 1.7), in brown, large
+mark (2.9, 2.25), in teal, large
+mark (1.4, 2.5), in orange, large
+write "$u$" at (1.35, 1.3) in brown, below
+write "$r_1 e_1$" at (2.95, 2.15) in teal, right
+write "$r_2 e_2$" at (1.4, 2.7) in orange, above
+write "$u + \\Pi(r_1 e_1, r_2 e_2)$" at (2.2, 0.45) in teal, below
+draw an arrow from (3.9, 2.7) to (5.6, 2.7) in purple, very thick
+write "$T$" at (4.75, 2.85) in purple, above
+draw an arrow from (5.7, 1.0) to (10.7, 1.0) in gray, thin
 draw an arrow from (6.2, 0.5) to (6.2, 3.8) in gray, thin
-draw an arrow from (6.2, 1.0) to (7.1, 1.5) in brown, very thick
-draw an arrow from (7.1, 1.5) to (9.1, 2.1) in teal, very thick
-draw an arrow from (7.1, 1.5) to (6.74, 2.7) in orange, very thick
-draw a segment from (9.1, 2.1) to (8.74, 3.3) in teal, dashed
-draw a segment from (6.74, 2.7) to (8.74, 3.3) in orange, dashed
-mark (7.1, 1.5), in brown, large
-mark (9.1, 2.1), in teal, large
-mark (6.74, 2.7), in orange, large
-write "$Tu$" at (6.7, 1.2) in brown, below
-write "$r_1 s_1 f_1$" at (9.15, 2.0) in teal, right
-write "$r_2 s_2 f_2$" at (6.68, 2.75) in orange, left
-write "$Tu + \\Pi(r_1 s_1 f_1, r_2 s_2 f_2)$" at (8.2, 0.45) in purple, below
+draw an arrow from (6.2, 1.0) to (7.3, 1.5) in brown, very thick
+draw an arrow from (7.3, 1.5) to (9.3, 2.1) in teal, very thick
+draw an arrow from (7.3, 1.5) to (6.94, 2.7) in orange, very thick
+draw a segment from (9.3, 2.1) to (8.94, 3.3) in teal, dashed
+draw a segment from (6.94, 2.7) to (8.94, 3.3) in orange, dashed
+mark (7.3, 1.5), in brown, large
+mark (9.3, 2.1), in teal, large
+mark (6.94, 2.7), in orange, large
+write "$Tu$" at (6.85, 1.2) in brown, below
+write "$r_1 s_1 f_1$" at (9.35, 2.0) in teal, right
+write "$r_2 s_2 f_2$" at (7.05, 3.0) in orange, above
+write "$Tu + \\Pi(r_1 s_1 f_1, r_2 s_2 f_2)$" at (8.4, 0.45) in purple, below
 ```
 
 >[!example]- Example: Astrophysics — Phase-Space Ellipsoid and SVD-Aligned Box Mapping under a State-Transition Operator
@@ -592,7 +592,7 @@ write "$Tu + \\Pi(r_1 s_1 f_1, r_2 s_2 f_2)$" at (8.2, 0.45) in purple, below
 ---
 # Spectral Classification of Complex Normal Operators
 
-On a finite-dimensional complex inner product space $V$, every normal operator $T \in \mathcal{L}(V)$ is unitarily diagonalizable by [[Chapter 2 - The Spectral Theorem]], and its singular values equal the absolute values of its eigenvalues ([[Chapter 5 - Singular Value Decomposition]]). Consequently, seven fundamental operator-theoretic properties of $T$ are completely characterized by the subset of $\mathbb{C}$ containing its eigenvalues:
+On a finite-dimensional complex inner product space $V$, every normal operator $T \in \mathcal{L}(V)$ is unitarily diagonalizable by the [[Chapter 2 - The Spectral Theorem|spectral theorem]], and its [[Chapter 5 - Singular Value Decomposition|singular values]] equal the absolute values of its eigenvalues. Consequently, seven fundamental operator-theoretic properties of $T$ are completely characterized by the subset of $\mathbb{C}$ containing its eigenvalues:
 $$
 \begin{align}
 & \textbf{Theorem: Spectral Classification of Complex Normal Operators} \\[5mm]
@@ -624,12 +624,15 @@ $$
 >Because $T$ is normal on a complex inner product space, $T$ is represented by a diagonal matrix $\operatorname{diag}(\lambda_1, \dots, \lambda_n)$ with respect to an orthonormal eigenbasis, and $T^*$ is represented by $\operatorname{diag}(\overline{\lambda_1}, \dots, \overline{\lambda_n})$. Every algebraic relation between $T$ and $T^*$—such as $T^* = T$, $T^* = -T$, $T^2 = T$, or $T^*T = I$—reduces entrywise to the corresponding scalar equation $\overline{\lambda_j} = \lambda_j$, $\overline{\lambda_j} = -\lambda_j$, $\lambda_j^2 = \lambda_j$, or $|\lambda_j|^2 = 1$. For (g), $\|T\|_{\mathrm{op}}$ equals the largest singular value of $T$, which for a complex normal operator is $\max_j |\lambda_j|$.
 
 ```easy-tikz
-title $\text{Spectral Classification Regions in } \mathbb{C} \text{ for Normal Operators}$
+title $\text{Spectral Regions in } \mathbb{C} \text{ for Normal Operators}$
 show x from 0.0 to 15.0 and y from 0.0 to 7.2
 no axes
 equal scale
 size 14 x 7
-draw a rectangle from (0.6, 4.0) to (3.0, 6.4) in teal, dashed
+draw a segment from (0.6, 4.0) to (3.0, 4.0) in teal, dashed
+draw a segment from (3.0, 4.0) to (3.0, 6.4) in teal, dashed
+draw a segment from (3.0, 6.4) to (0.6, 6.4) in teal, dashed
+draw a segment from (0.6, 6.4) to (0.6, 4.0) in teal, dashed
 draw an arrow from (0.6, 5.2) to (3.0, 5.2) in gray, thin
 draw an arrow from (1.8, 4.0) to (1.8, 6.4) in gray, thin
 plot hole(t) = (1.8 + 0.12*cos(t), 5.2 + 0.12*sin(t)), from t = 0 to 6.283185, in teal, thick
@@ -646,7 +649,7 @@ draw an arrow from (11.4, 5.2) to (13.8, 5.2) in gray, thin
 draw an arrow from (12.6, 4.0) to (12.6, 6.4) in gray, thin
 mark (12.6, 5.2), in red, large
 mark (13.45, 5.2), in red, large
-write "$0$" at (12.52, 5.32) in red, left
+write "$0$" at (12.35, 5.32) in red, above
 write "$1$" at (13.45, 5.32) in red, above
 write "$\\text{Projection: } \\{0, 1\\}$" at (12.6, 3.85) in red, below
 draw an arrow from (2.4, 1.9) to (4.8, 1.9) in gray, thin

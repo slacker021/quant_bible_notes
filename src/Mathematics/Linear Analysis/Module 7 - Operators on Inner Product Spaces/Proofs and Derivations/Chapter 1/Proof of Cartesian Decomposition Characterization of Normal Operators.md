@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{F}$ ([[Chapter 1 - Inner Products and Norms]]), and let $T \in \mathcal{L}(V)$ be a linear operator with adjoint $T^* \in \mathcal{L}(V)$ ([[Chapter 1 - Self-Adjoint and Normal Operators]]). An operator $B \in \mathcal{L}(V)$ is called *skew-adjoint* (or *skew*) if $B^* = -B$. Taking $V = \mathbb{R}^2$ with the Euclidean inner product and $T(x_1, x_2) := (2x_1 - 3x_2, 3x_1 + 2x_2)$—a normal operator decomposing as $T = A + B$ with commuting self-adjoint $A = 2I$ and skew-adjoint $B(x_1, x_2) = (-3x_2, 3x_1)$, and over $\mathbb{C}^2$ as $T = A + iB_0$ with commuting self-adjoint $A = 2I$ and $B_0 = -iB$—supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, let $V$ be a nonzero finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product space]] over $\mathbb{F}$, and let $T \in \mathcal{L}(V)$ be a linear operator with [[Chapter 1 - Self-Adjoint and Normal Operators|adjoint]] $T^* \in \mathcal{L}(V)$. An operator $B \in \mathcal{L}(V)$ is called *skew-adjoint* (or *skew*) if $B^* = -B$. Taking $V = \mathbb{R}^2$ with the Euclidean inner product and $T(x_1, x_2) := (2x_1 - 3x_2, 3x_1 + 2x_2)$—a normal operator decomposing as $T = A + B$ with commuting self-adjoint $A = 2I$ and skew-adjoint $B(x_1, x_2) = (-3x_2, 3x_1)$, and over $\mathbb{C}^2$ as $T = A + iB_0$ with commuting self-adjoint $A = 2I$ and $B_0 = -iB$—supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses.
 
 ---
 ### General Characterization over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$
@@ -11,7 +11,7 @@ $$
 A := \frac{T + T^*}{2}, \qquad B := \frac{T - T^*}{2}. \tag{1}
 \end{gather}
 $$
-   By linearity of operator addition and scalar multiplication, $A + B = \frac{T + T^*}{2} + \frac{T - T^*}{2} = T$. Using additivity, real scalar homogeneity, and the involution $(T^*)^* = T$ of the adjoint ([[Chapter 1 - Self-Adjoint and Normal Operators]]):
+   By linearity of operator addition and scalar multiplication, $A + B = \frac{T + T^*}{2} + \frac{T - T^*}{2} = T$. Using additivity, real scalar homogeneity, and the involution $(T^*)^* = T$ of [[Chapter 1 - Self-Adjoint and Normal Operators|the adjoint]]:
 $$
 A^* = \frac{T^* + (T^*)^*}{2} = \frac{T^* + T}{2} = A, \qquad B^* = \frac{T^* - (T^*)^*}{2} = \frac{T^* - T}{2} = -B,
 $$
@@ -33,7 +33,7 @@ $$
 
 ---
 ### Complex Cartesian Decomposition ($\mathbb{F} = \mathbb{C}$)
-Assume $\mathbb{F} = \mathbb{C}$. For any operator $B \in \mathcal{L}(V)$, define $B_0 := -iB \in \mathcal{L}(V)$ so that $B = iB_0$. By conjugate homogeneity of the adjoint ([[Chapter 1 - Self-Adjoint and Normal Operators]]),
+Assume $\mathbb{F} = \mathbb{C}$. For any operator $B \in \mathcal{L}(V)$, define $B_0 := -iB \in \mathcal{L}(V)$ so that $B = iB_0$. By [[Chapter 1 - Self-Adjoint and Normal Operators|conjugate homogeneity of the adjoint]],
 $$
 B_0^* = \overline{(-i)}B^* = iB^*.
 $$

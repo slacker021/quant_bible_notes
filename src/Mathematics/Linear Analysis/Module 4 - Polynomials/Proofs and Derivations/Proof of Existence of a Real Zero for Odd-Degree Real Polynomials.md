@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $p \in \mathcal{P}(\mathbb{R})$ be a polynomial with real coefficients whose degree $n := \deg p$ is an odd positive integer ($n = 2k + 1$ for some integer $k \ge 0$) ([[Chapter 1 - Span and Linear Independence]], [[Proof of Structure and Dimensionality of Polynomial Spaces]]). Taking $p(x) := x^3 + x - 2 \in \mathcal{P}(\mathbb{R})$ ($\deg p = 3$, with real zero $x = 1$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $p \in \mathcal{P}(\mathbb{R})$ be a [[Chapter 1 - Span and Linear Independence|polynomial]] with real coefficients whose [[Proof of Structure and Dimensionality of Polynomial Spaces|degree]] $n := \deg p$ is an odd positive integer ($n = 2k + 1$ for some integer $k \ge 0$). Taking $p(x) := x^3 + x - 2 \in \mathcal{P}(\mathbb{R})$ ($\deg p = 3$, with real zero $x = 1$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Parity Argument on the Real Irreducible Factorization
-Because $n = \deg p$ is odd and positive, $n \ge 1$, so $p$ is nonconstant. Applying [[Proof of Unique Irreducible Factorization of Polynomials over R]] yields a factorization over $\mathbb{R}$:
+Because $n = \deg p$ is odd and positive, $n \ge 1$, so $p$ is nonconstant. By the [[Proof of Unique Irreducible Factorization of Polynomials over R|unique irreducible factorization of polynomials over $\mathbb{R}$]], $p$ admits a factorization:
 $$
 \begin{gather}
 p(x) = c(x - \lambda_1)\cdots(x - \lambda_m)(x^2 + b_1 x + c_1)\cdots(x^2 + b_M x + c_M) \qquad \forall x \in \mathbb{R}, \tag{1}

@@ -69,24 +69,29 @@ $$
 
 ##### Box Localization and Fiberwise Sign-Change Construction
 ```easy-tikz
-title $\text{Box Localization } I_x \times I_y \subset B\bigl((x_0, y_0); 2\beta\bigr) \text{ and Fiberwise Root } y = f(x)$
+title $I_x \times I_y \subset B\bigl((x_0, y_0); 2\beta\bigr) \text{ and } y = f(x)$
 xlabel $x$
 ylabel $y$
 show x from 0.0 to 9.6 and y from 0.0 to 6.4
 axes on the edges
 size 12 x 8
-draw a circle at (4.8, 3.2) with radius 2.8, in teal, thick
-draw a rectangle from (3.8, 1.8) to (5.8, 4.6), in orange, very thick
+equal scale
+draw (x - 4.8)^2 + (y - 3.2)^2 = 2.8^2, in teal, thick
+draw a polygon through (3.8, 1.8), (5.8, 1.8), (5.8, 4.6) and (3.8, 4.6), in orange, very thick
 draw a line from (5.45, 1.8) to (5.45, 4.6), in green, dashed
 plot 3.2 + 0.65*(x - 4.8) + 0.14*(x - 4.8)^2 from x = 3.2 to 6.4, in purple, very thick
-draw a point at (4.8, 3.2) with label $(x_0, y_0)$, in teal
-draw a point at (5.45, 3.6817) with label $(x, f(x))$, in purple
-draw a point at (5.45, 4.6) with label $F(x, y_0 + \beta) > 0$, in red
-draw a point at (5.45, 1.8) with label $F(x, y_0 - \beta) < 0$, in brown
-draw a point at (1.9, 5.85) with label $B((x_0, y_0); 2\beta) \subseteq U$, in teal
-draw a point at (2.15, 2.8) with label $I_x \times I_y \; (\alpha < \beta)$, in orange
-draw a point at (6.4, 4.0) with label $y = f(x) \; (F = 0)$, in purple
-draw a point at (5.45, 2.45) with label $\partial_y F > 0 \text{ on fiber}$, in green
+mark (4.8, 3.2) in teal
+mark (5.45, 3.6817) in purple
+mark (5.45, 4.6) in red
+mark (5.45, 1.8) in brown
+write "$(x_0, y_0)$" at (5.5, 2.65) in teal, left
+write "$(x, f(x))$" at (5.5, 3.95) in purple, left
+write "$F(x, y_0 + \beta) > 0$" at (5.3, 4.65) in red
+write "$F(x, y_0 - \\beta) < 0$" at (5.45, 1.62) in brown, below
+write "$B((x_0, y_0); 2\beta) \subseteq U$" at (3.2, 5.55) in teal, left
+write "$I_x \times I_y \; (\alpha < \beta)$" at (2.4, 4) in orange, center
+write "$y = f(x) \; (F = 0)$" at (6.4, 4.7) in purple, right
+write "$\partial_y F > 0 \text{ on fiber}$" at (5.7, 3.10) in green, right
 ```
 
 >[!danger]+ Intuition: Trapping a Unique Monotone Root Inside an Open Rectangle
@@ -256,27 +261,30 @@ $$
 
 ##### Regular Level Curve, Tangent Line, and Normal Gradient
 ```easy-tikz
-title $\text{Regular Level Curve } F(x) = c\text{, Tangent Line } \langle \nabla F(x_0), x - x_0 \rangle = 0\text{, and Gradient Normal}$
+title $F(x) = c, \langle \nabla F(x_0), x - x_0 \rangle = 0\text{, and Gradient Normal}$
 xlabel $x^1$
 ylabel $x^2$
-show x from 0.0 to 9.0 and y from 0.0 to 6.0
+show x from 0.0 to 9.6 and y from 0.0 to 6.4
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (3.6, 2.8) with radius 2.0, in teal, very thick
-draw a circle at (3.6, 2.8) with radius 1.3, in brown, dashed
-draw a rectangle from (4.0, 3.7) to (5.6, 5.1), in green, dashed
+draw (x - 3.6)^2 + (y - 2.8)^2 = 4.0, in teal, very thick
+draw (x - 3.6)^2 + (y - 2.8)^2 = 1.69, in brown, dashed
+draw a polygon through (4.0, 3.7), (5.6, 3.7), (5.6, 5.1) and (4.0, 5.1), in green, dashed
 draw a line from (3.2, 5.6) to (6.4, 3.2), in orange, very thick
 draw an arrow from (4.8, 4.4) to (5.85, 5.8), in red, very thick
 draw a line from (5.6, 1.5) to (5.6, 4.1), in purple, dashed
 draw an arrow from (5.6, 2.8) to (6.9, 2.8), in purple, very thick
-draw a point at (4.8, 4.4) with label $x_0$, in teal
-draw a point at (5.85, 5.8) with label $\nabla F(x_0) \perp T_{x_0} S_c$, in red
-draw a point at (3.2, 5.6) with label $\langle \nabla F(x_0), x - x_0 \rangle = 0$, in orange
-draw a point at (4.0, 3.55) with label $x^2 = f(x^1)$, in green
-draw a point at (1.75, 4.35) with label $F(x) = c$, in teal
-draw a point at (2.35, 3.35) with label $F(x) = c'$, in brown
-draw a point at (5.6, 2.8) with label $x_1 \; (\partial_2 F = 0)$, in purple
-draw a point at (6.9, 2.8) with label $\nabla F(x_1) \neq 0$, in purple
+mark (4.8, 4.4) in teal
+mark (5.6, 2.8) in purple
+write "$x_0$" at (4.65, 4.25) in teal, below
+write "$\\nabla F(x_0) \\perp T_{x_0} S_c$" at (6.0, 5.8) in red, right
+write "$\\langle \\nabla F(x_0), x - x_0 \\rangle = 0$" at (3.0, 5.7) in orange, above
+write "$x^2 = f(x^1)$" at (5.75, 4.6) in green, right
+write "$F(x) = c$" at (1.95, 4.35) in teal, left
+write "$F(x) = c'$" at (3.6, 2.8) in brown, center
+write "$x_1 \\; (\\partial_2 F = 0)$" at (5.75, 2.25) in purple, right
+write "$\\nabla F(x_1) \\neq 0$" at (7.05, 2.8) in purple, right
 ```
 
 >[!danger]+ Intuition: Freezing Levels Turns the Gradient into the Surface Normal
@@ -646,11 +654,11 @@ $$
 
 ##### Geometric Tangency Duality of the Legendre Transform
 ```easy-tikz
-title $\text{Geometric Duality of the Legendre Transform: } f^*(\xi_0) = \xi_0 x_0 - f(x_0)$
+title $\text{Duality of the Legendre Transform: } f^*(\xi_0) = \xi_0 x_0 - f(x_0)$
 xlabel $x$
 ylabel $y$
 show x from -2.8 to 5.6 and y from -1.8 to 3.8
-axes on the center
+axes in the middle
 size 12 x 8
 plot 0.25*x^2 + 0.5 from x = -2.6 to 3.4, in teal, very thick
 plot 1.3*x from x = -1.2 to 2.85, in green, dashed
@@ -658,14 +666,17 @@ plot 1.3*x - 1.19 from x = -0.35 to 3.75, in orange, very thick
 draw a line from (2.6, 2.19) to (2.6, 3.38), in purple, very thick
 draw a line from (0.0, 0.0) to (0.0, -1.19), in red, very thick
 draw a line from (0.7, 0.6225) to (0.7, 0.91), in brown, dashed
-draw a point at (-2.1, 1.6025) with label $y = f(x)$, in teal
-draw a point at (-1.15, -1.495) with label $y = \xi_0 x$, in green
-draw a point at (3.5, 3.36) with label $y = \xi_0 x - f^*(\xi_0)$, in orange
-draw a point at (2.6, 2.19) with label $\bigl(x_0, f(x_0)\bigr)$, in teal
-draw a point at (2.6, 2.785) with label $f^*(\xi_0) = \xi_0 x_0 - f(x_0)$, in purple
-draw a point at (2.6, 3.38) with label $(x_0, \xi_0 x_0)$, in green
-draw a point at (0.0, -1.19) with label $\bigl(0, -f^*(\xi_0)\bigr)$, in red
-draw a point at (0.7, 0.766) with label $\xi_0 x - f(x) < f^*(\xi_0)$, in brown
+mark (2.6, 2.19) in teal
+mark (2.6, 3.38) in green
+mark (0.0, -1.19) in red
+write "$y = f(x)$" at (-2.05, 1.95) in teal, right
+write "$y = \\xi_0 x$" at (-1.15, -1.15) in green, left
+write "$y = \\xi_0 x - f^*(\\xi_0)$" at (3.62, 3.20) in orange, right
+write "$\\bigl(x_0, f(x_0)\\bigr)$" at (2.72, 1.98) in teal, right
+write "$f^*(\\xi_0) = \\xi_0 x_0 - f(x_0)$" at (3.12, 2.58) in purple, right
+write "$(x_0, \\xi_0 x_0)$" at (2.48, 3.42) in green, left
+write "$\\bigl(0, -f^*(\\xi_0)\\bigr)$" at (0.15, -1.25) in red, right
+write "$\xi_0 x - f(x) < f^*(\xi_0)$" at (1.78, 0.9) in brown, right
 ```
 
 >[!danger]+ Intuition: Trading State Coordinates for Supporting Hyperplane Slopes

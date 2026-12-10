@@ -1,17 +1,17 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m$ and $n$ be positive integers ($m, n \ge 1$), and let $A \in \mathbb{F}^{m, n}$ be a nonzero matrix ($A \neq 0_{m, n}$). Recall from [[Chapter 3 - Matrices]] that the rank of $A$ is its column rank $\dim \operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n})$ in $\mathbb{F}^{m, 1}$ ([[Proof of Vector Space Structure and Dimension of Matrix Spaces]]). Taking $m = 2$, $n = 3$ over $\mathbb{F}$ with $A = \begin{pmatrix} 1_{\mathbb{F}} & 1_{\mathbb{F}} + 1_{\mathbb{F}} & 0_{\mathbb{F}} \\ 1_{\mathbb{F}} & 1_{\mathbb{F}} + 1_{\mathbb{F}} & 0_{\mathbb{F}} \end{pmatrix}$—which is nonzero, has rank $1$, and factors as $A_{j, k} = c_j d_k$ with $(c_1, c_2) = (1_{\mathbb{F}}, 1_{\mathbb{F}}) \in \mathbb{F}^2$ and $(d_1, d_2, d_3) = (1_{\mathbb{F}}, 1_{\mathbb{F}} + 1_{\mathbb{F}}, 0_{\mathbb{F}}) \in \mathbb{F}^3$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously. Note that the argument below applies uniformly at the boundaries $m = 1$ or $n = 1$ as well as for $m, n \ge 2$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m$ and $n$ be positive integers ($m, n \ge 1$), and let $A \in \mathbb{F}^{m, n}$ be a nonzero matrix ($A \neq 0_{m, n}$). Recall from [[Chapter 3 - Matrices|the definition of matrix rank]] that the rank of $A$ is its column rank $\dim \operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n})$ in [[Proof of Vector Space Structure and Dimension of Matrix Spaces|the vector space]] $\mathbb{F}^{m, 1}$. Taking $m = 2$, $n = 3$ over $\mathbb{F}$ with $A = \begin{pmatrix} 1_{\mathbb{F}} & 1_{\mathbb{F}} + 1_{\mathbb{F}} & 0_{\mathbb{F}} \\ 1_{\mathbb{F}} & 1_{\mathbb{F}} + 1_{\mathbb{F}} & 0_{\mathbb{F}} \end{pmatrix}$—which is nonzero, has rank $1$, and factors as $A_{j, k} = c_j d_k$ with $(c_1, c_2) = (1_{\mathbb{F}}, 1_{\mathbb{F}}) \in \mathbb{F}^2$ and $(d_1, d_2, d_3) = (1_{\mathbb{F}}, 1_{\mathbb{F}} + 1_{\mathbb{F}}, 0_{\mathbb{F}}) \in \mathbb{F}^3$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously. Note that the argument below applies uniformly at the boundaries $m = 1$ or $n = 1$ as well as for $m, n \ge 2$.
 
 ---
 ### Forward Direction ($\operatorname{rank}(A) = 1$ Implies Outer-Product Factorization)
-Assume that $\operatorname{rank}(A) = 1$. Because the column rank of $A$ equals $c = 1 \ge 1$, [[Proof of Column-Row Factorization]] guarantees the existence of an $m$-by-$1$ matrix $C \in \mathbb{F}^{m, 1}$ and a $1$-by-$n$ matrix $R \in \mathbb{F}^{1, n}$ such that:
+Assume that $\operatorname{rank}(A) = 1$. Because the column rank of $A$ equals $c = 1 \ge 1$, [[Proof of Column-Row Factorization|column-row factorization]] guarantees the existence of an $m$-by-$1$ matrix $C \in \mathbb{F}^{m, 1}$ and a $1$-by-$n$ matrix $R \in \mathbb{F}^{1, n}$ such that:
 $$
 \begin{gather}
 A = CR \tag{1}
 \end{gather}
 $$
-Define $c := (c_1, \dots, c_m) \in \mathbb{F}^m$ by $c_j := C_{j, 1}$ for each $j \in \{1, \dots, m\}$, and define $d := (d_1, \dots, d_n) \in \mathbb{F}^n$ by $d_k := R_{1, k}$ for each $k \in \{1, \dots, n\}$. By definition of matrix multiplication ([[Chapter 3 - Matrices]]) applied to step 1, for every $j \in \{1, \dots, m\}$ and every $k \in \{1, \dots, n\}$:
+Define $c := (c_1, \dots, c_m) \in \mathbb{F}^m$ by $c_j := C_{j, 1}$ for each $j \in \{1, \dots, m\}$, and define $d := (d_1, \dots, d_n) \in \mathbb{F}^n$ by $d_k := R_{1, k}$ for each $k \in \{1, \dots, n\}$. By [[Chapter 3 - Matrices|the definition of matrix multiplication]] applied to step 1, for every $j \in \{1, \dots, m\}$ and every $k \in \{1, \dots, n\}$:
 $$
 \begin{gather}
 A_{j, k} = (CR)_{j, k} = \sum_{r=1}^1 C_{j, r} R_{r, k} = C_{j, 1} R_{1, k} = c_j d_k \tag{2}
@@ -49,5 +49,5 @@ $$
 \operatorname{span}(u) \subseteq \operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) \tag{6}
 \end{gather}
 $$
-Combining step 5 and step 6 gives $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) = \operatorname{span}(u)$. Because $(u)$ is linearly independent in $\mathbb{F}^{m, 1}$ and spans $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n})$, $(u)$ is a basis of $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n})$ of length $1$. By [[Proof of Invariance of Basis Length]] and the definition of rank ([[Chapter 3 - Matrices]]), $\operatorname{rank}(A) = 1$.
+Combining step 5 and step 6 gives $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) = \operatorname{span}(u)$. Because $(u)$ is linearly independent in $\mathbb{F}^{m, 1}$ and spans $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n})$, $(u)$ is a basis of $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n})$ of length $1$. By [[Proof of Invariance of Basis Length|invariance of basis length]] and [[Chapter 3 - Matrices|the definition of rank]], $\operatorname{rank}(A) = 1$.
 $$\textbf{Q.E.D.}$$

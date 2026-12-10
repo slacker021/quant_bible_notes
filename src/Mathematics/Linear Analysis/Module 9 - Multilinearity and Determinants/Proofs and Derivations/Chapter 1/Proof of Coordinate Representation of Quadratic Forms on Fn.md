@@ -1,13 +1,13 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $n \in \mathbb{Z}_{\ge 1}$ be a positive integer, let $(e_1, \dots, e_n)$ denote the standard basis of $\mathbb{F}^n$ ([[Chapter 2 - Bases]]), and let $q : \mathbb{F}^n \to \mathbb{F}$ be a function.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $n \in \mathbb{Z}_{\ge 1}$ be a positive integer, let $(e_1, \dots, e_n)$ denote the [[Chapter 2 - Bases|standard basis]] of $\mathbb{F}^n$, and let $q : \mathbb{F}^n \to \mathbb{F}$ be a function.
 
 As an explicit **Non-Vacuity Witness**, for $n = 2$, the function $q_0(x_1, x_2) := x_1^2 - 3x_1 x_2 + 5x_2^2$ equals $q_{\beta_0}$ for the bilinear form $\beta_0((x_1, x_2), (y_1, y_2)) := x_1 y_1 - 3x_1 y_2 + 5x_2 y_2$, and has the coordinate representation $\sum_{k=1}^2 \sum_{j=1}^2 A_{j, k} x_j x_k$ with $A = \begin{pmatrix} 1 & -3 \\ 0 & 5 \end{pmatrix} \in \mathbb{F}^{2 \times 2}$.
 
 ---
 ### Quadratic Form Implies Coordinate Representation
-Suppose $q$ is a quadratic form on $\mathbb{F}^n$. By definition ([[Chapter 1 - Bilinear Forms and Quadratic Forms]]), there exists a bilinear form $\beta \in (\mathbb{F}^n)^{(2)}$ such that $q = q_\beta$, meaning $q(v) = \beta(v, v)$ for all $v \in \mathbb{F}^n$. Let $A := \mathcal{M}(\beta, (e_1, \dots, e_n)) \in \mathbb{F}^{n \times n}$, so that $A_{j, k} = \beta(e_j, e_k)$ for all $j, k \in \{1, \dots, n\}$. For every $(x_1, \dots, x_n) = \sum_{j=1}^n x_j e_j \in \mathbb{F}^n$, bilinearity of $\beta$ yields
+Suppose $q$ is a quadratic form on $\mathbb{F}^n$. By the [[Chapter 1 - Bilinear Forms and Quadratic Forms|definition of a quadratic form]], there exists a bilinear form $\beta \in (\mathbb{F}^n)^{(2)}$ such that $q = q_\beta$, meaning $q(v) = \beta(v, v)$ for all $v \in \mathbb{F}^n$. Let $A := \mathcal{M}(\beta, (e_1, \dots, e_n)) \in \mathbb{F}^{n \times n}$, so that $A_{j, k} = \beta(e_j, e_k)$ for all $j, k \in \{1, \dots, n\}$. For every $(x_1, \dots, x_n) = \sum_{j=1}^n x_j e_j \in \mathbb{F}^n$, bilinearity of $\beta$ yields
 $$
 \begin{gather}
 q(x_1, \dots, x_n) = \beta\left(\sum_{j=1}^n x_j e_j, \sum_{k=1}^n x_k e_k\right) = \sum_{k=1}^n \sum_{j=1}^n x_j x_k \beta(e_j, e_k) = \sum_{k=1}^n \sum_{j=1}^n A_{j, k} x_j x_k. \tag{1}

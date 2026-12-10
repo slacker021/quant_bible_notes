@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} = \mathbb{R}$ denote the real scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional nonzero real vector space of dimension $n := \dim V \ge 1$ ([[Chapter 3 - Dimension]]), and let $\rho \in V^{(2)}_{\mathrm{sym}}$ be a symmetric bilinear form on $V$ with associated quadratic form $q := q_\rho : V \to \mathbb{R}$ given by $q(v) = \rho(v, v)$ ([[Chapter 1 - Bilinear Forms and Quadratic Forms]]). Suppose $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ are two bases of $V$ ([[Chapter 2 - Bases]]) with respect to which
+Let $\mathbb{F} = \mathbb{R}$ denote the [[Chapter 1 - Formal Vector Fields|real scalar field]], let $V$ be a finite-dimensional nonzero real vector space of [[Chapter 3 - Dimension|dimension]] $n := \dim V \ge 1$, and let $\rho \in V^{(2)}_{\mathrm{sym}}$ be a [[Chapter 1 - Bilinear Forms and Quadratic Forms|symmetric bilinear form]] on $V$ with associated quadratic form $q := q_\rho : V \to \mathbb{R}$ given by $q(v) = \rho(v, v)$. Suppose $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ are two [[Chapter 2 - Bases|bases]] of $V$ with respect to which
 $$\mathcal{M}(\rho, (e_1, \dots, e_n)) = \operatorname{diag}(\lambda_1, \dots, \lambda_n), \qquad \mathcal{M}(\rho, (f_1, \dots, f_n)) = \operatorname{diag}(\mu_1, \dots, \mu_n)$$
 for scalars $\lambda_1, \dots, \lambda_n, \mu_1, \dots, \mu_n \in \mathbb{R}$.
 
@@ -21,7 +21,7 @@ $$
 Define the subspaces
 $$V_e^+ := \operatorname{span}\{e_j : j \in P_e\}, \qquad V_e^{\le 0} := \operatorname{span}\{e_j : j \in N_e \cup Z_e\},$$
 $$V_f^+ := \operatorname{span}\{f_k : k \in P_f\}, \qquad V_f^{\le 0} := \operatorname{span}\{f_k : k \in N_f \cup Z_f\},$$
-where the span of an empty list is $\{0_V\}$ ([[Chapter 1 - Span and Linear Independence]]). Because $(e_1, \dots, e_n)$ is linearly independent, every sublist of $(e_1, \dots, e_n)$ is linearly independent ([[Proof of Elementary Characterizations of Linear Independence]]) and spans its own span, hence forms a basis of that span ([[Chapter 2 - Bases]]). The same holds for $(f_1, \dots, f_n)$. Consequently, by [[Chapter 3 - Dimension]],
+where the [[Chapter 1 - Span and Linear Independence|span]] of an empty list is $\{0_V\}$. Because $(e_1, \dots, e_n)$ is linearly independent, every sublist of $(e_1, \dots, e_n)$ is [[Proof of Elementary Characterizations of Linear Independence|linearly independent]] and spans its own span, hence forms a [[Chapter 2 - Bases|basis]] of that span. The same holds for $(f_1, \dots, f_n)$. Consequently, by [[Chapter 3 - Dimension|the definition of dimension]],
 $$
 \begin{gather}
 \dim V_e^+ = n_+, \qquad \dim V_e^{\le 0} = n_- + n_0 = n - n_+, \tag{2}
@@ -48,7 +48,7 @@ q(v) = \rho(v, v) = \sum_{k \in N_f \cup Z_f} \mu_k y_k^2 \le 0 \qquad \forall v
 \end{gather}
 $$
 
-Consider the intersection $V_e^+ \cap V_f^{\le 0}$. If $v \in V_e^+ \cap V_f^{\le 0}$ were nonzero, then step 4 would yield $q(v) > 0$ while step 5 would yield $q(v) \le 0$, a contradiction. Hence $V_e^+ \cap V_f^{\le 0} = \{0_V\}$, so $\dim(V_e^+ \cap V_f^{\le 0}) = 0$. Because $V_e^+ + V_f^{\le 0}$ is a subspace of $V$, [[Proof of Monotonicity of Subspace Dimension]] gives $\dim(V_e^+ + V_f^{\le 0}) \le \dim V = n$. Applying [[Proof of the Dimension Formula for the Sum of Two Subspaces]] yields
+Consider the intersection $V_e^+ \cap V_f^{\le 0}$. If $v \in V_e^+ \cap V_f^{\le 0}$ were nonzero, then step 4 would yield $q(v) > 0$ while step 5 would yield $q(v) \le 0$, a contradiction. Hence $V_e^+ \cap V_f^{\le 0} = \{0_V\}$, so $\dim(V_e^+ \cap V_f^{\le 0}) = 0$. Because $V_e^+ + V_f^{\le 0}$ is a subspace of $V$, [[Proof of Monotonicity of Subspace Dimension|monotonicity of subspace dimension]] gives $\dim(V_e^+ + V_f^{\le 0}) \le \dim V = n$. Applying [[Proof of the Dimension Formula for the Sum of Two Subspaces|the dimension formula for the sum of two subspaces]] yields
 $$
 \begin{gather}
 \dim V_e^+ + \dim V_f^{\le 0} = \dim(V_e^+ + V_f^{\le 0}) + \dim(V_e^+ \cap V_f^{\le 0}) \le n + 0 = n. \tag{6}
@@ -65,7 +65,7 @@ $$
 
 ---
 ### Equality of Negative and Zero Counts
-Because $V^{(2)}_{\mathrm{sym}}$ is a subspace of $V^{(2)}$ ([[Proof of Direct-Sum Decomposition of Bilinear Forms into Symmetric and Alternating Parts]]), $-\rho \in V^{(2)}_{\mathrm{sym}}$. Its matrices with respect to $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ are $\operatorname{diag}(-\lambda_1, \dots, -\lambda_n)$ and $\operatorname{diag}(-\mu_1, \dots, -\mu_n)$, respectively. Applying step 7 to $-\rho$ shows that the number of positive diagonal entries of $-\rho$ in the two bases coincide. Because $-\lambda_j > 0$ if and only if $\lambda_j < 0$ (and $-\mu_k > 0$ if and only if $\mu_k < 0$), it follows that
+Because $V^{(2)}_{\mathrm{sym}}$ is a [[Proof of Direct-Sum Decomposition of Bilinear Forms into Symmetric and Alternating Parts|subspace]] of $V^{(2)}$, $-\rho \in V^{(2)}_{\mathrm{sym}}$. Its matrices with respect to $(e_1, \dots, e_n)$ and $(f_1, \dots, f_n)$ are $\operatorname{diag}(-\lambda_1, \dots, -\lambda_n)$ and $\operatorname{diag}(-\mu_1, \dots, -\mu_n)$, respectively. Applying step 7 to $-\rho$ shows that the number of positive diagonal entries of $-\rho$ in the two bases coincide. Because $-\lambda_j > 0$ if and only if $\lambda_j < 0$ (and $-\mu_k > 0$ if and only if $\mu_k < 0$), it follows that
 $$
 \begin{gather}
 n_- = m_-. \tag{8}

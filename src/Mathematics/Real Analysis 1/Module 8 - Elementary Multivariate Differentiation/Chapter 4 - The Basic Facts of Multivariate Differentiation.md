@@ -92,27 +92,33 @@ $$
 
 ##### Slit Domain, Path-Connected Constancy, and Disconnected Coordinate Slices
 ```easy-tikz
-title $\text{Slit Domain } G_0 = \mathbb{R}^2 \setminus \{x^1 \ge 0, x^2 = 0\}\text{: MVT, Path Constancy, and Disconnected Slice}$
+title $G_0 = \mathbb{R}^2 \setminus \{x^1 \ge 0, x^2 = 0\}$
 xlabel $x^1$
 ylabel $x^2$
 show x from -3.5 to 4.8 and y from -2.6 to 2.8
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (-1.8, 1.0) with radius 1.1, in teal, thick
+draw (x + 1.8)^2 + (y - 1.0)^2 = 1.21, in teal, thick
 draw an arrow from (-2.4, 0.7) to (-1.1, 1.45), in orange, very thick
-draw a point at (-1.75, 1.075) with label $\xi \in (x_0, x_0 + h)$, in orange
-draw a point at (-2.5, 1.85) with label $B(x_0; r) \subseteq G_0$, in teal
+mark (-1.75, 1.075) in orange
+write "$\xi \in (x_0, x_0 + h)$" at (-2.4, 0.65) in orange, below
+write "$B(x_0; r) \\subseteq G_0$" at (-1.8, 2.18) in teal, above
 draw a line from (0.0, 0.0) to (4.5, 0.0), in red, very thick
-draw a point at (3.2, -0.3) with label $\text{Slit } \{(x^1, 0) \mid x^1 \ge 0\} \notin G_0$, in red
+write "$\text{Slit } \{x^1 \ge 0,\, x^2 = 0\} \notin G_0$" at (2.55, 0.5) in red, below
 draw a line from (2.2, -1.5) to (0.2, -1.4), in purple, very thick
 draw a line from (0.2, -1.4) to (-0.8, 0.0), in purple, very thick
 draw a line from (-0.8, 0.0) to (0.2, 1.4), in purple, very thick
 draw an arrow from (0.2, 1.4) to (2.2, 1.5), in purple, very thick
-draw a point at (-0.95, -0.75) with label $\text{Path } \Gamma \subset G_0 \text{ (if } df \equiv 0\text{)}$, in purple
+write "$\text{Path } \Gamma \subset G_0 \text{ (if } df \equiv 0\text{)}$" at (-0.25, -1.0) in purple, left
 draw a line from (2.2, -2.35) to (2.2, -0.15), in green, dashed
 draw a line from (2.2, 0.15) to (2.2, 2.35), in green, dashed
-draw a point at (2.2, 1.5) with label $p_+ = (2.2, 1.5) \;\; (\partial_2 f_0 \equiv 0,\; f_0 > 0)$, in green
-draw a point at (2.2, -1.5) with label $p_- = (2.2, -1.5) \;\; (\text{Disconnected slice } I_2,\; f_0 < 0)$, in green
+mark (2.2, 1.5) in green
+write "$p_+ = (2.2, 1.5)$" at (2.32, 1.65) in green, right
+write "$(\\partial_2 f_0 \\equiv 0,\\; f_0 > 0)$" at (2.32, 1.25) in green, right
+mark (2.2, -1.5) in green
+write "$p_- = (2.2, -1.5)$" at (2.32, -1.35) in green, right
+write "$(\text{Disconnected } I_2,\; f_0 < 0)$" at (1, -1.9) in green, right
 ```
 
 ### Continuous Partial Derivatives Imply Differentiability
@@ -259,23 +265,32 @@ $$
 title $\text{Clairaut–Schwarz Finite-Difference Rectangle in } B(x; r) \subseteq G$
 xlabel $x^i$
 ylabel $x^j$
-show x from -0.5 to 8.5 and y from -0.5 to 6.5
+show x from 0 to 11.5 and y from -0.32 to 6.68
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (3.8, 3.0) with radius 2.75, in teal, thick
-draw a point at (1.75, 5.15) with label $B(x; r) \subseteq G$, in teal
+draw (x - 3.8)^2 + (y - 3.0)^2 = 7.5625, in teal, thick
+write "$B(x; r) \\subseteq G$" at (2.1, 5.45) in teal, above
 draw an arrow from (2.2, 1.6) to (5.6, 1.6), in orange, very thick
 draw an arrow from (2.2, 1.6) to (2.2, 4.4), in green, very thick
 draw a line from (5.6, 1.6) to (5.6, 4.4), in orange, dashed
 draw a line from (2.2, 4.4) to (5.6, 4.4), in green, dashed
-draw a line from (3.3, 1.6) to (3.3, 4.4), in red, dotted
-draw a line from (2.2, 3.55) to (5.6, 3.55), in pink, dotted
-draw a point at (2.2, 1.6) with label $x$, in teal
-draw a point at (5.6, 1.6) with label $x + h^i e_i$, in orange
-draw a point at (2.2, 4.4) with label $x + h^j e_j$, in green
-draw a point at (5.6, 4.4) with label $x + h^i e_i + h^j e_j$, in purple
-draw a point at (3.3, 2.35) with label $\partial_{ji} f(x + \theta_1 h^i e_i + \theta_2 h^j e_j)$, in red
-draw a point at (4.65, 3.55) with label $\partial_{ij} f(x + \tilde{\theta}_1 h^i e_i + \tilde{\theta}_2 h^j e_j)$, in pink
+draw a line from (3.3, 1.6) to (3.3, 4.4), in red, dashed
+draw a line from (2.2, 3.55) to (5.6, 3.55), in pink, dashed
+mark (2.2, 1.6) in teal
+write "$x$" at (2.05, 1.45) in teal, left
+mark (5.6, 1.6) in orange
+write "$x + h^i e_i$" at (4.4, 1.5) in orange, below
+mark (2.2, 4.4) in green
+write "$x + h^j e_j$" at (3, 4.5) in green
+mark (5.6, 4.4) in purple
+write "$x + h^i e_i + h^j e_j$" at (6.35, 4.5) in purple, right
+mark (3.3, 2.35) in red
+write "$p_1$" at (3.15, 2.35) in red, left
+write "$p_1:\\; \\partial_{ji} f(x + \\theta_1 h^i e_i + \\theta_2 h^j e_j)$" at (6.8, 2.35) in red, right
+mark (4.65, 3.55) in pink
+write "$p_2$" at (4.65, 3.75) in pink, above
+write "$p_2:\; \partial_{ij} f(x + \tilde{\theta}_1 h^i e_i + \tilde{\theta}_2 h^j e_j)$" at (8.15, 3.65) in magenta, right
 ```
 
 A sharper asymmetric formulation due to Hermann Amandus Schwarz shows that one need not assume in advance that both mixed partials exist and are continuous: existence of $\partial_i f$, $\partial_j f$, and just one mixed partial $\partial_{ji} f$ on a neighborhood $U$ of $x$, together with continuity of that single mixed partial at $x$, already guarantees existence and equality of the opposite mixed partial $\partial_{ij} f(x)$ at $x$: 
@@ -705,22 +720,23 @@ $$
 (see [[Proof of Failure of Linewise Directional Tests for Multivariate Extrema]])
 
 ```easy-tikz
-title $\text{Peano Saddle Wedge } (x^2 - (x^1)^2)(x^2 - 3(x^1)^2) < 0 \text{ vs. Straight Lines}$
+title $(x^2 - (x^1)^2)(x^2 - 3(x^1)^2) < 0 \text{ vs. Straight Lines}$
 xlabel $x^1$
 ylabel $x^2$
-show x from -1.5 to 2.0 and y from -0.4 to 1.9
-axes on the center
+show x from -1.6 to 2.5 and y from -0.4 to 2.1
+axes in the middle
 size 12 x 8
 plot x^2 from x = -1.3 to 1.3, in teal, very thick
 plot 3*x^2 from x = -0.78 to 0.78, in orange, very thick
 plot 2*x^2 from x = -0.95 to 0.95, in red, dashed
 plot 1.2*x from x = -0.28 to 1.25, in green, thick
 plot -0.8*x from x = -1.25 to 0.42, in purple, thick
-draw a point at (0.0, 0.0) with label $(0, 0)$, in purple
-draw a point at (0.7, 0.98) with label $x^2 = 2(x^1)^2 \;\; (f = -(x^1)^4 < 0)$, in red
-draw a point at (0.2, 0.24) with label $x^2 = m x^1 \;\; (f > 0 \text{ near } 0)$, in green
-draw a point at (-0.7, 1.47) with label $x^2 = 3(x^1)^2 \;\; (f = 0)$, in orange
-draw a point at (1.15, 1.3225) with label $x^2 = (x^1)^2 \;\; (f = 0)$, in teal
+mark (0.0, 0.0) in purple
+write "$(0, 0)$" at (0.35, -0.3) in purple, left
+write "$x^2 = 2(x^1)^2 \; (f = -(x^1)^4 < 0)$" at (0.42, 1.92) in red, right
+write "$x^2 = m x^1 \; (f > 0 \text{ near } 0)$" at (1.05, 1.77) in green, right
+write "$x^2 = 3(x^1)^2 \\; (f = 0)$" at (-0.78, 1.86) in orange, above
+write "$x^2 = (x^1)^2 \\; (f = 0)$" at (1.02, 0.85) in teal, right
 ```
 
 ### Sylvester's Criterion and Global Extrema Under Coercivity

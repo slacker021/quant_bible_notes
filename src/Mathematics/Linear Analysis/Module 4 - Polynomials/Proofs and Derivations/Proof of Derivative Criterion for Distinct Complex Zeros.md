@@ -1,9 +1,9 @@
 ---
 dg-publish: true
 ---
-Let $m \in \mathbb{N}$ ($m \ge 1$) be a positive integer, and let $p \in \mathcal{P}(\mathbb{C})$ satisfy $\deg p = m$ ([[Chapter 1 - Span and Linear Independence]], [[Proof of Structure and Dimensionality of Polynomial Spaces]]), with formal derivative $p' \in \mathcal{P}(\mathbb{C})$. Taking $m = 2$ and $p(z) := z^2 - 1 = (z - 1)(z + 1)$—which has $2$ distinct zeros $\pm 1$ and $p'(z) = 2z$, sharing no common zero with $p$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $m \in \mathbb{N}$ ($m \ge 1$) be a positive integer, and let $p \in \mathcal{P}(\mathbb{C})$ be a [[Chapter 1 - Span and Linear Independence|polynomial]] of [[Proof of Structure and Dimensionality of Polynomial Spaces|degree]] $\deg p = m$, with formal derivative $p' \in \mathcal{P}(\mathbb{C})$. Taking $m = 2$ and $p(z) := z^2 - 1 = (z - 1)(z + 1)$—which has $2$ distinct zeros $\pm 1$ and $p'(z) = 2z$, sharing no common zero with $p$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
-By [[Proof of Unique Linear Factorization of Complex Polynomials]], $p$ admits a unique complex linear factorization:
+By [[Proof of Unique Linear Factorization of Complex Polynomials|unique linear factorization of complex polynomials]], $p$ admits a unique complex linear factorization:
 $$
 \begin{gather}
 p(z) = c(z - \lambda_1)(z - \lambda_2)\cdots(z - \lambda_m) \qquad \forall z \in \mathbb{C}, \tag{1}
@@ -21,7 +21,7 @@ p(z) = (z - \lambda)^k q(z) \qquad \forall z \in \mathbb{C}, \tag{2}
 $$
 where $q(z) := c \prod_{\lambda_j \neq \lambda} (z - \lambda_j) \in \mathcal{P}(\mathbb{C})$ (taking $q(z) := c$ if $k = m$). Crucially, every factor of $q$ is nonzero at $z = \lambda$, so $q(\lambda) \neq 0$.
 
-A short induction on $k \ge 1$ using the product rule (item 2 of [[Proof of Linearity and Product Rule for Formal Polynomial Differentiation]]) and $(z - \lambda)' = 1$ gives $\big((z - \lambda)^k\big)' = k(z - \lambda)^{k-1}$ for all $k \ge 1$ (with $(z - \lambda)^0 := 1$). Applying the product rule to step 2 therefore yields:
+A short induction on $k \ge 1$ using the [[Proof of Linearity and Product Rule for Formal Polynomial Differentiation|product rule]] and $(z - \lambda)' = 1$ gives $\big((z - \lambda)^k\big)' = k(z - \lambda)^{k-1}$ for all $k \ge 1$ (with $(z - \lambda)^0 := 1$). Applying the product rule to step 2 therefore yields:
 $$
 \begin{gather}
 p'(z) = k(z - \lambda)^{k-1} q(z) + (z - \lambda)^k q'(z) \qquad \forall z \in \mathbb{C}. \tag{3}

@@ -1,18 +1,18 @@
 ---
 dg-publish: true
 ---
-Let $V$ be a nonzero finite-dimensional complex inner product space over $\mathbb{C}$ with inner product $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{C}$ and induced norm $\|v\| := \sqrt{\langle v, v \rangle}$ ([[Chapter 1 - Inner Products and Norms]]), and let $T \in \mathcal{L}(V)$ be a linear operator on $V$. Taking $V = \mathbb{C}^2$ with the standard Euclidean inner product and $T \in \mathcal{L}(\mathbb{C}^2)$ defined by $T(z_1, z_2) := (z_1, 0)$—a nonzero linear operator for which $\langle T(1, 0), (1, 0) \rangle = 1 \neq 0$—supplies an explicit **Non-Vacuity Witness** satisfying all standing hypotheses.
+Let $V$ be a nonzero finite-dimensional complex inner product space over $\mathbb{C}$ with inner product $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{C}$ and [[Chapter 1 - Inner Products and Norms|induced norm]] $\|v\| := \sqrt{\langle v, v \rangle}$, and let $T \in \mathcal{L}(V)$ be a linear operator on $V$. Taking $V = \mathbb{C}^2$ with the standard Euclidean inner product and $T \in \mathcal{L}(\mathbb{C}^2)$ defined by $T(z_1, z_2) := (z_1, 0)$—a nonzero linear operator for which $\langle T(1, 0), (1, 0) \rangle = 1 \neq 0$—supplies an explicit **Non-Vacuity Witness** satisfying all standing hypotheses.
 
 ---
 ### Sufficiency ($T = 0 \implies \langle Tv, v \rangle = 0$ for all $v \in V$)
-Suppose $T = 0$. Then $Tv = 0_V$ for every $v \in V$. By additivity and homogeneity in the first slot of the inner product ([[Proof of Elementary Algebraic Properties of an Inner Product]]),
+Suppose $T = 0$. Then $Tv = 0_V$ for every $v \in V$. By [[Proof of Elementary Algebraic Properties of an Inner Product|additivity and homogeneity in the first slot of the inner product]],
 $$
 \langle Tv, v \rangle = \langle 0_V, v \rangle = 0 \qquad \forall v \in V.
 $$
 
 ---
 ### Necessity ($\langle Tv, v \rangle = 0$ for all $v \in V \implies T = 0$)
-1. **Complex Polarization Identity for Operators:** Let $u, w \in V$ be arbitrary. Using the linearity of $T$, additivity in both slots of $\langle \cdot, \cdot \rangle$, homogeneity in the first slot, and conjugate homogeneity in the second slot ([[Chapter 1 - Inner Products and Norms]]), expand the four quadratic-form terms:
+1. **Complex Polarization Identity for Operators:** Let $u, w \in V$ be arbitrary. Using the linearity of $T$, [[Chapter 1 - Inner Products and Norms|additivity in both slots of $\langle \cdot, \cdot \rangle$, homogeneity in the first slot, and conjugate homogeneity in the second slot]], expand the four quadratic-form terms:
 $$
 \begin{align}
 \langle T(u + w), u + w \rangle &= \langle Tu, u \rangle + \langle Tu, w \rangle + \langle Tw, u \rangle + \langle Tw, w \rangle, \\[2mm]
@@ -38,5 +38,5 @@ $$
 $$
 \langle Tu, w \rangle = 0 \qquad \forall u, w \in V. \tag{2}
 $$
-   Fix an arbitrary $u \in V$ and instantiate $w := Tu \in V$ in step 2. This yields $\|Tu\|^2 = \langle Tu, Tu \rangle = 0$. By definiteness of the inner product ([[Chapter 1 - Inner Products and Norms]]), $Tu = 0_V$. Because $u \in V$ was arbitrary, $T = 0$.
+   Fix an arbitrary $u \in V$ and instantiate $w := Tu \in V$ in step 2. This yields $\|Tu\|^2 = \langle Tu, Tu \rangle = 0$. By [[Chapter 1 - Inner Products and Norms|definiteness of the inner product]], $Tu = 0_V$. Because $u \in V$ was arbitrary, $T = 0$.
 $$\textbf{Q.E.D.}$$

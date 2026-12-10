@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ ([[Chapter 3 - Dimension]]), and let $m \ge 1$ be a positive integer. Let $\alpha \in V^{(m)}_{\mathrm{alt}}$ be an alternating $m$-linear form on $V$, let $v_1, \dots, v_m \in V$, and let $(j_1, \dots, j_m) \in \operatorname{perm}_m$ be a permutation of $(1, \dots, m)$ ([[Chapter 2 - Alternating Multilinear Forms]]).
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector space over $\mathbb{F}$, and let $m \ge 1$ be a positive integer. Let $\alpha \in V^{(m)}_{\mathrm{alt}}$ be an alternating $m$-linear form on $V$, let $v_1, \dots, v_m \in V$, and let $(j_1, \dots, j_m) \in \operatorname{perm}_m$ be a [[Chapter 2 - Alternating Multilinear Forms|permutation]] of $(1, \dots, m)$.
 
 Taking $V = \mathbb{F}^2$ with standard basis $(e_1, e_2)$, $m = 2$, $\alpha_0((x_1, x_2), (y_1, y_2)) := x_1 y_2 - x_2 y_1 \in (\mathbb{F}^2)^{(2)}_{\mathrm{alt}}$, $(v_1, v_2) = (e_1, e_2)$, and $(j_1, j_2) = (2, 1) \in \operatorname{perm}_2$ supplies an explicit **Non-Vacuity Witness**: $\operatorname{sign}(2, 1) = -1$ and $\alpha_0(e_2, e_1) = -1 = \operatorname{sign}(2, 1)\alpha_0(e_1, e_2) \neq 0$.
 
@@ -20,11 +20,11 @@ where each $\sigma^{(s)}$ ($1 \le s \le t$) is obtained from $\sigma^{(s-1)}$ by
 ---
 ### Tracking Value and Sign Across Transpositions
 For each $s \in \{1, \dots, t\}$, $\sigma^{(s)}$ is obtained from $\sigma^{(s-1)}$ by swapping two distinct slots, say positions $a$ and $b$ with $1 \le a < b \le m$. Consequently:
-1. On the vector tuple $(v_{\sigma^{(s-1)}_1}, \dots, v_{\sigma^{(s-1)}_m})$, passing to $(v_{\sigma^{(s)}_1}, \dots, v_{\sigma^{(s)}_m})$ swaps the vectors in slots $a$ and $b$. Because $\alpha \in V^{(m)}_{\mathrm{alt}}$, swapping two slots multiplies the value of $\alpha$ by $-1$ ([[Chapter 2 - Alternating Multilinear Forms]]), so
+1. On the vector tuple $(v_{\sigma^{(s-1)}_1}, \dots, v_{\sigma^{(s-1)}_m})$, passing to $(v_{\sigma^{(s)}_1}, \dots, v_{\sigma^{(s)}_m})$ swaps the vectors in slots $a$ and $b$. Because $\alpha \in V^{(m)}_{\mathrm{alt}}$, [[Chapter 2 - Alternating Multilinear Forms|swapping two slots multiplies the value of $\alpha$ by $-1$]], so
    $$
    \alpha(v_{\sigma^{(s)}_1}, \dots, v_{\sigma^{(s)}_m}) = -\alpha(v_{\sigma^{(s-1)}_1}, \dots, v_{\sigma^{(s-1)}_m}).
    $$
-2. On the permutation, swapping two entries multiplies the sign by $-1$ ([[Chapter 2 - Alternating Multilinear Forms]]), so
+2. On the permutation, [[Chapter 2 - Alternating Multilinear Forms|swapping two entries multiplies the sign by $-1$]], so
    $$
    \operatorname{sign}(\sigma^{(s)}) = -\operatorname{sign}(\sigma^{(s-1)}).
    $$

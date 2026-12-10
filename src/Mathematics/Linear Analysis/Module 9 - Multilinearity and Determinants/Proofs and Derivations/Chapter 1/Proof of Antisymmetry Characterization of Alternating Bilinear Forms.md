@@ -1,9 +1,9 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), noting that $\operatorname{char}(\mathbb{F}) \neq 2$ (specifically, $1_{\mathbb{F}} + 1_{\mathbb{F}} = 2 \neq 0_{\mathbb{F}}$, so $2$ is invertible in $\mathbb{F}$). Let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with additive identity $0_V$ ([[Chapter 3 - Dimension]]), and let $\alpha \in V^{(2)}$ be a bilinear form on $V$ ([[Chapter 1 - Bilinear Forms and Quadratic Forms]]).
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], noting that $\operatorname{char}(\mathbb{F}) \neq 2$ (specifically, $1_{\mathbb{F}} + 1_{\mathbb{F}} = 2 \neq 0_{\mathbb{F}}$, so $2$ is invertible in $\mathbb{F}$). Let $V$ be a [[Chapter 3 - Dimension|finite-dimensional nonzero vector space]] over $\mathbb{F}$ with additive identity $0_V$, and let $\alpha \in V^{(2)}$ be a [[Chapter 1 - Bilinear Forms and Quadratic Forms|bilinear form]] on $V$.
 
-As an explicit **Non-Vacuity Witness**, if $\dim V \ge 2$ and $(e_1, \dots, e_n)$ is a basis of $V$ with dual basis $(\varphi_1, \dots, \varphi_n)$ of $V'$ ([[Chapter 6 - Duality]]), then the bilinear form $\alpha_0(u, w) := \varphi_1(u)\varphi_2(w) - \varphi_2(u)\varphi_1(w)$ satisfies both $\alpha_0(v, v) = 0$ for all $v \in V$ and $\alpha_0(u, w) = -\alpha_0(w, u)$ for all $u, w \in V$ (with $\alpha_0(e_1, e_2) = 1 \neq 0$); if $\dim V = 1$, the zero bilinear form $0_{V^{(2)}}$ satisfies both conditions.
+As an explicit **Non-Vacuity Witness**, if $\dim V \ge 2$ and $(e_1, \dots, e_n)$ is a basis of $V$ with [[Chapter 6 - Duality|dual basis]] $(\varphi_1, \dots, \varphi_n)$ of $V'$, then the bilinear form $\alpha_0(u, w) := \varphi_1(u)\varphi_2(w) - \varphi_2(u)\varphi_1(w)$ satisfies both $\alpha_0(v, v) = 0$ for all $v \in V$ and $\alpha_0(u, w) = -\alpha_0(w, u)$ for all $u, w \in V$ (with $\alpha_0(e_1, e_2) = 1 \neq 0$); if $\dim V = 1$, the zero bilinear form $0_{V^{(2)}}$ satisfies both conditions.
 
 ---
 ### Alternating Implies Antisymmetry

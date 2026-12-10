@@ -4,7 +4,7 @@ dg-publish: true
 # Inner Products and Norms
 Modules 1 through 5 developed the algebraic architecture of vector spaces over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$, the invariants of basis and dimension, the theory of linear maps, matrices, quotients, and duality, the factorization of polynomials, and the spectral structure of invariant subspaces and operators. Throughout those investigations, vector spaces supported addition and scalar multiplication, yet lacked intrinsic notions of length, distance, angle, and perpendicularity. In Euclidean geometry, those metric features govern projections, energy minimization, and geometric congruence; lifting them onto arbitrary real and complex vector spaces requires equipping a vector space with an *inner product*.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Scalar Fields and Coordinate Spaces]], $V$ and $W$ denote vector spaces over $\mathbb{F}$ (not necessarily finite-dimensional unless explicitly stated), and complex conjugation $\overline{\lambda}$ and modulus $|\lambda|$ on $\mathbb{C}$ follow [[Chapter 1 - Polynomials and Factorization]]. Building upon [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]], [[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 2 - Null Spaces and Ranges]], and [[Chapter 5 - Products and Quotients of Vector Spaces]], this chapter establishes inner products, induced norms, orthogonality, the Pythagorean theorem, one-dimensional orthogonal decomposition, the Cauchy–Schwarz inequality, the triangle and parallelogram laws, real and complex polarization, the Jordan–von Neumann characterization of inner-product norms, and uniqueness of closest points on midpoint-convex sets.
+Throughout this chapter, $\mathbb{F}$ denotes a [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] ($\mathbb{R}$ or $\mathbb{C}$), $V$ and $W$ denote vector spaces over $\mathbb{F}$ (not necessarily finite-dimensional unless explicitly stated), and [[Chapter 1 - Polynomials and Factorization|complex conjugation]] $\overline{\lambda}$ and modulus $|\lambda|$ on $\mathbb{C}$ are defined as usual. Building upon [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|vector spaces]], [[Chapter 1 - Vector Space of Linear Maps|linear maps]], [[Chapter 2 - Null Spaces and Ranges|null spaces and ranges]], and [[Chapter 5 - Products and Quotients of Vector Spaces|product spaces]], this chapter establishes inner products, induced norms, orthogonality, the Pythagorean theorem, one-dimensional orthogonal decomposition, the Cauchy–Schwarz inequality, the triangle and parallelogram laws, real and complex polarization, the Jordan–von Neumann characterization of inner-product norms, and uniqueness of closest points on midpoint-convex sets.
 
 ---
 # Inner Products
@@ -20,7 +20,7 @@ $$
 \end{align}
 $$
 
-To extend the dot product seamlessly to complex vector spaces, the complex modulus identity $|z_k|^2 = z_k \overline{z_k}$ from [[Chapter 1 - Polynomials and Factorization]] dictates the required modification. On $\mathbb{C}^n$, a nonnegative real squared length for $z = (z_1, \dots, z_n)$ cannot equal $z_1^2 + \cdots + z_n^2$, because $i^2 = -1 < 0$; instead, $|z_1|^2 + \cdots + |z_n|^2 = z_1 \overline{z_1} + \cdots + z_n \overline{z_n}$. Pairing two vectors $w = (w_1, \dots, w_n)$ and $z = (z_1, \dots, z_n)$ in $\mathbb{C}^n$ via $w_1 \overline{z_1} + \cdots + w_n \overline{z_n}$ preserves linearity in $w$ while reversing the order of arguments conjugates the value. With the convention that for $\lambda \in \mathbb{C}$, the inequalities $\lambda \ge 0$ and $\lambda > 0$ assert that $\lambda$ is real and satisfies $\lambda \ge 0$ or $\lambda > 0$ respectively, abstracting these properties defines an *inner product* on an arbitrary vector space over $\mathbb{F}$:
+To extend the dot product seamlessly to complex vector spaces, the [[Chapter 1 - Polynomials and Factorization|complex modulus identity]] $|z_k|^2 = z_k \overline{z_k}$ dictates the required modification. On $\mathbb{C}^n$, a nonnegative real squared length for $z = (z_1, \dots, z_n)$ cannot equal $z_1^2 + \cdots + z_n^2$, because $i^2 = -1 < 0$; instead, $|z_1|^2 + \cdots + |z_n|^2 = z_1 \overline{z_1} + \cdots + z_n \overline{z_n}$. Pairing two vectors $w = (w_1, \dots, w_n)$ and $z = (z_1, \dots, z_n)$ in $\mathbb{C}^n$ via $w_1 \overline{z_1} + \cdots + w_n \overline{z_n}$ preserves linearity in $w$ while reversing the order of arguments conjugates the value. With the convention that for $\lambda \in \mathbb{C}$, the inequalities $\lambda \ge 0$ and $\lambda > 0$ assert that $\lambda$ is real and satisfies $\lambda \ge 0$ or $\lambda > 0$ respectively, abstracting these properties defines an *inner product* on an arbitrary vector space over $\mathbb{F}$:
 $$
 \begin{align}
 & \textbf{Definition: Inner Product and Inner Product Space} \\[5mm]
@@ -46,8 +46,8 @@ A function $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$ that is li
 
 >[!warning]+ Warning: Mathematicians' vs. Physicists' Slot Conventions and Failed Axioms
 >Two structural pitfalls recur when working with inner products:
->1. **Slot Convention Between Mathematics and Physics:** Under *Definition: Inner Product and Inner Product Space*, the inner product is linear in the first slot and conjugate-linear in the second slot ($\langle \lambda u, \mu v \rangle = \lambda \overline{\mu}\langle u, v \rangle$). Many quantum mechanics and physics texts adopt the opposite convention—conjugate-linear in the first slot ("bra" $\langle u \rvert$) and linear in the second slot ("ket" $\lvert v \rangle$), giving $\langle \lambda u \mid \mu v \rangle = \overline{\lambda}\mu \langle u \mid v \rangle$. Whenever translating formulas across disciplines, the conjugate slot must be checked explicitly.
->2. **Failure of Individual Inner-Product Axioms:** None of the axioms in *Definition: Inner Product and Inner Product Space* is redundant. For instance, the map $((x_1, x_2), (y_1, y_2)) \mapsto |x_1 y_1| + |x_2 y_2|$ on $\mathbb{R}^2$ satisfies positivity, definiteness, and symmetry, yet fails both additivity and homogeneity in the first slot: for $u = (1, 0)$, $v = (-1, 0)$, and $w = (1, 0)$, $\langle u + v, w \rangle = 0 \neq 2 = \langle u, w \rangle + \langle v, w \rangle$, and $\langle (-1)u, w \rangle = 1 \neq -1 = -\langle u, w \rangle$. Conversely, the map $((x_1, x_2, x_3), (y_1, y_2, y_3)) \mapsto x_1 y_1 + x_3 y_3$ on $\mathbb{R}^3$ satisfies positivity, first-slot linearity, and symmetry, yet fails definiteness because $(0, 1, 0) \neq 0_{\mathbb{R}^3}$ yields self-product $0$.
+>1. **Slot Convention Between Mathematics and Physics:** Under the definition of an inner product, the inner product is linear in the first slot and conjugate-linear in the second slot ($\langle \lambda u, \mu v \rangle = \lambda \overline{\mu}\langle u, v \rangle$). Many quantum mechanics and physics texts adopt the opposite convention—conjugate-linear in the first slot ("bra" $\langle u \rvert$) and linear in the second slot ("ket" $\lvert v \rangle$), giving $\langle \lambda u \mid \mu v \rangle = \overline{\lambda}\mu \langle u \mid v \rangle$. Whenever translating formulas across disciplines, the conjugate slot must be checked explicitly.
+>2. **Failure of Individual Inner-Product Axioms:** None of the axioms in the definition of an inner product is redundant. For instance, the map $((x_1, x_2), (y_1, y_2)) \mapsto |x_1 y_1| + |x_2 y_2|$ on $\mathbb{R}^2$ satisfies positivity, definiteness, and symmetry, yet fails both additivity and homogeneity in the first slot: for $u = (1, 0)$, $v = (-1, 0)$, and $w = (1, 0)$, $\langle u + v, w \rangle = 0 \neq 2 = \langle u, w \rangle + \langle v, w \rangle$, and $\langle (-1)u, w \rangle = 1 \neq -1 = -\langle u, w \rangle$. Conversely, the map $((x_1, x_2, x_3), (y_1, y_2, y_3)) \mapsto x_1 y_1 + x_3 y_3$ on $\mathbb{R}^3$ satisfies positivity, first-slot linearity, and symmetry, yet fails definiteness because $(0, 1, 0) \neq 0_{\mathbb{R}^3}$ yields self-product $0$.
 
 ### Canonical Examples and Analytic Well-Definedness
 Because inner product axioms require only vector-space operations and scalar conjugation, inner products arise naturally across finite-dimensional coordinate spaces, weighted spaces, continuous function spaces, and polynomial spaces:
@@ -60,9 +60,9 @@ Because inner product axioms require only vector-space operations and scalar con
 5. **Exponentially Weighted Laguerre Inner Product on $\mathcal{P}(\mathbb{R})$:** On $\mathcal{P}(\mathbb{R})$, setting $\langle p, q \rangle := \int_0^\infty p(x) q(x) e^{-x} \, dx$ defines an inner product over the unbounded half-line $[0, \infty)$.
 
 >[!info]+ Remark: Well-Definedness of Integral Inner Products
->Checking that the integral pairings above satisfy *Definition: Inner Product and Inner Product Space* invokes results from Real Analysis:
->- On $[-1, 1]$, if $f$ and $g$ are continuous, their product $fg$ is continuous and therefore Riemann integrable by [[Chapter 1 - Definition of the Integral and Description of the Set of Integrable Functions]]. Positivity follows from monotonicity of the integral applied to $f^2 \ge 0$. For definiteness, if $\int_{-1}^1 (f(x))^2 \, dx = 0$ and $f(x_0) \neq 0$ at some $x_0 \in [-1, 1]$, continuity forces $(f(x))^2 \ge \frac{1}{2}(f(x_0))^2 > 0$ on a subinterval of positive length, contradicting $\int_{-1}^1 (f(x))^2 \, dx = 0$; hence $f$ vanishes identically. Similarly, for $\langle p, q \rangle := p(0)q(0) + \int_{-1}^1 p'q'$, $\langle p, p \rangle = 0$ forces both $p(0) = 0$ and $p' = 0$ on $[-1, 1]$, making $p$ constant and therefore identically $0$.
->- On $[0, \infty)$, for any $p, q \in \mathcal{P}(\mathbb{R})$, polynomial growth of $|p(x)q(x)|$ is dominated as $x \to \infty$ by the decay of $e^{-x}$ (for every degree $m \ge 0$, $x^m e^{-x/2} \to 0$), so $\int_0^\infty |p(x)q(x)| e^{-x} \, dx$ converges absolutely by comparison with $\int_0^\infty e^{-x/2} \, dx = 2$ in [[Chapter 4 - Improper Integrals]]. Positivity and definiteness follow because $(p(x))^2 e^{-x} \ge 0$ is continuous with $e^{-x} > 0$ everywhere on $[0, \infty)$.
+>Checking that the integral pairings above satisfy the definition of an inner product invokes results from Real Analysis:
+>- On $[-1, 1]$, if $f$ and $g$ are continuous, their product $fg$ is continuous and therefore [[Chapter 1 - Definition of the Integral and Description of the Set of Integrable Functions|Riemann integrable]]. Positivity follows from monotonicity of the integral applied to $f^2 \ge 0$. For definiteness, if $\int_{-1}^1 (f(x))^2 \, dx = 0$ and $f(x_0) \neq 0$ at some $x_0 \in [-1, 1]$, continuity forces $(f(x))^2 \ge \frac{1}{2}(f(x_0))^2 > 0$ on a subinterval of positive length, contradicting $\int_{-1}^1 (f(x))^2 \, dx = 0$; hence $f$ vanishes identically. Similarly, for $\langle p, q \rangle := p(0)q(0) + \int_{-1}^1 p'q'$, $\langle p, p \rangle = 0$ forces both $p(0) = 0$ and $p' = 0$ on $[-1, 1]$, making $p$ constant and therefore identically $0$.
+>- On $[0, \infty)$, for any $p, q \in \mathcal{P}(\mathbb{R})$, polynomial growth of $|p(x)q(x)|$ is dominated as $x \to \infty$ by the decay of $e^{-x}$ (for every degree $m \ge 0$, $x^m e^{-x/2} \to 0$), so $\int_0^\infty |p(x)q(x)| e^{-x} \, dx$ converges absolutely by [[Chapter 4 - Improper Integrals|comparison]] with $\int_0^\infty e^{-x/2} \, dx = 2$. Positivity and definiteness follow because $(p(x))^2 e^{-x} \ge 0$ is continuous with $e^{-x} > 0$ everywhere on $[0, \infty)$.
 
 ### Algebraic Properties, Pullbacks, Products, and Complexifications
 From additivity and homogeneity in the first slot together with conjugate symmetry, the algebraic behavior of the second slot and the vanishing of products with $0_V$ follow immediately:
@@ -79,7 +79,7 @@ $$
 $$
 (see [[Proof of Elementary Algebraic Properties of an Inner Product]])
 
-Inner products can be transported backward across injective linear maps from a target inner product space, formed coordinatewise on finite Cartesian products ([[Chapter 5 - Products and Quotients of Vector Spaces]]), and extended canonically from a real inner product space $V$ to its complexification $V_{\mathbb{C}}$ ([[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]]):
+Inner products can be transported backward across injective linear maps from a target inner product space, formed coordinatewise on [[Chapter 5 - Products and Quotients of Vector Spaces|finite Cartesian products]], and extended canonically from a real inner product space $V$ to its [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|complexification]] $V_{\mathbb{C}}$:
 $$
 \begin{align}
 & \textbf{Proposition: Pullback Inner Product under Linear Maps} \\[5mm]
@@ -116,16 +116,16 @@ $$
 >\langle \omega, \eta \rangle_I := 2\omega_1 \eta_1 + 4\omega_2 \eta_2 + 6\omega_3 \eta_3, \qquad T_{\mathrm{rot}}(\omega) := \frac{1}{2}\langle \omega, \omega \rangle_I = \omega_1^2 + 2\omega_2^2 + 3\omega_3^2, \tag{1}
 >\end{gather}
 >$$
->where $T_{\mathrm{rot}}(\omega)$ is the rotational kinetic energy. Verify that $\langle \cdot, \cdot \rangle_I$ is an inner product via *Proposition: Pullback Inner Product under Linear Maps*, and evaluate the pairing and energy of $\omega = (3, 0, 2)$ and $\eta = (1, 1, 1)$.
+>where $T_{\mathrm{rot}}(\omega)$ is the rotational kinetic energy. Verify that $\langle \cdot, \cdot \rangle_I$ is an inner product via the pullback inner product criterion, and evaluate the pairing and energy of $\omega = (3, 0, 2)$ and $\eta = (1, 1, 1)$.
 >
 >**Step 1 (Realize $\langle \cdot, \cdot \rangle_I$ as an Injective Pullback):**
->Define $S \in \mathcal{L}(\mathbb{R}^3)$ by $S(\omega_1, \omega_2, \omega_3) := (\sqrt{2}\,\omega_1, 2\omega_2, \sqrt{6}\,\omega_3)$. If $S(\omega_1, \omega_2, \omega_3) = (0, 0, 0)$, then $\sqrt{2}\,\omega_1 = 0$, $2\omega_2 = 0$, and $\sqrt{6}\,\omega_3 = 0$, forcing $\omega = (0, 0, 0)$; thus $S$ is injective ([[Chapter 2 - Null Spaces and Ranges]]). Pairing with the standard Euclidean inner product $\langle \cdot, \cdot \rangle$ on $\mathbb{R}^3$ yields:
+>Define $S \in \mathcal{L}(\mathbb{R}^3)$ by $S(\omega_1, \omega_2, \omega_3) := (\sqrt{2}\,\omega_1, 2\omega_2, \sqrt{6}\,\omega_3)$. If $S(\omega_1, \omega_2, \omega_3) = (0, 0, 0)$, then $\sqrt{2}\,\omega_1 = 0$, $2\omega_2 = 0$, and $\sqrt{6}\,\omega_3 = 0$, forcing $\omega = (0, 0, 0)$; thus $S$ is [[Chapter 2 - Null Spaces and Ranges|injective]]. Pairing with the standard Euclidean inner product $\langle \cdot, \cdot \rangle$ on $\mathbb{R}^3$ yields:
 >$$
 >\begin{gather}
 >\langle S\omega, S\eta \rangle = (\sqrt{2}\,\omega_1)(\sqrt{2}\,\eta_1) + (2\omega_2)(2\eta_2) + (\sqrt{6}\,\omega_3)(\sqrt{6}\,\eta_3) = 2\omega_1 \eta_1 + 4\omega_2 \eta_2 + 6\omega_3 \eta_3 = \langle \omega, \eta \rangle_I. \tag{2}
 >\end{gather}
 >$$
->By *Proposition: Pullback Inner Product under Linear Maps*, step 2 establishes that $\langle \cdot, \cdot \rangle_I$ is a genuine inner product on $\mathbb{R}^3$ (matching the weighted Euclidean construction with positive weights $c_1 = 2, c_2 = 4, c_3 = 6$).
+>By the pullback inner product criterion, step 2 establishes that $\langle \cdot, \cdot \rangle_I$ is a genuine inner product on $\mathbb{R}^3$ (matching the weighted Euclidean construction with positive weights $c_1 = 2, c_2 = 4, c_3 = 6$).
 >
 >**Step 2 (Evaluate Kinetic Energy and Rotational Coupling):**
 >For $\omega = (3, 0, 2)$ and $\eta = (1, 1, 1)$, step 1 yields $\langle \omega, \omega \rangle_I = 2(3)^2 + 4(0)^2 + 6(2)^2 = 18 + 24 = 42$, giving rotational kinetic energy $T_{\mathrm{rot}}(\omega) = 21\,\mathrm{J}$, and $\langle \eta, \eta \rangle_I = 2 + 4 + 6 = 12$. Furthermore, $\langle \omega, \eta \rangle_I = 2(3)(1) + 4(0)(1) + 6(2)(1) = 18$. Setting $c := \langle \omega, \eta \rangle_I / \langle \eta, \eta \rangle_I = \frac{18}{12} = \frac{3}{2}$ decomposes $\omega = \frac{3}{2}\eta + w$ where $w := (\frac{3}{2}, -\frac{3}{2}, \frac{1}{2})$ satisfies $\langle w, \eta \rangle_I = 2(\frac{3}{2}) + 4(-\frac{3}{2}) + 6(\frac{1}{2}) = 3 - 6 + 3 = 0$ and $\langle w, w \rangle_I = 15$. Thus $T_{\mathrm{rot}}(\omega) = 21 = \frac{27}{2} + \frac{15}{2} = T_{\mathrm{rot}}(\frac{3}{2}\eta) + T_{\mathrm{rot}}(w)$, illustrating an additive splitting of rotational kinetic energy along decoupled inertia-orthogonal axes.
@@ -203,7 +203,7 @@ $$
 (see [[Proof of One-Dimensional Orthogonal Decomposition]])
 
 ```easy-tikz
-title $\text{One-Dimensional Orthogonal Decomposition } u = cv + w \text{ with } w \perp v$
+title $\text{One-Dimensional Orthogonal Decomposition}$
 xlabel $x_1$
 ylabel $x_2$
 show x from -0.8 to 5.0 and y from -0.6 to 3.6
@@ -211,8 +211,8 @@ axes in the middle
 equal scale
 size 12 x 8
 draw a line from (-0.6, -0.2) to (4.8, 1.6) in gray, dashed
-draw an arrow from (0.0, 0.0) to (2.4, 0.8) in teal, very thick
 draw an arrow from (0.0, 0.0) to (3.6, 1.2) in orange, thick
+draw an arrow from (0.0, 0.0) to (2.4, 0.8) in teal, very thick
 draw an arrow from (0.0, 0.0) to (3.0, 3.0) in green, very thick
 draw an arrow from (3.6, 1.2) to (3.0, 3.0) in purple, very thick
 draw a segment from (3.3154, 1.1051) to (3.2205, 1.3897) in purple, thick
@@ -220,14 +220,14 @@ draw a segment from (3.2205, 1.3897) to (3.5051, 1.4846) in purple, thick
 mark (2.4, 0.8), in teal, large
 mark (3.6, 1.2), in orange, large
 mark (3.0, 3.0), in green, large
-write "$v$" at (1.5, 0.25) in teal, below
-write "$cv = \\frac{\\langle u, v \\rangle}{\\|v\\|^2}v$" at (3.75, 0.8) in orange, below
+write "$v$" at (1.5, 0.44) in teal, below
+write "$cv = \\frac{\\langle u, v \\rangle}{\\|v\\|^2}v$" at (3.8, 0.85) in orange, below
 write "$u$" at (1.45, 1.75) in green, left
 write "$w = u - cv$" at (3.45, 2.2) in purple, right
 ```
 
 >[!danger]+ Intuition: Signal Projection and Residual Isolation
->Decomposing $u = cv + w$ splits $u$ into two geometrically decoupled pieces relative to the axis $\operatorname{span}(v)$: the scalar multiple $cv$ captures the entire shadow of $u$ along $v$, while the residual $w = u - cv$ carries zero component along $v$ ($\langle w, v \rangle = 0_{\mathbb{F}}$). Because $cv \perp w$, *Theorem: Pythagorean Theorem in Inner Product Spaces* gives $\|u\|^2 = \|cv\|^2 + \|w\|^2 \ge \|cv\|^2$, showing immediately that the projected energy cannot exceed the total energy of $u$.
+>Decomposing $u = cv + w$ splits $u$ into two geometrically decoupled pieces relative to the axis $\operatorname{span}(v)$: the scalar multiple $cv$ captures the entire shadow of $u$ along $v$, while the residual $w = u - cv$ carries zero component along $v$ ($\langle w, v \rangle = 0_{\mathbb{F}}$). Because $cv \perp w$, the Pythagorean theorem in inner product spaces gives $\|u\|^2 = \|cv\|^2 + \|w\|^2 \ge \|cv\|^2$, showing immediately that the projected energy cannot exceed the total energy of $u$.
 
 That single energy inequality $\|cv\|^2 \le \|u\|^2$ is the geometric engine behind the *Cauchy–Schwarz inequality*, one of the central estimates in linear and functional analysis:
 $$
@@ -241,7 +241,7 @@ $$
 $$
 (see [[Proof of the Cauchy-Schwarz Inequality]])
 
-Applying *Theorem: Cauchy–Schwarz Inequality* to concrete inner product spaces yields two classical analytic estimates immediately:
+Applying the Cauchy–Schwarz inequality to concrete inner product spaces yields two classical analytic estimates immediately:
 - **Discrete Coordinate Inequality (Cauchy, 1821):** Taking $V = \mathbb{R}^n$ with the Euclidean inner product gives $(x_1 y_1 + \cdots + x_n y_n)^2 \le (x_1^2 + \cdots + x_n^2)(y_1^2 + \cdots + y_n^2)$ for all $x_1, \dots, x_n, y_1, \dots, y_n \in \mathbb{R}$.
 - **Integral Inequality (Bunyakovsky, 1859; Schwarz, 1885):** Taking $V = C([-1, 1], \mathbb{R})$ with the $L^2$-type inner product gives $\big(\int_{-1}^1 f(x)g(x)\,dx\big)^2 \le \big(\int_{-1}^1 (f(x))^2\,dx\big)\big(\int_{-1}^1 (g(x))^2\,dx\big)$ for all continuous functions $f, g$ on $[-1, 1]$.
 
@@ -250,7 +250,7 @@ Applying *Theorem: Cauchy–Schwarz Inequality* to concrete inner product spaces
 >
 >Beyond $\mathbb{R}^3$, visual geometry is unavailable, so the *angle* between two nonzero vectors $x, y \in \mathbb{R}^n$ is defined analytically by:
 >$$\theta := \arccos\!\left(\frac{\langle x, y \rangle}{\|x\|\,\|y\|}\right).$$
->Because the domain of $\arccos$ is $[-1, 1]$, this definition would be meaningless unless the ratio $\langle x, y \rangle / (\|x\|\|y\|)$ always lay inside $[-1, 1]$. *Theorem: Cauchy–Schwarz Inequality* guarantees $|\langle x, y \rangle| \le \|x\|\|y\|$ for every dimension $n \ge 1$, ensuring $-1 \le \langle x, y \rangle / (\|x\|\|y\|) \le 1$ and certifying that $\theta \in [0, \pi]$ is rigorously well-defined in arbitrary finite dimensions.
+>Because the domain of $\arccos$ is $[-1, 1]$, this definition would be meaningless unless the ratio $\langle x, y \rangle / (\|x\|\|y\|)$ always lay inside $[-1, 1]$. The Cauchy–Schwarz inequality guarantees $|\langle x, y \rangle| \le \|x\|\|y\|$ for every dimension $n \ge 1$, ensuring $-1 \le \langle x, y \rangle / (\|x\|\|y\|) \le 1$ and certifying that $\theta \in [0, \pi]$ is rigorously well-defined in arbitrary finite dimensions.
 
 Orthogonality can also be characterized purely variationally without mentioning the inner product pairing on the right-hand side: $u$ is orthogonal to $v$ if and only if adding any scalar multiple of $v$ to $u$ never decreases the norm of $u$:
 $$
@@ -275,10 +275,10 @@ $$
 >\Psi := \frac{3}{5}\psi_1 + \frac{4i}{5}\psi_2, \qquad \Phi := \frac{4}{5}\psi_1 + \frac{3}{5}\psi_2. \tag{4}
 >\end{gather}
 >$$
->Compute $\|\Psi\|$, $\|\Phi\|$, $\langle \Psi, \Phi \rangle$, and $\langle \Phi, \Psi \rangle$, and verify *Theorem: Pythagorean Theorem in Inner Product Spaces* and *Theorem: Cauchy–Schwarz Inequality*.
+>Compute $\|\Psi\|$, $\|\Phi\|$, $\langle \Psi, \Phi \rangle$, and $\langle \Phi, \Psi \rangle$, and verify the Pythagorean theorem in inner product spaces and the Cauchy–Schwarz inequality.
 >
 >**Step 1 (Verify Normalization via the Pythagorean Theorem):**
->Because $\psi_1 \perp \psi_2$, sesquilinearity (*Proposition: Elementary Algebraic Properties of an Inner Product*) yields $\langle \frac{3}{5}\psi_1, \frac{4i}{5}\psi_2 \rangle = \frac{3}{5}\overline{(\frac{4i}{5})}\langle \psi_1, \psi_2 \rangle = 0$, so the two terms of $\Psi$ in step 4 are orthogonal. Applying *Theorem: Pythagorean Theorem in Inner Product Spaces* and *Proposition: Elementary Properties of the Induced Norm* gives:
+>Because $\psi_1 \perp \psi_2$, sesquilinearity (the elementary algebraic properties of an inner product) yields $\langle \frac{3}{5}\psi_1, \frac{4i}{5}\psi_2 \rangle = \frac{3}{5}\overline{(\frac{4i}{5})}\langle \psi_1, \psi_2 \rangle = 0$, so the two terms of $\Psi$ in step 4 are orthogonal. Applying the Pythagorean theorem in inner product spaces and the elementary properties of the induced norm gives:
 >$$
 >\begin{gather}
 >\|\Psi\|^2 = \left\|\frac{3}{5}\psi_1\right\|^2 + \left\|\frac{4i}{5}\psi_2\right\|^2 = \left|\frac{3}{5}\right|^2 \|\psi_1\|^2 + \left|\frac{4i}{5}\right|^2 \|\psi_2\|^2 = \frac{9}{25} + \frac{16}{25} = 1, \tag{5}
@@ -287,7 +287,7 @@ $$
 >so $\|\Psi\| = 1$. An identical computation on $\Phi$ in step 4 gives $\|\Phi\|^2 = \frac{16}{25} + \frac{9}{25} = 1$, hence $\|\Phi\| = 1$.
 >
 >**Step 2 (Compute Transition Amplitude $\langle \Psi, \Phi \rangle$ and Check Conjugate Symmetry):**
->Expanding step 4 via *Proposition: Elementary Algebraic Properties of an Inner Product* (linearity in the first slot, conjugate-linearity in the second slot) and using $\langle \psi_1, \psi_2 \rangle = \langle \psi_2, \psi_1 \rangle = 0$ yields:
+>Expanding step 4 via the elementary algebraic properties of an inner product (linearity in the first slot, conjugate-linearity in the second slot) and using $\langle \psi_1, \psi_2 \rangle = \langle \psi_2, \psi_1 \rangle = 0$ yields:
 >$$
 >\begin{gather}
 >\langle \Psi, \Phi \rangle = \frac{3}{5}\cdot \overline{\left(\frac{4}{5}\right)}\langle \psi_1, \psi_1 \rangle + \frac{4i}{5}\cdot \overline{\left(\frac{3}{5}\right)}\langle \psi_2, \psi_2 \rangle = \frac{12 + 12i}{25}. \tag{6}
@@ -296,7 +296,7 @@ $$
 >Reversing the arguments gives $\langle \Phi, \Psi \rangle = \frac{4}{5}\cdot\frac{3}{5} + \frac{3}{5}\cdot\overline{(\frac{4i}{5})} = \frac{12 - 12i}{25} = \overline{\langle \Psi, \Phi \rangle}$, confirming conjugate symmetry.
 >
 >**Step 3 (Verify the Cauchy–Schwarz Inequality):**
->From step 6, the modulus of the inner product is $|\langle \Psi, \Phi \rangle| = \frac{\sqrt{12^2 + 12^2}}{25} = \frac{12\sqrt{2}}{25} \approx 0.6788 < 1 = \|\Psi\|\,\|\Phi\|$. The inequality in *Theorem: Cauchy–Schwarz Inequality* is strict, reflecting the fact that $\Psi$ and $\Phi$ are not scalar multiples of each other in $C([0, L], \mathbb{C})$.
+>From step 6, the modulus of the inner product is $|\langle \Psi, \Phi \rangle| = \frac{\sqrt{12^2 + 12^2}}{25} = \frac{12\sqrt{2}}{25} \approx 0.6788 < 1 = \|\Psi\|\,\|\Phi\|$. The Cauchy–Schwarz inequality is strict here, reflecting the fact that $\Psi$ and $\Phi$ are not scalar multiples of each other in $C([0, L], \mathbb{C})$.
 
 >[!example]- Example: Energy Inner Product, Matched-Filter Bounds, and Noisy Pulse Perturbations (Electrical Engineering / Signal Processing)
 >In radar and baseband digital communications over the pulse window $[0, 3]$, finite-energy real waveforms belong to $V := C([0, 3], \mathbb{R})$ equipped with the signal-energy inner product $\langle f, g \rangle := \int_0^3 f(t) g(t)\,dt$ and root-energy norm $\|f\| = \sqrt{\int_0^3 (f(t))^2\,dt}$. Suppose the transmitted template pulse is $s(t) := t$, a candidate receiver filter impulse response is $h(t) := 3 - t$, and additive channel interference is modeled by $n(t) := \frac{1}{6}(3 - t)$, producing the received signal $r := s + n$.
@@ -314,22 +314,22 @@ $$
 >\langle s, h \rangle = \int_0^3 t(3 - t)\,dt = \left[\frac{3}{2}t^2 - \frac{1}{3}t^3\right]_0^3 = \frac{27}{2} - 9 = \frac{9}{2}. \tag{8}
 >\end{gather}
 >$$
->By *Theorem: Cauchy–Schwarz Inequality*, $|\langle s, h \rangle| \le \|s\|\,\|h\| = 9$. From step 8, the filter $h$ achieves $|\langle s, h \rangle| = \frac{9}{2} = \frac{1}{2}\|s\|\,\|h\|$, capturing $50\%$ of the maximum possible correlation amplitude; equality $|\langle s, h \rangle| = \|s\|\,\|h\| = 9$ occurs if and only if $h$ is a scalar multiple of $s$ (the matched filter $h = s$).
+>By the Cauchy–Schwarz inequality, $|\langle s, h \rangle| \le \|s\|\,\|h\| = 9$. From step 8, the filter $h$ achieves $|\langle s, h \rangle| = \frac{9}{2} = \frac{1}{2}\|s\|\,\|h\|$, capturing $50\%$ of the maximum possible correlation amplitude; equality $|\langle s, h \rangle| = \|s\|\,\|h\| = 9$ occurs if and only if $h$ is a scalar multiple of $s$ (the matched filter $h = s$).
 >
 >**Step 2 (Bound Received Energy and Correlator Drift under Interference):**
->Because $n = \frac{1}{6}h$, *Proposition: Elementary Properties of the Induced Norm* and step 7 give $\|n\| = \frac{1}{6}\|h\| = \frac{1}{2}$. For the noisy waveform $r(t) = s(t) + n(t) = \frac{5}{6}t + \frac{1}{2}$, exact integration yields:
+>Because $n = \frac{1}{6}h$, the elementary properties of the induced norm and step 7 give $\|n\| = \frac{1}{6}\|h\| = \frac{1}{2}$. For the noisy waveform $r(t) = s(t) + n(t) = \frac{5}{6}t + \frac{1}{2}$, exact integration yields:
 >$$
 >\begin{gather}
 >\|r\|^2 = \int_0^3 \left(\frac{5}{6}t + \frac{1}{2}\right)^2 dt = \left[\frac{2}{5}\left(\frac{5}{6}t + \frac{1}{2}\right)^3\right]_0^3 = \frac{2}{5}\left(27 - \frac{1}{8}\right) = \frac{43}{4}, \qquad \|r\| = \frac{\sqrt{43}}{2} \approx 3.2787. \tag{9}
 >\end{gather}
 >$$
->Consistent with *Theorem: Triangle Inequality and Reverse Triangle Inequality* (established in the next section), step 9 satisfies $|\|r\| - \|s\|| = \left|\frac{\sqrt{43}}{2} - 3\right| \approx 0.2787 \le \frac{1}{2} = \|n\|$. Moreover, the interference-induced perturbation in the correlator output satisfies $|\langle r, h \rangle - \langle s, h \rangle| = |\langle n, h \rangle| = \frac{1}{6}\|h\|^2 = \frac{3}{2}$, saturating the Cauchy–Schwarz worst-case drift bound $\|n\|\,\|h\| = \frac{1}{2}\cdot 3 = \frac{3}{2}$.
+>Consistent with the triangle and reverse triangle inequalities (established in the next section), step 9 satisfies $|\|r\| - \|s\|| = \left|\frac{\sqrt{43}}{2} - 3\right| \approx 0.2787 \le \frac{1}{2} = \|n\|$. Moreover, the interference-induced perturbation in the correlator output satisfies $|\langle r, h \rangle - \langle s, h \rangle| = |\langle n, h \rangle| = \frac{1}{6}\|h\|^2 = \frac{3}{2}$, saturating the Cauchy–Schwarz worst-case drift bound $\|n\|\,\|h\| = \frac{1}{2}\cdot 3 = \frac{3}{2}$.
 
 ---
 # Triangle Inequality, Parallelogram Law, Polarization, and Closest Points
 
 ### Triangle Inequality, Parallelogram Equality, and Apollonius Identity
-Converting *Theorem: Cauchy–Schwarz Inequality* into an additive bound on norms yields the *triangle inequality* and its lower-bound companion, the *reverse triangle inequality*:
+Converting the Cauchy–Schwarz inequality into an additive bound on norms yields the *triangle inequality* and its lower-bound companion, the *reverse triangle inequality*:
 $$
 \begin{align}
 & \textbf{Theorem: Triangle Inequality and Reverse Triangle Inequality} \\[5mm]
@@ -357,7 +357,7 @@ $$
 (see [[Proof of the Parallelogram Equality and Apollonius Identity]])
 
 ```easy-tikz
-title $\text{Triangle Inequality and Parallelogram Equality: } \|u + v\|^2 + \|u - v\|^2 = 2(\|u\|^2 + \|v\|^2)$
+title $\text{Triangle Inequality and Parallelogram Equality}$
 xlabel $x_1$
 ylabel $x_2$
 show x from -0.6 to 5.0 and y from -0.6 to 3.6
@@ -373,10 +373,10 @@ draw an arrow from (1.2, 2.2) to (3.2, 0.8) in red, very thick
 mark (3.2, 0.8), in teal, large
 mark (1.2, 2.2), in orange, large
 mark (4.4, 3.0), in green, large
-write "$u$" at (1.7, 0.3) in teal, below
+write "$u$" at (2.1, 0.42) in teal, below
 write "$v$" at (0.45, 1.25) in orange, left
-write "$u + v$" at (2.8, 2.0) in green, above
-write "$u - v$" at (2.35, 1.65) in red, above
+write "$u + v$" at (4.4, 3.10) in green, above
+write "$u - v$" at (2.58, 0.95) in red, left
 ```
 
 >[!danger]+ Intuition: Shortest Paths and Diagonal Conservation
@@ -394,7 +394,7 @@ $$
 $$
 (see [[Proof of the Polarization Identities]])
 
-Not every vector-space notion of length originates from an inner product. Abstracting the three fundamental metric properties established in *Proposition: Elementary Properties of the Induced Norm* and *Theorem: Triangle Inequality and Reverse Triangle Inequality* yields the general concept of an *abstract norm*:
+Not every vector-space notion of length originates from an inner product. Abstracting the three fundamental metric properties established in the elementary properties of the induced norm and the triangle inequality yields the general concept of an *abstract norm*:
 $$
 \begin{align}
 & \textbf{Definition: Abstract Norm on a Vector Space} \\[5mm]
@@ -421,10 +421,10 @@ $$
 (see [[Proof of the Jordan-von Neumann Characterization of Inner Product Norms]])
 
 ```easy-tikz
-title $\text{Unit Spheres in } \mathbb{R}^2\text{: } \ell^2 \text{ Euclidean Circle vs. } \ell^1 \text{ Diamond and } \ell^\infty \text{ Square}$
+title Unit Spheres: $\ell^1$ Diamond, $\ell^2$ Circle, $\ell^\infty$ Square
 xlabel $x_1$
 ylabel $x_2$
-show x from -1.8 to 1.8 and y from -1.4 to 1.4
+show x from -2.4 to 2.4 and y from -1.5 to 1.5
 axes in the middle
 equal scale
 size 12 x 8
@@ -440,9 +440,9 @@ draw a segment from (0.0, -1.0) to (1.0, 0.0) in orange, very thick
 mark (1.0, 0.0), in black, large
 mark (0.0, 1.0), in black, large
 mark (1.0, 1.0), in red, large
-write "$\\ell^\\infty \\text{ unit sphere } (\\max\\{|x_1|, |x_2|\\} = 1)$" at (0.05, 1.13) in red, right
-write "$\\ell^2 \\text{ unit sphere } (x_1^2 + x_2^2 = 1)$" at (-0.75, 1.15) in teal, left
-write "$\\ell^1 \\text{ unit sphere } (|x_1| + |x_2| = 1)$" at (0.22, -1.15) in orange, right
+write "$\\ell^\\infty$: $\\max\\{|x_1|, |x_2|\\} = 1$" at (1.15, 1.02) in red, right
+write "$\\ell^2$: $x_1^2 + x_2^2 = 1$" at (-1.15, 0.72) in teal, left
+write "$\\ell^1$: $|x_1| + |x_2| = 1$" at (1.15, -0.65) in orange, right
 ```
 
 >[!example]- Example: Failure of the Parallelogram Law for the Tresca ($\ell^\infty$) Yield Norm versus the von Mises ($\ell^2$) Distortion-Energy Norm (Materials Science / Elasticity)
@@ -452,7 +452,7 @@ write "$\\ell^1 \\text{ unit sphere } (|x_1| + |x_2| = 1)$" at (0.22, -1.15) in 
 >\|\sigma\|_\infty := \max\{|\sigma_1|, |\sigma_2|\}, \qquad \|\sigma\|_2 := \sqrt{\sigma_1^2 + \sigma_2^2}. \tag{10}
 >\end{gather}
 >$$
->Verify that $\|\cdot\|_\infty$ satisfies every axiom of *Definition: Abstract Norm on a Vector Space*, then apply *Theorem: Jordan–von Neumann Characterization of Inner Product Norms* to prove that $\|\cdot\|_\infty$ cannot arise from any inner product on $\mathbb{R}^2$.
+>Verify that $\|\cdot\|_\infty$ satisfies every axiom of an abstract norm, then apply the Jordan–von Neumann characterization of inner product norms to prove that $\|\cdot\|_\infty$ cannot arise from any inner product on $\mathbb{R}^2$.
 >
 >**Step 1 (Verify Abstract Norm Axioms for $\|\cdot\|_\infty$):**
 >For $\sigma = (\sigma_1, \sigma_2), \tau = (\tau_1, \tau_2) \in \mathbb{R}^2$ and $\alpha \in \mathbb{R}$:
@@ -474,10 +474,10 @@ write "$\\ell^1 \\text{ unit sphere } (|x_1| + |x_2| = 1)$" at (0.22, -1.15) in 
 >\|u + v\|_2^2 + \|u - v\|_2^2 = (\sqrt{2})^2 + (\sqrt{2})^2 = 4 = 2(1^2 + 1^2) = 2\big(\|u\|_2^2 + \|v\|_2^2\big). \tag{12}
 >\end{gather}
 >$$
->By *Theorem: Jordan–von Neumann Characterization of Inner Product Norms*, step 12 proves that no inner product on $\mathbb{R}^2$ can induce $\|\cdot\|_\infty$: the Tresca-type polygonal yield box lacks an associated angle or orthogonal-projection structure, whereas the smooth quadratic distortion-energy norm $\|\cdot\|_2$ inherits full inner-product geometry.
+>By the Jordan–von Neumann characterization of inner product norms, step 12 proves that no inner product on $\mathbb{R}^2$ can induce $\|\cdot\|_\infty$: the Tresca-type polygonal yield box lacks an associated angle or orthogonal-projection structure, whereas the smooth quadratic distortion-energy norm $\|\cdot\|_2$ inherits full inner-product geometry.
 
 ### Uniqueness of Closest Points on Midpoint-Convex Sets and the Unit Sphere
-Combining *Theorem: Parallelogram Equality and Apollonius Identity* with the strict positivity of $\|u - v\|^2$ for distinct points $u \neq v$ resolves a foundational variational question: whenever a subset $E \subseteq V$ is closed under midpoints, no target vector $w \in V$ can have two distinct closest points inside $E$. Applying the same quadratic geometry to the unit sphere $\{u \in V : \|u\| = 1\}$ (which is not midpoint-convex) still singles out $v/\|v\|$ as the unique closest unit vector to every nonzero $v \in V$:
+Combining the parallelogram equality and Apollonius identity with the strict positivity of $\|u - v\|^2$ for distinct points $u \neq v$ resolves a foundational variational question: whenever a subset $E \subseteq V$ is closed under midpoints, no target vector $w \in V$ can have two distinct closest points inside $E$. Applying the same quadratic geometry to the unit sphere $\{u \in V : \|u\| = 1\}$ (which is not midpoint-convex) still singles out $v/\|v\|$ as the unique closest unit vector to every nonzero $v \in V$:
 $$
 \begin{align}
 & \textbf{Proposition: Uniqueness of Closest Points on Midpoint-Convex Sets and the Unit Sphere} \\[5mm]
@@ -499,10 +499,10 @@ $$
 >B := \begin{pmatrix} 12 & 4 \\ 0 & 3 \end{pmatrix}, \qquad \Sigma = B^{\mathrm{t}} B = \begin{pmatrix} 144 & 48 \\ 48 & 25 \end{pmatrix}. \tag{13}
 >\end{gather}
 >$$
->Construct the covariance inner product on $\mathbb{R}^2$, verify subadditivity of portfolio volatility via *Theorem: Triangle Inequality and Reverse Triangle Inequality*, compute the factor return correlation via *Theorem: Cauchy–Schwarz Inequality*, and determine the unique minimum-variance hedge ratio via *Proposition: Norm-Minimization Characterization of Orthogonality* and *Proposition: Uniqueness of Closest Points on Midpoint-Convex Sets and the Unit Sphere*.
+>Construct the covariance inner product on $\mathbb{R}^2$, verify subadditivity of portfolio volatility via the triangle and reverse triangle inequalities, compute the factor return correlation via the Cauchy–Schwarz inequality, and determine the unique minimum-variance hedge ratio via the norm-minimization characterization of orthogonality and the uniqueness of closest points on midpoint-convex sets and the unit sphere.
 >
 >**Step 1 (Verify the Covariance Inner Product via Pullback):**
->Viewing $B$ as the linear operator $B(w_1, w_2) := (12w_1 + 4w_2, 3w_2)$ in $\mathcal{L}(\mathbb{R}^2)$, $B(w_1, w_2) = (0, 0)$ forces $3w_2 = 0$ and then $12w_1 = 0$, so $B$ is injective. By *Proposition: Pullback Inner Product under Linear Maps*, defining
+>Viewing $B$ as the linear operator $B(w_1, w_2) := (12w_1 + 4w_2, 3w_2)$ in $\mathcal{L}(\mathbb{R}^2)$, $B(w_1, w_2) = (0, 0)$ forces $3w_2 = 0$ and then $12w_1 = 0$, so $B$ is injective. By the pullback inner product criterion, defining
 >$$
 >\begin{gather}
 >\langle u, v \rangle_\Sigma := \langle Bu, Bv \rangle = 144 u_1 v_1 + 48(u_1 v_2 + u_2 v_1) + 25 u_2 v_2 \tag{14}
@@ -517,7 +517,7 @@ $$
 >\|p\|_\Sigma = \|(12, 0)\| = 12\%, \qquad \|q\|_\Sigma = \|(4, 3)\| = 5\%, \qquad \langle p, q \rangle_\Sigma = 48. \tag{15}
 >\end{gather}
 >$$
->The return correlation between $p$ and $q$ is $\rho_{p, q} := \frac{\langle p, q \rangle_\Sigma}{\|p\|_\Sigma \|q\|_\Sigma} = \frac{48}{12 \cdot 5} = 0.80 \in [-1, 1]$, guaranteed to have absolute value at most $1$ by *Theorem: Cauchy–Schwarz Inequality*. Combining both positions produces $p + q = (1, 1)$ with $B(p + q) = (16, 3)$ and combined volatility $\|p + q\|_\Sigma = \sqrt{16^2 + 3^2} = \sqrt{265}\% \approx 16.28\%$. Consistent with *Theorem: Triangle Inequality and Reverse Triangle Inequality*, diversification subadditivity holds strictly:
+>The return correlation between $p$ and $q$ is $\rho_{p, q} := \frac{\langle p, q \rangle_\Sigma}{\|p\|_\Sigma \|q\|_\Sigma} = \frac{48}{12 \cdot 5} = 0.80 \in [-1, 1]$, guaranteed to have absolute value at most $1$ by the Cauchy–Schwarz inequality. Combining both positions produces $p + q = (1, 1)$ with $B(p + q) = (16, 3)$ and combined volatility $\|p + q\|_\Sigma = \sqrt{16^2 + 3^2} = \sqrt{265}\% \approx 16.28\%$. Consistent with the triangle and reverse triangle inequalities, diversification subadditivity holds strictly:
 >$$
 >\begin{gather}
 >7\% = \big|\|p\|_\Sigma - \|q\|_\Sigma\big| \le \|p + q\|_\Sigma = \sqrt{265}\% \le \|p\|_\Sigma + \|q\|_\Sigma = 17\%. \tag{16}
@@ -525,10 +525,10 @@ $$
 >$$
 >
 >**Step 3 (Compute the Unique Minimum-Variance Hedge Ratio):**
->To hedge the duration position $q$ using $a p$ ($a \in \mathbb{R}$), minimizing portfolio volatility $\|q + a p\|_\Sigma$ seeks the closest point to $q$ inside the midpoint-convex subspace $E := \operatorname{span}(p)$ (unique by *Proposition: Uniqueness of Closest Points on Midpoint-Convex Sets and the Unit Sphere*). By *Proposition: Norm-Minimization Characterization of Orthogonality* and *Proposition: One-Dimensional Orthogonal Decomposition*, $\|q + a^* p\|_\Sigma \le \|q + a p\|_\Sigma$ for all $a \in \mathbb{R}$ holds if and only if $q + a^* p \perp_\Sigma p$, yielding:
+>To hedge the duration position $q$ using $a p$ ($a \in \mathbb{R}$), minimizing portfolio volatility $\|q + a p\|_\Sigma$ seeks the closest point to $q$ inside the midpoint-convex subspace $E := \operatorname{span}(p)$ (unique by the uniqueness of closest points on midpoint-convex sets and the unit sphere). By the norm-minimization characterization of orthogonality and one-dimensional orthogonal decomposition, $\|q + a^* p\|_\Sigma \le \|q + a p\|_\Sigma$ for all $a \in \mathbb{R}$ holds if and only if $q + a^* p \perp_\Sigma p$, yielding:
 >$$
 >\begin{gather}
 >\langle q + a^* p, p \rangle_\Sigma = 0 \implies a^* = -\frac{\langle q, p \rangle_\Sigma}{\|p\|_\Sigma^2} = -\frac{48}{144} = -\frac{1}{3}. \tag{17}
 >\end{gather}
 >$$
->With the optimal hedge $a^* = -\frac{1}{3}$ from step 17, the hedged exposure $q - \frac{1}{3}p = (-\frac{1}{3}, 1)$ maps under $B$ to $(0, 3)$, achieving the minimal residual volatility $\|q - \frac{1}{3}p\|_\Sigma = 3\%$ (and satisfying $\|q\|_\Sigma^2 = 5^2 = 4^2 + 3^2 = \|\frac{1}{3}p\|_\Sigma^2 + \|q - \frac{1}{3}p\|_\Sigma^2$ by *Theorem: Pythagorean Theorem in Inner Product Spaces*).
+>With the optimal hedge $a^* = -\frac{1}{3}$ from step 17, the hedged exposure $q - \frac{1}{3}p = (-\frac{1}{3}, 1)$ maps under $B$ to $(0, 3)$, achieving the minimal residual volatility $\|q - \frac{1}{3}p\|_\Sigma = 3\%$ (and satisfying $\|q\|_\Sigma^2 = 5^2 = 4^2 + 3^2 = \|\frac{1}{3}p\|_\Sigma^2 + \|q - \frac{1}{3}p\|_\Sigma^2$ by the Pythagorean theorem in inner product spaces).

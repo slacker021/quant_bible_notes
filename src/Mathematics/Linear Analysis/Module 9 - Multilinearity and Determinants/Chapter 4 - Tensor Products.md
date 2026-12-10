@@ -2,9 +2,9 @@
 dg-publish: true
 ---
 # Tensor Products
-In [[Chapter 1 - Bilinear Forms and Quadratic Forms]], bilinear forms on a single vector space $V$ were studied as two-slot scalar-valued pairings linear in each argument separately, and in [[Chapter 2 - Alternating Multilinear Forms]] and [[Chapter 3 - Determinants]], multilinear forms on $V^m$ provided the basis-free foundation for determinants. Extending bilinear pairings from $V \times V$ to the Cartesian product $V \times W$ of two distinct vector spaces—and dualizing that construction—yields the *tensor product* $V \otimes W$. Unlike the direct product $V \times W$, whose dimension is $\dim V + \dim W$ ([[Chapter 5 - Products and Quotients of Vector Spaces]]), the tensor product $V \otimes W$ has dimension $(\dim V)(\dim W)$ and converts bilinear maps out of $V \times W$ into genuine linear maps out of $V \otimes W$ via a canonical universal property.
+Earlier, [[Chapter 1 - Bilinear Forms and Quadratic Forms|bilinear forms]] on a single vector space $V$ were studied as two-slot scalar-valued pairings linear in each argument separately, while [[Chapter 2 - Alternating Multilinear Forms|alternating multilinear forms]] and [[Chapter 3 - Determinants|determinants]] on $V^m$ provided the basis-free foundation for determinants. Extending bilinear pairings from $V \times V$ to the Cartesian product $V \times W$ of two distinct vector spaces—and dualizing that construction—yields the *tensor product* $V \otimes W$. Unlike the [[Chapter 5 - Products and Quotients of Vector Spaces|direct product]] $V \times W$, whose dimension is $\dim V + \dim W$, the tensor product $V \otimes W$ has dimension $(\dim V)(\dim W)$ and converts bilinear maps out of $V \times W$ into genuine linear maps out of $V \otimes W$ via a canonical universal property.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Formal Vector Fields]], $V$, $W$, $U$, and $V_1, \dots, V_m$ denote finite-dimensional nonzero vector spaces over $\mathbb{F}$, and $m > 1$ is an integer in the context of multi-fold tensor products. Notation such as $\mathcal{L}(V, W)$, $\mathcal{L}(V)$, $I_V$, $V'$, $T^*$, $\mathbb{F}^{m, n}$, and $\langle \cdot, \cdot \rangle$ retains its meaning from [[Chapter 3 - Dimension]], [[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 3 - Matrices]], [[Chapter 4 - Invertibility and Isomorphisms]], [[Chapter 6 - Duality]], [[Chapter 1 - Inner Products and Norms]], and [[Chapter 2 - The Spectral Theorem]]. Starting from bilinear functionals on $V \times W$, this chapter constructs $V \otimes W$, establishes its dimension, basis, and non-subspace rank-one geometry, proves the universal property and the canonical identification $V' \otimes W \cong \mathcal{L}(V, W)$, develops tensor products of linear operators and inner product spaces, and extends the entire framework to $m$-fold tensor products $V_1 \otimes \cdots \otimes V_m$.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (as a [[Chapter 1 - Formal Vector Fields|scalar field]]), $V$, $W$, $U$, and $V_1, \dots, V_m$ denote finite-dimensional nonzero vector spaces over $\mathbb{F}$, and $m > 1$ is an integer in the context of multi-fold tensor products. Standard notation for [[Chapter 3 - Dimension|dimension]], [[Chapter 1 - Vector Space of Linear Maps|linear maps]] $\mathcal{L}(V, W)$ and $\mathcal{L}(V)$, [[Chapter 4 - Invertibility and Isomorphisms|invertibility]] ($I_V$), [[Chapter 3 - Matrices|matrices]] $\mathbb{F}^{m, n}$, [[Chapter 6 - Duality|duality]] ($V'$), [[Chapter 1 - Inner Products and Norms|inner products]] $\langle \cdot, \cdot \rangle$, and [[Chapter 2 - The Spectral Theorem|adjoints]] $T^*$ is used throughout. Starting from bilinear functionals on $V \times W$, this chapter constructs $V \otimes W$, establishes its dimension, basis, and non-subspace rank-one geometry, proves the universal property and the canonical identification $V' \otimes W \cong \mathcal{L}(V, W)$, develops tensor products of linear operators and inner product spaces, and extends the entire framework to $m$-fold tensor products $V_1 \otimes \cdots \otimes V_m$.
 
 ---
 # Bilinear Functionals and the Tensor Product of Two Vector Spaces
@@ -24,7 +24,7 @@ $$
 $$
 
 >[!danger]+ Intuition: Two-Channel Scalar Pairing Between Distinct Spaces
->A bilinear functional $\beta \in \mathcal{B}(V, W)$ acts as a two-input scalar measurement device whose two channels are decoupled: holding the second input $w \in W$ fixed produces a covector in $V'$, while holding the first input $v \in V$ fixed produces a covector in $W'$. When $W = V$, $\mathcal{B}(V, V)$ coincides with the space $V^{(2)}$ of bilinear forms studied in [[Chapter 1 - Bilinear Forms and Quadratic Forms]]. For example, given $\varphi \in V'$ and $\tau \in W'$, the product $(v, w) \mapsto \varphi(v)\tau(w)$ defines an element of $\mathcal{B}(V, W)$; similarly, $(v, \varphi) \mapsto \varphi(v)$ belongs to $\mathcal{B}(V, V')$, and $(A, B) \mapsto \operatorname{tr}(AB)$ belongs to $\mathcal{B}(\mathbb{F}^{m, n}, \mathbb{F}^{n, m})$.
+>A bilinear functional $\beta \in \mathcal{B}(V, W)$ acts as a two-input scalar measurement device whose two channels are decoupled: holding the second input $w \in W$ fixed produces a covector in $V'$, while holding the first input $v \in V$ fixed produces a covector in $W'$. When $W = V$, $\mathcal{B}(V, V)$ coincides with the space $V^{(2)}$ of [[Chapter 1 - Bilinear Forms and Quadratic Forms|bilinear forms]]. For example, given $\varphi \in V'$ and $\tau \in W'$, the product $(v, w) \mapsto \varphi(v)\tau(w)$ defines an element of $\mathcal{B}(V, W)$; similarly, $(v, \varphi) \mapsto \varphi(v)$ belongs to $\mathcal{B}(V, V')$, and $(A, B) \mapsto \operatorname{tr}(AB)$ belongs to $\mathcal{B}(\mathbb{F}^{m, n}, \mathbb{F}^{n, m})$.
 
 Evaluating a bilinear functional on pairs of basis vectors $(e_j, f_k)$ from bases of $V$ and $W$ yields an $m \times n$ coordinate matrix and establishes an isomorphism $\mathcal{B}(V, W) \cong \mathbb{F}^{m, n}$:
 $$
@@ -37,7 +37,7 @@ $$
 (see [[Proof of Dimension of the Vector Space of Bilinear Functionals]])
 
 ### Construction of $V \otimes W$ and Elementary Tensors
-Although $\mathcal{B}(V, W)$, $\mathcal{L}(V, W)$, and $\mathbb{F}^{\dim V, \dim W}$ all have the target dimension $(\dim V)(\dim W)$, none of those spaces provides a basis-free definition of the product $v \otimes w$ of a vector $v \in V$ and a vector $w \in W$. Replacing $V$ and $W$ by their dual spaces $V'$ and $W'$ ([[Chapter 6 - Duality]]) yields a canonical, coordinate-free construction of both $V \otimes W$ and every elementary tensor $v \otimes w$:
+Although $\mathcal{B}(V, W)$, $\mathcal{L}(V, W)$, and $\mathbb{F}^{\dim V, \dim W}$ all have the target dimension $(\dim V)(\dim W)$, none of those spaces provides a basis-free definition of the product $v \otimes w$ of a vector $v \in V$ and a vector $w \in W$. Replacing $V$ and $W$ by their [[Chapter 6 - Duality|dual spaces]] $V'$ and $W'$ yields a canonical, coordinate-free construction of both $V \otimes W$ and every elementary tensor $v \otimes w$:
 $$
 \begin{align}
 & \textbf{Definition: Tensor Product of Two Vector Spaces and Elementary Tensors} \\[5mm]
@@ -54,7 +54,7 @@ $$
 >[!danger]+ Intuition: Basis-Free Dual Pairing Rather Than Coordinate Matrices
 >In finite dimensions, a vector $v \in V$ acts canonically as a linear functional on $V'$ via evaluation $\varphi \mapsto \varphi(v)$. Defining $V \otimes W$ as $\mathcal{B}(V', W')$ allows $v \in V$ and $w \in W$ to act simultaneously on a pair of covectors $(\varphi, \tau) \in V' \times W'$ by multiplying their evaluations $\varphi(v)\tau(w)$. This definition requires no choice of basis in either $V$ or $W$, yet immediately supplies a vector space of dimension $(\dim V)(\dim W)$ in which every pair $(v, w)$ has an intrinsic product $v \otimes w$.
 
-Because every finite-dimensional vector space has the same dimension as its dual space ($\dim V' = \dim V$ and $\dim W' = \dim W$ by [[Chapter 6 - Duality]]), *Theorem: Dimension of the Vector Space of Bilinear Functionals* applied to $V' \times W'$ gives the exact dimension of $V \otimes W$:
+Because every finite-dimensional vector space has the same dimension as its [[Chapter 6 - Duality|dual space]] ($\dim V' = \dim V$ and $\dim W' = \dim W$), the dimension theorem for bilinear functionals applied to $V' \times W'$ gives the exact dimension of $V \otimes W$:
 $$
 \begin{align}
 & \textbf{Theorem: Dimension of the Tensor Product of Two Vector Spaces} \\[5mm]
@@ -92,7 +92,7 @@ $$
 $$
 (see [[Proof of Tensor-Product Basis and Linear Independence Preservation]])
 
-In *Theorem: Tensor-Product Basis and Linear Independence Preservation*, the ordering of the doubly indexed list $\{e_j \otimes f_k\}_{j=1, \dots, m;\; k=1, \dots, n}$ does not affect linear independence or spanning; whenever a matrix representation is formed, any fixed ordering (such as lexicographic or column-major) may be chosen. In particular, part 2 implies that every element of $V \otimes W$ (and not $V \times W$) is a finite linear combination—and hence, by absorbing scalars via bilinearity, a finite sum—of elementary tensors $v \otimes w$.
+In the Tensor-Product Basis and Linear Independence Preservation theorem, the ordering of the doubly indexed list $\{e_j \otimes f_k\}_{j=1, \dots, m;\; k=1, \dots, n}$ does not affect linear independence or spanning; whenever a matrix representation is formed, any fixed ordering (such as lexicographic or column-major) may be chosen. In particular, part 2 implies that every element of $V \otimes W$ (and not $V \times W$) is a finite linear combination—and hence, by absorbing scalars via bilinearity, a finite sum—of elementary tensors $v \otimes w$.
 
 When $\dim V > 1$ and $\dim W > 1$, however, sums of two or more elementary tensors generally fail to collapse into a single elementary tensor. Identifying $\mathbb{F}^m \otimes \mathbb{F}^n$ with $\mathbb{F}^{m, n}$ via standard-basis coordinates makes this geometric obstruction completely transparent:
 $$
@@ -114,26 +114,26 @@ $$
 >Elements of $V \otimes W$ do *not* possess unique representations as finite sums of elementary tensors. For instance, by bilinearity, $(v_1 + v_2) \otimes w = v_1 \otimes w + v_2 \otimes w$, and $(2v) \otimes w = v \otimes (2w)$ represent the exact same element of $V \otimes W$. Furthermore, whenever $\dim V > 1$ and $\dim W > 1$, elementary tensors do not exhaust $V \otimes W$: a generic tensor is a sum of multiple elementary tensors that cannot be written as a single $v \otimes w$. More generally, when $\dim V > 2$ and $\dim W > 2$, sums of at most two elementary tensors $\{v_1 \otimes w_1 + v_2 \otimes w_2 : v_1, v_2 \in V,\, w_1, w_2 \in W\}$ correspond to matrices of rank at most $2$ and likewise fail to exhaust $V \otimes W$.
 
 ```easy-tikz
-title $\text{Separable Rank-1 Manifold } \mathcal{E}(V, W) \text{ vs. Ambient Space } V \otimes W$
-xlabel $\text{Elementary Component } e_1 \otimes f_1 + e_2 \otimes f_2 \text{ Direction}$
-ylabel $\text{Cross-Term Component } e_1 \otimes f_2 \text{ Direction}$
-show x from -1.0 to 7.0 and y from -0.5 to 5.0
-axes at the origin
+title $\text{Rank-1 Set } \mathcal{E}(V, W) \text{ vs. } V \otimes W$
+xlabel $e_1 \otimes f_1$
+ylabel $e_2 \otimes f_2$
+show x from -1.5 to 9.5 and y from -1.5 to 5.5
+axes in the middle
 equal scale
 size 12 x 7
-draw a segment from (0.0, 0.0) to (6.0, 0.0) in teal, thick
-draw a segment from (0.0, 0.0) to (0.0, 4.2) in teal, thick
-draw an arrow from (0.0, 0.0) to (2.5, 0.0) in green, very thick
-write "$e_1 \\otimes f_1 \\in \\mathcal{E}(V, W)$" at (1.5, -0.35) in green, below
-draw an arrow from (0.0, 0.0) to (0.0, 2.5) in orange, very thick
-write "$e_2 \\otimes f_2 \\in \\mathcal{E}(V, W)$" at (0.15, 2.5) in orange, right
-draw an arrow from (0.0, 0.0) to (2.5, 2.5) in red, very thick
-mark (2.5, 2.5), in red, large
-write "$e_1 \\otimes f_1 + e_2 \\otimes f_2 \\notin \\mathcal{E}(V, W)$" at (2.7, 2.65) in red, right
-draw a segment from (2.5, 0.0) to (2.5, 2.5) in orange, dashed
-draw a segment from (0.0, 2.5) to (2.5, 2.5) in green, dashed
-write "$\\text{Rank-1 Cone } \\mathcal{E}(V, W): \\; \\det = 0$" at (4.5, 0.5) in purple, above
-write "$\\text{Entangled / Rank } \\ge 2 \\text{ Ambient Space } V \\otimes W$" at (3.6, 3.8) in red, above
+draw a segment from (0.0, 0.0) to (8.0, 0.0) in teal, thick
+draw a segment from (0.0, 0.0) to (0.0, 4.5) in teal, thick
+draw an arrow from (0.0, 0.0) to (3.0, 0.0) in green, very thick
+write "$e_1 \\otimes f_1 \\in \\mathcal{E}(V, W)$" at (2.0, -0.75) in green, below
+draw an arrow from (0.0, 0.0) to (0.0, 3.0) in orange, very thick
+write "$e_2 \\otimes f_2 \\in \\mathcal{E}(V, W)$" at (1.5, 3.2) in orange, above
+draw an arrow from (0.0, 0.0) to (3.0, 3.0) in red, very thick
+mark (3.0, 3.0), in red, large
+write "$e_1 \\otimes f_1 + e_2 \\otimes f_2 \\notin \\mathcal{E}(V, W)$" at (3.3, 3.0) in red, right
+draw a segment from (3.0, 0.0) to (3.0, 3.0) in orange, dashed
+draw a segment from (0.0, 3.0) to (3.0, 3.0) in green, dashed
+write "$\\text{Rank-1 Cone } \\mathcal{E}(V, W):\\; \\det = 0$" at (6.0, 0.5) in purple, above
+write "$\\text{Rank } \\ge 2 \\text{ Ambient Space } V \\otimes W$" at (5.0, 4.5) in red, above
 ```
 
 ---
@@ -152,7 +152,7 @@ $$
 $$
 
 >[!danger]+ Intuition: Vector-Valued Bilinear Channels
->Every bilinear functional in $\mathcal{B}(V, W)$ is a bilinear map into $U = \mathbb{F}$. Beyond scalar pairings, bilinear maps pervade linear analysis: operator composition $(S, T) \mapsto ST$ is a bilinear map $\mathcal{L}(V) \times \mathcal{L}(V) \to \mathcal{L}(V)$, operator evaluation $(v, T) \mapsto Tv$ is a bilinear map $V \times \mathcal{L}(V, W) \to W$, and the canonical tensor-product map $\otimes : V \times W \to V \otimes W$ sending $(v, w) \mapsto v \otimes w$ is itself a bilinear map by *Proposition: Bilinearity and Zero-Vanishing Criterion for Elementary Tensors*.
+>Every bilinear functional in $\mathcal{B}(V, W)$ is a bilinear map into $U = \mathbb{F}$. Beyond scalar pairings, bilinear maps pervade linear analysis: operator composition $(S, T) \mapsto ST$ is a bilinear map $\mathcal{L}(V) \times \mathcal{L}(V) \to \mathcal{L}(V)$, operator evaluation $(v, T) \mapsto Tv$ is a bilinear map $V \times \mathcal{L}(V, W) \to W$, and the canonical tensor-product map $\otimes : V \times W \to V \otimes W$ sending $(v, w) \mapsto v \otimes w$ is itself a bilinear map by the bilinearity and zero-vanishing criterion for elementary tensors.
 
 The defining raison d'être of $V \otimes W$ is that it linearizes all bilinear maps out of $V \times W$: every bilinear map $\Gamma : V \times W \to U$ factors uniquely through $V \otimes W$ via a linear map $\widehat{\Gamma} : V \otimes W \to U$, and conversely every linear map $T : V \otimes W \to U$ restricts on elementary tensors to a unique bilinear map $T^{\#} : V \times W \to U$.
 $$
@@ -169,33 +169,33 @@ $$
 $$
 (see [[Proof of Universal Property of the Tensor Product of Two Vector Spaces]])
 
-Because elements of $V \otimes W$ do not have unique representations as finite sums of elementary tensors, $\widehat{\Gamma}$ cannot be defined simply by declaring $\widehat{\Gamma}(v \otimes w) := \Gamma(v, w)$ and extending linearly without verifying well-definedness. Using a basis of $V$ and a basis of $W$ together with *Theorem: Tensor-Product Basis and Linear Independence Preservation* circumvents this non-uniqueness; the resulting map $\widehat{\Gamma}$ satisfies $\widehat{\Gamma}(v \otimes w) = \Gamma(v, w)$ for all $(v, w) \in V \times W$ and is therefore completely independent of the bases chosen during its construction.
+Because elements of $V \otimes W$ do not have unique representations as finite sums of elementary tensors, $\widehat{\Gamma}$ cannot be defined simply by declaring $\widehat{\Gamma}(v \otimes w) := \Gamma(v, w)$ and extending linearly without verifying well-definedness. Using a basis of $V$ and a basis of $W$ together with the Tensor-Product Basis and Linear Independence Preservation theorem circumvents this non-uniqueness; the resulting map $\widehat{\Gamma}$ satisfies $\widehat{\Gamma}(v \otimes w) = \Gamma(v, w)$ for all $(v, w) \in V \times W$ and is therefore completely independent of the bases chosen during its construction.
 
 ```easy-tikz
-title $\text{Universal Property Commutative Triangle of } V \otimes W$
-xlabel $\text{Domain and Factorized Space}$
-ylabel $\text{Target Space } U$
+title $\text{Universal Property Triangle of } V \otimes W$
+xlabel $\text{Domain / Factorized}$
+ylabel $\text{Target } U$
 show x from 0.0 to 10.0 and y from 0.0 to 6.5
 axes on the edges
 equal scale
 size 12 x 7
 mark (2.0, 5.0), in teal, large
-write "$V \\times W$" at (2.0, 5.35) in teal, above
+write "$V \\times W$" at (1.7, 5.0) in teal, left
 mark (8.0, 5.0), in orange, large
-write "$V \\otimes W$" at (8.0, 5.35) in orange, above
+write "$V \\otimes W$" at (8.3, 5.0) in orange, right
 mark (5.0, 1.2), in purple, large
-write "$U$" at (5.0, 0.8) in purple, below
-draw an arrow from (2.25, 5.0) to (7.7, 5.0) in teal, very thick
-write "$\\otimes : (v, w) \\mapsto v \\otimes w \\; (\\text{bilinear})$" at (5.0, 5.35) in teal, above
+write "$U$" at (5.0, 0.9) in purple, below
+draw an arrow from (2.25, 5.0) to (7.75, 5.0) in teal, very thick
+write "$\\otimes : (v, w) \\mapsto v \\otimes w \\; (\\text{bilinear})$" at (5.0, 5.25) in teal, above
 draw an arrow from (2.15, 4.8) to (4.85, 1.4) in green, very thick
-write "$\\Gamma \\; (\\text{bilinear})$" at (2.8, 2.8) in green, left
+write "$\\Gamma \\; (\\text{bilinear})$" at (3.1, 2.9) in green, left
 draw an arrow from (7.85, 4.8) to (5.15, 1.4) in red, very thick
-write "$\\exists! \\; \\widehat{\\Gamma} \\; (\\text{linear})$" at (7.1, 2.8) in red, right
-write "$\\widehat{\\Gamma}(v \\otimes w) = \\Gamma(v, w)$" at (5.0, 3.3) in orange, above
+write "$\\exists! \\; \\widehat{\\Gamma} \\; (\\text{linear})$" at (6.9, 2.9) in red, right
+write "$\\widehat{\\Gamma}(v \\otimes w) = \\Gamma(v, w)$" at (5.0, 3.6) in orange, above
 ```
 
 ### Canonical Operator Identification and Tensor Products of Operators
-Applying *Theorem: Universal Property of the Tensor Product of Two Vector Spaces* to the bilinear map $(\varphi, w) \mapsto \big(v \mapsto \varphi(v)w\big)$ from $V' \times W$ into $\mathcal{L}(V, W)$ identifies $V' \otimes W$ canonically with the space of linear maps $\mathcal{L}(V, W)$:
+Applying the Universal Property of the Tensor Product of Two Vector Spaces to the bilinear map $(\varphi, w) \mapsto \big(v \mapsto \varphi(v)w\big)$ from $V' \times W$ into $\mathcal{L}(V, W)$ identifies $V' \otimes W$ canonically with the space of linear maps $\mathcal{L}(V, W)$:
 $$
 \begin{align}
 & \textbf{Theorem: Canonical Isomorphism Between } V' \otimes W \textbf{ and } \mathcal{L}(V, W) \\[5mm]
@@ -228,7 +228,7 @@ $$
 # Inner Products on Tensor Products
 
 ### Canonical Inner Product and Orthonormal Product Bases
-When $V$ and $W$ are finite-dimensional inner product spaces over $\mathbb{F}$ ([[Chapter 1 - Inner Products and Norms]]), $V \otimes W$ inherits a unique inner product whose value on two elementary tensors factors into the product of the inner products on $V$ and $W$:
+When $V$ and $W$ are finite-dimensional [[Chapter 1 - Inner Products and Norms|inner product spaces]] over $\mathbb{F}$, $V \otimes W$ inherits a unique inner product whose value on two elementary tensors factors into the product of the inner products on $V$ and $W$:
 $$
 \begin{align}
 & \textbf{Theorem: Existence and Uniqueness of the Tensor-Product Inner Product} \\[5mm]
@@ -239,7 +239,7 @@ $$
 $$
 (see [[Proof of Existence and Uniqueness of the Tensor-Product Inner Product]])
 
-In the proof of *Theorem: Existence and Uniqueness of the Tensor-Product Inner Product*, choosing orthonormal bases $(e_1, \dots, e_m)$ of $V$ and $(f_1, \dots, f_n)$ of $W$ defines a candidate inner product directly on $V \otimes W$ (rather than $V \times W$) via coordinate sums, and the spanning property of elementary tensors guarantees uniqueness. This theorem justifies the following definition:
+In the proof of Existence and Uniqueness of the Tensor-Product Inner Product, choosing orthonormal bases $(e_1, \dots, e_m)$ of $V$ and $(f_1, \dots, f_n)$ of $W$ defines a candidate inner product directly on $V \otimes W$ (rather than $V \times W$) via coordinate sums, and the spanning property of elementary tensors guarantees uniqueness. This theorem justifies the following definition:
 $$
 \begin{align}
 & \textbf{Definition: Inner Product on } V \otimes W \\[5mm]
@@ -327,30 +327,30 @@ $$
 # Applied Worked Examples
 
 >[!example]- Example: Two-Qubit Bell States and Entanglement as Non-Elementary Tensors (Quantum Information Science)
->In quantum information science, a single qubit has state space $V = \mathbb{C}^2$ with computational orthonormal basis $|0\rangle := (1, 0)^{\mathrm{t}}$ and $|1\rangle := (0, 1)^{\mathrm{t}}$. A two-qubit system has state space $V \otimes V = \mathbb{C}^2 \otimes \mathbb{C}^2$ equipped with the tensor-product inner product of *Definition: Inner Product on $V \otimes W$*. Consider the Bell state:
+>In quantum information science, a single qubit has state space $V = \mathbb{C}^2$ with computational orthonormal basis $|0\rangle := (1, 0)^{\mathrm{t}}$ and $|1\rangle := (0, 1)^{\mathrm{t}}$. A two-qubit system has state space $V \otimes V = \mathbb{C}^2 \otimes \mathbb{C}^2$ equipped with the inner product on $V \otimes W$. Consider the Bell state:
 >$$
 >\begin{gather}
 >|\Phi^+\rangle := \frac{1}{\sqrt{2}}\big(|0\rangle \otimes |0\rangle + |1\rangle \otimes |1\rangle\big) \in \mathbb{C}^2 \otimes \mathbb{C}^2. \tag{1}
 >\end{gather}
 >$$
->Verify that $|\Phi^+\rangle$ is a unit vector using *Proposition: Orthonormal Basis of the Tensor Product of Inner Product Spaces*, prove via *Proposition: Non-Subspace Geometry of Elementary Tensors and Rank-One Matrix Identification* that $|\Phi^+\rangle$ is entangled (cannot be written as an elementary tensor $v \otimes w$), and compute its inner product with the product state $|\psi\rangle := \left(\frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle\right) \otimes |0\rangle$.
+>Verify that $|\Phi^+\rangle$ is a unit vector using the orthonormal basis of the tensor product of inner product spaces, prove via the non-subspace geometry of elementary tensors and rank-one matrix identification that $|\Phi^+\rangle$ is entangled (cannot be written as an elementary tensor $v \otimes w$), and compute its inner product with the product state $|\psi\rangle := \left(\frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle\right) \otimes |0\rangle$.
 >
 >**Step 1 (Normalization in the Orthonormal Product Basis):**
->Because $(|0\rangle, |1\rangle)$ is an orthonormal basis of $\mathbb{C}^2$, *Proposition: Orthonormal Basis of the Tensor Product of Inner Product Spaces* guarantees that $\{|0\rangle \otimes |0\rangle, |0\rangle \otimes |1\rangle, |1\rangle \otimes |0\rangle, |1\rangle \otimes |1\rangle\}$ is an orthonormal basis of $\mathbb{C}^2 \otimes \mathbb{C}^2$. By Pythagorean orthogonality in step 1:
+>Because $(|0\rangle, |1\rangle)$ is an orthonormal basis of $\mathbb{C}^2$, the Orthonormal Basis of the Tensor Product of Inner Product Spaces proposition guarantees that $\{|0\rangle \otimes |0\rangle, |0\rangle \otimes |1\rangle, |1\rangle \otimes |0\rangle, |1\rangle \otimes |1\rangle\}$ is an orthonormal basis of $\mathbb{C}^2 \otimes \mathbb{C}^2$. By Pythagorean orthogonality in step 1:
 >$$
 >\||\Phi^+\rangle\|^2 = \left|\frac{1}{\sqrt{2}}\right|^2 \| |0\rangle \otimes |0\rangle \|^2 + \left|\frac{1}{\sqrt{2}}\right|^2 \| |1\rangle \otimes |1\rangle \|^2 = \frac{1}{2}(1) + \frac{1}{2}(1) = 1,
 >$$
 >so $\||\Phi^+\rangle\| = 1$.
 >
 >**Step 2 (Proof of Entanglement via Rank-One Matrix Identification):**
->Under the standard-basis identification $\mathbb{C}^2 \otimes \mathbb{C}^2 \cong \mathbb{C}^{2, 2}$ of *Proposition: Non-Subspace Geometry of Elementary Tensors and Rank-One Matrix Identification*, the state $|\Phi^+\rangle$ in step 1 corresponds to the $2 \times 2$ matrix:
+>Under the standard-basis identification $\mathbb{C}^2 \otimes \mathbb{C}^2 \cong \mathbb{C}^{2, 2}$ from the non-subspace geometry of elementary tensors and rank-one matrix identification, the state $|\Phi^+\rangle$ in step 1 corresponds to the $2 \times 2$ matrix:
 >$$
 >M_{\Phi^+} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
 >$$
->Since $\operatorname{rank}(M_{\Phi^+}) = 2 > 1$ (its determinant is $\frac{1}{2} \neq 0$), *Proposition: Non-Subspace Geometry of Elementary Tensors and Rank-One Identification* implies that $|\Phi^+\rangle \notin \mathcal{E}(\mathbb{C}^2, \mathbb{C}^2)$. Therefore, no single-qubit states $v, w \in \mathbb{C}^2$ satisfy $|\Phi^+\rangle = v \otimes w$: the state is mathematically *entangled*.
+>Since $\operatorname{rank}(M_{\Phi^+}) = 2 > 1$ (its determinant is $\frac{1}{2} \neq 0$), the non-subspace geometry of elementary tensors and rank-one matrix identification implies that $|\Phi^+\rangle \notin \mathcal{E}(\mathbb{C}^2, \mathbb{C}^2)$. Therefore, no single-qubit states $v, w \in \mathbb{C}^2$ satisfy $|\Phi^+\rangle = v \otimes w$: the state is mathematically *entangled*.
 >
 >**Step 3 (Measurement Overlap via Multiplicative Inner Product):**
->Expanding $|\psi\rangle = \frac{1}{\sqrt{2}}(|0\rangle \otimes |0\rangle + |1\rangle \otimes |0\rangle)$ or applying *Definition: Inner Product on $V \otimes W$* directly to each term of step 1 gives:
+>Expanding $|\psi\rangle = \frac{1}{\sqrt{2}}(|0\rangle \otimes |0\rangle + |1\rangle \otimes |0\rangle)$ or applying the inner product on $V \otimes W$ directly to each term of step 1 gives:
 >$$
 >\begin{align*}
 >\langle |\Phi^+\rangle, |\psi\rangle \rangle &= \frac{1}{\sqrt{2}} \left\langle |0\rangle \otimes |0\rangle, \left(\frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle\right) \otimes |0\rangle \right\rangle + \frac{1}{\sqrt{2}} \left\langle |1\rangle \otimes |1\rangle, \left(\frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle\right) \otimes |0\rangle \right\rangle \\
@@ -366,14 +366,14 @@ $$
 >\mathbb{C} = \sum_{i, j, k, l = 1}^3 C_{ijkl} \, e_i \otimes e_j \otimes e_k \otimes e_l \in (\mathbb{R}^3)^{\otimes 4}. \tag{2}
 >\end{gather}
 >$$
->Determine $\dim (\mathbb{R}^3)^{\otimes 4}$ via *Theorem: Dimension, Basis, and Universal Property of $m$-Fold Tensor Products*, write the isotropic elasticity tensor $\mathbb{C}_{\mathrm{iso}}$ with Lamé parameters $\lambda, \mu > 0$ as an explicit linear combination of basis tensors, and compute $\|\mathbb{C}_{\mathrm{iso}}\|^2$ using *Theorem: Inner Product and Orthonormal Basis on $m$-Fold Tensor Products* for $C_{ijkl} = \lambda \delta_{ij}\delta_{kl} + \mu(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})$.
+>Determine $\dim (\mathbb{R}^3)^{\otimes 4}$ via the Dimension, Basis, and Universal Property of $m$-Fold Tensor Products, write the isotropic elasticity tensor $\mathbb{C}_{\mathrm{iso}}$ with Lamé parameters $\lambda, \mu > 0$ as an explicit linear combination of basis tensors, and compute $\|\mathbb{C}_{\mathrm{iso}}\|^2$ using the Inner Product and Orthonormal Basis on $m$-Fold Tensor Products for $C_{ijkl} = \lambda \delta_{ij}\delta_{kl} + \mu(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})$.
 >
 >**Step 1 (Dimension of the Four-Fold Tensor Space):**
->Applying *Theorem: Dimension, Basis, and Universal Property of $m$-Fold Tensor Products* with $m = 4$ and $V_1 = V_2 = V_3 = V_4 = \mathbb{R}^3$ ($n_k = 3$ for each $k \in \{1, 2, 3, 4\}$) yields:
+>Applying the Dimension, Basis, and Universal Property of $m$-Fold Tensor Products with $m = 4$ and $V_1 = V_2 = V_3 = V_4 = \mathbb{R}^3$ ($n_k = 3$ for each $k \in \{1, 2, 3, 4\}$) yields:
 >$$
 >\dim (\mathbb{R}^3)^{\otimes 4} = 3 \cdot 3 \cdot 3 \cdot 3 = 81.
 >$$
->Moreover, $\{e_i \otimes e_j \otimes e_k \otimes e_l\}_{1 \le i, j, k, l \le 3}$ is an orthonormal basis of $(\mathbb{R}^3)^{\otimes 4}$ by *Theorem: Inner Product and Orthonormal Basis on $m$-Fold Tensor Products*.
+>Moreover, $\{e_i \otimes e_j \otimes e_k \otimes e_l\}_{1 \le i, j, k, l \le 3}$ is an orthonormal basis of $(\mathbb{R}^3)^{\otimes 4}$ by the Inner Product and Orthonormal Basis on $m$-Fold Tensor Products.
 >
 >**Step 2 (Decomposition of the Isotropic Elasticity Tensor):**
 >Substituting $C_{ijkl} = \lambda \delta_{ij}\delta_{kl} + \mu(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk})$ into step 2 gives:
@@ -383,7 +383,7 @@ $$
 >Notice that the diagonal terms $i = j = k = l$ appear in all three sums, giving $C_{iiii} = \lambda + 2\mu$ for $i \in \{1, 2, 3\}$.
 >
 >**Step 3 (Frobenius / Tensor Norm via Orthonormal Product Basis):**
->Because $\{e_i \otimes e_j \otimes e_k \otimes e_l\}$ is orthonormal in $(\mathbb{R}^3)^{\otimes 4}$, *Theorem: Inner Product and Orthonormal Basis on $m$-Fold Tensor Products* gives $\|\mathbb{C}_{\mathrm{iso}}\|^2 = \sum_{i,j,k,l=1}^3 C_{ijkl}^2$. Partitioning the $81$ index quadruples into nonzero classes:
+>Because $\{e_i \otimes e_j \otimes e_k \otimes e_l\}$ is orthonormal in $(\mathbb{R}^3)^{\otimes 4}$, the Inner Product and Orthonormal Basis on $m$-Fold Tensor Products gives $\|\mathbb{C}_{\mathrm{iso}}\|^2 = \sum_{i,j,k,l=1}^3 C_{ijkl}^2$. Partitioning the $81$ index quadruples into nonzero classes:
 >1. $i = j = k = l$ ($3$ terms): $C_{iiii} = \lambda + 2\mu$, contributing $3(\lambda + 2\mu)^2$.
 >2. $i = j \neq k = l$ ($3 \times 2 = 6$ terms): $C_{iikk} = \lambda$, contributing $6\lambda^2$.
 >3. $i = k \neq j = l$ ($6$ terms): $C_{ijij} = \mu$, contributing $6\mu^2$.
@@ -400,10 +400,10 @@ $$
 >S = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}, \qquad T = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}. \tag{3}
 >\end{gather}
 >$$
->Compute the action of $S \otimes T$ on $X := e_1 \otimes e_2 + 2(e_2 \otimes e_1)$, verify invertibility and compute $(S \otimes T)^{-1}(e_1 \otimes e_1)$ via *Theorem: Tensor Product of Linear Operators (Kronecker Operator Product)*, and verify the adjoint identity $\langle (S \otimes T)(e_1 \otimes e_2), e_2 \otimes e_1 \rangle = \langle e_1 \otimes e_2, (S^* \otimes T^*)(e_2 \otimes e_1) \rangle$.
+>Compute the action of $S \otimes T$ on $X := e_1 \otimes e_2 + 2(e_2 \otimes e_1)$, verify invertibility and compute $(S \otimes T)^{-1}(e_1 \otimes e_1)$ via the Tensor Product of Linear Operators (Kronecker Operator Product), and verify the adjoint identity $\langle (S \otimes T)(e_1 \otimes e_2), e_2 \otimes e_1 \rangle = \langle e_1 \otimes e_2, (S^* \otimes T^*)(e_2 \otimes e_1) \rangle$.
 >
 >**Step 1 (Forward Separable Filtering):**
->From step 3, $Se_1 = 2e_1$, $Se_2 = e_1 + 3e_2$, $Te_1 = e_1 + e_2$, and $Te_2 = -e_1 + e_2$. By linearity of $S \otimes T$ and *Theorem: Tensor Product of Linear Operators (Kronecker Operator Product)*:
+>From step 3, $Se_1 = 2e_1$, $Se_2 = e_1 + 3e_2$, $Te_1 = e_1 + e_2$, and $Te_2 = -e_1 + e_2$. By linearity of $S \otimes T$ and the Tensor Product of Linear Operators (Kronecker Operator Product):
 >$$
 >\begin{align*}
 >(S \otimes T)X &= (Se_1 \otimes Te_2) + 2(Se_2 \otimes Te_1) \\
@@ -418,13 +418,13 @@ $$
 >$$
 >S^{-1} = \frac{1}{6}\begin{pmatrix} 3 & -1 \\ 0 & 2 \end{pmatrix}, \qquad T^{-1} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}.
 >$$
->By *Theorem: Tensor Product of Linear Operators (Kronecker Operator Product)*, $S \otimes T$ is invertible and $(S \otimes T)^{-1} = S^{-1} \otimes T^{-1}$. Thus:
+>By the Tensor Product of Linear Operators (Kronecker Operator Product), $S \otimes T$ is invertible and $(S \otimes T)^{-1} = S^{-1} \otimes T^{-1}$. Thus:
 >$$
 >(S \otimes T)^{-1}(e_1 \otimes e_1) = (S^{-1}e_1) \otimes (T^{-1}e_1) = \left(\frac{1}{2}e_1\right) \otimes \left(\frac{1}{2}e_1 - \frac{1}{2}e_2\right) = \frac{1}{4}(e_1 \otimes e_1 - e_1 \otimes e_2).
 >$$
 >
 >**Step 3 (Adjoint Verification):**
->For real matrices, $S^* = S^{\mathrm{t}} = \begin{pmatrix} 2 & 0 \\ 1 & 3 \end{pmatrix}$ and $T^* = T^{\mathrm{t}} = \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}$. Using *Definition: Inner Product on $V \otimes W$*:
+>For real matrices, $S^* = S^{\mathrm{t}} = \begin{pmatrix} 2 & 0 \\ 1 & 3 \end{pmatrix}$ and $T^* = T^{\mathrm{t}} = \begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}$. Using the inner product on $V \otimes W$:
 >$$
 >\langle (S \otimes T)(e_1 \otimes e_2), e_2 \otimes e_1 \rangle = \langle 2e_1 \otimes (-e_1 + e_2), e_2 \otimes e_1 \rangle = \langle 2e_1, e_2 \rangle \langle -e_1 + e_2, e_1 \rangle = 0 \cdot (-1) = 0,
 >$$
@@ -435,7 +435,7 @@ $$
 >confirming $(S \otimes T)^* = S^* \otimes T^*$.
 
 >[!example]- Example: Canonical Identification $V' \otimes W \cong \mathcal{L}(V, W)$ for Rank-$r$ Dyadic Operators (Differential & Algebraic Mechanics)
->Let $V = \mathbb{R}^3$ and $W = \mathbb{R}^2$, and let $\Phi : (\mathbb{R}^3)' \otimes \mathbb{R}^2 \to \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ be the canonical isomorphism of *Theorem: Canonical Isomorphism Between $V' \otimes W$ and $\mathcal{L}(V, W)$*. Consider the linear map $T \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ with standard-basis matrix:
+>Let $V = \mathbb{R}^3$ and $W = \mathbb{R}^2$, and let $\Phi : (\mathbb{R}^3)' \otimes \mathbb{R}^2 \to \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ be the Canonical Isomorphism Between $V' \otimes W$ and $\mathcal{L}(V, W)$. Consider the linear map $T \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ with standard-basis matrix:
 >$$
 >\begin{gather}
 >A = \begin{pmatrix} 1 & -2 & 3 \\ 4 & 0 & -1 \end{pmatrix}. \tag{4}
@@ -448,18 +448,18 @@ $$
 >$$
 >Tx = (x_1 - 2x_2 + 3x_3)f_1 + (4x_1 - x_3)f_2 = \alpha_1(x)f_1 + \alpha_2(x)f_2,
 >$$
->where $\alpha_1 := \varphi_1 - 2\varphi_2 + 3\varphi_3 \in (\mathbb{R}^3)'$ and $\alpha_2 := 4\varphi_1 - \varphi_3 \in (\mathbb{R}^3)'$. By *Theorem: Canonical Isomorphism Between $V' \otimes W$ and $\mathcal{L}(V, W)$*:
+>where $\alpha_1 := \varphi_1 - 2\varphi_2 + 3\varphi_3 \in (\mathbb{R}^3)'$ and $\alpha_2 := 4\varphi_1 - \varphi_3 \in (\mathbb{R}^3)'$. By the Canonical Isomorphism Between $V' \otimes W$ and $\mathcal{L}(V, W)$:
 >$$
 >\Phi(\alpha_1 \otimes f_1 + \alpha_2 \otimes f_2)(x) = \alpha_1(x)f_1 + \alpha_2(x)f_2 = Tx.
 >$$
 >Since $\Phi$ is an isomorphism, $\Phi^{-1}(T) = (\varphi_1 - 2\varphi_2 + 3\varphi_3) \otimes f_1 + (4\varphi_1 - \varphi_3) \otimes f_2$, expressing $T$ as a sum of two rank-one dyadic operators.
 >
 >**Step 2 (Evaluation of a Rank-One Dyadic Tensor):**
->For $\psi = 2\varphi_1 - \varphi_2 + 5\varphi_3 \in (\mathbb{R}^3)'$, $w = (3, -1)^{\mathrm{t}} \in \mathbb{R}^2$, and $v = (1, 2, -1)^{\mathrm{t}} \in \mathbb{R}^3$, *Theorem: Canonical Isomorphism Between $V' \otimes W$ and $\mathcal{L}(V, W)$* gives:
+>For $\psi = 2\varphi_1 - \varphi_2 + 5\varphi_3 \in (\mathbb{R}^3)'$, $w = (3, -1)^{\mathrm{t}} \in \mathbb{R}^2$, and $v = (1, 2, -1)^{\mathrm{t}} \in \mathbb{R}^3$, the Canonical Isomorphism Between $V' \otimes W$ and $\mathcal{L}(V, W)$ gives:
 >$$
 >\psi(v) = 2(1) - 2 + 5(-1) = -5, \qquad \big(\Phi(\psi \otimes w)\big)(v) = \psi(v)w = -5\begin{pmatrix} 3 \\ -1 \end{pmatrix} = \begin{pmatrix} -15 \\ 5 \end{pmatrix}.
 >$$
->The matrix of $\Phi(\psi \otimes w)$ is $w \psi^{\mathrm{t}} = \begin{pmatrix} 6 & -3 & 15 \\ -2 & 1 & -5 \end{pmatrix}$, which has rank $1$ as guaranteed by *Proposition: Non-Subspace Geometry of Elementary Tensors and Rank-One Matrix Identification*.
+>The matrix of $\Phi(\psi \otimes w)$ is $w \psi^{\mathrm{t}} = \begin{pmatrix} 6 & -3 & 15 \\ -2 & 1 & -5 \end{pmatrix}$, which has rank $1$ as guaranteed by the non-subspace geometry of elementary tensors and rank-one matrix identification.
 
 >[!example]- Example: 2D Discrete Laplacian on a Product Grid via Kronecker Sums (Numerical PDEs & Applied Physics)
 >In finite-difference discretizations of the two-dimensional Poisson equation on a rectangular grid with $m = 2$ interior $x$-nodes and $n = 2$ interior $y$-nodes, the 1D Dirichlet Laplacian operators $L_x \in \mathcal{L}(\mathbb{R}^2)$ and $L_y \in \mathcal{L}(\mathbb{R}^2)$ have standard-basis matrices:
@@ -468,7 +468,7 @@ $$
 >L_x = L_y = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}. \tag{5}
 >\end{gather}
 >$$
->The 2D discrete Laplacian $\Delta_h \in \mathcal{L}(\mathbb{R}^2 \otimes \mathbb{R}^2)$ is the Kronecker sum $\Delta_h := L_x \otimes I_2 + I_2 \otimes L_y$. Using *Theorem: Tensor Product of Linear Operators (Kronecker Operator Product)* and *Proposition: Orthonormal Basis of the Tensor Product of Inner Product Spaces*, construct an orthonormal eigenbasis of $\Delta_h$ in $\mathbb{R}^2 \otimes \mathbb{R}^2$, find all four eigenvalues of $\Delta_h$, and certify that $\Delta_h$ is invertible.
+>The 2D discrete Laplacian $\Delta_h \in \mathcal{L}(\mathbb{R}^2 \otimes \mathbb{R}^2)$ is the Kronecker sum $\Delta_h := L_x \otimes I_2 + I_2 \otimes L_y$. Using the Tensor Product of Linear Operators (Kronecker Operator Product) and the orthonormal basis of the tensor product of inner product spaces, construct an orthonormal eigenbasis of $\Delta_h$ in $\mathbb{R}^2 \otimes \mathbb{R}^2$, find all four eigenvalues of $\Delta_h$, and certify that $\Delta_h$ is invertible.
 >
 >**Step 1 (1D Orthonormal Eigenbasis of $L_x$ and $L_y$):**
 >In step 5, $L_x$ is symmetric ($\langle L_x u, v \rangle = \langle u, L_x v \rangle$). Direct evaluation shows that the orthonormal pair
@@ -478,7 +478,7 @@ $$
 >satisfies $L_x q_1 = 1 \cdot q_1$ and $L_x q_2 = 3 \cdot q_2$. Thus $(q_1, q_2)$ is an orthonormal eigenbasis of $\mathbb{R}^2$ for both $L_x$ and $L_y$ with eigenvalues $\mu_1 = 1$ and $\mu_2 = 3$.
 >
 >**Step 2 (2D Orthonormal Product Eigenbasis via Kronecker Sums):**
->By *Proposition: Orthonormal Basis of the Tensor Product of Inner Product Spaces*, the four tensors $\{q_j \otimes q_k\}_{1 \le j, k \le 2}$ form an orthonormal basis of $\mathbb{R}^2 \otimes \mathbb{R}^2$. Applying $\Delta_h = L_x \otimes I_2 + I_2 \otimes L_y$ to each basis tensor via *Theorem: Tensor Product of Linear Operators (Kronecker Operator Product)* yields:
+>By the orthonormal basis of the tensor product of inner product spaces, the four tensors $\{q_j \otimes q_k\}_{1 \le j, k \le 2}$ form an orthonormal basis of $\mathbb{R}^2 \otimes \mathbb{R}^2$. Applying $\Delta_h = L_x \otimes I_2 + I_2 \otimes L_y$ to each basis tensor via the Tensor Product of Linear Operators (Kronecker Operator Product) yields:
 >$$
 >\Delta_h(q_j \otimes q_k) = (L_x q_j) \otimes q_k + q_j \otimes (L_y q_k) = (\mu_j + \mu_k)(q_j \otimes q_k).
 >$$

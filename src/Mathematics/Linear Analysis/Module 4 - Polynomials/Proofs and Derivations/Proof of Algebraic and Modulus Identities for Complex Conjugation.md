@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{C}$ denote the field of complex numbers ([[Chapter 5 - Complex Numbers and Elementary Functions]], [[Proof of Algebraic and Metric Completeness of C]]). For arbitrary $w = u + iv$ and $z = a + bi$ in $\mathbb{C}$ with $u, v, a, b \in \mathbb{R}$, recall the definitions $\operatorname{Re}(z) := a$, $\operatorname{Im}(z) := b$, $\overline{z} := a - bi$, and $|z| := \sqrt{a^2 + b^2} \ge 0$, where $\mathbb{R}$ is identified with the subfield $\{x + 0i : x \in \mathbb{R}\} \subseteq \mathbb{C}$. Taking $w := 1 + i$ and $z := 3 - 4i$ (so $\overline{z} = 3 + 4i$, $|w| = \sqrt{2}$, $|z| = 5$, and $|w + z| = |4 - 3i| = 5 \le \sqrt{2} + 5$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{C}$ denote the [[Chapter 5 - Complex Numbers and Elementary Functions|field of complex numbers]], which is [[Proof of Algebraic and Metric Completeness of C|algebraically and metrically complete]]. For arbitrary $w = u + iv$ and $z = a + bi$ in $\mathbb{C}$ with $u, v, a, b \in \mathbb{R}$, recall the definitions $\operatorname{Re}(z) := a$, $\operatorname{Im}(z) := b$, $\overline{z} := a - bi$, and $|z| := \sqrt{a^2 + b^2} \ge 0$, where $\mathbb{R}$ is identified with the subfield $\{x + 0i : x \in \mathbb{R}\} \subseteq \mathbb{C}$. Taking $w := 1 + i$ and $z := 3 - 4i$ (so $\overline{z} = 3 + 4i$, $|w| = \sqrt{2}$, $|z| = 5$, and $|w + z| = |4 - 3i| = 5 \le \sqrt{2} + 5$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Conjugate Sum, Difference, Modulus Square, and Field Automorphism Laws (Items 1–5)
@@ -61,5 +61,5 @@ $$
           &\le |w|^2 + |z|^2 + 2|w\overline{z}| = |w|^2 + |z|^2 + 2|w||\overline{z}| = |w|^2 + |z|^2 + 2|w||z| = \big(|w| + |z|\big)^2, \tag{9}
 \end{align}
 $$
-   using $|\overline{z}| = |z|$ from step 7. Taking the non-negative square root of step 9 produces $|w + z| \le |w| + |z|$. For the reverse triangle inequality, applying $|u + v| \le |u| + |v|$ with $u = w - z$ and $v = z$ yields $|w| \le |w - z| + |z|$, so $|w| - |z| \le |w - z|$; interchanging $w$ and $z$ and using $|-u| = |-1||u| = |u|$ from step 8 yields $|z| - |w| \le |z - w| = |w - z|$, whence $\big||w| - |z|\big| \le |w - z|$ (consistent with [[Proof of Cauchy-Schwarz and Triangle Inequalities in C]]).
+   using $|\overline{z}| = |z|$ from step 7. Taking the non-negative square root of step 9 produces $|w + z| \le |w| + |z|$. For the reverse triangle inequality, applying $|u + v| \le |u| + |v|$ with $u = w - z$ and $v = z$ yields $|w| \le |w - z| + |z|$, so $|w| - |z| \le |w - z|$; interchanging $w$ and $z$ and using $|-u| = |-1||u| = |u|$ from step 8 yields $|z| - |w| \le |z - w| = |w - z|$, whence $\big||w| - |z|\big| \le |w - z|$, consistent with the [[Proof of Cauchy-Schwarz and Triangle Inequalities in C|triangle inequality in $\mathbb{C}$]].
 $$\textbf{Q.E.D.}$$

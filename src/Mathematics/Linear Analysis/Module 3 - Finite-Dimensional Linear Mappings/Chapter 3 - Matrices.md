@@ -2,9 +2,9 @@
 dg-publish: true
 ---
 # Matrices
-In [[Chapter 1 - Vector Space of Linear Maps]] and [[Chapter 2 - Null Spaces and Ranges]], linear maps $T \in \mathcal{L}(V, W)$ were studied coordinate-free through additivity, homogeneity, *Lemma: The Linear Map Lemma*, and the conservation law $\dim V = \dim \operatorname{null} T + \dim \operatorname{range} T$. Whenever $V$ and $W$ are finite-dimensional, *Lemma: The Linear Map Lemma* shows that specifying a basis $v_1, \dots, v_n$ of $V$ reduces the entire map $T$ to the finite list of image vectors $Tv_1, \dots, Tv_n \in W$. Choosing a basis $w_1, \dots, w_m$ of $W$ in turn encodes each vector $Tv_k$ as a unique $m$-tuple of scalar coordinates by *Theorem: Unique Representation Criterion for a Basis* in [[Chapter 2 - Bases]].
+In [[Chapter 1 - Vector Space of Linear Maps|linear-map spaces]] and [[Chapter 2 - Null Spaces and Ranges|null spaces and ranges]], linear maps $T \in \mathcal{L}(V, W)$ were studied coordinate-free through additivity, homogeneity, the Linear Map Lemma, and the conservation law $\dim V = \dim \operatorname{null} T + \dim \operatorname{range} T$. Whenever $V$ and $W$ are finite-dimensional, the Linear Map Lemma shows that specifying a basis $v_1, \dots, v_n$ of $V$ reduces the entire map $T$ to the finite list of image vectors $Tv_1, \dots, Tv_n \in W$. Choosing a basis $w_1, \dots, w_m$ of $W$ in turn encodes each vector $Tv_k$ as a unique $m$-tuple of scalar coordinates by the [[Chapter 2 - Bases|Unique Representation Criterion for a Basis]].
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Scalar Fields and Coordinate Spaces]], and $U$, $V$, and $W$ denote finite-dimensional vector spaces over $\mathbb{F}$. Organizing those coordinate expansions into rectangular arrays—matrices—transfers linear combinations, compositions, and subspace dimensions from abstract mapping spaces into explicit algebraic operations on $\mathbb{F}^{m,n}$, culminating in the column–row factorization, the equality of column rank and row rank, canonical rank-normal forms, and square-matrix injectivity criteria.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ as [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar fields]], and $U$, $V$, and $W$ denote finite-dimensional vector spaces over $\mathbb{F}$. Organizing those coordinate expansions into rectangular arrays—matrices—transfers linear combinations, compositions, and subspace dimensions from abstract mapping spaces into explicit algebraic operations on $\mathbb{F}^{m,n}$, culminating in the column–row factorization, the equality of column rank and row rank, canonical rank-normal forms, and square-matrix injectivity criteria.
 
 ---
 # Matrix Representation of Linear Maps
@@ -53,47 +53,49 @@ $$
 >Notice the dimension reversal between mapping arrow and matrix dimensions: a linear map $T : V \to W$ from an $n$-dimensional space to an $m$-dimensional space is represented by an $m$-by-$n$ matrix $\mathcal{M}(T)$, because each of the $n$ domain basis vectors $v_k$ produces one column of length $m$ containing its $w_1, \dots, w_m$ coordinates. Writing the domain basis $v_1, \dots, v_n$ across the top of the array and the codomain basis $w_1, \dots, w_m$ down the left edge keeps the indexing effortless: multiplying each entry $A_{j, k}$ in column $k$ by the corresponding row label $w_j$ and summing over $j = 1, \dots, m$ recovers $Tv_k$ directly.
 
 ```easy-tikz
-title $\text{Basis-Annotated Matrix Schematic for } \mathcal{M}(T, (v_1, \dots, v_n), (w_1, \dots, w_m))$
+title $\text{Basis-Annotated Matrix Schematic for } \mathcal{M}(T)$
 xlabel $x_1$
 ylabel $x_2$
-show x from 0.761 to 12.261 and y from -0.158 to 6.342
+show x from 0 to 12 and y from -0.5 to 6.5
 axes on the edges
 equal scale
 size 12 x 8
-draw a segment from (3.4, 0.8) to (3.4, 4.8) in black, very thick
-draw a segment from (3.4, 4.8) to (3.75, 4.8) in black, very thick
-draw a segment from (3.4, 0.8) to (3.75, 0.8) in black, very thick
-draw a segment from (10.4, 0.8) to (10.4, 4.8) in black, very thick
-draw a segment from (10.05, 4.8) to (10.4, 4.8) in black, very thick
-draw a segment from (10.05, 0.8) to (10.4, 0.8) in black, very thick
-draw a segment from (6.2, 0.95) to (7.6, 0.95) in orange, dashed
-draw a segment from (7.6, 0.95) to (7.6, 4.65) in orange, dashed
-draw a segment from (7.6, 4.65) to (6.2, 4.65) in orange, dashed
-draw a segment from (6.2, 4.65) to (6.2, 0.95) in orange, dashed
-draw a line from (3.85, 2.35) to (10.0, 2.35) in red, dashed
-draw a line from (3.85, 3.35) to (10.0, 3.35) in red, dashed
-write "$\\mathcal{M}(T) =$" at (2.4, 2.8), left
-write "$\\text{Domain Basis of } V$" at (6.9, 5.9) in teal, above
-write "$v_1$" at (4.4, 4.7) in teal
-write "$\\cdots$" at (5.4, 3.8)
-write "$v_k$" at (6.95, 4.8) in orange
-write "$\\cdots$" at (8.35, 1)
-write "$v_n$" at (9.35, 4.75) in teal
-write "$w_1$" at (3.2, 4.4) in green, left
-write "$\\vdots$" at (4.4, 2.8), left
-write "$w_j$" at (3.15, 2.8) in red, left
-write "$\\vdots$" at (9.4, 2.8), left
-write "$w_m$" at (3.2, 1.5) in green, left
-write "$A_{1,1}$" at (4.4, 3.85) in teal
-write "$A_{m,1}$" at (4.4, 1.1) in teal, above
-write "$A_{1,k}$" at (6.85, 4) in orange
-write "$\\vdots$" at (6.9, 3.25) in orange, above
-write "$A_{j,k}$" at (6.9, 2.5) in red
-write "$\\vdots$" at (6.9, 1.55) in orange, above
-write "$A_{m,k}$" at (6.9, 1.1) in orange, above
-write "$A_{1,n}$" at (9.4, 3.85) in teal
-write "$A_{m,n}$" at (9.4, 1.1) in teal, above
-write "$Tv_k = A_{1,k} w_1 + \\cdots + A_{m,k} w_m$" at (7.05, 0) in orange
+draw a segment from (4.0, 0.8) to (4.0, 4.8) in black, very thick
+draw a segment from (4.0, 4.8) to (4.35, 4.8) in black, very thick
+draw a segment from (4.0, 0.8) to (4.35, 0.8) in black, very thick
+draw a segment from (11.0, 0.8) to (11.0, 4.8) in black, very thick
+draw a segment from (10.65, 4.8) to (11.0, 4.8) in black, very thick
+draw a segment from (10.65, 0.8) to (11.0, 0.8) in black, very thick
+draw a segment from (6.8, 0.95) to (8.2, 0.95) in orange, dashed
+draw a segment from (8.2, 0.95) to (8.2, 4.65) in orange, dashed
+draw a segment from (8.2, 4.65) to (6.8, 4.65) in orange, dashed
+draw a segment from (6.8, 4.65) to (6.8, 0.95) in orange, dashed
+draw a segment from (4.45, 2.35) to (10.55, 2.35) in red, dashed
+draw a segment from (4.45, 3.35) to (10.55, 3.35) in red, dashed
+write "$\\mathcal{M}(T) =$" at (2.85, 2.8), left
+write "$\\text{Domain Basis of } V$" at (7.5, 5.75) in teal, above
+write "$v_1$" at (5.0, 4.85) in teal, above
+write "$v_k$" at (7.5, 4.85) in orange, above
+write "$v_n$" at (10.0, 4.85) in teal, above
+write "$w_1$" at (3.75, 4.2) in green, left
+write "$w_j$" at (3.75, 2.8) in red, left
+write "$w_m$" at (3.75, 1.4) in green, left
+write "$A_{1,1}$" at (5.0, 3.9) in teal, above
+write "$\\cdots$" at (5.9, 3.9), above
+write "$A_{1,k}$" at (7.5, 3.9) in orange, above
+write "$\\cdots$" at (9.1, 3.9), above
+write "$A_{1,n}$" at (10.0, 3.9) in teal, above
+write "$\\vdots$" at (7.5, 3.25) in orange, above
+write "$\\vdots$" at (5.0, 2.5), above
+write "$A_{j,k}$" at (7.5, 2.5) in red, above
+write "$\\vdots$" at (10.0, 2.5), above
+write "$\\vdots$" at (7.5, 1.55) in orange, above
+write "$A_{m,1}$" at (5.0, 1.1) in teal, above
+write "$\\cdots$" at (5.9, 1.1), above
+write "$A_{m,k}$" at (7.5, 1.1) in orange, above
+write "$\\cdots$" at (9.1, 1.1), above
+write "$A_{m,n}$" at (10.0, 1.1) in teal, above
+write "$Tv_k = A_{1,k} w_1 + \\cdots + A_{m,k} w_m$" at (7.5, 0.0) in orange, above
 ```
 
 >[!example]- Example: Standard-Basis Matrices of Coordinate and Differentiation Maps
@@ -111,7 +113,7 @@ write "$Tv_k = A_{1,k} w_1 + \\cdots + A_{m,k} w_m$" at (7.05, 0) in orange
 >$$
 
 ### Vector Space Structure of Matrix Spaces
-To mirror the vector space structure of $\mathcal{L}(V, W)$ established in [[Chapter 1 - Vector Space of Linear Maps]], matrices of identical dimensions are added and scaled entrywise:
+To mirror the [[Chapter 1 - Vector Space of Linear Maps|vector space structure of $\mathcal{L}(V, W)$]], matrices of identical dimensions are added and scaled entrywise:
 $$
 \begin{align}
 & \textbf{Definition: Matrix Addition, Scalar Multiplication, and the Space } \mathbb{F}^{m,n} \\[5mm]
@@ -147,7 +149,7 @@ $$
 $$
 (see [[Proof of Linearity of Matrix Representation]])
 
-Equipped with entrywise addition and scalar multiplication, $\mathbb{F}^{m,n}$ satisfies all vector space axioms of [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]] and admits a canonical basis of $mn$ single-entry indicator matrices:
+Equipped with entrywise addition and scalar multiplication, $\mathbb{F}^{m,n}$ satisfies all [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|vector space axioms]] and admits a canonical basis of $mn$ single-entry indicator matrices:
 $$
 \begin{align}
 & \textbf{Proposition: Vector Space Structure and Dimension of } \mathbb{F}^{m,n} \\[5mm]
@@ -161,13 +163,13 @@ $$
 (see [[Proof of Vector Space Structure and Dimension of Matrix Spaces]])
 
 >[!info]+ Remark: Linear Representation Into $\mathbb{F}^{m,n}$
->*Proposition: Linearity of Matrix Representation* asserts precisely that the assignment $T \mapsto \mathcal{M}(T)$ is a linear map from $\mathcal{L}(V, W)$ into $\mathbb{F}^{m,n}$. Because every $A \in \mathbb{F}^{m,n}$ expands uniquely as $\sum_{j=1}^m \sum_{k=1}^n A_{j,k} E_{j,k}$ while *Lemma: The Linear Map Lemma* prescribes a unique $T \in \mathcal{L}(V, W)$ for every choice of columns in $W$, this representation establishes an exact correspondence between linear maps and $m$-by-$n$ matrices.
+>Linearity of Matrix Representation asserts precisely that the assignment $T \mapsto \mathcal{M}(T)$ is a linear map from $\mathcal{L}(V, W)$ into $\mathbb{F}^{m,n}$. Because every $A \in \mathbb{F}^{m,n}$ expands uniquely as $\sum_{j=1}^m \sum_{k=1}^n A_{j,k} E_{j,k}$ while the Linear Map Lemma prescribes a unique $T \in \mathcal{L}(V, W)$ for every choice of columns in $W$, this representation establishes an exact correspondence between linear maps and $m$-by-$n$ matrices.
 
 ---
 # Matrix Multiplication and Slice Representations
 
 ### Matrix Multiplication and Composition of Linear Maps
-In [[Chapter 1 - Vector Space of Linear Maps]], two linear maps $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$ compose to form $ST \in \mathcal{L}(U, W)$. Expressing $(ST)u_k$ in terms of the chosen bases $u_1, \dots, u_p$ of $U$, $v_1, \dots, v_n$ of $V$, and $w_1, \dots, w_m$ of $W$ dictates the exact algebraic formula for multiplying two matrices:
+Two linear maps $T \in \mathcal{L}(U, V)$ and $S \in \mathcal{L}(V, W)$ [[Chapter 1 - Vector Space of Linear Maps|compose]] to form $ST \in \mathcal{L}(U, W)$. Expressing $(ST)u_k$ in terms of the chosen bases $u_1, \dots, u_p$ of $U$, $v_1, \dots, v_n$ of $V$, and $w_1, \dots, w_m$ of $W$ dictates the exact algebraic formula for multiplying two matrices:
 $$
 \begin{align}
 & \textbf{Definition: Matrix Multiplication} \\[5mm]
@@ -195,9 +197,9 @@ $$
 >A := \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad B := \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \tag{6}
 >\end{gather}
 >$$
->in $\mathbb{F}^{2,2}$ yields $AB = 0_{2,2}$, whereas $BA = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \neq 0_{2,2}$. Thus $AB \neq BA$ in step 6, mirroring *Proposition: Noncommutativity of $\mathcal{L}(V)$ for $\dim V > 1$* in [[Chapter 1 - Vector Space of Linear Maps]].
+>in $\mathbb{F}^{2,2}$ yields $AB = 0_{2,2}$, whereas $BA = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \neq 0_{2,2}$. Thus $AB \neq BA$ in step 6, mirroring [[Chapter 1 - Vector Space of Linear Maps|Noncommutativity of $\mathcal{L}(V)$ for $\dim V > 1$]].
 
-With *Definition: Matrix Multiplication* in place, matrix multiplication corresponds identically to composition of linear maps whenever shared intermediate bases agree:
+With the definition of Matrix Multiplication in place, matrix multiplication corresponds identically to composition of linear maps whenever shared intermediate bases agree:
 $$
 \begin{align}
 & \textbf{Theorem: Matrix of a Product of Linear Maps} \\[5mm]
@@ -210,9 +212,9 @@ $$
 (see [[Proof of Matrix of a Product of Linear Maps]])
 
 >[!danger]+ Intuition: Why Matrix Multiplication Is Defined That Way
->The row-by-column summation formula $(AB)_{j, k} = \sum_{r=1}^n A_{j, r} B_{r, k}$ is not an arbitrary computational rule; it is uniquely forced by linearity of composition. Expanding $T u_k = \sum_{r=1}^n B_{r, k} v_r$ and then applying $S$ expands $S v_r = \sum_{j=1}^m A_{j, r} w_j$. Reversing the order of the two finite sums gathers the total coefficient of $w_j$ in $(ST)u_k$ as $\sum_{r=1}^n A_{j, r} B_{r, k}$. *Theorem: Matrix of a Product of Linear Maps* is the exact reason matrix multiplication is neither entrywise nor commutative.
+>The row-by-column summation formula $(AB)_{j, k} = \sum_{r=1}^n A_{j, r} B_{r, k}$ is not an arbitrary computational rule; it is uniquely forced by linearity of composition. Expanding $T u_k = \sum_{r=1}^n B_{r, k} v_r$ and then applying $S$ expands $S v_r = \sum_{j=1}^m A_{j, r} w_j$. Reversing the order of the two finite sums gathers the total coefficient of $w_j$ in $(ST)u_k$ as $\sum_{r=1}^n A_{j, r} B_{r, k}$. The Matrix of a Product of Linear Maps is the exact reason matrix multiplication is neither entrywise nor commutative.
 
-Although matrix multiplication fails commutativity, it inherits associativity, left and right distributivity over matrix addition, and scalar bilinearity directly from *Proposition: Linearity and Algebraic Properties of Products of Linear Maps* in [[Chapter 1 - Vector Space of Linear Maps]]:
+Although matrix multiplication fails commutativity, it inherits associativity, left and right distributivity over matrix addition, and scalar bilinearity directly from [[Chapter 1 - Vector Space of Linear Maps|Linearity and Algebraic Properties of Products of Linear Maps]]:
 $$
 \begin{align}
 & \textbf{Proposition: Algebraic Properties of Matrix Multiplication} \\[5mm]
@@ -251,7 +253,7 @@ $$
 >\end{gather}
 >$$
 
-Using the slice notation of *Definition: Row and Column Slices of a Matrix* and the $1$-by-$1$ scalar identification illustrated in step 8, every entry of $AB$ equals the product of the corresponding row of $A$ and column of $B$:
+Using the slice notation of Row and Column Slices of a Matrix and the $1$-by-$1$ scalar identification illustrated in step 8, every entry of $AB$ equals the product of the corresponding row of $A$ and column of $B$:
 $$
 \begin{align}
 & \textbf{Proposition: Entry of a Matrix Product as Row-Times-Column} \\[5mm]
@@ -292,7 +294,7 @@ $$
 >\end{gather}
 >$$
 
-Combining *Proposition: Columns and Rows of a Matrix Product* with *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* yields the dual column-combination and row-combination interpretations of any matrix product $CR$, which serve as the structural engine of the column–row factorization:
+Combining Columns and Rows of a Matrix Product with Matrix-Vector Products as Linear Combinations of Columns and Rows yields the dual column-combination and row-combination interpretations of any matrix product $CR$, which serve as the structural engine of the column–row factorization:
 $$
 \begin{align}
 & \textbf{Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows} \\[5mm]
@@ -306,7 +308,7 @@ $$
 (see [[Proof of Matrix Multiplication as Linear Combinations of Columns and Rows]])
 
 >[!danger]+ Intuition: Four Complementary Viewpoints of a Matrix Product $CR$
->*Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* reveals why matrix factorization controls subspace dimension. From the column perspective, every column of $CR$ lies inside $\operatorname{span}(C_{\cdot, 1}, \dots, C_{\cdot, c}) \subseteq \mathbb{F}^{m, 1}$, so the columns of $C$ generate all columns of $CR$ using the columns of $R$ as coefficient recipes. Simultaneously, from the row perspective, every row of $CR$ lies inside $\operatorname{span}(R_{1, \cdot}, \dots, R_{c, \cdot}) \subseteq \mathbb{F}^{1, n}$, so the rows of $R$ generate all rows of $CR$ using the rows of $C$ as coefficient recipes.
+>Matrix Multiplication as Linear Combinations of Columns and Rows reveals why matrix factorization controls subspace dimension. From the column perspective, every column of $CR$ lies inside $\operatorname{span}(C_{\cdot, 1}, \dots, C_{\cdot, c}) \subseteq \mathbb{F}^{m, 1}$, so the columns of $C$ generate all columns of $CR$ using the columns of $R$ as coefficient recipes. Simultaneously, from the row perspective, every row of $CR$ lies inside $\operatorname{span}(R_{1, \cdot}, \dots, R_{c, \cdot}) \subseteq \mathbb{F}^{1, n}$, so the rows of $R$ generate all rows of $CR$ using the rows of $C$ as coefficient recipes.
 
 ---
 # Rank, Transposition, and Factorizations
@@ -321,7 +323,7 @@ $$
 & \qquad \text{2. The \textit{row rank} of } A \text{ is } \dim \operatorname{span}(A_{1, \cdot}, \dots, A_{m, \cdot}) \subseteq \mathbb{F}^{1, n}.
 \end{align}
 $$
-Because $A$ has $n$ columns inside the $m$-dimensional space $\mathbb{F}^{m, 1}$ and $m$ rows inside the $n$-dimensional space $\mathbb{F}^{1, n}$, *Proposition: Monotonicity of Subspace Dimension* and *Theorem: Length of a Linearly Independent List Bounds the Length of a Spanning List* (from [[Chapter 3 - Dimension]] and [[Chapter 1 - Span and Linear Independence]]) force both the column rank and the row rank of $A$ to be at most $\min\{m, n\}$.
+Because $A$ has $n$ columns inside the $m$-dimensional space $\mathbb{F}^{m, 1}$ and $m$ rows inside the $n$-dimensional space $\mathbb{F}^{1, n}$, [[Chapter 3 - Dimension|Monotonicity of Subspace Dimension]] and [[Chapter 1 - Span and Linear Independence|Length of a Linearly Independent List Bounds the Length of a Spanning List]] force both the column rank and the row rank of $A$ to be at most $\min\{m, n\}$.
 
 >[!example]- Example: Computing Column Rank and Row Rank of a $2$-by-$4$ Matrix
 >Consider the $2$-by-$4$ matrix:
@@ -368,7 +370,7 @@ $$
 (see [[Proof of Algebraic Properties of Matrix Transposition]])
 
 ### Column–Row Factorization and Matrix Rank
-Whenever $A \in \mathbb{F}^{m, n}$ has nonzero column rank $c \ge 1$, *Theorem: Spanning-List Reduction to a Basis* in [[Chapter 2 - Bases]] extracts a basis of $c$ columns of $A$ to form an $m$-by-$c$ matrix $C$, while the unique basis expansion of each column of $A$ fills a $c$-by-$n$ coefficient matrix $R$ such that $A = CR$:
+Whenever $A \in \mathbb{F}^{m, n}$ has nonzero column rank $c \ge 1$, [[Chapter 2 - Bases|Spanning-List Reduction to a Basis]] extracts a basis of $c$ columns of $A$ to form an $m$-by-$c$ matrix $C$, while the unique basis expansion of each column of $A$ fills a $c$-by-$n$ coefficient matrix $R$ such that $A = CR$:
 $$
 \begin{align}
 & \textbf{Theorem: Column–Row Factorization} \\[5mm]
@@ -383,44 +385,44 @@ $$
 >In a large rectangular array $A \in \mathbb{F}^{m, n}$ whose column rank $c$ is much smaller than both $m$ and $n$, the columns of $A$ carry massive redundancy: only $c$ linearly independent dictionary columns (assembled into $C \in \mathbb{F}^{m, c}$) are needed to reconstruct every single column of $A$ via $c$-entry weight recipes (assembled into $R \in \mathbb{F}^{c, n}$). Storing $C$ and $R$ replaces $mn$ entries with $c(m + n)$ entries and routes every matrix-vector multiplication $Ax = C(Rx)$ through an intermediate space of dimension $c$.
 
 ```easy-tikz
-title $\text{Column–Row Factorization Block Schematic: } A_{m \times n} = C_{m \times c} R_{c \times n}$
+title $\text{Column-Row Factorization: } A_{m \times n} = C_{m \times c} R_{c \times n}$
 xlabel $x_1$
 ylabel $x_2$
-show x from 0.0 to 12.2 and y from 0.0 to 5.8
+show x from 0.0 to 12.4 and y from 0.0 to 6.0
 axes on the edges
 equal scale
 size 12 x 8
-draw a segment from (0.8, 1.2) to (4.6, 1.2) in teal, very thick
-draw a segment from (4.6, 1.2) to (4.6, 4.4) in teal, very thick
-draw a segment from (4.6, 4.4) to (0.8, 4.4) in teal, very thick
-draw a segment from (0.8, 4.4) to (0.8, 1.2) in teal, very thick
-draw a segment from (5.9, 1.2) to (7.0, 1.2) in orange, very thick
-draw a segment from (7.0, 1.2) to (7.0, 4.4) in orange, very thick
-draw a segment from (7.0, 4.4) to (5.9, 4.4) in orange, very thick
-draw a segment from (5.9, 4.4) to (5.9, 1.2) in orange, very thick
-draw a segment from (7.6, 2.25) to (11.4, 2.25) in green, very thick
-draw a segment from (11.4, 2.25) to (11.4, 3.35) in green, very thick
-draw a segment from (11.4, 3.35) to (7.6, 3.35) in green, very thick
-draw a segment from (7.6, 3.35) to (7.6, 2.25) in green, very thick
-draw an arrow from (7.5, 5.1) to (6.65, 4.85) in red, dashed
-draw an arrow from (7.9, 4.95) to (7.35, 3.45) in red, dashed
-write "$A$" at (2.7, 2.7) in teal, above
-write "$m$" at (0.7, 2.7) in teal, left
-write "$n$" at (2.7, 4.35) in teal
-write "$m \\times n$" at (2.7, 0.5) in teal, above
-write "$=$" at (5.15, 3.25)
-write "$C$" at (6.45, 2.7) in orange, above
-write "$m$" at (5.8, 2.9) in orange, left
-write "$c$" at (6.45, 4.55) in orange, above
-write "$m \\times c$" at (6.45, 0.5) in orange, above
-write "$R$" at (9.5, 2.7) in green, above
-write "$c$" at (7.55, 2.9) in green, left
-write "$n$" at (9.5, 3.5) in green, above
-write "$c \\times n$" at (9.6, 1.55) in green
-write "$\\text{rank bottleneck } c \\le \\min\\{m, n\\}$" at (9.2, 5.1) in red, above
+draw a segment from (0.7, 1.2) to (4.5, 1.2) in teal, very thick
+draw a segment from (4.5, 1.2) to (4.5, 4.4) in teal, very thick
+draw a segment from (4.5, 4.4) to (0.7, 4.4) in teal, very thick
+draw a segment from (0.7, 4.4) to (0.7, 1.2) in teal, very thick
+draw a segment from (6.0, 1.2) to (7.1, 1.2) in orange, very thick
+draw a segment from (7.1, 1.2) to (7.1, 4.4) in orange, very thick
+draw a segment from (7.1, 4.4) to (6.0, 4.4) in orange, very thick
+draw a segment from (6.0, 4.4) to (6.0, 1.2) in orange, very thick
+draw a segment from (7.9, 2.25) to (11.7, 2.25) in green, very thick
+draw a segment from (11.7, 2.25) to (11.7, 3.35) in green, very thick
+draw a segment from (11.7, 3.35) to (7.9, 3.35) in green, very thick
+draw a segment from (7.9, 3.35) to (7.9, 2.25) in green, very thick
+draw an arrow from (7.7, 5.15) to (6.85, 4.8) in red, dashed
+draw an arrow from (8.1, 5.15) to (7.65, 3.15) in red, dashed
+write "$A$" at (2.6, 2.8) in teal
+write "$m$" at (0.6, 2.8) in teal, left
+write "$n$" at (2.6, 4.55) in teal, above
+write "$m \\times n$" at (2.6, 0.55) in teal, above
+write "$=$" at (5.0, 2.8)
+write "$C$" at (6.55, 2.8) in orange
+write "$m$" at (5.9, 2.8) in orange, left
+write "$c$" at (6.55, 4.55) in orange, above
+write "$m \\times c$" at (6.55, 0.55) in orange, above
+write "$R$" at (9.8, 2.8) in green
+write "$c$" at (7.8, 2.8) in green, left
+write "$n$" at (9.8, 3.5) in green, above
+write "$c \\times n$" at (9.8, 1.65) in green
+write "$\\text{rank bottleneck } c \\le \\min\\{m, n\\}$" at (9.3, 5.25) in red, above
 ```
 
-Applying *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* to $A = CR$ shows immediately that every row of $A$ lies in the span of the $c$ rows of $R$, forcing $\text{row rank}(A) \le \text{column rank}(A)$. Repeating the exact same inequality on $A^{\mathrm{t}}$ yields the reverse inequality and proves one of the central structural symmetries of linear algebra:
+Applying Matrix Multiplication as Linear Combinations of Columns and Rows to $A = CR$ shows immediately that every row of $A$ lies in the span of the $c$ rows of $R$, forcing $\text{row rank}(A) \le \text{column rank}(A)$. Repeating the exact same inequality on $A^{\mathrm{t}}$ yields the reverse inequality and proves one of the central structural symmetries of linear algebra:
 $$
 \begin{gather}
 \textbf{Theorem: Equality of Column Rank and Row Rank} \\[5mm]
@@ -439,7 +441,7 @@ $$
 \end{align}
 $$
 
-Specializing *Theorem: Column–Row Factorization* to the smallest nonzero rank $c = 1$ shows that nonzero rank-$1$ matrices are precisely outer products of a column vector and a row vector:
+Specializing Column–Row Factorization to the smallest nonzero rank $c = 1$ shows that nonzero rank-$1$ matrices are precisely outer products of a column vector and a row vector:
 $$
 \begin{align}
 & \textbf{Proposition: Outer-Product Characterization of Rank-One Matrices} \\[5mm]
@@ -490,7 +492,7 @@ $$
 (see [[Proof of Square-Matrix Rank and Injectivity Equivalences]])
 
 >[!question]+ Application: Column-Space and Row-Space Diagnostics for Square Systems
->*Proposition: Square-Matrix Rank and Injectivity Equivalences* connects operator injectivity directly to matrix rank: an operator $T \in \mathcal{L}(V)$ on an $n$-dimensional space is injective if and only if its square matrix representation $M \in \mathbb{F}^{n, n}$ has $\operatorname{rank} M = n$. Whenever $\operatorname{rank} M < n$, both the columns fail to span $\mathbb{F}^{n, 1}$ and the rows fail to span $\mathbb{F}^{1, n}$, signaling a nonzero null space $\operatorname{null} T \neq \{0_V\}$ by *Theorem: Null-Space Criterion for Injectivity* in [[Chapter 2 - Null Spaces and Ranges]].
+>Square-Matrix Rank and Injectivity Equivalences connects operator injectivity directly to matrix rank: an operator $T \in \mathcal{L}(V)$ on an $n$-dimensional space is injective if and only if its square matrix representation $M \in \mathbb{F}^{n, n}$ has $\operatorname{rank} M = n$. Whenever $\operatorname{rank} M < n$, both the columns fail to span $\mathbb{F}^{n, 1}$ and the rows fail to span $\mathbb{F}^{1, n}$, signaling a nonzero null space $\operatorname{null} T \neq \{0_V\}$ by the [[Chapter 2 - Null Spaces and Ranges|Null-Space Criterion for Injectivity]].
 
 ---
 # Applications of Matrices
@@ -514,13 +516,13 @@ $$
 >
 >**Problem Statement:**
 >1. Verify that $(u_1, u_2, u_3)$ and $(w_1, w_2, w_3)$ in step 14 are bases of $\mathbb{R}^3$, and compute both the standard-basis matrix $\mathcal{M}(T)$ and the synergistic-to-task matrix $M := \mathcal{M}(T, (u_1, u_2, u_3), (w_1, w_2, w_3))$.
->2. Express the joint velocity $\dot{q} = (2, -1, 3)$ in the basis $(u_1, u_2, u_3)$ as a coordinate column $b \in \mathbb{R}^{3, 1}$, compute $Mb$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows*, and reconstruct the resulting end-effector twist $T\dot{q}$ in standard coordinates.
->3. Apply *Proposition: Square-Matrix Rank and Injectivity Equivalences* to determine whether $T$ is injective (kinematically non-singular) directly from the columns of $M$.
+>2. Express the joint velocity $\dot{q} = (2, -1, 3)$ in the basis $(u_1, u_2, u_3)$ as a coordinate column $b \in \mathbb{R}^{3, 1}$, compute $Mb$ via Matrix-Vector Products as Linear Combinations of Columns and Rows, and reconstruct the resulting end-effector twist $T\dot{q}$ in standard coordinates.
+>3. Apply Square-Matrix Rank and Injectivity Equivalences to determine whether $T$ is injective (kinematically non-singular) directly from the columns of $M$.
 >
 >**Solution:**
 >
 >**Step 1: Basis Verification and Computation of $\mathcal{M}(T)$ and $M$:**
->Suppose $c_1 u_1 + c_2 u_2 + c_3 u_3 = (0, 0, 0)$. Step 14 gives $(c_1,\, -c_1 + c_2,\, -c_2 + c_3) = (0, 0, 0)$, forcing $c_1 = 0$, hence $c_2 = 0$, hence $c_3 = 0$. Similarly, $d_1 w_1 + d_2 w_2 + d_3 w_3 = (d_1,\, d_2,\, d_2 + d_3) = (0, 0, 0)$ forces $d_1 = d_2 = d_3 = 0$. Because $\dim \mathbb{R}^3 = 3$, *Theorem: Linearly Independent List of Full Dimension Is a Basis* in [[Chapter 3 - Dimension]] certifies that $(u_1, u_2, u_3)$ and $(w_1, w_2, w_3)$ are both bases of $\mathbb{R}^3$.
+>Suppose $c_1 u_1 + c_2 u_2 + c_3 u_3 = (0, 0, 0)$. Step 14 gives $(c_1,\, -c_1 + c_2,\, -c_2 + c_3) = (0, 0, 0)$, forcing $c_1 = 0$, hence $c_2 = 0$, hence $c_3 = 0$. Similarly, $d_1 w_1 + d_2 w_2 + d_3 w_3 = (d_1,\, d_2,\, d_2 + d_3) = (0, 0, 0)$ forces $d_1 = d_2 = d_3 = 0$. Because $\dim \mathbb{R}^3 = 3$, [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] certifies that $(u_1, u_2, u_3)$ and $(w_1, w_2, w_3)$ are both bases of $\mathbb{R}^3$.
 >
 >Evaluating step 13 on the standard basis $e_1, e_2, e_3$ yields $Te_1 = (-2, 3, 1)$, $Te_2 = (-1, 2, 1)$, and $Te_3 = (0, 1, 2)$, so the standard-basis matrix is:
 >$$
@@ -544,7 +546,7 @@ $$
 >$$
 >
 >**Step 2: Coordinate Transformation and Linear Combination of Columns:**
->Writing $\dot{q} = (2, -1, 3) = b_1 u_1 + b_2 u_2 + b_3 u_3 = (b_1,\, -b_1 + b_2,\, -b_2 + b_3)$ gives $b_1 = 2$, $b_2 = 1$, and $b_3 = 4$, so $b = \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix} \in \mathbb{R}^{3, 1}$. Applying *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* to $M$ from step 17 yields:
+>Writing $\dot{q} = (2, -1, 3) = b_1 u_1 + b_2 u_2 + b_3 u_3 = (b_1,\, -b_1 + b_2,\, -b_2 + b_3)$ gives $b_1 = 2$, $b_2 = 1$, and $b_3 = 4$, so $b = \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix} \in \mathbb{R}^{3, 1}$. Applying Matrix-Vector Products as Linear Combinations of Columns and Rows to $M$ from step 17 yields:
 >$$
 >\begin{gather}
 >Mb = 2\begin{pmatrix} -1 \\ 1 \\ -1 \end{pmatrix} + 1\begin{pmatrix} -1 \\ 1 \\ -2 \end{pmatrix} + 4\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} -3 \\ 7 \\ 0 \end{pmatrix}. \tag{18}
@@ -559,7 +561,7 @@ $$
 >\big(-\alpha_1 - \alpha_2,\;\; \alpha_1 + \alpha_2 + \alpha_3,\;\; -\alpha_1 - 2\alpha_2 + \alpha_3\big) = (0, 0, 0). \tag{19}
 >\end{gather}
 >$$
->Adding the first two components of step 19 forces $\alpha_3 = 0$; substituting $\alpha_2 = -\alpha_1$ and $\alpha_3 = 0$ into the third component yields $-\alpha_1 + 2\alpha_1 = \alpha_1 = 0$, whence $\alpha_2 = 0$. Hence the columns of $M$ are linearly independent in $\mathbb{R}^{3, 1}$. By *Proposition: Square-Matrix Rank and Injectivity Equivalences*, $T$ is injective, confirming that no nonzero joint-velocity combination produces zero end-effector twist.
+>Adding the first two components of step 19 forces $\alpha_3 = 0$; substituting $\alpha_2 = -\alpha_1$ and $\alpha_3 = 0$ into the third component yields $-\alpha_1 + 2\alpha_1 = \alpha_1 = 0$, whence $\alpha_2 = 0$. Hence the columns of $M$ are linearly independent in $\mathbb{R}^{3, 1}$. By Square-Matrix Rank and Injectivity Equivalences, $T$ is injective, confirming that no nonzero joint-velocity combination produces zero end-effector twist.
 >
 >---
 
@@ -576,20 +578,20 @@ $$
 >Under coupled thermal-mechanical degradation, the effective constitutive compliance map is $S_{\text{eff}} := 3 S_1 + 2 S_2 \in \mathcal{L}(\mathbb{R}^3)$.
 >
 >**Problem Statement:**
->1. Write $A := \mathcal{M}(S_1, (u_1, u_2, u_3), (u_1, u_2, u_3))$ and $B := \mathcal{M}(S_2, (u_1, u_2, u_3), (u_1, u_2, u_3))$ in $\mathbb{R}^{3, 3}$, and use *Proposition: Linearity of Matrix Representation* to compute $\mathcal{M}(S_{\text{eff}}, (u_1, u_2, u_3), (u_1, u_2, u_3))$.
->2. Expand $\mathcal{M}(S_{\text{eff}})$ in the standard matrix-unit basis $\{E_{j, k}\}$ of *Proposition: Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$*, and state $\dim \mathbb{R}^{3, 3}$.
+>1. Write $A := \mathcal{M}(S_1, (u_1, u_2, u_3), (u_1, u_2, u_3))$ and $B := \mathcal{M}(S_2, (u_1, u_2, u_3), (u_1, u_2, u_3))$ in $\mathbb{R}^{3, 3}$, and use Linearity of Matrix Representation to compute $\mathcal{M}(S_{\text{eff}}, (u_1, u_2, u_3), (u_1, u_2, u_3))$.
+>2. Expand $\mathcal{M}(S_{\text{eff}})$ in the standard matrix-unit basis $\{E_{j, k}\}$ of Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$, and state $\dim \mathbb{R}^{3, 3}$.
 >3. Compute the strain response $S_{\text{eff}}(\sigma)$ to the stress state $\sigma = (3, 1, 2)$ in standard coordinates.
 >
 >**Solution:**
 >
 >**Step 1: Matrices of $S_1$, $S_2$, and $S_{\text{eff}}$:**
->By *Definition: Matrix of a Linear Map* applied to step 20 with identical domain and codomain basis $(u_1, u_2, u_3)$:
+>By Matrix of a Linear Map applied to step 20 with identical domain and codomain basis $(u_1, u_2, u_3)$:
 >$$
 >\begin{gather}
 >A = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix}. \tag{21}
 >\end{gather}
 >$$
->Applying *Proposition: Linearity of Matrix Representation* twice—first for sums and then for scalar multiples—together with *Definition: Matrix Addition, Scalar Multiplication, and the Space $\mathbb{F}^{m, n}$* to step 21 gives:
+>Applying Linearity of Matrix Representation twice—first for sums and then for scalar multiples—together with Matrix Addition, Scalar Multiplication, and the Space $\mathbb{F}^{m, n}$ to step 21 gives:
 >$$
 >\begin{gather}
 >\mathcal{M}(S_{\text{eff}}) = \mathcal{M}(3S_1 + 2S_2) = 3\mathcal{M}(S_1) + 2\mathcal{M}(S_2) = 3\begin{pmatrix} 2 & -1 & 0 \\ -1 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix} + 2\begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 0 & 1 & 2 \end{pmatrix} = \begin{pmatrix} 8 & -3 & 0 \\ -1 & 11 & 0 \\ 0 & 2 & 16 \end{pmatrix}. \tag{22}
@@ -597,7 +599,7 @@ $$
 >$$
 >
 >**Step 2: Expansion in the Standard Matrix-Unit Basis:**
->By *Proposition: Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$*, $\mathbb{R}^{3, 3}$ has dimension $3 \cdot 3 = 9$, and the nonzero entries in step 22 yield the unique basis expansion:
+>By Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$, $\mathbb{R}^{3, 3}$ has dimension $3 \cdot 3 = 9$, and the nonzero entries in step 22 yield the unique basis expansion:
 >$$
 >\begin{gather}
 >\mathcal{M}(S_{\text{eff}}) = 8 E_{1, 1} - 3 E_{1, 2} - E_{2, 1} + 11 E_{2, 2} + 2 E_{3, 2} + 16 E_{3, 3}. \tag{23}
@@ -606,7 +608,7 @@ $$
 >Step 23 shows explicitly that a general planar compliance operator on $\mathbb{R}^3$ requires at most $9$ independent scalar parameters, of which $6$ are active in $S_{\text{eff}}$.
 >
 >**Step 3: Strain Response Under Composite Stress:**
->Notice that $\sigma = (3, 1, 2) = 2 u_1 + 1 u_2 + 2 u_3$, corresponding to coordinate column $b = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix} \in \mathbb{R}^{3, 1}$. Multiplying $\mathcal{M}(S_{\text{eff}})$ from step 22 by $b$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* gives:
+>Notice that $\sigma = (3, 1, 2) = 2 u_1 + 1 u_2 + 2 u_3$, corresponding to coordinate column $b = \begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix} \in \mathbb{R}^{3, 1}$. Multiplying $\mathcal{M}(S_{\text{eff}})$ from step 22 by $b$ via Matrix-Vector Products as Linear Combinations of Columns and Rows gives:
 >$$
 >\begin{gather}
 >\mathcal{M}(S_{\text{eff}}) b = 2\begin{pmatrix} 8 \\ -1 \\ 0 \end{pmatrix} + 1\begin{pmatrix} -3 \\ 11 \\ 2 \end{pmatrix} + 2\begin{pmatrix} 0 \\ 0 \\ 16 \end{pmatrix} = \begin{pmatrix} 13 \\ 9 \\ 34 \end{pmatrix}. \tag{24}
@@ -633,9 +635,9 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Determine the column rank of $A$ in step 26 by reducing its column list to a basis of $\operatorname{span}(A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4})$ in $\mathbb{R}^{4, 1}$, and construct an explicit column–row factorization $A = CR$ with $C \in \mathbb{R}^{4, 2}$ and $R \in \mathbb{R}^{2, 4}$ as guaranteed by *Theorem: Column–Row Factorization*.
->2. Verify via *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* that every row of $A$ is a linear combination of the rows of $R$, and verify explicitly that the row rank of $A$ equals its column rank in accordance with *Theorem: Equality of Column Rank and Row Rank*.
->3. Compute the projected vector $Ab$ for a vertex $b = (1, -2, 3, 1)^{\mathrm{t}} \in \mathbb{R}^{4, 1}$ both directly from $A$ and via the associative factorization $C(Rb)$ justified by *Proposition: Algebraic Properties of Matrix Multiplication*.
+>1. Determine the column rank of $A$ in step 26 by reducing its column list to a basis of $\operatorname{span}(A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4})$ in $\mathbb{R}^{4, 1}$, and construct an explicit column–row factorization $A = CR$ with $C \in \mathbb{R}^{4, 2}$ and $R \in \mathbb{R}^{2, 4}$ as guaranteed by Column–Row Factorization.
+>2. Verify via Matrix Multiplication as Linear Combinations of Columns and Rows that every row of $A$ is a linear combination of the rows of $R$, and verify explicitly that the row rank of $A$ equals its column rank in accordance with Equality of Column Rank and Row Rank.
+>3. Compute the projected vector $Ab$ for a vertex $b = (1, -2, 3, 1)^{\mathrm{t}} \in \mathbb{R}^{4, 1}$ both directly from $A$ and via the associative factorization $C(Rb)$ justified by Algebraic Properties of Matrix Multiplication.
 >
 >**Solution:**
 >
@@ -646,32 +648,32 @@ $$
 >A_{\cdot, 3} = 2 A_{\cdot, 1} - 1 A_{\cdot, 2}, \qquad A_{\cdot, 4} = -1 A_{\cdot, 1} + 3 A_{\cdot, 2}. \tag{27}
 >\end{gather}
 >$$
->By step 27, $A_{\cdot, 1}, A_{\cdot, 2}$ spans $\operatorname{span}(A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4})$ and is linearly independent; hence $A_{\cdot, 1}, A_{\cdot, 2}$ is a basis of the column span and the column rank of $A$ equals $c = 2$. Following the construction in *Theorem: Column–Row Factorization* places $A_{\cdot, 1}, A_{\cdot, 2}$ into $C \in \mathbb{R}^{4, 2}$ and places the four coefficient columns from step 27 into $R \in \mathbb{R}^{2, 4}$:
+>By step 27, $A_{\cdot, 1}, A_{\cdot, 2}$ spans $\operatorname{span}(A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4})$ and is linearly independent; hence $A_{\cdot, 1}, A_{\cdot, 2}$ is a basis of the column span and the column rank of $A$ equals $c = 2$. Following the construction in Column–Row Factorization places $A_{\cdot, 1}, A_{\cdot, 2}$ into $C \in \mathbb{R}^{4, 2}$ and places the four coefficient columns from step 27 into $R \in \mathbb{R}^{2, 4}$:
 >$$
 >\begin{gather}
 >C := \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 2 & 1 \\ -1 & 2 \end{pmatrix}, \qquad R := \begin{pmatrix} 1 & 0 & 2 & -1 \\ 0 & 1 & -1 & 3 \end{pmatrix}. \tag{28}
 >\end{gather}
 >$$
->By item 1 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows*, the columns of $CR$ match $A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4}$, so $A = CR$.
+>By item 1 of Matrix Multiplication as Linear Combinations of Columns and Rows, the columns of $CR$ match $A_{\cdot, 1}, A_{\cdot, 2}, A_{\cdot, 3}, A_{\cdot, 4}$, so $A = CR$.
 >
 >**Step 2: Verification of Row Span and Row Rank Equality:**
->Applying item 2 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* to $A = CR$ in step 28 expresses all four rows of $A$ directly as linear combinations of $R_{1, \cdot} = (1, 0, 2, -1)$ and $R_{2, \cdot} = (0, 1, -1, 3)$:
+>Applying item 2 of Matrix Multiplication as Linear Combinations of Columns and Rows to $A = CR$ in step 28 expresses all four rows of $A$ directly as linear combinations of $R_{1, \cdot} = (1, 0, 2, -1)$ and $R_{2, \cdot} = (0, 1, -1, 3)$:
 >$$
 >\begin{align}
 >A_{1, \cdot} &= 1 R_{1, \cdot} + 0 R_{2, \cdot}, \qquad & A_{2, \cdot} &= 0 R_{1, \cdot} + 1 R_{2, \cdot}, \\[2mm]
 >A_{3, \cdot} &= 2 R_{1, \cdot} + 1 R_{2, \cdot}, \qquad & A_{4, \cdot} &= -1 R_{1, \cdot} + 2 R_{2, \cdot}. \tag{29}
 >\end{align}
 >$$
->Step 29 shows that $A_{1, \cdot} = R_{1, \cdot}$ and $A_{2, \cdot} = R_{2, \cdot}$ span the row space of $A$ in $\mathbb{R}^{1, 4}$. Because their first two entries are $(1, 0)$ and $(0, 1)$, $A_{1, \cdot}, A_{2, \cdot}$ is linearly independent and forms a basis of $\operatorname{span}(A_{1, \cdot}, \dots, A_{4, \cdot})$. Thus the row rank of $A$ is $2$, matching the column rank $2$ in accordance with *Theorem: Equality of Column Rank and Row Rank*.
+>Step 29 shows that $A_{1, \cdot} = R_{1, \cdot}$ and $A_{2, \cdot} = R_{2, \cdot}$ span the row space of $A$ in $\mathbb{R}^{1, 4}$. Because their first two entries are $(1, 0)$ and $(0, 1)$, $A_{1, \cdot}, A_{2, \cdot}$ is linearly independent and forms a basis of $\operatorname{span}(A_{1, \cdot}, \dots, A_{4, \cdot})$. Thus the row rank of $A$ is $2$, matching the column rank $2$ in accordance with Equality of Column Rank and Row Rank.
 >
 >**Step 3: Vertex Projection via Direct Multiplication and Factored Pipeline $C(Rb)$:**
->Using *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* directly on step 26 for $b = (1, -2, 3, 1)^{\mathrm{t}}$ yields:
+>Using Matrix-Vector Products as Linear Combinations of Columns and Rows directly on step 26 for $b = (1, -2, 3, 1)^{\mathrm{t}}$ yields:
 >$$
 >\begin{gather}
 >Ab = 1\begin{pmatrix} 1 \\ 0 \\ 2 \\ -1 \end{pmatrix} - 2\begin{pmatrix} 0 \\ 1 \\ 1 \\ 2 \end{pmatrix} + 3\begin{pmatrix} 2 \\ -1 \\ 3 \\ -4 \end{pmatrix} + 1\begin{pmatrix} -1 \\ 3 \\ 1 \\ 7 \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \\ 10 \\ -10 \end{pmatrix}. \tag{30}
 >\end{gather}
 >$$
->Alternatively, by *Proposition: Algebraic Properties of Matrix Multiplication* (associativity), $Ab = (CR)b = C(Rb)$. Computing first in the $2$-dimensional bottleneck gives:
+>Alternatively, by Algebraic Properties of Matrix Multiplication (associativity), $Ab = (CR)b = C(Rb)$. Computing first in the $2$-dimensional bottleneck gives:
 >$$
 >\begin{gather}
 >Rb = \begin{pmatrix} 1(1) + 0(-2) + 2(3) - 1(1) \\ 0(1) + 1(-2) - 1(3) + 3(1) \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \end{pmatrix}, \qquad C(Rb) = 6\begin{pmatrix} 1 \\ 0 \\ 2 \\ -1 \end{pmatrix} - 2\begin{pmatrix} 0 \\ 1 \\ 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 6 \\ -2 \\ 10 \\ -10 \end{pmatrix}, \tag{31}
@@ -692,9 +694,9 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Apply *Proposition: Outer-Product Characterization of Rank-One Matrices* to prove that $\operatorname{rank} A = 1$ by exhibiting vectors $c = (c_1, c_2, c_3, c_4) \in \mathbb{R}^4$ and $d = (d_1, d_2, d_3) \in \mathbb{R}^3$ such that $A_{j, k} = c_j d_k$ (equivalently $A = \tilde{c}\tilde{d}$ with $\tilde{c} \in \mathbb{R}^{4, 1}$ and $\tilde{d} \in \mathbb{R}^{1, 3}$), and explain why any nonzero scalar $\alpha \in \mathbb{R} \setminus \{0\}$ generates an equally valid pair $(\alpha \tilde{c}, \alpha^{-1}\tilde{d})$.
->2. Compute $A^{\mathrm{t}} \in \mathbb{R}^{3, 4}$ and verify directly the transpose-product reversal identity $A^{\mathrm{t}} = (\tilde{c}\tilde{d})^{\mathrm{t}} = \tilde{d}^{\mathrm{t}}\tilde{c}^{\mathrm{t}}$ from *Proposition: Algebraic Properties of Matrix Transposition*.
->3. For a solute mole-fraction vector $x = (0.2, 0.5, 0.3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$, compute the solvent chemical-potential response $Ax$ both via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* and via $\tilde{c}(\tilde{d}x)$.
+>1. Apply Outer-Product Characterization of Rank-One Matrices to prove that $\operatorname{rank} A = 1$ by exhibiting vectors $c = (c_1, c_2, c_3, c_4) \in \mathbb{R}^4$ and $d = (d_1, d_2, d_3) \in \mathbb{R}^3$ such that $A_{j, k} = c_j d_k$ (equivalently $A = \tilde{c}\tilde{d}$ with $\tilde{c} \in \mathbb{R}^{4, 1}$ and $\tilde{d} \in \mathbb{R}^{1, 3}$), and explain why any nonzero scalar $\alpha \in \mathbb{R} \setminus \{0\}$ generates an equally valid pair $(\alpha \tilde{c}, \alpha^{-1}\tilde{d})$.
+>2. Compute $A^{\mathrm{t}} \in \mathbb{R}^{3, 4}$ and verify directly the transpose-product reversal identity $A^{\mathrm{t}} = (\tilde{c}\tilde{d})^{\mathrm{t}} = \tilde{d}^{\mathrm{t}}\tilde{c}^{\mathrm{t}}$ from Algebraic Properties of Matrix Transposition.
+>3. For a solute mole-fraction vector $x = (0.2, 0.5, 0.3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$, compute the solvent chemical-potential response $Ax$ both via Matrix-Vector Products as Linear Combinations of Columns and Rows and via $\tilde{c}(\tilde{d}x)$.
 >
 >**Solution:**
 >
@@ -711,10 +713,10 @@ $$
 >\tilde{c}\tilde{d} = \begin{pmatrix} 3 \\ -1 \\ 2 \\ 5 \end{pmatrix} \begin{pmatrix} 2 & -3 & 5 \end{pmatrix} = \begin{pmatrix} 6 & -9 & 15 \\ -2 & 3 & -5 \\ 4 & -6 & 10 \\ 10 & -15 & 25 \end{pmatrix} = A. \tag{34}
 >\end{gather}
 >$$
->Because $A \neq 0_{4, 3}$, *Proposition: Outer-Product Characterization of Rank-One Matrices* certifies immediately from step 33 and step 34 that $\operatorname{rank} A = 1$. Moreover, by scalar bilinearity (*Proposition: Algebraic Properties of Matrix Multiplication*), for any $\alpha \in \mathbb{R} \setminus \{0\}$, $(\alpha \tilde{c})(\alpha^{-1}\tilde{d}) = (\alpha \alpha^{-1})(\tilde{c}\tilde{d}) = \tilde{c}\tilde{d} = A$, reflecting the physical freedom to rescale donor strengths if acceptor strengths are reciprocally rescaled.
+>Because $A \neq 0_{4, 3}$, Outer-Product Characterization of Rank-One Matrices certifies immediately from step 33 and step 34 that $\operatorname{rank} A = 1$. Moreover, by scalar bilinearity (Algebraic Properties of Matrix Multiplication), for any $\alpha \in \mathbb{R} \setminus \{0\}$, $(\alpha \tilde{c})(\alpha^{-1}\tilde{d}) = (\alpha \alpha^{-1})(\tilde{c}\tilde{d}) = \tilde{c}\tilde{d} = A$, reflecting the physical freedom to rescale donor strengths if acceptor strengths are reciprocally rescaled.
 >
 >**Step 2: Transpose and Order-Reversal Verification:**
->Applying *Definition: Transpose of a Matrix* to step 32 and to $\tilde{c}, \tilde{d}$ produces:
+>Applying Transpose of a Matrix to step 32 and to $\tilde{c}, \tilde{d}$ produces:
 >$$
 >\begin{gather}
 >A^{\mathrm{t}} = \begin{pmatrix} 6 & -2 & 4 & 10 \\ -9 & 3 & -6 & -15 \\ 15 & -5 & 10 & 25 \end{pmatrix} \in \mathbb{R}^{3, 4}, \qquad \tilde{d}^{\mathrm{t}} = \begin{pmatrix} 2 \\ -3 \\ 5 \end{pmatrix} \in \mathbb{R}^{3, 1}, \qquad \tilde{c}^{\mathrm{t}} = \begin{pmatrix} 3 & -1 & 2 & 5 \end{pmatrix} \in \mathbb{R}^{1, 4}. \tag{35}
@@ -726,10 +728,10 @@ $$
 >\tilde{d}^{\mathrm{t}} \tilde{c}^{\mathrm{t}} = \begin{pmatrix} 2 \\ -3 \\ 5 \end{pmatrix} \begin{pmatrix} 3 & -1 & 2 & 5 \end{pmatrix} = \begin{pmatrix} 6 & -2 & 4 & 10 \\ -9 & 3 & -6 & -15 \\ 15 & -5 & 10 & 25 \end{pmatrix} = A^{\mathrm{t}}, \tag{36}
 >\end{gather}
 >$$
->verifying $(\tilde{c}\tilde{d})^{\mathrm{t}} = \tilde{d}^{\mathrm{t}}\tilde{c}^{\mathrm{t}}$ from *Proposition: Algebraic Properties of Matrix Transposition*.
+>verifying $(\tilde{c}\tilde{d})^{\mathrm{t}} = \tilde{d}^{\mathrm{t}}\tilde{c}^{\mathrm{t}}$ from Algebraic Properties of Matrix Transposition.
 >
 >**Step 3: Solvent Response via Column Combination and Scalar Factorization:**
->Using *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* on step 32 with $x = (0.2, 0.5, 0.3)^{\mathrm{t}}$ gives:
+>Using Matrix-Vector Products as Linear Combinations of Columns and Rows on step 32 with $x = (0.2, 0.5, 0.3)^{\mathrm{t}}$ gives:
 >$$
 >\begin{gather}
 >Ax = 0.2\begin{pmatrix} 6 \\ -2 \\ 4 \\ 10 \end{pmatrix} + 0.5\begin{pmatrix} -9 \\ 3 \\ -6 \\ -15 \end{pmatrix} + 0.3\begin{pmatrix} 15 \\ -5 \\ 10 \\ 25 \end{pmatrix} = \begin{pmatrix} 1.2 - 4.5 + 4.5 \\ -0.4 + 1.5 - 1.5 \\ 0.8 - 3.0 + 3.0 \\ 2.0 - 7.5 + 7.5 \end{pmatrix} = \begin{pmatrix} 1.2 \\ -0.4 \\ 0.8 \\ 2.0 \end{pmatrix}. \tag{37}
@@ -756,14 +758,14 @@ $$
 >$$
 >
 >**Problem Statement:**
->1. Invoke *Theorem: Matrix of a Product of Linear Maps* to express $\mathcal{M}(T_2 T_1)$ for the composite map $T_2 T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ in terms of $M_1$ and $M_2$ from step 39, and explain why $M_1 M_2$ is undefined.
->2. Compute $M := M_2 M_1 \in \mathbb{R}^{2, 3}$ in two independent ways: (a) via *Proposition: Entry of a Matrix Product as Row-Times-Column*, and (b) via *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* (computing columns of $M_2 M_1$ as linear combinations of columns of $M_2$, and rows of $M_2 M_1$ as linear combinations of rows of $M_1$).
->3. Compute the final repository output $Mb$ for an input batch $b = (4, 1, 3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ via *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows*, and determine $\operatorname{rank} M$ using *Definition: Rank of a Matrix*.
+>1. Invoke Matrix of a Product of Linear Maps to express $\mathcal{M}(T_2 T_1)$ for the composite map $T_2 T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^2)$ in terms of $M_1$ and $M_2$ from step 39, and explain why $M_1 M_2$ is undefined.
+>2. Compute $M := M_2 M_1 \in \mathbb{R}^{2, 3}$ in two independent ways: (a) via Entry of a Matrix Product as Row-Times-Column, and (b) via Matrix Multiplication as Linear Combinations of Columns and Rows (computing columns of $M_2 M_1$ as linear combinations of columns of $M_2$, and rows of $M_2 M_1$ as linear combinations of rows of $M_1$).
+>3. Compute the final repository output $Mb$ for an input batch $b = (4, 1, 3)^{\mathrm{t}} \in \mathbb{R}^{3, 1}$ via Matrix-Vector Products as Linear Combinations of Columns and Rows, and determine $\operatorname{rank} M$ using Rank of a Matrix.
 >
 >**Solution:**
 >
 >**Step 1: Composite Transfer Matrix and Dimension Compatibility:**
->Because $T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^4)$ and $T_2 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$ share the standard basis of $\mathbb{R}^4$ as intermediate basis, *Theorem: Matrix of a Product of Linear Maps* yields:
+>Because $T_1 \in \mathcal{L}(\mathbb{R}^3, \mathbb{R}^4)$ and $T_2 \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^2)$ share the standard basis of $\mathbb{R}^4$ as intermediate basis, Matrix of a Product of Linear Maps yields:
 >$$
 >\begin{gather}
 >\mathcal{M}(T_2 T_1) = \mathcal{M}(T_2)\mathcal{M}(T_1) = M_2 M_1. \tag{40}
@@ -772,7 +774,7 @@ $$
 >Here $M_2$ has size $2$-by-$4$ and $M_1$ has size $4$-by-$3$, so the column count of $M_2$ matches the row count of $M_1$ (both equal $4$), making $M_2 M_1 \in \mathbb{R}^{2, 3}$ well-defined. Conversely, $M_1 M_2$ is undefined because $M_1$ has $3$ columns whereas $M_2$ has $2$ rows ($3 \neq 2$).
 >
 >**Step 2: Computation of $M_2 M_1$ via Row-Times-Column and Slice Combinations:**
->First, applying *Proposition: Entry of a Matrix Product as Row-Times-Column* to step 39 computes each $(M_2 M_1)_{j, k} = (M_2)_{j, \cdot} (M_1)_{\cdot, k}$:
+>First, applying Entry of a Matrix Product as Row-Times-Column to step 39 computes each $(M_2 M_1)_{j, k} = (M_2)_{j, \cdot} (M_1)_{\cdot, k}$:
 >$$
 >\begin{align}
 >(M_2 M_1)_{1, 1} &= 2(1) + 1(2) + 0(0) + 3(1) = 7, \qquad & (M_2 M_1)_{1, 2} &= 2(0) + 1(1) + 0(3) + 3(1) = 4, \\[2mm]
@@ -782,7 +784,7 @@ $$
 >$$
 >yielding $M = \begin{pmatrix} 7 & 4 & 7 \\ 5 & 6 & 2 \end{pmatrix}$.
 >
->Second, applying item 1 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* expresses the three columns of $M_2 M_1$ as linear combinations of the columns of $M_2$:
+>Second, applying item 1 of Matrix Multiplication as Linear Combinations of Columns and Rows expresses the three columns of $M_2 M_1$ as linear combinations of the columns of $M_2$:
 >$$
 >\begin{align}
 >(M_2 M_1)_{\cdot, 1} &= 1\begin{pmatrix} 2 \\ 0 \end{pmatrix} + 2\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 0\begin{pmatrix} 0 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 5 \end{pmatrix}, \\[2mm]
@@ -790,7 +792,7 @@ $$
 >(M_2 M_1)_{\cdot, 3} &= 2\begin{pmatrix} 2 \\ 0 \end{pmatrix} + 0\begin{pmatrix} 1 \\ 2 \end{pmatrix} + 1\begin{pmatrix} 0 \\ 1 \end{pmatrix} + 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 2 \end{pmatrix}. \tag{42}
 >\end{align}
 >$$
->Equivalently, item 2 of *Corollary: Matrix Multiplication as Linear Combinations of Columns and Rows* expresses the two rows of $M_2 M_1$ as linear combinations of the rows of $M_1$:
+>Equivalently, item 2 of Matrix Multiplication as Linear Combinations of Columns and Rows expresses the two rows of $M_2 M_1$ as linear combinations of the rows of $M_1$:
 >$$
 >\begin{align}
 >(M_2 M_1)_{1, \cdot} &= 2(1, 0, 2) + 1(2, 1, 0) + 0(0, 3, 1) + 3(1, 1, 1) = (7, 4, 7), \\[2mm]
@@ -800,10 +802,10 @@ $$
 >All three methods in step 41, step 42, and step 43 agree identically on $M = \begin{pmatrix} 7 & 4 & 7 \\ 5 & 6 & 2 \end{pmatrix}$.
 >
 >**Step 3: Repository Output and Matrix Rank:**
->Applying *Proposition: Matrix-Vector Products as Linear Combinations of Columns and Rows* to $b = (4, 1, 3)^{\mathrm{t}}$ with $M$ gives:
+>Applying Matrix-Vector Products as Linear Combinations of Columns and Rows to $b = (4, 1, 3)^{\mathrm{t}}$ with $M$ gives:
 >$$
 >\begin{gather}
 >Mb = 4\begin{pmatrix} 7 \\ 5 \end{pmatrix} + 1\begin{pmatrix} 4 \\ 6 \end{pmatrix} + 3\begin{pmatrix} 7 \\ 2 \end{pmatrix} = \begin{pmatrix} 28 + 4 + 21 \\ 20 + 6 + 6 \end{pmatrix} = \begin{pmatrix} 53 \\ 32 \end{pmatrix}. \tag{44}
 >\end{gather}
 >$$
->Finally, neither row $(7, 4, 7)$ nor $(5, 6, 2)$ of $M$ is a scalar multiple of the other (since $\frac{7}{5} \neq \frac{4}{6}$), so the row rank of $M$ is $2$. By *Theorem: Equality of Column Rank and Row Rank* and *Definition: Rank of a Matrix*, $\operatorname{rank} M = 2$, confirming that the two-stage cascade reaches every state in $\mathbb{R}^2$.
+>Finally, neither row $(7, 4, 7)$ nor $(5, 6, 2)$ of $M$ is a scalar multiple of the other (since $\frac{7}{5} \neq \frac{4}{6}$), so the row rank of $M$ is $2$. By Equality of Column Rank and Row Rank and Rank of a Matrix, $\operatorname{rank} M = 2$, confirming that the two-stage cascade reaches every state in $\mathbb{R}^2$.

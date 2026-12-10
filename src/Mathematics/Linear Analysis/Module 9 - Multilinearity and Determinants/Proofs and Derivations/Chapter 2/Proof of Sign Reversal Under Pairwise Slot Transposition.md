@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$, and let $m \ge 2$ be an integer (for $m = 1$, there do not exist two distinct slots in $\{1\}$, so the statement holds vacuously). Let $\alpha \in V^{(m)}_{\mathrm{alt}}$ be an alternating $m$-linear form on $V$, let $v_1, \dots, v_m \in V$, and let $j, k \in \{1, \dots, m\}$ be two distinct slot indices with $1 \le j < k \le m$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$, and let $m \ge 2$ be an integer (for $m = 1$, there do not exist two distinct slots in $\{1\}$, so the statement holds vacuously). Let $\alpha \in V^{(m)}_{\mathrm{alt}}$ be an alternating $m$-linear form on $V$, let $v_1, \dots, v_m \in V$, and let $j, k \in \{1, \dots, m\}$ be two distinct slot indices with $1 \le j < k \le m$.
 
 Taking $V = \mathbb{F}^2$, $m = 2$, $\alpha\bigl((x_1, x_2), (y_1, y_2)\bigr) := x_1 y_2 - x_2 y_1 \in V^{(2)}_{\mathrm{alt}}$, $v_1 = (1, 0)$, and $v_2 = (0, 1)$ supplies an explicit **Non-Vacuity Witness**: $\alpha(v_1, v_2) = 1$, and swapping slots $j = 1$ and $k = 2$ gives $\alpha(v_2, v_1) = -1 = -\alpha(v_1, v_2)$.
 

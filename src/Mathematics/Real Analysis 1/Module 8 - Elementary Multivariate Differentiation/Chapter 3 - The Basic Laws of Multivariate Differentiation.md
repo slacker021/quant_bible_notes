@@ -119,35 +119,42 @@ xlabel $x^1 / y^1 / z^1$
 ylabel $x^2 / y^2 / z^2$
 show x from 0.0 to 12.0 and y from 0.0 to 8.0
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (1.9, 4.0) with radius 1.45, in teal, thick
+shade where (x - 1.9)^2 + (y - 4.0)^2 <= 1.45^2, in teal, opacity 0.12
+draw (x - 1.9)^2 + (y - 4.0)^2 = 1.45^2, in teal, thick
 draw an arrow from (1.4, 3.6) to (2.6, 4.5), in teal, very thick
-draw a point at (1.4, 3.6) with label $x \in \operatorname{int}(X)$, in teal
-draw a point at (2.0, 4.25) with label $h \in T_x\mathbb{R}^m$, in teal
-draw a circle at (6.0, 4.0) with radius 1.55, in orange, thick
+mark (1.4, 3.6) in teal
+write "$x \in \operatorname{int}(X)$" at (2, 3.7) in teal, below
+write "$h \in T_x\mathbb{R}^m$" at (1.3, 5.55) in teal
+shade where (x - 6.0)^2 + (y - 4.0)^2 <= 1.55^2, in orange, opacity 0.12
+draw (x - 6.0)^2 + (y - 4.0)^2 = 1.55^2, in orange, thick
 draw an arrow from (5.4, 3.4) to (6.7, 4.4), in orange, very thick
 draw an arrow from (5.4, 3.4) to (6.45, 4.9), in green, dashed
-draw a point at (5.4, 3.4) with label $y = f(x)$, in orange
-draw a point at (6.5, 4.05) with label $df(x)h$, in orange
-draw a point at (6.3, 5.2) with label $f(x + h)$, in green
-draw a circle at (10.1, 4.0) with radius 1.6, in purple, thick
+mark (5.4, 3.4) in orange
+write "$y = f(x)$" at (3.95, 3.35) in orange, below
+write "$df(x)h$" at (6.55, 3.95) in orange, below
+write "$f(x + h)$" at (6.05, 4.75) in green
+shade where (x - 10.1)^2 + (y - 4.0)^2 <= 1.6^2, in purple, opacity 0.12
+draw (x - 10.1)^2 + (y - 4.0)^2 = 1.6^2, in purple, thick
 draw an arrow from (9.4, 3.2) to (10.8, 4.5), in purple, very thick
 draw an arrow from (9.4, 3.2) to (10.4, 5.0), in brown, dashed
 draw an arrow from (10.8, 4.5) to (10.4, 5.0), in red, very thick
-draw a point at (9.4, 3.2) with label $z = g(y)$, in purple
-draw a point at (10.65, 3.85) with label $dg(y)df(x)h$, in purple
-draw a point at (10.3, 5.3) with label $g(f(x + h))$, in brown
-draw a point at (11.15, 4.95) with label $o(\|h\|_2)$, in red
+mark (9.4, 3.2) in purple
+write "$z = g(y)$" at (10.6, 2.6) in purple, below
+write "$dg(y)df(x)h$" at (8.9, 5.2) in purple, below
+write "$g(f(x + h))$" at (10.5, 5.8) in brown
+write "$o(\|h\|_2)$" at (11.2, 4.8) in red
 draw an arrow from (3.2, 5.9) to (4.7, 5.9), in green, thick
-draw a point at (3.95, 6.3) with label $f : X \to Y$, in green
+write "$f : X \\to Y$" at (3.95, 6.05) in green, above
 draw an arrow from (7.3, 5.9) to (8.8, 5.9), in brown, thick
-draw a point at (8.05, 6.3) with label $g : Y \to \mathbb{R}^k$, in brown
+write "$g : Y \\to \\mathbb{R}^k$" at (8.05, 6.05) in brown, above
 draw an arrow from (3.2, 2.2) to (4.7, 2.2), in teal, thick
-draw a point at (3.95, 1.8) with label $df(x)$, in teal
+write "$df(x)$" at (3.95, 2.05) in teal, below
 draw an arrow from (7.3, 2.2) to (8.8, 2.2), in orange, thick
-draw a point at (8.05, 1.8) with label $dg(y)$, in orange
+write "$dg(y)$" at (8.05, 2.05) in orange, below
 draw an arrow from (2.1, 1.0) to (9.9, 1.0), in purple, very thick
-draw a point at (6.0, 0.55) with label $d(g \circ f)(x) = dg(f(x)) \circ df(x)$, in purple
+write "$d(g \\circ f)(x) = dg(f(x)) \\circ df(x)$" at (6.0, 0.85) in purple, below
 ```
 
 ### Jacobi Matrices, Componentwise Partials, and Differential Invariance
@@ -363,30 +370,32 @@ $$
 
 ##### Gradient Orthogonality, Level Curves, and Directional Cosine Projection
 ```easy-tikz
-title $\text{Gradient } \nabla f(x_0) \text{, Level Curves } f = c\text{, and Directional Rate } D_e f(x_0) = \|\nabla f(x_0)\|_2 \cos\phi$
+title $\nabla f(x_0), \; f = c, \; D_e f(x_0) = \|\nabla f(x_0)\|_2 \cos\phi$
 xlabel $x^1$
 ylabel $x^2$
-show x from -1.0 to 7.0 and y from -1.0 to 5.5
+show x from -1.5 to 8.4 and y from -1.2 to 5.6
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (1.5, 1.8) with radius 1.1, in teal, thick
-draw a circle at (1.5, 1.8) with radius 2.0, in orange, thick
-draw a circle at (1.5, 1.8) with radius 2.9, in brown, dashed
-draw a point at (0.35, 2.6) with label $f = c_0$, in teal
-draw a point at (0.15, 3.6) with label $f = c_1 \; (c_1 > c_0)$, in orange
-draw a point at (0.2, 4.55) with label $f = c_2 \; (c_2 > c_1)$, in brown
-draw a line from (1.92, 4.71) to (4.28, 1.56), in green, dashed
+draw (x - 1.5)^2 + (y - 1.8)^2 = 1.21, in teal, thick
+draw (x - 1.5)^2 + (y - 1.8)^2 = 4, in orange, thick
+draw (x - 1.5)^2 + (y - 1.8)^2 = 8.41, in brown, dashed
+draw a line from (1.9, 4.6) to (4.3, 1.4), in green, dashed
 draw an arrow from (3.1, 3.0) to (4.0, 1.8), in green, very thick
 draw an arrow from (3.1, 3.0) to (5.1, 4.5), in red, very thick
 draw an arrow from (3.1, 3.0) to (2.1, 2.25), in pink, very thick
 draw an arrow from (3.1, 3.0) to (5.3, 3.2), in purple, very thick
 draw a line from (5.1, 4.5) to (5.3, 3.2), in brown, dashed
-draw a point at (3.1, 3.0) with label $x_0$, in teal
-draw a point at (5.3, 4.85) with label $\nabla f(x_0) \propto e_+ \; (\text{max ascent})$, in red
-draw a point at (1.6, 1.95) with label $e_- \; (\text{steepest descent})$, in pink
-draw a point at (4.4, 1.45) with label $e_\perp \; (D_{e_\perp} f(x_0) = 0)$, in green
-draw a point at (5.95, 3.2) with label $e \; (\text{angle } \phi)$, in purple
-draw a point at (5.65, 3.85) with label $\text{proj} = \|\nabla f(x_0)\|_2 \cos\phi$, in brown
+mark (3.1, 3.0) in teal
+write "$f = c_0$" at (1.5, 1.05) in teal, center
+write "$f = c_1 \\; (c_1 > c_0)$" at (1.5, -0.55) in orange, center
+write "$f = c_2 \\; (c_2 > c_1)$" at (1.1, 4.85) in brown, above
+write "$x_0$" at (3.1, 3.22) in teal, above
+write "$\\nabla f(x_0) \\propto e_+ \\; (\\text{max ascent})$" at (5.15, 4.65) in red, above
+write "$e_- \; (\text{steepest descent})$" at (1.35, 1.65) in magenta, center
+write "$e_\\perp \\; (D_{e_\\perp} f(x_0) = 0)$" at (4.45, 1.45) in green, right
+write "$e \\; (\\text{angle } \\phi)$" at (5.45, 3.15) in purple, right
+write "$\\text{proj} = \\|\\nabla f(x_0)\\|_2 \\cos\\phi$" at (5.38, 3.85) in brown, right
 ```
 
 >[!example]- Example: Directional Derivative of Potential Temperature Along a Helical Radiosonde Ascent (Atmospheric Physics)
@@ -584,7 +593,7 @@ $$
 
 ##### First-Order Contact Equivalence Classes of Paths at a Point
 ```easy-tikz
-title $\text{First-Order Contact Equivalence } \gamma_1 \sim \gamma_2 \iff d(\gamma_1(t), \gamma_2(t)) = o(t)$
+title $\gamma_1 \sim \gamma_2 \iff d(\gamma_1(t), \gamma_2(t)) = o(t)$
 xlabel $x^1$
 ylabel $x^2$
 show x from -0.5 to 8.5 and y from -0.5 to 6.5
@@ -598,14 +607,15 @@ draw an arrow from (2.0, 2.0) to (4.2, 3.1), in purple, very thick
 draw an arrow from (2.0, 2.0) to (3.5, 4.025), in pink, very thick
 draw a line from (4.2, 2.616) to (4.2, 3.7776), in red, dashed
 draw a line from (5.6, 2.504) to (5.6, 5.6144), in red, dashed
-draw a point at (2.0, 2.0) with label $x_0$, in purple
-draw a point at (4.45, 2.85) with label $v = \gamma'(0) \in T_{x_0}\mathbb{R}^m$, in purple
-draw a point at (3.2, 4.35) with label $\tilde{v} = \tilde{\gamma}'(0) \neq v$, in pink
-draw a point at (6.5, 4.3) with label $\gamma_v(t) = x_0 + tv$, in teal
-draw a point at (6.0, 5.9) with label $\gamma_1 \sim \gamma_v$, in orange
-draw a point at (6.7, 2.15) with label $\gamma_2 \sim \gamma_v$, in green
-draw a point at (5.05, 5.45) with label $\tilde{\gamma} \nsim \gamma_v$, in brown
-draw a point at (4.9, 3.25) with label $d(\gamma_1(t), \gamma_2(t)) = o(t)$, in red
+mark (2.0, 2.0) in purple
+write "$x_0$" at (1.85, 2.25) in purple, left
+write "$v = \\gamma'(0) \\in T_{x_0}\\mathbb{R}^m$" at (4.0, 2.15) in purple, below
+write "$\\tilde{v} = \\tilde{\\gamma}'(0) \\neq v$" at (3.25, 4.15) in pink, left
+write "$\gamma_v(t) = x_0 + tv$" at (6.55, 4.55) in teal
+write "$\gamma_1 \sim \gamma_v$" at (6.05, 6.05) in orange, right
+write "$\gamma_2 \sim \gamma_v$" at (6.25, 2.1) in green, below
+write "$\\tilde{\\gamma} \\nsim \\gamma_v$" at (4.85, 5.85) in brown, left
+write "$d(\\gamma_1(t), \\gamma_2(t)) = o(t)$" at (5.75, 3.15) in red, right
 ```
 
 ### Level Sets and Potential Vector Fields

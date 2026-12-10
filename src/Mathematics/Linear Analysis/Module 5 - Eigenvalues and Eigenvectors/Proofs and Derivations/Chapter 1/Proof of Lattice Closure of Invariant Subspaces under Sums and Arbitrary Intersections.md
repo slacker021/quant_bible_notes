@@ -1,19 +1,19 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Scalar Fields and Coordinate Spaces]]), let $V$ be a vector space over $\mathbb{F}$ with additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), and let $T \in \mathcal{L}(V)$ be a linear operator on $V$ ([[Chapter 1 - Vector Space of Linear Maps]]). Taking $V = \mathbb{F}^3$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $T(x_1, x_2, x_3) := (x_1, 2x_2, 0_{\mathbb{F}})$, $V_1 := \operatorname{span}(e_1)$, $V_2 := \operatorname{span}(e_2)$, and $\{U_\alpha\}_{\alpha \in \{1, 2\}} := \{\operatorname{span}(e_1, e_2),\, \operatorname{span}(e_2, e_3)\}$—where $V_1 + V_2 = \operatorname{span}(e_1, e_2)$ and $U_1 \cap U_2 = \operatorname{span}(e_2)$ are both $T$-invariant—supplies an explicit non-degenerate witness satisfying the hypotheses of both parts simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|additive identity]] $0_V \in V$, and let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator]] on $V$. Taking $V = \mathbb{F}^3$ [[Proof of Algebraic Properties of Fn|over $\mathbb{F}$]] with $T(x_1, x_2, x_3) := (x_1, 2x_2, 0_{\mathbb{F}})$, $V_1 := \operatorname{span}(e_1)$, $V_2 := \operatorname{span}(e_2)$, and $\{U_\alpha\}_{\alpha \in \{1, 2\}} := \{\operatorname{span}(e_1, e_2),\, \operatorname{span}(e_2, e_3)\}$—where $V_1 + V_2 = \operatorname{span}(e_1, e_2)$ and $U_1 \cap U_2 = \operatorname{span}(e_2)$ are both $T$-invariant—supplies an explicit non-degenerate witness satisfying the hypotheses of both parts simultaneously.
 
 ---
 ### Part 1 (Closure under Finite Sums)
-Let $m \ge 1$ be a positive integer and let $V_1, \dots, V_m$ be subspaces of $V$ that are invariant under $T$. By [[Proof that Sum of Subspaces is the Smallest Containing Subspace]] and [[Proof of Algebraic Properties of Subspace Addition]], the sum $W := V_1 + \cdots + V_m$ is a subspace of $V$.
+Let $m \ge 1$ be a positive integer and let $V_1, \dots, V_m$ be subspaces of $V$ that are invariant under $T$. By the [[Proof that Sum of Subspaces is the Smallest Containing Subspace|subspace property of sums]] and [[Proof of Algebraic Properties of Subspace Addition|algebraic properties of subspace addition]], the sum $W := V_1 + \cdots + V_m$ is a subspace of $V$.
 
-Let $w \in W$ be arbitrary. By the definition of subspace addition ([[Chapter 3 - Subspaces, Sums, and Direct Sums]]), there exist vectors $v_1 \in V_1, \dots, v_m \in V_m$ such that:
+Let $w \in W$ be arbitrary. By the [[Chapter 3 - Subspaces, Sums, and Direct Sums|definition of subspace addition]], there exist vectors $v_1 \in V_1, \dots, v_m \in V_m$ such that:
 $$
 \begin{gather}
 w = v_1 + \cdots + v_m. \tag{1}
 \end{gather}
 $$
-Applying $T$ to step 1 and invoking Proposition 1 of [[Proof of Preservation of Zero and Linear Combinations by Linear Maps]] gives:
+Applying $T$ to step 1 and invoking [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of linear combinations by linear maps]] gives:
 $$
 \begin{gather}
 Tw = T(v_1 + \cdots + v_m) = Tv_1 + \cdots + Tv_m. \tag{2}
@@ -23,7 +23,7 @@ Because each $V_k$ is invariant under $T$ and $v_k \in V_k$, it follows that $Tv
 
 ---
 ### Part 2 (Closure under Arbitrary Intersections)
-Let $A$ be a nonempty index set and let $\{U_\alpha\}_{\alpha \in A}$ be a collection of subspaces of $V$ each invariant under $T$. By [[Proof of Arbitrary Intersections of Subspaces]], the intersection $U := \bigcap_{\alpha \in A} U_\alpha$ is a subspace of $V$.
+Let $A$ be a nonempty index set and let $\{U_\alpha\}_{\alpha \in A}$ be a collection of subspaces of $V$ each invariant under $T$. Because [[Proof of Arbitrary Intersections of Subspaces|arbitrary intersections of subspaces are subspaces]], the intersection $U := \bigcap_{\alpha \in A} U_\alpha$ is a subspace of $V$.
 
 Let $u \in U$ be arbitrary. By definition of set intersection, $u \in U_\alpha$ for every $\alpha \in A$. Because each $U_\alpha$ is invariant under $T$, this implies:
 $$

@@ -1,13 +1,13 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ and $W$ be finite-dimensional nonzero vector spaces over $\mathbb{F}$ ([[Chapter 3 - Dimension]]), let $T \in \mathcal{L}(V)$ ([[Chapter 1 - Vector Space of Linear Maps]]), and let $S \in \mathcal{L}(W, V)$ be an invertible linear map ([[Chapter 4 - Invertibility and Isomorphisms]]). Because $S : W \to V$ is an isomorphism, $n := \dim W = \dim V \ge 1$ and $S^{-1} \in \mathcal{L}(V, W)$ exists, so $S^{-1} T S \in \mathcal{L}(W)$ is a well-defined linear operator on $W$ (without assuming $W = V$).
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ and $W$ be [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector spaces over $\mathbb{F}$, let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator]], and let $S \in \mathcal{L}(W, V)$ be an [[Chapter 4 - Invertibility and Isomorphisms|invertible linear map]]. Because $S : W \to V$ is an isomorphism, $n := \dim W = \dim V \ge 1$ and $S^{-1} \in \mathcal{L}(V, W)$ exists, so $S^{-1} T S \in \mathcal{L}(W)$ is a well-defined linear operator on $W$ (without assuming $W = V$).
 
 Taking $W = \mathbb{F}^2$, $V = \mathcal{P}_1(\mathbb{F})$, $S(a, b) := a + bx$ (invertible with $S^{-1}(a + bx) = (a, b)$), and $T(p) := p' + 2p$ on $\mathcal{P}_1(\mathbb{F})$ supplies an explicit **Non-Vacuity Witness**: $W \neq V$, $(S^{-1}TS)(a, b) = (2a + b, 2b)$, and $\det(S^{-1}TS) = 4 = \det T$.
 
 ---
 ### Pullback of Alternating Top-Degree Forms
-Let $\tau \in W^{(n)}_{\mathrm{alt}}$ be an arbitrary alternating $n$-linear form on $W$ ([[Chapter 2 - Alternating Multilinear Forms]]). Define $\alpha : V^n \to \mathbb{F}$ by
+Let $\tau \in W^{(n)}_{\mathrm{alt}}$ be an arbitrary [[Chapter 2 - Alternating Multilinear Forms|alternating $n$-linear form]] on $W$. Define $\alpha : V^n \to \mathbb{F}$ by
 $$
 \alpha(v_1, \dots, v_n) := \tau(S^{-1}v_1, \dots, S^{-1}v_n) \qquad (v_1, \dots, v_n \in V). \tag{1}
 $$
@@ -24,7 +24,7 @@ so $\alpha \in V^{(n)}$. Moreover, if $v_j = v_k$ for some distinct $j, k \in \{
 
 ---
 ### Equality of Operator Determinants
-For any $w_1, \dots, w_n \in W$, applying the definition of the pullback $\tau_{S^{-1}TS}$ ([[Chapter 3 - Determinants]]), step 1, the definition of $\alpha_T$, the defining relation $\alpha_T = (\det T)\alpha$ of $\det T$, and $S^{-1}(Sw_k) = w_k$ ($1 \le k \le n$) yields
+For any $w_1, \dots, w_n \in W$, applying the [[Chapter 3 - Determinants|definition of the pullback]] $\tau_{S^{-1}TS}$, step 1, the definition of $\alpha_T$, the defining relation $\alpha_T = (\det T)\alpha$ of $\det T$, and $S^{-1}(Sw_k) = w_k$ ($1 \le k \le n$) yields
 $$
 \begin{aligned}
 \tau_{S^{-1}TS}(w_1, \dots, w_n)
@@ -36,7 +36,7 @@ $$
 &= (\det T)\,\tau(w_1, \dots, w_n).
 \end{aligned}
 $$
-Hence $\tau_{S^{-1}TS} = (\det T)\tau$ for every $\tau \in W^{(n)}_{\mathrm{alt}}$. Because $\dim W^{(n)}_{\mathrm{alt}} = 1$ ([[Proof of One-Dimensionality of Top-Degree Alternating Forms]]), a nonzero $\tau \in W^{(n)}_{\mathrm{alt}}$ exists, so the unique scalar characterizing $S^{-1}TS$ in the definition of the operator determinant ([[Chapter 3 - Determinants]]) is $\det(S^{-1}TS) = \det T$.
+Hence $\tau_{S^{-1}TS} = (\det T)\tau$ for every $\tau \in W^{(n)}_{\mathrm{alt}}$. Because [[Proof of One-Dimensionality of Top-Degree Alternating Forms|$\dim W^{(n)}_{\mathrm{alt}} = 1$]], a nonzero $\tau \in W^{(n)}_{\mathrm{alt}}$ exists, so the unique scalar characterizing $S^{-1}TS$ in the [[Chapter 3 - Determinants|definition of the operator determinant]] is $\det(S^{-1}TS) = \det T$.
 
 $$
 \textbf{Q.E.D.}

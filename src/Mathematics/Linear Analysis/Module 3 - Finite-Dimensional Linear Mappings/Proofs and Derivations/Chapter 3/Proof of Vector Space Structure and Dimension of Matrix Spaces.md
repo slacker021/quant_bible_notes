@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m$ and $n$ be positive integers ($m, n \ge 1$), and let $\mathbb{F}^{m, n}$ denote the set of all $m$-by-$n$ matrices with entries in $\mathbb{F}$, equipped with entrywise addition $(A + B)_{j, k} := A_{j, k} + B_{j, k}$ and scalar multiplication $(\lambda A)_{j, k} := \lambda A_{j, k}$ ([[Chapter 3 - Matrices]]). Taking $m = 2$ and $n = 3$ over $\mathbb{F}$, the matrix $A := \begin{pmatrix} 1_{\mathbb{F}} & 0_{\mathbb{F}} & 0_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} & 0_{\mathbb{F}} \end{pmatrix} \in \mathbb{F}^{2, 3}$ is nonzero and the $2 \cdot 3 = 6$ standard matrix units form a basis of $\mathbb{F}^{2, 3}$, supplying an explicit non-degenerate witness satisfying all hypotheses simultaneously. Note that at the boundary $m = 1$ and $n = 1$, every $1$-by-$1$ matrix is determined by its sole $(1, 1)$-entry in $\mathbb{F}$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m$ and $n$ be positive integers ($m, n \ge 1$), and let $\mathbb{F}^{m, n}$ denote the set of all $m$-by-$n$ matrices with entries in $\mathbb{F}$, equipped with [[Chapter 3 - Matrices|entrywise addition and scalar multiplication]] $(A + B)_{j, k} := A_{j, k} + B_{j, k}$ and $(\lambda A)_{j, k} := \lambda A_{j, k}$. Taking $m = 2$ and $n = 3$ over $\mathbb{F}$, the matrix $A := \begin{pmatrix} 1_{\mathbb{F}} & 0_{\mathbb{F}} & 0_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} & 0_{\mathbb{F}} \end{pmatrix} \in \mathbb{F}^{2, 3}$ is nonzero and the $2 \cdot 3 = 6$ standard matrix units form a basis of $\mathbb{F}^{2, 3}$, supplying an explicit non-degenerate witness satisfying all hypotheses simultaneously. Note that at the boundary $m = 1$ and $n = 1$, every $1$-by-$1$ matrix is determined by its sole $(1, 1)$-entry in $\mathbb{F}$.
 
 ---
 # Proposition 1
@@ -96,5 +96,5 @@ c_{r, s} = \sum_{j=1}^m \sum_{k=1}^n c_{j, k} (E_{j, k})_{r, s} = (0_{m, n})_{r,
 $$
 Because step 12 gives $c_{r, s} = 0_{\mathbb{F}}$ for all $r, s$, the list $(E_{j, k})$ is linearly independent in $\mathbb{F}^{m, n}$.
 
-Therefore $(E_{j, k})$ is a basis of $\mathbb{F}^{m, n}$ of length $mn$, so $\mathbb{F}^{m, n}$ is finite-dimensional and [[Proof of Invariance of Basis Length]] establishes $\dim \mathbb{F}^{m, n} = mn$.
+Therefore $(E_{j, k})$ is a basis of $\mathbb{F}^{m, n}$ of length $mn$, so $\mathbb{F}^{m, n}$ is finite-dimensional and [[Proof of Invariance of Basis Length|invariance of basis length]] establishes $\dim \mathbb{F}^{m, n} = mn$.
 $$\textbf{Q.E.D.}$$

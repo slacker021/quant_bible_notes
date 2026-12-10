@@ -1,21 +1,21 @@
 ---
 dg-publish: true
 ---
-Let $V$ be a finite-dimensional complex inner product space ($\mathbb{F} = \mathbb{C}$) with $n := \dim V \ge 0$ and additive identity $0_V \in V$ ([[Chapter 1 - Inner Products and Norms]]), and let $T \in \mathcal{L}(V)$ be a normal operator, meaning $T^*T = TT^*$, with spectrum $\operatorname{spec}(T) \subseteq \mathbb{C}$ denoting the set of all eigenvalues of $T$ ([[Chapter 1 - Self-Adjoint and Normal Operators]]). Taking $V = \mathbb{C}^2$ with the standard Euclidean inner product and $T(z_1, z_2) := (iz_1, -iz_2)$ gives a normal operator with $\operatorname{spec}(T) = \{i, -i\}$ that is invertible ($\{i, -i\} \subseteq \mathbb{C} \setminus \{0\}$), skew-adjoint ($\operatorname{Re}(\pm i) = 0$), and unitary ($|\pm i| = 1$), while failing self-adjointness, positivity, orthogonal projection, and $\|T\|_{\mathrm{op}} < 1$, providing an explicit **Non-Vacuity Witness**.
+Let $V$ be a finite-dimensional [[Chapter 1 - Inner Products and Norms|complex inner product space]] ($\mathbb{F} = \mathbb{C}$) with $n := \dim V \ge 0$ and additive identity $0_V \in V$, and let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Self-Adjoint and Normal Operators|normal operator]], meaning $T^*T = TT^*$, with spectrum $\operatorname{spec}(T) \subseteq \mathbb{C}$ denoting the set of all eigenvalues of $T$. Taking $V = \mathbb{C}^2$ with the standard Euclidean inner product and $T(z_1, z_2) := (iz_1, -iz_2)$ gives a normal operator with $\operatorname{spec}(T) = \{i, -i\}$ that is invertible ($\{i, -i\} \subseteq \mathbb{C} \setminus \{0\}$), skew-adjoint ($\operatorname{Re}(\pm i) = 0$), and unitary ($|\pm i| = 1$), while failing self-adjointness, positivity, orthogonal projection, and $\|T\|_{\mathrm{op}} < 1$, providing an explicit **Non-Vacuity Witness**.
 
 ---
 ### Boundary Case ($n = 0$)
-If $n = \dim V = 0$, then $V = \{0_V\}$ ([[Proof of Uniqueness of Basis Classification]]) and $\operatorname{spec}(T) = \emptyset$, which is vacuously contained in every subset of $\mathbb{C}$. Simultaneously, $T = 0_{\mathcal{L}(V)} = I_V$ satisfies $T^* = T = -T$, $T^2 = T$, $T^*T = I_V$, $\langle T0_V, 0_V \rangle_V = 0 \ge 0$, and $\|T\|_{\mathrm{op}} = 0 < 1$, so all seven equivalences hold. Assume henceforth that $n \ge 1$.
+If $n = \dim V = 0$, then $V = \{0_V\}$ by [[Proof of Uniqueness of Basis Classification|uniqueness of basis classification]] and $\operatorname{spec}(T) = \emptyset$, which is vacuously contained in every subset of $\mathbb{C}$. Simultaneously, $T = 0_{\mathcal{L}(V)} = I_V$ satisfies $T^* = T = -T$, $T^2 = T$, $T^*T = I_V$, $\langle T0_V, 0_V \rangle_V = 0 \ge 0$, and $\|T\|_{\mathrm{op}} = 0 < 1$, so all seven equivalences hold. Assume henceforth that $n \ge 1$.
 
 ---
 ### Spectral Diagonalization and Adjoint Action
-Because $\mathbb{F} = \mathbb{C}$, $V$ is finite-dimensional, and $T \in \mathcal{L}(V)$ is normal, all preconditions of [[Proof of The Complex Spectral Theorem]] hold, yielding an orthonormal basis $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{C}$:
+Because $\mathbb{F} = \mathbb{C}$, $V$ is finite-dimensional, and $T \in \mathcal{L}(V)$ is normal, all preconditions of [[Proof of The Complex Spectral Theorem|the Complex Spectral Theorem]] hold, yielding an orthonormal basis $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$ with corresponding eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{C}$:
 $$
 \begin{gather}
 Te_k = \lambda_k e_k \qquad \forall k \in \{1, \dots, n\}. \tag{1}
 \end{gather}
 $$
-By [[Proof of Null Space, Range, Shift, and Eigenvector Properties of Normal Operators]] (since $T$ is normal), every eigenvector $e_k$ of $T$ with eigenvalue $\lambda_k$ is an eigenvector of $T^*$ with eigenvalue $\overline{\lambda_k}$:
+By [[Proof of Null Space, Range, Shift, and Eigenvector Properties of Normal Operators|the eigenvector properties of normal operators]] (since $T$ is normal), every eigenvector $e_k$ of $T$ with eigenvalue $\lambda_k$ is an eigenvector of $T^*$ with eigenvalue $\overline{\lambda_k}$:
 $$
 \begin{gather}
 T^* e_k = \overline{\lambda_k} e_k \qquad \forall k \in \{1, \dots, n\}. \tag{2}
@@ -48,7 +48,7 @@ because $\overline{\lambda_k} + \lambda_k = 2 \operatorname{Re} \lambda_k = 0$ i
 
 ---
 ### Row 4: Orthogonal Projection $\iff \operatorname{spec}(T) \subseteq \{0, 1\}$
-By [[Proof of Characterization of Orthogonal Projections via Self-Adjoint and Normal Idempotents]], $T$ is an orthogonal projection if and only if $T^2 = T$ and $T^* = T$. By step 1 and step 2, $T^2 e_k = \lambda_k^2 e_k$, so
+By [[Proof of Characterization of Orthogonal Projections via Self-Adjoint and Normal Idempotents|the characterization of orthogonal projections via self-adjoint and normal idempotents]], $T$ is an orthogonal projection if and only if $T^2 = T$ and $T^* = T$. By step 1 and step 2, $T^2 e_k = \lambda_k^2 e_k$, so
 $$
 (T^2 = T \text{ and } T^* = T) \iff \forall k \in \{1, \dots, n\},\ (\lambda_k^2 = \lambda_k \text{ and } \overline{\lambda_k} = \lambda_k).
 $$
@@ -58,7 +58,7 @@ Because $\lambda_k^2 = \lambda_k$ holds if and only if $\lambda_k(\lambda_k - 1)
 ### Row 5: Positivity $\iff \operatorname{spec}(T) \subseteq [0, \infty)$
 If $T$ is positive, then $T$ is self-adjoint, so $\operatorname{spec}(T) \subseteq \mathbb{R}$ by Row 2, and for every $k \in \{1, \dots, n\}$, step 1 gives $\lambda_k = \langle \lambda_k e_k, e_k \rangle_V = \langle Te_k, e_k \rangle_V \ge 0$, whence $\operatorname{spec}(T) \subseteq [0, \infty)$.
 
-Conversely, suppose $\operatorname{spec}(T) \subseteq [0, \infty)$. Because $[0, \infty) \subseteq \mathbb{R}$, Row 2 implies $T^* = T$. For any $v \in V$, [[Proof of Fourier Expansion, Parseval's Identity, and Inner-Product Coordinates]] yields $v = \sum_{k=1}^n \langle v, e_k \rangle_V e_k$, so step 1 and orthonormality of $(e_1, \dots, e_n)$ give
+Conversely, suppose $\operatorname{spec}(T) \subseteq [0, \infty)$. Because $[0, \infty) \subseteq \mathbb{R}$, Row 2 implies $T^* = T$. For any $v \in V$, [[Proof of Fourier Expansion, Parseval's Identity, and Inner-Product Coordinates|Fourier expansion]] yields $v = \sum_{k=1}^n \langle v, e_k \rangle_V e_k$, so step 1 and orthonormality of $(e_1, \dots, e_n)$ give
 $$
 \langle Tv, v \rangle_V = \left\langle \sum_{k=1}^n \lambda_k \langle v, e_k \rangle_V e_k, \sum_{j=1}^n \langle v, e_j \rangle_V e_j \right\rangle_V = \sum_{k=1}^n \lambda_k |\langle v, e_k \rangle_V|^2 \ge 0.
 $$
@@ -66,7 +66,7 @@ Thus $T$ is positive.
 
 ---
 ### Row 6: Unitarity $\iff \operatorname{spec}(T) \subseteq \{\lambda \in \mathbb{C} : |\lambda| = 1\}$
-By [[Proof of Equivalent Characterizations of Unitary Operators]], $T$ is unitary if and only if $T^*T = I_V$. Applying step 1 and step 2 to each basis vector $e_k$ gives $T^*T e_k = \lambda_k T^* e_k = \lambda_k \overline{\lambda_k} e_k = |\lambda_k|^2 e_k$, whence
+By [[Proof of Equivalent Characterizations of Unitary Operators|the equivalent characterizations of unitary operators]], $T$ is unitary if and only if $T^*T = I_V$. Applying step 1 and step 2 to each basis vector $e_k$ gives $T^*T e_k = \lambda_k T^* e_k = \lambda_k \overline{\lambda_k} e_k = |\lambda_k|^2 e_k$, whence
 $$
 T^*T = I_V \iff \forall k \in \{1, \dots, n\},\ |\lambda_k|^2 e_k = e_k \iff \forall k \in \{1, \dots, n\},\ |\lambda_k| = 1,
 $$
@@ -82,5 +82,5 @@ so $\|T\|_{\mathrm{op}} \le \max_{1 \le k \le n} |\lambda_k|$. Choosing $j \in \
 $$
 \|T\|_{\mathrm{op}} = \max_{1 \le k \le n} |\lambda_k|.
 $$
-(Equivalently, this follows from [[Proof of Singular Values of Adjoints, Inverses, and Normal Operators]] and the equality of $\|T\|_{\mathrm{op}}$ with the largest singular value of $T$.) Consequently, $\|T\|_{\mathrm{op}} < 1$ if and only if $|\lambda_k| < 1$ for every $k \in \{1, \dots, n\}$, i.e., $\operatorname{spec}(T) \subseteq \{\lambda \in \mathbb{C} : |\lambda| < 1\}$.
+(Equivalently, this follows from [[Proof of Singular Values of Adjoints, Inverses, and Normal Operators|the singular values of normal operators]] and the equality of $\|T\|_{\mathrm{op}}$ with the largest singular value of $T$.) Consequently, $\|T\|_{\mathrm{op}} < 1$ if and only if $|\lambda_k| < 1$ for every $k \in \{1, \dots, n\}$, i.e., $\operatorname{spec}(T) \subseteq \{\lambda \in \mathbb{C} : |\lambda| < 1\}$.
 $$\textbf{Q.E.D.}$$

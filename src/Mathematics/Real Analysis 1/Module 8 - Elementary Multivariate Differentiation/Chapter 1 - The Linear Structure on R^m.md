@@ -134,20 +134,24 @@ $$
 title $\text{Nested Unit Balls in } \mathbb{R}^2\text{: } B_{\ell^1}(0; 1) \subseteq B_{\ell^2}(0; 1) \subseteq B_{\ell^\infty}(0; 1)$
 xlabel $x^1$
 ylabel $x^2$
-show x from -1.8 to 1.8 and y from -1.2 to 1.2
-axes on the center
+show x from -2.3 to 2.3 and y from -1.5 to 1.5
+axes in the middle
+equal scale
 size 12 x 8
-draw a rectangle from (-1.0, -1.0) to (1.0, 1.0), in teal, very thick
-draw a circle at (0.0, 0.0) with radius 1.0, in orange, very thick
+shade where x >= -1 and x <= 1 and y >= -1 and y <= 1, in teal, opacity 0.08
+draw a polygon through (-1.0, -1.0), (1.0, -1.0), (1.0, 1.0) and (-1.0, 1.0), in teal, very thick
+draw x^2 + y^2 = 1, in orange, very thick
 draw a line from (1.0, 0.0) to (0.0, 1.0), in green, very thick
 draw a line from (0.0, 1.0) to (-1.0, 0.0), in green, very thick
 draw a line from (-1.0, 0.0) to (0.0, -1.0), in green, very thick
 draw a line from (0.0, -1.0) to (1.0, 0.0), in green, very thick
-draw a point at (1.0, 1.0) with label $B_{\ell^\infty}(0; 1) \; (\|x\|_\infty \le 1)$, in teal
-draw a point at (-0.71, 0.71) with label $B_{\ell^2}(0; 1) \; (\|x\|_2 \le 1)$, in orange
-draw a point at (0.5, -0.5) with label $B_{\ell^1}(0; 1) \; (\|x\|_1 \le 1)$, in green
-draw a point at (1.0, 0.0) with label $(1, 0)$, in red
-draw a point at (0.0, 1.0) with label $(0, 1)$, in red
+mark (1.0, 0.0) in red
+mark (0.0, 1.0) in red
+write "$B_{\ell^\infty}(0; 1) \; (\|x\|_\infty \le 1)$" at (0.65, 1.15) in teal, right
+write "$B_{\ell^2}(0; 1) \; (\|x\|_2 \le 1)$" at (-1.25, 1.2) in orange, left
+write "$B_{\ell^1}(0; 1) \; (\|x\|_1 \le 1)$" at (0.48, -1.22) in green, right
+write "$(1, 0)$" at (1.08, 0.14) in red, right
+write "$(0, 1)$" at (-0.02, 1.19) in red, right
 ```
 
 ### Landau Asymptotic Comparison for Vector-Valued Mappings
@@ -257,33 +261,41 @@ $$
 
 ##### Uniform Continuity Tube of $L : \mathbb{R}^m \to \mathbb{R}^n$ Versus Skewed-Basis Violation
 ```easy-tikz
-title $\text{Uniform Continuity via } \|L\|_{\mathrm{op}} \text{ vs. Skewed-Basis Breakdown of } (8.17)$
+title $\text{Uniform Continuity via } \|L\|_{\mathrm{op}} \text{ vs. Skewed-Basis Breakdown}$
 xlabel $x^1$
 ylabel $x^2$
 show x from 0.0 to 12.0 and y from 0.0 to 8.0
 axes on the edges
+equal scale
 size 12 x 8
-draw a circle at (2.4, 5.7) with radius 1.25, in teal, thick
-draw a circle at (2.4, 5.7) with radius 0.65, in purple, dashed
-draw a point at (2.4, 5.7) with label $x_0 \in \mathbb{R}^m$, in teal
-draw a point at (2.4, 4.15) with label $\delta_1 \le \delta_{\mathrm{op}} = \varepsilon / \|L\|_{\mathrm{op}}$, in purple
+shade where (x - 2.4)^2 + (y - 5.7)^2 <= 1.25^2, in teal, opacity 0.12
+draw (x - 2.4)^2 + (y - 5.7)^2 = 1.25^2, in teal, thick
+shade where (x - 2.4)^2 + (y - 5.7)^2 <= 0.65^2, in purple, opacity 0.12
+draw (x - 2.4)^2 + (y - 5.7)^2 = 0.65^2, in purple, dashed
+mark (2.4, 5.7) in teal
+write "$x_0 \\in \\mathbb{R}^m$" at (2.4, 7.12) in teal, above
+write "$\delta_1 \le \delta_{\mathrm{op}} = \varepsilon / \|L\|_{\mathrm{op}}$" at (1.85, 4.02) in purple, center
 draw an arrow from (4.0, 5.7) to (6.8, 5.7), in teal, very thick
-draw a point at (5.4, 6.15) with label $\|L(x) - L(x_0)\|_2 \le \|L\|_{\mathrm{op}}\|x - x_0\|_2$, in teal
-draw a circle at (9.0, 5.7) with radius 1.5, in orange, thick
-draw a point at (9.0, 5.7) with label $L(x_0) \in B(L(x_0); \varepsilon)$, in orange
+write "$\|L(x) - L(x_0)\|_2 \le \|L\|_{\mathrm{op}}\|x - x_0\|_2$" at (6.9, 3.6) in teal, small
+shade where (x - 9.0)^2 + (y - 5.7)^2 <= 1.5^2, in orange, opacity 0.12
+draw (x - 9.0)^2 + (y - 5.7)^2 = 1.5^2, in orange, thick
+mark (9.0, 5.7) in orange
+write "$L(x_0) \\in B(L(x_0); \\varepsilon)$" at (9.0, 7.35) in orange, above
 draw a line from (0.4, 3.6) to (11.6, 3.6), in green, dashed
 draw an arrow from (1.2, 1.0) to (4.0, 1.0), in green, very thick
-draw a point at (2.6, 0.65) with label $v_1$, in green
+write "$v_1$" at (2.6, 0.78) in green, below
 draw an arrow from (1.2, 1.0) to (4.0, 1.55), in green, very thick
-draw a point at (2.5, 1.95) with label $v_2 \; \text{(skewed)}$, in green
+write "$v_2 \\; \\text{(skewed)}$" at (2.5, 1.65) in green, above
 draw an arrow from (4.0, 1.0) to (4.0, 1.55), in red, very thick
-draw a point at (4.65, 1.28) with label $h = v_2 - v_1$, in red
-draw an arrow from (5.6, 1.4) to (7.4, 1.4), in red, very thick
-draw a point at (6.5, 1.8) with label $L$, in red
-draw a circle at (9.2, 1.6) with radius 0.9, in orange, dashed
+write "$h = v_2 - v_1$" at (5.5, 0.7) in red
+draw an arrow from (6.1, 1.8) to (7.9, 1.8) in red, very thick
+write "$L$" at (7.1, 1.9) in red
+shade where (x - 9.2)^2 + (y - 1.6)^2 <= 0.9^2, in orange, opacity 0.12
+draw (x - 9.2)^2 + (y - 1.6)^2 = 0.9^2, in orange, dashed
+mark (9.2, 1.6) in orange
 draw an arrow from (9.2, 1.6) to (11.1, 2.5), in red, very thick
-draw a point at (9.2, 0.4) with label $\text{Naive } (\sum_{i=1}^m \|L(v_i)\|_2)\|h\|_2$, in orange
-draw a point at (10.5, 2.9) with label $\|L(h)\|_2 > (\sum_{i=1}^m \|L(v_i)\|_2)\|h\|_2$, in red
+write "$\\text{Naive } (\\sum_{i=1}^m \\|L(v_i)\\|_2)\\|h\\|_2$" at (9.2, 0.36) in orange, center
+write "$\\|L(h)\\|_2 > (\\sum_{i=1}^m \\|L(v_i)\\|_2)\\|h\\|_2$" at (9.4, 3.05) in red, center
 ```
 
 >[!example]- Example: Star-Tracker Attitude Sensitivity Comparing Basis-Sum Bounds and the Operator Norm (Aerospace Attitude Control)
@@ -429,11 +441,12 @@ $$
 
 ##### Cartesian Orthonormal Grid Versus Oblique Metric-Tensor Grid in $\mathbb{R}^2$
 ```easy-tikz
-title $\text{Cartesian Orthonormal Grid } (g_{ij} = \delta_{ij}) \text{ vs. Oblique Metric-Tensor Grid } (g_{ij} = \langle v_i, v_j \rangle)$
+title $\text{Cartesian Orthonormal Grid vs. Oblique Metric-Tensor Grid}$
 xlabel $x^1$
 ylabel $x^2$
 show x from 0.0 to 12.0 and y from 0.0 to 8.0
 axes on the edges
+equal scale
 size 12 x 8
 draw a line from (1.0, 1.4) to (4.0, 1.4), in teal, dashed
 draw a line from (1.0, 2.9) to (4.0, 2.9), in teal, dashed
@@ -444,9 +457,9 @@ draw a line from (4.0, 1.4) to (4.0, 4.4), in teal, dashed
 draw an arrow from (1.0, 1.4) to (2.5, 1.4), in teal, very thick
 draw an arrow from (1.0, 1.4) to (1.0, 2.9), in teal, very thick
 draw an arrow from (1.0, 1.4) to (4.0, 4.4), in orange, very thick
-draw a point at (1.9, 1.0) with label $e_1$, in teal
-draw a point at (0.6, 2.2) with label $e_2$, in teal
-draw a point at (2.8, 5.1) with label $\langle x, y \rangle = \delta_{ij} x^i y^j \; (e_1 \perp e_2)$, in orange
+write "$e_1$" at (1.75, 1.3) in teal, below
+write "$e_2$" at (0.85, 2.15) in teal, left
+write "$\\langle x, y \\rangle = \\delta_{ij} x^i y^j \\; (e_1 \\perp e_2)$" at (2.8, 5.2) in orange, above
 draw a line from (6.6, 1.4) to (9.6, 1.4), in green, dashed
 draw a line from (7.35, 2.7) to (10.35, 2.7), in green, dashed
 draw a line from (8.1, 4.0) to (11.1, 4.0), in green, dashed
@@ -456,9 +469,9 @@ draw a line from (9.6, 1.4) to (11.1, 4.0), in purple, dashed
 draw an arrow from (6.6, 1.4) to (8.1, 1.4), in green, very thick
 draw an arrow from (6.6, 1.4) to (7.35, 2.7), in purple, very thick
 draw an arrow from (6.6, 1.4) to (11.1, 4.0), in red, very thick
-draw a point at (7.4, 1.0) with label $v_1$, in green
-draw a point at (6.6, 2.3) with label $v_2$, in purple
-draw a point at (9.0, 5.1) with label $\langle x, y \rangle = g_{ij} x^i y^j \; (g_{12} \neq 0)$, in red
+write "$v_1$" at (7.35, 1.3) in green, below
+write "$v_2$" at (6.85, 2.15) in purple, left
+write "$\\langle x, y \\rangle = g_{ij} x^i y^j \\; (g_{12} \\neq 0)$" at (9.0, 5.2) in red, above
 ```
 
 >[!example]- Example: Triclinic Crystal Lattice Metric Tensor and Interatomic Bond Angles (Crystallography)

@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field ([[Chapter 1 - Formal Vector Fields]]), let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$, and let $m$ be a positive integer. Let $\alpha \in V^{(m)}$ be an $m$-linear form on $V$ satisfying the adjacent-equality condition:
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$, and let $m$ be a positive integer. Let $\alpha \in V^{(m)}$ be an $m$-linear form on $V$ satisfying the adjacent-equality condition:
 $$
 \begin{gather}
 \alpha(v_1, \dots, v_m) = 0 \quad \text{whenever } v_1, \dots, v_m \in V \text{ satisfy } v_j = v_{j+1} \text{ for some } j \in \{1, \dots, m-1\}. \tag{1}

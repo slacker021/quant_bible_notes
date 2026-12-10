@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{F}$ with inner product $\langle \cdot, \cdot \rangle$ ([[Chapter 1 - Inner Products and Norms]]), and let $\mathcal{E} \subseteq \mathcal{L}(V)$ be a collection of operators on $V$. Taking $V = \mathbb{F}^2$ with the Euclidean inner product and $\mathcal{E} = \{S, T\}$ where $S(x_1, x_2) := (2x_1 + x_2, x_1 + 2x_2)$ and $T(x_1, x_2) := (3x_1 - x_2, -x_1 + 3x_2)$ yields two commuting self-adjoint (hence also normal) operators sharing the orthonormal eigenbasis $\left(\frac{1}{\sqrt{2}}(1, 1), \frac{1}{\sqrt{2}}(1, -1)\right)$—with respect to which $\mathcal{M}(S) = \operatorname{diag}(3, 1)$ and $\mathcal{M}(T) = \operatorname{diag}(2, 4)$—providing an explicit **Non-Vacuity Witness** for both $\mathbb{F} = \mathbb{R}$ and $\mathbb{F} = \mathbb{C}$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field, let $V$ be a nonzero finite-dimensional inner product space over $\mathbb{F}$ with [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle$, and let $\mathcal{E} \subseteq \mathcal{L}(V)$ be a collection of operators on $V$. Taking $V = \mathbb{F}^2$ with the Euclidean inner product and $\mathcal{E} = \{S, T\}$ where $S(x_1, x_2) := (2x_1 + x_2, x_1 + 2x_2)$ and $T(x_1, x_2) := (3x_1 - x_2, -x_1 + 3x_2)$ yields two commuting self-adjoint (hence also normal) operators sharing the orthonormal eigenbasis $\left(\frac{1}{\sqrt{2}}(1, 1), \frac{1}{\sqrt{2}}(1, -1)\right)$—with respect to which $\mathcal{M}(S) = \operatorname{diag}(3, 1)$ and $\mathcal{M}(T) = \operatorname{diag}(2, 4)$—providing an explicit **Non-Vacuity Witness** for both $\mathbb{F} = \mathbb{R}$ and $\mathbb{F} = \mathbb{C}$.
 
 ---
 ### Forward Direction (Simultaneous Orthonormal Diagonalization $\implies$ Commuting Normal or Self-Adjoint Family)
@@ -11,15 +11,15 @@ Because diagonal matrices commute under matrix multiplication:
 $$
 \mathcal{M}(ST) = \mathcal{M}(S)\mathcal{M}(T) = \operatorname{diag}(a_1 b_1, \dots, a_n b_n) = \operatorname{diag}(b_1 a_1, \dots, b_n a_n) = \mathcal{M}(T)\mathcal{M}(S) = \mathcal{M}(TS),
 $$
-which implies $ST = TS$ ([[Chapter 5 - Commuting Operators]]).
+which implies that $S$ and $T$ [[Chapter 5 - Commuting Operators|commute]] ($ST = TS$).
 
-Furthermore, because $(e_1, \dots, e_n)$ is an orthonormal basis of $V$, [[Proof of Matrix Representation of the Adjoint in Orthonormal Bases]] gives $\mathcal{M}(T^*) = (\mathcal{M}(T))^*$ (the conjugate transpose of $\mathcal{M}(T)$):
+Furthermore, because $(e_1, \dots, e_n)$ is an orthonormal basis of $V$, the [[Proof of Matrix Representation of the Adjoint in Orthonormal Bases|matrix representation of the adjoint in orthonormal bases]] gives $\mathcal{M}(T^*) = (\mathcal{M}(T))^*$ (the conjugate transpose of $\mathcal{M}(T)$):
 1. **Complex Case ($\mathbb{F} = \mathbb{C}$):** $\mathcal{M}(T^*) = \operatorname{diag}(\bar{b}_1, \dots, \bar{b}_n)$ is diagonal, so $\mathcal{M}(T)\mathcal{M}(T^*) = \operatorname{diag}(|b_1|^2, \dots, |b_n|^2) = \mathcal{M}(T^*)\mathcal{M}(T)$, whence $T T^* = T^* T$ and $T$ is normal.
 2. **Real Case ($\mathbb{F} = \mathbb{R}$):** Every entry $b_j \in \mathbb{R}$ satisfies $\bar{b}_j = b_j$, so $\mathcal{M}(T^*) = \mathcal{M}(T)$, whence $T^* = T$ and $T$ is self-adjoint.
 
 ---
 ### Reverse Direction (Commuting Normal or Self-Adjoint Family $\implies$ Simultaneous Orthonormal Diagonalization)
-If $\mathcal{E} = \emptyset$, then any orthonormal basis of $V$ (which exists by Gram-Schmidt on the nonzero finite-dimensional inner product space $V$, [[Chapter 2 - Orthonormal Bases]]) satisfies the conclusion vacuously. Assume henceforth that $\mathcal{E} \ne \emptyset$, and that all $S, T \in \mathcal{E}$ commute ($ST = TS$) and are normal (when $\mathbb{F} = \mathbb{C}$) or self-adjoint (when $\mathbb{F} = \mathbb{R}$).
+If $\mathcal{E} = \emptyset$, then any orthonormal basis of $V$ (which exists by [[Chapter 2 - Orthonormal Bases|Gram-Schmidt]] on the nonzero finite-dimensional inner product space $V$) satisfies the conclusion vacuously. Assume henceforth that $\mathcal{E} \ne \emptyset$, and that all $S, T \in \mathcal{E}$ commute ($ST = TS$) and are normal (when $\mathbb{F} = \mathbb{C}$) or self-adjoint (when $\mathbb{F} = \mathbb{R}$).
 
 Proceed by strong mathematical induction on $n := \dim V \ge 1$.
 
@@ -30,9 +30,9 @@ Let $v \in V$ be any nonzero vector and set $e_1 := \frac{1}{\|v\|} v$. Then $(e
 Assume the claim holds for every inner product space $W$ over $\mathbb{F}$ satisfying $1 \le \dim W < n$ and every commuting family of normal (when $\mathbb{F} = \mathbb{C}$) or self-adjoint (when $\mathbb{F} = \mathbb{R}$) operators in $\mathcal{L}(W)$.
 
 - **Case 1 (Every $T \in \mathcal{E}$ is a scalar multiple of $I_V$):** For every $T \in \mathcal{E}$, there exists $\lambda_T \in \mathbb{F}$ such that $T = \lambda_T I_V$. With respect to any orthonormal basis $(e_1, \dots, e_n)$ of $V$ (produced by Gram-Schmidt), every $T \in \mathcal{E}$ has the diagonal matrix $\lambda_T I_n$.
-- **Case 2 (Some $T_0 \in \mathcal{E}$ is not a scalar multiple of $I_V$):** When $\mathbb{F} = \mathbb{C}$, $T_0$ is normal on the nonzero finite-dimensional complex inner product space $V$, so the Complex Spectral Theorem ([[Chapter 2 - The Spectral Theorem]]) guarantees that $T_0$ has an eigenvalue $\lambda \in \mathbb{C}$. When $\mathbb{F} = \mathbb{R}$, $T_0$ is self-adjoint on the nonzero finite-dimensional real inner product space $V$, so the Real Spectral Theorem ([[Chapter 2 - The Spectral Theorem]]) guarantees that $T_0$ has an eigenvalue $\lambda \in \mathbb{R}$.
+- **Case 2 (Some $T_0 \in \mathcal{E}$ is not a scalar multiple of $I_V$):** When $\mathbb{F} = \mathbb{C}$, $T_0$ is normal on the nonzero finite-dimensional complex inner product space $V$, so the [[Chapter 2 - The Spectral Theorem|Complex Spectral Theorem]] guarantees that $T_0$ has an eigenvalue $\lambda \in \mathbb{C}$. When $\mathbb{F} = \mathbb{R}$, $T_0$ is self-adjoint on the nonzero finite-dimensional real inner product space $V$, so the [[Chapter 2 - The Spectral Theorem|Real Spectral Theorem]] guarantees that $T_0$ has an eigenvalue $\lambda \in \mathbb{R}$.
 
-Let $U := E(\lambda, T_0) = \operatorname{null}(T_0 - \lambda I_V)$ be the eigenspace of $T_0$ corresponding to $\lambda$. Because $\lambda$ is an eigenvalue of $T_0$, $U \ne \{0_V\}$, so $\dim U \ge 1$. Because $T_0 \ne \lambda I_V$, $U \ne V$, so $\dim U < n$. By [[Proof of Direct-Sum Decomposition of a Subspace and Its Orthogonal Complement]], $V = U \oplus U^\perp$, and hence:
+Let $U := E(\lambda, T_0) = \operatorname{null}(T_0 - \lambda I_V)$ be the eigenspace of $T_0$ corresponding to $\lambda$. Because $\lambda$ is an eigenvalue of $T_0$, $U \ne \{0_V\}$, so $\dim U \ge 1$. Because $T_0 \ne \lambda I_V$, $U \ne V$, so $\dim U < n$. By the [[Proof of Direct-Sum Decomposition of a Subspace and Its Orthogonal Complement|direct-sum decomposition of a subspace and its orthogonal complement]], $V = U \oplus U^\perp$, and hence:
 $$
 \begin{gather}
 1 \le \dim U < n \qquad \text{and} \qquad 1 \le \dim U^\perp = n - \dim U < n. \tag{1}
@@ -42,7 +42,7 @@ Let $S \in \mathcal{E}$ be arbitrary. Because $S T_0 = T_0 S$, for every $u \in 
 $$
 T_0(Su) = S(T_0 u) = S(\lambda u) = \lambda(Su),
 $$
-so $Su \in E(\lambda, T_0) = U$. Thus $U$ is invariant under every $S \in \mathcal{E}$. Applying [[Proof of Invariant Subspace Reduction for Self-Adjoint and Normal Operators]] to each $S \in \mathcal{E}$ and the $S$-invariant subspace $U$ shows that:
+so $Su \in E(\lambda, T_0) = U$. Thus $U$ is invariant under every $S \in \mathcal{E}$. Applying [[Proof of Invariant Subspace Reduction for Self-Adjoint and Normal Operators|invariant subspace reduction for self-adjoint and normal operators]] to each $S \in \mathcal{E}$ and the $S$-invariant subspace $U$ shows that:
 1. $U^\perp$ is invariant under every $S \in \mathcal{E}$.
 2. When $\mathbb{F} = \mathbb{C}$, $S|_U \in \mathcal{L}(U)$ and $S|_{U^\perp} \in \mathcal{L}(U^\perp)$ are normal for every $S \in \mathcal{E}$.
 3. When $\mathbb{F} = \mathbb{R}$, $S|_U \in \mathcal{L}(U)$ and $S|_{U^\perp} \in \mathcal{L}(U^\perp)$ are self-adjoint for every $S \in \mathcal{E}$.

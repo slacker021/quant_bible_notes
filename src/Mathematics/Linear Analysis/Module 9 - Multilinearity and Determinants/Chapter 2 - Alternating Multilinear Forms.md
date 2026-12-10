@@ -2,9 +2,9 @@
 dg-publish: true
 ---
 # Alternating Multilinear Forms
-In [[Chapter 1 - Bilinear Forms and Quadratic Forms]], bilinear forms on a vector space $V$ were analyzed as two-slot scalar-valued pairings linear in each argument separately, culminating in the decomposition $V^{(2)} = V^{(2)}_{\mathrm{sym}} \oplus V^{(2)}_{\mathrm{alt}}$. Generalizing from two slots to an arbitrary positive integer number of slots $m \ge 1$ yields *multilinear forms* on $V$, while isolating those multilinear forms that vanish whenever two inputs coincide yields *alternating multilinear forms*. Alternating multilinear forms provide the coordinate-free algebraic foundation for oriented volume, exterior algebra, and the determinant of a linear operator.
+In the study of [[Chapter 1 - Bilinear Forms and Quadratic Forms|bilinear forms]], two-slot scalar-valued pairings on a vector space $V$ were analyzed as linear in each argument separately, culminating in the decomposition $V^{(2)} = V^{(2)}_{\mathrm{sym}} \oplus V^{(2)}_{\mathrm{alt}}$. Generalizing from two slots to an arbitrary positive integer number of slots $m \ge 1$ yields *multilinear forms* on $V$, while isolating those multilinear forms that vanish whenever two inputs coincide yields *alternating multilinear forms*. Alternating multilinear forms provide the coordinate-free algebraic foundation for oriented volume, exterior algebra, and the determinant of a linear operator.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ in the sense of [[Chapter 1 - Formal Vector Fields]], $V$ and $W$ denote finite-dimensional nonzero vector spaces over $\mathbb{F}$, and $m \ge 1$ is a positive integer. Notation such as $\mathcal{L}(V)$, $I_V$, $V'$, $\dim V$, and linear independence retains its meaning from [[Chapter 3 - Dimension]], [[Chapter 5 - Products and Quotients of Vector Spaces]], [[Chapter 1 - Vector Space of Linear Maps]], [[Chapter 3 - Matrices]], and [[Chapter 6 - Duality]]. Building upon these foundations, this chapter develops the vector space $V^{(m)}$ of $m$-linear forms, characterizes its alternating subspace $V^{(m)}_{\mathrm{alt}}$ via slot transpositions and permutation equivariance, introduces the alternation and symmetrization operators, proves that the top-degree alternating space $V^{(\dim V)}_{\mathrm{alt}}$ is one-dimensional, and establishes the combinatorial dimension formula $\dim V^{(m)}_{\mathrm{alt}} = \binom{\dim V}{m}$.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ as a [[Chapter 1 - Formal Vector Fields|scalar field]], $V$ and $W$ denote finite-dimensional nonzero vector spaces over $\mathbb{F}$, and $m \ge 1$ is a positive integer. Standard notation—including [[Chapter 1 - Vector Space of Linear Maps|linear maps]] $\mathcal{L}(V)$, the identity operator $I_V$, the [[Chapter 6 - Duality|dual space]] $V'$, [[Chapter 3 - Dimension|dimension]] $\dim V$, and linear independence—retains its established meaning (alongside [[Chapter 5 - Products and Quotients of Vector Spaces|product spaces]] and [[Chapter 3 - Matrices|matrices]]). Building upon these foundations, this chapter develops the vector space $V^{(m)}$ of $m$-linear forms, characterizes its alternating subspace $V^{(m)}_{\mathrm{alt}}$ via slot transpositions and permutation equivariance, introduces the alternation and symmetrization operators, proves that the top-degree alternating space $V^{(\dim V)}_{\mathrm{alt}}$ is one-dimensional, and establishes the combinatorial dimension formula $\dim V^{(m)}_{\mathrm{alt}} = \binom{\dim V}{m}$.
 
 ---
 # Multilinear Forms and the Space $V^{(m)}$
@@ -28,11 +28,11 @@ $$
 $$
 
 >[!danger]+ Intuition: Multi-Channel Linear Measurement
->A $1$-linear form on $V$ is a linear functional in $V^{(1)} = V'$, and a $2$-linear form is a bilinear form in $V^{(2)}$ as studied in [[Chapter 1 - Bilinear Forms and Quadratic Forms]]. For general $m \ge 1$, an $m$-linear form $\beta \in V^{(m)}$ acts as an $m$-channel measurement device: scaling the $k$-th input vector by $\lambda \in \mathbb{F}$ scales the output by $\lambda$, and replacing the $k$-th input by a sum $v + w$ splits the output into a sum of two evaluations while keeping all other $m - 1$ channels untouched. For instance, if $\varphi_1, \dots, \varphi_m \in V'$, then $(v_1, \dots, v_m) \mapsto \varphi_1(v_1) \cdots \varphi_m(v_m)$ defines an element of $V^{(m)}$, and on $\mathcal{L}(V)$ the trace product $(T_1, \dots, T_m) \mapsto \operatorname{tr}(T_1 \cdots T_m)$ is an $m$-linear form.
+>A $1$-linear form on $V$ is a linear functional in $V^{(1)} = V'$, and a $2$-linear form is a [[Chapter 1 - Bilinear Forms and Quadratic Forms|bilinear form]] in $V^{(2)}$. For general $m \ge 1$, an $m$-linear form $\beta \in V^{(m)}$ acts as an $m$-channel measurement device: scaling the $k$-th input vector by $\lambda \in \mathbb{F}$ scales the output by $\lambda$, and replacing the $k$-th input by a sum $v + w$ splits the output into a sum of two evaluations while keeping all other $m - 1$ channels untouched. For instance, if $\varphi_1, \dots, \varphi_m \in V'$, then $(v_1, \dots, v_m) \mapsto \varphi_1(v_1) \cdots \varphi_m(v_m)$ defines an element of $V^{(m)}$, and on $\mathcal{L}(V)$ the trace product $(T_1, \dots, T_m) \mapsto \operatorname{tr}(T_1 \cdots T_m)$ is an $m$-linear form.
 
 >[!warning]+ Warning: Distinguishing the Domain $V^m$ from the Function Space $V^{(m)}$
 >Although $V^m$ and $V^{(m)}$ differ visually only by parentheses around the superscript, they represent completely different mathematical objects:
->1. **$V^m$ is a space of $m$-tuples of vectors:** Elements of $V^m$ are ordered lists $(v_1, \dots, v_m)$ with $v_j \in V$. Under componentwise addition and scalar multiplication ([[Chapter 5 - Products and Quotients of Vector Spaces]]), $\dim(V^m) = m \dim V$.
+>1. **$V^m$ is a space of $m$-tuples of vectors:** Elements of $V^m$ are ordered lists $(v_1, \dots, v_m)$ with $v_j \in V$. Under [[Chapter 5 - Products and Quotients of Vector Spaces|componentwise addition and scalar multiplication]], $\dim(V^m) = m \dim V$.
 >2. **$V^{(m)}$ is a space of scalar-valued functions on $V^m$:** Elements of $V^{(m)}$ are $m$-linear maps $\beta : V^m \to \mathbb{F}$. As established below, $\dim V^{(m)} = (\dim V)^m$, which grows exponentially in $m$ rather than linearly.
 >3. **Multilinearity Versus Linearity on $V^m$:** For $m \ge 2$, an $m$-linear form $\beta \in V^{(m)}$ is *not* a linear functional on the product vector space $V^m$ unless $\beta = 0$. Scaling every coordinate of $(v_1, \dots, v_m) \in V^m$ by $\lambda \in \mathbb{F}$ yields $\beta(\lambda v_1, \dots, \lambda v_m) = \lambda^m \beta(v_1, \dots, v_m)$, whereas a linear functional on $V^m$ scales by $\lambda^1$. Setting $\lambda = 2$ forces $2^m \beta = 2 \beta$, and hence $\beta = 0$ whenever $m \ge 2$.
 
@@ -92,7 +92,7 @@ $$
 $$
 (see [[Proof of Vanishing of Alternating Multilinear Forms on Linearly Dependent Lists]])
 
-In a finite-dimensional vector space $V$, no linearly independent list can have length strictly exceeding $\dim V$ ([[Chapter 3 - Dimension]]). Combining that bound with *Proposition: Vanishing of Alternating Multilinear Forms on Linearly Dependent Lists* forces every alternating $m$-linear form above the ambient dimension to be identically zero:
+In a finite-dimensional vector space $V$, no linearly independent list can have length strictly exceeding [[Chapter 3 - Dimension|its dimension]]. Combining that bound with the vanishing of alternating multilinear forms on linearly dependent lists forces every alternating $m$-linear form above the ambient dimension to be identically zero:
 $$
 \begin{align}
 & \textbf{Corollary: Triviality of Alternating } m\textbf{-Linear Forms Above Ambient Dimension} \\[5mm]
@@ -106,7 +106,7 @@ $$
 # Permutations and Equivariance of Alternating Forms
 
 ### Slot Transpositions and Permutations
-Just as an alternating bilinear form satisfies $\alpha(u, w) = -\alpha(w, u)$ ([[Chapter 1 - Bilinear Forms and Quadratic Forms]]), exchanging the vectors in any two slots of an alternating $m$-linear form reverses its sign:
+Just as an [[Chapter 1 - Bilinear Forms and Quadratic Forms|alternating bilinear form]] satisfies $\alpha(u, w) = -\alpha(w, u)$, exchanging the vectors in any two slots of an alternating $m$-linear form reverses its sign:
 $$
 \begin{align}
 & \textbf{Proposition: Sign Reversal Under Pairwise Slot Transposition} \\[5mm]
@@ -147,7 +147,7 @@ $$
 (see [[Proof of Parity Reversal Under Transposition of Two Permutation Entries]])
 
 ```easy-tikz
-title $\text{Permutation Inversion Graph and Transposition Parity Flip: } (3, 1, 4, 2) \in \operatorname{perm}_4$
+title $\text{Inversion Graph and Transposition Parity Flip}$
 xlabel $\text{Slot Position}$
 ylabel $\text{Permutation State}$
 show x from 0.5 to 11.5 and y from -0.5 to 6.5
@@ -162,7 +162,6 @@ write "$1$" at (1.5, 5.3) in teal, above
 write "$2$" at (2.5, 5.3) in teal, above
 write "$3$" at (3.5, 5.3) in teal, above
 write "$4$" at (4.5, 5.3) in teal, above
-write "$\\text{Natural Order } (1, 2, 3, 4)$" at (3.0, 5.95) in teal, above
 mark (1.5, 2.5), in orange, large
 mark (2.5, 2.5), in orange, large
 mark (3.5, 2.5), in orange, large
@@ -175,10 +174,10 @@ draw a segment from (1.5, 5.0) to (2.5, 2.5) in red, very thick
 draw a segment from (2.5, 5.0) to (4.5, 2.5) in red, very thick
 draw a segment from (3.5, 5.0) to (1.5, 2.5) in teal, thick
 draw a segment from (4.5, 5.0) to (3.5, 2.5) in teal, thick
-write "$3 \\text{ crossings: } (1,3), (2,3), (2,4)$" at (3.0, 1.35) in red, below
-write "$\\operatorname{sign}(3,1,4,2) = (-1)^3 = -1$" at (3.0, 0.7) in red, below
+write "$3 \\text{ crossings: } (1,3), (2,3), (2,4)$" at (3.0, 1.35) in red, below, small
+write "$\\operatorname{sign}(3,1,4,2) = (-1)^3 = -1$" at (3.0, 0.65) in red, below, small
+write "$\\text{Swap } 1 \\leftrightarrow 4$" at (6.0, 3.2) in purple
 draw an arrow from (5.3, 2.5) to (6.7, 2.5) in purple, very thick
-write "$\\text{Swap } 1 \\leftrightarrow 4$" at (6.0, 2.8) in purple, above
 mark (7.5, 5.0), in teal, large
 mark (8.5, 5.0), in teal, large
 mark (9.5, 5.0), in teal, large
@@ -187,7 +186,7 @@ write "$1$" at (7.5, 5.3) in teal, above
 write "$2$" at (8.5, 5.3) in teal, above
 write "$3$" at (9.5, 5.3) in teal, above
 write "$4$" at (10.5, 5.3) in teal, above
-write "$\\text{Natural Order } (1, 2, 3, 4)$" at (9.0, 5.95) in teal, above
+write "$\\text{Natural Order } (1, 2, 3, 4)$" at (6.0, 6.15) in teal, small
 mark (7.5, 2.5), in green, large
 mark (8.5, 2.5), in green, large
 mark (9.5, 2.5), in green, large
@@ -200,8 +199,8 @@ draw a segment from (7.5, 5.0) to (9.5, 2.5) in green, thick
 draw a segment from (8.5, 5.0) to (10.5, 2.5) in green, thick
 draw a segment from (9.5, 5.0) to (7.5, 2.5) in orange, thick
 draw a segment from (10.5, 5.0) to (8.5, 2.5) in orange, thick
-write "$4 \\text{ crossings: } (1,3), (1,4), (2,3), (2,4)$" at (9.0, 1.35) in green, below
-write "$\\operatorname{sign}(3,4,1,2) = (-1)^4 = +1$" at (9.0, 0.7) in green, below
+write "$4 \\text{ crossings: } (1,3), (1,4), (2,3), (2,4)$" at (9.0, 1.35) in green, below, small
+write "$\\operatorname{sign}(3,4,1,2) = (-1)^4 = +1$" at (9.0, 0.65) in green, below, small
 ```
 
 Because every swap of two slots multiplies both $\alpha$ and $\operatorname{sign}$ by $-1$, any sequence of swaps reducing $(j_1, \dots, j_m)$ to $(1, \dots, m)$ leaves their product invariant, yielding full permutation equivariance:
@@ -232,7 +231,7 @@ $$
 (see [[Proof of Alternation and Symmetrization Operators on Multilinear Forms]])
 
 >[!info]+ Remark: Normalized Projection onto $V^{(m)}_{\mathrm{alt}}$
->Because $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ has characteristic $0$, the integer $m!$ is always invertible in $\mathbb{F}$. Rescaling by $\frac{1}{m!}$ defines the normalized alternation operator $\widetilde{\operatorname{Alt}} := \frac{1}{m!}\operatorname{Alt} \in \mathcal{L}(V^{(m)})$, which acts as the identity on $V^{(m)}_{\mathrm{alt}}$ and therefore satisfies $\widetilde{\operatorname{Alt}}^2 = \widetilde{\operatorname{Alt}}$ with $\operatorname{range} \widetilde{\operatorname{Alt}} = V^{(m)}_{\mathrm{alt}}$. When $m = 2$, $\frac{1}{2}\operatorname{Alt}(\beta)$ and $\frac{1}{2}\operatorname{Sym}(\beta)$ recover the alternating and symmetric parts of a bilinear form in the direct-sum decomposition $V^{(2)} = V^{(2)}_{\mathrm{sym}} \oplus V^{(2)}_{\mathrm{alt}}$ ([[Chapter 1 - Bilinear Forms and Quadratic Forms]]).
+>Because $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ has characteristic $0$, the integer $m!$ is always invertible in $\mathbb{F}$. Rescaling by $\frac{1}{m!}$ defines the normalized alternation operator $\widetilde{\operatorname{Alt}} := \frac{1}{m!}\operatorname{Alt} \in \mathcal{L}(V^{(m)})$, which acts as the identity on $V^{(m)}_{\mathrm{alt}}$ and therefore satisfies $\widetilde{\operatorname{Alt}}^2 = \widetilde{\operatorname{Alt}}$ with $\operatorname{range} \widetilde{\operatorname{Alt}} = V^{(m)}_{\mathrm{alt}}$. When $m = 2$, $\frac{1}{2}\operatorname{Alt}(\beta)$ and $\frac{1}{2}\operatorname{Sym}(\beta)$ recover the alternating and symmetric parts of a [[Chapter 1 - Bilinear Forms and Quadratic Forms|bilinear form]] in the direct-sum decomposition $V^{(2)} = V^{(2)}_{\mathrm{sym}} \oplus V^{(2)}_{\mathrm{alt}}$.
 
 ---
 # Top-Degree Alternating Forms and Dimension of $V^{(m)}_{\mathrm{alt}}$
@@ -251,7 +250,7 @@ $$
 $$
 (see [[Proof of Coordinate Expansion Formula for Top-Degree Alternating Forms]])
 
-Because the permutation sum in *Theorem: Coordinate Expansion Formula for Top-Degree Alternating Forms* depends only on the basis coordinates $b_{j, k}$ and not on $\alpha$, every $\alpha \in V^{(n)}_{\mathrm{alt}}$ is uniquely determined by the single scalar $\alpha(e_1, \dots, e_n)$. Constructing one explicit nonzero element via the dual basis $\varphi_1, \dots, \varphi_n \in V'$ ([[Chapter 6 - Duality]]) proves that the top-degree alternating space has dimension $1$:
+Because the permutation sum in the Coordinate Expansion Formula for Top-Degree Alternating Forms depends only on the basis coordinates $b_{j, k}$ and not on $\alpha$, every $\alpha \in V^{(n)}_{\mathrm{alt}}$ is uniquely determined by the single scalar $\alpha(e_1, \dots, e_n)$. Constructing one explicit nonzero element via the [[Chapter 6 - Duality|dual basis]] $\varphi_1, \dots, \varphi_n \in V'$ proves that the top-degree alternating space has dimension $1$:
 $$
 \begin{align}
 & \textbf{Theorem: One-Dimensionality of the Space of Top-Degree Alternating Forms} \\[5mm]
@@ -261,7 +260,7 @@ $$
 $$
 (see [[Proof of One-Dimensionality of Top-Degree Alternating Forms]])
 
-This one-dimensionality upgrades *Proposition: Vanishing of Alternating Multilinear Forms on Linearly Dependent Lists* to a full equivalence when the number of vectors equals $\dim V$:
+This one-dimensionality upgrades the vanishing of alternating multilinear forms on linearly dependent lists to a full equivalence when the number of vectors equals $\dim V$:
 $$
 \begin{align}
 & \textbf{Corollary: Top-Degree Alternating Form Criterion for Linear Independence} \\[5mm]
@@ -296,42 +295,37 @@ $$
 (see [[Proof of Combinatorial Dimension Formula for Alternating Multilinear Forms]])
 
 ```easy-tikz
-title $\text{Dimension Profile of } V^{(m)}_{\mathrm{alt}} \text{ Across Degree } m \text{ for } n = \dim V = 4$
+title $\text{Dimension Profile of } V^{(m)}_{\mathrm{alt}} \; (n = \dim V = 4)$
 xlabel $\text{Degree } m$
 ylabel $\dim V^{(m)}_{\mathrm{alt}}$
-show x from 0.0 to 6.5 and y from -0.6 to 7.2
+show x from 0.2 to 6.8 and y from -0.5 to 7.6
 axes on the edges
-equal scale
 size 12 x 7
 draw a segment from (0.8, 0.0) to (0.8, 4.0) in teal, very thick
 draw a segment from (1.2, 0.0) to (1.2, 4.0) in teal, very thick
 draw a segment from (0.8, 4.0) to (1.2, 4.0) in teal, very thick
 mark (1.0, 4.0), in teal
-write "$\\binom{4}{1} = 4$" at (1.0, 4.35) in teal, above
-write "$m = 1$" at (1.0, -0.3) in teal, below
+write "$\\binom{4}{1} = 4$" at (1.0, 4.25) in teal, above
 draw a segment from (1.8, 0.0) to (1.8, 6.0) in orange, very thick
 draw a segment from (2.2, 0.0) to (2.2, 6.0) in orange, very thick
 draw a segment from (1.8, 6.0) to (2.2, 6.0) in orange, very thick
 mark (2.0, 6.0), in orange
-write "$\\binom{4}{2} = 6$" at (2.0, 6.35) in orange, above
-write "$m = 2$" at (2.0, -0.3) in orange, below
+write "$\\binom{4}{2} = 6$" at (2.0, 6.25) in orange, above
 draw a segment from (2.8, 0.0) to (2.8, 4.0) in green, very thick
 draw a segment from (3.2, 0.0) to (3.2, 4.0) in green, very thick
 draw a segment from (2.8, 4.0) to (3.2, 4.0) in green, very thick
 mark (3.0, 4.0), in green
-write "$\\binom{4}{3} = 4$" at (3.0, 4.35) in green, above
-write "$m = 3$" at (3.0, -0.3) in green, below
+write "$\\binom{4}{3} = 4$" at (3.0, 4.25) in green, above
 draw a segment from (3.8, 0.0) to (3.8, 1.0) in purple, very thick
 draw a segment from (4.2, 0.0) to (4.2, 1.0) in purple, very thick
 draw a segment from (3.8, 1.0) to (4.2, 1.0) in purple, very thick
 mark (4.0, 1.0), in purple
-write "$\\binom{4}{4} = 1$" at (4.0, 1.35) in purple, above
-write "$m = 4$" at (4.0, -0.3) in purple, below
+write "$\\binom{4}{4} = 1$" at (4.0, 1.25) in purple, above
 mark (5.0, 0.0), in red, large
 write "$0$" at (5.0, 0.35) in red, above
-write "$m = 5$" at (5.0, -0.3) in red, below
-draw a segment from (4.5, 0.0) to (4.5, 6.5) in red, dashed
-write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3.5) in red, above
+draw a segment from (4.5, 0.0) to (4.5, 6.8) in red, dashed
+write "$m > \\dim V = 4:$" at (4.68, 4.4) in red, right
+write "$V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (4.68, 3.5) in red, right
 ```
 
 ---
@@ -344,7 +338,7 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >\mathbf{F} := \begin{pmatrix} 0 & -E_x & -E_y & -E_z \\ E_x & 0 & -B_z & B_y \\ E_y & B_z & 0 & -B_x \\ E_z & -B_y & B_x & 0 \end{pmatrix}. \tag{2}
 >\end{gather}
 >$$
->Consider the specific configuration $\mathbf{E} = (2, 0, -1)$ and $\mathbf{B} = (0, 3, 4)$. Verify that $F \in (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$, compute $F(u, v)$ and $F(v, u)$ for $u = (1, 2, 0, -1)^{\mathrm{t}}$ and $v = (0, 1, -2, 3)^{\mathrm{t}}$, and evaluate $F(u, 3u)$ via *Proposition: Vanishing of Alternating Multilinear Forms on Linearly Dependent Lists*.
+>Consider the specific configuration $\mathbf{E} = (2, 0, -1)$ and $\mathbf{B} = (0, 3, 4)$. Verify that $F \in (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$, compute $F(u, v)$ and $F(v, u)$ for $u = (1, 2, 0, -1)^{\mathrm{t}}$ and $v = (0, 1, -2, 3)^{\mathrm{t}}$, and evaluate $F(u, 3u)$ via the vanishing of alternating multilinear forms on linearly dependent lists.
 >
 >**Step 1 (Verify $F \in (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$):**
 >Because $F(u, v) = u^{\mathrm{t}} \mathbf{F} v$ is linear in $u$ and linear in $v$, $F \in (\mathbb{R}^4)^{(2)}$. From step 2, $\mathbf{F}^{\mathrm{t}} = -\mathbf{F}$, so for every $w \in \mathbb{R}^4$:
@@ -366,10 +360,10 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >$$
 >F(u, v) = u^{\mathrm{t}} (\mathbf{F} v) = 1(1) + 2(17) + 0(4) + (-1)(-3) = 1 + 34 + 3 = 38.
 >$$
->By *Proposition: Sign Reversal Under Pairwise Slot Transposition*, $F(v, u) = -F(u, v) = -38$.
+>By Sign Reversal Under Pairwise Slot Transposition, $F(v, u) = -F(u, v) = -38$.
 >
 >**Step 3 (Verify Vanishing on a Linearly Dependent Pair):**
->The list $(u, 3u)$ is linearly dependent in $\mathbb{R}^4$, so *Proposition: Vanishing of Alternating Multilinear Forms on Linearly Dependent Lists* guarantees $F(u, 3u) = 0$ (which also follows directly by multilinearity: $F(u, 3u) = 3F(u, u) = 0$).
+>The list $(u, 3u)$ is linearly dependent in $\mathbb{R}^4$, so the vanishing of alternating multilinear forms on linearly dependent lists guarantees $F(u, 3u) = 0$ (which also follows directly by multilinearity: $F(u, 3u) = 3F(u, u) = 0$).
 
 >[!example]- Example: Oriented Simplex Signed Volume and Linear Independence (Computational Geometry)
 >In three-dimensional computational geometry on $V = \mathbb{R}^3$, the signed volume of the tetrahedron with vertices $0, v_1, v_2, v_3 \in \mathbb{R}^3$ is $\frac{1}{6}\alpha(v_1, v_2, v_3)$, where $\alpha \in (\mathbb{R}^3)^{(3)}_{\mathrm{alt}}$ is the standard top-degree alternating $3$-linear form:
@@ -378,10 +372,10 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >\alpha\big((x_1, x_2, x_3), (y_1, y_2, y_3), (z_1, z_2, z_3)\big) := x_1 y_2 z_3 - x_2 y_1 z_3 - x_3 y_2 z_1 - x_1 y_3 z_2 + x_3 y_1 z_2 + x_2 y_3 z_1. \tag{3}
 >\end{gather}
 >$$
->Consider the edge vectors $v_1 = (2, 1, 0)$, $v_2 = (-1, 3, 2)$, and $v_3 = (1, 0, 4)$. Compute $\alpha(v_1, v_2, v_3)$ using *Theorem: Coordinate Expansion Formula for Top-Degree Alternating Forms*, determine the signed volume of the tetrahedron, certify linear independence of $(v_1, v_2, v_3)$ via *Corollary: Top-Degree Alternating Form Criterion for Linear Independence*, and find the new evaluation after permuting the edges to $(v_3, v_1, v_2)$.
+>Consider the edge vectors $v_1 = (2, 1, 0)$, $v_2 = (-1, 3, 2)$, and $v_3 = (1, 0, 4)$. Compute $\alpha(v_1, v_2, v_3)$ using the Coordinate Expansion Formula for Top-Degree Alternating Forms, determine the signed volume of the tetrahedron, certify linear independence of $(v_1, v_2, v_3)$ via the Top-Degree Alternating Form Criterion for Linear Independence, and find the new evaluation after permuting the edges to $(v_3, v_1, v_2)$.
 >
 >**Step 1 (Evaluate $\alpha$ on the Standard Basis and Expand):**
->On the standard basis $(e_1, e_2, e_3)$ of $\mathbb{R}^3$, substituting into step 3 yields $\alpha(e_1, e_2, e_3) = 1 \cdot 1 \cdot 1 = 1$, so $\alpha$ is nonzero. Writing $v_k = \sum_{j=1}^3 b_{j,k} e_j$, *Theorem: Coordinate Expansion Formula for Top-Degree Alternating Forms* reproduces step 3 directly:
+>On the standard basis $(e_1, e_2, e_3)$ of $\mathbb{R}^3$, substituting into step 3 yields $\alpha(e_1, e_2, e_3) = 1 \cdot 1 \cdot 1 = 1$, so $\alpha$ is nonzero. Writing $v_k = \sum_{j=1}^3 b_{j,k} e_j$, the Coordinate Expansion Formula for Top-Degree Alternating Forms reproduces step 3 directly:
 >$$
 >\begin{aligned}
 >\alpha(v_1, v_2, v_3) &= (2)(3)(4) - (1)(-1)(4) - (0)(3)(1) - (2)(2)(0) + (0)(-1)(0) + (1)(2)(1) \\
@@ -390,14 +384,14 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >$$
 >
 >**Step 2 (Signed Volume and Linear Independence Certification):**
->The signed volume of the tetrahedron is $\frac{1}{6}\alpha(v_1, v_2, v_3) = \frac{30}{6} = 5$. Because $\alpha(v_1, v_2, v_3) = 30 \neq 0$ and $\dim \mathbb{R}^3 = 3$, *Corollary: Top-Degree Alternating Form Criterion for Linear Independence* certifies that $(v_1, v_2, v_3)$ is linearly independent and hence forms a basis of $\mathbb{R}^3$.
+>The signed volume of the tetrahedron is $\frac{1}{6}\alpha(v_1, v_2, v_3) = \frac{30}{6} = 5$. Because $\alpha(v_1, v_2, v_3) = 30 \neq 0$ and $\dim \mathbb{R}^3 = 3$, the Top-Degree Alternating Form Criterion for Linear Independence certifies that $(v_1, v_2, v_3)$ is linearly independent and hence forms a basis of $\mathbb{R}^3$.
 >
 >**Step 3 (Permutation Equivariance Under Cyclic Reordering):**
->The reordered list $(v_3, v_1, v_2)$ corresponds to the permutation $(3, 1, 2) \in \operatorname{perm}_3$. The inversions $(k, \ell)$ with $k < \ell$ where $k$ appears after $\ell$ are $(1, 3)$ and $(2, 3)$, giving $N = 2$ and $\operatorname{sign}(3, 1, 2) = (-1)^2 = +1$. By *Theorem: Permutation Equivariance of Alternating Multilinear Forms*:
+>The reordered list $(v_3, v_1, v_2)$ corresponds to the permutation $(3, 1, 2) \in \operatorname{perm}_3$. The inversions $(k, \ell)$ with $k < \ell$ where $k$ appears after $\ell$ are $(1, 3)$ and $(2, 3)$, giving $N = 2$ and $\operatorname{sign}(3, 1, 2) = (-1)^2 = +1$. By Permutation Equivariance of Alternating Multilinear Forms:
 >$$
 >\alpha(v_3, v_1, v_2) = (+1)\alpha(v_1, v_2, v_3) = 30,
 >$$
->whereas swapping only $v_1$ and $v_2$ yields $\alpha(v_2, v_1, v_3) = -30$ by *Proposition: Sign Reversal Under Pairwise Slot Transposition*.
+>whereas swapping only $v_1$ and $v_2$ yields $\alpha(v_2, v_1, v_3) = -30$ by Sign Reversal Under Pairwise Slot Transposition.
 
 >[!example]- Example: Slater Determinant Antisymmetrization of Three-Electron Spin-Orbitals (Quantum Chemistry)
 >In molecular orbital theory, three electrons occupy a single-particle state space $V$ with three orthonormal spin-orbital functionals $\chi_1, \chi_2, \chi_3 \in V'$. Define the product $3$-linear form $\beta \in V^{(3)}$ by:
@@ -406,10 +400,10 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >\beta(v_1, v_2, v_3) := \chi_1(v_1)\chi_2(v_2)\chi_3(v_3) \qquad \text{for all } v_1, v_2, v_3 \in V. \tag{4}
 >\end{gather}
 >$$
->Construct the antisymmetrized wavefunctional $\Psi := \operatorname{Alt}(\beta)$ via *Proposition: Alternation and Symmetrization Operators on $V^{(m)}$*, verify that $\Psi$ obeys the Pauli exclusion principle when two electrons are placed in the same state, and evaluate $\Psi$ on a concrete three-electron configuration in $V = \mathbb{R}^3$ where $\chi_k(v) := v_k$ (the $k$-th coordinate functional) for $v^{(1)} = (1, 2, 0)$, $v^{(2)} = (0, 1, 3)$, and $v^{(3)} = (2, 0, 1)$.
+>Construct the antisymmetrized wavefunctional $\Psi := \operatorname{Alt}(\beta)$ via the alternation and symmetrization operators on $V^{(m)}$, verify that $\Psi$ obeys the Pauli exclusion principle when two electrons are placed in the same state, and evaluate $\Psi$ on a concrete three-electron configuration in $V = \mathbb{R}^3$ where $\chi_k(v) := v_k$ (the $k$-th coordinate functional) for $v^{(1)} = (1, 2, 0)$, $v^{(2)} = (0, 1, 3)$, and $v^{(3)} = (2, 0, 1)$.
 >
 >**Step 1 (Apply $\operatorname{Alt}$ to $\beta$):**
->By *Proposition: Alternation and Symmetrization Operators on $V^{(m)}$* applied to step 4 over the $3! = 6$ permutations in $\operatorname{perm}_3$:
+>By the alternation and symmetrization operators on $V^{(m)}$ applied to step 4 over the $3! = 6$ permutations in $\operatorname{perm}_3$:
 >- Even permutations ($\operatorname{sign} = +1$): $(1, 2, 3)$, $(2, 3, 1)$, $(3, 1, 2)$.
 >- Odd permutations ($\operatorname{sign} = -1$): $(2, 1, 3)$, $(1, 3, 2)$, $(3, 2, 1)$.
 >
@@ -422,7 +416,7 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >$$
 >
 >**Step 2 (Verify the Pauli Exclusion Principle):**
->By *Proposition: Alternation and Symmetrization Operators on $V^{(m)}$*, $\Psi = \operatorname{Alt}(\beta) \in V^{(3)}_{\mathrm{alt}}$. Consequently, if any two electrons occupy identical states ($v_j = v_k$ for $j \neq k$), then $\Psi(v_1, v_2, v_3) = 0$ by *Definition: Alternating Multilinear Form and the Subspace $V^{(m)}_{\mathrm{alt}}$*.
+>By the alternation and symmetrization operators on $V^{(m)}$, $\Psi = \operatorname{Alt}(\beta) \in V^{(3)}_{\mathrm{alt}}$. Consequently, if any two electrons occupy identical states ($v_j = v_k$ for $j \neq k$), then $\Psi(v_1, v_2, v_3) = 0$ by the definition of an alternating multilinear form.
 >
 >**Step 3 (Evaluate on the Concrete Configuration):**
 >With $\chi_k(v) = v_k$ on $V = \mathbb{R}^3$ and $v^{(1)} = (1, 2, 0)$, $v^{(2)} = (0, 1, 3)$, $v^{(3)} = (2, 0, 1)$:
@@ -440,7 +434,7 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >\omega(u, v) := (u_1 v_3 - u_3 v_1) + (u_2 v_4 - u_4 v_2) \qquad \text{for } u, v \in \mathbb{R}^4. \tag{5}
 >\end{gather}
 >$$
->Verify that $\omega \in (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$ is nonzero, compute $\dim (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$ via *Theorem: Combinatorial Dimension Formula for Alternating $m$-Linear Forms*, and exhibit a linearly independent pair $(u, v)$ in $\mathbb{R}^4$ satisfying $\omega(u, v) = 0$ to illustrate why *Corollary: Top-Degree Alternating Form Criterion for Linear Independence* does not hold below top degree.
+>Verify that $\omega \in (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$ is nonzero, compute $\dim (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$ via the Combinatorial Dimension Formula for Alternating $m$-Linear Forms, and exhibit a linearly independent pair $(u, v)$ in $\mathbb{R}^4$ satisfying $\omega(u, v) = 0$ to illustrate why the Top-Degree Alternating Form Criterion for Linear Independence does not hold below top degree.
 >
 >**Step 1 (Verify $\omega \in (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$ and Nonzero Property):**
 >Each term in step 5 is linear in $u$ and linear in $v$, so $\omega \in (\mathbb{R}^4)^{(2)}$. Setting $u = v$ gives:
@@ -450,11 +444,11 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >so $\omega \in (\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$. Evaluating on $e_1 = (1, 0, 0, 0)^{\mathrm{t}}$ and $e_3 = (0, 0, 1, 0)^{\mathrm{t}}$ yields $\omega(e_1, e_3) = 1 \cdot 1 - 0 \cdot 0 = 1 \neq 0$, confirming that $\omega$ is nonzero.
 >
 >**Step 2 (Dimension of $(\mathbb{R}^4)^{(2)}_{\mathrm{alt}}$):**
->Here $n = \dim \mathbb{R}^4 = 4$ and $m = 2 \le 4$. By *Theorem: Combinatorial Dimension Formula for Alternating $m$-Linear Forms*:
+>Here $n = \dim \mathbb{R}^4 = 4$ and $m = 2 \le 4$. By the Combinatorial Dimension Formula for Alternating $m$-Linear Forms:
 >$$
 >\dim (\mathbb{R}^4)^{(2)}_{\mathrm{alt}} = \binom{4}{2} = \frac{4!}{2! \, 2!} = 6,
 >$$
->which agrees with $\frac{n(n-1)}{2} = \frac{4 \cdot 3}{2} = 6$ from [[Chapter 1 - Bilinear Forms and Quadratic Forms]].
+>which agrees with the [[Chapter 1 - Bilinear Forms and Quadratic Forms|bilinear dimension formula]] $\frac{n(n-1)}{2} = \frac{4 \cdot 3}{2} = 6$.
 >
 >**Step 3 (Isotropic Lagrangian Pair):**
 >Consider the two configuration-space vectors $u := (1, 0, 0, 0)^{\mathrm{t}}$ and $v := (0, 1, 0, 0)^{\mathrm{t}}$. The list $(u, v)$ is linearly independent in $\mathbb{R}^4$, yet evaluating step 5 yields:
@@ -464,7 +458,7 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >Thus $\operatorname{span}(u, v)$ is a two-dimensional *Lagrangian* (isotropic) subspace on which $\omega$ vanishes identically, demonstrating that linear independence does not imply non-vanishing when $m = 2 < 4 = \dim V$.
 
 >[!example]- Example: Permutation Inversion Parity in 4-DOF Gimbal Reindexing (Combinatorics & Robotics)
->A four-axis robotic gimbal controller receives four sensor-channel vectors $v_1, v_2, v_3, v_4 \in \mathbb{R}^4$ through an alternating calibration form $\alpha \in (\mathbb{R}^4)^{(4)}_{\mathrm{alt}}$ satisfying $\alpha(v_1, v_2, v_3, v_4) = 12$. A firmware update reindexes the four channels according to the permutation $\sigma := (3, 1, 4, 2) \in \operatorname{perm}_4$, followed by swapping the second and third channels to produce $\tau := (3, 4, 1, 2) \in \operatorname{perm}_4$. Compute $\operatorname{sign}(\sigma)$ directly from the inversion count, verify $\operatorname{sign}(\tau) = -\operatorname{sign}(\sigma)$ via *Lemma: Parity Reversal Under Transposition of Two Permutation Entries*, and determine $\alpha(v_3, v_1, v_4, v_2)$ and $\alpha(v_3, v_4, v_1, v_2)$ using *Theorem: Permutation Equivariance of Alternating Multilinear Forms*.
+>A four-axis robotic gimbal controller receives four sensor-channel vectors $v_1, v_2, v_3, v_4 \in \mathbb{R}^4$ through an alternating calibration form $\alpha \in (\mathbb{R}^4)^{(4)}_{\mathrm{alt}}$ satisfying $\alpha(v_1, v_2, v_3, v_4) = 12$. A firmware update reindexes the four channels according to the permutation $\sigma := (3, 1, 4, 2) \in \operatorname{perm}_4$, followed by swapping the second and third channels to produce $\tau := (3, 4, 1, 2) \in \operatorname{perm}_4$. Compute $\operatorname{sign}(\sigma)$ directly from the inversion count, verify $\operatorname{sign}(\tau) = -\operatorname{sign}(\sigma)$ via Parity Reversal Under Transposition of Two Permutation Entries, and determine $\alpha(v_3, v_1, v_4, v_2)$ and $\alpha(v_3, v_4, v_1, v_2)$ using Permutation Equivariance of Alternating Multilinear Forms.
 >
 >**Step 1 (Count Inversions of $\sigma = (3, 1, 4, 2)$):**
 >Inspecting all $\binom{4}{2} = 6$ pairs $(k, \ell)$ with $1 \le k < \ell \le 4$:
@@ -475,16 +469,16 @@ write "$m > \\dim V = 4 \\implies V^{(m)}_{\\mathrm{alt}} = \\{0\\}$" at (5.5, 3
 >- $(2, 4)$: $2$ appears after $4$ (inversion).
 >- $(3, 4)$: $3$ precedes $4$ (natural order).
 >
->There are $N = 3$ inversions, so *Definition: Permutation, $\operatorname{perm}_m$, and Sign of a Permutation* gives:
+>There are $N = 3$ inversions, so the definition of the sign of a permutation gives:
 >$$
 >\operatorname{sign}(3, 1, 4, 2) = (-1)^3 = -1.
 >$$
 >
 >**Step 2 (Verify Transposition Parity Flip to $\tau = (3, 4, 1, 2)$):**
->Swapping the entries $1$ and $4$ in $\sigma = (3, 1, 4, 2)$ produces $\tau = (3, 4, 1, 2)$. By *Lemma: Parity Reversal Under Transposition of Two Permutation Entries*, $\operatorname{sign}(\tau) = -\operatorname{sign}(\sigma) = -(-1) = +1$. Counting inversions of $(3, 4, 1, 2)$ directly confirms this: the pairs $(1, 3)$, $(1, 4)$, $(2, 3)$, and $(2, 4)$ are inverted, giving $N = 4$ and $(-1)^4 = +1$.
+>Swapping the entries $1$ and $4$ in $\sigma = (3, 1, 4, 2)$ produces $\tau = (3, 4, 1, 2)$. By Parity Reversal Under Transposition of Two Permutation Entries, $\operatorname{sign}(\tau) = -\operatorname{sign}(\sigma) = -(-1) = +1$. Counting inversions of $(3, 4, 1, 2)$ directly confirms this: the pairs $(1, 3)$, $(1, 4)$, $(2, 3)$, and $(2, 4)$ are inverted, giving $N = 4$ and $(-1)^4 = +1$.
 >
 >**Step 3 (Evaluate the Reindexed Calibration Form):**
->Applying *Theorem: Permutation Equivariance of Alternating Multilinear Forms* yields:
+>Applying Permutation Equivariance of Alternating Multilinear Forms yields:
 >$$
 >\alpha(v_3, v_1, v_4, v_2) = \operatorname{sign}(3, 1, 4, 2)\alpha(v_1, v_2, v_3, v_4) = (-1)(12) = -12,
 >$$

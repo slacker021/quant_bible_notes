@@ -1,16 +1,16 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with unique additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]), and let $U$ be a subspace of $V$. Let $V/U := \{v + U : v \in V\}$ denote the quotient space equipped with the proposed addition and scalar multiplication defined in [[Chapter 5 - Products and Quotients of Vector Spaces]]. Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with $U = \{(x, 0_{\mathbb{F}}) : x \in \mathbb{F}\}$—where $v_1 + U = (0_{\mathbb{F}}, 1_{\mathbb{F}}) + U \neq 0_V + U$ and $(v_1 + U) + (v_1 + U) = (0_{\mathbb{F}}, 1_{\mathbb{F}} + 1_{\mathbb{F}}) + U$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $U$ be a subspace of $V$. Let $V/U := \{v + U : v \in V\}$ denote the quotient space equipped with the [[Chapter 5 - Products and Quotients of Vector Spaces|proposed addition and scalar multiplication]]. Taking [[Proof of Algebraic Properties of Fn|$V = \mathbb{F}^2$ over $\mathbb{F}$]] with $U = \{(x, 0_{\mathbb{F}}) : x \in \mathbb{F}\}$—where $v_1 + U = (0_{\mathbb{F}}, 1_{\mathbb{F}}) + U \neq 0_V + U$ and $(v_1 + U) + (v_1 + U) = (0_{\mathbb{F}}, 1_{\mathbb{F}} + 1_{\mathbb{F}}) + U$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Cases ($U = \{0_V\}$ and $U = V$)
 1. **Zero Subspace ($U = \{0_V\}$):** Here $v + \{0_V\} = \{v\}$ for every $v \in V$, so each element of $V/\{0_V\}$ has a unique representative $v \in V$. Addition and scalar multiplication reduce to $\{u\} + \{v\} = \{u + v\}$ and $\lambda\{v\} = \{\lambda v\}$, which are immediately single-valued and inherit all six axioms from $V$.
-2. **Full Ambient Space ($U = V$):** Here $v + V = V$ for every $v \in V$ (because $v - 0_V = v \in V$ and [[Proof of Equality and Disjointness Criterion for Translates]]), so $V/V = \{V\}$ is a singleton set with $V + V = V$ and $\lambda V = V$, satisfying all six axioms at the sole element $V = 0_V + V$.
+2. **Full Ambient Space ($U = V$):** Here $v + V = V$ for every $v \in V$ (because $v - 0_V = v \in V$ by the [[Proof of Equality and Disjointness Criterion for Translates|equality and disjointness criterion for translates]]), so $V/V = \{V\}$ is a singleton set with $V + V = V$ and $\lambda V = V$, satisfying all six axioms at the sole element $V = 0_V + V$.
 
 ---
 ### Well-Definedness of Addition and Scalar Multiplication on $V/U$
-Because a translate in $V/U$ can admit multiple representatives ($v_1 + U = v_2 + U$ with $v_1 \neq v_2$ whenever $U \neq \{0_V\}$), it must be verified that the operations $(v + U) + (w + U) := (v + w) + U$ and $\lambda(v + U) := (\lambda v) + U$ depend only on the translates and not on the chosen representatives ([[Chapter 4 - Functions and Cardinality]]).
+Because a translate in $V/U$ can admit multiple representatives ($v_1 + U = v_2 + U$ with $v_1 \neq v_2$ whenever $U \neq \{0_V\}$), it must be verified that the operations $(v + U) + (w + U) := (v + w) + U$ and $\lambda(v + U) := (\lambda v) + U$ [[Chapter 4 - Functions and Cardinality|depend only on the translates]] and not on the chosen representatives.
 
 Assume that $v_1, v_2, w_1, w_2 \in V$ satisfy:
 $$
@@ -18,31 +18,31 @@ $$
 v_1 + U = v_2 + U \qquad \text{and} \qquad w_1 + U = w_2 + U \tag{1}
 \end{gather}
 $$
-Applying [[Proof of Equality and Disjointness Criterion for Translates]] to both equalities in step 1 yields:
+Applying the [[Proof of Equality and Disjointness Criterion for Translates|equality and disjointness criterion for translates]] to both equalities in step 1 yields:
 $$
 \begin{gather}
 v_1 - v_2 \in U \qquad \text{and} \qquad w_1 - w_2 \in U \tag{2}
 \end{gather}
 $$
 
-1. **Well-Definedness of Addition:** Because $U$ is a subspace of $V$, [[Proof of the Subspace Criterion]] ensures closure of $U$ under addition. Applying step 2 gives $(v_1 - v_2) + (w_1 - w_2) \in U$. By Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]], scalar distributivity, commutativity, and associativity in $V$, $-(v_2 + w_2) = (-1_{\mathbb{F}})(v_2 + w_2) = (-v_2) + (-w_2)$, whence:
+1. **Well-Definedness of Addition:** Because $U$ is a subspace of $V$, the [[Proof of the Subspace Criterion|subspace criterion]] ensures closure of $U$ under addition. Applying step 2 gives $(v_1 - v_2) + (w_1 - w_2) \in U$. By [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]] (Proposition 3), scalar distributivity, commutativity, and associativity in $V$, $-(v_2 + w_2) = (-1_{\mathbb{F}})(v_2 + w_2) = (-v_2) + (-w_2)$, whence:
 $$
 \begin{gather}
 (v_1 + w_1) - (v_2 + w_2) = (v_1 - v_2) + (w_1 - w_2) \in U \tag{3}
 \end{gather}
 $$
-   Applying [[Proof of Equality and Disjointness Criterion for Translates]] to step 3 yields $(v_1 + w_1) + U = (v_2 + w_2) + U$. Thus addition $+ : (V/U) \times (V/U) \to V/U$ is well-defined.
-2. **Well-Definedness of Scalar Multiplication:** Let $\lambda \in \mathbb{F}$ be arbitrary. Because $U$ is a subspace of $V$, [[Proof of the Subspace Criterion]] ensures closure of $U$ under scalar multiplication. Applying step 2, vector distributivity, and Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]] ($\lambda(-v_2) = \lambda((-1_{\mathbb{F}})v_2) = (-1_{\mathbb{F}})(\lambda v_2) = -(\lambda v_2)$) gives:
+   Applying the [[Proof of Equality and Disjointness Criterion for Translates|equality and disjointness criterion for translates]] to step 3 yields $(v_1 + w_1) + U = (v_2 + w_2) + U$. Thus addition $+ : (V/U) \times (V/U) \to V/U$ is well-defined.
+2. **Well-Definedness of Scalar Multiplication:** Let $\lambda \in \mathbb{F}$ be arbitrary. Because $U$ is a subspace of $V$, the [[Proof of the Subspace Criterion|subspace criterion]] ensures closure of $U$ under scalar multiplication. Applying step 2, vector distributivity, and [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]] (Proposition 3: $\lambda(-v_2) = \lambda((-1_{\mathbb{F}})v_2) = (-1_{\mathbb{F}})(\lambda v_2) = -(\lambda v_2)$) gives:
 $$
 \begin{gather}
 \lambda v_1 - \lambda v_2 = \lambda(v_1 - v_2) \in U \tag{4}
 \end{gather}
 $$
-   Applying [[Proof of Equality and Disjointness Criterion for Translates]] to step 4 yields $(\lambda v_1) + U = (\lambda v_2) + U$. Thus scalar multiplication $\cdot : \mathbb{F} \times (V/U) \to V/U$ is well-defined.
+   Applying the [[Proof of Equality and Disjointness Criterion for Translates|equality and disjointness criterion for translates]] to step 4 yields $(\lambda v_1) + U = (\lambda v_2) + U$. Thus scalar multiplication $\cdot : \mathbb{F} \times (V/U) \to V/U$ is well-defined.
 
 ---
 ### Verification of the Six Vector Space Axioms
-Let $u + U, v + U, w + U \in V/U$ (with $u, v, w \in V$) and $a, b \in \mathbb{F}$ be arbitrary. Verify all six axioms of [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]]:
+Let $u + U, v + U, w + U \in V/U$ (with $u, v, w \in V$) and $a, b \in \mathbb{F}$ be arbitrary. Verify all [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|six vector space axioms]]:
 
 1. **Commutativity:** Applying commutativity of addition in $V$ yields:
 $$
@@ -89,5 +89,5 @@ a\big((u + U) + (v + U)\big) &= a\big((u + v) + U\big) = (a(u + v)) + U \\[2mm]
 \end{align}
 $$
 
-Steps 5 through 12 verify all six axioms of [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties]]. Therefore $V/U$ is a vector space over $\mathbb{F}$ with unique additive identity $0_{V/U} = 0_V + U = U$ and unique additive inverse $-(v + U) = (-v) + U$ for every $v + U \in V/U$ ([[Proof of Uniqueness of Additive Identity and Inverses]]).
+Steps 5 through 12 verify all [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|six vector space axioms]]. Therefore $V/U$ is a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_{V/U} = 0_V + U = U$ and unique additive inverse $-(v + U) = (-v) + U$ for every $v + U \in V/U$.
 $$\textbf{Q.E.D.}$$
