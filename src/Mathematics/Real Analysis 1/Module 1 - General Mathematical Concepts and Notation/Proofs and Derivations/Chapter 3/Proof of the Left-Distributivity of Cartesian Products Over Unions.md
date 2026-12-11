@@ -7,7 +7,7 @@ Let $X, Y,$ and $Z$ be arbitrary sets.
 # Method 1 (Mutual Subset Inclusion)
 
 ### Forward Inclusion
-Let $(a, b) \in (X \times Y) \cup (Z \times Y)$ be an arbitrary element. By the definition of the [[Chapter 2 - Naive Set Theory|set union]], 
+If $(X \times Y) \cup (Z \times Y) = \emptyset$, the inclusion holds vacuously. Otherwise, every element of $(X \times Y) \cup (Z \times Y)$ is an ordered pair by the definition of the Cartesian product; let $(a, b) \in (X \times Y) \cup (Z \times Y)$ be an arbitrary element. By the definition of the [[Chapter 2 - Naive Set Theory|set union]], 
 $$
 \begin{gather}
 (a, b) \in X \times Y \quad \lor \quad (a, b) \in Z \times Y \tag{1}
@@ -16,10 +16,10 @@ $$
 Evaluating both disjuncts:
 $$
 \begin{gather}
-\text{Case 1: If } (a, b) \in X \times Y, \text{ then } a \in X \text{ and } b \in Y. \\[2mm]
+\text{Case 1: If } (a, b) \in X \times Y, \text{ then } a \in X \text{ and } b \in Y \text{ by the definition of the Cartesian product.} \\[2mm]
 \text{Since } a \in X, \text{ it follows that } a \in X \cup Z. \text{ Combining } a \in X \cup Z \text{ with } b \in Y \text{ yields:} \\[2mm]
 (a, b) \in (X \cup Z) \times Y. \\[3.5mm]
-\text{Case 2: If } (a, b) \in Z \times Y, \text{ then } a \in Z \text{ and } b \in Y. \\[2mm]
+\text{Case 2: If } (a, b) \in Z \times Y, \text{ then } a \in Z \text{ and } b \in Y \text{ by the definition of the Cartesian product.} \\[2mm]
 \text{Since } a \in Z, \text{ it follows that } a \in X \cup Z. \text{ Combining } a \in X \cup Z \text{ with } b \in Y \text{ yields:} \\[2mm]
 (a, b) \in (X \cup Z) \times Y. \tag{2}
 \end{gather}
@@ -32,7 +32,7 @@ $$
 $$
 
 ### Reverse Inclusion
-Let $(a, b) \in (X \cup Z) \times Y$ be an arbitrary element. By the definition of the Cartesian product: 
+If $(X \cup Z) \times Y = \emptyset$, the inclusion holds vacuously. Otherwise, every element of $(X \cup Z) \times Y$ is an ordered pair by the definition of the Cartesian product; let $(a, b) \in (X \cup Z) \times Y$ be an arbitrary element. By the definition of the Cartesian product: 
 $$
 \begin{gather}
 a \in (X \cup Z) \quad \wedge \quad b \in Y \tag{4}
@@ -62,7 +62,7 @@ $$
 
 ---
 # Method 2 (Predicate Logic Equivalence)
-The set identity can be verified through a continuous chain of logical equivalences. Let $(a, b)$ be an arbitrary ordered pair:
+By the definition of the Cartesian product, both $(X \cup Z) \times Y$ and $(X \times Y) \cup (Z \times Y)$ consist solely of ordered pairs, so no non-pair belongs to either set (and both sets are empty if $Y = \emptyset$ or $X = Z = \emptyset$). For an arbitrary ordered pair $(a, b)$, applying the definitions of the Cartesian product and set union together with the distributivity of logical conjunction over disjunction yields a continuous chain of logical equivalences:
 $$
 \begin{aligned}
 (a, b) \in (X \cup Z) \times Y &\iff (a \in X \cup Z) \land (b \in Y) \\
@@ -78,8 +78,4 @@ $$
 (X \times Y) \cup (Z \times Y) = (X \cup Z) \times Y \tag{9}
 \end{gather}
 $$
-$$
-\begin{gather}
-\textbf{Q.E.D.}
-\end{gather}
-$$
+$$\textbf{Q.E.D.}$$

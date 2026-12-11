@@ -380,30 +380,6 @@ $$
 \end{gather}
 $$
 
-The distinction between pointwise delta collapse and rigid uniform control is visualized below:
-```easy-tikz
-title $\text{Pointwise } \delta\text{-Collapse on } (0,1) \text{ vs. Uniform Control Box}$
-xlabel $x$
-ylabel $y$
-show x from 0 to 6.5 and y from 0 to 5.5
-axes on the edges
-size 12 x 8
-plot f(x) = 1.8 / x + 0.4, from x = 0.38 to 5.8, in red, very thick, with the legend "$\\text{Pointwise: } f(x) = 1/x \\ (\\delta \\to 0)$"
-plot g(x) = 0.45 * x + 0.5, from x = 0.3 to 5.8, in teal, very thick, with the legend "$\\text{Uniform: } g(x) \\ (\\text{universal } \\delta)$"
-R_c1: shade where x >= 0.46 and x <= 0.64 and y >= 3.2 and y <= 4.3, in red, opacity 0.22, outlined
-R_c2: shade where x >= 0.92 and x <= 1.56 and y >= 1.55 and y <= 2.35, in red, opacity 0.18, outlined
-R_u1: shade where x >= 2.2 and x <= 3.5 and y >= 1.49 and y <= 2.08, in teal, opacity 0.20, outlined
-R_u2: shade where x >= 4.2 and x <= 5.5 and y >= 2.39 and y <= 2.98, in teal, opacity 0.20, outlined
-draw a segment from (0.46, 0) to (0.46, 3.2), in red, dashed
-draw a segment from (0.64, 0) to (0.64, 3.2), in red, dashed
-draw a segment from (2.2, 0) to (2.2, 1.49), in teal, dashed
-draw a segment from (3.5, 0) to (3.5, 1.49), in teal, dashed
-draw a segment from (4.2, 0) to (4.2, 2.39), in teal, dashed
-draw a segment from (5.5, 0) to (5.5, 2.39), in teal, dashed
-write "$\\delta(x_1) \\to 0$" at (0.9, 4.25) in red, small
-write "$\\text{Universal } 2\\delta(\\varepsilon)$" at (2.85, 0.35), in teal, above, small
-write "$\\text{Universal } 2\\delta(\\varepsilon)$" at (4.85, 0.15) in teal, small
-```
 
 >[!warning]+ Warning: The Asymmetry of Quantifier Ordering
 >The distinction between pointwise continuity and uniform continuity is governed by the structural position of the existential quantifier $\exists \delta$:

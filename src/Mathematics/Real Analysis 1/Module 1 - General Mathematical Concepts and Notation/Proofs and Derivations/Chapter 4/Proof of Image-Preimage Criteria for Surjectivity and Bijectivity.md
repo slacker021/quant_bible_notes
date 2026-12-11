@@ -7,61 +7,62 @@ Let $f: X \to Y$ be a mapping.
 # Proposition 1
 
 ### Necessity
-Assume that $f: X \to Y$ is surjective, and let $B' \subseteq Y$ be an arbitrary subset. From Proposition 2 of the composition operators, the contraction bound $f(f^{-1}(B')) \subseteq B'$ holds for any mapping $f$. To establish the reverse inclusion $B' \subseteq f(f^{-1}(B'))$, let $y \in B'$ be an arbitrary element. 
+Assume that $f: X \to Y$ is surjective, and let $B' \subseteq Y$ be an arbitrary subset. By the [[Proof of Composition of Image and Preimage Operators|contraction bound for image and preimage operators]], the inclusion $f(f^{-1}(B')) \subseteq B'$ holds for any mapping $f$. To establish the reverse inclusion $B' \subseteq f(f^{-1}(B'))$, let $y \in B'$ be an arbitrary element.
 
-Because $f$ is surjective, there exists at least one element $x \in X$ such that $f(x) = y$. Because $f(x) = y \in B'$, the definition of the preimage requires:
+Because $y \in B' \subseteq Y$ and $f$ is surjective, there exists at least one element $x \in X$ such that $f(x) = y$. Because $f(x) = y \in B'$, the definition of the preimage requires:
 $$
 \begin{gather}
 x \in f^{-1}(B') \tag{1}
 \end{gather}
 $$
-Applying the direct image mapping to step 1 gives: 
+Applying the definition of the direct image to step 1 together with the equality $f(x) = y$ gives:
 $$
 \begin{gather}
-f(x) \in f(f^{-1}(B')) \implies y \in f(f^{-1}(B')) \tag{2}
+y = f(x) \in f(f^{-1}(B')) \tag{2}
 \end{gather}
 $$
-Because the choice of element $y \in B'$ was arbitrary, step 1 and step 2 establish that: 
+Because $y \in B'$ was arbitrary (with the inclusion holding vacuously when $B' = \emptyset$), step 2 establishes that:
 $$
 \begin{gather}
 B' \subseteq f(f^{-1}(B')) \tag{3}
 \end{gather}
 $$
-By virtue of mutual inclusion, it follows that: 
+By virtue of mutual inclusion, it follows that:
 $$
 \begin{gather}
 f(f^{-1}(B')) = B' \tag{4}
 \end{gather}
 $$
+Since $B' \subseteq Y$ was chosen arbitrarily, this identity holds for every subset $B' \subseteq Y$.
 
 ### Sufficiency
-Assume that $f(f^{-1}(B')) = B'$ holds for every subset $B' \subseteq Y$. Selecting the entire codomain $B' = Y$ yields: 
+Assume that $f(f^{-1}(B')) = B'$ holds for every subset $B' \subseteq Y$. Selecting the entire codomain $B' = Y$ yields:
 $$
 \begin{gather}
 f(f^{-1}(Y)) = Y \tag{5}
 \end{gather}
 $$
-Because $f^{-1}(Y) \subseteq X$, applying the monotonicity of the direct image gives: 
+Because $f^{-1}(Y) \subseteq X$, the definition of the direct image implies:
 $$
 \begin{gather}
 f(f^{-1}(Y)) \subseteq f(X) \tag{6}
 \end{gather}
 $$
-Combining step 5 and step 6 with the fundamental codomain containment $f(X) \subseteq Y$ demonstrates that: 
+Combining step 5 and step 6 with the fundamental codomain containment $f(X) \subseteq Y$ demonstrates by antisymmetry of set inclusion that:
 $$
 \begin{gather}
 Y = f(f^{-1}(Y)) \subseteq f(X) \subseteq Y \implies f(X) = Y \tag{7}
 \end{gather}
 $$
-Because $f(X) = Y$, every element of the codomain possesses at least one antecedent in $X$. Hence, $f$ is surjective.
+Because $f(X) = Y$, every element $y \in Y$ belongs to $f(X)$ and therefore possesses at least one antecedent $x \in X$ satisfying $f(x) = y$ (holding vacuously when $Y = \emptyset$). Hence, $f$ is surjective, and both directions of the equivalence are established.
 
 ---
 # Proposition 2
 
 ### Necessity
-Assume that $f: X \to Y$ is bijective. Because $f$ is surjective, Item 1 guarantees that $f(f^{-1}(B')) = B'$ for all $B' \subseteq Y$. 
+Assume that $f: X \to Y$ is bijective. Because $f$ is surjective, the [[#Proposition 1|surjectivity criterion]] guarantees that $f(f^{-1}(B')) = B'$ for all $B' \subseteq Y$.
 
-Now let $A \subseteq X$ be an arbitrary subset. From Proposition 1 of the composition operators, the expansion bound $A \subseteq f^{-1}(f(A))$ holds for any mapping $f$. To establish the reverse inclusion $f^{-1}(f(A)) \subseteq A$, let $x \in f^{-1}(f(A))$ be an arbitrary element. By the definition of the preimage:
+Now let $A \subseteq X$ be an arbitrary subset. By the [[Proof of Composition of Image and Preimage Operators|expansion bound]], the inclusion $A \subseteq f^{-1}(f(A))$ holds for any mapping $f$. To establish the reverse inclusion $f^{-1}(f(A)) \subseteq A$ (which holds vacuously if $f^{-1}(f(A)) = \emptyset$, such as when $A = \emptyset$ or $X = \emptyset$), let $x \in f^{-1}(f(A))$ be an arbitrary element. By the definition of the preimage:
 $$
 \begin{gather}
 f(x) \in f(A) \tag{8}
@@ -93,9 +94,9 @@ f^{-1}(f(A)) = A \tag{12}
 $$
 
 ### Sufficiency
-Assume that $f^{-1}(f(A)) = A$ for all $A \subseteq X$ and $f(f^{-1}(B')) = B'$ for all $B' \subseteq Y$. Because $f(f^{-1}(B')) = B'$ holds for all $B' \subseteq Y$, Item 1 confirms that $f$ is surjective.
+Assume that $f^{-1}(f(A)) = A$ for all $A \subseteq X$ and $f(f^{-1}(B')) = B'$ for all $B' \subseteq Y$. Because $f(f^{-1}(B')) = B'$ holds for all $B' \subseteq Y$, the [[#Proposition 1|surjectivity criterion]] confirms that $f$ is surjective.
 
-To establish injectivity, let $x_1, x_2 \in X$ satisfy:
+To establish injectivity (which holds vacuously when $X = \emptyset$, where surjectivity also forces $Y = \emptyset$), let $x_1, x_2 \in X$ satisfy:
 $$
 \begin{gather}
 f(x_1) = f(x_2) \tag{13}
@@ -125,9 +126,6 @@ $$
 x_2 \in \{x_1\} \implies x_2 = x_1 \tag{17}
 \end{gather}
 $$
-Because $f(x_1) = f(x_2) \implies x_1 = x_2$, $f$ is injective. Because $f$ is simultaneously surjective and injective, $f$ is bijective.
-$$
-\begin{gather}
-\textbf{Q.E.D.}
-\end{gather}
-$$
+Thus, $f(x_1) = f(x_2)$ implies $x_1 = x_2$, so $f$ is injective. Because $f$ is simultaneously surjective and injective, $f$ is bijective.
+
+$$\textbf{Q.E.D.}$$

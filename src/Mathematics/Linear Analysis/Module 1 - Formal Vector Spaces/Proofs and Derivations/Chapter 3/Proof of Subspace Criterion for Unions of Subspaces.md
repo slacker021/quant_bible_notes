@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be a vector space over $\mathbb{F}$ with unique additive identity $0_V \in V$ ([[Proof of Uniqueness of Additive Identity and Inverses]]). Taking $V = \mathbb{F}$ over $\mathbb{F}$ ([[Proof of Algebraic Properties of Fn]]) with subspaces $U_1 = \{0_{\mathbb{F}}\}$ and $U_2 = U_3 = \mathbb{F}$ provides a non-degenerate witness satisfying the hypotheses of both propositions simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative [[Proof of Uniqueness of Additive Identity and Inverses|identity]] $1_{\mathbb{F}}$, and let $V$ be a vector space over $\mathbb{F}$ with unique additive identity $0_V \in V$. Taking $V = \mathbb{F}$ [[Proof of Algebraic Properties of Fn|over]] $\mathbb{F}$ with subspaces $U_1 = \{0_{\mathbb{F}}\}$ and $U_2 = U_3 = \mathbb{F}$ provides a non-degenerate witness satisfying the hypotheses of both propositions simultaneously.
 
 ---
 # Proposition 1
@@ -14,9 +14,8 @@ $$
 u_1 \in U_1 \setminus U_2 \quad \text{and} \quad u_2 \in U_2 \setminus U_1 \tag{1}
 \end{gather}
 $$
-Because $u_1, u_2 \in U_1 \cup U_2 = U$ and $U$ is a subspace of $V$, [[Proof of the Subspace Criterion]] implies $u_1 + u_2 \in U = U_1 \cup U_2$. Consequently, at least one of $u_1 + u_2 \in U_1$ or $u_1 + u_2 \in U_2$ must hold:
-
-- If $u_1 + u_2 \in U_1$, then since $u_1 \in U_1$ and $U_1$ is a subspace of $V$, [[Proof of the Subspace Criterion]] together with Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]] yields $-u_1 = (-1_{\mathbb{F}})u_1 \in U_1$. Additive closure in $U_1$ then gives:
+Because $u_1, u_2 \in U_1 \cup U_2 = U$ and $U$ [[Proof of the Subspace Criterion|is a subspace]] of $V$, it follows that $u_1 + u_2 \in U = U_1 \cup U_2$. Consequently, at least one of $u_1 + u_2 \in U_1$ or $u_1 + u_2 \in U_2$ must hold:
+- If $u_1 + u_2 \in U_1$, then since $u_1 \in U_1$ and $U_1$ is a subspace of $V$, the [[Proof of the Subspace Criterion|subspace criterion]] together with Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces|vector space arithmetic properties]] yields $-u_1 = (-1_{\mathbb{F}})u_1 \in U_1$. Additive closure in $U_1$ then gives:
 $$
 \begin{gather}
 u_2 = (u_1 + u_2) + (-u_1) \in U_1 \tag{2}
@@ -51,12 +50,11 @@ $$
 u_1 \in U_1 \setminus (U_2 \cup U_3) \quad \text{and} \quad u_2 \in U_2 \setminus (U_1 \cup U_3) \tag{4}
 \end{gather}
 $$
-Because $u_1, u_2 \in U$ and $U$ is a subspace of $V$, [[Proof of the Subspace Criterion]] and Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]] ensure that $-u_2 = (-1_{\mathbb{F}})u_2 \in U$, and therefore both $u_1 + u_2 \in U$ and $u_1 - u_2 \in U$.
-
+Because $u_1, u_2 \in U$ and $U$ [[Proof of the Subspace Criterion|is a subspace of]] $V$ and Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces|vector space arithmetic properties]] ensure that $-u_2 = (-1_{\mathbb{F}})u_2 \in U$, and therefore both $u_1 + u_2 \in U$ and $u_1 - u_2 \in U$: 
 1. **Exclusion of $u_1 + u_2$ from $U_1$ and $U_2$:** If $u_1 + u_2 \in U_1$, then since $-u_1 \in U_1$, additive closure in $U_1$ gives $u_2 = (u_1 + u_2) + (-u_1) \in U_1$, contradicting step 4. If $u_1 + u_2 \in U_2$, then since $-u_2 \in U_2$, additive closure in $U_2$ gives $u_1 = (u_1 + u_2) + (-u_2) \in U_2$, contradicting step 4. Because $u_1 + u_2 \in U = U_1 \cup U_2 \cup U_3$, it follows that $u_1 + u_2 \in U_3$.
 2. **Exclusion of $u_1 - u_2$ from $U_1$ and $U_2$:** If $u_1 - u_2 \in U_1$, then since $u_1 \in U_1$ and $-(u_1 - u_2) = (-1_{\mathbb{F}})(u_1 - u_2) \in U_1$, additive closure in $U_1$ gives $u_2 = u_1 + (-(u_1 - u_2)) \in U_1$, contradicting step 4. If $u_1 - u_2 \in U_2$, then since $u_2 \in U_2$, additive closure in $U_2$ gives $u_1 = (u_1 - u_2) + u_2 \in U_2$, contradicting step 4. Because $u_1 - u_2 \in U = U_1 \cup U_2 \cup U_3$, it follows that $u_1 - u_2 \in U_3$.
 
-Because $U_3$ is a subspace of $V$ containing both $u_1 + u_2$ and $u_1 - u_2$, [[Proof of the Subspace Criterion]], the vector space axioms, and Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces]] yield:
+Because $U_3$ [[Proof of the Subspace Criterion|is a subspace of]] $V$ containing both $u_1 + u_2$ and $u_1 - u_2$, the vector space axioms, and Proposition 3 of [[Proof of Elementary Arithmetic Properties of Vector Spaces|vector space arithmetic]] yield:
 $$
 \begin{align}
 (u_1 + u_2) + (u_1 - u_2) &= (u_1 + u_1) + (u_2 + (-u_2)) \\[2mm]

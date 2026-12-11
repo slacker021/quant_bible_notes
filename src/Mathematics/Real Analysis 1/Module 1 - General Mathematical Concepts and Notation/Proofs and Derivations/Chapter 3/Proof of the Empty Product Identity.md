@@ -73,7 +73,7 @@ $$
 X \times Y \neq \emptyset \tag{11}
 \end{gather}
 $$
-Step 8 through step 11 establish the contrapositive implication. Because an implication is logically equivalent to its contrapositive, it follows that: 
+Step 7 through step 11 establish the contrapositive implication in step 6. Because an implication is logically equivalent to its contrapositive, it follows that: 
 $$
 \begin{gather}
 X \times Y = \emptyset \implies (X = \emptyset) \lor (Y = \emptyset) \tag{12}
@@ -85,8 +85,4 @@ $$
 X \times Y = \emptyset \iff (X = \emptyset) \lor (Y = \emptyset) \tag{13}
 \end{gather}
 $$
-$$
-\begin{gather}
-\textbf{Q.E.D.}
-\end{gather}
-$$
+$$\textbf{Q.E.D.}$$

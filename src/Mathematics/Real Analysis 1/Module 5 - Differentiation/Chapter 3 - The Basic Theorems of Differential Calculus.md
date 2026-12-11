@@ -1,4 +1,4 @@
-﻿---
+---
 dg-publish: true
 ---
 # Finite Increments and Local Polynomial Approximations
@@ -562,7 +562,7 @@ $$
 |r_{2n+1}(0; x)| \le \frac{|x|^{2n+2}}{(2n + 2)!} \tag{28}
 \end{gather}
 $$
-Because $\lim_{n \to \infty} \frac{|x|^n}{n!} = 0$ for all $x \in \mathbb{R}$ (established in [[Chapter 1 - Limits of Sequences|Module 3]]), the Taylor polynomials of $\sin x$ and $\cos x$ converge uniformly to the functions on every bounded interval of the real line.
+Because $\lim_{n \to \infty} \frac{|x|^n}{n!} = 0$ for all $x \in \mathbb{R}$, the Taylor polynomials of $\sin x$ and $\cos x$ converge uniformly to the functions on every bounded interval of the real line.
 
 ##### 2. Hyperbolic Systems ($\sinh x$ and $\cosh x$)
 Using the derivatives established in Chapter 2 ($\sinh'(x) = \cosh(x)$ and $\cosh'(x) = \sinh(x)$), evaluating successive derivatives at the origin yields $\sinh^{(2m)}(0) = 0$, $\sinh^{(2m+1)}(0) = 1$, and $\cosh^{(2m)}(0) = 1$, $\cosh^{(2m+1)}(0) = 0$. The resulting Maclaurin expansions are:

@@ -105,8 +105,4 @@ $$
 A \times B \subseteq X \times Y \iff (A \subseteq X) \wedge (B \subseteq Y) \tag{16}
 \end{gather}
 $$
-$$
-\begin{gather}
-\textbf{Q.E.D.}
-\end{gather}
-$$
+$$\textbf{Q.E.D.}$$

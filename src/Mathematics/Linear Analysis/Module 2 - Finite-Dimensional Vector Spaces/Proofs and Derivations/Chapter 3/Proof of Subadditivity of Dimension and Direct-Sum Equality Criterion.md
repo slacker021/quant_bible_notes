@@ -42,13 +42,12 @@ By [[Proof that Induction Works|mathematical induction]], $E = \mathbb{N}$. Spec
 ---
 # Proposition 2
 Set $W := V_1 + \cdots + V_m$ (which is a finite-dimensional subspace of $V$ by Proposition 1) and $N := \sum_{j=1}^m \dim V_j \ge 0$. First verify the boundary cases:
-
 - **Boundary Case $m = 1$:** The sum consists of the single subspace $V_1$, so $\dim(V_1) = \dim V_1$ holds identically, and every $v \in V_1$ admits the unique $1$-term representation $v = v_1$ ($v_1 \in V_1$), so $V_1$ is always a direct sum. Both sides of the equivalence hold simultaneously.
 - **Boundary Case $N = 0$:** Because each $\dim V_j \ge 0$, $N = 0$ holds if and only if $\dim V_j = 0$ for every $j \in \{1, \dots, m\}$, which by [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|basis existence]], [[Proof of Invariance of Basis Length|invariance of basis length]], [[Proof that Span is the Smallest Containing Subspace|the span's minimality]], and [[Proof of Uniqueness of Basis Classification|uniqueness of basis classification]] holds if and only if $V_j = \{0_V\}$ for every $j \in \{1, \dots, m\}$. Inducting on $r \in \{1, \dots, m\}$ via [[Proof that Induction Works|mathematical induction]] and [[Proof of Algebraic Properties of Subspace Addition|the identity $\{0_V\} + \{0_V\} = \{0_V\}$]] yields $W = \{0_V\}$, whence $\dim W = 0 = N$. Concurrently, because $V_j = \{0_V\}$ for every $j \in \{1, \dots, m\}$, the sole choice of vectors $v_1 \in V_1, \dots, v_m \in V_m$ satisfying $v_1 + \cdots + v_m = 0_V$ is $v_1 = \cdots = v_m = 0_V$, so $V_1 + \cdots + V_m$ is a direct sum by [[Proof of Zero-Representation Criterion for Direct Sums|the zero-representation criterion for direct sums]]. Thus both sides of the equivalence hold whenever $N = 0$.
 
 Assume henceforth that $m \ge 2$ and $N \ge 1$. For each $j \in \{1, \dots, m\}$, [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|basis existence]] and [[Proof of Invariance of Basis Length|invariance of basis length]] furnish a basis $B_j$ of $V_j$ of length $n_j := \dim V_j \ge 0$ (written $v_{j,1}, \dots, v_{j,n_j}$ if $n_j \ge 1$, and $()$ if $n_j = 0$). Define $J := \{j \in \{1, \dots, m\} : n_j \ge 1\}$, which is non-empty because $N = \sum_{j=1}^m n_j \ge 1$. Let $B$ denote the concatenated list formed by placing the non-empty lists $B_j$ ($j \in J$) consecutively in increasing order of $j$, of total length $N = \sum_{j=1}^m \dim V_j \ge 1$.
 
-##### Forward Direction
+### Forward Direction
 Assume that $\dim(V_1 + \cdots + V_m) = \sum_{j=1}^m \dim V_j$, meaning $\dim W = N$.
 
 Every entry of $B$ belongs to some $V_j \subseteq W$ because [[Proof that Sum of Subspaces is the Smallest Containing Subspace|the sum contains each summand]], so [[Proof that Span is the Smallest Containing Subspace|minimality of the span]] yields $\operatorname{span}(B) \subseteq W$. Moreover, $\operatorname{span}(B)$ is a subspace of $W$ satisfying:
@@ -71,6 +70,6 @@ $$
 $$
 Because $B$ is linearly independent in $W$ (and hence in $V$), step 6 forces $a_{j,k} = 0_{\mathbb{F}}$ for all $j \in J$ and $1 \le k \le n_j$. By [[Proof of Elementary Arithmetic Properties of Vector Spaces|scalar multiplication by zero]], $u_j = 0_V$ for every $j \in J$ as well. Hence $u_1 = \cdots = u_m = 0_V$, so [[Proof of Zero-Representation Criterion for Direct Sums|the zero-representation criterion]] establishes that $V_1 + \cdots + V_m$ is a direct sum.
 
-##### Converse Direction
+### Converse Direction
 Conversely, assume that $W = V_1 \oplus \cdots \oplus V_m$ is a direct sum. Because $V_1, \dots, V_m$ are subspaces of the vector space $W$ whose sum is the direct sum $W$, and $B_j$ is a basis of $V_j$ for each $j \in \{1, \dots, m\}$, [[Proof of Concatenation of Bases for Direct Sums|concatenation of bases for direct sums]] applied inside $W$ guarantees that the concatenated list $B$ of length $N = \sum_{j=1}^m \dim V_j$ is a basis of $W$. By [[Proof of Invariance of Basis Length|invariance of basis length]], $\dim W = N$, proving that $\dim(V_1 + \cdots + V_m) = \sum_{j=1}^m \dim V_j$.
 $$\textbf{Q.E.D.}$$

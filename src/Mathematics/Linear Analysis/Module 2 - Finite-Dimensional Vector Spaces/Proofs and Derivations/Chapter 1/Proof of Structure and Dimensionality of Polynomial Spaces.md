@@ -22,7 +22,7 @@ $$
 $$
 Because $\lambda a_k \in \mathbb{F}$ for $0 \le k \le m$, step 2 places $\lambda p \in \mathcal{P}(\mathbb{F})$.
 
-By the [[Proof of the Subspace Criterion|subspace criterion]], $\mathcal{P}(\mathbb{F})$ is a subspace of $\mathbb{F}^{\mathbb{F}}$ (and therefore a vector space over $\mathbb{F}$, hereafter writing $0_{\mathcal{P}(\mathbb{F})} := 0_{\mathbb{F}^{\mathbb{F}}}$).
+[[Proof of the Subspace Criterion|Thus]], $\mathcal{P}(\mathbb{F})$ is a subspace of $\mathbb{F}^{\mathbb{F}}$ (and therefore a vector space over $\mathbb{F}$, hereafter writing $0_{\mathcal{P}(\mathbb{F})} := 0_{\mathbb{F}^{\mathbb{F}}}$).
 
 Now fix any integer $m \ge 0$. For each index $k \in \{0, \dots, m\}$, setting $a_k := 1_{\mathbb{F}}$ and $a_j := 0_{\mathbb{F}}$ for $j \in \{0, \dots, m\} \setminus \{k\}$ shows $e_k \in \mathcal{P}(\mathbb{F})$. Because $\mathcal{P}_m(\mathbb{F}) = \operatorname{span}(1, z, \dots, z^m)$ is the span of a finite list of vectors in $\mathcal{P}(\mathbb{F})$, the [[Proof that Span is the Smallest Containing Subspace|span being the smallest containing subspace]] guarantees that $\mathcal{P}_m(\mathbb{F})$ is a subspace of $\mathcal{P}(\mathbb{F})$.
 

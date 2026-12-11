@@ -49,5 +49,4 @@ The footer maintains traceability in the form of custom metadata:
 - All messages are to be typed in gender-neutral and third-person prose for uniformity, consistency, and impersonality.
 
 ### Additional Notes
-- This commit standard need not be used for literally every single commit, especially if the commit contains very minor changes that do not warrant detailed documentation. 
-- This template must be used during major commits, such as when merging a new module into the main branch.
+- This commit standard need not be used for literally every single commit, especially if the commit contains very minor changes that do not warrant detailed documentation.

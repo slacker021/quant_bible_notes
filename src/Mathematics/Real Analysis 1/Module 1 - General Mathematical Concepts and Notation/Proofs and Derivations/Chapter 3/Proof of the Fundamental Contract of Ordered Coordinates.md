@@ -36,7 +36,7 @@ To establish that $x = u$ and $y = v$, evaluate two exhaustive cases based on wh
 If $x = y$, the left-hand set simplifies to: 
 $$
 \begin{gather}
-\{\{x\}, \{x, x\}\} = \{\{x\}, \{x\}\} = \{\{x\}\} \tag{5}
+\{\{x\}, \{x, y\}\} = \{\{x\}, \{x, x\}\} = \{\{x\}, \{x\}\} = \{\{x\}\} \tag{5}
 \end{gather}
 $$
 By step 4, this forces the right-hand set to collapse to the same singleton: 
@@ -84,7 +84,7 @@ $$
 \{x\} = \{u\} \implies x = u \tag{12}
 \end{gather}
 $$
-Because step 4 is an equality of two-element collections and $\{x\} = \{u\}$, the remaining elements must be equal:
+By step 4, $\{x, y\} \in \{\{u\}, \{u, v\}\}$; since $\{x, y\} \neq \{x\} = \{u\}$ by step 10 and step 12, the remaining elements must be equal:
 $$
 \begin{gather}
 \{x, y\} = \{u, v\} \tag{13}
@@ -102,16 +102,22 @@ $$
 y = v \tag{15}
 \end{gather}
 $$
-Combining step 12 and step 15 confirms that $x = u$ and $y = v$ in Case 2.
-
-Because both cases hold, step 3 and step 15 establish the complete logical equivalence:
+Combining step 12 and step 15 yields:
 $$
 \begin{gather}
-(x, y) = (u, v) \iff (x = u) \wedge (y = v) \tag{16}
+x = u \quad \wedge \quad y = v \tag{16}
 \end{gather}
 $$
+Because Case 1 (step 9) and Case 2 (step 16) exhaust all possibilities, the hypothesis $(x, y) = (u, v)$ always implies $(x = u) \wedge (y = v)$:
 $$
 \begin{gather}
-\textbf{Q.E.D.}
+(x, y) = (u, v) \implies (x = u) \wedge (y = v) \tag{17}
 \end{gather}
 $$
+Combining step 3 and step 17 establishes the complete logical equivalence:
+$$
+\begin{gather}
+(x, y) = (u, v) \iff (x = u) \wedge (y = v) \tag{18}
+\end{gather}
+$$
+$$\textbf{Q.E.D.}$$

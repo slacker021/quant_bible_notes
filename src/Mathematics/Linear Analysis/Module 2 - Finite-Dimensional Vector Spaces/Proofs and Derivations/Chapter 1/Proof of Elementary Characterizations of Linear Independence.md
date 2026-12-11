@@ -9,7 +9,7 @@ First consider the boundary case $m = 0$. The empty list $()$ is linearly indepe
 
 Assume henceforth that $m \ge 1$.
 
-##### Forward Direction
+### Forward Direction
 Assume that $v_1, \dots, v_m$ is linearly independent, and let $v \in \operatorname{span}(v_1, \dots, v_m)$ be arbitrary. Existence of a representation $v = a_1 v_1 + \cdots + a_m v_m$ holds by definition of span. Suppose $v$ admits two representations:
 $$
 \begin{gather}
@@ -24,7 +24,7 @@ $$
 $$
 Because $v_1, \dots, v_m$ is linearly independent, step 2 forces $a_k - b_k = 0_{\mathbb{F}}$ for every $k \in \{1, \dots, m\}$, whence $a_k = b_k$ for all $k \in \{1, \dots, m\}$. Thus the representation of $v$ is unique.
 
-##### Converse Direction
+### Converse Direction
 Conversely, assume that every vector in $\operatorname{span}(v_1, \dots, v_m)$ admits a unique representation as a linear combination of $v_1, \dots, v_m$. Since [[Proof that Span is the Smallest Containing Subspace|the span is a subspace]], $0_V \in \operatorname{span}(v_1, \dots, v_m)$, and [[Proof of Elementary Arithmetic Properties of Vector Spaces|the elementary arithmetic properties of vector spaces]] provide the representation:
 $$
 \begin{gather}
@@ -35,12 +35,12 @@ If scalars $a_1, \dots, a_m \in \mathbb{F}$ satisfy $a_1 v_1 + \cdots + a_m v_m 
 
 ---
 # Proposition 2
-##### Length-One List ($v_1$)
+### Length-One List ($v_1$)
 Assume first that the length-$1$ list $v_1$ is linearly independent. If $v_1 = 0_V$, [[Proof of Elementary Arithmetic Properties of Vector Spaces|the elementary arithmetic properties of vector spaces]] yield $1_{\mathbb{F}} v_1 = 1_{\mathbb{F}} 0_V = 0_V$ with $1_{\mathbb{F}} \neq 0_{\mathbb{F}}$, contradicting linear independence of $v_1$. Hence $v_1 \neq 0_V$.
 
 Conversely, assume that $v_1 \neq 0_V$, and suppose $a_1 \in \mathbb{F}$ satisfies $a_1 v_1 = 0_V$. By [[Proof of Elementary Arithmetic Properties of Vector Spaces|the elementary arithmetic properties of vector spaces]], either $a_1 = 0_{\mathbb{F}}$ or $v_1 = 0_V$. Since $v_1 \neq 0_V$, necessarily $a_1 = 0_{\mathbb{F}}$, proving that $v_1$ is linearly independent.
 
-##### Length-Two List ($v_1, v_2$)
+### Length-Two List ($v_1, v_2$)
 It suffices to prove the equivalent contrapositive statement: $v_1, v_2$ is linearly dependent if and only if at least one of $v_1, v_2$ is a scalar multiple of the other.
 
 Suppose first that $v_1, v_2$ is linearly dependent. Then there exist scalars $a_1, a_2 \in \mathbb{F}$, not both $0_{\mathbb{F}}$, such that:
@@ -73,7 +73,7 @@ $$
 c_1 u_1 + \cdots + c_r u_r = 0_V \tag{6}
 \end{gather}
 $$
-Define $a_1, \dots, a_m \in \mathbb{F}$ by $a_{i_j} := c_j$ for $j \in \{1, \dots, r\}$ and $a_k := 0_{\mathbb{F}}$ for all $k \in \{1, \dots, m\} \setminus \{i_1, \dots, i_r\}$. Using [[Proof of Elementary Arithmetic Properties of Vector Spaces|the identity $0_{\mathbb{F}} v_k = 0_V$]], commutativity and associativity of addition in $V$, and step 6:
+Define $a_1, \dots, a_m \in \mathbb{F}$ by $a_{i_j} := c_j$ for $j \in \{1, \dots, r\}$ and $a_k := 0_{\mathbb{F}}$ for all $k \in \{1, \dots, m\} \setminus \{i_1, \dots, i_r\}$. Using [[Proof of Elementary Arithmetic Properties of Vector Spaces|the identity]] $0_{\mathbb{F}} v_k = 0_V$, commutativity and associativity of addition in $V$, and step 6:
 $$
 \begin{gather}
 a_1 v_1 + \cdots + a_m v_m = c_1 v_{i_1} + \cdots + c_r v_{i_r} = c_1 u_1 + \cdots + c_r u_r = 0_V \tag{7}
@@ -87,7 +87,7 @@ Let $\lambda_1, \dots, \lambda_m \in \mathbb{F} \setminus \{0_{\mathbb{F}}\}$ be
 
 Assume henceforth that $m \ge 1$.
 
-##### Forward Direction
+### Forward Direction
 Assume that $v_1, \dots, v_m$ is linearly independent, and suppose scalars $a_1, \dots, a_m \in \mathbb{F}$ satisfy:
 $$
 \begin{gather}
@@ -102,18 +102,18 @@ $$
 $$
 Linear independence of $v_1, \dots, v_m$ applied to step 9 forces $a_k \lambda_k = 0_{\mathbb{F}}$ for every $k \in \{1, \dots, m\}$. Because each $\lambda_k \neq 0_{\mathbb{F}}$, multiplying by $\lambda_k^{-1} \in \mathbb{F}$ yields $a_k = 0_{\mathbb{F}}$ for all $k \in \{1, \dots, m\}$. Hence $\lambda_1 v_1, \dots, \lambda_m v_m$ is linearly independent.
 
-##### Converse Direction
+### Converse Direction
 Conversely, assume that $\lambda_1 v_1, \dots, \lambda_m v_m$ is linearly independent. Because each $\lambda_k \neq 0_{\mathbb{F}}$, its multiplicative inverse $\lambda_k^{-1}$ belongs to $\mathbb{F} \setminus \{0_{\mathbb{F}}\}$, and the multiplicative identity and scalar associativity axioms yield $v_k = (\lambda_k^{-1} \lambda_k) v_k = \lambda_k^{-1} (\lambda_k v_k)$ for every $k \in \{1, \dots, m\}$. Applying the Forward Direction to the linearly independent list $\lambda_1 v_1, \dots, \lambda_m v_m$ with nonzero scalars $\lambda_1^{-1}, \dots, \lambda_m^{-1}$ proves that $v_1, \dots, v_m$ is linearly independent.
 
 ---
 # Proposition 5
 Assume that $v_1, \dots, v_m$ ($m \ge 0$) is linearly independent, and let $w \in V$ be arbitrary.
 
-In the boundary case $m = 0$, the list $v_1, \dots, v_m$ is empty, so [[Proof that Span is the Smallest Containing Subspace|$\operatorname{span}(()) = \{0_V\}$]], while the extended list is the length-$1$ list $w$. By Proposition 2, $w$ is linearly independent if and only if $w \neq 0_V$, which holds if and only if $w \notin \{0_V\} = \operatorname{span}(())$.
+In the boundary case $m = 0$, the list $v_1, \dots, v_m$ is empty, so $\operatorname{span}(()) = \{0_V\}$, while the extended list is the length-$1$ list $w$. By Proposition 2, $w$ is linearly independent if and only if $w \neq 0_V$, which holds if and only if $w \notin \{0_V\} = \operatorname{span}(())$.
 
 Assume henceforth that $m \ge 1$.
 
-##### Forward Direction
+### Forward Direction
 Assume that $v_1, \dots, v_m, w$ is linearly independent. Suppose for contradiction that $w \in \operatorname{span}(v_1, \dots, v_m)$, so there exist scalars $a_1, \dots, a_m \in \mathbb{F}$ satisfying $w = a_1 v_1 + \cdots + a_m v_m$. Adding $(-1_{\mathbb{F}})w = -w$ via [[Proof of Elementary Arithmetic Properties of Vector Spaces|the elementary arithmetic properties of vector spaces]] to both sides yields:
 $$
 \begin{gather}
@@ -122,7 +122,7 @@ a_1 v_1 + \cdots + a_m v_m + (-1_{\mathbb{F}})w = 0_V \tag{10}
 $$
 Because $-1_{\mathbb{F}} \neq 0_{\mathbb{F}}$, step 10 contradicts the linear independence of $v_1, \dots, v_m, w$. Therefore $w \notin \operatorname{span}(v_1, \dots, v_m)$.
 
-##### Converse Direction
+### Converse Direction
 Conversely, assume that $w \notin \operatorname{span}(v_1, \dots, v_m)$, and suppose scalars $a_1, \dots, a_m, b \in \mathbb{F}$ satisfy:
 $$
 \begin{gather}

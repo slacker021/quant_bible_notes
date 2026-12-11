@@ -1,15 +1,15 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, let $u_1, \dots, u_m$ be a linearly independent list of length $m \ge 0$ in $V$, and let $w_1, \dots, w_n$ be a spanning list of length $n \ge 0$ in $V$ (meaning $\operatorname{span}(w_1, \dots, w_n) = V$). Taking [[Proof of Algebraic Properties of Fn|$V = \mathbb{F}^2$]] over $\mathbb{F}$ with $u_1 = (1_{\mathbb{F}}, 1_{\mathbb{F}})$ ($m = 1$) and $w_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, $w_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ ($n = 2$) confirms non-vacuity and exemplifies $m = 1 \le 2 = n$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, let $u_1, \dots, u_m$ be a linearly independent list of length $m \ge 0$ in $V$, and let $w_1, \dots, w_n$ be a spanning list of length $n \ge 0$ in $V$ (meaning $\operatorname{span}(w_1, \dots, w_n) = V$). Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ with $u_1 = (1_{\mathbb{F}}, 1_{\mathbb{F}})$ ($m = 1$) and $w_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, $w_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ ($n = 2$) confirms non-vacuity and exemplifies $m = 1 \le 2 = n$.
 
 ---
-### Boundary Cases ($m = 0$ or $n = 0$)
+# Boundary Cases ($m = 0$ or $n = 0$)
 1. **Case $m = 0$:** Because $n \ge 0$ is a nonnegative integer, $m = 0 \le n$ holds immediately.
 2. **Case $n = 0$:** Here the spanning list is the empty list $()$, so [[Proof that Span is the Smallest Containing Subspace|the smallest containing subspace characterization of span]] gives $V = \operatorname{span}(()) = \{0_V\}$. If $m \ge 1$, then $u_1 \in V = \{0_V\}$ forces $u_1 = 0_V$. Yet by [[Proof of Elementary Characterizations of Linear Independence|the sublist property of linear independence]], the length-$1$ sublist $(u_1)$ of $u_1, \dots, u_m$ is linearly independent, which [[Proof of Elementary Characterizations of Linear Independence|requires]] $u_1 \neq 0_V$, a contradiction. Thus $m = 0 = n$, satisfying $m \le n$.
 
 ---
-### Finite Exchange Induction ($m \ge 1$ and $n \ge 1$)
+# Finite Exchange Induction ($m \ge 1$ and $n \ge 1$)
 Assume now that $m \ge 1$ and $n \ge 1$. Define the subset $E \subseteq \mathbb{N}$ of positive integers $k \in \mathbb{N}$ satisfying the condition that either $k > m$, or $k \le m$ implies both $k \le n$ and the existence of a list $B_k$ of length $n$ in $V$ such that:
 $$
 \begin{gather}
@@ -50,5 +50,5 @@ Applying [[Proof of the Linear Dependence Lemma|the linear dependence lemma]] to
 
 Therefore the removed vector must be one of the remaining vectors $\tilde{w}_1, \dots, \tilde{w}_{n-k}$ (at least one of which is guaranteed to exist because $n - k \ge 1$). Removing that entry leaves a spanning list $B_{k+1}$ of length $n$ beginning with $u_1, \dots, u_{k+1}$ followed by $n - (k + 1)$ entries from $\{w_1, \dots, w_n\}$. Combined with $k + 1 \le n$, this places $k + 1 \in E$.
 
-By [[Proof that Induction Works|mathematical induction]], $E = \mathbb{N}$. Specializing $E = \mathbb{N}$ to $k = m \in \mathbb{N}$ establishes $m \le n$.
+By [[Proof that Induction Works|induction]], $E = \mathbb{N}$. Specializing $E = \mathbb{N}$ to $k = m \in \mathbb{N}$ establishes $m \le n$.
 $$\textbf{Q.E.D.}$$

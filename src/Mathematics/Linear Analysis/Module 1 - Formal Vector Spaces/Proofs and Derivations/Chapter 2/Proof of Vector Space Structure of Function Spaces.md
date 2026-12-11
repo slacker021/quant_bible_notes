@@ -12,10 +12,12 @@ $$
 $$
 By the criterion for function equality, two elements $p, q \in V^S$ satisfy $p = q$ if and only if $p(x) = q(x)$ in $V$ for all $x \in S$.
 
-##### Closure of Operations
+---
+# Closure of Operations
 For any $f, g \in V^S$ and each $x \in S$, the values $f(x), g(x)$ lie in $V$, so closure of vector addition in $V$ yields a unique value $f(x) + g(x) \in V$; consequently, step 1 defines a function $f + g : S \to V$, giving $f + g \in V^S$. Similarly, for any $\lambda \in \mathbb{F}$, $f \in V^S$, and each $x \in S$, closure of scalar multiplication in $V$ yields a unique value $\lambda f(x) \in V$, so step 2 defines a function $\lambda f : S \to V$, giving $\lambda f \in V^S$.
 
-##### Verification of Vector Space Axioms
+---
+# Verification of Vector Space Axioms
 Let $f, g, h \in V^S$, $a, b, \lambda \in \mathbb{F}$, and $x \in S$ be arbitrary.
 
 1. **Commutativity of Addition:** Applying step 1 and commutativity of addition in $V$:
@@ -79,6 +81,7 @@ $$
 $$
 Because step 9 and step 10 hold for all $x \in S$, $\lambda(f + g) = \lambda f + \lambda g$ and $(a + b)f = af + bf$.
 
-##### Specialization to $\mathbb{F}^S$ and $\mathbb{F}^\infty$
+---
+# Specialization to $\mathbb{F}^S$ and $\mathbb{F}^\infty$
 Because $\mathbb{F}$ forms a vector space over itself under [[Proof of Algebraic Properties of Fn|field addition and multiplication]],  taking $V = \mathbb{F}$ shows immediately that $\mathbb{F}^S$ is a vector space over $\mathbb{F}$ under pointwise addition and scalar multiplication, with zero function $0_{\mathbb{F}^S}(x) = 0_{\mathbb{F}}$ and additive inverse $(-f)(x) = -f(x)$. In particular, setting $S = \mathbb{N} := \{1, 2, 3, \dots\}$ identifies each infinite sequence $(x_1, x_2, \dots) \in \mathbb{F}^\infty$ with the function $x : \mathbb{N} \to \mathbb{F}$ defined by $x(k) := x_k$ for all $k \in \mathbb{N}$. Under this bijection, pointwise addition and scalar multiplication on $\mathbb{F}^{\mathbb{N}}$ coincide with termwise addition and scalar multiplication on $\mathbb{F}^\infty$, establishing that $\mathbb{F}^\infty$ is a vector space over $\mathbb{F}$ with additive identity $(0_{\mathbb{F}}, 0_{\mathbb{F}}, \dots)$.
 $$\textbf{Q.E.D.}$$

@@ -1,14 +1,14 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $v_1, \dots, v_n$ be a finite list of length $n \ge 0$ in $V$ satisfying $\operatorname{span}(v_1, \dots, v_n) = V$ (where $n = 0$ denotes the empty list $()$). [[Proof of Algebraic Properties of Fn|Taking $V = \mathbb{F}^2$ over $\mathbb{F}$]] with the spanning list $(1_{\mathbb{F}}, 0_{\mathbb{F}}), (1_{\mathbb{F}} + 1_{\mathbb{F}}, 0_{\mathbb{F}}), (0_{\mathbb{F}}, 1_{\mathbb{F}})$—which reduces upon deleting $(1_{\mathbb{F}} + 1_{\mathbb{F}}, 0_{\mathbb{F}})$ to the basis $(1_{\mathbb{F}}, 0_{\mathbb{F}}), (0_{\mathbb{F}}, 1_{\mathbb{F}})$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $v_1, \dots, v_n$ be a finite list of length $n \ge 0$ in $V$ satisfying $\operatorname{span}(v_1, \dots, v_n) = V$ (where $n = 0$ denotes the empty list $()$). Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ with the spanning list $(1_{\mathbb{F}}, 0_{\mathbb{F}}), (1_{\mathbb{F}} + 1_{\mathbb{F}}, 0_{\mathbb{F}}), (0_{\mathbb{F}}, 1_{\mathbb{F}})$—which reduces upon deleting $(1_{\mathbb{F}} + 1_{\mathbb{F}}, 0_{\mathbb{F}})$ to the basis $(1_{\mathbb{F}}, 0_{\mathbb{F}}), (0_{\mathbb{F}}, 1_{\mathbb{F}})$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Case: The Empty Spanning List ($n = 0$)
 When $n = 0$, the spanning list is the empty list $()$. Because $()$ is linearly independent by definition and $\operatorname{span}(()) = V$ holds by hypothesis (so $V = \{0_V\}$ since [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]]), deleting zero vectors from $()$ leaves $()$ itself, which is a basis of $V$.
 
 ---
-### Sequential Pruning Algorithm ($n \ge 1$)
+# Sequential Pruning Algorithm ($n \ge 1$)
 Assume now that $n \ge 1$. Initialize $B_0 := ()$, the empty list, and construct lists $B_1, \dots, B_n$ recursively for each $k \in \{1, \dots, n\}$ by inspecting $v_k$:
 $$
 \begin{gather}
@@ -22,15 +22,14 @@ To verify that $B_n$ is a basis of $V$ contained in $v_1, \dots, v_n$ in full ge
 2. $\operatorname{span}(B_k) = \operatorname{span}(v_1, \dots, v_k)$;
 3. $B_k$ is linearly independent.
 
-##### Base Case ($k = 1$)
-Here $1 \le n$, and $B_0 = ()$ satisfies $\operatorname{span}(B_0) = \operatorname{span}(()) = \{0_V\}$ since [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]].
-
+### Base Case ($k = 1$)
+Here $1 \le n$, and $B_0 = ()$ satisfies $\operatorname{span}(B_0) = \operatorname{span}(()) = \{0_V\}$ since [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]]: 
 - If $v_1 \in \operatorname{span}(B_0) = \{0_V\}$, then $v_1 = 0_V$, and step 1 deletes $v_1$ to set $B_1 := B_0 = ()$. Thus $B_1$ is obtained from the length-$1$ list $v_1$ by removing $v_1$; $B_1 = ()$ is linearly independent by definition; and by [[Proof of Elementary Arithmetic Properties of Vector Spaces|Proposition 2 of the elementary arithmetic properties of vector spaces]] ($a_1 0_V = 0_V$ for all $a_1 \in \mathbb{F}$), $\operatorname{span}(v_1) = \{0_V\} = \operatorname{span}(B_1)$.
 - If $v_1 \notin \operatorname{span}(B_0) = \{0_V\}$, then $v_1 \neq 0_V$, and step 1 retains $v_1$ to set $B_1 := v_1$. Thus $B_1$ is a sublist of $v_1$ (removing zero vectors), $\operatorname{span}(B_1) = \operatorname{span}(v_1)$ identically, and $B_1$ is linearly independent by [[Proof of Elementary Characterizations of Linear Independence|Proposition 2 (equivalently Proposition 5 applied to $()$) of the elementary characterizations of linear independence]].
 
 In both cases, all three invariants hold at $k = 1$, placing $1 \in E$.
 
-##### Inductive Step
+### Inductive Step
 Fix $k \in E$. If $k + 1 > n$, then $k + 1 \in E$ by definition of $E$. Assume instead that $k + 1 \le n$; then $1 \le k < n$, so $k \in E$ guarantees that $B_k$ satisfies invariants 1, 2, and 3. Evaluate step 1 at $k + 1$:
 
 - **Subcase A ($v_{k+1} \in \operatorname{span}(B_k)$):** Step 1 deletes $v_{k+1}$ and sets $B_{k+1} := B_k$. Because $B_k$ is a sublist of $v_1, \dots, v_k$, it is also a sublist of $v_1, \dots, v_k, v_{k+1}$ (with $v_{k+1}$ removed), and $B_{k+1} = B_k$ remains linearly independent. To verify span equality, note first that every entry of $B_k$ appears in $v_1, \dots, v_{k+1} \in \operatorname{span}(v_1, \dots, v_{k+1})$ (vacuously if $B_k = ()$, for which $\operatorname{span}(()) = \{0_V\} \subseteq \operatorname{span}(v_1, \dots, v_{k+1})$), so [[Proof that Span is the Smallest Containing Subspace|span being the smallest containing subspace]] yields:
@@ -63,5 +62,5 @@ Step 4 and step 5 yield $\operatorname{span}(B_{k+1}) = \operatorname{span}(v_1,
 
 In both subcases, invariants 1, 2, and 3 hold for $B_{k+1}$, placing $k + 1 \in E$.
 
-By [[Proof that Induction Works|the principle of mathematical induction]], $E = \mathbb{N}$. Specializing $E = \mathbb{N}$ to $k = n \in \mathbb{N}$ yields a sublist $B_n$ of $v_1, \dots, v_n$ that is linearly independent and satisfies $\operatorname{span}(B_n) = \operatorname{span}(v_1, \dots, v_n) = V$. Therefore $B_n$ is a basis of $V$ obtained by reducing the spanning list $v_1, \dots, v_n$.
+By [[Proof that Induction Works|induction]], $E = \mathbb{N}$. Specializing $E = \mathbb{N}$ to $k = n \in \mathbb{N}$ yields a sublist $B_n$ of $v_1, \dots, v_n$ that is linearly independent and satisfies $\operatorname{span}(B_n) = \operatorname{span}(v_1, \dots, v_n) = V$. Therefore $B_n$ is a basis of $V$ obtained by reducing the spanning list $v_1, \dots, v_n$.
 $$\textbf{Q.E.D.}$$

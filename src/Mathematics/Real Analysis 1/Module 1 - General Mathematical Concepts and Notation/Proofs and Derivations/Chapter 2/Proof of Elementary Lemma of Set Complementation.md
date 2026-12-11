@@ -6,41 +6,41 @@ Let $M$ be the ambient universal set, and let $A$, $B$, and $S$ be arbitrary sub
 ---
 # Lemma 1
 
-### Necessity
-Assume that $(A \subseteq S) \wedge (B \subseteq S)$, and let $x \in A \cup B$. By the definition of the set union: 
+### Forward Direction
+Assume that $(A \subseteq S) \wedge (B \subseteq S)$. If $A \cup B = \emptyset$, then $(A \cup B) \subseteq S$ holds vacuously since the empty set is a subset of every set. Suppose instead that $A \cup B \neq \emptyset$, and let $x \in A \cup B$ be an arbitrary element. By the definition of the set union:
 $$
 \begin{gather}
 x \in A \cup B \iff (x \in A) \lor (x \in B) \tag{1}
 \end{gather}
 $$
-This disjunction requires evaluating two exhaustive cases:
+This disjunction yields two exhaustive cases:
 $$
 \begin{gather}
 \text{Case 1: If } x \in A, \text{ the premise } A \subseteq S \text{ implies that } x \in S. \\[2mm]
 \text{Case 2: If } x \in B, \text{ the premise } B \subseteq S \text{ implies that } x \in S. \tag{2}
 \end{gather}
 $$
-In both cases, $x \in S$. Because the choice of element $x$ was arbitrary, step 1 and step 2 establish that
+In both cases, $x \in S$. Because $x \in A \cup B$ was arbitrary, step 1 and step 2 show that $(A \cup B) \subseteq S$ under the assumption, establishing the forward implication:
 $$
 \begin{gather}
-(A \cup B) \subseteq S \tag{3}
+(A \subseteq S) \wedge (B \subseteq S) \implies (A \cup B) \subseteq S \tag{3}
 \end{gather}
 $$
 
-### Sufficiency
-Assume that $(A \cup B) \subseteq S$. By the elementary definition of the set union, every constituent set is contained within the union:
+### Reverse Direction
+Assume that $(A \cup B) \subseteq S$. By the definition of the set union, each constituent set is contained within the union:
 $$
 \begin{gather}
 A \subseteq (A \cup B) \quad \wedge \quad B \subseteq (A \cup B) \tag{4}
 \end{gather}
 $$
-By the transitivity of the subset relation ($X \subseteq Y \wedge Y \subseteq Z \implies X \subseteq Z$), step 4 combined with the initial assumption yields: 
+By the transitivity of the subset relation (for all $X, Y, Z \subseteq M$, $X \subseteq Y \wedge Y \subseteq Z \implies X \subseteq Z$), combining step 4 with the assumption $(A \cup B) \subseteq S$ yields the reverse implication:
 $$
 \begin{gather}
-A \subseteq S \quad \wedge \quad B \subseteq S \tag{5}
+(A \cup B) \subseteq S \implies (A \subseteq S) \wedge (B \subseteq S) \tag{5}
 \end{gather}
 $$
-Combining step 3 and step 5 establishes the full equivalence: 
+Combining step 3 and step 5 establishes the full equivalence:
 $$
 \begin{gather}
 (A \subseteq S) \wedge (B \subseteq S) \iff (A \cup B) \subseteq S \tag{6}
@@ -174,8 +174,4 @@ $$
 C_{M}(C_{M}(A)) = A \tag{25}
 \end{gather}
 $$
-$$
-\begin{gather}
-\textbf{Q.E.D.}
-\end{gather}
-$$
+$$\textbf{Q.E.D.}$$

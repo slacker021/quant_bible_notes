@@ -7,7 +7,7 @@ Let $\mathbb{R}$ denote the [[Chapter 1 - Basic Properties of Real Numbers|real 
 # Proposition 1
 First determine $\dim \mathbb{R}^2$. Every $(x, y) \in \mathbb{R}^2$ satisfies $(x, y) = x(1, 0) + y(0, 1)$, so the standard list $(1, 0), (0, 1)$ spans $\mathbb{R}^2$. Moreover, $a_1(1, 0) + a_2(0, 1) = (a_1, a_2) = (0, 0)$ forces $a_1 = a_2 = 0$, confirming linear independence. Thus $(1, 0), (0, 1)$ is a basis of $\mathbb{R}^2$ of length $2$, whence [[Proof of Invariance of Basis Length|invariance of basis length]] establishes $\dim \mathbb{R}^2 = 2$.
 
-##### Forward Direction
+### Forward Direction
 Let $U$ be an arbitrary subspace of $\mathbb{R}^2$. By [[Proof of Monotonicity of Subspace Dimension|monotonicity of subspace dimension]], $U$ is finite-dimensional and satisfies:
 $$
 \begin{gather}
@@ -15,16 +15,14 @@ $$
 \end{gather}
 $$
 Because $\dim U$ is a nonnegative integer (by [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis in finite-dimensional vector spaces]] and [[Proof of Invariance of Basis Length|invariance of basis length]]), step 1 restricts $\dim U$ to three possible values:
-
 - **Case $\dim U = 0$:** By [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis]] and [[Proof of Invariance of Basis Length|invariance of basis length]], $U$ admits a basis of length $0$, which must be the empty list $()$. Since [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]], this yields $U = \operatorname{span}(()) = \{0_{\mathbb{R}^2}\}$.
 - **Case $\dim U = 1$:** By [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis]] and [[Proof of Invariance of Basis Length|invariance of basis length]], $U$ possesses a basis $v$ of length $1$. Because $v$ is linearly independent in $U$ (and hence in $\mathbb{R}^2$), [[Proof of Elementary Characterizations of Linear Independence|the elementary characterizations of linear independence]] force $v \neq 0_{\mathbb{R}^2}$. Because $v$ spans $U$, $U = \operatorname{span}(v) = \{tv : t \in \mathbb{R}\}$, which is a line through the origin in $\mathbb{R}^2$.
 - **Case $\dim U = 2$:** Here $\dim U = 2 = \dim \mathbb{R}^2$, so [[Proof that a Subspace of Full Dimension Equals the Ambient Space|a subspace of full dimension equals the ambient space]], forcing $U = \mathbb{R}^2$.
 
 Hence every subspace of $\mathbb{R}^2$ is $\{0_{\mathbb{R}^2}\}$, a line through the origin, or $\mathbb{R}^2$ itself.
 
-##### Converse Direction
+### Converse Direction
 Verify that every listed subset is a subspace of $\mathbb{R}^2$:
-
 1. **The Zero Subspace $\{0_{\mathbb{R}^2}\}$:** Because $0_{\mathbb{R}^2} \in \{0_{\mathbb{R}^2}\}$, $0_{\mathbb{R}^2} + 0_{\mathbb{R}^2} = 0_{\mathbb{R}^2} \in \{0_{\mathbb{R}^2}\}$, and [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]] yield $c\,0_{\mathbb{R}^2} = 0_{\mathbb{R}^2} \in \{0_{\mathbb{R}^2}\}$ for every $c \in \mathbb{R}$, [[Proof of the Subspace Criterion|the subspace criterion]] establishes that $\{0_{\mathbb{R}^2}\}$ is a subspace of $\mathbb{R}^2$.
 2. **Lines Through the Origin:** For any $v \in \mathbb{R}^2 \setminus \{0_{\mathbb{R}^2}\}$, the fact that [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]] directly guarantees that $\operatorname{span}(v)$ is a subspace of $\mathbb{R}^2$. Moreover, this coincides with the homogeneous linear equation description $L := \{(x, y) \in \mathbb{R}^2 : ax + by = 0\}$ for $(a, b) \neq (0, 0)$: $L$ satisfies [[Proof of the Subspace Criterion|the subspace criterion]] directly ($a(0) + b(0) = 0$, $a(x_1 + x_2) + b(y_1 + y_2) = (ax_1 + by_1) + (ax_2 + by_2) = 0$, and $a(cx) + b(cy) = c(ax + by) = 0$); setting $v := (-b, a) \neq (0, 0)$ yields $L = \operatorname{span}(v)$ because every $t(-b, a)$ satisfies $a(-tb) + b(ta) = 0$, while for $(x, y) \in L$, if $a \neq 0$ then $x = -\frac{b}{a}y$ gives $(x, y) = \frac{y}{a}(-b, a)$, and if $b \neq 0$ then $y = -\frac{a}{b}x$ gives $(x, y) = -\frac{x}{b}(-b, a)$. Conversely, any $\operatorname{span}(v)$ with $v = (v_1, v_2) \neq (0, 0)$ equals $\{(x, y) \in \mathbb{R}^2 : (-v_2)x + v_1 y = 0\}$ by the same coordinate identity with $(a, b) := (-v_2, v_1) \neq (0, 0)$.
 3. **The Ambient Space $\mathbb{R}^2$:** Because $\mathbb{R}^2$ is a vector space over $\mathbb{R}$, it contains $0_{\mathbb{R}^2}$ and is closed under addition and scalar multiplication, so [[Proof of the Subspace Criterion|the subspace criterion]] confirms that $\mathbb{R}^2$ is a subspace of itself.
@@ -33,7 +31,7 @@ Verify that every listed subset is a subspace of $\mathbb{R}^2$:
 # Proposition 2
 First determine $\dim \mathbb{R}^3$. Every $(x, y, z) \in \mathbb{R}^3$ satisfies $(x, y, z) = x(1, 0, 0) + y(0, 1, 0) + z(0, 0, 1)$, and $a_1(1, 0, 0) + a_2(0, 1, 0) + a_3(0, 0, 1) = (a_1, a_2, a_3) = (0, 0, 0)$ forces $a_1 = a_2 = a_3 = 0$. Thus $(1, 0, 0), (0, 1, 0), (0, 0, 1)$ is a basis of $\mathbb{R}^3$ of length $3$, whence [[Proof of Invariance of Basis Length|invariance of basis length]] establishes $\dim \mathbb{R}^3 = 3$.
 
-##### Forward Direction
+### Forward Direction
 Let $U$ be an arbitrary subspace of $\mathbb{R}^3$. By [[Proof of Monotonicity of Subspace Dimension|monotonicity of subspace dimension]], $U$ is finite-dimensional and satisfies:
 $$
 \begin{gather}
@@ -41,7 +39,6 @@ $$
 \end{gather}
 $$
 Step 2 restricts the nonnegative integer $\dim U$ to four cases:
-
 - **Case $\dim U = 0$:** By [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis]] and [[Proof of Invariance of Basis Length|invariance of basis length]], $U$ admits a basis of length $0$, which is the empty list $()$, so since [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]], $U = \operatorname{span}(()) = \{0_{\mathbb{R}^3}\}$.
 - **Case $\dim U = 1$:** By [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis]] and [[Proof of Invariance of Basis Length|invariance of basis length]], $U$ has a basis $v$ of length $1$. By [[Proof of Elementary Characterizations of Linear Independence|the elementary characterizations of linear independence]], $v \neq 0_{\mathbb{R}^3}$, so $U = \operatorname{span}(v)$ is a line through the origin in $\mathbb{R}^3$.
 - **Case $\dim U = 2$:** By [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis]] and [[Proof of Invariance of Basis Length|invariance of basis length]], $U$ possesses a basis $u, w$ of length $2$. Because $u, w$ is linearly independent in $U$ (and hence in $\mathbb{R}^3$) and spans $U$, $U = \operatorname{span}(u, w)$ is a plane through the origin in $\mathbb{R}^3$.
@@ -49,9 +46,8 @@ Step 2 restricts the nonnegative integer $\dim U$ to four cases:
 
 Hence every subspace of $\mathbb{R}^3$ is $\{0_{\mathbb{R}^3}\}$, a line through the origin, a plane through the origin, or $\mathbb{R}^3$ itself.
 
-##### Converse Direction
+### Converse Direction
 Verify that every listed subset is a subspace of $\mathbb{R}^3$:
-
 1. **The Zero Subspace $\{0_{\mathbb{R}^3}\}$ and Ambient Space $\mathbb{R}^3$:** Both satisfy the three conditions of [[Proof of the Subspace Criterion|the subspace criterion]] (invoking [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]] for scalar closure of $\{0_{\mathbb{R}^3}\}$).
 2. **Lines Through the Origin:** For any $v \in \mathbb{R}^3 \setminus \{0_{\mathbb{R}^3}\}$, the fact that [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]] guarantees that $\operatorname{span}(v)$ is a subspace of $\mathbb{R}^3$.
 3. **Planes Through the Origin:** For any linearly independent pair $u, w \in \mathbb{R}^3$, the fact that [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]] guarantees that $\operatorname{span}(u, w)$ is a subspace of $\mathbb{R}^3$. Moreover, planes defined parametrically coincide with homogeneous linear equation planes $H := \{(x, y, z) \in \mathbb{R}^3 : ax + by + cz = 0\}$ for $(a, b, c) \neq (0, 0, 0)$ without invoking inner products, cross products, or determinants:

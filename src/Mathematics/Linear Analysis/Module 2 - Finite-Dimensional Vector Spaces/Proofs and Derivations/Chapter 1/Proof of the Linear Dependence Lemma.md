@@ -1,10 +1,10 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $v_1, \dots, v_m$ be a linearly dependent list in $V$. Because the empty list $()$ is linearly independent by definition, linear dependence forces $m \ge 1$. Taking $V = \mathbb{F}^2$ as a [[Proof of Algebraic Properties of Fn|vector space over $\mathbb{F}$]] with $v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, $v_2 = (1_{\mathbb{F}} + 1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $v_3 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ (where $k = 2$ satisfies $v_2 = (1_{\mathbb{F}} + 1_{\mathbb{F}})v_1 \in \operatorname{span}(v_1)$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $v_1, \dots, v_m$ be a linearly dependent list in $V$. Because the empty list $()$ is linearly independent by definition, linear dependence forces $m \ge 1$. Taking $V = \mathbb{F}^2$ as a [[Proof of Algebraic Properties of Fn|vector space over]] $\mathbb{F}$ with $v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, $v_2 = (1_{\mathbb{F}} + 1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $v_3 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ (where $k = 2$ satisfies $v_2 = (1_{\mathbb{F}} + 1_{\mathbb{F}})v_1 \in \operatorname{span}(v_1)$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
-### Existence of a Redundant Index $k$
+# Existence of a Redundant Index $k$
 Because $v_1, \dots, v_m$ is linearly dependent, there exist scalars $a_1, \dots, a_m \in \mathbb{F}$, not all equal to $0_{\mathbb{F}}$, such that:
 $$
 \begin{gather}
@@ -36,7 +36,7 @@ $$
 In both cases, $v_k \in \operatorname{span}(v_1, \dots, v_{k-1})$.
 
 ---
-### Preservation of Span After Removing $v_k$
+# Preservation of Span After Removing $v_k$
 Let $L'$ denote the list obtained from $v_1, \dots, v_m$ by removing $v_k$ (so $L' = ()$ when $m = 1$, and $L' = (v_1, \dots, v_{k-1}, v_{k+1}, \dots, v_m)$ when $m \ge 2$).
 
 - **Boundary Case $m = 1$ (Forcing $k = 1$):** By the $k = 1$ case above, $v_1 = 0_V$, while $L' = ()$. [[Proof of Elementary Arithmetic Properties of Vector Spaces|The zero-vector scaling property]] gives $a_1 v_1 = a_1 0_V = 0_V$ for all $a_1 \in \mathbb{F}$, so $\operatorname{span}(v_1) = \{0_V\}$. By [[Proof that Span is the Smallest Containing Subspace|the smallest-subspace characterization of span]], $\operatorname{span}(()) = \{0_V\}$, establishing $\operatorname{span}(L') = \operatorname{span}(v_1)$.

@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, let $m \in \mathbb{N}$ be a positive integer ($m \ge 1$), and let $v_1, \dots, v_m \in V$. Define the partial-sum vectors $w_1, \dots, w_m \in V$ recursively by $w_1 := v_1$ and $w_k := w_{k-1} + v_k = v_1 + \cdots + v_k$ for $2 \le k \le m$ (when $m \ge 2$). Taking $V = \mathbb{F}^2$ (which is a vector space over $\mathbb{F}$ by the [[Proof of Algebraic Properties of Fn|algebraic properties of $\mathbb{F}^n$]]) with $m = 2$, $v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $v_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ gives $w_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$ and $w_2 = (1_{\mathbb{F}}, 1_{\mathbb{F}})$, providing a non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, let $m \in \mathbb{N}$ be a positive integer ($m \ge 1$), and let $v_1, \dots, v_m \in V$. Define the partial-sum vectors $w_1, \dots, w_m \in V$ recursively by $w_1 := v_1$ and $w_k := w_{k-1} + v_k = v_1 + \cdots + v_k$ for $2 \le k \le m$ (when $m \ge 2$). Taking $V = \mathbb{F}^2$—which is a [[Proof of Algebraic Properties of Fn|vector space over]] $\mathbb{F}$—with $m = 2$, $v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $v_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ gives $w_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$ and $w_2 = (1_{\mathbb{F}}, 1_{\mathbb{F}})$, providing a non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 # Proposition 1
@@ -40,7 +40,7 @@ In the boundary case $m = 1$, $w_1 = v_1$, so the two lists coincide identically
 
 Assume henceforth that $m \ge 2$.
 
-##### Forward Direction
+### Forward Direction
 Assume that $v_1, \dots, v_m$ is linearly independent, and suppose scalars $a_1, \dots, a_m \in \mathbb{F}$ satisfy:
 $$
 \begin{gather}
@@ -62,7 +62,7 @@ $$
 &= \sum_{j=1}^{r+1} \left(\sum_{k=j}^{r+1} a_k\right) v_j \tag{7}
 \end{align}
 $$
-Step 7 places $r + 1 \in E_1$. By [[Proof that Induction Works|mathematical induction]], $E_1 = \mathbb{N}$. Specializing step 6 to $r = m$ and substituting into step 5 yields:
+Step 7 places $r + 1 \in E_1$. By [[Proof that Induction Works|induction]], $E_1 = \mathbb{N}$. Specializing step 6 to $r = m$ and substituting into step 5 yields:
 $$
 \begin{gather}
 \sum_{j=1}^m c_j v_j = 0_V, \qquad \text{where } c_j := \sum_{k=j}^m a_k \quad (1 \le j \le m) \tag{8}
@@ -76,7 +76,7 @@ a_j = \sum_{k=j}^m a_k - \sum_{k=j+1}^m a_k = c_j - c_{j+1} = 0_{\mathbb{F}} - 0
 $$
 Thus $a_1 = \cdots = a_m = 0_{\mathbb{F}}$, proving that $w_1, \dots, w_m$ is linearly independent.
 
-##### Converse Direction
+### Converse Direction
 Conversely, assume that $w_1, \dots, w_m$ is linearly independent, and suppose scalars $b_1, \dots, b_m \in \mathbb{F}$ satisfy:
 $$
 \begin{gather}
@@ -98,7 +98,7 @@ $$
 &= \sum_{k=1}^r (b_k - b_{k+1}) w_k + b_{r+1} w_{r+1} \tag{12}
 \end{align}
 $$
-Step 12 places $r + 1 \in E_2$. By [[Proof that Induction Works|mathematical induction]], $E_2 = \mathbb{N}$. Specializing step 11 to $r = m$ and substituting into step 10 yields:
+Step 12 places $r + 1 \in E_2$. By [[Proof that Induction Works|induction]], $E_2 = \mathbb{N}$. Specializing step 11 to $r = m$ and substituting into step 10 yields:
 $$
 \begin{gather}
 (b_1 - b_2) w_1 + (b_2 - b_3) w_2 + \cdots + (b_{m-1} - b_m) w_{m-1} + b_m w_m = 0_V \tag{13}

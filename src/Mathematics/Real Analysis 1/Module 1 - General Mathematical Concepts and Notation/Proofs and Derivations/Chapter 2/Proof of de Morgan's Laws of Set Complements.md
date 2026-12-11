@@ -172,8 +172,4 @@ $$
 C_{M}(A \cap B) = C_{M}(A) \cup C_{M}(B) \tag{26}
 \end{gather}
 $$
-$$
-\begin{gather}
-\textbf{Q.E.D.}
-\end{gather}
-$$
+$$\textbf{Q.E.D.}$$

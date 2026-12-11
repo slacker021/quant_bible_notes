@@ -1,32 +1,32 @@
 ---
 dg-publish: true
 ---
-Let $M$ be the ambient universal set, and let $A$, $B$, and $C$ be arbitrary subsets of $M$.
+Let $M$ be an ambient set, and let $A$, $B$, and $C$ be arbitrary subsets of $M$.
 
 ---
 # Proposition 1
 
 ### Forward Inclusion
-Let $x \in A \cap (B \cup C)$. By the definition of the set intersection: 
+If $A \cap (B \cup C) = \emptyset$, the inclusion holds vacuously because the [[Proof that the Empty Set is the Subset of Any Set|empty set is a subset of any set]]. Otherwise, let $x \in A \cap (B \cup C)$. By the [[Chapter 2 - Naive Set Theory|definition of set intersection]]:
 $$
 \begin{gather}
 x \in A \quad \wedge \quad x \in (B \cup C) \tag{1}
 \end{gather}
 $$
-By the definition of the set union, the condition $x \in B \cup C$ denotes $(x \in B) \lor (x \in C)$. Combining this with $x \in A$ leads to two exhaustive cases:
+By the [[Chapter 2 - Naive Set Theory|definition of set union]], the condition $x \in B \cup C$ denotes $(x \in B) \lor (x \in C)$. Combining this with $x \in A$ from step 1 yields two exhaustive cases:
 $$
 \begin{gather}
-\text{Case 1: If } x \in B, \text{ then since } x \in A, x \in A \cap B. \\[2mm]
-\text{Case 2: If } x \in C, \text{ then since } x \in A, x \in A \cap C. \tag{2}
+\text{Case 1: If } x \in B, \text{ then since } x \in A, \text{ it follows that } x \in A \cap B. \\[2mm]
+\text{Case 2: If } x \in C, \text{ then since } x \in A, \text{ it follows that } x \in A \cap C. \tag{2}
 \end{gather}
 $$
-Because an element belonging to a set belongs to any union containing that set, step 2 implies that: 
+By the definition of set union, either case in step 2 implies that:
 $$
 \begin{gather}
 x \in (A \cap B) \cup (A \cap C) \tag{3}
 \end{gather}
 $$
-Because the choice of element $x$ was arbitrary, step 1 through step 3 establish that:
+Because the element $x \in A \cap (B \cup C)$ was arbitrary, step 1 through step 3 establish that:
 $$
 \begin{gather}
 A \cap (B \cup C) \subseteq (A \cap B) \cup (A \cap C) \tag{4}
@@ -34,38 +34,38 @@ A \cap (B \cup C) \subseteq (A \cap B) \cup (A \cap C) \tag{4}
 $$
 
 ### Reverse Inclusion
-Let $x \in (A \cap B) \cup (A \cap C)$. By the definition of the set union: 
+If $(A \cap B) \cup (A \cap C) = \emptyset$, the inclusion holds vacuously. Otherwise, let $x \in (A \cap B) \cup (A \cap C)$. By the definition of set union:
 $$
 \begin{gather}
 x \in (A \cap B) \quad \lor \quad x \in (A \cap C) \tag{5}
 \end{gather}
 $$
-Evaluating both disjuncts:
+Evaluating both disjuncts of step 5 gives:
 $$
 \begin{gather}
 \text{Case 1: If } x \in A \cap B, \text{ then } x \in A \text{ and } x \in B. \\[2mm]
 \text{Case 2: If } x \in A \cap C, \text{ then } x \in A \text{ and } x \in C. \tag{6}
 \end{gather}
 $$
-In both cases, $x \in A$ holds unconditionally. Furthermore, $x$ belongs to at least one of $B$ or $C$, meaning that $x \in B \cup C$. Consequently: 
+In both cases of step 6, $x \in A$ holds, and $x$ belongs to at least one of $B$ or $C$, so $x \in B \cup C$ by the definition of set union. Consequently:
 $$
 \begin{gather}
 x \in A \quad \wedge \quad x \in (B \cup C) \tag{7}
 \end{gather}
 $$
-By the definition of the set intersection, step 7 gives: 
+By the definition of set intersection, step 7 gives:
 $$
 \begin{gather}
 x \in A \cap (B \cup C) \tag{8}
 \end{gather}
 $$
-Because the choice of element $x$ was arbitrary, step 5 through step 8 establish that: 
+Because the element $x \in (A \cap B) \cup (A \cap C)$ was arbitrary, step 5 through step 8 establish that:
 $$
 \begin{gather}
 (A \cap B) \cup (A \cap C) \subseteq A \cap (B \cup C) \tag{9}
 \end{gather}
 $$
-By virtue of mutual inclusion in step 4 and step 9, the Principle of Extensionality confirms that: 
+By virtue of mutual inclusion in step 4 and step 9, the [[Chapter 2 - Naive Set Theory|Principle of Extensionality]] confirms that:
 $$
 \begin{gather}
 A \cap (B \cup C) = (A \cap B) \cup (A \cap C) \tag{10}
@@ -131,8 +131,4 @@ $$
 A \cup (B \cap C) = (A \cup B) \cap (A \cup C) \tag{18}
 \end{gather}
 $$
-$$
-\begin{gather}
-\textbf{Q.E.D.}
-\end{gather}
-$$
+$$\textbf{Q.E.D.}$$

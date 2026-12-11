@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $v_1, \dots, v_n$ be a finite list of length $n \ge 0$ in $V$ (where $n = 0$ denotes the empty list $()$). Taking [[Proof of Algebraic Properties of Fn|$V = \mathbb{F}^2$ over $\mathbb{F}$]] with the basis $v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, $v_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$—for which every $(x_1, x_2) \in \mathbb{F}^2$ admits the unique representation $x_1 v_1 + x_2 v_2$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $v_1, \dots, v_n$ be a finite list of length $n \ge 0$ in $V$ (where $n = 0$ denotes the empty list $()$). Taking $V = \mathbb{F}^2$ [[Proof of Algebraic Properties of Fn|over]] $\mathbb{F}$ with the basis $v_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, $v_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$—for which every $(x_1, x_2) \in \mathbb{F}^2$ admits the unique representation $x_1 v_1 + x_2 v_2$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 First consider the boundary case $n = 0$, in which the list is the empty list $()$. By definition, $()$ is linearly independent, and since [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]], $\operatorname{span}(()) = \{0_V\}$. Consequently, $()$ is a basis of $V$ if and only if $V = \{0_V\}$. On the other hand, the empty list $()$ produces only the empty linear combination (carrying no scalar coefficients and evaluating by convention to $0_V$). Hence every vector $v \in V$ admits a unique representation as a linear combination of $()$ if and only if $V \subseteq \{0_V\}$, which—because [[Proof of Uniqueness of Additive Identity and Inverses|$0_V \in V$]]—holds if and only if $V = \{0_V\}$. Both sides of the equivalence therefore coincide with $V = \{0_V\}$ when $n = 0$.
@@ -27,7 +27,6 @@ Equivalently, applying the [[Proof of Elementary Characterizations of Linear Ind
 ---
 # Converse Direction
 Conversely, assume that every vector $v \in V$ can be written in one and only one way as a linear combination $v = a_1 v_1 + \cdots + a_n v_n$ with $a_1, \dots, a_n \in \mathbb{F}$.
-
 1. **Spanning Property:** For every $v \in V$, existence of scalars $a_1, \dots, a_n \in \mathbb{F}$ satisfying $v = a_1 v_1 + \cdots + a_n v_n$ places $v \in \operatorname{span}(v_1, \dots, v_n)$, giving $V \subseteq \operatorname{span}(v_1, \dots, v_n)$. Combined with [[Proof that Span is the Smallest Containing Subspace|$\operatorname{span}(v_1, \dots, v_n) \subseteq V$]], this yields:
 $$
 \begin{gather}

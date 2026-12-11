@@ -4,7 +4,7 @@ dg-publish: true
 # Foundations of Continuity and Discontinuity
 Mathematical models rely fundamentally on the preservation of proximity, where the validity of the underlying model depends upon whether a sufficiently small adjustment in the input guarantees a controlled, bounded change in the output state. The rigorous formulation of this stability property is *continuity*.
 
-In classical reala analysis, continuity is not an innate property of physical space, nor is it merely the absence of visual breaks in a drawn curve. Rather, it is a precise metric and topological regularity condition governing how mappings interact with domain topologies, accumulation points, and neighborhood filter bases. 
+In classical real analysis, continuity is not an innate property of physical space, nor is it merely the absence of visual breaks in a drawn curve. Rather, it is a precise metric and topological regularity condition governing how mappings interact with domain topologies, accumulation points, and neighborhood filter bases. 
 
 ---
 # Pointwise Continuity
