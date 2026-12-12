@@ -32,12 +32,11 @@ Additionally, feedback on errors or suggestions may be sent in the following way
 
 ---
 # Technical Information
-- Course content is stored in a [dedicated repository](https://github.com/slacker021/quant_bible) that is updated periodically. 
+- Course content is stored in a [dedicated repository](https://github.com/slacker021/quant_bible) that is updated periodically, with the Lean 4 proofs also being located there. 
 - The website is hosted through [Vercel](https://vercel.com/crapdosis/quant_notes) and also has its own [dedicated repository](https://github.com/slacker021/quant_notes).
 - Mathematical notation is rendered with LaTeX. 
 - Visualizations are rendered using the *Easy-Tikz* plugin for [Obsidian](https://obsidian.md/). 
 - Publishing control is handled with the use of the [Digital Garden](https://dg-docs.ole.dev/) plugin for [Obsidian](https://obsidian.md/). 
-- The Lean 4 versions of the proofs and derivations are located in an [external companion repository](https://github.com/slacker021/quant_bible_lean_proofs.git). These are compiled and verified prior to being pushed into the remote repository.
 
 ---
 # Pedagogy

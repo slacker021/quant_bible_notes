@@ -73,7 +73,7 @@ To preserve deductive coherence, topics are never introduced out of scope. Every
 ### Anatomy of a Chapter
 - **Standalone Statement Blocks:** Axioms, definitions, lemmas, propositions, theorems, and corollaries are set apart in centered LaTeX blocks. These blocks distinguish the most important facts from the rest of the paragraph and serve as rapid-recall anchors during later consultation.
 - **Collapsible Intuition and Example Callouts:** Intuitive analogies and high-level worked examples are housed inside toggleable callouts. This separation keeps the deductive narrative uncluttered while allowing the reader to expand concrete perspectives whenever additional intuition is desired.
-- **Dedicated Proof Pages and Formal Verification:** Every lemma, proposition, theorem, and corollary is accompanied by a complete derivation stored in the module's *Proofs and Derivations* folder and linked directly beneath its statement block. Keeping derivations separate prevents visual clutter in the main chapter page while upholding the repository's commitment to zero hidden abstraction—no claim is dismissed as obvious or left unverified. As documented in [[The Quant's Bible]], these derivations are formally verified in Lean 4, with the Lean 4 code being stored in a separate GitHub repository. 
+- **Dedicated Proof Pages and Formal Verification:** Every lemma, proposition, theorem, and corollary is accompanied by a complete derivation stored in the module's *Proofs and Derivations* folder and linked directly beneath its statement block. Keeping derivations separate prevents visual clutter in the main chapter page while upholding the repository's commitment to zero hidden abstraction—no claim is dismissed as obvious or left unverified. As documented in [[The Quant's Bible|home page]], these derivations are formally verified in Lean 4, with the Lean 4 code being stored in the same [repository](https://github.com/slacker021/quant_bible_notes) as the markdown chapters and proofs.
 - **Backlinks and Deductive Trails:** Chapters make extensive use of internal backlinks. The reader is encouraged to follow these links whenever a previously established result is invoked, tracing any theorem's lineage all the way back to its foundational axioms.
 
 ### Primary and Secondary Citations
@@ -89,7 +89,7 @@ Because this volume is not bound to an academic calendar, the reader is encourag
 - **Targeted Reference:** Intended for seasoned researchers revisiting a specific analytical tool—such as Darboux's theorem, Taylor's remainder, or the implicit function theorem. Navigate directly via the linked chapter outline above and rely on the statement blocks and backlinks to recover exact hypotheses and edge cases.
 
 ### Learning Aids and Analogue Comprehension
-Aside from pen and paper, no external tools are required to digest this volume. In fact, the use of graphing calculators, computer algebra systems, and other software is strongly discouraged. While computational tools hold an essential place in applied research and elsewhere in this repository, relying on them while first internalizing real analysis short-circuits undermines reasoning by obscuring how hypotheses govern behavior.
+Aside from pen and paper, no external tools are required to digest this volume. In fact, the use of graphing calculators, computer algebra systems, and other software is strongly discouraged. While computational tools hold an essential place in applied research and elsewhere in this repository, relying on them while first internalizing real analysis short-undermines reasoning by obscuring how hypotheses govern behavior.
 
 Relevant figures are provided directly within the text using Easy-Tikz. These minimalist diagrams are rendered to harmonize with the repository's *Noir Void* aesthetic, clarifying analytical relationships without visual strain. This may reduce the need for the reader to utilize an external graphing utility, especially if the reader does not have easy access to these tools. 
 
@@ -100,3 +100,7 @@ The reader is encouraged to adopt a deliberate, unhurried, and contemplative pac
 
 ### Substantive Examples Over Toy Exercises
 Rather than appending repetitive drill sets or artificial toy problems, this volume uses high-level worked examples drawn from various scientific disciplines. These examples illustrate the interdisciplinary reach of real analysis while remaining strictly within the logical scope of the chapter in which they appear. The reader is encouraged to engage with them actively—verify intermediate steps independently, perturb parameters, relax hypotheses to see where conclusions break down, and test special or boundary cases on paper.
+
+---
+# Lean 4 Support
+In addition to the standard markdown proofs, [Lean 4](https://lean-lang.org/) implementations of said derivations are also provided in the same [GitHub repository](https://github.com/slacker021/quant_bible_notes) that holds all markdown notes. These interactive proofs provide additional verification, and it is encouraged that readers experiment with said interactive theorem solver. 
