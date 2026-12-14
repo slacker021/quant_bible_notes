@@ -1,0 +1,30 @@
+# A Note on Pedagogy
+The [[The Quant's Bible (Abstract)|Quant's Bible]] is not a typical research or software development project, which usually has a definitive ending. While a project with a definitive ending can have a legacy, usually in the form of citations or it being used to construct another project, the original project itself effectively stops "growing." By contrast, the Quant's Bible does not follow this traditional structure of having a definitive stop to the content that is added. Instead, it is an open-ended repository of knowledge that contains interconnected information related to Mathematics, Computer Science, Statistics, and Financial Economics—with Financial Economics introducing contemporary topics in general neoclassical and behavioral economic thinking, and combining information from the previous three core research interests. 
+
+The Quant's Bible is basically a collection of interrelated monographs that build on one another. 
+
+### Generality Over Specialization
+One key pedagogical pillar the Quant's Bible is built around is generalization and reusability. The information presented here is not novel, but is instead synthesized using knowledge established and verified before. This style of information dissemination involves timeless content that is designed to work in a wide variety of markets and eras. Thus, the reader will not find entries that are focused on an incredibly niche concept or topic (e.g. A niche derivatives pricing algorithm or an analytical method used to allocate resources in a bizarre economic scenario). 
+
+Thus, this repository includes monographs that are very general. There is no single research interest or topic that dominates this repository. Instead, it feels more like an organism that naturally mutates depending on its surrounding environment. While one generation of the organism may look very different from another, the genetic lineage provides the overall mutation history. Ergo, this is a bottom-up style of intellectual exploration, where one major topic naturally leads to another. This is effectively the antithesis of top-down education usually enforced by university programs and bootcamps. 
+
+It is because of this generality that some topics in this repository may even be viewed as "abstract" or not "practical." In a traditional bootcamp dedicated to producing quants who can immediately make money in markets, this is understandable. However, this collection of monographs was not designed as traditional learning material, but a series of timeless truths that explore quantitative finance from an interdisciplinary perspective. 
+
+---
+# General Monographic Structure
+The overall structure consists of *volumes, modules, and, chapters*—with there being additional features, such as *appendices*. 
+
+### Volume
+A volume constitutes a single monograph, with multiple volumes related to broadly the same topic being a *series*. As [[Using Reference Material|mentioned]] before, a single volume is based on the volume of another person or group's work. Said work constitutes a primary source, which provides the overall framework (chronological order of topics) of the volume and the stuff that is going to be discussed.
+
+### Module 
+Each volume is composed of modules, where each module contains a subtopic that composes the generalized field of study within the volume. Each module is based on the primary source's own module structure. Additionally, the modules—and by extension, the volume—can use information taken from sources that are not the primary source. These come in the form of secondary sources, which complement the primary source by providing additional information the primary source lacks or alternative explanations for the primary source's explanations deemed to be of low quality. 
+
+### Chapter
+Each module is composed of at least a single or multiple chapters. While the volume—along with its modules—are the folders that help organize the monograph, the chapters contain the actual information the reader absorbs. Each chapter is a markdown file that can be configured to hold LaTeX code, [[Easy-Tikz Figures|Easy-Tikz]] blocks, and other code/text blocks. Additionally, a chapter can [[Bad Writing Practices|implicitly quote]] a previous chapter using backlinks. Said backlinks can help make the content feel better connected, and enables the reader to trace where the foundational information used for the chapter comes from. 
+
+### Appendix
+While volumes, modules, and chapters are what a single monograph is expected to have, there may be additional markdown files that further complement the monograph. These files are added into a dedicated *Appendix* folder. Examples of these include, but are not limited to: 
+- **Volume Abstract:** A volume may include a *volume abstract*, which is the non-academic version of a course syllabus. This contains a broad description of the volume, prerequisite information taken from other volumes, the primary reference used, how the modules are structured, and advice on how a reader is to parse the volume. 
+- **Prologue:** The very first volume of a series may include a *prologue*, which is a markdown file that provides a friendly exposition or primer for what the reader is to expect. This is different from the volume abstract as it is somewhat less formal and may even contain anecdotes. This basically eases the reader in, and may even informally explain what the series tries to dive into. 
+- **Citations:** To give credit where it is due, both the primary and secondary works are cited. Said source can be cited generally—which means that it has an overarching influence on the overall volume—or per module's chapter—which means that it influences that specific chapter. In addition to being a form of credit, these also act as further readings should the reader be more interested in seeing a specific topic be covered in greater detail or explained in a different manner. The sources do not follow any academic citation format formally recognized, but instead follows a custom format that is simpler. 
