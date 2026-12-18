@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # The Concept of a Set
-Building directly upon the principles [[Chapter 1 - Basic Rules of Logic|propositional logic and deductive inference]], *set theory* serves as the structural foundation of the mathematical sciences. Nearly every mathematical object and relational system is formally constructed from sets that have specific operational axioms.
+Building directly upon the principles of [[Chapter 1 - Basic Rules of Logic|propositional logic and deductive inference]], *set theory* serves as the structural foundation of the mathematical sciences. Nearly every mathematical object and relational system is formally constructed from sets that have specific operational axioms.
 
 The initial intuitive formulation of a set, credited to *Georg Cantor*, provides an accessible starting point:
 $$
@@ -14,7 +14,7 @@ $$
 $$
 
 >[!info]+ Remark: Starting Somewhere
->The level of rigor and ambiguity present in the naive definition of a set may appear to be somewhat vague, which is valid because a naive/intuitive definition may leave logical gaps that make it difficult to interpret properly. A more rigorous and less ambiguous definition can be constructed but doing so is far beyond the scope of this repository's treatment of real analysis. Nevertheless, more properties of sets may be explored in other aspects of the mathematical sciences.
+>The naive definition of a set may appear vague, which is valid because a naive/intuitive definition may leave logical gaps that make it difficult to interpret properly. A more rigorous and less ambiguous definition can be constructed, but doing so is beyond the scope of this repository's treatment of real analysis. Nevertheless, more properties of sets may be explored in other aspects of the mathematical sciences.
 
 If $x$ is an object and $P$ is a *unary predicate*, a property or condition, the expression $P(x)$ asserts that $x$ satisfies property $P$. In naive set theory, the collection of all objects satisfying property $P$ is denoted by:
 $$
@@ -32,44 +32,46 @@ The objects comprising a set are termed its *elements* or *members*. If a set is
 >[!danger]+ Intuition: Axiomatic Restraint
 >Cantor's intuitive definition assumes unrestricted comprehension, where any conceivable property $P(x)$ automatically defines a valid set. In unconstrained settings, this assumption collapses into severe logical contradictions, most notably *Bertrand Russell*'s Paradox. 
 >
->Consider the property of a set not being a member of itself: $P(x) := (x \notin x)$. If the collection $R := \{x \mid x \notin x\}$ is formed, two implications are immediately considered $R \in R$:
+>Consider the property of a set not being a member of itself: $P(x) := (x \notin x)$. If the collection $R := \{x \mid x \notin x\}$ is formed, two implications are immediately considered regarding whether $R \in R$:
 >- If $R \in R$, then by definition $R$ must satisfy the condition of membership, meaning $R \notin R$, a contradiction.
 >- If $R \notin R$, then $R$ satisfies the defining property, requiring that $R \in R$, equally a contradiction.
 >
->In algorithmic database design, an analogous defect occurs when a query is permitted to reference an unbounded and self-referential domain without constraint—such as an execution rule that acts upon all rules that do not trigger themselves. To establish a solid foundation for analysis, mathematics requires an axiomatic framework, such as the *Zermelo-Fraenkel set theory* formulated by *Ernst Zermelo* and *Adolf Fraenkel*, that forbids unrestricted comprehension. In this formal framework, sets cannot be conjured from arbitrary verbal definitions; they can only be constructed from existing sets through bounded operations.
+>In algorithmic database design, an analogous defect occurs when a query is permitted to reference an unbounded and self-referential domain without constraint—such as an execution rule that acts upon all rules that do not trigger themselves.
+>
+>To establish a solid foundation for analysis, mathematics requires an axiomatic framework, such as the *Zermelo-Fraenkel set theory* formulated by *Ernst Zermelo* and *Adolf Fraenkel*, that forbids unrestricted comprehension. In this formal framework, sets cannot be conjured from arbitrary verbal definitions; they can only be constructed from existing sets through bounded operations.
 
 ### The Inclusion Relation
 Set theory utilizes standardized relational symbols to express belonging, containment, and quantification:
 - The expression $x \in X$ asserts that object $x$ is an element of set $X$. Conversely, $x \notin X$ asserts that $x$ is not an element of set $X$.
 - Formal propositions deploy the universal quantifier $\forall$ ("for all", "for every", or "for each") and the existential quantifier $\exists$ ("there exists" or "there is at least one").
-- Two sets $A$ and $B$ are defined to be **equal** ($A = B$) if and only if they possess identical elements:
+- Two sets $A$ and $B$ are defined to be *equal* ($A = B$) if and only if they possess identical elements:
 $$
 \begin{gather}
-(A = B) \iff \forall x ((x \in A) \iff (x \in B)) \tag{4}
+(A = B) \iff \forall x ((x \in A) \iff (x \in B)) \tag{2}
 \end{gather}
 $$
 - Set $A$ is a *subset* of set $B$, denoted $A \subseteq B$ (or $A \subset B$), if every element of $A$ is also an element of $B$:
 $$
 \begin{gather}
-(A \subseteq B) \iff \forall x ((x \in A) \implies (x \in B)) \tag{5}
+(A \subseteq B) \iff \forall x ((x \in A) \implies (x \in B)) \tag{3}
 \end{gather}
 $$
 - If $A \subseteq B$ and $A \neq B$, then $A$ is designated a *proper subset* of $B$, denoted $A \subsetneq B$. When $A \subseteq B$, set $B$ is termed the *superset* of $A$.
-- From step 4 and step 5, two sets are equal if and only if mutual inclusion holds:
+- From step 2 and step 3, two sets are equal if and only if mutual inclusion holds:
 $$
 \begin{gather}
-(A = B) \iff (A \subseteq B) \wedge (B \subseteq A) \tag{6}
+(A = B) \iff (A \subseteq B) \wedge (B \subseteq A) \tag{4}
 \end{gather}
 $$
 - The unique set containing no elements is designated the *empty set*, denoted $\emptyset$. It can be formally defined using any self-contradictory property, such as:
 $$
 \begin{gather}
-\emptyset := \{x \in M \mid x \neq x\} \tag{7}
+\emptyset := \{x \in M \mid x \neq x\} \tag{5}
 \end{gather}
 $$
 
 >[!question]+ Application: Inclusion as Filtering and Portfolio Composition
->Set equality is governed entirely by content rather than label or order. In portfolio management, a fund's holdings are invariant to the order in which execution tickets are generated; if Portfolio $A$ and Portfolio $B$ contain identical securities in identical quantities, they are the identical economic vehicle. 
+>Set equality is governed entirely by content rather than label or order. In portfolio management, a fund's holdings are invariant to the order in which execution tickets are generated; if Portfolio $A$ and Portfolio $B$ contain identical securities in identical quantities, they are the same economic vehicle. 
 >
 >The relation $A \subseteq B$ reflects an investment mandate restriction: the investable universe of high-grade corporate debt ($A$) is a subset of the broader global fixed-income universe ($B$). Equality is verified by establishing mutual containment: proving that every asset satisfying criterion $A$ satisfies criterion $B$, and vice versa.
 
@@ -106,11 +108,6 @@ C_M(A) := \{x \in M \mid x \notin A\}
 \end{gather}
 $$
 
->[!question]+ Application: Boolean Logic Mapped to Sample Spaces and Market States
->Set operations correspond directly to the basic logical connectives:
->- **Union ($A \cup B$):** Corresponds to the logical disjunction $\lor$. In financial econometrics, if state $A$ denotes a domestic sovereign default and state $B$ denotes a banking liquidity crisis, $A \cup B$ encompasses all scenario paths where at least one systemic crisis materializes.
->- **Intersection ($A \cap B$):** Corresponds to the logical conjunction $\wedge$. This isolates the compound shock: the market regime where sovereign default and banking liquidity collapse occur concurrently.
->- **Difference ($A \setminus B$) and Complement ($A^c$):** Corresponds to conditional exclusion and negation $\neg$. The complement $A^c$ encompasses all benign macroeconomic states where sovereign default is avoided. The algebra of sets provides the exact logical grammar used to partition state spaces and isolate mutually exclusive outcomes.
 
 ---
 # Fundamental Axioms of Set Theory
@@ -131,7 +128,7 @@ $$
 
 The *Principle of Separation* resolves the paradoxes of naive set theory: a property $P$ cannot create a set from the entire universe of mathematical objects, but instead, it can only extract a subset from an already existing set $A$.
 
-A direct and immediate consequence of the Axiom of Separation is that the empty set is a subset of every set:
+An immediate consequence of the axiom of extensionality—or vacuous truthis that the empty set is a subset of every set:
 $$
 \begin{gather}
 \textbf{Proposition: The Empty Set as a Universal Subset} \\[5mm]
@@ -154,7 +151,7 @@ $$
 By combining the axiom of separation with the axiom of union, the arbitrary intersection of a nonempty family of sets $\mathcal{M}$ is rigorously defined as:
 $$
 \begin{gather}
-\bigcap \mathcal{M} := \left\{x \in \bigcup \mathcal{M} \ \middle|\ \forall X ((X \in \mathcal{M}) \implies (x \in X))\right\} \tag{10}
+\bigcap \mathcal{M} := \left\{x \in \bigcup \mathcal{M} \ \middle|\ \forall X ((X \in \mathcal{M}) \implies (x \in X))\right\} \tag{6}
 \end{gather}
 $$
 
@@ -262,8 +259,8 @@ $$
 >- **Breaching a Composite Risk Threshold:** Suppose a trading desk is required to maintain leverage within a designated set of compliant states ($A$) and counterparty concentration within an approved mandate ($B$). Safe operation requires satisfying both conditions simultaneously: $A \cap B$. A mandate violation occurs in the complement:
 >$$
 >\begin{gather}
->C_M(A \cap B) = C_M(A) \cup C_M(B) \tag{11}
+>C_M(A \cap B) = C_M(A) \cup C_M(B) \tag{7}
 >\end{gather}
 >$$
->By step 11, to enter distress, the desk does not need to violate both constraints simultaneously; failing at least one condition ($C_M(A)$ or $C_M(B)$) immediately triggers a compliance breach.
->- **Preserving the Inclusion Order under Complementation:** The second relation in the complementation lemma demonstrates order-reversal: if high-yield debt ($A$) is a subset of corporate debt ($B$), then non-corporate assets ($C_M(B)$) are necessarily a subset of non-high-yield assets ($C_M(A)$). Eliminating a broad category automatically excludes all of its subdivisions.
+>By step 7, to enter distress, the desk does not need to violate both constraints simultaneously; failing at least one condition ($C_M(A)$ or $C_M(B)$) immediately triggers a compliance breach.
+>- **Reversing the Inclusion Order under Complementation:** The second relation in the complementation lemma demonstrates order-reversal: if high-yield debt ($A$) is a subset of corporate debt ($B$), then non-corporate assets ($C_M(B)$) are necessarily a subset of non-high-yield assets ($C_M(A)$). Eliminating a broad category automatically excludes all of its subdivisions.

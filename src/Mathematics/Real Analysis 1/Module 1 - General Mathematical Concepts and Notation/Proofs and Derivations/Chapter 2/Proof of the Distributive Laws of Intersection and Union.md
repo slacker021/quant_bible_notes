@@ -1,13 +1,13 @@
 ---
 dg-publish: true
 ---
-Let $M$ be an ambient set, and let $A$, $B$, and $C$ be arbitrary subsets of $M$.
+Let $M$ be an ambient set—and let $A$, $B$, and $C$ be ambient subsets of $M$.
 
 ---
 # Proposition 1
 
 ### Forward Inclusion
-If $A \cap (B \cup C) = \emptyset$, the inclusion holds vacuously because the [[Proof that the Empty Set is the Subset of Any Set|empty set is a subset of any set]]. Otherwise, let $x \in A \cap (B \cup C)$. By the [[Chapter 2 - Naive Set Theory|definition of set intersection]]:
+Let $x \in A \cap (B \cup C)$. By the [[Chapter 2 - Naive Set Theory|definition of set intersection]]:
 $$
 \begin{gather}
 x \in A \quad \wedge \quad x \in (B \cup C) \tag{1}
@@ -34,7 +34,7 @@ A \cap (B \cup C) \subseteq (A \cap B) \cup (A \cap C) \tag{4}
 $$
 
 ### Reverse Inclusion
-If $(A \cap B) \cup (A \cap C) = \emptyset$, the inclusion holds vacuously. Otherwise, let $x \in (A \cap B) \cup (A \cap C)$. By the definition of set union:
+Let $x \in (A \cap B) \cup (A \cap C)$. By the definition of set union:
 $$
 \begin{gather}
 x \in (A \cap B) \quad \lor \quad x \in (A \cap C) \tag{5}
@@ -109,7 +109,7 @@ $$
 x \in (A \cup B) \quad \wedge \quad x \in (A \cup C) \tag{15}
 \end{gather}
 $$
-To determine the membership of $x$, apply the law of excluded middle to the proposition $x \in A$:
+To determine the membership of $x$, apply the law of excluded middle—which states that for any proposition $p$, either $p$ or its negation $\neg p$ is true—to the proposition $x \in A$:
 $$
 \begin{gather}
 \text{Case 1: If } x \in A, \text{ then by the definition of the set union, } x \in A \cup (B \cap C). \\[3.5mm]

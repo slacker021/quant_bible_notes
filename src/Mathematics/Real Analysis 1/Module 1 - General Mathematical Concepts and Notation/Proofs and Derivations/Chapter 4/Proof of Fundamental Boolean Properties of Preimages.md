@@ -10,7 +10,7 @@ Assume that $A' \subseteq B'$. If $f^{-1}(A') = \emptyset$ (which occurs in part
 Otherwise, suppose $f^{-1}(A') \neq \emptyset$, and let $x \in f^{-1}(A')$ be an arbitrary element. Since $f: X \to Y$ is a mapping, $f(x) \in Y$ whenever $x \in X$; invoking the [[Chapter 4 - Functions and Cardinality|definition of the preimage]] yields:
 $$
 \begin{gather}
-x \in f^{-1}(A') \implies x \in X \text{ and } f(x) \in A' \tag{1}
+x \in f^{-1}(A') \iff x \in X \text{ and } f(x) \in A' \tag{1}
 \end{gather}
 $$
 Because $A' \subseteq B'$ and $f(x) \in Y$ is well-defined by step 1, subset inclusion yields:

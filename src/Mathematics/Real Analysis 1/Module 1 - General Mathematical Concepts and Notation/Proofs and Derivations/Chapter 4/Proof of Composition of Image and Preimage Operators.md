@@ -5,7 +5,7 @@ Let $f: X \to Y$ be a mapping, let $A \subseteq X$, and let $B' \subseteq Y$.
 
 ---
 # Proposition 1
-If $A = \emptyset$ (in particular when $X = \emptyset$), the inclusion $\emptyset \subseteq f^{-1}(f(\emptyset))$ holds vacuously because the empty set is a subset of every set. Assume therefore that $A \neq \emptyset$, and let $x \in A$ be an arbitrary element. Because $A \subseteq X$, it follows that $x \in X$, so $f(x) \in Y$ is well-defined; by the definition of the [[Chapter 4 - Functions and Cardinality|direct image]], $f(A) = \{f(a) \mid a \in A\} \subseteq Y$, and hence:
+Assume that $A \neq \emptyset$, and let $x \in A$ be an arbitrary element. Because $A \subseteq X$, it follows that $x \in X$, so $f(x) \in Y$ is well-defined; by the definition of the [[Chapter 4 - Functions and Cardinality|direct image]], $f(A) = \{f(a) \mid a \in A\} \subseteq Y$, and hence:
 $$
 \begin{gather}
 x \in X \quad \text{and} \quad f(x) \in f(A) \tag{1}
@@ -38,9 +38,7 @@ $$
 
 ---
 # Proposition 2
-Consider first the boundary case in which $f(f^{-1}(B')) = \emptyset$ (which encompasses $X = \emptyset$, $B' = \emptyset$, and $f^{-1}(B') = \emptyset$). Because the empty set is a subset of every set, the inclusion $f(f^{-1}(B')) \subseteq B'$ holds vacuously.
-
-Suppose now that $f(f^{-1}(B')) \neq \emptyset$, and let $y \in f(f^{-1}(B'))$ be an arbitrary element. By the [[Chapter 4 - Functions and Cardinality|definition of the direct image]], there exists at least one element $x \in f^{-1}(B') \subseteq X$ such that:
+Suppose that $f(f^{-1}(B')) \neq \emptyset$, and let $y \in f(f^{-1}(B'))$ be an arbitrary element. By the [[Chapter 4 - Functions and Cardinality|definition of the direct image]], there exists at least one element $x \in f^{-1}(B') \subseteq X$ such that:
 $$
 \begin{gather}
 f(x) = y \tag{6}

@@ -21,7 +21,7 @@ $$
 y = f(x) \in f(f^{-1}(B')) \tag{2}
 \end{gather}
 $$
-Because $y \in B'$ was arbitrary (with the inclusion holding vacuously when $B' = \emptyset$), step 2 establishes that:
+Because $y \in B'$ was arbitrary, step 2 establishes that:
 $$
 \begin{gather}
 B' \subseteq f(f^{-1}(B')) \tag{3}
@@ -54,7 +54,7 @@ $$
 Y = f(f^{-1}(Y)) \subseteq f(X) \subseteq Y \implies f(X) = Y \tag{7}
 \end{gather}
 $$
-Because $f(X) = Y$, every element $y \in Y$ belongs to $f(X)$ and therefore possesses at least one antecedent $x \in X$ satisfying $f(x) = y$ (holding vacuously when $Y = \emptyset$). Hence, $f$ is surjective, and both directions of the equivalence are established.
+Because $f(X) = Y$, every element $y \in Y$ belongs to $f(X)$ and therefore possesses at least one antecedent $x \in X$ satisfying $f(x) = y$. Hence, $f$ is surjective, and both directions of the equivalence are established.
 
 ---
 # Proposition 2
@@ -62,7 +62,7 @@ Because $f(X) = Y$, every element $y \in Y$ belongs to $f(X)$ and therefore poss
 ### Necessity
 Assume that $f: X \to Y$ is bijective. Because $f$ is surjective, the [[#Proposition 1|surjectivity criterion]] guarantees that $f(f^{-1}(B')) = B'$ for all $B' \subseteq Y$.
 
-Now let $A \subseteq X$ be an arbitrary subset. By the [[Proof of Composition of Image and Preimage Operators|expansion bound]], the inclusion $A \subseteq f^{-1}(f(A))$ holds for any mapping $f$. To establish the reverse inclusion $f^{-1}(f(A)) \subseteq A$ (which holds vacuously if $f^{-1}(f(A)) = \emptyset$, such as when $A = \emptyset$ or $X = \emptyset$), let $x \in f^{-1}(f(A))$ be an arbitrary element. By the definition of the preimage:
+Now let $A \subseteq X$ be an arbitrary subset. By the [[Proof of Composition of Image and Preimage Operators|expansion bound]], the inclusion $A \subseteq f^{-1}(f(A))$ holds for any mapping $f$. To establish the reverse inclusion $f^{-1}(f(A)) \subseteq A$, let $x \in f^{-1}(f(A))$ be an arbitrary element. By the definition of the preimage:
 $$
 \begin{gather}
 f(x) \in f(A) \tag{8}
@@ -96,7 +96,7 @@ $$
 ### Sufficiency
 Assume that $f^{-1}(f(A)) = A$ for all $A \subseteq X$ and $f(f^{-1}(B')) = B'$ for all $B' \subseteq Y$. Because $f(f^{-1}(B')) = B'$ holds for all $B' \subseteq Y$, the [[#Proposition 1|surjectivity criterion]] confirms that $f$ is surjective.
 
-To establish injectivity (which holds vacuously when $X = \emptyset$, where surjectivity also forces $Y = \emptyset$), let $x_1, x_2 \in X$ satisfy:
+To establish injectivity, let $x_1, x_2 \in X$ satisfy:
 $$
 \begin{gather}
 f(x_1) = f(x_2) \tag{13}

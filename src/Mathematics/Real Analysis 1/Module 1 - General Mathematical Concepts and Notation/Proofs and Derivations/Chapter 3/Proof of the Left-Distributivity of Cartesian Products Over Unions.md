@@ -7,7 +7,7 @@ Let $X, Y,$ and $Z$ be arbitrary sets.
 # Method 1 (Mutual Subset Inclusion)
 
 ### Forward Inclusion
-If $(X \times Y) \cup (Z \times Y) = \emptyset$, the inclusion holds vacuously. Otherwise, every element of $(X \times Y) \cup (Z \times Y)$ is an ordered pair by the definition of the Cartesian product; let $(a, b) \in (X \times Y) \cup (Z \times Y)$ be an arbitrary element. By the definition of the [[Chapter 2 - Naive Set Theory|set union]], 
+Otherwise, every element of $(X \times Y) \cup (Z \times Y)$ is an ordered pair by the definition of the Cartesian product; let $(a, b) \in (X \times Y) \cup (Z \times Y)$ be an arbitrary element. By the definition of the [[Chapter 2 - Naive Set Theory|set union]], 
 $$
 \begin{gather}
 (a, b) \in X \times Y \quad \lor \quad (a, b) \in Z \times Y \tag{1}
@@ -32,7 +32,7 @@ $$
 $$
 
 ### Reverse Inclusion
-If $(X \cup Z) \times Y = \emptyset$, the inclusion holds vacuously. Otherwise, every element of $(X \cup Z) \times Y$ is an ordered pair by the definition of the Cartesian product; let $(a, b) \in (X \cup Z) \times Y$ be an arbitrary element. By the definition of the Cartesian product: 
+Otherwise, every element of $(X \cup Z) \times Y$ is an ordered pair by the definition of the Cartesian product; let $(a, b) \in (X \cup Z) \times Y$ be an arbitrary element. By the definition of the Cartesian product: 
 $$
 \begin{gather}
 a \in (X \cup Z) \quad \wedge \quad b \in Y \tag{4}

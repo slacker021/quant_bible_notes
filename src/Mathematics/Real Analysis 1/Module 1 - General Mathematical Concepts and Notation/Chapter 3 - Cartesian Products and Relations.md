@@ -41,11 +41,11 @@ The Cartesian product, named after *René Descartes*, is fundamentally non-commu
 >[!danger]+ Intuition: The Directional Encryption of Coordinates
 >In ordinary set theory, brackets signify unranked membership: $\{x, y\}$ is identical to $\{y, x\}$. To establish an ordered coordinate system without adding ad-hoc primitives to set theory, Kuratowski devised an internal encryption scheme: the first coordinate is distinguished by being placed inside a dedicated singleton set $\{x\}$, while both coordinates are placed inside the accompanying doubleton $\{x, y\}$. 
 >
->An intuitive and applied way of thinking about this is with how geographical maps work. A two-dimensional map may contain streets, landmarks, and a compass for direction. However, the reader of the map requires a precise convention to specify the location of a particular place on the map. Cartographers achieve this by providing ordered geographic coordinates: the *x-coordinate* specifies the horizontal position and the *y-coordinate* specifies the vertical position, so that reversing the pair designates an entirely different location.
+>Geographical maps provide an intuitive illustration of this convention. A two-dimensional map may contain streets, landmarks, and a compass for direction, yet specifying a particular location requires a precise convention. Cartographers achieve this by providing ordered geographic coordinates: the *x-coordinate* specifies the horizontal position and the *y-coordinate* specifies the vertical position, so that reversing the pair designates an entirely different location.
 
 To rigorously justify the set-theoretic existence of the Cartesian product without relying on unrestricted comprehension, the *power set* $\mathcal{P}(X) := \{A \mid A \subseteq X\}$ guaranteed by the [[Chapter 2 - Naive Set Theory|Axiom of the Power Set]] in Zermelo-Fraenkel set theory is utilized. This construct provides the necessary bounding universe for the Cartesian product. If $x \in X$ and $y \in Y$, then both $x$ and $y$ are members of the union $X \cup Y$. Consequently, the singleton $\{x\}$ and the doubleton $\{x, y\}$ are subsets of $X \cup Y$, which establishes that $\{x\} \in \mathcal{P}(X \cup Y)$ and $\{x, y\} \in \mathcal{P}(X \cup Y)$.
 
-Because the Kuratowski pair $(x, y) = \{\{x\}, \{x, y\}\}$ is a collection whose elements belong to $\mathcal{P}(X \cup Y)$, the pair itself is a subset of $\mathcal{P}(X \cup Y)$, which renders the ordered pair an element of the iterated power set: $(x, y) \in \mathcal{P}(\mathcal{P}(X \cup Y))$. Invoking the Principle of Separation, the Cartesian product is formalized as a validated subset of this overarching universe:
+Because the Kuratowski pair $(x, y) = \{\{x\}, \{x, y\}\}$ is a collection whose elements belong to $\mathcal{P}(X \cup Y)$, the pair itself is a subset of $\mathcal{P}(X \cup Y)$, which renders the ordered pair an element of the iterated power set: $(x, y) \in \mathcal{P}(\mathcal{P}(X \cup Y))$. Invoking the [[Chapter 2 - Naive Set Theory|Principle of Separation]], the Cartesian product is formalized as a validated subset of this overarching universe:
 $$
 \begin{gather}
 X \times Y := \{z \in \mathcal{P}(\mathcal{P}(X \cup Y)) \mid \exists x \in X, \exists y \in Y \text{ such that } z = (x, y)\} \tag{1}
@@ -76,7 +76,7 @@ $$
 >\right\} \tag{3}
 >\end{gather}
 >$$
->By the Fundamental Contract of Ordered Coordinates, $(\text{Passive}, \text{Low}) \neq (\text{Low}, \text{Passive})$. Because $X$ and $Y$ are disjoint, step 2 and step 3 share no common elements: $(X \times Y) \cap (Y \times X) = \emptyset$, illustrating why $X \times Y \neq Y \times X$.
+>By the Fundamental Contract of Ordered Coordinates, $(\text{Passive}, \text{Low}) \neq (\text{Low}, \text{Passive})$. Because $X$ and $Y$ are disjoint, (2) and (3) share no common elements: $(X \times Y) \cap (Y \times X) = \emptyset$, illustrating why $X \times Y \neq Y \times X$.
 
 ---
 # Relations
@@ -183,7 +183,7 @@ $$
 >[!info]+ Remark: The Power Set Inclusion Poset
 >For any ambient set $M$ containing at least two distinct elements $a \neq b$, the power set $\mathcal{P}(M)$ equipped with the [[Chapter 2 - Naive Set Theory|subset inclusion relation]] $\subseteq$ forms a canonical partial order $(\mathcal{P}(M), \subseteq)$:
 >- **Reflexivity:** $A \subseteq A$ for every $A \in \mathcal{P}(M)$.
->- **Antisymmetry:** $(A \subseteq B) \wedge (B \subseteq A) \implies A = B$ by the Principle of Extensionality.
+>- **Antisymmetry:** $(A \subseteq B) \wedge (B \subseteq A) \implies A = B$ by the [[Chapter 2 - Naive Set Theory|Principle of Extensionality]].
 >- **Transitivity:** $(A \subseteq B) \wedge (B \subseteq C) \implies A \subseteq C$.
 >
 >However, $(\mathcal{P}(M), \subseteq)$ is not a total order: the singleton subsets $\{a\}$ and $\{b\}$ satisfy neither $\{a\} \subseteq \{b\}$ nor $\{b\} \subseteq \{a\}$, rendering them mutually incomparable.
@@ -197,7 +197,7 @@ $$
 >(a_1, a_2) \preceq_{\text{lex}} (b_1, b_2) \iff (a_1 \neq b_1 \wedge a_1 \preceq_1 b_1) \lor (a_1 = b_1 \wedge a_2 \preceq_2 b_2) \tag{4}
 >\end{gather}
 >$$
->By step 4, every pair of coordinate tuples in $X_1 \times X_2$ becomes comparable, transforming the multi-attribute product space into a totally ordered set.
+>By (4), every pair of coordinate tuples in $X_1 \times X_2$ becomes comparable, transforming the multi-attribute product space into a totally ordered set.
 
 ---
 # Useful Properties of Cartesian Products

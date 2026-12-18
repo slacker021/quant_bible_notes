@@ -1,14 +1,12 @@
 ---
 dg-publish: true
 ---
-Let $E$ be an arbitrary set, and let $\emptyset$ denote the empty set.
+Let $E$ and $M$ be arbitrary sets, and let $\emptyset$ denote the empty set.
 
----
-# Direct Method (Vacuous Truth)
 By the formal definition of the empty set, $\emptyset$ contains no elements: 
 $$
 \begin{gather}
-\forall x \, (x \notin \emptyset) \tag{1}
+\forall x \, (x \notin \emptyset), \text{ where } x = x \text{ and } \emptyset : = \{x \in M \mid x \neq x  \} \tag{1}
 \end{gather}
 $$
 By the definition of subset inclusion, a set $A$ is a subset of a set $B$, denoted $A \subseteq B$, if and only if every element belonging to $A$ also belongs to $B$:
@@ -35,30 +33,6 @@ $$
 \emptyset \subseteq E \tag{5}
 \end{gather}
 $$
----
-# Indirect Method (Proof by Contradiction)
-Assume the negation of the conclusion:
 $$
-\begin{gather}
-\emptyset \not\subseteq E \tag{6}
-\end{gather}
+\textbf{Q.E.D}
 $$
-By step 3 and the logical negation of universal implication, step 6 requires the existence of at least one witness object $x_0$ such that: 
-$$
-\begin{gather}
-x_0 \in \emptyset \quad \wedge \quad x_0 \notin E \tag{7}
-\end{gather}
-$$
-However, universal instantiation of step 1 at $x_0$ yields:
-$$
-\begin{gather}
-x_0 \notin \emptyset \tag{8}
-\end{gather}
-$$
-Combining the first conjunct of step 7 with step 8 produces the logical contradiction $x_0 \in \emptyset \wedge x_0 \notin \emptyset$. Consequently, the hypothesis in step 6 is false, and the empty set is a subset of the arbitrary set $E$:
-$$
-\begin{gather}
-\emptyset \subseteq E \tag{9}
-\end{gather}
-$$
-$$\textbf{Q.E.D.}$$

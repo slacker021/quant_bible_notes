@@ -118,7 +118,7 @@ $$
 B \subseteq A \cup B \implies f(B) \subseteq f(A \cup B) \tag{16}
 \end{gather}
 $$
-Combining step 15 and step 16 via the [[Proof of Elementary Lemma of Set Complementation|union inclusion property]] yields:
+Combining step 15 and step 16 via the [[Proof of the Inclusion of Cartesian Products|union inclusion property]] yields:
 $$
 \begin{gather}
 f(A) \cup f(B) \subseteq f(A \cup B) \tag{17}
@@ -130,5 +130,4 @@ $$
 f(A \cup B) = f(A) \cup f(B) \tag{18}
 \end{gather}
 $$
-
 $$\textbf{Q.E.D.}$$

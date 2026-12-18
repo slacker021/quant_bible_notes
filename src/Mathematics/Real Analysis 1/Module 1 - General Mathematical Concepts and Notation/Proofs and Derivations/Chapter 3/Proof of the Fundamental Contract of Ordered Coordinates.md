@@ -3,7 +3,7 @@ dg-publish: true
 ---
 Let $x, y, u,$ and $v$ be arbitrary mathematical objects.
 # Sufficiency
-Assume that $(x = u) \wedge (y = v)$. Substituting $u$ for $x$ and $v$ for $y$ directly into the Kuratowski definition of the ordered pair $(x, y)$ yields: 
+Assume that $(x = u) \wedge (y = v)$. Substituting $u$ for $x$ and $v$ for $y$ directly into the Kuratowski definition of the ordered pair $(x, y)$ yields, via the axiom of pairing: 
 $$
 \begin{gather}
 (x, y) = \{\{x\}, \{x, y\}\} = \{\{u\}, \{u, v\}\} \tag{1}
@@ -21,7 +21,6 @@ $$
 (x = u) \wedge (y = v) \implies (x, y) = (u, v) \tag{3}
 \end{gather}
 $$
-
 ---
 # Necessity
 Assume that $(x, y) = (u, v)$. By the Kuratowski definition of ordered pairs, this equality translates to the set identity:
@@ -39,7 +38,7 @@ $$
 \{\{x\}, \{x, y\}\} = \{\{x\}, \{x, x\}\} = \{\{x\}, \{x\}\} = \{\{x\}\} \tag{5}
 \end{gather}
 $$
-By step 4, this forces the right-hand set to collapse to the same singleton: 
+By step 4, this forces the right-hand set to collapse to the same singleton through the axiom of pairing: 
 $$
 \begin{gather}
 \{\{u\}, \{u, v\}\} = \{\{x\}\} \tag{6}
@@ -64,7 +63,7 @@ x = u \quad \wedge \quad y = v \tag{9}
 $$
 
 ### Case 2
-Because $x \neq y$, the set $\{x\}$ contains exactly one element while $\{x, y\}$ contains exactly two distinct elements. Thus, the collection $\{\{x\}, \{x, y\}\}$ contains two distinct member sets:
+Because $x \neq y$, the set $\{x\}$ contains exactly one element while $\{x, y\}$ contains exactly two distinct elements. Thus, the collection $\{\{x\}, \{x, y\}\}$ contains two distinct member sets as per the axiom of pairing:
 $$
 \begin{gather}
 \{x\} \neq \{x, y\} \tag{10}

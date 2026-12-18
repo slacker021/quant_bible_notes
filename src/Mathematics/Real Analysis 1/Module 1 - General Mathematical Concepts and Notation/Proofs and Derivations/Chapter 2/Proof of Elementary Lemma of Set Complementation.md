@@ -7,7 +7,7 @@ Let $M$ be the ambient universal set, and let $A$, $B$, and $S$ be arbitrary sub
 # Lemma 1
 
 ### Forward Direction
-Assume that $(A \subseteq S) \wedge (B \subseteq S)$. If $A \cup B = \emptyset$, then $(A \cup B) \subseteq S$ holds vacuously since the empty set is a subset of every set. Suppose instead that $A \cup B \neq \emptyset$, and let $x \in A \cup B$ be an arbitrary element. By the definition of the set union:
+Assume that $(A \subseteq S) \wedge (B \subseteq S)$. Suppose that $A \cup B \neq \emptyset$, and let $x \in A \cup B$ be an arbitrary element. By the definition of the set union:
 $$
 \begin{gather}
 x \in A \cup B \iff (x \in A) \lor (x \in B) \tag{1}
@@ -28,24 +28,19 @@ $$
 $$
 
 ### Reverse Direction
-Assume that $(A \cup B) \subseteq S$. By the definition of the set union, each constituent set is contained within the union:
+Let $A$, $B$, and $S$ be sets such that:
 $$
-\begin{gather}
-A \subseteq (A \cup B) \quad \wedge \quad B \subseteq (A \cup B) \tag{4}
-\end{gather}
+A \cup B \subseteq S, \text{ where } A \cup B \neq \emptyset \tag{4}
 $$
-By the transitivity of the subset relation (for all $X, Y, Z \subseteq M$, $X \subseteq Y \wedge Y \subseteq Z \implies X \subseteq Z$), combining step 4 with the assumption $(A \cup B) \subseteq S$ yields the reverse implication:
+Now, let $x \in A$ be arbitrary. By definition of set union, $x \in A \cup B$. Since $A \cup B \subseteq S$, it follows that $x \in S$. Thus:
 $$
-\begin{gather}
-(A \cup B) \subseteq S \implies (A \subseteq S) \wedge (B \subseteq S) \tag{5}
-\end{gather}
+A \subseteq S \tag{5}
 $$
-Combining step 3 and step 5 establishes the full equivalence:
+Now, let $y \in B$ be arbitrary. By definition of set union, $y \in A  \cup B$. Since $A \cup B \subseteq S$, it follows that $y \in S$. Thus: 
 $$
-\begin{gather}
-(A \subseteq S) \wedge (B \subseteq S) \iff (A \cup B) \subseteq S \tag{6}
-\end{gather}
+B \subseteq S \tag{6}
 $$
+Combining steps 5 and 6 shows that $A \subseteq S$ and $B \subseteq S$. 
 
 ---
 # Lemma 2
@@ -150,7 +145,7 @@ C_{M}(C_{M}(A)) \subseteq A \tag{21}
 $$
 
 ### Reverse Inclusion
-Let $x \in A$. Because $A \subseteq M$, it follows that $x \in M$. By the law of non-contradiction, the statement $x \in A$ implies that $x \notin A$ is false, which prevents $x$ from satisfying the defining membership condition of $C_M(A)$:
+Let $x \in A$. Because $A \subseteq M$, it follows that $x \in M$. By the law of membership negation, the statement $x \in A$ implies that $x \notin A$ is false, which prevents $x$ from satisfying the defining membership condition of $C_M(A)$:
 $$
 \begin{gather}
 x \notin C_{M}(A) \tag{22}

@@ -178,7 +178,7 @@ $$
 ### Equipotence as an Equivalence Relation
 Let $\mathcal{S}$ be any family of sets. The equipotence relation $\sim$ is an equivalence relation on $\mathcal{S}$, satisfying the [[Chapter 3 - Cartesian Products and Relations|three defining conditions]]:
 - **Reflexivity:** For any set $X$, the *identity mapping* $\operatorname{id}_X: X \to X$ defined by $\operatorname{id}_X(x) := x$ is a bijection, establishing $X \sim X$.
-- **Symmetry:** If $X \sim Y$, there exists a bijection $f: X \to Y$. Its inverse $f^{-1}: Y \to X$ is also a bijection, establishing $Y \sim X$.
+- **Symmetry:** If $X \sim Y$, there exists a bijection $f: X \to Y$. Its inverse $f^{-1}: Y \to X$ is also a bijection, establishing $Y \sim X$. This follows from the necessity direction applied to $g = f^{-1}$ with inverse $f$
 - **Transitivity:** If $X \sim Y$ and $Y \sim Z$, there exist bijections $f: X \to Y$ and $g: Y \to Z$. The composite mapping $g \circ f: X \to Z$ is a bijection, establishing $X \sim Z$.
 Consequently, equipotence partitions any collection of sets into equivalence classes. Each equivalence class represents a distinct *cardinal number* or *cardinality*.
 

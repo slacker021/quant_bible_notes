@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $X$ and $Y$ be sets, and let $f: X \to Y$ be a mapping.
+Let $X$ and $Y$ be sets, and let $f: X \to Y$ be a mapping. For mappings $u: A \to B$ and $v: B \to C$, write $(v \circ u)(a) := v(u(a))$ for pointwise composition, and let $\operatorname{id}_A: A \to A$ denote the identity mapping $\operatorname{id}_A(a) := a$.
 
 **Sufficiency (Existence of a Two-Sided Inverse):** Assume that $f: X \to Y$ is [[Chapter 4 - Functions and Cardinality|bijective]], meaning that $f$ is both surjective and injective. Define the candidate [[Chapter 4 - Functions and Cardinality|inverse mapping]] $g \subseteq Y \times X$ as the binary relation:
 $$
@@ -9,7 +9,7 @@ $$
 g := \{(y, x) \in Y \times X \mid (x, y) \in f\} \tag{1}
 \end{gather}
 $$
-For each element $y \in Y$, the set of associated second coordinates in step 1 is the preimage set:
+For each element $y \in Y$, the set of associated second coordinates in step 1 is the preimage set—where $f^{-1}$ is a function:
 $$
 \begin{gather}
 f^{-1}(\{y\}) = \{x \in X \mid f(x) = y\} \tag{2}

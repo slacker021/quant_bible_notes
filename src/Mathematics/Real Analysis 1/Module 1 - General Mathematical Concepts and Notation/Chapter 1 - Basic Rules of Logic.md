@@ -16,12 +16,14 @@ $$
 >[!danger]+ Intuition: Axioms
 >In an architectural framework, axioms represent the foundational bedrock and the physical laws governing the building site. They are non-negotiable boundaries that must be accepted before any structural design can take place. Attempting to build an analytical mathematical system without axioms is analogous to constructing a skyscraper without securing the bedrock: every subsequent calculation lacks grounding and is vulnerable to collapse.
 >
->Although axioms are accepted without proof or considered self-evident, there is still a lot of debate within the mathematical sciences as to how "low one may go" when it comes to determining what should be considered an axiom. If too many axioms are considered, there is the risk of contradictions emerging within the framework. On the contrary, attempting to prove everything nonstop will lead to nonsensical circular arguments.  
+>Although axioms are accepted without proof or considered self-evident, there remains the debate within mathematical sciences when it comes to determining what should be considered an axiom. If too many axioms are considered, there is the risk of contradictions emerging within the framework. On the contrary, too few axioms makes proving facts challenging. 
 >
 >It is perhaps unsurprising that an axiom in one framework is considered a provable fact in another. 
 
 ### Definitions
-A *definition* assigns a precise and unambiguous meaning to a term, symbol, or object. Definitions are linguistic conventions that establish shared clarity rather than mathematical assertions possessing empirical truth values. When convenient, introducing the definition of a mathematical object is done with $:=$, which denotes "equality by definition." If $A$ is a new notation with an unassigned meaning while $B$ is an established expression with a known meaning, then $A := B$ denotes that $A$ is defined by $B$. Similarly, abbreviations for expressions already defined can be established using $=:$. If $A$ is an extended expression and $B$ is an abbreviation for that expression, then $A =: B$ denotes that $B$ serves as shorthand for $A$:
+A *definition* assigns a precise and unambiguous meaning to a term, symbol, or object. Definitions are linguistic conventions that establish shared clarity rather than mathematical assertions possessing empirical truth values.
+
+When convenient, introducing the definition of a mathematical object is done with $:=$, which denotes "equality by definition." If $A$ is a new notation with an unassigned meaning while $B$ is an established expression with a known meaning, then $A := B$ denotes that $A$ is defined by $B$. Similarly, abbreviations for expressions already defined can be established using $=:$. If $A$ is an extended expression and $B$ is an abbreviation for that expression, then $A =: B$ denotes that $B$ serves as shorthand for $A$:
 $$
 \begin{gather}
 \textbf{Equality by Definition: } \\[5mm]
@@ -32,7 +34,7 @@ $$
 $$
 
 >[!info]+ Remark: Implication of a Definition
->The way something is defined has consequences for later definitions that are constructed with said thing. It is important that a formal enterprise of knowledge be consistent with the notations, definitions, and other conventions present in its initial formation.
+>The way something is defined has consequences for later definitions that are constructed with it. It is important that a formal enterprise of knowledge be consistent with the notations, definitions, and other conventions present in its initial formation.
 
 ### Lemmas
 A *lemma* is a minor or auxiliary statement that has been formally proven to be true using established axioms, definitions, or preceding propositions. While a lemma is rarely celebrated on its own merits, it is an indispensable stepping stone used to establish a more interesting fact:
@@ -50,15 +52,16 @@ A *corollary* is a mathematical statement that follows naturally, immediately, a
 
 ---
 # Logical Connectives
-Mathematical statements require logical connectives to be linked into compound propositions. Symbols allow complex chains of reasoning to be expressed with conciseness and precision. In formal propositional logic, these connectives operate on *atomic propositions*, which are declarative statements expressing a complete and unambiguous idea. Every *atomic proposition*—which is an individual declarative that cannot be broken down into further propositions is—assumed to be either *true* or *false* by strictly adhering to the *principle of bivalence*.
+Mathematical statements require logical connectives to be linked into compound propositions. Symbols allow complex chains of reasoning to be expressed with conciseness and precision. In formal propositional logic, these connectives operate on *atomic propositions*, which are declarative statements expressing a complete and unambiguous idea. Every *atomic proposition*—which is an individual declarative statement that cannot be broken down into further propositions—is assumed to be either *true* or *false* by strictly adhering to the *principle of bivalence*.
 
-If $A$, $B$, and $C$ are atomic propositions. Propositional logic utilizes five primary connectives: 
-- *Negation ($\neg$) 
+If $A$, $B$, and $C$ are atomic propositions, propositional logic utilizes five primary connectives:
+- *Negation* ($\neg$)
 - *Conjunction* ($\wedge$)
-- *Disjunction* ($\lor$) 
-- *Implication* ($\implies$) 
-- *Biconditional* ($\iff$). 
-The operational behavior of each connective is completely characterized by its corresponding *truth table*, along with a brief description of what it entails: 
+- *Disjunction* ($\lor$)
+- *Implication* ($\implies$)
+- *Biconditional* ($\iff$).
+
+The operational behavior of each connective is completely characterized by its corresponding *truth table*, along with a brief description of what it entails:
 
 ### Negation ($\neg$)
 The negation connective signifies "not" and inverts the truth value of a proposition. If proposition $A$ is true, its negation $\neg A$ is false; conversely, if $A$ is false, $\neg A$ is true. 
@@ -119,7 +122,7 @@ A biconditional is a two-directional implication that evaluates to true if and o
 
 The relation $A \iff B$ in natural language is usually expressed as:
 - $A$ is necessary and sufficient for $B$.
-- $A$ holds if and only if $B$ holds, or more simply, $A$ if and only $B$
+- $A$ holds if and only if $B$ holds, or more simply, $A$ if and only if $B$.
 - $A$ holds when $B$ holds, and only then.
 - $A$ is logically equivalent to $B$.
 
@@ -129,7 +132,7 @@ The relation $A \iff B$ in natural language is usually expressed as:
 >$$\begin{gather} ((A \wedge B) \wedge C) \iff (A \wedge (B \wedge C)) \tag{2} \end{gather}$$
 >
 >Likewise, disjunction satisfies both commutativity and associativity:
-$$\begin{gather} (A \lor B) \iff (B \lor A) \tag{3} \end{gather}$$
+>$$\begin{gather} (A \lor B) \iff (B \lor A) \tag{3} \end{gather}$$
 >$$\begin{gather} ((A \lor B) \lor C) \iff (A \lor (B \lor C)) \tag{4} \end{gather}$$
 
 ---
@@ -176,7 +179,7 @@ In execution, assume the conclusion $B$ is false ($\neg B$), which demonstrates 
 ### Useful Relations
 Five fundamental equivalences frequently deployed in deduction are listed below:
 1. $\neg(A \wedge B) \iff (\neg A \lor \neg B)$ (*Augustus De Morgan*'s First Law)
-2. $\neg(A \lor B) \iff (\neg A \wedge \neg B)$ (De Morgan's Second Law)
+2. $\neg(A \lor B) \iff (\neg A \wedge \neg B)$ (Augustus De Morgan's Second Law)
 3. $(A \implies B) \iff (\neg B \implies \neg A)$ (Law of Contraposition)
 4. $(A \implies B) \iff (\neg A \lor B)$ (Material Implication Equivalence)
 5. $\neg(A \implies B) \iff (A \wedge \neg B)$ (Negation of Implication)
@@ -196,7 +199,7 @@ The following truth table confirms the logical equivalence of these fundamental 
 | False | False | True | True | True | True | True | True | True | False | False |
 
 >[!question]+ Application: Digital Computers
->Many view digital computers as black boxes given the myriads of components packed into such a tiny space. Such a view is not unfounded, and even the most brilliant of computer engineers cannot fully explain literally every single operation taking place within digital computers today. However, a closer inspection (and somewhat reductionist view) of digital computer architecture reveals them to be glorified switches that are based on boolean algebra. Computer circuits are constructed from *logic gates*, which output a $1$ (true or positive) or $0$ (false or negative) based on the inputs entered. 
+>Many view digital computers as black boxes given the myriads of components packed into such a tiny space. Such a view is not unfounded, and even the most brilliant of computer engineers cannot fully explain every single operation taking place within modern digital computers. However, a closer inspection of digital computer architecture reveals them to based on boolean algebra. Computer circuits are constructed from *logic gates*, which output a $1$ (true or positive) or $0$ (false or negative) based on the inputs entered. 
 >
 >The most common types of logic gates used in digital computer architecture are *AND, OR, NOT, NAND, NOR, XOR,* and *XNOR*. The first five gates mentioned follow the same logic as the aforementioned truth tables, as they are composite gates constructed directly from the three elementary operations above. However, the XOR and XNOR gates are unique because these are exclusive. Unlike standard OR and NOR logic, which are inclusive, the outputs for these are (for two electrical charges $A$ and $B$):
 >- **XOR:** 
@@ -207,6 +210,6 @@ The following truth table confirms the logical equivalence of these fundamental 
 >- **XNOR:**
 >	1. If $A$ is $1$ but $B$ is $0$, then the output is $0$. 
 >	2. If $A$ is $0$ but $B$ is $1$, then the output is $0$. 
->	3. If both $A$ and $B$ are both $0$, then the output is $1$. 
->	4. If both $A$ and $B$ are both $1$, then the output is $1$. 
+>	3. If both $A$ and $B$ are $0$, then the output is $1$. 
+>	4. If both $A$ and $B$ are $1$, then the output is $1$. 
 

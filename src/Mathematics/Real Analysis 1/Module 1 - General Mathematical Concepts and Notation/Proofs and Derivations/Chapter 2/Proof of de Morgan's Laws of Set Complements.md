@@ -25,7 +25,7 @@ $$
 (x \in M \wedge x \notin A) \quad \wedge \quad (x \in M \wedge x \notin B) \tag{3}
 \end{gather}
 $$
-Applying the definition of the complement to both conjuncts of step 3 demonstrates that:
+Which is the law of distributivity of $\wedge$ over $\lor$.  Applying the definition of the complement to both conjuncts of step 3, demonstrates that:
 $$
 \begin{gather}
 x \in C_{M}(A) \quad \wedge \quad x \in C_{M}(B) \tag{4}
@@ -104,7 +104,7 @@ $$
 x \notin A \quad \lor \quad x \notin B \tag{15}
 \end{gather}
 $$
-Because $x \in M$, step 14 and step 15 can be distributed as: 
+Because $x \in M$, step 14 and step 15 can be distributed using the rule that $\wedge$ takes precedence over $\lor$: 
 $$
 \begin{gather}
 (x \in M \wedge x \notin A) \quad \lor \quad (x \in M \wedge x \notin B) \tag{16}
@@ -136,7 +136,7 @@ $$
 x \in C_{M}(A) \quad \lor \quad x \in C_{M}(B) \tag{20}
 \end{gather}
 $$
-Applying the definition of the set complement to both disjuncts of step 20 gives: 
+Applying the definition of the set complement, which uses the principle that $\wedge$ takes precedence over $\lor$, to both disjuncts of step 20 gives: 
 $$
 \begin{gather}
 (x \in M \wedge x \notin A) \quad \lor \quad (x \in M \wedge x \notin B) \tag{21}
