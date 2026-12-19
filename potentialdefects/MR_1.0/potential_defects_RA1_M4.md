@@ -1,0 +1,60 @@
+# Potential Defects & Deferred Issues — Module 4 (`MR_1.0`)
+
+## Chapter 1: Basic Definition of Continuity
+- **Statement 2 (`Proof of the Commutation of Continuous Mappings with Accumulation Limits.md`):**
+  - Cosmetic: Forward direction ($f$ continuous at $a \implies \lim_{E \ni x \to a} f(x) = f(a)$) is labeled `# Sufficiency` and converse `# Necessity`, reversing the usual convention for "$P \iff Q$". Both directions explicitly state their assumptions and conclusions.
+- **Statement 3 (`Chapter 1 - Basic Definition of Continuity.md` & Proof 3):**
+  - Deferred (TikZ): The `easy-tikz` diagram "The Closed Deductive Cycle of Continuity Characterizations" (lines 110–138 of Chapter 1) does not match Statement 3 or Proof 3: it omits Filter Base Limit and Cauchy Local Oscillation, adds Metric Continuity and Global Topological Continuity ($f^{-1}(G)$ open in $(E, \tau_E)$), and falsely depicts global continuity as equivalent to pointwise continuity at $a$.
+  - Cosmetic: Chapter 1 line 145 defines $\omega(f; X) = \sup f - \inf f$ without clarifying the extended-real $[0, +\infty]$ convention when $f$ is unbounded on $X$.
+- **Statement 4 (`Chapter 1 - Basic Definition of Continuity.md` & Proof 4):**
+  - Cosmetic: $C(E; \mathbb{R})$ appears in Statement 4 (Chapter 1, line 170) without an explicit prior definition in Chapter 1.
+  - Cosmetic: Statement 3's hypothesis $a \in E \cap E'$ is strictly stronger than needed for $(1) \iff (2)$.
+- **Statement 5 (`Proof of the Closed Preimage Duality.md`):**
+  - Cosmetic: `# Sufficiency` / `# Necessity` headers (lines 21 and 48) are inverted relative to both standard convention and the immediately preceding `Proof of the Global Open Preimage Characterization.md`.
+- **Statement 7 (`Chapter 1 - Basic Definition of Continuity.md`):**
+  - Cosmetic: Line 309 uses $\tilde{f}$ in prose whereas the Theorem box (line 330) and Proof 7 use $\overline{f}$; line 328 omits explicit $E \subseteq \mathbb{R}$ (present in Proof 7).
+- **Statement 8 (`Proof of the Total Discontinuity of the Dirichlet Function.md`):**
+  - Cosmetic: Proposition 2 (line 60) states that a discontinuity is an *essential* discontinuity of the second kind if at least one directional limit "fails to exist," which under Chapter 1's two-subtype taxonomy (lines 318 vs. 321) would benefit from an explicit one-line note that boundedness ($\mathbf{1}_{\mathbb{Q}}(\mathbb{R}) = \{0, 1\}$) rules out infinite limits ($\pm\infty$).
+- **Statement 9 (`Chapter 1 - Basic Definition of Continuity.md`):**
+  - Cosmetic: Chapter 1 "Analytical Assessment" (line 370) mentions the positive distance from $a$ to the finite set of rationals with $q \le 1/\varepsilon$ without noting the empty-set case when $\varepsilon > 1$.
+- **Statement 10 (`Proof of the Single-Point Continuity of Modulated Indicator.md`):**
+  - Cosmetic: Two proof sections are titled `# Proposition 1` / `# Proposition 2` rather than parts; $(\mathbb{R} \setminus \mathbb{Q}) \setminus \{0\}$ in Case 2 is slightly redundant since $0 \in \mathbb{Q}$.
+- **Statement 11 (`Proof that the Reciprocal Sine Function is Discontinuous When Its Input is Zero.md`):**
+  - Cosmetic: $0 \in (\mathbb{R} \setminus \{0\})'$ is used implicitly when invoking the Heine criterion in Proposition 1; adding an explicit parenthetical "$n \ge 1$" in Step 2 (and Chapter 1 eq. 13) would harden readability against $\mathbb{N}_0$ conventions.
+- **Editorial / Prose Observations (`Chapter 1 - Basic Definition of Continuity.md`):**
+  - Cosmetic: Line 187 in the financial barrier contracts callout says a knock-out barrier provision "deactivates the contract whenever the indicator remains strictly inside an open target corridor $G$," which contradicts the immediately following description of $f^{-1}(G)$ as the "safe-harbor region" and $f^{-1}(\mathbb{R} \setminus G)$ as the "breach set" (likely meant "keeps the contract active" or "deactivates outside").
+  - Cosmetic: Line 323 heading `### A More Concise Expression of Discontinuity` precedes the Theorem on Removable Discontinuities and Continuous Extensions; the heading does not reflect the theorem's focus on continuous extension and duplicates terminology from `### 1. Removable Discontinuity` (lines 304–309).
+  - Cosmetic: Line 413 heading `# Applications of Continuity at Point` is missing the indefinite article ("at a Point").
+
+## Chapter 2: Properties of Continuous Functions
+- **Statement 2 (`Proof of Local Neighborhood Boundedness.md` & Chapter 2):**
+  - Cosmetic: Proof step 2 mixes `\forall` with `\implies` (`\forall x \in E \cap (a - \delta_0, a + \delta_0) \implies ...`).
+  - Cosmetic: Chapter 2 line 50 commentary writes horizontal strip bounded by $|f(a)| - 1$ and $|f(a)| + 1$ (should be $f(a) - 1$ and $f(a) + 1$ for $f(x)$, since $f(a)$ may be negative).
+- **Statement 3 (`Proof of Preservation of Continuity under Algebraic Field Operations.md` & Chapter 2):**
+  - Cosmetic: Proof subsections are headed `# Theorem 1`..`# Theorem 5` rather than `# Part 1`..`# Part 5`; Theorem 5 says "Applying Theorem 1 once more" when it applies it twice; Statement 3(5) omits `:= \max(f(x), g(x))` / `:= \min(f(x), g(x))`.
+- **Statement 5 (`Proof of the Bolzano-Cauchy Zero Theorem.md`):**
+  - Cosmetic: Step 1 (line 17) writes $f(a_k) \le 0, f(b_k) \ge 0$ while the non-terminating steps maintain strict $f(a_k) < 0, f(b_k) > 0$; lines 73/80 write `for all n \in \mathbb{N}` while intervals are indexed from $n = 0$.
+- **Statement 6 (`Proof of the Darboux Intermediate-Value Theorem.md` & Chapter 2):**
+  - Cosmetic: Explicitly noting $[a, b] \subseteq I$ before line 15 clarifies the domain restriction; Chapter 2 line 193 says "assume without loss of generality that $f(a) \ne f(b)$" (should be "suppose $f(a) \ne f(b)$").
+- **Statement 7 (`Proof of the Image of an Interval under Continuous Mappings.md`):**
+  - Deferred: The intermediate-point (order-convexity) characterization of non-empty intervals is cited with "Recall that..." without a prior standalone lemma in Modules 1–4.
+  - Cosmetic: Statement 7 distinguishes "either a single point or an interval", whereas the proof calls $\{c\}$ a degenerate interval.
+- **Statement 8 (`Proof of the Weierstrass Global Boundedness Theorem.md`):**
+  - Cosmetic: Explicitly disposing of $K = \emptyset$ at the start (e.g., $M = 1$) is cleaner; line 19 calls the sequential limit $x_0$ a "limit point"; line 54 leaves $n_k \ge k$ implicit.
+- **Statement 9 (`Proof of the Weierstrass Extreme Value Theorem.md`):**
+  - Cosmetic: Line 41 uses "limit point" for the sequential limit $x^*$; line 48 cites Ch1 Statement 3 Heine criterion (valid at isolated points trivially as well).
+- **Statement 10 (`Proof of Compact Image Compaction.md`):**
+  - Cosmetic: Same isolated-point note for Ch1 Statement 3 (line 39); $K = [a, b]$ implicitly assumes $a \le b$ and degenerate $m = M \implies [m, m] = \{m\}$; upfront $K = \emptyset$ remark would be cleaner; lines 14/64 say "limit point" for sequential limit $y_0$.
+- **Statement 11 (`Proof of Cantor's Uniform Continuity Theorem.md`):**
+  - Cosmetic: Line 32 calls sequential limit $x_0$ a "limit point"; line 55 implicitly uses Squeeze Theorem; line 64 cites Ch1 Statement 3 Heine criterion (trivially holds at isolated points too).
+- **Statement 13 (`Proof of Fundamental Properties of the Modulus of Continuity.md`):**
+  - Cosmetic: Lines 78 vs. 87 shadow $\delta$; proof labels sub-claims `# Proposition 1`..`# Proposition 3` rather than parts `(1)`–`(3)`.
+- **Statement 14 (`Proof of Strictly Monotonic Continuous Bijections.md`):**
+  - Cosmetic: Line 12 WLOG reduction to $-f$ omits brief note that reflection preserves continuity and order-convexity; line 18 cites Statement 7 slightly loosely.
+- **Statement 15 (`Proof of the Continuity of the Inverse Function.md`):**
+  - Cosmetic: Line 6 WLOG strictly increasing omits parenthetical on $-f$; line 19 uses redundant "strictly injective"; line 57 calls $J = f(I)$ "the codomain".
+- **Editorial / Prose Observations (`Chapter 2 - Properties of Continuous Functions.md`):**
+  - Cosmetic: Heading `### The  Modulus of Continuity` contains a double space between `The` and `Modulus`.
+  - Cosmetic: Prose repeatedly refers to tagged display equations using "step N" / "the equation of step N" / "the definition of step N" (tags `(1)`–`(4)`, `(7)`–`(9)`, `(11)`, `(13)`–`(14)`, `(25)`, `(32)`, `(38)`) rather than "(N)" or "equation (N)".
+  - Cosmetic: Minor phrasing polish items: "This lemma resides in selecting..." (line 34; consider "relies on"), "to the function of $g(x)$" (line 206; consider "to $g$"), imperative "examine the four distinct failure modes" in the non-compactness callout (line 342), and the generic callout title `Warning: Additional Rules on Continuity` (line 480; specifically covers jump discontinuities of strictly monotonic functions).
+  - Cosmetic: The portfolio stress-testing application references specific regulatory regimes (`CCAR` and `Basel III/IV`); consider framing generically if strict jurisdiction-invariant prose is desired per `Bad Writing Practices.md`.

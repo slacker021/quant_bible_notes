@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-# Lemma 
+# Lemma 1
 For any non-negative integers $n, k \in \mathbb{N} \cup \{0\}$ with $0 \le k \le n$, the binomial coefficient is defined by
 $$
 \begin{gather}
@@ -29,7 +29,7 @@ $$
 
 ---
 # Theorem 
-Let $x, y \in \mathbb{R}$ be arbitrary real numbers. The algebraic identity
+Let $x, y \in \mathbb{R}$ be arbitrary real numbers. Under the algebraic convention $0^0 := 1$, which ensures that $(x + y)^0 = 1$, $x^0 = y^0 = 1$, and all boundary terms at $x = 0$ or $y = 0$ are well-defined, the algebraic identity
 $$
 \begin{gather}
 (x + y)^n = \sum_{k=0}^n \binom{n}{k} x^{n-k} y^k \tag{5}
@@ -95,7 +95,7 @@ $$
 (x + y)^{m+1} = \sum_{k=0}^{m+1} \binom{m+1}{k} x^{(m+1)-k} y^k \tag{14}
 \end{gather}
 $$
-By the [[Proof that Induction Works|Principle of Mathematical Induction]], the Binomial Theorem holds for all $n \in \mathbb{N} \cup \{0\}$.
+By the [[Proof that Induction Works|Principle of Mathematical Induction]], the inductive step from $n = 1$ establishes the Binomial Theorem for all $n \in \mathbb{N}$, and the separately verified $n = 0$ base case completes the proof for all $n \in \mathbb{N} \cup \{0\}$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

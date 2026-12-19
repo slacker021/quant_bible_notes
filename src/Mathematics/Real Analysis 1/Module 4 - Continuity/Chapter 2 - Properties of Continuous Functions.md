@@ -2,7 +2,9 @@
 dg-publish: true
 ---
 # The Geometry of Local Regularity and Global Rigidity
-Pointwise continuity, as formalized in classical real analysis, is a fundamentally microscopic property. It asserts that an operator or functional mapping preserves spatial proximity at the infinitesimal boundary of a single isolated point. Within an arbitrarily restricted local neighborhood, a continuous mapping forbids explosive disruptions: values remain trapped within calibrated bounds, signs remain invariant, and algebraic combinations inherit the underlying stability of their constituents.
+Pointwise continuity, as formalized in classical real analysis, is a fundamentally microscopic property. It asserts that an operator or functional mapping preserves spatial proximity at the infinitesimal boundary of a single isolated point.
+
+Within an arbitrarily restricted local neighborhood, a continuous mapping forbids explosive disruptions: values remain trapped within calibrated bounds, signs remain invariant, and algebraic combinations inherit the underlying stability of their constituents.
 
 However, the primary power of continuous mappings across the mathematical sciences emerges when continuity is asserted across an entire geometric domain. When extended from a point to a connected or compact set, local stability undergoes an analytical phase transition, giving rise to macroscopic rigidity. 
 
@@ -63,7 +65,7 @@ $$
 & \hspace{1.5in} \text{Then the following functional combinations are continuous at } a\text{:} \\[3.5mm]
 & \hspace{1.5in} 1. \ \text{Linear Combination: } (\alpha f + \beta g)(x) := \alpha f(x) + \beta g(x), \quad \forall \alpha, \beta \in \mathbb{R}. \\[2mm]
 & \hspace{1.5in} 2. \ \text{Pointwise Product: } (f \cdot g)(x) := f(x)g(x). \\[2mm]
-& \hspace{1.5in} 3. \ \text{Pointwise Quotient: } \left(\frac{f}{g}\right)(x) := \frac{f(x)}{g(x)}, \quad \text{provided } g(a) \ne 0. \\[2mm]
+& \hspace{1.5in} 3. \ \text{Pointwise Quotient: } \left(\frac{f}{g}\right)(x) := \frac{f(x)}{g(x)} \text{ on } E_0 := \{x \in E : g(x) \ne 0\}, \quad \text{provided } g(a) \ne 0. \\[2mm]
 & \hspace{1.5in} 4. \ \text{Absolute Value: } |f|(x) := |f(x)|. \\[2mm]
 & \hspace{1.5in} 5. \ \text{Lattice Extrema: } \max(f, g)(x) \text{ and } \min(f, g)(x).
 \end{align}
@@ -97,7 +99,8 @@ $$
 \textbf{Theorem: Continuity of Composite Functions (The Chain Operator)} \\[5mm]
 \text{Let } X, Y \subseteq \mathbb{R}, \text{ let } f: X \to Y, \text{ let } g: Y \to \mathbb{R}, \text{ and let } a \in X. \\[2mm]
 \text{If } f \text{ is continuous at } a \text{ and } g \text{ is continuous at } b = f(a) \in Y, \\[2mm]
-\text{then the composite mapping } (g \circ f): X \to \mathbb{R} \text{ is continuous at } a\text{:} \\[3.5mm]
+\text{then the composite mapping } (g \circ f): X \to \mathbb{R} \text{ is continuous at } a. \\[2mm]
+\text{In particular, if } a \in X \cap X' \text{ is an accumulation point of } X\text{, then:} \\[3.5mm]
 \lim_{X \ni x \to a} (g \circ f)(x) = g\left(\lim_{X \ni x \to a} f(x)\right) = g(f(a))
 \end{gather}
 $$
@@ -182,7 +185,9 @@ The conclusion of step 4 demonstrates that the existence of the root is an inesc
 >
 >In the topological space of real numbers, an interval $[a, b]$ is connected; it cannot be partitioned into two disjoint, non-empty open sets. 
 >
->If a continuous function could evaluate to negative values at $a$ and positive values at $b$ without ever equaling zero, the preimages $U_1 = f^{-1}((-\infty, 0))$ and $U_2 = f^{-1}((0, +\infty))$ would form a disconnected topological separation of $[a, b]$, which is impossible. Continuity forbids functional values from teleporting over the coordinate axis.
+>If a continuous function could evaluate to negative values at $a$ and positive values at $b$ without ever equaling zero, the preimages $U_1 = f^{-1}((-\infty, 0))$ and $U_2 = f^{-1}((0, +\infty))$ would form a disconnected topological separation of $[a, b]$, which is impossible.
+>
+>Continuity forbids functional values from teleporting over the coordinate axis.
 
 ### The Generalized Darboux Intermediate-Value Property
 Shifting the zero axis by an arbitrary constant yields the Darboux Intermediate-Value Theorem: 
@@ -423,7 +428,7 @@ To quantify the exact degree of uniform continuity, analysis introduces the modu
 $$
 \begin{gather}
 \textbf{Definition: Modulus of Continuity} \\[5mm]
-\text{Let } E \subseteq \mathbb{R} \text{ and let } f: E \to \mathbb{R}. \text{ For any spatial distance } \delta > 0, \\[2mm]
+\text{Let } E \subseteq \mathbb{R} \text{ be non-empty, and let } f: E \to \mathbb{R}. \text{ For any spatial distance } \delta > 0, \\[2mm]
 \text{the modulus of continuity } \omega_f: (0, \infty) \to [0, \infty] \text{ is defined by:} \\[3.5mm]
 \omega_f(\delta) := \sup \big\{ |f(x_1) - f(x_2)| : x_1, x_2 \in E, \ |x_1 - x_2| \le \delta \big\}
 \end{gather}
@@ -432,7 +437,7 @@ $$
 $$
 \begin{align}
 & \textbf{Proposition: Fundamental Properties of the Modulus of Continuity} \\[5mm]
-& \hspace{1.5in} \text{Let } E \subseteq \mathbb{R} \text{ and let } f: E \to \mathbb{R}. \\[2mm]
+& \hspace{1.5in} \text{Let } E \subseteq \mathbb{R} \text{ be non-empty, and let } f: E \to \mathbb{R}. \\[2mm]
 & \hspace{1.5in} 1. \ \text{Monotonicity: } 0 < \delta_1 \le \delta_2 \implies \omega_f(\delta_1) \le \omega_f(\delta_2). \\[2mm]
 & \hspace{1.5in} 2. \ \text{Subadditivity on Intervals: If } E = I \text{ is an interval, } \\[2mm] & \hspace{1.5 in}\forall \delta_1, \delta_2 > 0, \ \omega_f(\delta_1 + \delta_2) \le \omega_f(\delta_1) + \omega_f(\delta_2). \\[2mm]
 & \hspace{1.5in} 3. \ \text{Uniform Criterion: } f \text{ is uniformly continuous on } E \iff \lim_{\delta \to 0^+} \omega_f(\delta) = 0.
@@ -456,7 +461,9 @@ C^{0, 1}(E) \subset C^{0, \alpha}(E) \subset \text{Uniformly Continuous Function
 $$
 
 >[!info]+ Remark: Hölder Regularity of the Square-Root Mapping vs. Non-Lipschitz Steepness
->To see that the inclusion $C^{0, 1}(E) \subset C^{0, \alpha}(E)$ is strict, consider the square-root function $f(x) = \sqrt{x}$ on the unbounded domain $E = [0, \infty)$. For any $x_1, x_2 \ge 0$, the algebraic identity $(\sqrt{x_1} - \sqrt{x_2})^2 \le |\sqrt{x_1} - \sqrt{x_2}|(\sqrt{x_1} + \sqrt{x_2}) = |x_1 - x_2|$ yields the global $\alpha = \frac{1}{2}$ Hölder bound:
+>To see that the inclusion $C^{0, 1}(E) \subset C^{0, \alpha}(E)$ is strict, consider the square-root function $f(x) = \sqrt{x}$ on the unbounded domain $E = [0, \infty)$.
+>
+>For any $x_1, x_2 \ge 0$, the algebraic identity $(\sqrt{x_1} - \sqrt{x_2})^2 \le |\sqrt{x_1} - \sqrt{x_2}|(\sqrt{x_1} + \sqrt{x_2}) = |x_1 - x_2|$ yields the global $\alpha = \frac{1}{2}$ Hölder bound:
 >$$|\sqrt{x_1} - \sqrt{x_2}| \le |x_1 - x_2|^{1/2}, \quad \forall x_1, x_2 \in [0, \infty) \tag{16}$$
 >which proves that $\omega_f(\delta) = \sqrt{\delta}$ and that $f \in C^{0, 1/2}([0, \infty))$ is uniformly continuous across $[0, \infty)$.
 >
@@ -544,7 +551,9 @@ Because $I$ is an interval by hypothesis, the strictly monotonic mapping $f^{-1}
 # Applications of Global Continuity
 
 >[!example]- Example: Bond Yield-to-Maturity Calibration and Extremal Risk Management (Quantitative Finance)
->In fixed-income markets, dealers observe the market clean price $P_{\text{mkt}} > 0$ of a coupon-bearing Treasury or corporate bond. Given $n \in \mathbb{N}$ strictly positive scheduled coupon payments $C_1, C_2, \dots, C_n > 0$ and a terminal face value redemption $F > 0$, the present-value pricing operator as a function of the periodic yield-to-maturity $y \in (-1, \infty)$ is:
+>In fixed-income markets, dealers observe the market clean price $P_{\text{mkt}} > 0$ of a coupon-bearing Treasury or corporate bond.
+>
+>Given $n \in \mathbb{N}$ strictly positive scheduled coupon payments $C_1, C_2, \dots, C_n > 0$ and a terminal face value redemption $F > 0$, the present-value pricing operator as a function of the periodic yield-to-maturity $y \in (-1, \infty)$ is:
 >$$
 >P(y) := \sum_{k=1}^n \frac{C_k}{(1 + y)^k} + \frac{F}{(1 + y)^n} \tag{21}
 >$$
@@ -598,7 +607,9 @@ Because $I$ is an interval by hypothesis, the strictly monotonic mapping $f^{-1}
 >The compactness of $\Theta$ eliminates the hazard of asymptotic escapes, providing a well-defined upper bound for required risk-weighted capital reserves.
 
 >[!example]- Example: Collinear Lagrange Equilibrium Points (Classical Mechanics)
->In orbital mechanics and celestial astrodynamics, consider the collinear restricted three-body problem studied by *Joseph-Louis Lagrange* (such as the Earth, Moon, and a satellite). Along the co-rotating coordinate line $x \in \mathbb{R} \setminus \{x_1, x_2\}$ connecting the two primary masses $M_1, M_2 > 0$ at positions $x_1 < x_2$, the scalar gravitational-centrifugal potential energy per unit mass is:
+>In orbital mechanics and celestial astrodynamics, consider the collinear restricted three-body problem studied by *Joseph-Louis Lagrange* (such as the Earth, Moon, and a satellite).
+>
+>Along the co-rotating coordinate line $x \in \mathbb{R} \setminus \{x_1, x_2\}$ connecting the two primary masses $M_1, M_2 > 0$ at positions $x_1 < x_2$, the scalar gravitational-centrifugal potential energy per unit mass is:
 >$$
 >U_{\text{eff}}(x) = -\frac{1}{2} \omega^2 x^2 - \frac{G M_1}{|x - x_1|} - \frac{G M_2}{|x - x_2|} \tag{30}
 >$$

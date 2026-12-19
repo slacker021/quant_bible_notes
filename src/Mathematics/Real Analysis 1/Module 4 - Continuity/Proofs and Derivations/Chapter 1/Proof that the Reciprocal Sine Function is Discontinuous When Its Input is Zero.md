@@ -76,14 +76,7 @@ $$
 \end{gather}
 $$
 
-By definition of the functional limit, $\lim_{x \to 0} \tilde{f}(x)$ depends only on the values assumed by $\tilde{f}$ on the punctured domain $\mathbb{R} \setminus \{0\}$. For all $x \neq 0$, step 9 gives $\tilde{f}(x) = f(x)$. 
-
-By the [[Proof of the Punctured Neighborhood Identity Principle]], the limits of $\tilde{f}$ and $f$ at the origin coincide:
-$$
-\begin{gather}
-\lim_{x \to 0} \tilde{f}(x) = \lim_{x \to 0} f(x) \tag{11}
-\end{gather}
-$$
+By definition of the functional limit, the condition $0 < |x| < \delta$ excludes $x = 0$, so $\lim_{\mathbb{R} \ni x \to 0} \tilde{f}(x)$ depends solely on the values of $\tilde{f}$ on $\mathbb{R} \setminus \{0\}$. Because step 9 gives $\tilde{f}(x) = f(x)$ for every $x \in \mathbb{R} \setminus \{0\}$, the $\varepsilon$-$\delta$ definition of functional limit implies directly that $\lim_{\mathbb{R} \ni x \to 0} \tilde{f}(x)$ exists (and equals $L$) if and only if $\lim_{(\mathbb{R} \setminus \{0\}) \ni x \to 0} f(x)$ exists (and equals $L$).
 
 By step 8 of Proposition 1, the limit $\lim_{x \to 0} f(x)$ does not exist. Consequently, the limit $\lim_{x \to 0} \tilde{f}(x)$ fails to exist as well. 
 

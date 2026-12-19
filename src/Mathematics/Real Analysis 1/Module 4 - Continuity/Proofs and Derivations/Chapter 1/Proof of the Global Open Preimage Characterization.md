@@ -18,37 +18,37 @@ If $f^{-1}(G) = \emptyset$, then setting $\Omega := \emptyset$ demonstrates that
 
 Now assume that $f^{-1}(G)$ is non-empty. Let $a \in f^{-1}(G)$ be an arbitrary element. By step 1, $f(a) \in G$. 
 
-Because $G$ is open in $\mathbb{R}$, $G$ serves as an open neighborhood of $f(a)$. Applying the topological neighborhood formulation of pointwise continuity (Pillar 2 of the [[Proof of the Master Equivalence Architecture of Continuity]]) at the point $a \in E$, there exists an open neighborhood $U_a(a)$ of $a$ in $\mathbb{R}$ such that:
+Because $G$ is open in $\mathbb{R}$ and $f(a) \in G$, there exists $\varepsilon_a > 0$ such that $(f(a) - \varepsilon_a, f(a) + \varepsilon_a) \subseteq G$. By the metric $\varepsilon$-$\delta$ definition of pointwise continuity at $a \in E$ (which holds for both accumulation points and isolated points of $E$), there exists $\delta_a > 0$ such that for all $x \in E$, $|x - a| < \delta_a$ implies $|f(x) - f(a)| < \varepsilon_a$. Setting the open neighborhood $U_a := (a - \delta_a, a + \delta_a)$ of $a$ in $\mathbb{R}$ yields:
 $$
 \begin{gather}
-f(U_a(a) \cap E) \subseteq G \tag{2}
+f(U_a \cap E) \subseteq G \tag{2}
 \end{gather}
 $$
 
 Taking preimages on both sides of step 2 establishes that:
 $$
 \begin{gather}
-U_a(a) \cap E \subseteq f^{-1}(G) \tag{3}
+U_a \cap E \subseteq f^{-1}(G) \tag{3}
 \end{gather}
 $$
 
 Define the ambient set $\Omega \subseteq \mathbb{R}$ as the union of these neighborhoods over all points in the preimage:
 $$
 \begin{gather}
-\Omega := \bigcup_{a \in f^{-1}(G)} U_a(a) \tag{4}
+\Omega := \bigcup_{a \in f^{-1}(G)} U_a \tag{4}
 \end{gather}
 $$
 
-Because each $U_a(a)$ is an open subset of $\mathbb{R}$, and an arbitrary union of open sets is open, $\Omega$ is an open set in $\mathbb{R}$. 
+Because each $U_a$ is an open subset of $\mathbb{R}$, and an arbitrary union of open sets is open, $\Omega$ is an open set in $\mathbb{R}$. 
 
 Intersecting $\Omega$ with the domain $E$ yields:
 $$
 \begin{gather}
-\Omega \cap E = \left(\bigcup_{a \in f^{-1}(G)} U_a(a)\right) \cap E = \bigcup_{a \in f^{-1}(G)} \big(U_a(a) \cap E\big) \tag{5}
+\Omega \cap E = \left(\bigcup_{a \in f^{-1}(G)} U_a\right) \cap E = \bigcup_{a \in f^{-1}(G)} \big(U_a \cap E\big) \tag{5}
 \end{gather}
 $$
 
-For each $a \in f^{-1}(G)$, because $a \in U_a(a) \cap E$, the inclusion $f^{-1}(G) \subseteq \Omega \cap E$ holds. Conversely, by step 3, each constituent subset satisfies $U_a(a) \cap E \subseteq f^{-1}(G)$, which guarantees that $\bigcup_{a \in f^{-1}(G)} (U_a(a) \cap E) \subseteq f^{-1}(G)$. Combining these inclusions demonstrates that:
+For each $a \in f^{-1}(G)$, because $a \in U_a \cap E$, the inclusion $f^{-1}(G) \subseteq \Omega \cap E$ holds. Conversely, by step 3, each constituent subset satisfies $U_a \cap E \subseteq f^{-1}(G)$, which guarantees that $\bigcup_{a \in f^{-1}(G)} (U_a \cap E) \subseteq f^{-1}(G)$. Combining these inclusions demonstrates that:
 $$
 \begin{gather}
 f^{-1}(G) = \Omega \cap E \tag{6}
@@ -66,25 +66,23 @@ $$
 \end{gather}
 $$
 
-Let $a \in E$ be an arbitrary domain point, and let $V(f(a))$ be an arbitrary open neighborhood of $f(a)$ in $\mathbb{R}$. 
+Let $a \in E$ be an arbitrary domain point, and let $\varepsilon > 0$ be an arbitrary positive tolerance. Consider the open interval $G := (f(a) - \varepsilon, f(a) + \varepsilon) \subseteq \mathbb{R}$.
 
-Because $V(f(a))$ is open in $\mathbb{R}$, applying step 7 guarantees the existence of an open set $\Omega \subseteq \mathbb{R}$ such that:
+Because $G$ is open in $\mathbb{R}$, applying step 7 guarantees the existence of an open set $\Omega \subseteq \mathbb{R}$ such that:
 $$
 \begin{gather}
-f^{-1}(V(f(a))) = \Omega \cap E \tag{8}
+f^{-1}(G) = \Omega \cap E \tag{8}
 \end{gather}
 $$
 
-Because $f(a) \in V(f(a))$, the point $a$ belongs to $f^{-1}(V(f(a))) = \Omega \cap E$, so $a \in \Omega$. 
-
-Because $\Omega$ is an open subset of $\mathbb{R}$ containing $a$, set the open neighborhood $U(a) := \Omega$. Evaluating the direct image under $f$ gives:
+Because $f(a) \in G$, the point $a$ belongs to $f^{-1}(G) = \Omega \cap E$, so $a \in \Omega$. Because $\Omega$ is open in $\mathbb{R}$, there exists $\delta > 0$ such that $(a - \delta, a + \delta) \subseteq \Omega$. For any $x \in E$ satisfying $|x - a| < \delta$, it follows that $x \in \Omega \cap E = f^{-1}(G)$, and hence:
 $$
 \begin{gather}
-f(U(a) \cap E) = f(\Omega \cap E) = f\big(f^{-1}(V(f(a)))\big) \subseteq V(f(a)) \tag{9}
+|f(x) - f(a)| < \varepsilon \tag{9}
 \end{gather}
 $$
 
-Step 9 satisfies the topological neighborhood criterion for continuity at $a$. Because $a \in E$ was arbitrary, $f$ is continuous on the entirety of $E$.
+Step 9 satisfies the metric $\varepsilon$-$\delta$ criterion for continuity at $a$ (valid whether $a$ is an accumulation point or an isolated point of $E$). Because $a \in E$ was arbitrary, $f$ is continuous on the entirety of $E$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

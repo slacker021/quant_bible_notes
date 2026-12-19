@@ -144,7 +144,7 @@ $$
 Metric limits interact monotonically with the algebraic order axioms of the real numbers, providing bounding squeeze mechanics and intrinsic convergence criteria.
 
 $$
-\begin{gather} \textbf{Theorem: Passage to the Limit and Inequalities over a Base} \\[5mm] \text{1. Preservation of Strict Inequalities: If } \lim_{\mathcal{B}} f(x) = A \text{ and } \lim_{\mathcal{B}} g(x) = B \text{ with } A < B, \\[2mm] \text{then there exists an element } B_0 \in \mathcal{B} \text{ such that } f(x) < g(x) \text{ for all } x \in B_0. \\[3.5mm] \text{2. Preservation of Non-Strict Inequalities: If } f(x) \le g(x) \text{ ultimately over } \mathcal{B}, \\[2mm] \text{and both limits exist, then strictly } \lim_{\mathcal{B}} f(x) \le \lim_{\mathcal{B}} g(x). \\[3.5mm] \text{3. The Squeeze Theorem: If } f(x) \le g(x) \le h(x) \text{ ultimately over } \mathcal{B}, \\[2mm] \text{and } \lim_{\mathcal{B}} f(x) = \lim_{\mathcal{B}} h(x) = C, \text{ then } \lim_{\mathcal{B}} g(x) \text{ exists and } \lim_{\mathcal{B}} g(x) = C. \end{gather}
+\begin{gather} \textbf{Theorem: Passage to the Limit and Inequalities over a Base} \\[5mm] \text{1. Preservation of Strict Inequalities: If } \lim_{\mathcal{B}} f(x) = A \text{ and } \lim_{\mathcal{B}} g(x) = B \text{ with } A < B, \\[2mm] \text{then there exists an element } B_0 \in \mathcal{B} \text{ such that } f(x) < g(x) \text{ for all } x \in B_0. \\[3.5mm] \text{2. Preservation of Non-Strict Inequalities: If } f(x) \le g(x) \text{ ultimately over } \mathcal{B}, \\[2mm] \text{and both limits exist, then } \lim_{\mathcal{B}} f(x) \le \lim_{\mathcal{B}} g(x). \\[3.5mm] \text{3. The Squeeze Theorem: If } f(x) \le g(x) \le h(x) \text{ ultimately over } \mathcal{B}, \\[2mm] \text{and } \lim_{\mathcal{B}} f(x) = \lim_{\mathcal{B}} h(x) = C, \text{ then } \lim_{\mathcal{B}} g(x) \text{ exists and } \lim_{\mathcal{B}} g(x) = C. \end{gather}
 $$
 (see [[Proof of Passage to Limit and Inequalities]])
 
@@ -169,7 +169,7 @@ $$
 (see [[Proof of Limit of a Composite Function]])
 
 $$
-\begin{gather} \textbf{Corollary: Metric Composite Limit Criterion} \\[5mm] \text{Let } \lim_{x \to a} f(x) = b \text{ and } \lim_{y \to b} g(y) = c. \text{ Then } \lim_{x \to a} g(f(x)) = c \text{ holds provided that} \\[2mm] \text{at least one of the following two conditions is satisfied:} \\[3.5mm] \text{Condition 1 (Continuity): } g \text{ is continuous at } b, \text{ meaning } g(b) = c = \lim_{y \to b} g(y). \\[2mm] \text{Condition 2 (Punctured Neighborhood Avoidance): } \exists \delta_0 > 0, \ \forall x \in \mathring{U}_{\delta_0}(a) \cap E, \quad f(x) \neq b. \end{gather}
+\begin{gather} \textbf{Corollary: Metric Composite Limit Criterion} \\[5mm] \text{Let } f: E \to Y \subseteq \mathbb{R} \text{ and } g: Y \to \mathbb{R} \text{ with } a \in E' \text{ and } b \in Y'. \\[2mm] \text{Suppose } \lim_{E \ni x \to a} f(x) = b \text{ and } \lim_{Y \ni y \to b} g(y) = c. \text{ Then } \lim_{E \ni x \to a} g(f(x)) = c \text{ holds provided that} \\[2mm] \text{at least one of the following two conditions is satisfied:} \\[3.5mm] \text{Condition 1 (Continuity): } b \in Y \text{ and } g \text{ is continuous at } b, \text{ meaning } g(b) = c = \lim_{Y \ni y \to b} g(y). \\[2mm] \text{Condition 2 (Punctured Neighborhood Avoidance): } \exists \delta_0 > 0, \ \forall x \in \mathring{U}_{\delta_0}(a) \cap E, \quad f(x) \neq b. \end{gather}
 $$
 (see [[Proof of Metric Composite Limit Criterion]])
 
@@ -184,7 +184,7 @@ $$
 $$
 
 $$
-\begin{gather} \textbf{Theorem: Criterion for the Limit of a Monotonic Function} \\[5mm] \text{Let } f: E \to \mathbb{R} \text{ be a nondecreasing function on } E \subseteq \mathbb{R}. \\[3.5mm] \text{1. Upper Boundary: If } \sup E \in E', \text{ then } \lim_{E \ni x \to \sup E} f(x) \text{ exists if and only if } f \text{ is bounded} \\[2mm] \text{above on } E, \text{ in which case the limit equals the exact supremum:} \\[3.5mm] \lim_{E \ni x \to \sup E} f(x) = \sup_{x \in E} f(x). \\[3.5mm] \text{If } f \text{ is unbounded above on } E, \text{ then } \lim_{E \ni x \to \sup E} f(x) = +\infty. \\[3.5mm] \text{2. Lower Boundary: If } \inf E \in E', \text{ then } \lim_{E \ni x \to \inf E} f(x) \text{ exists if and only if } f \text{ is bounded} \\[2mm] \text{below on } E, \text{ in which case the limit equals the exact infimum:} \\[3.5mm] \lim_{E \ni x \to \inf E} f(x) = \inf_{x \in E} f(x). \\[3.5mm] \text{If } f \text{ is unbounded below on } E, \text{ then } \lim_{E \ni x \to \inf E} f(x) = -\infty. \end{gather}
+\begin{gather} \textbf{Theorem: Criterion for the Limit of a Monotonic Function} \\[5mm] \text{Let } f: E \to \mathbb{R} \text{ be a nondecreasing function on } E \subseteq \mathbb{R}. \\[3.5mm] \text{1. Upper Boundary: If } \sup E \in E' \setminus E, \text{ then } \lim_{E \ni x \to \sup E} f(x) \text{ exists if and only if } f \text{ is bounded} \\[2mm] \text{above on } E, \text{ in which case the limit equals the exact supremum:} \\[3.5mm] \lim_{E \ni x \to \sup E} f(x) = \sup_{x \in E} f(x). \\[3.5mm] \text{If } f \text{ is unbounded above on } E, \text{ then } \lim_{E \ni x \to \sup E} f(x) = +\infty. \\[3.5mm] \text{2. Lower Boundary: If } \inf E \in E' \setminus E, \text{ then } \lim_{E \ni x \to \inf E} f(x) \text{ exists if and only if } f \text{ is bounded} \\[2mm] \text{below on } E, \text{ in which case the limit equals the exact infimum:} \\[3.5mm] \lim_{E \ni x \to \inf E} f(x) = \inf_{x \in E} f(x). \\[3.5mm] \text{If } f \text{ is unbounded below on } E, \text{ then } \lim_{E \ni x \to \inf E} f(x) = -\infty. \end{gather}
 $$
 (see [[Proof of Criterion for Monotonic Function Limit]])
 
@@ -204,11 +204,11 @@ Let $A = (1, 0)$ denote the initial reference vertex. For any real number $x \in
 
 The circular functions are defined directly as the Cartesian coordinates of this terminal point:
 $$ P(x) =: \big(\cos x, \ \sin x\big). \tag{8} $$
-The tangent function is defined on the domain $\{x \in \mathbb{R} \mid \cos x \neq 0\}$ as the quotient:
-$$ \tan x := \frac{\sin x}{\cos x}. \tag{9} $$
+The tangent and secant functions are defined on the domain $\{x \in \mathbb{R} \mid \cos x \neq 0\} = \mathbb{R} \setminus \left\{\frac{\pi}{2} + k\pi \ \middle|\ k \in \mathbb{Z}\right\}$ (where $\pi$ is half the circumference of $S^1$) as:
+$$ \tan x := \frac{\sin x}{\cos x}, \qquad \sec x := \frac{1}{\cos x}. \tag{9} $$
 
 $$
-\begin{gather} \textbf{Theorem: Fundamental Geometric Identities of Trigonometry} \\[5mm] \text{1. The Pythagorean Identity: For every } x \in \mathbb{R}\text{:} \\[3.5mm] \cos^2 x + \sin^2 x = 1. \\[3.5mm] \text{2. Secant-Tangent Identity: For all } x \in \mathbb{R} \setminus \left\{\frac{\pi}{2} + k\pi \ \middle|\ k \in \mathbb{Z}\right\}\text{:} \\[3.5mm] 1 + \tan^2 x = \frac{1}{\cos^2 x} =: \sec^2 x. \\[3.5mm] \text{3. Parity Identities: For all } x \in \mathbb{R}\text{:} \\[3.5mm] \cos(-x) = \cos x \quad (\text{even}), \qquad \sin(-x) = -\sin x \quad (\text{odd}), \qquad \tan(-x) = -\tan x \quad (\text{odd}). \end{gather}
+\begin{gather} \textbf{Theorem: Fundamental Geometric Identities of Trigonometry} \\[5mm] \text{1. The Pythagorean Identity: For every } x \in \mathbb{R}\text{:} \\[3.5mm] \cos^2 x + \sin^2 x = 1. \\[3.5mm] \text{2. Secant-Tangent Identity: For all } x \in \mathbb{R} \setminus \left\{\frac{\pi}{2} + k\pi \ \middle|\ k \in \mathbb{Z}\right\}\text{:} \\[3.5mm] 1 + \tan^2 x = \frac{1}{\cos^2 x} = \sec^2 x. \\[3.5mm] \text{3. Parity Identities: For all } x \in \mathbb{R}\text{, } \cos(-x) = \cos x \ (\text{even}) \text{ and } \sin(-x) = -\sin x \ (\text{odd})\text{;} \\[2mm] \text{for all } x \in \mathbb{R} \setminus \left\{\frac{\pi}{2} + k\pi \ \middle|\ k \in \mathbb{Z}\right\}\text{, } \tan(-x) = -\tan x \ (\text{odd}). \end{gather}
 $$
 (see [[Proof of Fundamental Geometric Trigonometric Identities]])
 

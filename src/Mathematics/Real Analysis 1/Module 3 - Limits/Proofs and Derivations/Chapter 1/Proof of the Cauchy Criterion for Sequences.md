@@ -39,30 +39,47 @@ M := \max(|x_1|, |x_2|, \dots, |x_{N_0}|, |x_{N_0+1}| + 1) > 0 \tag{4}
 $$
 it follows from step 3 and step 4 that $|x_n| \le M$ for all $n \in \mathbb{N}$. Thus, $\{x_n\}$ is bounded.
 
-By the [[Proof of the Bolzano-Weierstrass Lemma|Bolzano-Weierstrass Lemma]], the bounded sequence $\{x_n\}$ contains a subsequence $\{x_{n_k}\}_{k=1}^\infty$ that converges to some finite real limit $L \in \mathbb{R}$.
+For each $n \in \mathbb{N}$, define the tail set:
+$$
+\begin{gather}
+S_n := \{x_k : k \ge n\} \tag{5}
+\end{gather}
+$$
+Each set $S_n$ is non-empty, as $x_n \in S_n$, and bounded above by $M$, since $x_k \le |x_k| \le M$ for all $k \ge n$. By the [[Proof of Least Upper Bound Principle|Least Upper Bound Principle]], the supremum:
+$$
+\begin{gather}
+s_n := \sup S_n \in \mathbb{R} \tag{6}
+\end{gather}
+$$
+exists for every $n \in \mathbb{N}$. Moreover, because $-M \le x_m \le s_m$ for every $m \in \mathbb{N}$, the set $\{s_m : m \in \mathbb{N}\}$ is non-empty and bounded below by $-M$. By the [[Proof of Greatest Lower Bound Principle|Greatest Lower Bound Principle]], its infimum exists as a finite real number:
+$$
+\begin{gather}
+L := \inf \{s_m : m \in \mathbb{N}\} \in \mathbb{R} \tag{7}
+\end{gather}
+$$
 
-To prove that the parent sequence $\{x_n\}$ converges to $L$, let $\varepsilon > 0$ be arbitrary. Because $\{x_n\}$ is Cauchy, there exists an index $N_1 \in \mathbb{N}$ such that: 
+To prove that $\{x_n\}$ converges to $L$, let $\varepsilon > 0$ be arbitrary. Because $\{x_n\}$ is Cauchy, there exists an index $N \in \mathbb{N}$ such that $|x_n - x_k| < \frac{\varepsilon}{2}$ for all $n, k > N$, or equivalently:
 $$
 \begin{gather}
-|x_n - x_m| < \frac{\varepsilon}{2} \quad \forall n, m > N_1 \tag{5}
+x_n - \frac{\varepsilon}{2} < x_k < x_n + \frac{\varepsilon}{2} \quad \forall n, k > N \tag{8}
 \end{gather}
 $$
-Furthermore, because $\lim_{k \to \infty} x_{n_k} = L$, there exists an index $K \in \mathbb{N}$ such that: 
+Fix an arbitrary index $n > N$. Every $k \ge N + 1$ satisfies $k > N$, so step 8 implies that $x_k < x_n + \frac{\varepsilon}{2}$ for all $x_k \in S_{N+1}$. Thus $x_n + \frac{\varepsilon}{2}$ is an upper bound of $S_{N+1}$, giving $s_{N+1} \le x_n + \frac{\varepsilon}{2}$. Because $L$ is a lower bound of $\{s_m : m \in \mathbb{N}\}$ and $s_{N+1}$ belongs to this set:
 $$
 \begin{gather}
-|x_{n_k} - L| < \frac{\varepsilon}{2} \quad \forall k > K \tag{6}
+L \le s_{N+1} \le x_n + \frac{\varepsilon}{2} \tag{9}
 \end{gather}
 $$
-Choose a fixed index $k > \max(K, N_1)$. Because $n_1 < n_2 < \dots < n_k$ is a strictly increasing sequence of natural numbers, induction establishes that $n_k \ge k > N_1$. For any index $n > N_1$, adding and subtracting the anchor term $x_{n_k}$ and applying the Triangle Inequality yields:
+Conversely, for any $m \in \mathbb{N}$, set $r := \max(m, N + 1)$. Because $r \ge m$, the element $x_r$ belongs to $S_m$, so $s_m \ge x_r$. Because $r \ge N + 1 > N$, step 8 yields $x_r > x_n - \frac{\varepsilon}{2}$. Hence $s_m > x_n - \frac{\varepsilon}{2}$ for every $m \in \mathbb{N}$, showing that $x_n - \frac{\varepsilon}{2}$ is a lower bound of $\{s_m : m \in \mathbb{N}\}$. Since $L$ is the greatest lower bound of this set:
 $$
 \begin{gather}
-|x_n - L| = |(x_n - x_{n_k}) + (x_{n_k} - L)| \le |x_n - x_{n_k}| + |x_{n_k} - L| \tag{7}
+x_n - \frac{\varepsilon}{2} \le L \tag{10}
 \end{gather}
 $$
-Because both $n > N_1$ and $n_k > N_1$, step 5 implies that $|x_n - x_{n_k}| < \frac{\varepsilon}{2}$. Because $k > K$, step 6 implies that $|x_{n_k} - L| < \frac{\varepsilon}{2}$. Substituting these bounds into step 7 produces:
+Combining step 9 and step 10 yields $x_n - \frac{\varepsilon}{2} \le L \le x_n + \frac{\varepsilon}{2}$, which implies:
 $$
 \begin{gather}
-|x_n - L| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \quad \forall n > N_1 \tag{8}
+|x_n - L| \le \frac{\varepsilon}{2} < \varepsilon \quad \forall n > N \tag{11}
 \end{gather}
 $$
 Therefore, the sequence $\{x_n\}$ converges to $L$.

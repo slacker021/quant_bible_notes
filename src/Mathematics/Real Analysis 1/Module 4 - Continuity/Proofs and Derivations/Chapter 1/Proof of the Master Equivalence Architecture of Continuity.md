@@ -65,59 +65,55 @@ $$
 which establishes statement 4.
 
 **Implication (4) $\implies$ (5) (Filter Base Limit implies Cauchy Local Oscillation):**
-Assume statement 4 holds. For each radius $\delta > 0$, let $U_\delta(a) := (a - \delta, a + \delta)$, and define the domain trace $X_\delta := U_\delta(a) \cap E$. The oscillation of $f$ on $X_\delta$ is:
+Assume statement 4 holds. For each radius $\delta > 0$, let $U_\delta(a) := (a - \delta, a + \delta)$, and define the domain trace $X_\delta := U_\delta(a) \cap E$. Define the oscillation of $f$ on $X_\delta$ in $[0, +\infty]$ by:
 $$
 \begin{gather}
-\omega(f; X_\delta) := \sup_{x_1, x_2 \in X_\delta} |f(x_1) - f(x_2)| = \sup_{x \in X_\delta} f(x) - \inf_{x \in X_\delta} f(x) \tag{8}
+\omega(f; X_\delta) := \sup_{x_1, x_2 \in X_\delta} |f(x_1) - f(x_2)| \tag{8}
 \end{gather}
 $$
+(which equals $\sup_{x \in X_\delta} f(x) - \inf_{x \in X_\delta} f(x) \in \mathbb{R}$ whenever $f$ is bounded on $X_\delta$).
 
-If $0 < \delta_1 < \delta_2$, then $X_{\delta_1} \subseteq X_{\delta_2}$, which implies that $\omega(f; X_{\delta_1}) \le \omega(f; X_{\delta_2})$. Because $\omega(f; X_\delta) \ge 0$ is a monotonically non-decreasing function of $\delta$, the one-sided limit as $\delta \to 0^+$ exists and equals its infimum over $\delta > 0$:
+Note that $X_\delta$ is always non-empty because $a \in X_\delta$. Furthermore, if $0 < \delta_1 < \delta_2$, then $X_{\delta_1} \subseteq X_{\delta_2}$, which implies that $0 \le \omega(f; X_{\delta_1}) \le \omega(f; X_{\delta_2})$.
+
+To prove that $\omega(f; a) = \lim_{\delta \to 0^+} \omega(f; X_\delta) = 0$, let an arbitrary tolerance $\varepsilon > 0$ be given. Consider the open neighborhood:
 $$
 \begin{gather}
-\omega(f; a) = \lim_{\delta \to 0^+} \omega(f; X_\delta) = \inf_{\delta > 0} \omega(f; X_\delta) \ge 0 \tag{9}
-\end{gather}
-$$
-
-To prove that this limit is zero, let an arbitrary tolerance $\varepsilon > 0$ be given. Consider the open neighborhood:
-$$
-\begin{gather}
-V(f(a)) := \left(f(a) - \frac{\varepsilon}{3}, \ f(a) + \frac{\varepsilon}{3}\right) \tag{10}
+V(f(a)) := \left(f(a) - \frac{\varepsilon}{3}, \ f(a) + \frac{\varepsilon}{3}\right) \tag{9}
 \end{gather}
 $$
 
 By statement 4, there exists a base element $B = U(a) \cap E \in \mathcal{B}_a$ such that $f(B) \subseteq V(f(a))$. Because $U(a)$ is an open neighborhood of $a$, there exists a radius $\delta_0 > 0$ such that $U_{\delta_0}(a) \subseteq U(a)$, which guarantees that:
 $$
 \begin{gather}
-X_{\delta_0} = U_{\delta_0}(a) \cap E \subseteq U(a) \cap E = B \tag{11}
+X_{\delta_0} = U_{\delta_0}(a) \cap E \subseteq U(a) \cap E = B \tag{10}
 \end{gather}
 $$
 
-Consequently, $f(X_{\delta_0}) \subseteq f(B) \subseteq V(f(a))$. For any two points $x_1, x_2 \in X_{\delta_0}$, the triangle inequality implies:
+Consequently, $f(X_{\delta_0}) \subseteq f(B) \subseteq V(f(a))$, so $f$ is bounded on $X_{\delta_0}$ (and hence on $X_\delta$ for every $0 < \delta \le \delta_0$), ensuring that $\omega(f; X_\delta) \in \mathbb{R}$ is finite. For any two points $x_1, x_2 \in X_{\delta_0}$, the triangle inequality implies:
 $$
 \begin{gather}
-|f(x_1) - f(x_2)| \le |f(x_1) - f(a)| + |f(a) - f(x_2)| < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \frac{2\varepsilon}{3} \tag{12}
+|f(x_1) - f(x_2)| \le |f(x_1) - f(a)| + |f(a) - f(x_2)| < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \frac{2\varepsilon}{3} \tag{11}
 \end{gather}
 $$
 
-Taking the supremum over all pairs $x_1, x_2 \in X_{\delta_0}$ in step 12 yields:
+Taking the supremum over all pairs $x_1, x_2 \in X_{\delta_0}$ in step 11 yields:
 $$
 \begin{gather}
-\omega(f; X_{\delta_0}) \le \frac{2\varepsilon}{3} < \varepsilon \tag{13}
+\omega(f; X_{\delta_0}) \le \frac{2\varepsilon}{3} < \varepsilon \tag{12}
 \end{gather}
 $$
 
-By the monotonicity established in step 9, for all $0 < \delta < \delta_0$:
+By the monotonicity of oscillation, for all $0 < \delta < \delta_0$:
 $$
 \begin{gather}
-0 \le \omega(f; X_\delta) \le \omega(f; X_{\delta_0}) < \varepsilon \tag{14}
+0 \le \omega(f; X_\delta) \le \omega(f; X_{\delta_0}) < \varepsilon \tag{13}
 \end{gather}
 $$
 
-Because $\varepsilon > 0$ was arbitrary, step 14 forces:
+Because $\varepsilon > 0$ was arbitrary, step 13 establishes by the $\varepsilon$-$\delta$ definition of one-sided limit that:
 $$
 \begin{gather}
-\omega(f; a) = \lim_{\delta \to 0^+} \omega(f; U_\delta(a) \cap E) = 0 \tag{15}
+\omega(f; a) = \lim_{\delta \to 0^+} \omega(f; U_\delta(a) \cap E) = 0 \tag{14}
 \end{gather}
 $$
 which establishes statement 5.
@@ -184,10 +180,10 @@ $$
 \end{gather}
 $$
 
-However, the second inequality of step 21 demonstrates that the terms of the image sequence $\{f(x_n)\}_{n=1}^\infty$ remain permanently separated from $f(a)$ by at least $\varepsilon_0 > 0$. Consequently:
+However, the second inequality of step 21 demonstrates that the terms of the image sequence $\{f(x_n)\}_{n=1}^\infty$ remain permanently separated from $f(a)$ by at least $\varepsilon_0 > 0$. Consequently, $\{f(x_n)\}_{n=1}^\infty$ does not converge to $f(a)$:
 $$
 \begin{gather}
-\lim_{n \to \infty} f(x_n) \neq f(a) \tag{23}
+f(x_n) \not\to f(a) \quad \text{as } n \to \infty \tag{23}
 \end{gather}
 $$
 

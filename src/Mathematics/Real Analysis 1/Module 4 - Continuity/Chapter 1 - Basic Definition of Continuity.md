@@ -20,7 +20,7 @@ $$\begin{gather}
 \forall \varepsilon > 0, \ \exists \delta > 0, \ \forall x \in E \ \big(|x - a| < \delta \implies |f(x) - f(a)| < \varepsilon\big)
 \end{gather}$$
 
-Notice that the punctured inequality $0 < |x - a|$, which is mandatory when evaluating functional limits at accumulation points, is deliberately absent here. Because $a \in E$, evaluating the condition at $x = a$ yields $|a - a| = 0 < \delta$, which immediately implies $|f(a) - f(a)| = 0 < \varepsilon$ for every $\varepsilon > 0$.
+The punctured inequality $0 < |x - a|$, which is mandatory when evaluating functional limits at accumulation points, is deliberately absent here. Because $a \in E$, evaluating the condition at $x = a$ yields $|a - a| = 0 < \delta$, which immediately implies $|f(a) - f(a)| = 0 < \varepsilon$ for every $\varepsilon > 0$.
 
 ```easy-tikz
 title $\text{The } (\varepsilon, \delta) \text{ Metric Window of Pointwise Continuity}$
@@ -188,7 +188,9 @@ By taking set complements, $f^{-1}(\mathbb{R} \setminus G) = E \setminus f^{-1}(
 >
 >$$S \in f^{-1}(G) = \{S \in E \mid L_{\min} < f(S) < L_{\max}\} \tag{4}$$
 >
->Because $f$ is continuous on $E$ and $G$ is open in $\mathbb{R}$, the Global Open Preimage Characterization guarantees that $f^{-1}(G)$ is relatively open in $E$. Consequently, any current state $S_0 \in f^{-1}(G)$ possesses a non-zero price buffer $\delta > 0$ such that small price perturbations within $(S_0 - \delta, S_0 + \delta) \cap E$ cannot trigger barrier breach. Conversely, the breach set $f^{-1}(\mathbb{R} \setminus G) = E \setminus f^{-1}(G)$ is guaranteed by Closed Preimage Duality to be relatively closed in $E$, ensuring that the boundary of contract termination is included in the breach domain.
+>Because $f$ is continuous on $E$ and $G$ is open in $\mathbb{R}$, the Global Open Preimage Characterization guarantees that $f^{-1}(G)$ is relatively open in $E$. Consequently, any current state $S_0 \in f^{-1}(G)$ possesses a non-zero price buffer $\delta > 0$ such that small price perturbations within $(S_0 - \delta, S_0 + \delta) \cap E$ cannot trigger barrier breach.
+>
+>Conversely, the breach set $f^{-1}(\mathbb{R} \setminus G) = E \setminus f^{-1}(G)$ is guaranteed by Closed Preimage Duality to be relatively closed in $E$, ensuring that the boundary of contract termination is included in the breach domain.
 
 ---
 # Directional Continuity and Jump Operators
@@ -367,7 +369,9 @@ $$\begin{gather}
 ##### Analytical Assessment 
 At any rational point $a = \frac{p_0}{q_0}$, the functional value is strictly positive: $R(a) = \frac{1}{q_0} > 0$. By the density of the irrationals, every interval $(a - \delta, a + \delta)$ contains an irrational $\xi$ where $R(\xi) = 0$. Setting $\varepsilon_0 = \frac{1}{2q_0}$ causes the metric condition to fail for all $\delta > 0$, proving discontinuity at rational inputs.
 
-Conversely, at any irrational point $a \in (0, 1) \setminus \mathbb{Q}$, the functional value is $R(a) = 0$. For any tolerance $\varepsilon > 0$, by the Archimedean property there are only a *finite number* of rational fractions in $(0, 1)$ whose denominators satisfy $q \le \frac{1}{\varepsilon}$. Because $a$ is irrational, it maintains a strictly positive distance $\delta > 0$ from this finite set of rationals. Restricting the domain to $(a - \delta, a + \delta)$ ensures that any rational point $x = \frac{p}{q}$ inside the interval must have $q > \frac{1}{\varepsilon}$, guaranteeing that $|R(x) - R(a)| = \frac{1}{q} < \varepsilon$. 
+Conversely, at any irrational point $a \in (0, 1) \setminus \mathbb{Q}$, the functional value is $R(a) = 0$. For any tolerance $\varepsilon > 0$, by the Archimedean property there are only a *finite number* of rational fractions in $(0, 1)$ whose denominators satisfy $q \le \frac{1}{\varepsilon}$.
+
+Because $a$ is irrational, it maintains a strictly positive distance $\delta > 0$ from this finite set of rationals. Restricting the domain to $(a - \delta, a + \delta)$ ensures that any rational point $x = \frac{p}{q}$ inside the interval must have $q > \frac{1}{\varepsilon}$, guaranteeing that $|R(x) - R(a)| = \frac{1}{q} < \varepsilon$.
 
 Thomae's function proves that a real-valued function can be continuous on an uncountable dense subset ($\mathbb{R} \setminus \mathbb{Q}$) while remaining discontinuous on a countable dense subset ($\mathbb{Q}$).
 

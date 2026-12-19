@@ -16,7 +16,7 @@ $$
 ### Necessity
 Assume that the series $\sum_{n=1}^\infty a_n$ converges, so that $\{s_n\}$ is a Cauchy sequence. Given $\varepsilon > 0$, choose an index $N_0 \in \mathbb{N}$ such that $|s_m - s_p| < \varepsilon$ for all $m, p > N_0$, and set $N := N_0 + 1 \in \mathbb{N}$.
 
-For any integers $m, n \in \mathbb{N}$ satisfying $m \ge n > N$, setting $p := n - 1$ ensures that $p \ge N - 1 = N_0$ and $m > N_0$. Applying step 1 yields: 
+For any integers $m, n \in \mathbb{N}$ satisfying $m \ge n > N$, the condition $n > N = N_0 + 1$ implies $n \ge 2$, so $m \ge n \ge 2$ satisfies the hypothesis of step 1. Setting $p := n - 1$ ensures that $p > N - 1 = N_0$ (equivalently, $p \ge N = N_0 + 1 > N_0$) and $m > N_0$, so the strict Cauchy condition $|s_m - s_p| < \varepsilon$ holds. Applying step 1 yields: 
 $$
 \begin{gather}
 \left| \sum_{k=n}^m a_k \right| = |s_m - s_{n-1}| < \varepsilon \quad \forall m \ge n > N \tag{2}
@@ -50,6 +50,7 @@ $$
 \lim_{n \to \infty} a_n = 0 \tag{5}
 \end{gather}
 $$
+Equivalently, by contraposition (the Divergence Test), if $\lim_{n \to \infty} a_n \neq 0$ (including the case in which the limit does not exist), then the series $\sum_{n=1}^\infty a_n$ diverges.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

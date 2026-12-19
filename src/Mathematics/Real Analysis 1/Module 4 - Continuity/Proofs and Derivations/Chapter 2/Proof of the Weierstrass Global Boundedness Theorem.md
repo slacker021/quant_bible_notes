@@ -23,14 +23,14 @@ $$
 \end{gather}
 $$
 
-Because $K$ is closed in $\mathbb{R}$, it contains all its accumulation points. Since $\{x_{n_k}\} \subseteq K$, it follows from step 2 that:
+Because $K$ is closed in $\mathbb{R}$, it contains all its accumulation points. Moreover, the subsequence $\{x_{n_k}\}$ cannot take the value $x_0$ infinitely often (otherwise $|f(x_0)| = |f(x_{n_k})| > n_k$ for infinitely many $k$, contradicting finiteness of $f(x_0)$). Therefore, $x_{n_k} \ne x_0$ for all sufficiently large $k$, which establishes that $x_0 \in K'$ is an accumulation point of $K$. By closedness of $K$ and step 2, it follows that:
 $$
 \begin{gather}
 x_0 \in K \tag{3}
 \end{gather}
 $$
 
-Because $f$ is continuous on $K$, $f$ is continuous at $x_0 \in K$. 
+Because $f$ is continuous on $K$, $f$ is continuous at the accumulation point $x_0 \in K \cap K'$. 
 
 Applying the Heine sequential criterion for continuity to the convergent subsequence of step 2:
 $$

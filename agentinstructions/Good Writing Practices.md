@@ -16,7 +16,7 @@ Following a modernized adaptation of rigorous foundational pedagogy, concepts mu
 
 ### 3. Structural Integration of Callouts and Visual Media
 To maintain visual clarity and thematic emphasis, expositions should make deliberate use of standardized callouts:
-- **Intuition Callouts (`[!danger]+`):** Formulate high-level analogies and structural perspectives that illuminate why a theorem holds true before technical formalization.
+- **Intuition Callouts (`[!danger]+`):** Formulate high-level analogies and structural perspectives that illuminate why a theorem holds true after technical formalization.
 - **Example Callouts (`[!example]-`):** Contain detailed, non-trivial applications of established propositions, kept collapsed by default to preserve text flow.
 - **Warning Callouts (`[!warning]+`):** Highlight structural failure modes, catastrophic limit breakdowns, or domain singularities (e.g., the collapse of volatility models under zero variance).
 - **Remark Callouts (`[!info]+`):** Provide historical context, alternative formulations, or lateral connections across the four core disciplines.

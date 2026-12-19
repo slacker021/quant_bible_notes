@@ -1,0 +1,85 @@
+# Potential Defects & Deferred Issues — Module 3 (`MR_1.0`)
+
+## Chapter 1: Limits of Sequences
+- **Statement 1 (`Proof of the Basic Properties of Limits.md`):**
+  - Cosmetic: Proof headings use `Theorem 1–4` instead of `Part 1–4`; "neighborhood" and "open $\varepsilon$-ball" are used before explicit topological definition; Part 4 cites Reverse Triangle Inequality without inline derivation.
+- **Statement 2 (`Proof of Arithmetic Operations Involving Limits.md`):**
+  - Deferred: Real-exponent power $x^p$ ($p \in \mathbb{R}$) and its algebraic/monotonicity laws are not formally defined/derived in Modules 1–2 prior to Chapter 1; part 5 of `Theorem: Arithmetic Properties of Limits` ideally belongs after root asymptotics / exponential-logarithm theory.
+- **Statement 3 (`Proof of Inequalities Involving Limits.md`):**
+  - Cosmetic: Eqs. (2)–(3) place implication arrows inside the $\forall n > N_1$ clause; prose uses `step N` instead of `equation (N)`.
+- **Statement 4 (`Proof of the Corollary for Limit Inequalities.md`):**
+  - Cosmetic: `step 1` -> `(1)`; Cor 3–4 shadow `y_n` and `B` when setting `y_n := b`.
+- **Statement 5 (`Proof of Theorem About r and n.md`):**
+  - Cosmetic: Clarify $0^0 := 1$ convention for $r = 0, n = 0$; `0 < |r| < 1` header in Case 3 only treats $-1 < r < 0$; avoid `-> +infty` before `Definition: Sequences Tending to Infinity` (or rely on unboundedness).
+- **Statement 8 (`Proof of Weierstrass Theorem on Monotonic Sequences.md`):**
+  - Cosmetic: `step 3`/`step 7` -> `(3)`/`(7)`; state explicitly that "converges" means a finite real limit.
+- **Statement 9 (`Proof of Corollary of the Weierstrass Theorem.md`):**
+  - Deferred (Presentation Order): Corollary 1 uses $(1 + 1/n)^n < 3$ from Statement 10 (`Derivation of Euler's Number e`), which appears immediately after Statement 9 (non-circular, as Statement 10 does not use Statement 9).
+  - Cosmetic: `step 1/2/5` -> `(1)/(2)/(5)`.
+- **Statement 10 (`Derivation of Euler's Number e.md`):**
+  - Deferred (Presentation Order): Uses the Binomial Theorem, which is placed later under `# Additional Useful Facts` (Statement 25). Non-circular, as Proof 25 uses only induction and field axioms.
+- **Statement 11 (`Proof of the Bolzano-Weierstrass Lemma.md`):**
+  - Cosmetic: Proof refers to `Weierstrass Theorem on Monotonic Sequences` while Chapter 1 titles Statement 8 `Theorem: Weierstrass Monotone Convergence Phenomenon`.
+- **Statement 12 (`Proof that a Convergent Subsequence or Subsequence Tending to Infinity Can be Constructed From a Sequence of Real Numbers.md`):**
+  - Cosmetic: Statement says "tends to infinity" without distinguishing $\pm\infty$ vs. unsigned $\infty$ (the proof establishes $+ \infty$ or $- \infty$, hence $\infty$); line 23 `step 1` -> `(1)`.
+- **Statement 13 (`Proof that the Inferior (Superior) Limit is the Smallest (Largest) of its Partial Limits.md`):**
+  - Cosmetic: Variable overloading (`m` used for lower bound and index; `M` used for upper bound and partial limit); `step 1–5` -> `(1)–(5)`.
+- **Statement 15 (`Proof of the Cauchy Convergence Criterion for a Series.md`):**
+  - Cosmetic: Corollary 1 omits explicit one-line contrapositive sentence closing the Divergence Test.
+- **Statement 16 (`Proof of Theorem of Absolute Convergence.md`):**
+  - Cosmetic: Line 6 introduces $\varepsilon, N$ inside an "iff" before lines 12–22; line 12 calls a finite Cauchy block $\sum_{k=n}^m a_k$ a "tail sum".
+- **Statement 17 (`Proof of Standard Convergence Tests.md`):**
+  - Cosmetic: Filename `Proof of Standard Convergence Tests.md` is loosely named relative to `Theorem: Convergence Criterion for Series with Non-negative Terms`; statement omits explicit $\forall n \in \mathbb{N}$ on $a_n \ge 0$.
+- **Statement 19 (`Proof of the Limit Comparison Test.md`):**
+  - Cosmetic: Chapter 1 lead-in prose (line 375) says "two strictly positive series" whereas Statement 19 allows $x_n \ge 0, y_n > 0$; Chapter 1 writes $0 < c < +\infty$ while proof writes $0 < c < \infty$.
+- **Statement 21 (`Proof of the Cauchy Condensation Test.md`):**
+  - Deferred: Geometric series convergence ($\sum_{k=0}^\infty r^k$ for $r \in (0,1)$) is cited as a theorem without a standalone theorem box in Chapter 1 (follows from Statement 5 / Statement 20).
+  - Cosmetic: Line 56 writes $T_k \le 2L - a_1\ \forall k \in \mathbb{N}$ while $\{T_k\}$ starts at $k=0$; Chapter 1 line 412 omits explicit $p \in \mathbb{R}$.
+- **Statement 22 (`Proof of Arithmetic Properties of Series.md`):**
+  - Cosmetic: Proof uses $\sum_{n=k}^\infty$ without quantifying $k$; Chapter 1 line 418 says "field operations of $\mathbb{R}$ apply directly to convergent series" (only linear operations apply termwise).
+- **Statement 24 (`Proof of Alternating Series Test.md`):**
+  - Cosmetic: Step 10 vs. line 70 indexing ($s_{2m} \le s \le s_{2m-1}$ for $n=1$); Chapter 1 line 444 says "alternate strictly in sign" while $y_n \ge 0$ allows zero terms.
+- **Statement 25 (`Proof of the Binomial Theorem.md`):**
+  - Deferred (Presentation Order): Placed in `# Additional Useful Facts` after Statements 5 and 10 which use it (non-circular).
+- **Statement 26 (`Proof of the Corollary for the Squeeze Theorem of Limits.md`):**
+  - Cosmetic: Eq. (5) `||x_n| - 0|` visually resembles a norm; `\bigl||x_n| - 0\bigr|` would read better.
+- **Statement 27 (`Proof of q-ary Representation Theorem.md`):**
+  - Deferred (Presentation Order): Uses the Pigeonhole Principle (Statement 28), which is placed immediately after Statement 27 in Chapter 1.
+- **Statement 28 (`Proof of the Pigeonhole Principle.md`):**
+  - Cosmetic: Chapter 1 Intuition box (line 504) says "remainders modulo $q$" instead of remainders modulo the denominator $s$.
+- **Statement 29 (`Derivation of Faulhaber's Formulae.md`):**
+  - Cosmetic: Empty-sum convention for $k=0$ / $k=1$ and $S_k(0) := 0$ left implicit.
+- **Tier 4 Editorial Polish (`Chapter 1 - Limits of Sequences.md`):**
+  - Cosmetic: Mathematician-name formatting is inconsistent (`Cauchy's Root Test` vs. `*Jean le Rond d'Alembert*'s Ratio Test`; italicized full names `*Bernhard Riemann*`, `*Gottfried Wilhelm Leibniz*`, `*Johann Faulhaber*` in lead-ins). Standardize naming convention across the module.
+  - Cosmetic: Line 5 introductory item 1 ("obtaining an exact expression of the sequence of multiple values that describes the value of the quantity being measured") could be tightened slightly to mirror items 2–3 in concision.
+  - Cosmetic: Line 70 lead-in cites "the axioms of addition and multiplication" while the theorem also covers constant scaling, quotients, and real powers $x_n^p$.
+  - Cosmetic: Line 198 analogy ("Analogous to extracting subsets in set theory") is mildly loose; order-preserving index extraction differs from unordered subsets.
+  - Cosmetic: Section heading/lead-in "Representing Values in Computational Bases" uses "computational bases" whereas the theorem statement uses "$q$-ary expansion" (positional numeral systems).
+
+## Chapter 2: Limits of Functions
+- **Statement 1 (`Proof of the Punctured Neighborhood Identity Principle.md`):**
+  - Cosmetic: Statement implicitly treats the limit as unique before `General Properties of Limits over a Base` (proof itself proves $\lim f = L \iff \lim g = L$ for arbitrary $L \in \mathbb{R}$).
+- **Statement 2 (`Proof of the Direct Substitution Property for Algebraic Functions.md`):**
+  - Deferred (Presentation Order): Placed before `Arithmetic Operations on Limits over a Base` (Statement 10) and `Local Sign Preservation` (Statement 7).
+- **Statement 3 (`Proof of the Equivalence of Two-Sided and One-Sided Limits.md`):**
+  - Cosmetic: Sufficiency leaves implicit the trivial observation $a \in (E \cap (-\infty, a))' \implies a \in E'$.
+- **Statement 4 (`Proof of the Infinite Limit Ratio Rule.md`):**
+  - Cosmetic: Statement uses $\mathring{U}_E(a)$ without explicit $\exists \delta_0 > 0$ quantifier and omits explicit domain declarations $f, g: E \to \mathbb{R}$.
+- **Statement 5 (`Proof of the Equivalence of Cauchy and Heine Definitions.md`):**
+  - Cosmetic: Chapter statement leaves $A \in \mathbb{R}$ implicit; step `(8)` writes $\lim f(x_n) \neq A$ when $\{f(x_n)\}$ may diverge without limit.
+- **Statement 6 (`Proof of General Limit Properties.md`):**
+  - Cosmetic: `Definition: Filter Base` omits the standard $\mathcal{B} \neq \emptyset$ axiom (harmless, vacuously true if empty).
+- **Statement 7 (`Proof of Local Sign Preservation.md`):**
+  - Cosmetic: Final heading labeled `# Case 3` though it is the combined corollary of Cases 1–2.
+- **Statement 9 (`Proof of the Bounded-Infinitesimal Product Law.md`):**
+  - Cosmetic: Duplicates Statement 8 Part 3 as a standalone proposition.
+- **Statement 12 (`Proof of the Cauchy Criterion for the Existence of a Limit.md`):**
+  - Cosmetic: Symbolic display writes $\lim_{\mathcal{B}} f(x) = A \in \mathbb{R}$ without explicit $\exists A \in \mathbb{R}$; Necessity uses retroactive "Replacing $\varepsilon$ with $\varepsilon/2$".
+- **Statement 13 (`Proof of Limit of a Composite Function.md`):**
+  - Cosmetic: "is defined ultimately over $\mathcal{B}_X$" is redundant for total maps; Step (3) scopes $\forall y \in B_Y^*$ over the LHS of an iff.
+- **Statement 16 (`Proof of One-Sided Existence for Monotonic Functions.md`):**
+  - Cosmetic: Omits explicit verification of $x_0 \in E_L'$ and $x_0 \in E_R'$; uses shorthand $\sup_{x < x_0} f(x)$.
+- **Statement 18 (`Proof of the First Fundamental Limit.md`):**
+  - Cosmetic: Domain restriction $x \in \mathring{U}_{\pi/2}(0)$ appears at line 105 rather than before the $\triangle OAP$ chord argument (line 93); TikZ diagram labels $B, C$ while prose/proof use $P, T$.
+- **Statement 19 (`Proof of the Second Fundamental Limit.md`):**
+  - Cosmetic: Equation numbering skips `\tag{2}`; `# Theorem 1` heading missing; line 31 calls $n \le x$ "strictly smaller exponent"; chapter line 272 mentions "analogous squeeze" for $x \to -\infty$ whereas proof uses substitution $y = -x - 1$.

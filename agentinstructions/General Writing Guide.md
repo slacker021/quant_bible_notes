@@ -201,7 +201,7 @@ Easy-Tikz renders inline as crisp SVGs directly from  `Easy-TikZ` code blocks. T
 		- Second function is `orange`.
 		- Third function is `green`.
 		- Fourth function is `red`.
-		- Fifth function is `pink`.
+		- Fifth function is `magenta`.
 		- Sixth function is `purple`.
 		- Seventh function is `brown`.
 		- The color-coding convention above also applies to other visual elements (e.g., boxes, graph nodes, segments, labels). If the figure is so detailed that it requires more than seven colors, the agent may add additional colors of its choosing.

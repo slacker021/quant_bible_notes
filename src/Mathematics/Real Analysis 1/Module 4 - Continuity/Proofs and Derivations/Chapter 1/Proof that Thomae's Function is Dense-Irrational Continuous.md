@@ -70,7 +70,7 @@ Let an arbitrary error tolerance $\varepsilon > 0$ be given.
 By the Archimedean property of the real numbers (from the [[Proof of the Principle of Archimedes]]), there exists a natural number $N \in \mathbb{N}$ such that:
 $$
 \begin{gather}
-N > \frac{1}{\varepsilon} \iff \frac{1}{N} < \varepsilon \tag{9}
+N > \max\left(\frac{1}{\varepsilon}, 1\right) \implies N \ge 2 \quad \text{and} \quad \frac{1}{N} < \varepsilon \tag{9}
 \end{gather}
 $$
 
@@ -87,9 +87,9 @@ $$
 |S_N| \le \sum_{q=1}^N (q - 1) = \frac{N(N - 1)}{2} < \infty \tag{11}
 \end{gather}
 $$
-Step 11 demonstrates that $S_N$ is a finite set of real numbers.
+Step 11 demonstrates that $S_N$ is a finite set of real numbers. Moreover, because $N \ge 2$ by step 9, $\frac{1}{2} \in S_N$, so $S_N$ is non-empty.
 
-Because $a$ is irrational, $a \notin S_N$. Because the set $S_N$ is finite and does not contain $a$, the distance from $a$ to the nearest element of $S_N$ is strictly positive:
+Because $a$ is irrational, $a \notin S_N$. Because the set $S_N$ is finite, non-empty, and does not contain $a$, the distance from $a$ to the nearest element of $S_N$ is strictly positive:
 $$
 \begin{gather}
 \delta_1 := \min_{x \in S_N} |x - a| > 0 \tag{12}

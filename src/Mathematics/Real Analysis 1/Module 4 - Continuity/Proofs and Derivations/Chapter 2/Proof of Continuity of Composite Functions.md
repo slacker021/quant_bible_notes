@@ -46,7 +46,7 @@ $$
 
 Consequently, for every $\varepsilon > 0$, there exists $\delta > 0$ such that for all $x \in X$, $|x - a| < \delta$ guarantees $|(g \circ f)(x) - (g \circ f)(a)| < \varepsilon$. 
 
-This establishes that $(g \circ f)$ is continuous at $a$.
+This establishes that $(g \circ f)$ is continuous at $a$. In particular, whenever $a \in X \cap X'$ is an accumulation point of $X$, applying the [[Proof of the Commutation of Continuous Mappings with Accumulation Limits]] to both $f$ and $g \circ f$ yields $\lim_{X \ni x \to a} (g \circ f)(x) = g(f(a)) = g\bigl(\lim_{X \ni x \to a} f(x)\bigr)$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

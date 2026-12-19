@@ -27,7 +27,7 @@ $$
 S_n \le \sum_{k=1}^{N_0} a_k + \sum_{k=N_0+1}^n b_k \le \sum_{k=1}^{N_0} a_k + T_n \le \sum_{k=1}^{N_0} a_k + T =: M < \infty \tag{3}
 \end{gather}
 $$
-Step 3 demonstrates that the sequence of partial sums $\{S_n\}$ is bounded above in $\mathbb{R}$ by the constant $M$. Because $\{S_n\}$ is monotonically nondecreasing and bounded above, the [[Proof of Weierstrass Theorem on Monotonic Sequences|Weierstrass Theorem on Monotonic Sequences]] guarantees that $\{S_n\}$ converges to a finite real limit. Therefore, the series $\sum_{n=1}^\infty a_n$ converges.
+For $1 \le n \le N_0$, the monotonicity of $\{S_n\}$ (since $a_k \ge 0$ for all $k \in \mathbb{N}$) gives $S_n \le S_{N_0+1} \le M$. Combined with step 3, this establishes that $S_n \le M$ for all $n \in \mathbb{N}$, so the sequence of partial sums $\{S_n\}$ is bounded above in $\mathbb{R}$ by the constant $M$. Because $\{S_n\}$ is monotonically nondecreasing and bounded above, the [[Proof of Weierstrass Theorem on Monotonic Sequences|Weierstrass Theorem on Monotonic Sequences]] guarantees that $\{S_n\}$ converges to a finite real limit. Therefore, the series $\sum_{n=1}^\infty a_n$ converges.
 
 ---
 # Theorem 2
@@ -45,13 +45,13 @@ $$
 T_n = \sum_{k=1}^{N_0} b_k + \sum_{k=N_0+1}^n b_k \ge \sum_{k=1}^{N_0} b_k + \sum_{k=N_0+1}^n a_k = \sum_{k=1}^{N_0} (b_k - a_k) + S_n \tag{5}
 \end{gather}
 $$
-Defining the constant $C := \sum_{k=1}^{N_0} (b_k - a_k) \in \mathbb{R}$, step 5 establishes that $T_n \ge S_n + C$ for all $n > N_0$. Taking the limit as $n \to \infty$ on both sides and using step 4 yields: 
+Defining the constant $C := \sum_{k=1}^{N_0} (b_k - a_k) \in \mathbb{R}$, step 5 establishes that $T_n \ge S_n + C$ for all $n > N_0$. Because $\{S_n\}$ is monotonically nondecreasing and not bounded above, for any real number $K \in \mathbb{R}$ there exists an index $m \in \mathbb{N}$ such that $S_m > K - C$. Setting $n := \max(m, N_0 + 1)$ yields $n > N_0$ and $S_n \ge S_m > K - C$, whence:
 $$
 \begin{gather}
-\lim_{n \to \infty} T_n \ge \lim_{n \to \infty} (S_n + C) = +\infty \implies \lim_{n \to \infty} T_n = +\infty \tag{6}
+T_n \ge S_n + C > K \tag{6}
 \end{gather}
 $$
-Thus, the sequence of partial sums $\{T_n\}$ diverges, proving that the series $\sum_{n=1}^\infty b_n$ diverges.
+Hence $\{T_n\}$ is not bounded above. Because $b_n \ge 0$ for all $n \in \mathbb{N}$, the Convergence Criterion for Series with Non-negative Terms implies that the series $\sum_{n=1}^\infty b_n$ diverges.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

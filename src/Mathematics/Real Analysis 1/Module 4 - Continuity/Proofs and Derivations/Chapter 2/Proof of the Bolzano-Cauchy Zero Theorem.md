@@ -61,7 +61,7 @@ $$
 \end{gather}
 $$
 
-Because $a = a_0 \le a_n < b_n \le b_0 = b$ for all $n$, the point $\xi$ belongs to $[a, b]$. Furthermore, because $f(a) < 0$ and $f(b) > 0$, the point $\xi$ cannot equal $a$ or $b$, so $\xi \in (a, b)$.
+Because $a = a_0 \le a_n < b_n \le b_0 = b$ for all $n \ge 0$, the point $\xi$ belongs to $[a, b]$.
 
 Because $f$ is continuous on $[a, b]$, it is continuous at $\xi$. Applying the Heine sequential criterion to step 7:
 $$
@@ -91,7 +91,7 @@ $$
 \end{gather}
 $$
 
-This proves the existence of a point $\xi \in (a, b)$ satisfying $f(\xi) = 0$.
+Because $f(\xi) = 0$ while $f(a) < 0$ and $f(b) > 0$, it follows that $\xi \ne a$ and $\xi \ne b$, so $\xi \in (a, b)$. This proves the existence of a point $\xi \in (a, b)$ satisfying $f(\xi) = 0$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

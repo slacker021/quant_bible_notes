@@ -41,7 +41,7 @@ Assume that $f(x) \le g(x)$ ultimately over $\mathcal{B}$, and that $\lim_{\math
 
 Assume for the purpose of contradiction that $A > B$. By Theorem 1, there exists an element $B_1 \in \mathcal{B}$ on which $g(x) < f(x)$ for all $x \in B_1$. Concurrently, by hypothesis, there exists $B_2 \in \mathcal{B}$ such that $f(x) \le g(x)$ for all $x \in B_2$.
 
-By filter directedness, choose $B \in \mathcal{B}$ with $B \subseteq B_1 \cap B_2 \neq \emptyset$, and pick $x_0 \in B$. Then:
+By filter directedness, choose $B_0 \in \mathcal{B}$ with $B_0 \subseteq B_1 \cap B_2$. Because $B_0 \neq \emptyset$ by the filter base non-emptiness axiom, pick $x_0 \in B_0$. Then:
 $$
 \begin{gather}
 f(x_0) \le g(x_0) \quad \text{and} \quad g(x_0) < f(x_0) \tag{5}

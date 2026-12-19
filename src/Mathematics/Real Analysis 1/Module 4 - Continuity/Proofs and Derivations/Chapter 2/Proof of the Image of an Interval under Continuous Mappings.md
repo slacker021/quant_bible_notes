@@ -10,11 +10,11 @@ J := f(I) = \{f(x) \in \mathbb{R} \mid x \in I\} \tag{1}
 \end{gather}
 $$
 
-If $f$ is a constant function, then $J = \{c\}$ for some $c \in \mathbb{R}$, which is a degenerate interval consisting of a single point. 
+If $I = \emptyset$, then $J = f(\emptyset) = \emptyset$, which is the empty interval. If $I \ne \emptyset$ and $f$ is a constant function, then $J = \{c\}$ for some $c \in \mathbb{R}$, which is a degenerate interval consisting of a single point.
 
-Assume, therefore, that $J$ contains at least two distinct points. 
+Assume, therefore, that $J$ contains at least two distinct points.
 
-Recall that a subset $J \subseteq \mathbb{R}$ is an interval if and only if it possesses the intermediate-point property:
+Recall that a non-empty subset $J \subseteq \mathbb{R}$ is an interval if and only if it possesses the intermediate-point property:
 $$
 \begin{gather}
 \forall y_1, y_2 \in J \ \big(y_1 < y_2 \implies [y_1, y_2] \subseteq J\big) \tag{2}

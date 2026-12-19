@@ -3,7 +3,7 @@ dg-publish: true
 ---
 Let $E \subseteq \mathbb{R}$, let $f, g: E \to \mathbb{R}$, and let $a \in E$. 
 
-Suppose that $f$ and $g$ are both continuous at the point $a$. If $a \in E \setminus E'$ is an isolated point of $E$, then every mapping on $E$ is vacuously continuous at $a$ by virtue of [[Proof of the Vacuous Continuity at Isolated Domain Points]]. 
+Suppose that $f$ and $g$ are both continuous at the point $a$. If $a \in E \setminus E'$ is an isolated point of $E$, then every mapping on $E$ (and for Part 3, $f/g$ on $E_0 := \{x \in E : g(x) \ne 0\}$, where $a \in E_0 \setminus E_0'$ remains isolated) is vacuously continuous at $a$ by virtue of [[Proof of the Vacuous Continuity at Isolated Domain Points]]. 
 
 Therefore, assume without loss of generality that $a \in E \cap E'$ is an accumulation point of $E$. By the [[Proof of the Commutation of Continuous Mappings with Accumulation Limits]], continuity of $f$ and $g$ at $a$ is equivalent to:
 $$
@@ -50,23 +50,23 @@ Thus, the pointwise product $f \cdot g$ is continuous at $a$.
 
 ---
 # Theorem 3
-Suppose $g(a) \ne 0$. By [[Proof of Local Neighborhood Invariance of Sign|local sign preservation]], there exists an open neighborhood $U(a)$ such that $g(x) \ne 0$ for all $x \in E \cap U(a)$. 
+Suppose $g(a) \ne 0$. Let $E_0 := \{x \in E : g(x) \ne 0\}$ be the natural domain of $f/g$. By [[Proof of Local Neighborhood Invariance of Sign|local sign preservation]], there exists an open neighborhood $U(a)$ such that $g(x) \ne 0$ for all $x \in E_1 := E \cap U(a) \subseteq E_0$.
 
-By the algebraic limit theorem for quotients of functions where the denominator limit is non-zero:
+Because $U(a)$ is an open neighborhood of $a$ and $a \in E'$, $a$ is an accumulation point of $E_1$ (and hence of $E_0$), and restricting step 1 to $E_1$ preserves $\lim_{E_1 \ni x \to a} f(x) = f(a)$ and $\lim_{E_1 \ni x \to a} g(x) = g(a) \ne 0$. By the algebraic limit theorem for quotients of functions with non-zero denominator limit (on $E_1$, where $g(x) \ne 0$ everywhere):
 $$
 \begin{gather}
-\lim_{E \ni x \to a} \left(\frac{f}{g}\right)(x) = \lim_{E \ni x \to a} \frac{f(x)}{g(x)} = \frac{\lim_{E \ni x \to a} f(x)}{\lim_{E \ni x \to a} g(x)} \tag{6}
+\lim_{E_1 \ni x \to a} \left(\frac{f}{g}\right)(x) = \lim_{E_1 \ni x \to a} \frac{f(x)}{g(x)} = \frac{\lim_{E_1 \ni x \to a} f(x)}{\lim_{E_1 \ni x \to a} g(x)} \tag{6}
 \end{gather}
 $$
 
 Substituting the limits of step 1 into step 6:
 $$
 \begin{gather}
-\lim_{E \ni x \to a} \left(\frac{f}{g}\right)(x) = \frac{f(a)}{g(a)} = \left(\frac{f}{g}\right)(a) \tag{7}
+\lim_{E_1 \ni x \to a} \left(\frac{f}{g}\right)(x) = \frac{f(a)}{g(a)} = \left(\frac{f}{g}\right)(a) \tag{7}
 \end{gather}
 $$
 
-Consequently, the quotient mapping $f / g$ is continuous at $a$.
+Because $E_1 = E_0 \cap U(a)$ is a relative neighborhood of $a$ in $E_0$ and continuity is local, the quotient mapping $f / g: E_0 \to \mathbb{R}$ is continuous at $a$.
 
 ---
 # Theorem 4

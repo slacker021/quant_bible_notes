@@ -1,0 +1,14 @@
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.VacuousContinuityIsolatedPoints
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.CommutationAccumulationLimits
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.MasterEquivalenceArchitecture
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.GlobalOpenPreimageCharacterization
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.ClosedPreimageDuality
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.TwoSidedEquivalencePrinciple
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.RemovableDiscontinuities
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.DirichletFunctionDiscontinuity
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.ThomaesFunctionContinuity
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.ModulatedIndicatorContinuity
+import QuantBible.Mathematics.RealAnalysis1.Module4.Chapter1.ReciprocalSineDiscontinuity
+
+set_option linter.style.header false
+set_option linter.style.longLine false

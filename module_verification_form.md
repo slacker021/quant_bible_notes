@@ -19,16 +19,16 @@ Sections 3 to 5 define the **Four-Tier Inspection Pipeline, Swarm Handoff Schema
 * **Target Volume:** `[Volume Name / Number]`
 * **Target Module:** `[Module Name / Number]`
 * **Target Chapter Path/s:** `[Exact Workspace Path to Chapter .md File/s]`
-* **Domain:** `[Mathematics | Computer Science | Statistics | Finance & Econometrics]`
+* **Domain:** `[Mathematics | Computer Science | Statistics | Financial Economics]`
 * **Track:** `[Mathematical | Software | Both]`
-* **Proof Author Model Family (Provenance):** `[Gemini 4 Neon | Claude Sonnet 5.5]` *(Used to enforce cross-family auditor routing)*
+* **Proof Author Model Family (Provenance):** `[Model Family A (Thinking Level)]` *(Used to enforce cross-family auditor routing)*
 * **Artifact Paths Under Inspection:**
   * **Proofs & Derivations Folder:** `[Exact Workspace Path | N/A]`
   * **Lean 4 Repository Target Path:** `[Exact Path to Corresponding Lean 4 Module/File | N/A]`
   * **Julia Code & Tests Folder:** `[Exact Workspace Path | N/A]`
   * **Flagged TikZ Screenshots Folder:** `[Exact Path to Folder of Screenshotted Defective Figures | None]`
 * **Phase 0 Global Notation & Macro Contract Path:** `[Exact Path to Global Notation Contract]`
-* **Agent Instructions Directory:** `[Path to agent_instructions directory]`
+* **Agent Instructions Directory:** `[Path to agentinstructions directory]`
 * **Issue Tracker / Deferral Target:** `[changelog.md | GitHub Issues]`
 * **Verification Overrides:** `[None | e.g., "Skip Lean 4 check for expository corollaries", "Audit software benchmarks only"]`
 
@@ -47,21 +47,19 @@ Because this module resides on a frozen major release branch, all agents are str
 To prevent shared blind spots and context overload, the orchestrator must enforce strict model separation and `@swarm` parallelization:
 
 * **Tier 1 (Deterministic Tooling + Syntax Repair):**
-  * *Deterministic Checks:* `chktex`, `latexmk`, Markdown backlink resolver, and Julia test runner (zero LLM tokens).
-  * *Syntax / LaTeX Repair:* `Gemini 4 Hydrogen (low)`
-  * *Easy-TikZ Code Repair:* `Gemini 4 Neon (medium)`
+  * *Deterministic Checks:* Markdown/Obsidian backlink resolver, `Easy-TikZ` DSL check, and Julia test runner (zero LLM tokens). Malformed LaTeX blocks are surfaced directly by Obsidian's renderer without `chktex` or `latexmk`.
+  * *Syntax / LaTeX Repair:* `Model Family A (Thinking Level)`
+  * *Easy-TikZ Code Repair:* `Model Family A (Thinking Level)`
 * **Tier 2 (Two-Tier Visual TikZ Inspection):**
-  * *Visual Scanner (Triage):* `Gemini 4 Neon (Orchestrator)` or `Claude Sonnet 5.5 (low-medium)` scans the `Flagged TikZ Screenshots Folder`, diagnoses each visual defect, and dispatches a dedicated fixer per flagged figure.
-  * *Isolated Figure Fixers:* Separate instances of `Gemini 4 Neon` or `Claude Sonnet 5.5 (low-medium)`—one agent per flagged figure—to prevent multi-image context overload.
+  * *Visual Scanner (Triage):* `Model Family A (Thinking Level)` scans the `Flagged TikZ Screenshots Folder`, diagnoses each visual defect, and dispatches a dedicated fixer per flagged figure. One agent per figure. 
+  * *Isolated Figure Fixers:* Separate instances of `Model Family A (Thinking Level)`—one agent per flagged figure—to prevent multi-image context overload.
 * **Tier 3 (Adversarial Proof, Code & `Lean 4` Verification — `@swarm` Enabled):**
-  * **Strict Cross-Family Rule:** Never use the same model family that authored the proofs to audit them:
-    * If `Proof Author Model Family = Gemini 4 Neon (medium)` $\implies$ **Planner:** `Gemini 4 Neon (Orchestrator)` | **Swarm Auditors:** `Claude Sonnet 5.5 (medium)`
-    * If `Proof Author Model Family = Claude Sonnet 5.5 (medium)` $\implies$ **Planner:** `Claude Sonnet 5.5 (Orchestrator)` | **Swarm Auditors:** `Gemini 4 Neon (medium)`
+  * Involves `Model Family A (Thinking Level)` (orchestrator), `Model Family A (Thinking Level)` for proofs, and `Model Family A (Thinking Level)` for Lean verification. 
   * **One Agent Per Theorem–Proof Pair (Markdown Audit):** Execute with `@swarm` enabled so each theorem–proof block is audited in isolation by a fresh auditor instance with zero prior conversational context.
   * **One Agent Per `Lean 4` Proof (Formalization & Verification):** Execute `Lean 4` formalization with `@swarm` enabled, assigning **one dedicated, fresh agent per individual Lean proof** (covering its primary `<FactName>.lean` file and companion `Checks/<FactName>Check.lean` audit file). This prevents context exhaustion during iterative tactic/compiler debugging and maximizes proof throughput.
   * **DAG-Aware Wave Dispatch:** Because Quant's Bible `Lean 4` modules must form a strict chronological Directed Acyclic Graph (DAG), the Planner groups independent theorems into parallel `@swarm` waves. Dependent theorems are dispatched in subsequent waves only after their upstream `.lean` prerequisite modules compile cleanly.
 * **Tier 4 (Final Editorial Pass):**
-  * *Editorial & Paragraph Trimming Agent:* `Gemini 4 Hydrogen (medium)`
+  * *Editorial & Paragraph Trimming Agent:* `Model Family A (Thinking Level)`
 
 ### Instruction Precedence
 
@@ -75,31 +73,25 @@ To prevent shared blind spots and context overload, the orchestrator must enforc
 
 Execute strictly from Tier 1 to Tier 4. Low-cost deterministic checks run first so expensive adversarial agents never waste tokens auditing broken syntax.
 
-### Tier 1: Deterministic Compilation, Syntax & Backlink Check
+### Tier 1: Syntax, Obsidian Rendering & Backlink Check
 
-1. **Automated CLI Diagnostics:** Execute deterministic checks in the project root before invoking any LLM:
-   ```powershell
-   # 1. Catch unclosed math delimiters, unmatched braces, and LaTeX syntax glitches
-   chktex -q -n1 -n3 -n8 -n24 -n36 main.tex
-
-   # 2. Full build printing exact file:line errors without hanging
-   latexmk -pdf -interaction=nonstopmode -file-line-error main.tex
-   ```
-   *(If `Track = Software` or `Both`, also execute the Julia `@testset` suite and `@code_warntype` checks in `Julia Code & Tests Folder`.)*
+1. **Automated / Direct Diagnostics:** Before invoking adversarial auditors, verify:
+   * **LaTeX / MathJax Blocks:** Check Obsidian directly for any red/unrendered LaTeX error messages (no `chktex` or `latexmk` required).
+   * **Software Suite (if `Track = Software` or `Both`):** Execute the Julia `@testset` suite and `@code_warntype` checks in `Julia Code & Tests Folder`.
 2. **Markdown & Obsidian Backlink Audit:** Verify that every `(see [[...]])` backlink in the chapter resolves to an existing file in `Proofs & Derivations Folder`, `Julia Code & Tests Folder`, `Prerequisite Scope`, or `Appendix/Citations.md`.
-3. **Targeted Syntax Repair:** Route any `file:line` LaTeX/Markdown rendering errors to `Gemini 4 Hydrogen (low)` and any broken `Easy-TikZ` compilation errors to `Gemini 4 Neon (medium)`. Re-run `latexmk` until exit code `0`.
+3. **Targeted Syntax Repair:** Route any Obsidian-flagged LaTeX/Markdown rendering errors to `Model Family A (Thinking Level)` and any broken `Easy-TikZ` DSL errors to `Model Family A (Thinking Level)`. Re-verify in Obsidian until zero rendering errors remain.
 
 ### Tier 2: Two-Tier `Easy-TikZ` Visual Inspection
 
 *(Skip if `Flagged TikZ Screenshots Folder = None` and zero figures are visually defective.)*
 
-1. **Tier 2A — Visual Triage (`Gemini 4 Neon (Orchestrator)` or `Claude Sonnet 5.5 (low-medium)`):**
+1. **Tier 2A — Visual Triage (`Model Family A (Thinking Level)`):**
    * Ingest all images in `Flagged TikZ Screenshots Folder`.
    * For each screenshot, identify the exact chapter file, figure `\label{}`, and a concise diagnosis of what rendered incorrectly (e.g., overlapping labels, clipped axes, misaligned arrows, wrong domain bounds).
    * Spawn an isolated fixer task for each flagged figure rather than passing all figures to one editor.
-2. **Tier 2B — Isolated Code Repair (`Gemini 4 Neon` or `Claude Sonnet 5.5 (low-medium)`, 1 Agent per Figure):**
+2. **Tier 2B — Isolated Code Repair (`Model Family A (Thinking Level)`, 1 Agent per Figure):**
    * Inject **only** the Global Notation Contract, the single figure's defect diagnosis, its surrounding chapter paragraph, and its `Easy-TikZ` source block.
-   * Patch the `Easy-TikZ` code in the target chapter file, recompile in isolation, and verify visual resolution.
+   * Patch the `Easy-TikZ` code in the target chapter file; the agent does not need to render it—the user confirms the fix via Obsidian preview snapshot if needed.
 
 ### Tier 3: Adversarial Theorem, Proof & Software Audit (`@swarm`)
 
@@ -122,11 +114,11 @@ Execute strictly from Tier 1 to Tier 4. Low-cost deterministic checks run first 
      2. `QuantBible/<VolumeName>/<ChapterName>/Checks/<FactName>Check.lean` (hypothesis-sensitivity counterexample and `fail_if_success` smoke test),
      verifying zero `sorry` placeholders, zero warnings, and exit status `0` via `lake build` before terminating.
 
-### Tier 4: Final Editorial Pass & Release Tagging (`Gemini 4 Hydrogen (medium)`)
+### Tier 4: Final Editorial Pass & Release Tagging (`Model Family A (Thinking Level)`)
 
 1. **Paragraph Bloat & Readability Trim:** Scan the chapter/s for overly dense, multi-concept walls of text and split or tighten verbose paragraphs while strictly preserving third-person impersonal register, zero contractions, and exact mathematical/code semantics.
 2. **Non-Critical Deferral:** Log any minor stylistic suggestions or non-blocking polish items to `[Issue Tracker / Deferral Target]`.
-3. **Clean Rebuild & Tagging:** Run a final `latexmk` (and Julia/Lean build if applicable) to confirm zero errors/warnings, then prepare the module for release tagging under `[Release Tag Target]` (`MR_x.x`).
+3. **Clean Verification & Tagging:** Confirm zero Obsidian rendering errors (and clean Julia/Lean builds if applicable), then prepare the module for release tagging under `[Release Tag Target]` (`MR_x.x`).
 
 # 4. Swarm Handoff & Audit Report Schemas
 
@@ -138,7 +130,7 @@ The Planner and Swarm Agents must exchange structured reports using these exact 
 # Adversarial Audit Packet — Module [X] / Statement [k]
 - **Target Chapter File/s:** [path/to/chapter.md]
 - **Target Proof File:** [path/to/proof_k.md]
-- **Author Model Family:** [Gemini 4 Neon | Claude Sonnet 5.5]
+- **Author Model Family:** [Model Family A (Thinking Level)]
 - **Auditor Model Family:** [Opposite Family]
 
 ### Allowed Preceding Context (Read-Only)
@@ -197,7 +189,7 @@ The Planner and Swarm Agents must exchange structured reports using these exact 
 No module is cleared for merge into the `MR_x.x` release tag until all applicable items below are verified:
 
 * \[ \] **Frozen-Branch Compliance:** Zero new chapters or sections added; all non-critical discoveries logged in `[Issue Tracker / Deferral Target]`.
-* \[ \] **Tier 1 Deterministic & Link Gate:** `chktex` and `latexmk` pass with zero structural errors; all Obsidian `(see [[...]])` backlinks resolve; all Julia `@testset` suites pass (if applicable).
+* \[ \] **Tier 1 Syntax & Link Gate:** Zero Obsidian-flagged LaTeX/Markdown rendering errors; all Obsidian `(see [[...]])` backlinks resolve; all Julia `@testset` suites pass (if applicable).
 * \[ \] **Tier 2 `Easy-TikZ` Visual Gate:** Every screenshot in `Flagged TikZ Screenshots Folder` has been diagnosed, patched by an isolated fixer agent, and verified upon re-render.
 * \[ \] **Tier 3 Cross-Family Swarm Proof Gate:** Every theorem–proof pair has been audited in `@swarm` mode by the opposite model family with zero unresolved `DEFECT_CONFIRMED` verdicts.
 * \[ \] **Tier 3 `Lean 4` Parity Gate:** All contested/foundational theorems—and all canonical theorems required for repository parity—have been formalized in `@swarm` mode (one dedicated agent per Lean proof, dispatched in DAG waves), with both `<FactName>.lean` and `Checks/<FactName>Check.lean` compiling cleanly via `lake build` with zero `sorry` statements, zero warnings, and passing `#guard_msgs in #print axioms` checks.
@@ -206,4 +198,4 @@ No module is cleared for merge into the `MR_x.x` release tag until all applicabl
 ---
 - If the module has more than one chapter, then each chapter must be tackled in sequential order. 
 - Furthermore, each chapter must be done by its own set of agents (the specific agent roles are specified above). The next chapter is to be done by a new set of agents, with the previous set of agents being retired. This is to prevent context bloat for any single agent, with the next set of agents relying solely on the previously-added chapter information as their context. 
-- The only agent who remains the same for the entire duration of the module's construction is the orchestrator.
+- The only agent who remains the same for the entire duration of the module's verification is the orchestrator.

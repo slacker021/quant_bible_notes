@@ -1,0 +1,10 @@
+import QuantBible.Mathematics.RealAnalysis1.Module3.Chapter2.CauchyHeineEquivalence
+import QuantBible.Mathematics.RealAnalysis1.Module3.Chapter2.DirectSubstitutionAlgebraic
+import QuantBible.Mathematics.RealAnalysis1.Module3.Chapter2.GeneralLimitPropertiesBase
+import QuantBible.Mathematics.RealAnalysis1.Module3.Chapter2.GeometricTrigIdentities
+import QuantBible.Mathematics.RealAnalysis1.Module3.Chapter2.InfiniteLimitRatioRule
+import QuantBible.Mathematics.RealAnalysis1.Module3.Chapter2.PuncturedNeighborhoodIdentity
+import QuantBible.Mathematics.RealAnalysis1.Module3.Chapter2.TwoSidedOneSidedEquivalence
+
+set_option linter.style.header false
+set_option linter.style.longLine false

@@ -6,13 +6,13 @@ Measuring real physical quantities is an imperfect process that raises three fun
 2. How are arithmetic operations on the approximate values connected with the same operations on the exact values, and how can the operations that may legitimately be carried out by replacing exact values with approximate ones be characterized?
 3. Can a given sequence of numbers be determined to be a sequence of arbitrarily precise approximations of the value of some quantity, or does the sequence fail to approach any definitive value at all?
 
-These questions are resolved through the concept of a *limit*, which plays a foundational role throughout real analysis. Both sequences and functions utilize this concept via the concept of *limits*.
+These questions are resolved through the concept of a *limit*, which underpins the analysis of both sequences and functions throughout real analysis.
 
 ---
 # Limit of a Sequence
 
 ### Definition
-To analyze the asymptotic behavior of a sequence—how its terms behave as the index grows infinitely large, additional information must be provided for the [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|definition of a sequence]] that was established earlier:  
+To analyze the asymptotic behavior of a sequence—how its terms behave as the index grows infinitely large—additional notation and terminology are attached to the [[Chapter 3 - Basic Lemmas Connected with the Completeness of the Real Numbers|definition of a sequence]] established earlier:  
 - In this context, the values $f(n)$ of the function $f$ are the *terms* of the sequence.
 - A sequence is standardly denoted by assigning an indexed symbol to the element of the codomain $X$ corresponding to each $n \in \mathbb{N}$. Thus, setting $x_{n} := f(n)$, the sequence is denoted by $\{x_{n}\}_{n \in \mathbb{N}}$ (or simply $\{x_{n}\}$). 
 - This is called a sequence in $X$ or a sequence of elements of $X$, where $x_{n}$ is the $n$-th term of the sequence.
@@ -20,7 +20,7 @@ To analyze the asymptotic behavior of a sequence—how its terms behave as the i
 > [!info]+ Remark: Numerical Sequences
 > The most common type of sequence in classical real analysis is a real numerical sequence $f : \mathbb{N} \rightarrow \mathbb{R}$. Such a mapping provides an infinite and countably ordered list of real values whose asymptotic behavior is the primary object of focus in the theory of sequence limits.
 
-The convergence of a sequence is determined by whether its terms approach a specific, definitive real value as the index $n \rightarrow \infty$. The behavior the sequence exhibits as the index increases without bound is its asymptotic behavior:
+The behavior a sequence exhibits as its index increases without bound is its asymptotic behavior. Convergence asks whether its terms approach a definitive real value as $n \rightarrow \infty$:
 $$
 \begin{gather}
 \textbf{Definition: Limit of a Sequence and Convergence} \\[5mm]
@@ -35,9 +35,9 @@ $$
 $$
 
 > [!danger]+ Intuition: Error Tolerance
-> In the rigorous definition of a limit, the quantity $\varepsilon > 0$ acts as an arbitrary error tolerance constraint. Regardless of how stringent a level of precision $\varepsilon > 0$ is prescribed, there exists a threshold index $N \in \mathbb{N}$ such that the absolute error $|x_n - A|$ in approximating the exact limit $A$ by the terms $x_n$ of the sequence remains strictly less than $\varepsilon$ for all indices $n > N$. Notably, the definition of the limit does not provide an algorithm to compute the candidate value $A$ a priori; rather, it serves as the formal criterion to verify that a proposed value $A$ is indeed the limit.
+> In the rigorous definition of a limit, the quantity $\varepsilon > 0$ acts as an arbitrary error tolerance constraint. Regardless of how stringent a level of precision $\varepsilon > 0$ is prescribed, there exists a threshold index $N \in \mathbb{N}$ such that the absolute error $|x_n - A|$ remains strictly less than $\varepsilon$ for all indices $n > N$.
 > 
-> The definition of the limit of a sequence when used in the context of proving its existence only works when one proposes a candidate limit value, which is a real number.
+> Notably, this definition provides no algorithm to compute the limit $A$ a priori; it serves purely as a formal criterion to verify a proposed real candidate value $A$.
 
 Broadly speaking, two structural classifications of sequences frequently emerge during asymptotic analysis:
 $$
@@ -110,7 +110,7 @@ $$
 (see [[Proof of the Corollary for Limit Inequalities]])
 
 > [!info]+ Remark: Strict Inequalities in Limits 
-> It is worth noting that a strict inequality between sequence terms may degrade into an equality in the limit. For example, $\frac{1}{n} > 0$ for all $n \in \mathbb{N}$, yet the limit as $n \to \infty$ of $\frac{1}{n}$ is exactly $0$.
+> A strict inequality between sequence terms may degrade into an equality in the limit. For example, $\frac{1}{n} > 0$ for all $n \in \mathbb{N}$, yet the limit as $n \to \infty$ of $\frac{1}{n}$ is exactly $0$.
 
 The asymptotic behavior of geometric progressions represents an essential benchmark in analysis:
 $$
@@ -158,8 +158,6 @@ $$
 \end{gather}
 $$
 (see [[Proof of the Cauchy Criterion for Sequences]])
-
-The Cauchy Criterion supplies an intrinsic test for convergence that depends solely on the mutual distances between terms of the sequence, eliminating the need to identify the limiting value beforehand.
 
 When combined with the concept of boundedness, monotonic sequences display a guaranteed convergence behavior:  
 $$
@@ -246,7 +244,9 @@ $$
 $$
 (see [[Proof that a Convergent Subsequence or Subsequence Tending to Infinity Can be Constructed From a Sequence of Real Numbers]])
 
-Suppose that $\{x_{k}\}$ is a sequence of real numbers bounded below. For each $n \in \mathbb{N}$, one may define the tail infimum $i_{n} := \inf_{k \ge n} x_{k}$. Because taking the infimum over a progressively smaller set of indices cannot decrease its value, the sequence $\{i_n\}$ is nondecreasing ($i_{n} \le i_{n+1}$ for all $n \in \mathbb{N}$). Consequently, either $\{ i_{n} \}$ converges to a finite limit $\lim_{n \to \infty} i_{n} = l \in \mathbb{R}$ or $i_{n} \to +\infty$. Applying the dual reasoning to the tail supremum $s_n := \sup_{k \ge n} x_k$ motivates the definitions of the inferior and superior limits:
+Suppose that $\{x_{k}\}$ is a sequence of real numbers bounded below. For each $n \in \mathbb{N}$, define the tail infimum $i_{n} := \inf_{k \ge n} x_{k}$. Because taking the infimum over a progressively smaller index set cannot decrease its value, $\{i_n\}$ is nondecreasing ($i_{n} \le i_{n+1}$ for all $n \in \mathbb{N}$).
+
+Consequently, either $\{i_{n}\}$ converges to a finite limit $\lim_{n \to \infty} i_{n} = l \in \mathbb{R}$ or $i_{n} \to +\infty$. Applying the dual reasoning to the tail supremum $s_n := \sup_{k \ge n} x_k$ motivates the definitions of the inferior and superior limits:
 $$
 \begin{gather}
 \textbf{Definition: Inferior and Superior Limits} \\[5mm]
@@ -350,7 +350,7 @@ $$
 $$
 (see [[Proof of Theorem of Absolute Convergence]])
 
-This principle establishes a rigorous bridge between the behavior of term magnitudes and the convergence of the original series. Testing for absolute convergence allows analysts to study series constructed with non-negative terms:
+This principle reduces convergence analysis to series with non-negative terms:
 $$
 \begin{gather}
 \textbf{Theorem: Convergence Criterion for Series with Non-negative Terms} \\[5mm]
@@ -389,10 +389,10 @@ $$
 \textbf{Corollary: Standard Operational Convergence Tests} \\[5mm]
 \text{1. \textbf{Comparison Test for Absolute Convergence}: If } |x_n| \le y_n \text{ for all } n > N \text{ and } \sum_{n=1}^\infty y_n \text{ converges,} \\[2mm]
 \text{then the series } \sum_{n=1}^\infty x_n \text{ converges absolutely.} \\[3.5mm]
-\text{2. \textbf{Cauchy's Root Test}: Let } \alpha = \limsup_{n \to \infty} \sqrt[n]{|x_n|}. \text{ If } \alpha < 1, \text{ the series } \sum_{n=1}^\infty x_n \\[2mm]
-\text{converges absolutely; if } \alpha > 1, \text{ the series } \sum_{n=1}^\infty x_n \text{ diverges.} \\[3.5mm]
-\text{3. \textbf{d'Alembert's Ratio Test}: Suppose } x_n \neq 0 \text{ for all } n > N, \text{ and let } \alpha = \lim_{n \to \infty} \left| \frac{x_{n+1}}{x_n} \right|. \\[2mm]
-\text{If } \alpha < 1, \text{ the series } \sum_{n=1}^\infty x_n \text{ converges absolutely; if } \alpha > 1, \text{ the series } \sum_{n=1}^\infty x_n \text{ diverges.} \\[3.5mm]
+\text{2. \textbf{Cauchy's Root Test}: Let } \alpha = \limsup_{n \to \infty} \sqrt[n]{|x_n|} \in [0, +\infty]. \text{ If } \alpha < 1, \text{ the series } \sum_{n=1}^\infty x_n \\[2mm]
+\text{converges absolutely; if } \alpha > 1 \text{ (including } \alpha = +\infty\text{), the series } \sum_{n=1}^\infty x_n \text{ diverges.} \\[3.5mm]
+\text{3. \textbf{d'Alembert's Ratio Test}: Suppose } x_n \neq 0 \text{ for all } n > N \ (N \in \mathbb{N}), \text{ and let } \alpha = \lim_{n \to \infty} \left| \frac{x_{n+1}}{x_n} \right| \in [0, +\infty]. \\[2mm]
+\text{If } \alpha < 1, \text{ the series } \sum_{n=1}^\infty x_n \text{ converges absolutely; if } \alpha > 1 \text{ (including } \alpha = +\infty\text{), the series } \sum_{n=1}^\infty x_n \text{ diverges.} \\[3.5mm]
 \text{4. \textbf{Divergence Test}: If } \lim_{n \to \infty} x_{n} \text{ does not exist or } \lim_{n \to \infty} x_{n} \neq 0, \\[2mm]
 \text{then the series } \sum_{n=1}^\infty x_{n} \text{ diverges.}
 \end{gather}
@@ -400,7 +400,7 @@ $$
 (see [[Proof of Corollary for Standard Convergence Test]])
 
 > [!warning]+ Warning: Inconclusiveness When $\alpha = 1$
-> If $\alpha = 1$ in either Cauchy's Root Test or *Jean le Rond d'Alembert*'s Ratio Test, the test yields no conclusive information: a series with $\alpha = 1$ may either converge (such as $\sum_{n=1}^\infty \frac{1}{n^2}$) or diverge (such as $\sum_{n=1}^\infty \frac{1}{n}$), necessitating more refined convergence tests.
+> If $\alpha = 1$ in either Cauchy's Root Test or *Jean le Rond d'Alembert*'s Ratio Test, the test yields no conclusion. A series with $\alpha = 1$ may converge (e.g., $\sum_{n=1}^\infty \frac{1}{n^2}$) or diverge (e.g., $\sum_{n=1}^\infty \frac{1}{n}$), so more refined tests are required.
 
 For series whose terms are non-negative and monotonically nonincreasing, Cauchy's condensation technique reduces convergence analysis to an exponentially condensed sub-series:
 $$
@@ -432,10 +432,10 @@ $$
 \begin{gather}
 \textbf{Proposition: Rearrangement of Series} \\[5mm]
 \text{1. \textbf{Absolute Invariance}: If a series } \sum_{n=1}^\infty x_{n} \text{ converges absolutely to the sum } S \in \mathbb{R}, \\[2mm]
-\text{then every rearrangement of the series also converges absolutely to the same sum } S. \\[3.5mm]
+\text{then every rearrangement } \sum_{k=1}^\infty x_{\sigma(k)} \ (\sigma : \mathbb{N} \to \mathbb{N} \text{ bijective}) \text{ also converges absolutely to } S. \\[3.5mm]
 \text{2. \textbf{Riemann's Rearrangement Theorem}: If a series } \sum_{n=1}^\infty x_{n} \text{ is conditionally convergent,} \\[2mm]
-\text{then for any extended real value } M \in \mathbb{R} \cup \{-\infty, +\infty\}, \text{ there exists a rearrangement} \\[2mm]
-\text{of the series that converges to } M \text{ (or oscillates without tending to any limit).}
+\text{then for any } M \in \mathbb{R}, \text{ there exists a rearrangement converging to } M\text{; moreover, there exist} \\[2mm]
+\text{rearrangements whose partial sums tend to } +\infty \text{ or } -\infty\text{, and rearrangements that oscillate without limit.}
 \end{gather}
 $$
 (see [[Proof of the Series Rearrangement Proposition]])
@@ -462,7 +462,7 @@ A foundational algebraic identity utilized extensively in the analysis of sequen
 $$
 \begin{gather}
 \textbf{Theorem: Binomial Theorem} \\[5mm]
-\text{For any real numbers } x, y \in \mathbb{R} \text{ and any non-negative integer } n \in \mathbb{N} \cup \{0\}\text{:} \\[3.5mm]
+\text{For any real numbers } x, y \in \mathbb{R} \text{ and any non-negative integer } n \in \mathbb{N} \cup \{0\} \text{ (with } 0^0 := 1, \ 0! := 1\text{):} \\[3.5mm]
 (x + y)^n = \sum_{k=0}^n \binom{n}{k} x^{n-k} y^k, \quad \text{where } \binom{n}{k} := \frac{n!}{k!(n - k)!}.
 \end{gather}
 $$
@@ -483,8 +483,8 @@ The following theorem is fundamental for distinguishing between rational and irr
 $$
 \begin{gather}
 \textbf{Theorem: Periodicity of Rational } q\textbf{-ary Expansions} \\[5mm]
-\text{A real number } x \in \mathbb{R} \text{ is rational if and only if its canonical } q\text{-ary expansion} \\[2mm]
-\text{in any integer base } q \ge 2 \text{ is eventually periodic.}
+\text{For any integer base } q \ge 2, \text{ a real number } x \in \mathbb{R} \text{ is rational if and only if its canonical } q\text{-ary} \\[2mm]
+\text{expansion (without an infinite tail of } q-1 \text{ digits) is eventually periodic.}
 \end{gather}
 $$
 (see [[Proof of q-ary Representation Theorem]])

@@ -22,22 +22,14 @@ Once a volume/s has been completed (as a rough draft), a dedicated major release
 ### `LaTeX` and `Easy-TikZ` check
 This specific step recommends the use of either AI or more preferably, automated scripts. 
 
-##### Compilation and Syntax
-- Inspect every `LaTeX` block and `Markdown` link for any blocks that fail to render (for `LaTeX`) and incorrect backlinks (for `Markdown`). Invalid `LaTeX` blocks that fail to render and broken `Markdown` links can be spotted more easily by running the following in the project root: 
-  ```powershell
-  # 1. Catch unclosed math delimiters, unmatched braces, and syntax glitches (for LaTeX) 
-  chktex -q -n1 -n3 -n8 -n24 -n36 main.tex
-
-  # 2. Full build that prints exact file:line errors without hanging (with Markdown)
-  latexmk -pdf -interaction=nonstopmode -file-line-error main.tex
-  ```
-  Note that this requires either `chktex` and `latexmk`. The -n flags silence pedantic typography warnings (like spacing around dashes) so either of the two packages only reveals structural syntax bugs like unclosed `$` or `\[$` blocks. 
-- Inspect every `TikZ` figure that is added in. However, only Tikz figures that are obviously incorrect need be inspected and corrected. 
-  - If this is to be done by a LLM: 
-    - Screenshot every figure that is incorrect and add it into a properly-labeled folder. 
-    - Pass said folder/s into a vision-capable agent to catch both obvious and subtle mistakes. 
+##### Rendering, Syntax, and Track Checks
+- Inspect every `LaTeX` block and `Markdown` backlink (`(see [[...]])`). Malformed `LaTeX` blocks are surfaced directly by Obsidian's renderer, so external tools such as `chktex` and `latexmk` are not required.
+- For modules with `Track = Software` or `Both`, execute the Julia `@testset` suites and `@code_warntype` checks in the `Julia Code & Tests Folder` (while keeping `Track = Mathematical` free of inline Julia code).
+- For `Easy-TikZ` figures, agents do **not** render or compile them. Only figures that look visually incorrect need inspection:
+  - If this is to be done by a LLM:
+    - Take a snapshot of every figure that is incorrect and add it into a properly-labeled folder.
+    - Pass said folder/s into a vision-capable agent to catch both obvious and subtle mistakes.
     - Instruct said agent to correct the code by specifying which chapter file it belongs to.
-    - The recommended LLM model is `Gemini 4 Hydrogen (low)` for `LaTeX` and `Gemini 4 Neon (medium)` for `Easy-TikZ` code. 
 
 ### Inspect Theorems and Proofs
 Feed individual theorem–proof blocks to a fresh auditor agent with no access to the original conversation. Ask said agent to try to break the proof-theorem statement:
@@ -56,17 +48,18 @@ Below are some tips for users of Google Antigravity (or other agentic IDEs):
 
 ### Tikz
 Use a two-tier split across every diagram
-- Use `Gemini Neon 4 (Orchestrator)` or `Claude Sonnet 5.5` with `low-medium` thinking to scan all screenshotted images across the various folders. Ask said agent to briefly explain what went wrong with every figure. 
-- Use `Gemini 4 Neon` or `Claude Sonnet 5.5` with `low-medium` thinking to perform the code fixes. Due to the checker agent having had to inspect every single figure, which leads to heavy contextual ingestion, have the scanner agent designate each flagged `TikZ` figure with its own code fixer. 
+- Use `Model Family A (Thinking Level)` agents to scan the flagged images, with each image being designated its own agent, which should prevent context exhaustion. 
+- Use `Model Family A (Thinking Level)` agents to correct flagged Easy-TikZ code, where each code block has its own agent. This should also reduce context exhaustion, with the previous agent relaying the fixes needed to the Easy-TikZ coder agent. 
 
 ### Theorem and Proofs
-Never use the same agent family to inspect the proofs: 
-- If `Gemini 4 Neon` with `medium` thinking created the proofs, then it shall be `Claude Sonnet 5.5` with `medium` thinking who inspects the proofs. 
-- If `Claude Sonnet 5.5` with `medium` thinking created the proofs, then it shall be `Gemini 4 Neon` with `medium` thinking who inspects the proofs. 
-Since all proofs and derivations would be available, this is to be executed with `@swarm` enabled. Every proof is to be checked by its own dedicated agent. This prevents context overload for any single corrector agent. To ensure proper execution, select `Gemini 4 Neon` (in orchestrator mode) as `planner` and `Claude Sonnet 5.5` as executor.
+Since all proofs and derivations would be available, this is to be executed with `@swarm` enabled. Every proof is to be checked by its own dedicated agent. This prevents context overload for any single corrector agent. To ensure proper execution, select `Model Family A (Thinking Level)` as `planner` and another `Model Family A (Thinking Level)` as executor.
 
 ### Lean 4 Formalization and Verification
 Execute `Lean 4` formalization with `@swarm` enabled using a strict **one-agent-per-Lean-proof** split:
 - Each dedicated Lean agent receives only its assigned theorem's Markdown statement/proof, the Global Notation Contract, and the read-only signatures of its direct upstream `.lean` imports.
 - Each agent is responsible for compiling both `<FactName>.lean` and `Checks/<FactName>Check.lean` cleanly via `lake build` with zero `sorry` placeholders and passing guarded axiom checks.
 - To preserve the chronological module DAG while maximizing throughput, the Orchestrator dispatches independent proofs in parallel `@swarm` waves and launches dependent proofs in the next wave once upstream `.lean` modules compile cleanly.
+
+---
+# Which Agent to Use
+The agent to be used is to be specified via a module order or verification form. With Antigravity adding new agents every update, the specific roster of agents available changes.

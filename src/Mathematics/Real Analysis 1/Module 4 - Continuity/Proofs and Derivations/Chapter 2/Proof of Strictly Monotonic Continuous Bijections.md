@@ -21,7 +21,9 @@ Therefore, $J = f(I)$ is an interval.
 
 ---
 # Sufficiency
-Conversely, assume that the image set $J = f(I)$ is an interval. 
+Conversely, assume that the image set $J = f(I)$ is an interval.
+
+If $I = \emptyset$ or $I = \{x_0\}$ is a singleton, then $f$ is vacuously continuous on $I$ (by [[Proof of the Vacuous Continuity at Isolated Domain Points]] in the singleton case). Assume henceforth that $I$ is non-degenerate (contains at least two distinct points).
 
 It must be established that $f$ is continuous at an arbitrary point $x_0 \in I$. 
 
@@ -107,10 +109,10 @@ $$
 
 This verifies that $f$ is continuous at $x_0$.
 
-*Case 2: The point $x_0$ is an endpoint of $I$.*
-If $x_0$ is the left endpoint of $I$, an identical one-sided argument choosing $y_2 = f(x_0) + \varepsilon_1 \in J$ yields a one-sided delta $\delta > 0$ such that $x_0 \le x < x_0 + \delta \implies |f(x) - f(x_0)| < \varepsilon$. 
+*Case 2: The point $x_0$ is an endpoint of the non-degenerate interval $I$.*
+If $x_0$ is the left endpoint of $I$, pick a point $b \in I$ with $x_0 < b$, and define $\varepsilon_1 := \min(\varepsilon, f(b) - f(x_0)) > 0$. Because $f(x_0) < y_2 := f(x_0) + \varepsilon_1 \le f(b)$ and $J$ is an interval containing $f(x_0)$ and $f(b)$, it follows that $y_2 \in J$. Hence there exists $x_2 \in I$ with $f(x_2) = y_2$ and $x_0 < x_2$. Setting $\delta := x_2 - x_0 > 0$, any $x \in I$ with $|x - x_0| < \delta$ satisfies $x_0 \le x < x_2$, so by strict monotonicity $f(x_0) \le f(x) < f(x_2) = f(x_0) + \varepsilon_1$, which implies $|f(x) - f(x_0)| < \varepsilon_1 \le \varepsilon$.
 
-If $x_0$ is the right endpoint of $I$, the symmetric left-sided argument holds. 
+If $x_0$ is the right endpoint of $I$, the symmetric left-sided argument holds by choosing $a \in I$ with $a < x_0$, setting $\varepsilon_1 := \min(\varepsilon, f(x_0) - f(a)) > 0$, and finding $x_1 \in I$ with $f(x_1) = f(x_0) - \varepsilon_1$ and $x_1 < x_0$. 
 
 Therefore, $f$ is continuous at every point $x_0 \in I$.
 $$

@@ -1,9 +1,9 @@
 ---
 dg-publish: true
 ---
-Let $E \subseteq \mathbb{R}$, and let $f: E \to \mathbb{R}$. 
+Let $E \subseteq \mathbb{R}$ be a non-empty subset, and let $f: E \to \mathbb{R}$. 
 
-Recall the definition of the modulus of continuity for $\delta > 0$:
+Recall the definition of the modulus of continuity for $\delta > 0$ (taking values in $[0, \infty]$, using standard extended-real arithmetic $a + (+\infty) = +\infty$ for $a \in [0, \infty]$):
 $$
 \begin{gather}
 \omega_f(\delta) := \sup \big\{ |f(x_1) - f(x_2)| : x_1, x_2 \in E, \ |x_1 - x_2| \le \delta \big\} \tag{1}
@@ -94,7 +94,7 @@ $$
 $$
 
 ### Sufficiency
-Let an arbitrary tolerance $\varepsilon > 0$ be given. There exists $\delta > 0$ such that $\omega_f(\delta) < \varepsilon$. 
+Let an arbitrary tolerance $\varepsilon > 0$ be given. By the hypothesis $\lim_{t \to 0^+} \omega_f(t) = 0$ (in $[0, \infty]$), there exists $\eta > 0$ such that for all $t \in (0, \eta)$, $\omega_f(t) < \varepsilon$. Choose $\delta := \frac{\eta}{2} \in (0, \eta)$, so that $\omega_f(\delta) < \varepsilon$ (and in particular $\omega_f(\delta)$ is finite). 
 
 For any elements $x_1, x_2 \in E$ satisfying $|x_1 - x_2| < \delta$, it follows from the definition of the supremum that:
 $$

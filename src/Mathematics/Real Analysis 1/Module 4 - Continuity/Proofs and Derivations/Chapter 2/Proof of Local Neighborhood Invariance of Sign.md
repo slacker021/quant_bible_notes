@@ -41,7 +41,7 @@ $$
 \end{gather}
 $$
 
-Step 5 demonstrates that for all $x \in E \cap (a - \delta_0, a + \delta_0)$, $f(x) > 0 = \operatorname{sgn}(f(a))$ and $|f(x)| \ge \frac{f(a)}{2} > 0$.
+Step 5 demonstrates that for all $x \in E \cap (a - \delta_0, a + \delta_0)$, $f(x) > 0$ (hence $\operatorname{sgn}(f(x)) = 1 = \operatorname{sgn}(f(a))$) and $|f(x)| \ge \frac{f(a)}{2} > 0$.
 
 ---
 # Case 2 
@@ -59,7 +59,7 @@ $$
 \end{gather}
 $$
 
-Step 7 establishes that for all $x \in E \cap (a - \delta_0, a + \delta_0)$, $f(x) < 0 = \operatorname{sgn}(f(a))$ and $|f(x)| \ge \frac{|f(a)|}{2} > 0$.
+Step 7 establishes that for all $x \in E \cap (a - \delta_0, a + \delta_0)$, $f(x) < 0$ (hence $\operatorname{sgn}(f(x)) = -1 = \operatorname{sgn}(f(a))$) and $|f(x)| \ge \frac{|f(a)|}{2} > 0$.
 
 In both cases, setting $c := \frac{|f(a)|}{2} > 0$ and $U(a) := (a - \delta_0, a + \delta_0)$ proves that:
 $$
