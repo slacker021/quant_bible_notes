@@ -2,9 +2,9 @@
 dg-publish: true
 ---
 # The Axiom System and Some General Properties of the Set of Real Numbers
-Mathematical theories find application because they allow the transformation of one set of numbers—the initial data or collection of inputs—into another set, representing the intermediate or final objective of computations—which are usually seen as outputs. Thus, numerical-valued functions hold a distinguished position in mathematics and its applications. These functionsform the core subject of classical real analysis. However, a complete description of these functions' properties necessitates a precise definition of the set of real numbers on which they operate.
+Mathematical theories find application because they transform one set of numbers—the initial data or collection of inputs—into another set representing the intermediate or final objective of computations, which are usually seen as outputs. Thus, numerical-valued functions hold a distinguished position in mathematics and its applications. These functions form the core subject of classical real analysis, and a complete description of their properties necessitates a precise definition of the set of real numbers on which they operate.
 
-The concept of numbers is fundamental, yet achieving a rigorous understanding requires abstraction. Numbers are one of the most basic abstractions in mathematics, which can be developed further significantly through another volume. At present, however, this chapter attempts only to unify the most important properties of real numbers. In doing so, this gives a precise definition of real numbers suited for subsequent mathematical use. 
+The concept of numbers is fundamental, yet achieving a rigorous understanding requires abstraction. Numbers are among the most basic abstractions in mathematics and can be developed much further in a dedicated treatise. At present, however, this chapter unifies only the most important properties of real numbers, providing a precise definition suited for subsequent mathematical use.
 
 ---
 # Definition of the Set of Real Numbers
@@ -198,7 +198,7 @@ $$
 \end{align}
 $$
 
-A set equipped with a binary relation satisfying conditions 1 through 3 is a [[Chapter 3 - Cartesian Products and Relations|partially ordered set]]. Furthermore if condition 4 holds, every pair of elements can be compared, and the set is said to be linearly ordered or totally ordered. Thus, the relation $\le$ defines a total order on $\mathbb{R}$.
+A set equipped with a binary relation satisfying conditions 1 through 3 is a [[Chapter 3 - Cartesian Products and Relations|partially ordered set]]. Furthermore, if condition 4 holds, every pair of elements can be compared, and the set is said to be linearly ordered or totally ordered. Thus, the relation $\le$ defines a total order on $\mathbb{R}$.
 
 The strict inequality $x < y$ is defined as $(x \le y) \wedge (x \ne y)$. The notation $x \ge y$ is logically equivalent to $y \le x$, and $x > y$ is equivalent to $y < x$.
 
@@ -347,7 +347,7 @@ $$
 >\frac{\Delta T}{\Delta x} = \Delta T \cdot (\Delta x)^{-1} < 0 \tag{33}
 >$$
 >4. Thermal conductivity $k$ is an inherently positive physical constant ($k > 0$), meaning $-k < 0$.
->5. Multiplying the negative ratio in step 33 by the negative factor $-k$ yields a strictly positive conductive heat flux:
+>5. Multiplying the negative ratio in (33) by the negative factor $-k$ yields a strictly positive conductive heat flux:
 >$$
 >q = -k \left(\frac{\Delta T}{\Delta x}\right) > 0 \tag{34}
 >$$
@@ -355,7 +355,7 @@ $$
 
 ---
 # The Axiom of Completeness (Continuity)
-The rational numbers $\mathbb{Q}$ satisfy all field and order axioms, forming an ordered field. However, $\mathbb{Q}$ is inadequate for real analysis because it contains "holes" or "gaps"—with a good example being that there is no rational number $q \in \mathbb{Q}$ such that $q^2 = 2$. The final axiom of the real numbers guarantees continuity and the absence of gaps: 
+The rational numbers $\mathbb{Q}$ satisfy all field and order axioms, forming an ordered field. However, $\mathbb{Q}$ is inadequate for real analysis because it contains "holes" or "gaps"; for example, there is no rational number $q \in \mathbb{Q}$ such that $q^2 = 2$. The final axiom of the real numbers guarantees continuity and the absence of gaps: 
 $$
 \begin{gather}
 \textbf{Axiom of Completeness (Dedekind Continuity)} \\[5mm]
@@ -426,7 +426,7 @@ $$
 \text{5. } (-x) \cdot y = -(x \cdot y) \quad \text{and} \quad (-x) \cdot (-y) = x \cdot y
 \end{gather}
 $$
-(see [[Proof of the Consequences of Connection Axioms]])
+(see [[Proof of Consequences of Connection Axioms]])
 
 $$
 \begin{gather}
@@ -578,7 +578,7 @@ $$
 >[!example]- Example: Bid-Ask Reservation Bounds and No-Arbitrage Clearing Prices in Finance
 >In quantitative market microstructure and Bilateral Auction Theory, the Axiom of Completeness and the Least Upper Bound / Greatest Lower Bound Principles govern price discovery between competing liquidity providers:
 >
->1. **Supremum of Bid Valuations and Infimum of Ask Reservations:** Consider an asset traded across a decentralizeddealer network. Let $B \subset \mathbb{R}$ denote the non-empty set of all buyer bid valuations (prices at which buyers are willing to purchase), and let $A \subset \mathbb{R}$ denote the non-empty set of all seller ask reservation prices (prices at which sellers are willing to sell). In an uncrossed market free of immediate arbitrage opportunities, every bid price is bounded above by every ask price:
+>1. **Supremum of Bid Valuations and Infimum of Ask Reservations:** Consider an asset traded across a decentralized dealer network. Let $B \subset \mathbb{R}$ denote the non-empty set of all buyer bid valuations (prices at which buyers are willing to purchase), and let $A \subset \mathbb{R}$ denote the non-empty set of all seller ask reservation prices (prices at which sellers are willing to sell). In an uncrossed market free of immediate arbitrage opportunities, every bid price is bounded above by every ask price:
 >$$
 >b \le a \quad \forall b \in B, \ \forall a \in A \tag{47}
 >$$

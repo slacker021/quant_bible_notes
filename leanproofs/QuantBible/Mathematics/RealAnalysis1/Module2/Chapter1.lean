@@ -1,0 +1,10 @@
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter1.ConsequencesOfAdditionAxioms
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter1.ConsequencesOfMultiplicationAxioms
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter1.ConsequencesOfConnectionAxioms
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter1.ConsequencesOfOrderAxioms
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter1.ConsequencesOfOrderWithAddMul
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter1.LeastUpperBoundPrinciple
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter1.GreatestLowerBoundPrinciple
+
+set_option linter.style.header false
+set_option linter.style.longLine false

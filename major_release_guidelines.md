@@ -7,7 +7,7 @@ Additionally, this file also assumes the use of *Google Antigravity*, an agentic
 If the update does not contain a newly-added volume, then it does not count as a major release. Instead, such changes may be described as *patches* that simply alter the contents on a superficial level. Such an update could be added into the `public_live` branch, but this is not recommended as doing so makes it messier. As much as possible, this branch is supposed to be kept clean and minimal. Ideally, the only commits inserted into this branch are from a major release branch. 
 
 ### On the Use of Generative Artificial Intelligence
-Although the final inspection of a major release can be done purely by hand, doing so is not recommend. Instead, proper use of agentic AI is the expected workflow for a major release. Furthermore, AI can be paired with other forms of software to make the workflow more robust against issues that require more deterministic and simpler checks. 
+Although the final inspection of a major release can be done purely by hand, doing so is not recommended. Instead, proper use of agentic AI is the expected workflow for a major release. Furthermore, AI can be paired with other forms of software to make the workflow more robust against issues that require more deterministic and simpler checks. 
 
 ---
 # Major Release Pipeline (General)
@@ -17,7 +17,7 @@ Below are the four main procedures to be carried out when performing a final ins
 Once a volume/s has been completed (as a rough draft), a dedicated major release branch can be created to contain it. Note the following important restrictions: 
 - No new sections in the form of chapters shall be added here. 
 - Any missing topics or major structural overhauls discovered from this point onwards goes into an issue tracker for the next major release or minor bug fix. The issue tracker can be in the form of a `changelog.md` or in GitHub issues. 
-- Without a hard free, this branch—which serves as a final inspection—may turn into an infinite rewrite loop. 
+- Without a hard freeze, this branch—which serves as a final inspection—may turn into an infinite rewrite loop. 
 
 ### `LaTeX` and `Easy-TikZ` check
 This specific step recommends the use of either AI or more preferably, automated scripts. 
@@ -40,10 +40,10 @@ This specific step recommends the use of either AI or more preferably, automated
     - The recommended LLM model is `Gemini 4 Hydrogen (low)` for `LaTeX` and `Gemini 4 Neon (medium)` for `Easy-TikZ` code. 
 
 ### Inspect Theorems and Proofs
-Feed individual theorem–proof blocks to a fresh auditor agent with no access to the original conversation. Ask said agent to try to breka the proof-theorem statement:
+Feed individual theorem–proof blocks to a fresh auditor agent with no access to the original conversation. Ask said agent to try to break the proof-theorem statement:
 - Prompt the agent to search for counterexamples, missing hypotheses, and circular invocations of later theorems. 
 - For foundational theorems that the agent flags as suspicious, or where two agents disagree, inspect via `Lean 4`. 
-In addition to contested theorems, all theorems are expected to have a `Lean 4` counterpart that is to be added into the other repository. 
+In addition to contested theorems, all canonical theorems are expected to have a `Lean 4` counterpart that is to be added into the other repository. To prevent context exhaustion and maximize throughput, `Lean 4` formalization is split so that **one dedicated agent handles one Lean proof** (producing both its primary `.lean` file and companion `Checks/` audit file).
 
 ### Final Editorial Pass
 - With math and figures inspected, perform a final check on the long paragraphs and trim if deemed to be too long. 
@@ -64,3 +64,9 @@ Never use the same agent family to inspect the proofs:
 - If `Gemini 4 Neon` with `medium` thinking created the proofs, then it shall be `Claude Sonnet 5.5` with `medium` thinking who inspects the proofs. 
 - If `Claude Sonnet 5.5` with `medium` thinking created the proofs, then it shall be `Gemini 4 Neon` with `medium` thinking who inspects the proofs. 
 Since all proofs and derivations would be available, this is to be executed with `@swarm` enabled. Every proof is to be checked by its own dedicated agent. This prevents context overload for any single corrector agent. To ensure proper execution, select `Gemini 4 Neon` (in orchestrator mode) as `planner` and `Claude Sonnet 5.5` as executor.
+
+### Lean 4 Formalization and Verification
+Execute `Lean 4` formalization with `@swarm` enabled using a strict **one-agent-per-Lean-proof** split:
+- Each dedicated Lean agent receives only its assigned theorem's Markdown statement/proof, the Global Notation Contract, and the read-only signatures of its direct upstream `.lean` imports.
+- Each agent is responsible for compiling both `<FactName>.lean` and `Checks/<FactName>Check.lean` cleanly via `lake build` with zero `sorry` placeholders and passing guarded axiom checks.
+- To preserve the chronological module DAG while maximizing throughput, the Orchestrator dispatches independent proofs in parallel `@swarm` waves and launches dependent proofs in the next wave once upstream `.lean` modules compile cleanly.

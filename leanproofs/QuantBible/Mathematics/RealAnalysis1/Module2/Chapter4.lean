@@ -1,0 +1,10 @@
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter4.SubsetsOfCountableSets
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter4.UnionOfCountableSets
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter4.CountabilityOfRationalNumbers
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter4.UncountabilityOfRealNumbers
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter4.UncountabilityOfIrrationalNumbers
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter4.CountabilityOfAlgebraicNumbers
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter4.ExistenceOfTranscendentalNumbers
+
+set_option linter.style.header false
+set_option linter.style.longLine false

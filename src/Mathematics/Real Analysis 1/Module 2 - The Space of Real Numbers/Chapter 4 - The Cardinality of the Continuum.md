@@ -2,12 +2,12 @@
 dg-publish: true
 ---
 # Countable Sets
-The formalization of [[Chapter 4 - Functions and Cardinality|equipotence]] enables the rigorous comparison of the cardinalities, or "sizes," of infinite sets. Using the set of natural numbers $\mathbb{N} := \{1, 2, 3, \dots\}$ as the foundational benchmark, it is possible to categorize infinite subsets of the real numbers $\mathbb{R}$ into distinct cardinal regimes. The most elementary class of infinite sets consists of those whose elements can be enumerated sequentially, whose cardinality is denoted by $\aleph_0$ (*aleph-null*):
+The formalization of [[Chapter 4 - Functions and Cardinality|equipotence]] enables the rigorous comparison of the cardinalities, or "sizes," of infinite sets. Using the set of natural numbers $\mathbb{N} := \{1, 2, 3, \dots\}$ as the foundational benchmark, it is possible to categorize infinite subsets of the real numbers $\mathbb{R}$ into distinct cardinal regimes. The most elementary class of infinite sets consists of those whose elements can be enumerated sequentially. The cardinality of any such set is denoted by $\aleph_0$ (*aleph-null*):
 $$
 \begin{gather}
 \textbf{Definition: Countable Set} \\[5mm]
 \text{A set } X \text{ is called \textit{countable} (or \textit{countably infinite}) if it is equipotent to the set of } \\[2mm] \text{natural numbers } \mathbb{N} \text{ (}|X| = \aleph_0\text{).} 
-\text{Equivalently, there exists a bijective mapping } f: \mathbb{N} \to X, \\[2mm] \text{allowing the elements of } X \text{ to be indexed as an infinite sequence } x_{1}, x_{2}, \dots , x_{n}\dots \\[2mm]
+\text{Equivalently, there exists a bijective mapping } f: \mathbb{N} \to X, \\[2mm] \text{allowing the elements of } X \text{ to be indexed as an infinite sequence } x_{1}, x_{2}, \dots, x_{n}, \dots. \\[2mm]
 \text{A set that is either finite or countably infinite is called \textit{at most countable}.}
 \end{gather}
 $$
@@ -15,8 +15,8 @@ Operating on countable and at most countable sets yields several foundational cl
 $$
 \begin{gather}
 \textbf{Proposition: Subsets of Countable Sets} \\[5mm]
-\text{Every subset of a countable set is at most countable} \\[2mm]
-\text{,that is, any subset of a countable set is either finite or countably infinite.}
+\text{Every subset of a countable set is at most countable,} \\[2mm]
+\text{that is, any subset of a countable set is either finite or countably infinite.}
 \end{gather}
 $$
 (see [[Proof of the Subsets of Countable Sets]])
@@ -41,7 +41,7 @@ $$
 
 ---
 # Uncountable Sets and the Cardinality of the Continuum
-Given that both the set of integers $\mathbb{Z}$ and the dense set of rational numbers $\mathbb{Q}$ are countable, it is natural to wonder whether or not every infinite set is countable. Georg Cantor resolved this inquiry in 1874 by proving that the continuum of real numbers cannot be enumerated, later formalizing the famous diagonal argument in 1891. There exist infinite sets whose cardinality is strictly greater than the countable infinity of the natural numbers:
+Given that both the set of integers $\mathbb{Z}$ and the dense set of rational numbers $\mathbb{Q}$ are countable, it is natural to wonder whether every infinite set is countable. Georg Cantor resolved this inquiry in 1874 by proving that the continuum of real numbers cannot be enumerated, later formalizing the diagonal argument in 1891. There exist infinite sets whose cardinality is strictly greater than the countable infinity of the natural numbers:
 $$
 \begin{gather}
 \textbf{Theorem: Uncountability of the Real Numbers (Cantor's Diagonal Argument)} \\[5mm]
@@ -103,7 +103,7 @@ $$
 >$$
 >\mathbb{N} := \{1, 2, 3, \dots\} \tag{1}
 >$$
->Suppose that every room in the hotel is currently occupied, such that the set of seated guests is in bijective correspondence with $\mathbb{N}$. In a finite setting, the *Johann Peter Gustav Lejeune Dirichlet* *Pigeonhole Principle* dictates that an occupied capacity admits no additional guests without causing collisions. In the transfinite regime, however, the hotel can accommodate new arrivals through systematic re-indexing: 
+>Suppose that every room in the hotel is currently occupied, such that the set of seated guests is in bijective correspondence with $\mathbb{N}$. In a finite setting, Johann Peter Gustav Lejeune Dirichlet's *Pigeonhole Principle* dictates that an occupied capacity admits no additional guests without causing collisions. In the transfinite regime, however, the hotel can accommodate new arrivals through systematic re-indexing:
 >
 >##### Case 1: Accommodating a Finite Number of New Guests
 >Suppose a single new traveler arrives seeking lodging. Although the hotel contains no vacant rooms, the manager executes a coordinate translation by instructing each resident in room $n$ to relocate to room $n + 1$:
@@ -150,9 +150,9 @@ $$
 >$$
 >
 >##### The Boundary of Infinite Capacity: The Uncountable Continuum
->The capacity of Hilbert’s Hotel is fundamentally constrained by its countable index set $\mathbb{N}$. If an **uncountably infinite** collection of guests arrives—such as a bus transporting all real numbers $x \in (0, 1)$, or an infinite sequence of coin tosses $\omega \in \{H, T\}^\infty$—the hotel cannot accommodate them. 
+>The capacity of Hilbert's Hotel is fundamentally constrained by its countable index set $\mathbb{N}$. If an **uncountably infinite** collection of guests arrives—such as a bus transporting all real numbers $x \in (0, 1)$, or the set of all infinite sequences of coin tosses $\{H, T\}^\infty$—the hotel cannot accommodate them.
 >
->By Cantor’s Diagonal Argument, the cardinality of the continuum is strictly greater than aleph-null:
+>By Cantor's Diagonal Argument, the cardinality of the continuum is strictly greater than aleph-null:
 >$$
 >\mathfrak{c} = 2^{\aleph_0} > \aleph_0 \tag{9}
 >$$

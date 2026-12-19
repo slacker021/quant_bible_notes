@@ -26,7 +26,7 @@ $$
 >\left( x \in \bigcap_{\alpha \in A} X_\alpha \right) \implies \left( \forall \alpha \in A, \, x \in X_\alpha \right) \implies \left( \forall \alpha \in A, \, (x + 1) \in X_\alpha \right) \implies \left( (x + 1) \in \bigcap_{\alpha \in A} X_\alpha \right) \tag{1}
 >$$
 
-To isolate the discrete counting numbers from the continuous expanse of $\mathbb{R}$,  the minimal inductive core of the real line is the natural numbers:
+To isolate the discrete counting numbers from the continuous expanse of $\mathbb{R}$, the natural numbers are defined as the minimal inductive core of the real line:
 $$
 \begin{gather}
 \textbf{Definition: The Set of Natural Numbers} \\[5mm]
@@ -58,7 +58,7 @@ $$
 >
 >Because the initial impulse is verified and the transmission mechanism is unbroken across all indices, the entire infinite chain collapses. Induction translates recursive generation into deductive certainty.
 
-Applying the Principle of Mathematical Induction establishes the fundamental algebraic and order-theoretic properties of $\mathbb{N}$:
+Applying induction establishes the fundamental algebraic and order-theoretic properties of $\mathbb{N}$:
 $$
 \begin{align}
 & \textbf{Proposition: Properties of Natural Numbers} \\[5mm]
@@ -76,7 +76,7 @@ $$
 (see [[Proof of the Properties of Natural Numbers]])
 
 >[!question]+ Application: Loop Invariants and Correctness of Recursive Algorithms
->In theoretical computer science and quantitative software engineering, mathematical induction is the mathematical foundation for proving algorithmic correctness. Consider an iterative search or sorting algorithm (such as *Insertion Sort* or *Binary Search*) operating on an *array* of size $n$:
+>In theoretical computer science and quantitative software engineering, induction provides the rigorous foundation for proving algorithmic correctness. Consider an iterative search or sorting algorithm (such as *Insertion Sort* or *Binary Search*) operating on an *array* of size $n$:
 >
 >1. **Initialization (Base Case):** The algorithm establishes a specific state invariant prior to the first iteration of the execution loop ($k = 1$).
 >2. **Maintenance (Inductive Step):** Proving that if the invariant holds true before the $k$-th execution step, the algorithmic transformation preserves the invariant prior to the $(k+1)$-th step.
@@ -156,7 +156,7 @@ $$
 \end{gather}
 $$
 
-Under the field operations inherited from $\mathbb{R}$, the system $(\mathbb{Q}, +, \cdot, \le)$ forms an ordered field. It contains the additive and multiplicative identities ($0, 1 \in \mathbb{Q}$), closed under addition, subtraction, multiplication, and division by non-zero elements.
+Under the field operations inherited from $\mathbb{R}$, the system $(\mathbb{Q}, +, \cdot, \le)$ forms an ordered field. It contains the additive and multiplicative identities ($0, 1 \in \mathbb{Q}$) and is closed under addition, subtraction, multiplication, and division by non-zero elements.
 
 ##### Equivalence and Canonical Reduction of Fractions
 An ordered pair $(m, n) \in \mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$ defines a rational number $q = m \cdot n^{-1}$, yet this representation is not unique. Multiplying both numerator and denominator by a non-zero integer $k \in \mathbb{Z} \setminus \{0\}$ leaves the real value invariant. By the field axioms:
@@ -164,7 +164,7 @@ $$
 (m \cdot k)(n \cdot k)^{-1} = (m \cdot k)(k^{-1} \cdot n^{-1}) = m \cdot (k \cdot k^{-1}) \cdot n^{-1} = m \cdot n^{-1} \tag{2}
 $$
 
-Two pairs $(m_1, n_1)$ and $(m_2, n_2)$ designate the identical rational scalar if and only if cross-multiplication holds:
+Two pairs $(m_1, n_1)$ and $(m_2, n_2)$ designate the same rational number if and only if cross-multiplication holds:
 $$
 \frac{m_1}{n_1} = \frac{m_2}{n_2} \iff m_1 n_2 = m_2 n_1 \tag{3}
 $$
@@ -208,7 +208,7 @@ $$
 >a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 = 0, \quad a_j \in \mathbb{Z}, \ a_n \ne 0 \tag{5}
 >$$
 >Every rational number $m/n \in \mathbb{Q}$ is algebraic ($n x - m = 0$), and radicals such as $\sqrt{2}$ ($x^2 - 2 = 0$) are algebraic irrationals.
->2. **Transcendental Numbers ($\mathbb{T}$):** A real number that is not algebraic is called *transcendental*. As proven in Chapter 4 of this module, transcendental numbers not only exist in $\mathbb{R}$, but constitute the vast majority of the real continuum.
+>2. **Transcendental Numbers ($\mathbb{T}$):** A real number that is not algebraic is called *transcendental*. As proven in Chapter 4 of this module, transcendental numbers not only exist in $\mathbb{R}$ but also constitute the vast majority of the real continuum.
 
 ---
 # The Principle of Archimedes
@@ -268,7 +268,7 @@ $$
 >$$
 >0 \le x - p_{\text{bid}} = h \left\{\frac{x}{h}\right\} < h \tag{7}
 >$$
->Furthermore, Corollary 1 and Corollary 3 of Archimedes' Principle guarantee that for any target precision $\varepsilon > 0$, selecting a sufficiently fine rational tick step $h = 1/n < \varepsilon$ ensures that the discrete price lattice $\{m/n \mid m \in \mathbb{Z}\} \subset \mathbb{Q}$ intersects every non-degenerate valuation interval $a < b$ of width $b - a \ge \varepsilon$.
+>Furthermore, Corollary 1 and Corollary 3 of Archimedes' Principle guarantee that for any target precision $\varepsilon > 0$, selecting a sufficiently fine rational tick step $h = 1/n < \varepsilon$ ensures that the discrete price lattice $\{m/n \mid m \in \mathbb{Z}\} \subset \mathbb{Q}$ intersects every non-degenerate valuation interval $(a, b)$ of width $b - a \ge \varepsilon$.
 
 ---
 # Geometric Interpretation and Computations
@@ -290,11 +290,11 @@ $$
 
 Applying *Thales of Miletus*'s theorem partitions the unit interval $[P_0, P_1]$ into $n$ congruent segments of length $1/n$; translating these subintervals along $\mathbb{L}$ constructs the point corresponding to every rational coordinate $m/n \in \mathbb{Q}$.
 
-For points whose distance from the origin is incommensurable with the unit segment, every point $P \in \mathbb{L}$ induces a Dedekind partition of $\mathbb{Q}$ into two disjoint sets:
+For any point $P \in \mathbb{L}$ whose distance from the origin is incommensurable with the unit segment, $P$ induces a Dedekind partition of $\mathbb{Q}$ into two disjoint sets:
 $$
 X = \{q \in \mathbb{Q} \mid q \le f(P)\}, \qquad Y = \{q \in \mathbb{Q} \mid q > f(P)\} \tag{8}
 $$
-Because $x \le y$ for all $x \in X$ and $y \in Y$, the Completeness Axiom guarantees a real number $c \in \mathbb{R}$ such that $x \le c \le y$. Because $\mathbb{Q}$ is dense in $\mathbb{R}$, $\sup X = \inf Y = c = f(P)$, uniquely assigning an irrational coordinate to every remaining point on $\mathbb{L}$. The real line contains no geometric gaps.
+Because $x \le y$ for all $x \in X$ and $y \in Y$, the Completeness Axiom guarantees a real number $c \in \mathbb{R}$ such that $x \le c \le y$. Because $\mathbb{Q}$ is dense in $\mathbb{R}$, $\sup X = \inf Y = c = f(P)$, uniquely assigning an irrational coordinate to every such point on $\mathbb{L}$. The real line contains no geometric gaps.
 
 ### Intervals, Neighborhoods, and Metric Distance
 The geometric model formalizes the standard *topological* subsets of $\mathbb{R}$:
@@ -397,9 +397,9 @@ $$
 >$$
 >\delta(\tilde{x} \cdot \tilde{y}) \approx \delta(\tilde{x}) + \delta(\tilde{y}), \qquad \delta\left(\frac{\tilde{x}}{\tilde{y}}\right) \approx \delta(\tilde{x}) + \delta(\tilde{y}) \tag{14}
 >$$
->The exact bounds in step 11 through step 13 expose two major sources of numerical failure in scientific software:
->1. **Catastrophic Cancellation:** In step 11, if $\tilde{x} \approx \tilde{y}$ and subtraction is performed (or $\tilde{x} \approx -\tilde{y}$ and addition is performed), the denominator $|\tilde{x} \pm \tilde{y}|$ approaches zero while the numerator remains non-zero. The relative error explodes, destroying all significant digits.
->2. **Ill-Conditioned Division:** In step 13, dividing by an approximate divisor $\tilde{y}$ whose relative uncertainty approaches unity ($\delta(\tilde{y}) \to 1$) causes the error bound to diverge to infinity.
+>The exact bounds in (11) through (13) expose two major sources of numerical failure in scientific software:
+>1. **Catastrophic Cancellation:** In (11), if $\tilde{x} \approx \tilde{y}$ and subtraction is performed (or $\tilde{x} \approx -\tilde{y}$ and addition is performed), the denominator $|\tilde{x} \pm \tilde{y}|$ approaches zero while the numerator remains non-zero. The relative error explodes, destroying all significant digits.
+>2. **Ill-Conditioned Division:** In (13), dividing by an approximate divisor $\tilde{y}$ whose relative uncertainty approaches unity ($\delta(\tilde{y}) \to 1$) causes the error bound to diverge to infinity.
 
 ---
 # Application of the Positional Computation Systems
@@ -436,17 +436,17 @@ Proceeding inductively for $n$ steps generates a finite sequence of digits $\alp
 $$
 r_n := \sum_{j=0}^n \alpha_{p-j} q^{p-j} \tag{17}
 $$
-(see [[Proof of the Lower Rational Approximation Sequence]]) satisfying the error bounds:
+satisfying the error bounds (see [[Proof of the Lower Rational Approximation Sequence]]):
 $$
 r_n \le x < r_n + \frac{1}{q^{n-p}} \tag{18}
 $$
 
 >[!info]+ Remark: Uniqueness of Positional Expansions and Exclusion of Infinite $(q-1)$ Tails
->By virtue of the strict upper inequality in step 18, the digit extraction algorithm can never produce an expansion terminating in an infinite sequence of maximum digits ($\alpha_{p-n} = q - 1$ for all $n > k$). If $\alpha_{p-j} = q - 1$ for all $j \in \{k + 1, \dots, n\}$, evaluating the telescoping finite sum yields:
+>By virtue of the strict upper inequality in (18), the digit extraction algorithm can never produce an expansion terminating in an infinite sequence of maximum digits ($\alpha_{p-n} = q - 1$ for all $n > k$). If $\alpha_{p-j} = q - 1$ for all $j \in \{k + 1, \dots, n\}$, evaluating the telescoping finite sum yields:
 >$$
 >r_n = r_k + \sum_{j=k+1}^n (q - 1)q^{p-j} = r_k + \frac{1}{q^{k-p}} - \frac{1}{q^{n-p}} \tag{19}
 >$$
->Substituting step 19 into step 18 would require:
+>Substituting (19) into (18) would require:
 >$$
 >0 < r_k + \frac{1}{q^{k-p}} - x \le \frac{1}{q^{n-p}} \quad \forall n > k \tag{20}
 >$$
@@ -456,7 +456,7 @@ $$
 >$$
 >r_0 \le r_1 \le \dots \le r_n \le \dots < r_n + \frac{1}{q^{n-p}} \le \dots \le r_0 + \frac{1}{q^{-p}} \tag{21}
 >$$
->By the Completeness Axiom, the unique real number represented by the expansion is: $x := \sup_{n} r_n = \inf_{n} (r_n + q^{-(n-p)})$.
+>By the Completeness Axiom, the unique real number represented by the expansion is $x := \sup_{n} r_n = \inf_{n} (r_n + q^{-(n-p)})$.
 
 >[!question]+ Application: IEEE 754 Floating-Point Standard and Machine Epsilon
 >In modern digital microprocessors, floating-point numbers are represented in binary ($q = 2$) adhering to the IEEE 754 standard. A non-zero real number $x$ is stored in a normalized binary format:
@@ -469,7 +469,7 @@ $$
 >$$
 >\varepsilon_{\text{mach}} := 2^{-m} \quad (\varepsilon_{\text{mach}} \approx 2.22 \cdot 10^{-16} \text{ for Float64}) \tag{23}
 >$$
->In large-scale quantitative simulations—such as pricing complex path-dependent contracts over millions of discrete time increments—accumulated machine epsilon errors drift the simulation path unless compensated by numerically stable summation routines (e.g., *William Kahan* compensated summation).
+>In large-scale quantitative simulations—such as pricing complex path-dependent contracts over millions of discrete time increments—accumulated machine epsilon errors cause the simulation path to drift unless compensated by numerically stable summation routines (e.g., *William Kahan* compensated summation).
 
 ---
 # Additional Useful Facts
@@ -483,7 +483,7 @@ $$
 $$
 (see [[Proof of Isomorphism and Categoricity in the Real Numbers]])
 
-This theorem establishes the categorical uniqueness of the real numbers: all analytical constructions of the continuum—whether via Dedekind cuts or Cauchy sequences of rationals—are structurally identical up to a unique isomorphism: 
+This theorem establishes the categorical uniqueness of the real numbers: all analytical constructions of the continuum—whether via Dedekind cuts or Cauchy sequences of rationals—are structurally identical up to a unique isomorphism. 
 $$
 \begin{gather}
 \textbf{Theorem: Dedekind's Cut Principle and Completeness Equivalence} \\[5mm]

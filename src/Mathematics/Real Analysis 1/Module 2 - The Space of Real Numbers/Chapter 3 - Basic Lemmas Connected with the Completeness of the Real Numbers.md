@@ -120,16 +120,13 @@ $$
 $$
 (see [[Proof that Different Axioms Can be Used]])
 
->[!info]+ Remark: Different Paradigms
-> [[Prologue - Epicenter of the Mathematical Sciences|It is possible to construct a coherent and harmonious mathematical universe with different frameworks that lead to mostly the same conclusion]]. While the different approaches offered by various mathematicians throughout history would be too much to list in this single page, a good example of something being considered a theorem versus it being a self-evident axiom is the [[Proof that Induction Works|principle of induction]]: 
->- In standard first-order Peano Arithmetic, induction is an axiom for [[Chapter 2 - The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers|natural numbers]]. This is evident in *Number Theory*, where it provides a simple justification for why numerical sequences seemingly go on forever. 
->- In the case of this notes' treatment of Real Analysis, which uses a simpler version of Zermelo-Fraenkel set theory, the principle of induction must be proven to work by:
->	- The axiom claiming that inductive sets exist.
->	- The axiom of infinity. 
->	- The well-ordering principle.
+> [!info]+ Remark: Different Paradigms
+> [[Prologue - Epicenter of the Mathematical Sciences|It is possible to construct a coherent and harmonious mathematical universe with different frameworks that lead to mostly the same conclusion]]. Although an exhaustive historical survey of these approaches lies beyond the scope of this chapter, a clear illustration of the distinction between a derived theorem and a primitive axiom is provided by the [[Proof that Induction Works|principle of induction]]:
+> - In standard first-order Peano Arithmetic, induction is an axiom for [[Chapter 2 - The Most Important Classes of Real Numbers and Computational Aspects of Operations with Real Numbers|natural numbers]], providing a formal foundation for reasoning about infinite numerical sequences in *Number Theory*.
+> - In the simplified Zermelo-Fraenkel set-theoretic framework used here for real analysis, the principle of induction is not assumed as an axiom; rather, it must be derived from:
+> 	- The axiom asserting that inductive sets exist.
+> 	- The axiom of infinity.
+> 	- The well-ordering principle.
 >
->On the surface, such a detail appears useless. After all, researchers within the mathematical sciences remain collaborative in their efforts—with new knowledge being built on already-existing information. This is a valid remark, but it must also be recognized that differing assumptions can lead to different ways of getting the same answer that makes using multiple conflicting paradigms difficult. 
-
-
-
+> At first glance, such foundational distinctions may appear inconsequential, as mathematical research is collaborative and routinely builds upon established results. Nevertheless, differing axiomatic assumptions can yield divergent derivations of the same result, making it difficult to combine incompatible paradigms without care.
 

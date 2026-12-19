@@ -1,0 +1,8 @@
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter3.CauchyCantorPrinciple
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter3.BorelLebesguePrinciple
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter3.BolzanoWeierstrassPrinciple
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter3.IntersectionOfNestedClosedIntervals
+import QuantBible.Mathematics.RealAnalysis1.Module2.Chapter3.EquivalentCompletenessAxioms
+
+set_option linter.style.header false
+set_option linter.style.longLine false

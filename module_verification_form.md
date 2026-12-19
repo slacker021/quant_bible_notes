@@ -53,12 +53,13 @@ To prevent shared blind spots and context overload, the orchestrator must enforc
 * **Tier 2 (Two-Tier Visual TikZ Inspection):**
   * *Visual Scanner (Triage):* `Gemini 4 Neon (Orchestrator)` or `Claude Sonnet 5.5 (low-medium)` scans the `Flagged TikZ Screenshots Folder`, diagnoses each visual defect, and dispatches a dedicated fixer per flagged figure.
   * *Isolated Figure Fixers:* Separate instances of `Gemini 4 Neon` or `Claude Sonnet 5.5 (low-medium)`—one agent per flagged figure—to prevent multi-image context overload.
-* **Tier 3 (Adversarial Proof & Code Verification — `@swarm` Enabled):**
+* **Tier 3 (Adversarial Proof, Code & `Lean 4` Verification — `@swarm` Enabled):**
   * **Strict Cross-Family Rule:** Never use the same model family that authored the proofs to audit them:
     * If `Proof Author Model Family = Gemini 4 Neon (medium)` $\implies$ **Planner:** `Gemini 4 Neon (Orchestrator)` | **Swarm Auditors:** `Claude Sonnet 5.5 (medium)`
     * If `Proof Author Model Family = Claude Sonnet 5.5 (medium)` $\implies$ **Planner:** `Claude Sonnet 5.5 (Orchestrator)` | **Swarm Auditors:** `Gemini 4 Neon (medium)`
-  * **One Agent Per Theorem–Proof Pair:** Execute with `@swarm` enabled so each theorem–proof block is audited in isolation by a fresh auditor instance with zero prior conversational context.
-  * **Formal Escalation (`Lean 4`):** Any foundational theorem, any proof flagged as suspicious/contested, and all canonical theorems scheduled for repository parity must be verified and committed in the `Lean 4 Repository Target Path`.
+  * **One Agent Per Theorem–Proof Pair (Markdown Audit):** Execute with `@swarm` enabled so each theorem–proof block is audited in isolation by a fresh auditor instance with zero prior conversational context.
+  * **One Agent Per `Lean 4` Proof (Formalization & Verification):** Execute `Lean 4` formalization with `@swarm` enabled, assigning **one dedicated, fresh agent per individual Lean proof** (covering its primary `<FactName>.lean` file and companion `Checks/<FactName>Check.lean` audit file). This prevents context exhaustion during iterative tactic/compiler debugging and maximizes proof throughput.
+  * **DAG-Aware Wave Dispatch:** Because Quant's Bible `Lean 4` modules must form a strict chronological Directed Acyclic Graph (DAG), the Planner groups independent theorems into parallel `@swarm` waves. Dependent theorems are dispatched in subsequent waves only after their upstream `.lean` prerequisite modules compile cleanly.
 * **Tier 4 (Final Editorial Pass):**
   * *Editorial & Paragraph Trimming Agent:* `Gemini 4 Hydrogen (medium)`
 
@@ -67,7 +68,8 @@ To prevent shared blind spots and context overload, the orchestrator must enforc
 1. `Frozen-Branch Restrictions` (Section 2 of this Form)
 2. `Verification Overrides` (Section 1 of this Form)
 3. Phase 0 `Global Notation & Macro Contract`
-4. `Bad Writing Practices.md` & `Proofs and Derivations.md`
+4. `Lean 4 General Conventions.md`, `Lean 4 Standard Proof Format.md`, & `Lean 4 Counterexample Format.md`
+5. `Bad Writing Practices.md` & `Proofs and Derivations.md`
 
 # 3. Four-Tier Inspection Pipeline
 
@@ -111,9 +113,14 @@ Execute strictly from Tier 1 to Tier 4. Low-cost deterministic checks run first 
      * **Circular Reasoning / Anachronisms** (implicit reliance on theorems from later chapters or later statements $m > k$).
      * **Logical Gaps & Invalid Transformations** (unjustified interchange of limits/integrals/expectations, division by zero, dimension mismatches).
      * **Notation Drift** (deviations from the Phase 0 Global Notation Contract).
-3. **Triage & `Lean 4` Formalization Gate:**
+3. **Triage & `Lean 4` Formalization Gate (`@swarm` — One Agent Per Lean Proof):**
    * **Confirmed Defect:** Patch the proof/statement (without adding new sections), log major deferred gaps to `[Issue Tracker / Deferral Target]`, and re-audit.
-   * **Contested / Foundational / All Canonical Theorems:** Translate the formal statement and proof into the `Lean 4 Repository Target Path` and verify zero `sorry` placeholders and clean `lake build` compilation.
+   * **DAG Partitioning (`Planner Agent`):** Collect all foundational theorems, all `CONTESTED_ESCALATE_LEAN4` items, and all canonical theorems scheduled for repository parity. Order them by their module dependency DAG into parallel waves (Wave 1: theorems depending only on approved libraries or prior chapters; Wave $n+1$: theorems importing Wave $n$ modules).
+   * **Isolated Lean Formalization (`@swarm` — 1 Dedicated Agent per Proof):** For each theorem in the active wave, spawn a fresh, isolated Lean agent injected with **only** the target Markdown `(Statement k, Proof k)`, the Global Notation Contract, the pinned `lakefile.toml` dependencies, and the read-only signatures of its direct upstream `.lean` imports.
+   * **Per-Agent Deliverable:** Each dedicated Lean agent must produce and compile both:
+     1. `QuantBible/<VolumeName>/<ChapterName>/<FactName>.lean` (primary proof, non-vacuity witness, and `#guard_msgs in #print axioms`), and
+     2. `QuantBible/<VolumeName>/<ChapterName>/Checks/<FactName>Check.lean` (hypothesis-sensitivity counterexample and `fail_if_success` smoke test),
+     verifying zero `sorry` placeholders, zero warnings, and exit status `0` via `lake build` before terminating.
 
 ### Tier 4: Final Editorial Pass & Release Tagging (`Gemini 4 Hydrogen (medium)`)
 
@@ -123,7 +130,7 @@ Execute strictly from Tier 1 to Tier 4. Low-cost deterministic checks run first 
 
 # 4. Swarm Handoff & Audit Report Schemas
 
-The Planner and Swarm Auditors must exchange structured reports using these exact templates:
+The Planner and Swarm Agents must exchange structured reports using these exact templates:
 
 ### Swarm Proof Audit Packet (Planner $\to$ Cross-Family Auditor)
 
@@ -154,6 +161,37 @@ The Planner and Swarm Auditors must exchange structured reports using these exac
 - **Deferred Issue Log (if any):** [Note for changelog.md / GitHub Issues]
 ```
 
+### Swarm Lean 4 Formalization Packet (Planner $\to$ Dedicated Lean Agent)
+
+```text
+# Lean 4 Formalization Packet — Module [X] / Fact [<FactName>] (DAG Wave [W])
+- **Target Primary File:** `QuantBible/<VolumeName>/<ChapterName>/<FactName>.lean`
+- **Target Audit File:** `QuantBible/<VolumeName>/<ChapterName>/Checks/<FactName>Check.lean`
+- **Markdown Proof Backlink:** `[[<Exact Markdown Proof Filename>]]`
+- **Trigger:** `[CANONICAL_PARITY | FOUNDATIONAL | CONTESTED_ESCALATE_LEAN4]`
+
+### Allowed Context (Read-Only)
+- Global Notation Contract: [Relevant macros/types]
+- Direct Upstream Lean Imports: [Module paths + exact theorem signatures only]
+- Pinned `lakefile.toml` Libraries: [Approved library list]
+
+### Target Mathematical Unit
+- **Statement (`\label{...}`):** [Exact LaTeX statement block]
+- **Proof:** [Exact Markdown proof text]
+```
+
+### Lean 4 Verification Verdict Schema (Dedicated Lean Agent $\to$ Orchestrator)
+
+```text
+# Lean 4 Verification Verdict — Fact [<FactName>]
+- **Build Status:** `[PASS | BLOCKED_MATH_DEFECT | BLOCKED_LIBRARY_GAP]`
+- **Primary File Build:** `lake build QuantBible.<VolumeName>.<ChapterName>.<FactName>` -> `[EXIT 0 | ERROR]`
+- **Audit File Build:** `lake build QuantBible.<VolumeName>.<ChapterName>.Checks.<FactName>Check` -> `[EXIT 0 | ERROR]`
+- **Guarded Axioms:** `[propext, Classical.choice, Quot.sound] (0 sorry / 0 warnings)`
+- **Signature Fidelity & Domain Guards:** `[VERIFIED | DEVIATION_LOGGED]`
+- **Defect / Escalation Notes (if blocked):** [None | Exact mathematical gap or missing Mathlib/library prerequisite]
+```
+
 # 5. Major Release Module Verification Gate
 
 No module is cleared for merge into the `MR_x.x` release tag until all applicable items below are verified:
@@ -162,10 +200,10 @@ No module is cleared for merge into the `MR_x.x` release tag until all applicabl
 * \[ \] **Tier 1 Deterministic & Link Gate:** `chktex` and `latexmk` pass with zero structural errors; all Obsidian `(see [[...]])` backlinks resolve; all Julia `@testset` suites pass (if applicable).
 * \[ \] **Tier 2 `Easy-TikZ` Visual Gate:** Every screenshot in `Flagged TikZ Screenshots Folder` has been diagnosed, patched by an isolated fixer agent, and verified upon re-render.
 * \[ \] **Tier 3 Cross-Family Swarm Proof Gate:** Every theorem–proof pair has been audited in `@swarm` mode by the opposite model family with zero unresolved `DEFECT_CONFIRMED` verdicts.
-* \[ \] **Tier 3 `Lean 4` Parity Gate:** All contested/foundational theorems—and all canonical theorems required for repository parity—compile cleanly in `Lean 4` with zero `sorry` statements.
+* \[ \] **Tier 3 `Lean 4` Parity Gate:** All contested/foundational theorems—and all canonical theorems required for repository parity—have been formalized in `@swarm` mode (one dedicated agent per Lean proof, dispatched in DAG waves), with both `<FactName>.lean` and `Checks/<FactName>Check.lean` compiling cleanly via `lake build` with zero `sorry` statements, zero warnings, and passing `#guard_msgs in #print axioms` checks.
 * \[ \] **Tier 4 Editorial & Rebuild Gate:** Overlong paragraphs trimmed without altering mathematical/code meaning; final full build succeeds cleanly for `[Release Tag Target]`.
 
 ---
-- If the module has more than one chapter, then each chapter must tackled done in sequential order. 
+- If the module has more than one chapter, then each chapter must be tackled in sequential order. 
 - Furthermore, each chapter must be done by its own set of agents (the specific agent roles are specified above). The next chapter is to be done by a new set of agents, with the previous set of agents being retired. This is to prevent context bloat for any single agent, with the next set of agents relying solely on the previously-added chapter information as their context. 
 - The only agent who remains the same for the entire duration of the module's construction is the orchestrator.
