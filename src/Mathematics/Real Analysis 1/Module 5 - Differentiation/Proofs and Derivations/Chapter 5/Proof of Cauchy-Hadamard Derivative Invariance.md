@@ -13,7 +13,7 @@ $$
 \sum_{n=1}^\infty n c_n (z - z_0)^{n-1} = \sum_{k=0}^\infty (k+1) c_{k+1} (z - z_0)^k \tag{2}
 \end{gather}
 $$
-Let $R' \in [0, \infty]$ denote the radius of convergence of the series in step 2. By the Cauchy-Hadamard formula applied to the differentiated series, the reciprocal radius satisfies:
+Let $R' \in [0, \infty]$ denote the radius of convergence of the series in step 2. Multiplying $\sum_{n=1}^\infty n c_n (z - z_0)^{n-1}$ by $(z - z_0)$ preserves convergence and divergence for all $z \neq z_0$, so it shares the same radius of convergence $R'$ as $\sum_{n=1}^\infty n c_n (z - z_0)^n$. By the Cauchy-Hadamard formula applied to the latter series:
 $$
 \begin{gather}
 \frac{1}{R'} = \limsup_{n \to \infty} \sqrt[n]{n |c_n|} \tag{3}
@@ -118,19 +118,7 @@ $$
 $$
 ---
 # Higher-Order Derivative Invariance
-By mathematical induction, let $m \in \mathbb{N}$ denote the order of differentiation. The $m$-th derivative series is given by:
-$$
-\begin{gather}
-\sum_{n=m}^\infty n(n-1)\cdots(n-m+1) c_n (z - z_0)^{n-m} \tag{17}
-\end{gather}
-$$
-The $n$-th root of the polynomial coefficient factor satisfies:
-$$
-\begin{gather}
-\lim_{n \to \infty} \sqrt[n]{n(n-1)\cdots(n-m+1)} = \left(\lim_{n \to \infty} \sqrt[n]{n}\right)^m = 1^m = 1 \tag{18}
-\end{gather}
-$$
-Hence, by identical reasoning, every formal derivative of arbitrary order $m \in \mathbb{N}$ preserves the original radius of convergence $R$.
+By induction on the order of differentiation $m \in \mathbb{N}$: the base case $m = 1$ is established in step 16 ($R' = R$). Assuming the $m$-th formal derivative series $\sum_{n=m}^\infty n(n-1)\cdots(n-m+1) c_n (z - z_0)^{n-m}$ has radius of convergence $R_m = R$, applying the $m = 1$ invariance result to its term-by-term derivative yields $R_{m+1} = R_m = R$. Hence every formal derivative of arbitrary order $m \in \mathbb{N}$ preserves the original radius of convergence $R$.
 $$
 \textbf{Q.E.D}
 $$

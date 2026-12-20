@@ -1,16 +1,14 @@
 ---
 dg-publish: true
 ---
-Let $U(t_0) \subseteq \mathbb{R}$ be an open neighborhood of a parameter point $t_0 \in \mathbb{R}$, and let $x: U(t_0) \to \mathbb{R}$ and $y: U(t_0) \to \mathbb{R}$ be functions that are differentiable at $t_0$. Define the anchor coordinates $x_0 := x(t_0)$ and $y_0 := y(t_0)$. Assume that the derivative of $x$ does not vanish at $t_0$:
+Let $U(t_0) \subseteq \mathbb{R}$ be an open neighborhood of a parameter point $t_0 \in \mathbb{R}$, and let $x: U(t_0) \to \mathbb{R}$ and $y: U(t_0) \to \mathbb{R}$ be functions that are differentiable at $t_0$, with $x$ continuous and strictly monotone on $U(t_0)$. Define the anchor coordinates $x_0 := x(t_0)$ and $y_0 := y(t_0)$. Assume that the derivative of $x$ does not vanish at $t_0$:
 $$
 \begin{gather}
 x'(t_0) \neq 0 \tag{1}
 \end{gather}
 $$
 
-By virtue of the [[Proof of The Derivative of an Inverse Function|Derivative of an Inverse Function Theorem]], because $x$ is differentiable at $t_0$ with non-zero derivative $x'(t_0) \neq 0$, there exists an open subinterval $U_0 \subseteq U(t_0)$ containing $t_0$ and an open neighborhood $V(x_0) \subseteq \mathbb{R}$ containing $x_0$ such that the restriction $x: U_0 \to V(x_0)$ is a continuous bijection possessing a continuous inverse mapping $t: V(x_0) \to U_0$. 
-
-The inverse mapping satisfies $t(x_0) = t_0$, is differentiable at $x_0$, and its derivative is given by:
+Because $x$ is continuous and strictly monotone on $U(t_0)$, its image $V(x_0) := x(U(t_0))$ is an open interval containing $x_0$ and $x: U(t_0) \to V(x_0)$ possesses a continuous inverse mapping $t: V(x_0) \to U(t_0)$. By the [[Proof of The Derivative of an Inverse Function|Derivative of an Inverse Function Theorem]], because $x$ is differentiable at $t_0$ with $x'(t_0) \neq 0$, the inverse mapping $t$ is differentiable at $x_0$ with:
 $$
 \begin{gather}
 t'(x_0) = \frac{1}{x'(t(x_0))} = \frac{1}{x'(t_0)} \tag{2}
@@ -24,7 +22,7 @@ y(x) := (y \circ t)(x) = y(t(x)), \quad \forall x \in V(x_0) \tag{3}
 \end{gather}
 $$
 
-Because $t: V(x_0) \to U_0$ is differentiable at $x_0$ and $y: U_0 \to \mathbb{R}$ is differentiable at the image point $t_0 = t(x_0)$, the [[Proof of The Chain Rule|Chain Rule]] applies directly to the composite mapping $(y \circ t)$ at $x_0$. 
+Because $t: V(x_0) \to U(t_0)$ is differentiable at $x_0$ and $y: U(t_0) \to \mathbb{R}$ is differentiable at the image point $t_0 = t(x_0)$, the [[Proof of The Chain Rule|Chain Rule]] applies directly to the composite mapping $(y \circ t)$ at $x_0$. 
 
 Applying the Chain Rule yields:
 $$

@@ -64,7 +64,7 @@ $$
 P'(x) = S(x) \prod_{j=1}^k (x - \xi_j)^{\mu_j} \tag{9}
 \end{gather}
 $$
-where $S(x)$ is a polynomial possessing no roots in $(x_1, x_2)$. By the intermediate-value property, $S(x)$ maintains a constant sign throughout $[x_1, x_2]$. 
+where $S(x)$ is a polynomial possessing no roots in $(x_1, x_2)$. By the intermediate-value property, $S(x)$ maintains a constant sign throughout $(x_1, x_2)$. 
 
 For $x \in (x_1, \xi_1)$, each factor $(x - \xi_j)$ is strictly negative, so:
 $$
@@ -90,7 +90,7 @@ $$
 (-1)^{\sum_{j=1}^k \mu_j} = -1 \implies \sum_{j=1}^k \mu_j \equiv 1 \pmod 2 \tag{13}
 \end{gather}
 $$
-Thus, the total multiplicity of the roots of $P'(x)$ in $(x_1, x_2)$ is odd, guaranteeing an odd number (and hence at least one) of roots.
+Thus, the total multiplicity of the roots of $P'(x)$ in $(x_1, x_2)$ is odd, guaranteeing an odd number (and hence at least one) of roots counted with algebraic multiplicity.
 
 ---
 # Proposition 2

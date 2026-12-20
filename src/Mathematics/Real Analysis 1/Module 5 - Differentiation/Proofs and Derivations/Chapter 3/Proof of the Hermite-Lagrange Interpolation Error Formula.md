@@ -7,12 +7,13 @@ $$
 \sum_{i=1}^p n_i = n \tag{1}
 \end{gather}
 $$
-Let $f \in C^n(I)$, and let $H_{n-1}(x)$ denote the unique Hermite osculating interpolation polynomial of degree at most $n - 1$ satisfying the matching conditions:
+Let $f \in C^n(I)$. First, establish existence and uniqueness of the Hermite osculating polynomial $H_{n-1}(x) \in \mathcal{P}_{n-1}$ (the $n$-dimensional real vector space of polynomials of degree at most $n - 1$) satisfying:
 $$
 \begin{gather}
 H_{n-1}^{(k)}(x_i) = f^{(k)}(x_i), \quad \forall k \in \{0, 1, \dots, n_i - 1\}, \quad \forall i \in \{1, 2, \dots, p\} \tag{2}
 \end{gather}
 $$
+Consider the linear evaluation map $T: \mathcal{P}_{n-1} \to \mathbb{R}^n$ sending $P \mapsto \big(P^{(k)}(x_i)\big)_{1 \le i \le p,\, 0 \le k < n_i}$. If $P \in \ker(T)$, then each distinct node $x_i$ is a root of $P$ of multiplicity at least $n_i$, so $\prod_{i=1}^p (t - x_i)^{n_i}$ (of degree $\sum_{i=1}^p n_i = n$) divides $P(t)$. Because $\deg(P) \le n - 1$, this forces $P \equiv 0$. Thus $T$ is injective between $n$-dimensional spaces, hence bijective, proving both existence and uniqueness of $H_{n-1}$.
 
 Let $x \in I$ be an arbitrary evaluation point. 
 
@@ -30,10 +31,10 @@ $$
 \prod_{i=1}^p (x_j - x_i)^{n_i} = 0 \tag{4}
 \end{gather}
 $$
-Both sides of the interpolation error formula vanish identically, and the equality holds for any choice of $\xi \in I$.
+Both sides of the interpolation error formula vanish identically, and the equality holds for any choice of $\xi \in [x_1, x_p]$ (the smallest interval containing $\{x, x_1, \dots, x_p\}$).
 
 ---
-Case 2
+# Case 2
 Assume that $x$ is distinct from all interpolation nodes. Define the monic nodal polynomial $\omega: \mathbb{R} \to \mathbb{R}$ of degree $n$ by:
 $$
 \begin{gather}
@@ -60,7 +61,7 @@ $$
 \end{gather}
 $$
 
-Let $J \subset I$ denote the smallest closed compact interval containing the set of $(p + 1)$ points $\{x, x_1, x_2, \dots, x_p\}$. Define the auxiliary function $F: J \to \mathbb{R}$ of the variable $t \in J$ by:
+Let $J \subseteq I$ denote the smallest closed compact interval containing the set of $(p + 1)$ points $\{x, x_1, x_2, \dots, x_p\}$. Define the auxiliary function $F: J \to \mathbb{R}$ of the variable $t \in J$ by:
 $$
 \begin{gather}
 F(t) := f(t) - H_{n-1}(t) - \frac{f(x) - H_{n-1}(x)}{\omega(x)} \omega(t) \tag{9}

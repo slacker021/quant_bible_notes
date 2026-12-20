@@ -1,114 +1,50 @@
 ---
 dg-publish: true
 ---
-Let $\alpha, \beta \in \mathbb{R}$ be arbitrary real numbers, and let the real trigonometric functions $\cos : \mathbb{R} \to \mathbb{R}$ and $\sin : \mathbb{R} \to \mathbb{R}$ be defined by their relations to the complex exponential mapping $\exp : \mathbb{C} \to \mathbb{C}^\times$ through [[Proof of Euler's Formula and Group Homomorphism of Exp|Euler's formula]]:
+Let $\alpha, \beta \in \mathbb{C}$ be arbitrary complex numbers. By the exponential definitions of the complex circular functions:
 $$
 \begin{gather}
-\exp(i \theta) = \cos(\theta) + i \sin(\theta) \tag{1}
+\cos(z) := \frac{e^{iz} + e^{-iz}}{2}, \qquad \sin(z) := \frac{e^{iz} - e^{-iz}}{2i} \tag{1}
 \end{gather}
 $$
-for all $\theta \in \mathbb{R}$, satisfying the group homomorphism property:
+it follows immediately that $e^{iz} = \cos(z) + i\sin(z)$ and $e^{-iz} = \cos(z) - i\sin(z)$ for all $z \in \mathbb{C}$.
+
+By the exponential homomorphism $e^{z_1 + z_2} = e^{z_1} e^{z_2}$:
 $$
 \begin{gather}
-\exp(i(\alpha + \beta)) = \exp(i \alpha) \exp(i \beta) \tag{2}
+e^{i(\alpha + \beta)} = e^{i\alpha} e^{i\beta} = \big(\cos(\alpha) + i\sin(\alpha)\big)\big(\cos(\beta) + i\sin(\beta)\big) \tag{2}
 \end{gather}
 $$
----
-# Proposition 1
-Applying Euler's formula of step 1 to the sum $\theta = \alpha + \beta$ gives:
+and similarly:
 $$
 \begin{gather}
-\exp(i(\alpha + \beta)) = \cos(\alpha + \beta) + i \sin(\alpha + \beta) \tag{3}
-\end{gather}
-$$
-On the other hand, applying the group homomorphism property of step 2 to the left side of step 3 gives:
-$$
-\begin{gather}
-\exp(i(\alpha + \beta)) = \exp(i \alpha) \exp(i \beta) \tag{4}
-\end{gather}
-$$
-Applying Euler's formula individually to each factor on the right side of step 4 yields:
-$$
-\begin{gather}
-\exp(i \alpha) = \cos(\alpha) + i \sin(\alpha) \tag{5}
-\end{gather}
-$$
-and
-$$
-\begin{gather}
-\exp(i \beta) = \cos(\beta) + i \sin(\beta) \tag{6}
-\end{gather}
-$$
-Multiplying the expressions in step 5 and step 6 according to the field multiplication rules of $\mathbb{C}$:
-$$
-\begin{gather}
-\exp(i \alpha) \exp(i \beta) = \big(\cos(\alpha) + i \sin(\alpha)\big)\big(\cos(\beta) + i \sin(\beta)\big) \tag{7}
-\end{gather}
-$$
-Expanding the product on the right side of step 7:
-$$
-\begin{gather}
-\big(\cos(\alpha)\cos(\beta) + i^2 \sin(\alpha)\sin(\beta)\big) + i \big(\sin(\alpha)\cos(\beta) + \cos(\alpha)\sin(\beta)\big) \tag{8}
-\end{gather}
-$$
-Because $i^2 = -1$, step 8 simplifies to:
-$$
-\begin{gather}
-\big(\cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta)\big) + i \big(\sin(\alpha)\cos(\beta) + \cos(\alpha)\sin(\beta)\big) \tag{9}
-\end{gather}
-$$
-Equating step 3 and step 9:
-$$
-\begin{gather}
-\cos(\alpha + \beta) + i \sin(\alpha + \beta) = \big(\cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta)\big) + i \big(\sin(\alpha)\cos(\beta) + \cos(\alpha)\sin(\beta)\big) \tag{10}
-\end{gather}
-$$
-Because two complex numbers are equal if and only if their real and imaginary parts are independently equal, extracting the real part of both sides of step 10 yields:
-$$
-\begin{gather}
-\cos(\alpha + \beta) = \cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta) \tag{11}
-\end{gather}
-$$
-and extracting the imaginary part yields:
-$$
-\begin{gather}
-\sin(\alpha + \beta) = \sin(\alpha)\cos(\beta) + \cos(\alpha)\sin(\beta) \tag{12}
+e^{-i(\alpha + \beta)} = e^{-i\alpha} e^{-i\beta} = \big(\cos(\alpha) - i\sin(\alpha)\big)\big(\cos(\beta) - i\sin(\beta)\big) \tag{3}
 \end{gather}
 $$
 
----
-# Proposition 2
-Recall from the power series definitions that $\cos$ is an even function and $\sin$ is an odd function:
+Expanding step 2 and step 3 yields:
 $$
 \begin{gather}
-\cos(-\beta) = \cos(\beta) \quad \text{and} \quad \sin(-\beta) = -\sin(\beta) \tag{13}
+e^{i(\alpha + \beta)} = \big(\cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta)\big) + i\big(\sin(\alpha)\cos(\beta) + \cos(\alpha)\sin(\beta)\big) \tag{4} \\[2mm]
+e^{-i(\alpha + \beta)} = \big(\cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta)\big) - i\big(\sin(\alpha)\cos(\beta) + \cos(\alpha)\sin(\beta)\big) \tag{5}
 \end{gather}
 $$
-Substituting $-\beta$ in place of $\beta$ in step 11 and step 12 yields:
+
+Adding step 4 and step 5 and dividing by $2$ yields the cosine addition formula for all $\alpha, \beta \in \mathbb{C}$:
 $$
 \begin{gather}
-\cos(\alpha - \beta) = \cos(\alpha)\cos(-\beta) - \sin(\alpha)\sin(-\beta) = \cos(\alpha)\cos(\beta) + \sin(\alpha)\sin(\beta) \tag{14}
+\cos(\alpha + \beta) = \frac{e^{i(\alpha + \beta)} + e^{-i(\alpha + \beta)}}{2} = \cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta) \tag{6}
 \end{gather}
 $$
-and
+
+Subtracting step 5 from step 4 and dividing by $2i$ yields the sine addition formula for all $\alpha, \beta \in \mathbb{C}$:
 $$
 \begin{gather}
-\sin(\alpha - \beta) = \sin(\alpha)\cos(-\beta) + \cos(\alpha)\sin(-\beta) = \sin(\alpha)\cos(\beta) - \cos(\alpha)\sin(\beta) \tag{15}
+\sin(\alpha + \beta) = \frac{e^{i(\alpha + \beta)} - e^{-i(\alpha + \beta)}}{2i} = \sin(\alpha)\cos(\beta) + \cos(\alpha)\sin(\beta) \tag{7}
 \end{gather}
 $$
-Setting $\beta = \alpha$ in step 14:
-$$
-\begin{gather}
-\cos(\alpha - \alpha) = \cos(0) = \cos^2(\alpha) + \sin^2(\alpha) \tag{16}
-\end{gather}
-$$
-Since $\cos(0) = 1$, step 16 establishes:
-$$
-\begin{gather}
-\cos^2(\alpha) + \sin^2(\alpha) = 1 \tag{17}
-\end{gather}
-$$
-for every $\alpha \in \mathbb{R}$.
+
+Since $\cos(-z) = \cos(z)$ and $\sin(-z) = -\sin(z)$ follow directly from step 1, replacing $\beta$ with $-\beta$ gives the difference formulas on $\mathbb{C}$, and setting $\beta = -\alpha$ in step 6 gives $\cos^2(\alpha) + \sin^2(\alpha) = \cos(0) = 1$ for all $\alpha \in \mathbb{C}$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

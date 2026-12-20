@@ -58,10 +58,10 @@ r_{ij} := \|\vec{r}_i - \vec{r}_j\| = \sqrt{(\vec{r}_i - \vec{r}_j) \cdot (\vec{
 \end{gather}
 $$
 
-Differentiating $r_{ij}^2 = (\vec{r}_i - \vec{r}_j) \cdot (\vec{r}_i - \vec{r}_j)$ via the product rule yields:
+Because $\vec{r}_i(t) \neq \vec{r}_j(t)$, the squared distance $g_{ij}(t) := (\vec{r}_i(t) - \vec{r}_j(t)) \cdot (\vec{r}_i(t) - \vec{r}_j(t)) = r_{ij}^2$ is strictly positive on $I$. Applying the Chain Rule to $u \mapsto \sqrt{u}$ on $(0, \infty)$ composed with $g_{ij}$ establishes that $r_{ij}$ is differentiable on $I$ with:
 $$
 \begin{gather}
-2 r_{ij} \frac{dr_{ij}}{dt} = 2 (\vec{r}_i - \vec{r}_j) \cdot \left(\frac{d\vec{r}_i}{dt} - \frac{d\vec{r}_j}{dt}\right) \implies \frac{dr_{ij}}{dt} = \frac{(\vec{r}_i - \vec{r}_j) \cdot \left(\dfrac{d\vec{r}_i}{dt} - \dfrac{d\vec{r}_j}{dt}\right)}{r_{ij}} \tag{9}
+\frac{dr_{ij}}{dt} = \frac{1}{2\sqrt{g_{ij}(t)}} \cdot 2(\vec{r}_i - \vec{r}_j) \cdot \left(\frac{d\vec{r}_i}{dt} - \frac{d\vec{r}_j}{dt}\right) = \frac{(\vec{r}_i - \vec{r}_j) \cdot \left(\dfrac{d\vec{r}_i}{dt} - \dfrac{d\vec{r}_j}{dt}\right)}{r_{ij}} \tag{9}
 \end{gather}
 $$
 
@@ -121,7 +121,7 @@ $$
 \end{gather}
 $$
 
-Because $\frac{dE}{dt} = 0$ identically on $I$, the total mechanical energy is constant over time: $E(t) \equiv \text{constant}$.
+Because $\frac{dE}{dt} = 0$ identically on the interval $I$, the Constancy Criterion (a corollary of the Mean Value Theorem, proved in Chapter 3; forward reference) implies that the total mechanical energy is constant over time: $E(t) \equiv \text{constant}$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

@@ -17,7 +17,7 @@ for all $x \in \mathbb{R}$. Let $(\mathbb{C}, +)$ denote the additive group of c
 
 ---
 # Proposition 1
-Substitute $z = i \theta$ into the power series definition of step 1:
+Substitute $z = i \theta$ (with $\theta \in \mathbb{R}$) into the power series definition of step 1:
 $$
 \begin{gather}
 \exp(i \theta) = \sum_{n=0}^\infty \frac{(i \theta)^n}{n!} = \sum_{n=0}^\infty \frac{i^n \theta^n}{n!} \tag{3}
@@ -25,7 +25,7 @@ $$
 $$
 By [[Proof of Absolute Convergence and Cauchy Product for the Complex Exponential Series|the absolute convergence of the complex exponential series]], the series $\sum_{n=0}^\infty \frac{(i \theta)^n}{n!}$ converges absolutely in $\mathbb{C}$.
 
-Because the series converges absolutely, its terms can be rearranged without altering the sum. Partition the non-negative integers into even indices $n = 2k$ and odd indices $n = 2k+1$ for $k \in \mathbb{N} \cup \{0\}$:
+Because the series converges absolutely, both its even and odd subseries converge absolutely, and passing to the limit as $N \to \infty$ in the partial-sum decomposition $S_{2N+1} = \sum_{k=0}^N \frac{(i\theta)^{2k}}{(2k)!} + \sum_{k=0}^N \frac{(i\theta)^{2k+1}}{(2k+1)!}$ yields:
 $$
 \begin{gather}
 \exp(i \theta) = \sum_{k=0}^\infty \frac{i^{2k} \theta^{2k}}{(2k)!} + \sum_{k=0}^\infty \frac{i^{2k+1} \theta^{2k+1}}{(2k+1)!} \tag{4}
@@ -87,7 +87,7 @@ which is a contradiction. Therefore, $\exp(z) \neq 0$ for every $z \in \mathbb{C
 
 Consequently, the image of $\exp$ is contained entirely in $\mathbb{C}^\times = \mathbb{C} \setminus \{0\}$.
 
-Equation 14 establishes that $\exp(z)$ is invertible in the multiplicative group $(\mathbb{C}^\times, \cdot)$, and its multiplicative inverse is:
+Equation 11 establishes that $\exp(z)$ is invertible in the multiplicative group $(\mathbb{C}^\times, \cdot)$, and its multiplicative inverse is:
 $$
 \begin{gather}
 (\exp(z))^{-1} = \exp(-z) \tag{13}
@@ -105,7 +105,7 @@ $$
 \exp(0) = 1 \tag{15}
 \end{gather}
 $$
-it is a group homomorphism from $(\mathbb{C}, +)$ into $(\mathbb{C}^\times, \cdot)$.
+it is a group homomorphism from $(\mathbb{C}, +)$ into $(\mathbb{C}^\times, \cdot)$. In particular, for any $z = x + iy \in \mathbb{C}$ with $x, y \in \mathbb{R}$, combining Proposition 1 and step 14 yields $\exp(x + iy) = \exp(x)\exp(iy) = e^x(\cos(y) + i\sin(y))$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

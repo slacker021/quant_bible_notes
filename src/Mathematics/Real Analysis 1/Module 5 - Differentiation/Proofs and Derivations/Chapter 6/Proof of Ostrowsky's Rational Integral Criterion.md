@@ -43,7 +43,7 @@ $$
 S(x) := \sum_{j=1}^r \sum_{\ell=2}^{m_j} \frac{A_{j,\ell}}{(1 - \ell)(x - \alpha_j)^{\ell - 1}} \tag{6}
 \end{gather}
 $$
-is an algebraic rational function of $x$. Since $R(x)$ has real coefficients, its non-real poles and residues occur in complex conjugate pairs, ensuring that the purely rational part $S(x)$ is real-valued when restricted to real arguments $x \in \mathbb{R} \setminus \{\alpha_1, \dots, \alpha_r\}$.
+is a rational function of $x$ in $\mathbb{C}(x)$. Since $R(x)$ has real coefficients, $R(z) = \overline{R(\bar{z})}$, so by uniqueness of the complex partial fraction expansion, $A_{j,\ell} \in \mathbb{R}$ for every real pole $\alpha_j$, and for every non-real conjugate pair $\alpha_{j'} = \overline{\alpha_j}$ we have $A_{j',\ell} = \overline{A_{j,\ell}}$ for all $\ell \ge 1$. Pairing conjugate terms shows that $S(x) \in \mathbb{R}(x)$.
 
 ---
 # Proposition 2
@@ -65,7 +65,7 @@ $$
 \int R(x) \, dx = S(x) + C \tag{9}
 \end{gather}
 $$
-Because $S(x)$ is a rational function formed exclusively by negative powers of $(x - \alpha_j)$, it follows that $\int R(x) \, dx$ is an algebraic rational function $S(x) \in \mathbb{R}(x)$. This establishes the sufficiency of the residue condition.
+Taking any real constant $C \in \mathbb{R}$, since $S(x) \in \mathbb{R}(x)$ by Proposition 1, it follows that $S(x) + C \in \mathbb{R}(x)$ is a real rational primitive of $R(x)$. This establishes the sufficiency of the residue condition.
 
 ---
 # Proposition 3
@@ -75,7 +75,7 @@ $$
 F'(x) = R(x) \tag{10}
 \end{gather}
 $$
-Let $\alpha \in \mathbb{C}$ be any pole of $F(x)$ of multiplicity $k \ge 1$. The Laurent series expansion of $F(x)$ centered at $\alpha$ takes the form:
+Let $\alpha \in \{\alpha_1, \dots, \alpha_r\}$ be any pole of $R(x)$. Since $R = F'$, the function $F$ cannot be holomorphic at $\alpha$ (otherwise $F' = R$ would also be holomorphic at $\alpha$). Thus $\alpha$ is a pole of $F(x)$ of some multiplicity $k \ge 1$. The Laurent series expansion of $F(x)$ centered at $\alpha$ takes the form:
 $$
 \begin{gather}
 F(x) = \sum_{n=-k}^\infty c_n (x - \alpha)^n, \quad \text{with } c_{-k} \neq 0 \tag{11}

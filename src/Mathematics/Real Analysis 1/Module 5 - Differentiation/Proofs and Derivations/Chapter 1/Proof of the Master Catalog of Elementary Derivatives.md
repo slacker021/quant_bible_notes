@@ -6,7 +6,9 @@ Let the standard elementary functions be defined on their respective maximal dom
 # Theorem 1
 Let $n \in \mathbb{N}$ and let $f: \mathbb{R} \to \mathbb{R}$ be the monomial function $f(x) := x^n$.
 
-For any point $x \in \mathbb{R}$ and non-zero increment $h \neq 0$, the binomial expansion of $(x + h)^n$ yields:
+If $n = 0$, then $f(x) = 1$ is constant, so for all $x \in \mathbb{R}$ and $h \neq 0$, $\frac{f(x+h) - f(x)}{h} = 0$, and hence $\frac{d}{dx}(1) = 0$.
+
+Now assume $n \ge 1$. For any point $x \in \mathbb{R}$ and non-zero increment $h \neq 0$, the binomial expansion of $(x + h)^n$ yields:
 $$
 \begin{gather}
 (x + h)^n = \sum_{k=0}^n \binom{n}{k} x^{n-k} h^k = x^n + n x^{n-1} h + \sum_{k=2}^n \binom{n}{k} x^{n-k} h^k \tag{1}
@@ -26,10 +28,10 @@ $$
 \frac{f(x + h) - f(x)}{h} = n x^{n-1} + h \sum_{k=2}^n \binom{n}{k} x^{n-k} h^{k-2} \tag{3}
 \end{gather}
 $$
-where the remaining sum is a polynomial in $h$ (which is empty when $n = 1$). Taking the limit as $h \to 0$ across step 3 yields:
+where the remaining sum is a polynomial in $h$ (empty when $n = 1$). Because a polynomial in $h$ has a finite limit as $h \to 0$ (equal to $0$ when $n = 1$ and $\binom{n}{2} x^{n-2}$ when $n \ge 2$), the product rule for limits applied to step 3 yields:
 $$
 \begin{gather}
-\frac{d}{dx}\big(x^n\big) = \lim_{h \to 0} \frac{(x + h)^n - x^n}{h} = n x^{n-1} + 0 \cdot \sum_{k=2}^n \binom{n}{k} x^{n-k} 0^{k-2} = n x^{n-1} \tag{4}
+\frac{d}{dx}\big(x^n\big) = \lim_{h \to 0} \frac{(x + h)^n - x^n}{h} = n x^{n-1} + 0 \cdot \lim_{h \to 0} \sum_{k=2}^n \binom{n}{k} x^{n-k} h^{k-2} = n x^{n-1} \tag{4}
 \end{gather}
 $$
 
@@ -37,7 +39,9 @@ $$
 # Theorem 2
 Let $\alpha \in \mathbb{R}$, and consider the power function $f(x) := x^\alpha$ defined on the open domain $(0, \infty)$.
 
-Let $x \in (0, \infty)$ and let $h \in \mathbb{R}$ be chosen such that $|h| < x$, guaranteeing that $x + h > 0$. Factoring $x^\alpha$ from the difference quotient yields:
+If $\alpha = 0$, then $f(x) = 1$ for all $x > 0$, so $\frac{f(x+h) - f(x)}{h} = 0$ for all $0 < |h| < x$, and hence $\frac{d}{dx}(x^0) = 0 = 0 \cdot x^{-1}$.
+
+Now assume $\alpha \neq 0$. Let $x \in (0, \infty)$ and let $h \in \mathbb{R}$ be chosen such that $0 < |h| < x$, guaranteeing that $x + h > 0$. Factoring $x^\alpha$ from the difference quotient yields:
 $$
 \begin{gather}
 \frac{f(x + h) - f(x)}{h} = \frac{(x + h)^\alpha - x^\alpha}{h} = \frac{x^\alpha \left[\left(1 + \dfrac{h}{x}\right)^\alpha - 1\right]}{h} = x^{\alpha - 1} \frac{\left(1 + \dfrac{h}{x}\right)^\alpha - 1}{\dfrac{h}{x}} \tag{5}
@@ -51,7 +55,7 @@ $$
 \end{gather}
 $$
 
-Expressing the power $(1 + u)^\alpha$ via the natural exponential and logarithm functions gives $(1 + u)^\alpha = \exp\big(\alpha \ln(1 + u)\big)$. Substituting this identity into the quotient of step 6 yields:
+Expressing the power $(1 + u)^\alpha$ via the natural exponential and logarithm functions gives $(1 + u)^\alpha = \exp\big(\alpha \ln(1 + u)\big)$. Because $\alpha \neq 0$ and $u \neq 0$ (with $1 + u > 0$), $\ln(1 + u) \neq 0$ and thus $\alpha \ln(1 + u) \neq 0$. Substituting this identity into the quotient of step 6 yields:
 $$
 \begin{gather}
 \frac{(1 + u)^\alpha - 1}{u} = \frac{e^{\alpha \ln(1 + u)} - 1}{\alpha \ln(1 + u)} \cdot \alpha \cdot \frac{\ln(1 + u)}{u} \tag{7}

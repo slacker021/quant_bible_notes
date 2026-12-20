@@ -17,7 +17,7 @@ $$
 \end{gather}
 $$
 
-Because $g(x_0) \neq 0$, the local preservation of sign property for continuous functions implies that there exists an open neighborhood $U(x_0) \subset \mathbb{R}$ such that $g(x) \neq 0$ for all $x \in E \cap U(x_0)$. 
+Because $g(x_0) \neq 0$, the local preservation of sign property for continuous functions implies that there exists an open neighborhood $U(x_0) \subset \mathbb{R}$ such that $g(x) \neq 0$ for all $x \in E \cap U(x_0)$. Setting $D := E \setminus g^{-1}(\{0\})$, it follows that $E \cap U(x_0) \subseteq D$, so $D \cap U(x_0) = E \cap U(x_0)$ and hence $x_0 \in D \cap D'$. By locality of limits, the limits in step 2 (and steps 8 and 9 below) restrict identically from $E$ to $D$.
 
 For any point $x \in (E \cap U(x_0)) \setminus \{x_0\}$, the difference quotient of the quotient function is given by:
 $$
@@ -69,14 +69,14 @@ $$
 Moreover, by step 2 and the quotient rule for limits, the prefactor satisfies:
 $$
 \begin{gather}
-\lim_{E \ni x \to x_0} \frac{1}{g(x)g(x_0)} = \frac{1}{[g(x_0)]^2} \tag{10}
+\lim_{D \ni x \to x_0} \frac{1}{g(x)g(x_0)} = \frac{1}{[g(x_0)]^2} \tag{10}
 \end{gather}
 $$
 
 Applying the algebraic limit theorems for products and differences to step 7 using step 8, step 9, and step 10 produces:
 $$
 \begin{gather}
-\lim_{E \ni x \to x_0} \frac{\left(\frac{f}{g}\right)(x) - \left(\frac{f}{g}\right)(x_0)}{x - x_0} = \frac{1}{[g(x_0)]^2} \big[ f'(x_0)g(x_0) - f(x_0)g'(x_0) \big] \tag{11}
+\lim_{D \ni x \to x_0} \frac{\left(\frac{f}{g}\right)(x) - \left(\frac{f}{g}\right)(x_0)}{x - x_0} = \frac{1}{[g(x_0)]^2} \big[ f'(x_0)g(x_0) - f(x_0)g'(x_0) \big] \tag{11}
 \end{gather}
 $$
 

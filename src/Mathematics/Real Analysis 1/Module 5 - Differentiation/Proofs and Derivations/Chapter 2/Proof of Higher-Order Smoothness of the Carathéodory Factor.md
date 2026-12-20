@@ -7,7 +7,7 @@ $$
 f(x) - f(x_0) = \phi(x)(x - x_0), \quad \forall x \in U(x_0) \tag{1}
 \end{gather}
 $$
-for some auxiliary function $\phi: U(x_0) \to \mathbb{R}$. Assume that $\phi \in C^{n-1}(U(x_0))$ for some integer $n \in \mathbb{N}$.
+for some auxiliary function $\phi: U(x_0) \to \mathbb{R}$. Assume that $\phi \in C^{n-1}(U(x_0))$ for some integer $n \ge 1$.
 
 If $n = 1$, the hypothesis states that $\phi \in C^0(U(x_0))$, so $\phi$ is continuous at $x_0$. By the [[Proof of The Carathéodory Differentiability Criterion|Carathéodory Differentiability Criterion]], $f$ is differentiable at $x_0$ with:
 $$
@@ -31,27 +31,13 @@ v'(x) = 1, \quad \text{and} \quad v^{(j)}(x) = 0, \quad \forall j \ge 2 \tag{4}
 \end{gather}
 $$
 
-Rewriting step 1 as $f(x) = f(x_0) + \phi(x)v(x)$, and applying the general Leibniz formula for products to $\phi(x)v(x)$ on $U(x_0)$, the $k$-th derivative of $f$ for any integer $1 \le k \le n - 1$ satisfies:
-$$
-\begin{gather}
-f^{(k)}(x) = \sum_{j=0}^k \binom{k}{j} \phi^{(k-j)}(x) v^{(j)}(x) \tag{5}
-\end{gather}
-$$
-
-By virtue of step 4, all terms in the summation of step 5 with $j \ge 2$ vanish identically. The summation collapses to the first two terms:
-$$
-\begin{gather}
-f^{(k)}(x) = \binom{k}{0} \phi^{(k)}(x) v(x) + \binom{k}{1} \phi^{(k-1)}(x) v'(x) \tag{6}
-\end{gather}
-$$
-
-Substituting $v(x) = x - x_0$ and $v'(x) = 1$ into step 6 gives:
+Rewriting step 1 as $f(x) = f(x_0) + \phi(x)v(x)$, induction on $k \in \{1, 2, \dots, n - 1\}$ using only linearity and the first-order Leibniz Product Rule yields:
 $$
 \begin{gather}
 f^{(k)}(x) = \phi^{(k)}(x)(x - x_0) + k \phi^{(k-1)}(x), \quad \forall x \in U(x_0) \tag{7}
 \end{gather}
 $$
-for every $k \in \{1, 2, \dots, n - 1\}$.
+Indeed, for $k = 1$, $f'(x) = \phi'(x)(x - x_0) + \phi(x)$. Assuming step 7 holds for $k < n - 1$, differentiating gives $f^{(k+1)}(x) = \phi^{(k+1)}(x)(x - x_0) + \phi^{(k)}(x) + k\phi^{(k)}(x) = \phi^{(k+1)}(x)(x - x_0) + (k + 1)\phi^{(k)}(x)$.
 
 Setting $k = n - 1$ in step 7 yields the explicit expression for the $(n-1)$-th derivative throughout $U(x_0)$:
 $$

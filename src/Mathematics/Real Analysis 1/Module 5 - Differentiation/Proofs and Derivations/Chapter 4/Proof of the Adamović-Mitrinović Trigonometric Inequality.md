@@ -1,110 +1,61 @@
 ---
 dg-publish: true
 ---
-Let $x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \setminus \{0\}$.
+Because both $\cos(x)$ and $\left(\frac{\sin(x)}{x}\right)^3$ are even functions on $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \setminus \{0\}$, it suffices to establish the strict inequality for $x \in \left(0, \frac{\pi}{2}\right)$.
 
-Because both $\cos(x)$ and $\left(\frac{\sin(x)}{x}\right)^3$ are even functions of $x$:
+On $\left(0, \frac{\pi}{2}\right)$, both $\sin(x) > 0$ and $\cos(x) > 0$, so taking natural logarithms shows that the desired inequality is equivalent to $\psi(x) > 0$, where:
 $$
 \begin{gather}
-\cos(-x) = \cos(x) \quad \text{and} \quad \left(\frac{\sin(-x)}{-x}\right)^3 = \left(\frac{-\sin(x)}{-x}\right)^3 = \left(\frac{\sin(x)}{x}\right)^3 \tag{1}
-\end{gather}
-$$
-it suffices to establish the strict inequality for $x \in \left(0, \frac{\pi}{2}\right)$.
-
-For $x \in \left(0, \frac{\pi}{2}\right)$, both $\cos(x) > 0$ and $\frac{\sin(x)}{x} > 0$. Taking the natural logarithm of both sides preserves the strict order relation:
-$$
-\begin{gather}
-\cos(x) < \left(\frac{\sin(x)}{x}\right)^3 \iff \ln\big(\cos(x)\big) < 3 \ln\left(\frac{\sin(x)}{x}\right) \tag{2}
-\end{gather}
-$$
-Rearranging step 2, define the auxiliary real function $g: \left(0, \frac{\pi}{2}\right) \to \mathbb{R}$ by:
-$$
-\begin{gather}
-g(x) := 3 \ln\left(\frac{\sin(x)}{x}\right) - \ln\big(\cos(x)\big) = 3 \ln\big(\sin(x)\big) - 3 \ln(x) - \ln\big(\cos(x)\big) \tag{3}
-\end{gather}
-$$
-The inequality is equivalent to demonstrating that $g(x) > 0$ for all $x \in \left(0, \frac{\pi}{2}\right)$.
-
-Using the standard limits $\lim_{x \to 0^+} \frac{\sin(x)}{x} = 1$ and $\lim_{x \to 0^+} \cos(x) = 1$, the right-sided limit of $g$ as $x \to 0^+$ is:
-$$
-\begin{gather}
-\lim_{x \to 0^+} g(x) = 3 \ln(1) - \ln(1) = 0 \tag{4}
+\psi(x) := 3 \ln\left(\frac{\sin(x)}{x}\right) - \ln(\cos(x)) = 3\ln(\sin(x)) - 3\ln(x) - \ln(\cos(x)) \tag{1}
 \end{gather}
 $$
 
-Differentiating step 3 with respect to $x$ yields:
+Because $\lim_{x \to 0^+} \frac{\sin(x)}{x} = 1$ and $\lim_{x \to 0^+} \cos(x) = 1$, continuity of the logarithm gives:
 $$
 \begin{gather}
-g'(x) = 3 \frac{\cos(x)}{\sin(x)} - \frac{3}{x} - \frac{-\sin(x)}{\cos(x)} = 3 \cot(x) + \tan(x) - \frac{3}{x} \tag{5}
-\end{gather}
-$$
-To evaluate the sign of $g'(x)$, multiply by $x$ and define the secondary auxiliary function $h: \left(0, \frac{\pi}{2}\right) \to \mathbb{R}$:
-$$
-\begin{gather}
-h(x) := x g'(x) = 3x \cot(x) + x \tan(x) - 3 \tag{6}
-\end{gather}
-$$
-Expressing the trigonometric terms using $\sin(2x) = 2 \sin(x)\cos(x)$ and $\cos(2x) = \cos^2(x) - \sin^2(x)$:
-$$
-\begin{gather}
-3 \cot(x) + \tan(x) = \frac{3\cos^2(x) + \sin^2(x)}{\sin(x)\cos(x)} = \frac{2\cos^2(x) + 1}{\frac{1}{2}\sin(2x)} = \frac{2 + 2\cos(2x)}{\sin(2x)} \tag{7}
-\end{gather}
-$$
-Alternatively, expand $g'(x)$ near $x = 0$ using Taylor series expansions of $\tan(x)$ and $\cot(x)$:
-$$
-\begin{gather}
-\cot(x) = \frac{1}{x} - \frac{x}{3} - \frac{x^3}{45} - \frac{2x^5}{945} - \dots \tag{8}
-\end{gather}
-$$
-$$
-\begin{gather}
-\tan(x) = x + \frac{x^3}{3} + \frac{2x^5}{15} + \dots \tag{9}
-\end{gather}
-$$
-Substituting step 8 and step 9 into step 5 yields:
-$$
-\begin{gather}
-g'(x) = 3\left(\frac{1}{x} - \frac{x}{3} - \frac{x^3}{45} - \frac{2x^5}{945} - \dots\right) + \left(x + \frac{x^3}{3} + \frac{2x^5}{15} + \dots\right) - \frac{3}{x} \tag{10}
-\end{gather}
-$$
-The terms $\frac{3}{x} - \frac{3}{x} = 0$, and the linear terms $-x + x = 0$ cancel identically:
-$$
-\begin{gather}
-g'(x) = \left(-\frac{3}{45} + \frac{1}{3}\right) x^3 + \left(-\frac{6}{945} + \frac{2}{15}\right) x^5 + \dots = \frac{4}{15} x^3 + \frac{4}{35} x^5 + \dots \tag{11}
-\end{gather}
-$$
-All coefficients in the Taylor series expansion of $3\cot(x) + \tan(x) - \frac{3}{x}$ are strictly positive on $\left(0, \frac{\pi}{2}\right)$. 
-
-To establish this without series expansions, differentiate $g'(x)$:
-$$
-\begin{gather}
-g''(x) = -3 \csc^2(x) + \sec^2(x) + \frac{3}{x^2} = \frac{3}{x^2} - \frac{3}{\sin^2(x)} + \frac{1}{\cos^2(x)} \tag{12}
-\end{gather}
-$$
-Since $\frac{1}{\sin^2(x)} < \frac{1}{x^2} + \frac{1}{3}$ and $\frac{1}{\cos^2(x)} > 1 > 3\left(\frac{1}{\sin^2(x)} - \frac{1}{x^2}\right)$, it follows that $g''(x) > 0$ for all $x \in \left(0, \frac{\pi}{2}\right)$.
-
-Because $g''(x) > 0$, $g'$ is strictly increasing on $\left(0, \frac{\pi}{2}\right)$. Evaluating the limit as $x \to 0^+$ using step 11:
-$$
-\begin{gather}
-\lim_{x \to 0^+} g'(x) = 0 \tag{13}
-\end{gather}
-$$
-Because $g'$ is strictly increasing and $\lim_{x \to 0^+} g'(x) = 0$, it follows that:
-$$
-\begin{gather}
-g'(x) > 0, \quad \forall x \in \left(0, \frac{\pi}{2}\right) \tag{14}
+\lim_{x \to 0^+} \psi(x) = 3\ln(1) - \ln(1) = 0 \tag{2}
 \end{gather}
 $$
 
-By virtue of [[Proof of Differential Criteria for Interval Monotonicity|Differential Criteria for Interval Monotonicity]], step 14 implies that $g$ is strictly increasing on $\left(0, \frac{\pi}{2}\right)$. 
-
-Combining the strict monotonicity of $g$ with the boundary limit in step 4 establishes that:
+Differentiating $\psi$ on $\left(0, \frac{\pi}{2}\right)$ yields:
 $$
 \begin{gather}
-g(x) > \lim_{t \to 0^+} g(t) = 0, \quad \forall x \in \left(0, \frac{\pi}{2}\right) \tag{15}
+\psi'(x) = 3\frac{\cos(x)}{\sin(x)} - \frac{3}{x} + \frac{\sin(x)}{\cos(x)} = \frac{3x\cos^2(x) + x\sin^2(x) - 3\sin(x)\cos(x)}{x\sin(x)\cos(x)} \tag{3}
 \end{gather}
 $$
-Step 15 proves that $\cos(x) < \left(\frac{\sin(x)}{x}\right)^3$ for all $x \in \left(0, \frac{\pi}{2}\right)$. By even symmetry, the strict inequality holds for all $x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right) \setminus \{0\}$.
+
+Since $x\sin(x)\cos(x) > 0$ on $\left(0, \frac{\pi}{2}\right)$, the sign of $\psi'(x)$ coincides with the sign of the numerator:
+$$
+\begin{gather}
+u(x) := x\big(3\cos^2(x) + \sin^2(x)\big) - 3\sin(x)\cos(x) = x\big(2 + \cos(2x)\big) - \frac{3}{2}\sin(2x) \tag{4}
+\end{gather}
+$$
+using $\cos^2(x) = \frac{1 + \cos(2x)}{2}$, $\sin^2(x) = \frac{1 - \cos(2x)}{2}$, and $2\sin(x)\cos(x) = \sin(2x)$.
+
+Clearly $u(0) = 0$. Differentiating $u$ on $\left(0, \frac{\pi}{2}\right)$ yields:
+$$
+\begin{gather}
+u'(x) = 2 + \cos(2x) - 2x\sin(2x) - 3\cos(2x) = 2\big(1 - \cos(2x)\big) - 2x\sin(2x) \tag{5}
+\end{gather}
+$$
+Applying $1 - \cos(2x) = 2\sin^2(x)$ and $\sin(2x) = 2\sin(x)\cos(x)$ factors step 5 as:
+$$
+\begin{gather}
+u'(x) = 4\sin(x)\big(\sin(x) - x\cos(x)\big) \tag{6}
+\end{gather}
+$$
+
+Let $v(x) := \sin(x) - x\cos(x)$ on $\left[0, \frac{\pi}{2}\right]$. Then $v(0) = 0$ and:
+$$
+\begin{gather}
+v'(x) = \cos(x) - \big(\cos(x) - x\sin(x)\big) = x\sin(x) > 0, \quad \forall x \in \left(0, \frac{\pi}{2}\right) \tag{7}
+\end{gather}
+$$
+Hence $v$ is strictly increasing on $\left[0, \frac{\pi}{2}\right]$, so $v(x) > v(0) = 0$ for all $x \in \left(0, \frac{\pi}{2}\right)$.
+
+By step 6, $u'(x) = 4\sin(x)v(x) > 0$ on $\left(0, \frac{\pi}{2}\right)$, so $u$ is strictly increasing on $\left[0, \frac{\pi}{2}\right]$ and $u(x) > u(0) = 0$ on $\left(0, \frac{\pi}{2}\right)$.
+
+By step 3, $\psi'(x) = \frac{u(x)}{x\sin(x)\cos(x)} > 0$ on $\left(0, \frac{\pi}{2}\right)$. Extending $\psi$ continuously to $\left[0, \frac{\pi}{2}\right)$ via $\psi(0) := 0$ (justified by step 2), $\psi$ is strictly increasing on $\left[0, \frac{\pi}{2}\right)$, whence $\psi(x) > \psi(0) = 0$ for all $x \in \left(0, \frac{\pi}{2}\right)$. Exponentiating yields $\cos(x) < \left(\frac{\sin(x)}{x}\right)^3$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

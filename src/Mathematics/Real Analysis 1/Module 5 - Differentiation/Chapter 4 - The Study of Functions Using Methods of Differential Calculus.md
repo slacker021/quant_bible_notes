@@ -132,7 +132,7 @@ $$
 (see [[Proof of Higher-Order Taylor Jet Criterion for Local Extrema]])
 
 >[!example]- Example: Geometric Optics and Fermat's Principle of Least Time
->A classical physical realization of the first-derivative extremum criterion is *Snell*'s law of refraction in geometric optics. According to Fermat's principle, a light ray traveling between two spatial points traverses the path that minimizes the total transit time.
+>A classical physical realization of the first-derivative extremum criterion is Snell's law of refraction in geometric optics. According to Fermat's principle, a light ray traveling between two spatial points traverses the path that minimizes the total transit time.
 >
 >Consider two optical media separated by a planar interface along the horizontal coordinate axis $y = 0$. Let medium 1 occupy the upper half-plane $y > 0$ with light velocity $c_1$, and medium 2 occupy the lower half-plane $y < 0$ with light velocity $c_2$. Suppose light emanates from $A_1 = (0, h_1)$ in medium 1 and arrives at $A_2 = (a, -h_2)$ in medium 2, where $h_1, h_2, a > 0$.
 >
@@ -238,7 +238,7 @@ $$
 \text{Let } x_1, \dots, x_n \ge 0 \text{ and } y_1, \dots, y_n \ge 0, \text{ and let } \frac{1}{p} + \frac{1}{q} = 1. \text{ Then:} \\[3.5mm]
 \begin{align}
 1. \quad & \sum_{i=1}^n x_i y_i \le \left(\sum_{i=1}^n x_i^p\right)^{1/p} \left(\sum_{i=1}^n y_i^q\right)^{1/q} \quad \text{for } p > 1; \\[3.5mm]
-2. \quad & \sum_{i=1}^n x_i y_i \ge \left(\sum_{i=1}^n x_i^p\right)^{1/p} \left(\sum_{i=1}^n y_i^q\right)^{1/q} \quad \text{for } p < 1, \ p \neq 0.
+2. \quad & \sum_{i=1}^n x_i y_i \ge \left(\sum_{i=1}^n x_i^p\right)^{1/p} \left(\sum_{i=1}^n y_i^q\right)^{1/q} \quad \text{for } p < 1, \ p \neq 0 \ (\text{assuming } x_i, y_i > 0 \text{ for all } i).
 \end{align} \\[3.5mm]
 \text{Equality holds if and only if the vectors } (x_1^p, \dots, x_n^p) \text{ and } (y_1^q, \dots, y_n^q) \text{ are collinear.}
 \end{gather}
@@ -252,7 +252,7 @@ $$
 \text{Let } x_1, \dots, x_n \ge 0 \text{ and } y_1, \dots, y_n \ge 0. \text{ Then:} \\[3.5mm]
 \begin{align}
 1. \quad & \left(\sum_{i=1}^n (x_i + y_i)^p\right)^{1/p} \le \left(\sum_{i=1}^n x_i^p\right)^{1/p} + \left(\sum_{i=1}^n y_i^p\right)^{1/p} \quad \text{for } p \ge 1; \\[3.5mm]
-2. \quad & \left(\sum_{i=1}^n (x_i + y_i)^p\right)^{1/p} \ge \left(\sum_{i=1}^n x_i^p\right)^{1/p} + \left(\sum_{i=1}^n y_i^p\right)^{1/p} \quad \text{for } p < 1, \ p \neq 0.
+2. \quad & \left(\sum_{i=1}^n (x_i + y_i)^p\right)^{1/p} \ge \left(\sum_{i=1}^n x_i^p\right)^{1/p} + \left(\sum_{i=1}^n y_i^p\right)^{1/p} \quad \text{for } p < 1, \ p \neq 0 \ (\text{assuming } x_i, y_i > 0 \text{ for all } i).
 \end{align} \\[3.5mm]
 \text{For } p > 1, \text{ equality holds if and only if } (x_1, \dots, x_n) \text{ and } (y_1, \dots, y_n) \text{ are collinear.}
 \end{gather}
@@ -453,7 +453,7 @@ $$
 \textbf{Theorem: Asymptotic Rigidity and Boundedness of Convex Functions} \\[5mm]
 \text{Let } f: \mathbb{R} \to \mathbb{R} \text{ be a convex function defined on the entire real line. Then:} \\[3.5mm]
 \begin{align}
-1. \quad & \text{If } f \text{ is bounded from above or bounded from below, } f \text{ is identically constant;} \\[2mm]
+1. \quad & \text{If } f \text{ is bounded from above, } f \text{ is identically constant;} \\[2mm]
 2. \quad & \text{If } \lim_{x \to -\infty} \frac{f(x)}{x} = \lim_{x \to +\infty} \frac{f(x)}{x} = 0, \text{ then } f \text{ is identically constant;} \\[2mm]
 3. \quad & \text{For any convex function defined on a semi-infinite ray } (a, \infty), \text{ the asymptotic ratio} \\[2mm]
 & \frac{f(x)}{x} \text{ converges as } x \to +\infty \text{ to a finite limit or diverges to } +\infty.
@@ -486,16 +486,16 @@ In mathematical physics, thermodynamics, and quantitative optimization, the *Leg
 $$
 \begin{gather}
 \textbf{Theorem: The Legendre-Fenchel Duality and Conjugate Convexity} \\[5mm]
-\text{Let } I \subset \mathbb{R} \text{ be an interval, and let } f: I \to \mathbb{R}. \text{ The Legendre transform } f^* \text{ is defined by:} \\[3.5mm]
+\text{Let } I \subset \mathbb{R} \text{ be a non-empty interval, and let } f: I \to \mathbb{R}. \text{ The Legendre transform } f^* \text{ is defined by:} \\[3.5mm]
 f^*(t) := \sup_{x \in I} \big(tx - f(x)\big) \\[3.5mm]
 \text{defined on the effective dual domain } I^* := \{t \in \mathbb{R} \mid f^*(t) < +\infty\}. \text{ Then:} \\[2mm]
 \begin{align}
 1. \quad & I^* \text{ is an interval (or empty), and } f^* \text{ is always convex on } I^*; \\[2mm]
 2. \quad & \text{For all } x \in I \text{ and } t \in I^*, \text{ the Fenchel-Young inequality holds:} \\[3.5mm]
 & xt \le f(x) + f^*(t); \\[3.5mm]
-3. \quad & \text{If } f \text{ is convex and continuous, the transform is involutive: } (f^*)^* \equiv f; \\[2mm]
-4. \quad & \text{If } f \text{ is strictly convex and differentiable, } f^*(t) = t x(t) - f(x(t)), \\[2mm]
-& \text{where } x(t) \text{ is the unique solution to } t = f'(x).
+3. \quad & \text{If } f \text{ is convex and continuous on } I, \text{ then } (f^*)^*(x) = f(x) \text{ for all } x \in I; \\[2mm]
+4. \quad & \text{If } f \text{ is strictly convex and differentiable on } I, \text{ then for all } t \in f'(I), \ f^*(t) = t x(t) - f(x(t)), \\[2mm]
+& \text{where } x(t) \in I \text{ is the unique solution to } t = f'(x).
 \end{align}
 \end{gather}
 $$
@@ -526,7 +526,7 @@ $$
 \text{Let } f: (a, b) \to \mathbb{R} \text{ be twice differentiable on } (a, b). \text{ The signed curvature } k(x) \\[2mm]
 \text{of the graph } y = f(x) \text{ at the point } (x, f(x)) \text{ is given by:} \\[3.5mm]
 k(x) := \frac{f''(x)}{\left(1 + [f'(x)]^2\right)^{3/2}} \\[3.5mm]
-\text{The radius of curvature } R(x) \text{ is the reciprocal of the absolute curvature:} \\[3.5mm]
+\text{The radius of curvature } R(x) \text{ (where } f''(x) \neq 0\text{) is the reciprocal of the absolute curvature:} \\[3.5mm]
 R(x) := \frac{1}{|k(x)|} = \frac{\left(1 + [f'(x)]^2\right)^{3/2}}{|f''(x)|} \\[3.5mm]
 \text{The sign of } k(x) \text{ matches the sign of } f''(x) \text{ identically. In particular, } k(x) = 0 \\[2mm]
 \text{if and only if the second derivative vanishes at an inflection candidate.}
@@ -583,7 +583,7 @@ An identical assertion holds for left-sided limits $x \to b^-$, two-sided limits
 >\lim_{x \to 0^+} \frac{\cos(x)}{\sin(x)} = \frac{1}{0^+} = +\infty \tag{18}
 >\end{gather}
 >$$
->If one mindlessly differentiates numerator and denominator, one obtains:
+>Differentiating numerator and denominator directly yields:
 >$$
 >\begin{gather}
 >\frac{f'(x)}{g'(x)} = \frac{-\sin(x)}{\cos(x)} \implies \lim_{x \to 0^+} \frac{-\sin(x)}{\cos(x)} = \frac{0}{1} = 0 \tag{19}
@@ -721,7 +721,7 @@ write "$\\text{Inflection } (0, 0)$" at (-3.7, 4.8) in green, right
 >
 >##### 1. Boundary Anchors and Kinematic Restraints
 >Evaluating step 30 at the beam boundaries:
->- At the clamped clamp root $x = 0$: $w(0) = 0$.
+>- At the clamped root $x = 0$: $w(0) = 0$.
 >- At the pinned roller support $x = L$: $w(L) = \frac{q_0}{48 E I}(2L^4 - 3L^4 + L^4) = 0$.
 >
 >##### 2. First-Derivative Analysis: Location of Maximum Sag
@@ -882,7 +882,7 @@ write "$\\text{Inflection } (0, 0)$" at (-3.7, 4.8) in green, right
 >##### 1. Domain Boundaries and Symmetry
 >The physical velocity domain is the open interval $(-c, c)$.
 >- Even Symmetry: $a(-v) = a(v)$. Acceleration is symmetric with respect to velocity reversals.
->- Boundary Asymptotics: As $v \to \pm c^-$:
+>- Boundary Asymptotics: As $v \to c^-$ and $v \to -c^+$:
 >  $$
 >  \begin{gather}
 >  \lim_{v \to c^-} a(v) = 0, \quad \lim_{v \to -c^+} a(v) = 0 \tag{48}

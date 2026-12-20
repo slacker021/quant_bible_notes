@@ -32,13 +32,6 @@ is a rational function whose denominator has roots exclusively at $x = \pm 1$. T
 ### Regularity at the Boundary Point $x = 1$
 It remains to verify infinite differentiability at the boundary interface $x = 1$. By symmetry from step 2, the behavior at $x = -1$ is completely analogous.
 
-For $x > 1$, $\Psi(x) \equiv 0$, which ensures that all right-handed derivatives at $x = 1$ vanish:
-$$
-\begin{gather}
-\Psi^{(n)}_+(1) = 0, \quad \forall n \in \mathbb{N}_0 \tag{4}
-\end{gather}
-$$
-
 Now consider the left-handed approach for $x \in (0, 1)$. Introduce the displacement variable $h := 1 - x \in (0, 1)$. As $x \to 1^-$, $h \to 0^+$.
 
 Expressing the factors in step 1 in terms of $h$ yields:
@@ -55,7 +48,7 @@ $$
 \end{gather}
 $$
 
-Define the functions $g(h) := \exp\left(-\frac{1}{(2-h)^2}\right)$ and $f(h) := \exp\left(-\frac{1}{h^2}\right)$ for $h \in (0, 1)$. 
+Define the functions $g(h) := \exp\left(-\frac{1}{(2-h)^2}\right)$ for $h \in (-1, 2)$ and $f(h) := \exp\left(-\frac{1}{h^2}\right)$ for $h \in (0, 1)$. 
 
 The factor $g(h)$ is smooth on $(-1, 2)$ with $g(0) = e^{-1/4} > 0$, guaranteeing that $g$ and all of its derivatives $g^{(k)}$ are continuous and uniformly bounded on $[0, 1/2]$:
 $$
@@ -64,7 +57,7 @@ $$
 \end{gather}
 $$
 
-The second factor $f(h) = \exp(-1/h^2)$ is the classical flat function analyzed in the [[Proof of The Cauchy Flatness Theorem|Cauchy Flatness Theorem]]. By the Cauchy Flatness Theorem, for any integer $m \ge 0$ and polynomial $Q(t)$:
+The second factor $f(h) = \exp(-1/h^2)$ is the classical flat function analyzed in the [[Proof of The Cauchy Flatness Theorem|Cauchy Flatness Theorem]]. By the Cauchy Flatness Theorem, for any integer $m \ge 0$:
 $$
 \begin{gather}
 \lim_{h \to 0^+} \frac{1}{h^m} f(h) = \lim_{h \to 0^+} \frac{1}{h^m} \exp\left(-\frac{1}{h^2}\right) = 0 \tag{8}
@@ -92,14 +85,16 @@ $$
 \end{gather}
 $$
 
-By induction on difference quotients at $x = 1$, the left-handed derivative satisfies:
+Because $\Psi(x) = 0$ for all $x \ge 1$, the existence and vanishing of $\Psi^{(n)}(1)$ follow by induction on $n \in \mathbb{N}_0$. For the base case $n = 0$, $\Psi(1) = 0$ by definition. Assuming $\Psi^{(n-1)}$ exists on $\mathbb{R}$ with $\Psi^{(n-1)}(x) = 0$ for all $x \ge 1$ (for some $n \ge 1$):
+1. From the right, for every $x > 1$, $\frac{\Psi^{(n-1)}(x) - \Psi^{(n-1)}(1)}{x - 1} = 0$, so $\Psi^{(n)}_+(1) = 0$.
+2. From the left, setting $h := 1 - x \in (0, 1)$ and applying step 9 at order $n - 1$ gives:
 $$
 \begin{gather}
-\Psi^{(n)}_-(1) = \lim_{x \to 1^-} \frac{\Psi^{(n-1)}(x) - \Psi^{(n-1)}(1)}{x - 1} = 0 \tag{12}
+\Psi^{(n)}_-(1) = \lim_{h \to 0^+} \frac{\Psi^{(n-1)}(1 - h) - 0}{-h} = (-1)^n \lim_{h \to 0^+} \frac{1}{h} \sum_{k=0}^{n-1} \binom{n-1}{k} g^{(n-1-k)}(h) P_k(1/h) \exp\left(-\frac{1}{h^2}\right) = 0 \tag{12}
 \end{gather}
 $$
-
-Because the left-handed derivative of step 12 matches the right-handed derivative of step 4:
+by the uniform boundedness of $g^{(n-1-k)}$ in step 7 and the flatness limit of step 8.
+Therefore $\Psi^{(n)}_-(1) = \Psi^{(n)}_+(1) = 0$, so $\Psi^{(n)}(1)$ exists and equals $0$ for all $n \in \mathbb{N}_0$ (and $\Psi^{(n)}(x) = 0$ for all $x \ge 1$):
 $$
 \begin{gather}
 \Psi^{(n)}_-(1) = \Psi^{(n)}_+(1) = 0 \implies \Psi^{(n)}(1) = 0, \quad \forall n \in \mathbb{N}_0 \tag{13}

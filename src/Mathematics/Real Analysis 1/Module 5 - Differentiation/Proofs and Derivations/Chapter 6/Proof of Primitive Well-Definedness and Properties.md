@@ -55,10 +55,10 @@ The differential operator $D = \frac{d}{dx}$ and the indefinite integral operato
 1. Let $F: I \to \mathbb{R}$ be an arbitrary differentiable function on $I$. Applying the integration operator to its differential $dF = F'(x)\,dx$ recovers $F$ modulo an additive constant:
 $$
 \begin{gather}
-\int dF(x) = \int F'(x) \, dx = F(x) + C \tag{7}
+\int dF(x) = \int F'(x) \, dx = \{ F + C \mid C \in \mathbb{R} \} \tag{7}
 \end{gather}
 $$
-for some $C \in \mathbb{R}$.
+(written classically as $F(x) + C$, where $C$ ranges over all of $\mathbb{R}$).
 
 2. Let $f: I \to \mathbb{R}$ be a function admitting a primitive on $I$. Differentiating the indefinite integral with respect to the independent variable reproduces the integrand identically:
 $$
@@ -73,7 +73,7 @@ d \left( \int f(x) \, dx \right) = f(x) \, dx \tag{9}
 \end{gather}
 $$
 
-To substantiate claim 1, notice that $F$ is, by definition, a primitive of its own derivative $F'$. Since any other primitive differs from $F$ by an additive constant on the interval $I$, the indefinite integral consists precisely of the family $F(x) + C$.
+To substantiate claim 1, observe that for every constant $C \in \mathbb{R}$, the function $F + C$ is differentiable on $I$ with $(F + C)' = F' + 0 = F'$, so $\{F + C \mid C \in \mathbb{R}\} \subseteq \int F'(x)\,dx$. Conversely, if $G \in \int F'(x)\,dx$, then $(G - F)' = F' - F' = 0$ on the interval $I$; by the Characterization of Constant Functions on intervals (Chapter 3), there exists $C \in \mathbb{R}$ such that $G = F + C$. Hence $\int F'(x)\,dx = \{F + C \mid C \in \mathbb{R}\}$.
 
 To substantiate claim 2, select any member $\Phi \in \int f(x) \, dx$. By step 2, $\Phi$ satisfies $\Phi'(x) = f(x)$ at every $x \in I$. Therefore, applying the differential operator directly evaluates to $f(x)$ for all representatives within the family, confirming the identity of step 8 and step 9.
 $$

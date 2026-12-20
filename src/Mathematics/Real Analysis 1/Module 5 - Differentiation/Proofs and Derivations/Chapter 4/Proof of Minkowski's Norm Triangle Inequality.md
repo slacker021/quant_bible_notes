@@ -67,11 +67,11 @@ $$
 \end{gather}
 $$
 
-Equality in step 5 and step 6 holds if and only if both $(x_i)$ and $(y_i)$ are proportional to $(x_i + y_i)^{p-1}$, which occurs if and only if $(x_1, \dots, x_n)$ and $(y_1, \dots, y_n)$ are collinear.
+Equality in step 5 and step 6 holds if and only if $(x_i^p)$ and $(y_i^p)$ are both proportional to $\big((x_i + y_i)^{(p-1)q}\big) = \big((x_i + y_i)^p\big)$, which occurs if and only if $(x_1, \dots, x_n)$ and $(y_1, \dots, y_n)$ are collinear (with non-negative scaling).
 
 ---
 # Proposition 2
-Suppose that $p < 1$ with $p \neq 0$. Assume that $x_i > 0$ and $y_i > 0$ for all $i \in \{1, \dots, n\}$.
+Suppose that $p < 1$ with $p \neq 0$, and assume (by hypothesis of Part 2) that $x_i > 0$ and $y_i > 0$ for all $i \in \{1, \dots, n\}$.
 
 In this setting, the conjugate exponent $q = \frac{p}{p - 1}$ satisfies $q < 0$ when $p \in (0, 1)$, and $0 < q < 1$ when $p < 0$. In either case, applying the reversed Hölder inequality from [[Proof of Hölder's Discrete Summation Inequality|Proposition 2 of Hölder's Discrete Summation Inequality]] to each term in the sum of step 3 reverses the inequality sign:
 $$
@@ -91,7 +91,7 @@ $$
 \left(\sum_{i=1}^n (x_i + y_i)^p\right)^{1/p} \ge \left(\sum_{i=1}^n x_i^p\right)^{1/p} + \left(\sum_{i=1}^n y_i^p\right)^{1/p} \tag{12}
 \end{gather}
 $$
-Equality holds if and only if $(x_1, \dots, x_n)$ and $(y_1, \dots, y_n)$ are collinear.
+By the equality condition of Hölder's inequality, equality holds if and only if $(x_1, \dots, x_n)$ and $(y_1, \dots, y_n)$ are positively proportional (collinear).
 $$
 \begin{gather}
 \textbf{Q.E.D.}

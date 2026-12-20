@@ -13,39 +13,20 @@ $$
 $$
 Because the tangent slope is finite, $\varphi(x) \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, so $\varphi(x) = \arctan\big(f'(x)\big)$.
 
-Differentiating step 1 with respect to the horizontal coordinate $x$ using the chain rule yields:
-$$
-\begin{gather}
-\sec^2\big(\varphi(x)\big) \frac{\mathrm{d}\varphi}{\mathrm{d}x} = f''(x) \tag{2}
-\end{gather}
-$$
-Using the trigonometric identity $\sec^2(\varphi) = 1 + \tan^2(\varphi) = 1 + [f'(x)]^2$, step 2 becomes:
+Differentiating $\varphi(x) = \arctan(f'(x))$ directly with respect to $x$ via the Chain Rule and the derivative of $\arctan$ establishes that $\varphi$ is differentiable on $(a, b)$ with:
 $$
 \begin{gather}
 \frac{\mathrm{d}\varphi}{\mathrm{d}x} = \frac{f''(x)}{1 + [f'(x)]^2} \tag{3}
 \end{gather}
 $$
 
-Let $s$ denote the arc length parameter along the curve. The differential increment of arc length satisfies:
+Assuming $f$ is $C^1$ (which holds since $f$ is twice differentiable on $(a, b)$), the arc-length parameter $s(x)$ measured from a fixed basepoint satisfies:
 $$
 \begin{gather}
-\mathrm{d}s = \sqrt{(\mathrm{d}x)^2 + (\mathrm{d}y)^2} = \sqrt{1 + \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2} \, \mathrm{d}x = \sqrt{1 + [f'(x)]^2} \, \mathrm{d}x \tag{4}
+\frac{\mathrm{d}s}{\mathrm{d}x} = \sqrt{1 + [f'(x)]^2} \ge 1 > 0 \tag{5}
 \end{gather}
 $$
-Step 4 gives the rate of change of arc length with respect to $x$:
-$$
-\begin{gather}
-\frac{\mathrm{d}s}{\mathrm{d}x} = \sqrt{1 + [f'(x)]^2} \tag{5}
-\end{gather}
-$$
-
-The signed geometric curvature $k(x)$ is defined as the instantaneous rate of rotation of the tangent angle with respect to arc length:
-$$
-\begin{gather}
-k(x) := \frac{\mathrm{d}\varphi}{\mathrm{d}s} \tag{6}
-\end{gather}
-$$
-Applying the chain rule for derivatives, step 6 can be written as:
+(rigorously justified via $s(x) = \int_{x_0}^x \sqrt{1 + [f'(t)]^2}\,dt$ and FTC; forward reference). Because $s'(x) \ge 1 > 0$, $s$ is strictly increasing and invertible by the Inverse Function Theorem. Defining the signed curvature as $k(x) := \frac{\mathrm{d}\varphi}{\mathrm{d}s}$, the chain rule gives:
 $$
 \begin{gather}
 k(x) = \frac{\frac{\mathrm{d}\varphi}{\mathrm{d}x}}{\frac{\mathrm{d}s}{\mathrm{d}x}} \tag{7}

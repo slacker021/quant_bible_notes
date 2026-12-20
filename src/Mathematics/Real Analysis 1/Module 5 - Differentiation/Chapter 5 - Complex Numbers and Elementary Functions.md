@@ -4,7 +4,7 @@ dg-publish: true
 # The Algebraic and Topological Structure of the Complex Continuum
 
 ### Construction of the Field of Complex Numbers
-The structural progression of real analysis begins with the continuum of real numbers $\mathbb{R}$, constructed as the unique complete ordered field. While the real field provides a rigorous foundation for the topology of metric spaces and the calculus of real-valued functions, it exhibits an algebraic deficiency: the polynomial equation $x^2 + 1 = 0$ admits no solution within $\mathbb{R}$. The pursuit of algebraic closure necessitates an extension of the real line into a two-dimensional continuum: *complex* numbers, which is usually explored in greater detail in *complex analysis*. 
+The structural progression of real analysis begins with the continuum of real numbers $\mathbb{R}$, constructed as the unique complete ordered field. While the real field provides a rigorous foundation for the topology of metric spaces and the calculus of real-valued functions, it exhibits an algebraic deficiency: the polynomial equation $x^2 + 1 = 0$ admits no solution within $\mathbb{R}$. The pursuit of algebraic closure necessitates an extension of the real line into a two-dimensional continuum: *complex* numbers, which are usually explored in greater detail in *complex analysis*. 
 
 Historically, quantities whose squares are negative were regarded with suspicion, designated by René Descartes as *imaginary*. However, rigorous real analysis abandons mystical interpretations in favor of structural definitions. The field of complex numbers $\mathbb{C}$ is constructed as the Cartesian product $\mathbb{R}^2 := \mathbb{R} \times \mathbb{R}$, equipped with binary operations that extend the arithmetic of the real line while preserving the field axioms: 
 $$
@@ -18,7 +18,7 @@ $$
 $$
 (see [[Proof of Algebraic and Metric Completeness of C]])
 
-Under these operations, the additive identity is $(0, 0)$ and multiplicative identity is $(1, 0)$. The additive inverse of $(x, y)$ is $(-x, -y)$. For every non-zero element $(x, y) \neq (0, 0)$, the real value $x^2 + y^2$ is strictly positive, and the multiplicative inverse is given by:
+Under these operations, the additive identity is $(0, 0)$ and the multiplicative identity is $(1, 0)$. The additive inverse of $(x, y)$ is $(-x, -y)$. For every non-zero element $(x, y) \neq (0, 0)$, the real value $x^2 + y^2$ is strictly positive, and the multiplicative inverse is given by:
 $$
 \begin{gather}
 (x, y)^{-1} = \left( \frac{x}{x^2 + y^2}, -\frac{y}{x^2 + y^2} \right) \tag{1}
@@ -73,7 +73,7 @@ $$
 >Unlike the real continuum $\mathbb{R}$, the field $\mathbb{C}$ cannot be endowed with the structure of an ordered field. In any ordered field, the square of every non-zero element must be positive ($a^2 > 0$). In $\mathbb{C}$, if an order compatible with the field operations existed, the identity $1 = 1^2 > 0$ and the definition $i^2 = -1$ would force $-1 > 0$, yielding the contradiction $0 = 1 + (-1) > 0$. Thus, total order relations must be abandoned in favor of metric and topological structures.
 
 ### Convergence in the Complex Plane
-To establish analysis on $\mathbb{C}$, the field is endowed with the standard *Euclidean modulus*or absolute value. For any $z = x + iy \in \mathbb{C}$, the modulus $|z|$ is defined as the non-negative real square root:
+To establish analysis on $\mathbb{C}$, the field is endowed with the standard *Euclidean modulus* or absolute value. For any $z = x + iy \in \mathbb{C}$, the modulus $|z|$ is defined as the non-negative real square root:
 $$
 \begin{gather}
 |z| := \sqrt{z \overline{z}} = \sqrt{x^2 + y^2} \tag{9}
@@ -109,7 +109,7 @@ convergence in $\mathbb{C}$ is strictly equivalent to simultaneous convergence o
 Because $\mathbb{R}$ is complete, every Cauchy sequence in $\mathbb{R}$ converges. Consequently, every Cauchy sequence in $\mathbb{C}$ decomposes into two real Cauchy sequences $(x_n)_{n=1}^\infty$ and $(y_n)_{n=1}^\infty$, proving that $(\mathbb{C}, d)$ is a complete metric space—a complex Banach space of dimension one over itself: 
 $$
 \begin{gather}
-\textbf{Theorem: Algebraic and Metric Completeness of } \mathbb{C} \\[5mm]
+\textbf{Theorem: Field Axioms and Metric Completeness of } \mathbb{C} \\[5mm]
   \text{The metric space } (\mathbb{C}, d) \text{ is complete: every sequence } (z_n)_{n=1}^\infty \subset \mathbb{C} \\[2mm]
   \text{satisfying the Cauchy criterion } \lim_{n, m \to \infty} |z_n - z_m| = 0 \\[2mm]
   \text{converges to a unique limit } z_0 \in \mathbb{C}.
@@ -192,7 +192,7 @@ $$
 \exp(iy) = \left( \sum_{k=0}^\infty \frac{(-1)^k y^{2k}}{(2k)!} \right) + i \left( \sum_{k=0}^\infty \frac{(-1)^k y^{2k+1}}{(2k+1)!} \right) \tag{15}
 \end{gather}
 $$
-The two series of step 15 are precisely the power series definitions of the classical real trigonometric functions $\cos(y)$ and $\sin(y)$.
+The two series in (15) are precisely the power series definitions of the classical real trigonometric functions $\cos(y)$ and $\sin(y)$.
 
 $$
 \begin{gather}
@@ -400,7 +400,7 @@ A direct corollary of the Identity Theorem is the *Isolation of Zeros*: if an an
 >f(x) := \begin{cases} e^{-1/x^2} & \text{if } x \neq 0 \\ 0 & \text{if } x = 0 \end{cases} \tag{23}
 >\end{gather}
 >$$
->is infinitely differentiable on $\mathbb{R}$ with $f^{(n)}(0) = 0$ for all $n \ge 0$. Its Taylor series at $x_0 = 0$ is identically zero, yet $f(x) > 0$ for all $x \neq 0$. In complex analysis, such pathology is strictly impossible: a function whose derivatives all vanish at a single point is identically zero throughout its domain of connectedness.
+>is infinitely differentiable on $\mathbb{R}$ with $f^{(n)}(0) = 0$ for all $n \ge 0$. Its Taylor series at $x_0 = 0$ is identically zero, yet $f(x) > 0$ for all $x \neq 0$. In complex analysis, such pathology is strictly impossible: a function whose derivatives all vanish at a single point is identically zero throughout its connected domain.
 
 ---
 # The Fundamental Theorem of Complex Algebra
@@ -442,7 +442,7 @@ $$
 \vec{V}(x, y) := \big(\operatorname{Re}(P(x + iy)), -\operatorname{Im}(P(x + iy))\big) \tag{26}
 \end{gather}
 $$
-Along a circle $C_R$ of sufficiently large radius $R$, the leading term $a_n z^n$ dominates all lower-order terms. As a point traverses $C_R$ once counterclockwise, the vector field $\vec{V}$ winds around the origin exactly $n$ times. By topological degree theory and the Poincaré-Hopf theorem, the total winding number of the boundary vector field must equal the sum of the indices of the interior singular points (where $\vec{V} = \vec{0}$). Because the boundary winding number is $n \ge 1$, the vector field must vanish at one or more interior points, establishing the existence of roots.
+Along a circle $C_R$ of sufficiently large radius $R$, the leading term $a_n z^n$ dominates all lower-order terms. As a point traverses $C_R$ once counterclockwise, the conjugated vector field $\vec{V} = \overline{P(z)}$ winds around the origin clockwise with winding number $-n \le -1$. By topological degree theory and the Poincaré-Hopf theorem, the total winding number of the boundary vector field must equal the sum of the indices of the interior singular points (where $\vec{V} = \vec{0}$). Because the boundary winding number is $-n \neq 0$, the vector field must vanish at one or more interior points, establishing the existence of roots.
 
 
 

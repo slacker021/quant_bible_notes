@@ -62,8 +62,6 @@ f(x_1) \le f(x_2) \le f(x_1) \implies f(x_1) = f(x_2) \tag{8}
 $$
 Thus, $f$ is identically constant on $\mathbb{R}$.
 
-Now suppose that $f$ is bounded from below, so $f(x) \ge m$ for all $x \in \mathbb{R}$. If $f$ is not identically constant, there exist $x_1 < x_2$ such that $f(x_1) \neq f(x_2)$. If $f(x_1) > f(x_2)$, then $\frac{f(x_2) - f(x_1)}{x_2 - x_1} = -c < 0$ with $c > 0$. For any $x > x_2$, step 1 implies $\frac{f(x) - f(x_2)}{x - x_2} \le \frac{f(x_2) - f(x_1)}{x_2 - x_1} = -c$ is impossible for all $x$; rather, for $x < x_1$, $\frac{f(x_1) - f(x)}{x_1 - x} \le -c$, which forces $f(x) \to \infty$. But if $f(x_2) > f(x_1)$, then $\frac{f(x_2) - f(x_1)}{x_2 - x_1} = k > 0$. For $x < x_1$, step 1 gives $\frac{f(x_1) - f(x)}{x_1 - x} \le k$, whence $f(x) \ge f(x_1) - k(x_1 - x)$, which goes to $-\infty$ as $x \to -\infty$, contradicting $f(x) \ge m$. Thus, $f$ is identically constant.
-
 ---
 # Proposition 2
 Suppose that:

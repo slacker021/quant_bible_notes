@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $E \subseteq \mathbb{R}$ have $x_0$ as an accumulation point, and let $f: E \to \mathbb{R}$ possess derivatives up to order $n \ge 1$ at $x_0$.
+Let $E \subseteq \mathbb{R}$ be a non-degenerate interval containing $x_0$, and let $f: E \to \mathbb{R}$ possess derivatives up to order $n \ge 1$ at $x_0$.
 
 The claim that the Taylor remainder satisfies $r_n(x_0; x) = o((x - x_0)^n)$ as $x \to x_0$, where:
 $$
@@ -38,7 +38,7 @@ Defining $P_1(x_0; x) := f(x_0) + f'(x_0)(x - x_0)$, step 4 verifies that $r_1(x
 Assume that the local Taylor formula holds for an integer $(n - 1) \ge 1$: whenever a function possesses $(n - 1)$ derivatives at $x_0$, its remainder of order $(n - 1)$ satisfies $r_{n-1}(x_0; x) = o((x - x_0)^{n-1})$ as $x \to x_0$.
 
 ### Induction Step
-Let $f$ possess $n$ derivatives at $x_0$. Because the $n$-th derivative $f^{(n)}(x_0)$ exists, the $(n - 1)$-th derivative $f^{(n-1)}$ must exist in an open neighborhood $U(x_0)$ of $x_0$, ensuring that the first derivative $f'(t)$ exists everywhere on $U(x_0)$ and is itself $(n - 1)$ times differentiable at $x_0$.
+Let $f$ possess $n$ derivatives at $x_0$. Because $E$ is a non-degenerate interval containing $x_0$ and $f^{(n)}(x_0)$ exists, there exists a subinterval $U(x_0) \subseteq E$ containing $x_0$ on which $f^{(n-1)}$ (and hence $f'$) exists everywhere, with $f'$ being $(n - 1)$ times differentiable at $x_0$.
 
 Define the Taylor polynomial of degree $n$ of $f$ centered at $x_0$:
 $$

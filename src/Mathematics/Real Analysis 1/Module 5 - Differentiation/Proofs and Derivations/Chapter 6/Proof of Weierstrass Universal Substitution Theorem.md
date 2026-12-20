@@ -9,7 +9,7 @@ t = \phi(x) := \tan\left(\frac{x}{2}\right) \tag{1}
 $$
 Because the half-angle argument satisfies $\frac{x}{2} \in \left(k\pi - \frac{\pi}{2}, k\pi + \frac{\pi}{2}\right)$, the tangent function is strictly increasing, infinitely differentiable, and maps $I_k$ bijectively onto $\mathbb{R}$.
 
-Let $R(u, v)$ be a real rational function of two indeterminates $u, v$, such that $R(\sin x, \cos x)$ is well-defined and continuous on $I_k$ (outside the zero set of its denominator).
+Let $R(u, v)$ be a real rational function of two indeterminates $u, v$, and let $I \subseteq I_k$ be any non-empty open subinterval on which the denominator of $R(\sin x, \cos x)$ does not vanish (so that $R(\sin x, \cos x)$ is well-defined and continuous on $I$, and the denominator cannot vanish identically along $u^2 + v^2 = 1$). Set $J := \phi(I) \subseteq \mathbb{R}$, which is an open interval because $\phi$ is a strictly increasing $C^\infty$-diffeomorphism.
 
 ---
 # Proposition 1
@@ -88,7 +88,7 @@ $$
 I = \int R(\sin x, \cos x) \, dx \tag{12}
 \end{gather}
 $$
-Applying the Change of Variables Formula for indefinite integrals under the smooth diffeomorphism $x = \psi(t) = 2 \arctan(t) + 2k\pi$ transforms step 12 into:
+Applying the Change of Variables Formula for indefinite integrals on $I$ under the smooth diffeomorphism $\psi|_J : J \to I$, $x = \psi(t) = 2 \arctan(t) + 2k\pi$ (with $\psi'(t) = \frac{2}{1 + t^2} > 0$ on $J$), transforms step 12 into:
 $$
 \begin{gather}
 \int R(\sin x, \cos x) \, dx = \left[ \int R(\sin(\psi(t)), \cos(\psi(t))) \, \psi'(t) \, dt \right]_{t = \tan(x/2)} \tag{13}
@@ -100,7 +100,7 @@ $$
 \int R(\sin x, \cos x) \, dx = \left[ \int R\left(\frac{2t}{1 + t^2}, \frac{1 - t^2}{1 + t^2}\right) \frac{2}{1 + t^2} \, dt \right]_{t = \tan(x/2)} \tag{14}
 \end{gather}
 $$
-Because the composition and product of rational functions is again a rational function, the integrand on the right-hand side of step 14:
+Because the denominator of $R(\sin x, \cos x)$ does not vanish on $I$, the denominator of $R\left(\frac{2t}{1+t^2}, \frac{1-t^2}{1+t^2}\right)$ does not vanish on the open interval $J$ (hence is not the zero polynomial). Since the composition and product of rational functions is again a rational function, the integrand on the right-hand side of step 14:
 $$
 \begin{gather}
 \widetilde{R}(t) := R\left(\frac{2t}{1 + t^2}, \frac{1 - t^2}{1 + t^2}\right) \frac{2}{1 + t^2} \tag{15}

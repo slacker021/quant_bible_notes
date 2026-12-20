@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $E \subseteq \mathbb{R}$ be an open neighborhood of $x_0 \in \mathbb{R}$, and let $f: E \to \mathbb{R}$ be continuous at $x_0$. 
+Let $E \subseteq \mathbb{R}$ be an open neighborhood of $x_0 \in \mathbb{R}$, and let $f: E \to \mathbb{R}$ be differentiable at $x_0$ (hence continuous at $x_0$ by differentiability implying continuity). 
 
 Consider a general affine polynomial mapping $L: \mathbb{R} \to \mathbb{R}$ defined by:
 $$
@@ -76,7 +76,7 @@ c_1 = f'(x_0) \tag{10}
 $$
 ---
 # Sufficiency of the Tangent Function
-Conversely, assume that $f$ is differentiable at $x_0$, and define the tangent mapping $T: \mathbb{R} \to \mathbb{R}$ by:
+Because $f$ is differentiable at $x_0$, define the tangent mapping $T: \mathbb{R} \to \mathbb{R}$ by:
 $$
 \begin{gather}
 T(x) := f(x_0) + f'(x_0)(x - x_0) \tag{11}

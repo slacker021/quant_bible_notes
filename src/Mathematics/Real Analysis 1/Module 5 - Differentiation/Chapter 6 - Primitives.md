@@ -6,7 +6,7 @@ dg-publish: true
 ### Definition and Fundamental Properties of Primitives
 In differential calculus, the operation of differentiation assigns to a differentiable function $F: I \to \mathbb{R}$ on an interval $I \subseteq \mathbb{R}$ its derivative mapping $f = F': I \to \mathbb{R}$. The inverse operational problem—determining a function whose instantaneous rate of change reproduces a prescribed target mapping $f$ across an entire domain—constitutes the foundational inquiry of *integral* calculus.
 
-Let $I \subseteq \mathbb{R}$ denote a non-degenerate interval—open, closed, or semi-infinite. A function $F: I \to \mathbb{R}$ is defined as a *primitive*/*antiderivative* of $f: I \to \mathbb{R}$ if $F$ is everywhere differentiable on $I$ and its derivative identically coincides with $f$ at every point of the domain: 
+Let $I \subseteq \mathbb{R}$ denote a non-degenerate interval—open, closed, or semi-infinite. A function $F: I \to \mathbb{R}$ is defined as a *primitive* (or *antiderivative*) of $f: I \to \mathbb{R}$ if $F$ is everywhere differentiable on $I$ and its derivative identically coincides with $f$ at every point of the domain:
 $$
 \begin{gather}
 \textbf{Definition: Primitive Mapping} \\[5mm]
@@ -17,7 +17,7 @@ F'(x) = f(x) \quad \forall x \in I.
 $$
 (see [[Proof of Primitive Well-Definedness and Properties]])
 
-The operator mapping $F \mapsto F'$ represents a many-to-one transformation because the differentiation of an additive constant yields zero. Consequently, a primitive mapping is never strictly unique. The structure of the complete pre-image $D^{-1}(\{f\})$, termed the *indefinite integral* and traditionally denoted by $\int f(x) \, dx$, is governed by the topology of the underlying domain: 
+The operator mapping $F \mapsto F'$ represents a many-to-one transformation because the differentiation of an additive constant yields zero. Consequently, a primitive mapping is never unique. The structure of the complete pre-image $D^{-1}(\{f\})$, termed the *indefinite integral* and traditionally denoted by $\int f(x) \, dx$, is governed by the topology of the underlying domain:
 $$
 \begin{gather}
 \textbf{Theorem: Kernel of the Differential Operator and } \\[2mm] 
@@ -74,13 +74,13 @@ $$
 ### The Darboux Continuity Constraint for Primitives
 Not every real mapping $f: I \to \mathbb{R}$ admits a primitive, as the existence of an antiderivative imposes rigid structural constraints upon the local and global geometry of $f$.
 
-By [[Chapter 3 - The Basic Theorems of Differential Calculus#The Darboux Intermediate-Value Property of Derivatives|Darboux's Theorem on Derivatives]], the derivative of any everywhere differentiable function on an interval possesses the *intermediate value property*. Specifically, if $f = F'$, then for any two points $a, b \in I$ with $a < b$, the image $f([a, b])$ contains the entire closed interval bounded by $f(a)$ and $f(b)$: 
+By [[Chapter 3 - The Basic Theorems of Differential Calculus#The Darboux Intermediate-Value Property of Derivatives|Darboux's Theorem on Derivatives]], the derivative of any everywhere differentiable function on an interval possesses the *intermediate value property*. Specifically, if $f = F'$, then for any two points $a, b \in I$ with $a < b$, the image $f([a, b])$ contains the entire closed interval bounded by $f(a)$ and $f(b)$:
 $$
 \begin{gather}
 \textbf{Theorem: Darboux Obstruction to Antidifferentiation} \\[5mm]
 \text{Let } I \subseteq \mathbb{R} \text{ be an interval, and let } f: I \to \mathbb{R} \text{ be a function admitting a primitive } F \text{ on } I. \\[2mm]
-\text{Then } f(I) \text{ is a connected subset of } \mathbb{R}. \text{ In particular, } f \text{ cannot exhibit jump discontinuities} \\[2mm]
-\text{or removable discontinuities at any point of } I.
+\text{Then } f(J) \text{ is a connected subset of } \mathbb{R} \text{ for every subinterval } J \subseteq I \text{ (in particular, } f(I) \text{ is connected).} \\[2mm]
+\text{Consequently, } f \text{ cannot exhibit jump discontinuities or removable discontinuities at any point of } I.
 \end{gather}
 $$
 (see [[Proof of Darboux Obstruction and Intermediate Value Theorem for Derivatives]])
@@ -91,9 +91,9 @@ $$
 H(x) := \begin{cases} 0, & x < 0, \\ 1, & x \ge 0, \end{cases}
 \end{gather}
 $$
-cannot serve as the derivative of any function across an open neighborhood containing the origin. Any function $F$ whose derivative exists on an open interval must map connected sets to connected sets.
+cannot serve as the derivative of any function across an open neighborhood containing the origin. The derivative $F'$ of any function differentiable on an open interval must map connected sets to connected sets.
 
-Nevertheless, the Darboux property does not require continuity. Highly oscillatory functions may admit primitives while oscillating wildly near a single point. Consider the canonical function:
+Nevertheless, the Darboux property does not require continuity. Functions with unbounded oscillation in frequency may admit primitives despite failing to be continuous at a point. Consider the canonical function:
 $$
 \begin{gather}
 F(x) := \begin{cases} x^2 \sin\left(\frac{1}{x}\right), & x \neq 0, \\ 0, & x = 0. \end{cases}
@@ -133,12 +133,12 @@ write "$F'(0) = 0 \\text{ exists everywhere}$" at (-0.66, -0.5) in green, right
 # Algebraic Methods and Transformation Rules for Primitives
 
 ### Linearity and the Method of Decomposition
-The differentiation operator $D: C^1(I) \to C^0(I)$ is an $\mathbb{R}$-linear transformation on function spaces. Because the inverse image of a linear operator inherits this algebraic structure, the formation of primitives is likewise linear over the field of real numbers: 
+The differentiation operator $D: C^1(I) \to C^0(I)$ is an $\mathbb{R}$-linear transformation on function spaces. Because the inverse image of a linear operator inherits this algebraic structure, the formation of primitives is likewise linear over the field of real numbers:
 $$
 \begin{gather}
 \textbf{Proposition: Linearity of the Indefinite Integral} \\[5mm]
-\text{Let } f, g: I \to \mathbb{R} \text{ admit primitives } F, G \text{ on an interval } I, \text{ and let } \alpha, \beta \in \mathbb{R}. \\[2mm]
-\text{Then the linear combination } \alpha f + \beta g \text{ admits the primitive } \alpha F + \beta G \text{ on } I: \\[3.5mm]
+\text{Let } f, g: I \to \mathbb{R} \text{ admit primitives } F, G \text{ on a non-degenerate interval } I, \text{ and let } \alpha, \beta \in \mathbb{R}. \\[2mm]
+\text{Then the linear combination } \alpha f + \beta g \text{ admits the primitive } \alpha F + \beta G \text{ on } I, \text{ and for } (\alpha, \beta) \neq (0, 0): \\[3.5mm]
 \int \big(\alpha f(x) + \beta g(x)\big) \, dx = \alpha \int f(x) \, dx + \beta \int g(x) \, dx.
 \end{gather}
 $$
@@ -147,7 +147,7 @@ $$
 The practical consequence of linearity is the *method of decomposition*: an integrand that resists immediate recognition may be decomposed into an algebraic sum of elementary components, each of which admits a standard tabulated antiderivative.
 
 ### Change of Variables (Substitution Rule)
-The chain rule of differential calculus, which asserts that $(F \circ \varphi)'(t) = F'(\varphi(t)) \varphi'(t)$, translates directly into the primary operational engine for transforming integrands: the change of variables: 
+The chain rule of differential calculus, which asserts that $(F \circ \varphi)'(t) = F'(\varphi(t)) \varphi'(t)$, translates directly into the primary operational engine for transforming integrands: the change of variables:
 $$
 \begin{gather}
 \textbf{Theorem: First and Second Substitution Rules for Primitives} \\[5mm]
@@ -164,10 +164,10 @@ $$
 $$
 (see [[Proof of Change of Variables Formula for Indefinite Integrals]])
 
-The validity of the inverse substitution rule requires that $\varphi'(t)$ maintains a strict sign on $J$, ensuring that $\varphi$ is strictly monotonic and topologically homeomorphic onto its image.
+The validity of the inverse substitution rule requires that $\varphi'(t)$ maintain a strict sign on $J$, ensuring that $\varphi$ is strictly monotonic and a homeomorphism onto its image.
 
 ### Integration by Parts
-The product rule of differential calculus, $(u \cdot v)' = u' v + u v'$, provides the second foundational transformation method for primitives: integration by parts: 
+The product rule of differential calculus, $(u \cdot v)' = u' v + u v'$, provides the second foundational transformation method for primitives: integration by parts:
 $$
 \begin{gather}
 \textbf{Theorem: Integration by Parts for Primitives} \\[5mm]
@@ -185,7 +185,7 @@ $$
 \end{gather}
 $$
 
-A recurring algorithmic manifestation of integration by parts is the derivation of recursive invariant reduction formulas: 
+A recurring algorithmic manifestation of integration by parts is the derivation of recursive invariant reduction formulas:
 $$
 \begin{gather}
 \textbf{Proposition: Recursive Invariant for Quadratic Denominators} \\[5mm]
@@ -202,7 +202,7 @@ $$
 # Integration of Rational Functions and Algebraic Decidability
 
 ### Partial Fraction Decomposition Over the Real Field
-A central triumph of classical algebra is that the primitive of any real rational function $R(x) = \frac{P(x)}{Q(x)}$ can be computed systematically in closed form using elementary transcendental functions (specifically, rational fractions, natural logarithms, and inverse tangents).
+A central triumph of classical algebra is that the primitive of any real rational function $R(x) = \frac{P(x)}{Q(x)}$ can be computed systematically in closed form using elementary functions (specifically, rational fractions, natural logarithms, and inverse tangents).
 
 Let $P(x), Q(x) \in \mathbb{R}[x]$ be polynomials with real coefficients, where $Q(x)$ is monic and non-zero. If $\deg(P) \ge \deg(Q)$, polynomial Euclidean long division yields:
 $$
@@ -218,14 +218,14 @@ $$
 Q(x) = \prod_{j=1}^r (x - a_j)^{m_j} \prod_{k=1}^s (x^2 + p_k x + q_k)^{n_k},
 \end{gather}
 $$
-where $p_k^2 - 4q_k < 0$, and $m_j, n_k \in \mathbb{N}$.
+where $a_1, \dots, a_r \in \mathbb{R}$ are pairwise distinct, the quadratic factors $x^2 + p_k x + q_k$ are pairwise distinct with $p_k^2 - 4q_k < 0$, and $m_j, n_k \in \mathbb{N}_{\ge 1}$.
 
 $$
 \begin{gather}
 \textbf{Theorem: Partial Fraction Decomposition over the Real Field} \\[5mm]
 \text{Let } \frac{P_0(x)}{Q(x)} \text{ be a proper real rational fraction with } \deg(P_0) < \deg(Q). \\[2mm]
-\text{Then there exist uniquely determined real constants } A_{j,\ell}, B_{k,r}, C_{k,r} \in \mathbb{R} \text{ such that:} \\[3.5mm]
-\frac{P_0(x)}{Q(x)} = \sum_{j=1}^r \sum_{\ell=1}^{m_j} \frac{A_{j,\ell}}{(x - a_j)^\ell} + \sum_{k=1}^s \sum_{r=1}^{n_k} \frac{B_{k,r} x + C_{k,r}}{(x^2 + p_k x + q_k)^r}.
+\text{Then there exist uniquely determined real constants } A_{j,\ell}, B_{k,i}, C_{k,i} \in \mathbb{R} \text{ such that:} \\[3.5mm]
+\frac{P_0(x)}{Q(x)} = \sum_{j=1}^r \sum_{\ell=1}^{m_j} \frac{A_{j,\ell}}{(x - a_j)^\ell} + \sum_{k=1}^s \sum_{i=1}^{n_k} \frac{B_{k,i} x + C_{k,i}}{(x^2 + p_k x + q_k)^i}.
 \end{gather}
 $$
 (see [[Proof of Partial Fraction Decomposition Theorem over the Real Field]])
@@ -244,7 +244,7 @@ $$
 \int \frac{B x + C}{(x^2 + p x + q)^n} \, dx.
 \end{gather}
 $$
-Completing the square in the denominator via $x^2 + p x + q = (x + p/2)^2 + (q - p^2/4) =: u^2 + a^2$ (where $a = \sqrt{q - p^2/4} > 0$) separates the quadratic fraction into a logarithmic derivative and a purely rational term:
+Completing the square in the denominator via $x^2 + p x + q = (x + p/2)^2 + (q - p^2/4) =: u^2 + a^2$ (where $a = \sqrt{q - p^2/4} > 0$) separates the integral into two standard terms:
 $$
 \begin{gather}
 \int \frac{B x + C}{(x^2 + p x + q)^n} \, dx = \frac{B}{2} \int \frac{2u \, du}{(u^2 + a^2)^n} + \left(C - \frac{Bp}{2}\right) \int \frac{du}{(u^2 + a^2)^n}.
@@ -252,7 +252,7 @@ $$
 $$
 The first term yields a rational function for $n > 1$ or $\frac{B}{2}\ln(u^2 + a^2)$ for $n = 1$. The second term is resolved by the recursive reduction formula for $I_n(u/a)$.
 
-This decomposition reveals that every real rational function possesses an elementary primitive consisting exclusively of rational terms, logarithms of linear and quadratic factors, and arctangents of linear arguments: 
+This decomposition reveals that every real rational function possesses an elementary primitive consisting exclusively of rational terms, logarithms of linear and quadratic factors, and arctangents of linear arguments:
 $$
 \begin{gather}
 \textbf{Theorem: Ostrowsky's Rational Integral Criterion} \\[5mm]
@@ -269,11 +269,12 @@ $$
 # Transformation of Non-Rational and Trigonometric Classes
 
 ### Primitives of Rational Trigonometric Expressions: The Weierstrass Universal Substitution
-Integrands formulated as rational expressions of circular functions, $R(\sin x, \cos x)$, can be transformed into purely rational algebraic integrands through the *Weierstrass half-angle substitution*: 
+Integrands formulated as rational expressions of circular functions, $R(\sin x, \cos x)$, can be transformed into purely rational algebraic integrands through the *Weierstrass half-angle substitution*:
 $$
 \begin{gather}
 \textbf{Theorem: Weierstrass Universal Half-Angle Substitution} \\[5mm]
-\text{Let } R(u, v) \text{ be a rational function of two real variables. On any open interval } I_k = ((2k-1)\pi, (2k+1)\pi), \\[2mm]
+\text{Let } R(u, v) \text{ be a rational function of two real variables, } k \in \mathbb{Z}, \text{ and } I \subseteq I_k = ((2k-1)\pi, (2k+1)\pi) \\[2mm]
+\text{an open subinterval on which the denominator of } R(\sin x, \cos x) \text{ does not vanish. On } I, \\[2mm]
 \text{the substitution } t := \tan\left(\frac{x}{2}\right) \text{ transforms the trigonometric differential form into a rational fraction:} \\[3.5mm]
 \sin x = \frac{2t}{1 + t^2}, \quad \cos x = \frac{1 - t^2}{1 + t^2}, \quad dx = \frac{2 \, dt}{1 + t^2}, \\[3.5mm]
 \text{yielding the algebraic identity:} \\[3.5mm]
@@ -282,7 +283,7 @@ $$
 $$
 (see [[Proof of Weierstrass Universal Substitution Theorem]])
 
-The geometric underpinning of the Weierstrass substitution is the stereographic projection of the unit circle $u^2 + v^2 = 1$ from the point $(-1, 0)$ onto the vertical axis $u = 0$. Every ray through $(-1, 0)$ with slope $t$ intersects the unit circle at a unique point $(\cos x, \sin x)$:
+The geometric underpinning of the Weierstrass substitution is the stereographic projection of the unit circle $u^2 + v^2 = 1$ from the point $(-1, 0)$ onto the vertical axis $u = 0$. Every ray through $(-1, 0)$ with slope $t$ intersects the unit circle at a unique second point $(\cos x, \sin x)$:
 ```easy-tikz
 title $\text{Weierstrass Half-Angle Parameterization}$
 xlabel $u$
@@ -310,7 +311,7 @@ Although the substitution $t = \tan(x/2)$ is algebraically universal, it can inf
 3. If $R(-\sin x, -\cos x) = R(\sin x, \cos x)$ (even with respect to both signs simultaneously), the direct tangent substitution $t = \tan x$ rationalizes the integral with $\sin^2 x = \frac{t^2}{1+t^2}$, $\cos^2 x = \frac{1}{1+t^2}$, and $dx = \frac{dt}{1+t^2}$.
 
 ### Primitives of Quadratic Irrationals: The Euler Substitutions
-Integrals containing square roots of quadratic polynomials, $\int R(x, \sqrt{a x^2 + b x + c}) \, dx$, represent algebraic curves of genus zero. Such expressions can be rationalized by parameterizing the conic section $y^2 = a x^2 + b x + c$ through secant lines passing through a known point on the curve. This geometric construction produces the three *Euler substitutions*: 
+Integrals containing square roots of quadratic polynomials, $\int R(x, \sqrt{a x^2 + b x + c}) \, dx$, represent algebraic curves of genus zero. Such expressions can be rationalized by parameterizing the conic section $y^2 = a x^2 + b x + c$ through secant lines passing through a known point on the curve. This geometric construction produces the three *Euler substitutions*:
 $$
 \begin{gather}
 \textbf{Theorem: The Three Euler Substitutions for Quadratic Irrationals} \\[5mm]
@@ -331,11 +332,11 @@ x = \frac{a x_2 - x_1 t^2}{a - t^2}, \quad dx = \frac{2a(x_2 - x_1)t}{(a - t^2)^
 $$
 (see [[Proof of the Three Euler Substitutions for Quadratic Irrationals]])
 
-A fundamental question regarding algebraic integrability was resolved by Pafnuty Chebyshev: Under what conditions can an irrational differential binomial be integrated in terms of elementary functions?: 
+A fundamental question regarding algebraic integrability was resolved by Pafnuty Chebyshev: Under what conditions can an irrational differential binomial be integrated in terms of elementary functions?
 $$
 \begin{gather}
 \textbf{Theorem: Chebyshev's Differential Binomial Integration Criterion} \\[5mm]
-\text{Let } p, q, r \in \mathbb{Q} \text{ be rational numbers with } a, b \in \mathbb{R} \setminus \{0\}. \\[2mm]
+\text{Let } p, q, r \in \mathbb{Q} \text{ be rational numbers with } q \neq 0 \text{ and } a, b \in \mathbb{R} \setminus \{0\}. \\[2mm]
 \text{The differential binomial primitive:} \\[3.5mm]
 \int x^p (a + b x^q)^r \, dx \\[3.5mm]
 \text{is expressible in terms of elementary functions if and only if at least one of} \\[2mm]

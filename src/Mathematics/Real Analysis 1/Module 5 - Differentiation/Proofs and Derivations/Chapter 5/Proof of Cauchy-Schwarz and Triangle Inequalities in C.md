@@ -98,7 +98,7 @@ $$
 Applying step 14 to $\zeta = z \overline{w}$ gives:
 $$
 \begin{gather}
-\text{Re}(z \overline{w}) \le |z \overline{w}| = |z| |\overline{w}| = |z| |w| \tag{15}
+|\operatorname{Re}(z \overline{w})| \le |z \overline{w}| = |z| |\overline{w}| = |z| |w| \tag{15}
 \end{gather}
 $$
 Applying the inequality of step 15 to step 13 yields:
@@ -115,25 +115,25 @@ $$
 $$
 which establishes the direct triangle inequality.
 
-To prove the reverse triangle inequality, express $z$ as $z = (z - w) + w$. Applying step 9 gives:
+To prove the reverse triangle inequality, express $z$ as $z = (z - w) + w$. Applying step 17 gives:
 $$
 \begin{gather}
 |z| = |(z - w) + w| \le |z - w| + |w| \implies |z| - |w| \le |z - w| \tag{18}
 \end{gather}
 $$
-Similarly, express $w$ as $w = (w - z) + z$. Applying step 9 gives:
+Similarly, express $w$ as $w = (w - z) + z$. Applying step 17 gives:
 $$
 \begin{gather}
 |w| = |(w - z) + z| \le |w - z| + |z| \implies |w| - |z| \le |w - z| \tag{19}
 \end{gather}
 $$
-Because $|w - z| = |-(z - w)| = |-1| |z - w| = |z - w|$, step 12 is equivalent to:
+Because $|w - z| = |-(z - w)| = |-1| |z - w| = |z - w|$, step 19 is equivalent to:
 $$
 \begin{gather}
 -(|z| - |w|) \le |z - w| \tag{20}
 \end{gather}
 $$
-Combining step 11 and step 13 shows that both $|z| - |w|$ and $-(|z| - |w|)$ are bounded from above by $|z - w|$. Thus:
+Combining step 18 and step 20 shows that both $|z| - |w|$ and $-(|z| - |w|)$ are bounded from above by $|z - w|$. Thus:
 $$
 \begin{gather}
 ||z| - |w|| = \max\{|z| - |w|, \, -(|z| - |w|)\} \le |z - w| \tag{21}

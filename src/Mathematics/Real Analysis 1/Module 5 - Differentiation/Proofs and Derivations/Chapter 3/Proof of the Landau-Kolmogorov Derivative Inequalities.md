@@ -7,13 +7,13 @@ $$
 M_0 := \sup_{x \in I} |f(x)|, \qquad M_1 := \sup_{x \in I} |f'(x)|, \qquad M_2 := \sup_{x \in I} |f''(x)| \tag{1}
 \end{gather}
 $$
-Assume that $M_0 < \infty$ and $M_2 < \infty$. If $M_2 = 0$, then $f''(x) = 0$ for all $x \in I$, which implies that $f$ is an affine function: $f(x) = c_1 x + c_0$. Because $M_0 < \infty$, the only bounded affine functions on unbounded or non-degenerate domains are constant functions ($c_1 = 0$), whence $M_1 = 0$, and all bounds hold trivially. Thus, assume $M_2 > 0$ and $M_0 > 0$.
+Assume that $M_0 < \infty$ and $M_2 < \infty$. If $M_2 = 0$, then $f''(x) = 0$ for all $x \in I$, so $f(x) = c_1 x + c_0$. On $I = \mathbb{R}$, boundedness forces $c_1 = 0$ and $M_1 = 0$. (In Proposition 2, $M_2 > 0$ is assumed explicitly.) Thus, assume $M_2 > 0$ and $M_0 > 0$.
 
 ---
 # Proposition 1
 Let $I = \mathbb{R}$. Fix an arbitrary point $x \in \mathbb{R}$ and an arbitrary perturbation parameter $h > 0$. 
 
-Because $f$ is twice differentiable on $\mathbb{R}$, applying [[Proof of Lagrange's Form of the Taylor Remainder|Taylor's Formula with the Lagrange Remainder]] of order $n = 1$ on the intervals $[x, x + h]$ and $[x - h, x]$ yields:
+Because $f$ is twice differentiable on $\mathbb{R}$, applying [[Proof of Lagrange's Form of the Taylor Remainder|Taylor's Formula with the Lagrange Remainder]] (forward reference to next section of this chapter) of order $n = 1$ on the intervals $[x, x + h]$ and $[x - h, x]$ yields:
 $$
 \begin{gather}
 f(x + h) = f(x) + h f'(x) + \frac{h^2}{2} f''(\xi_1) \tag{2}
@@ -95,13 +95,13 @@ M_1 \le \sqrt{2 M_0 M_2} \tag{14}
 \end{gather}
 $$
 
-To prove sharpness of the constant $\sqrt{2}$, consider the periodic quadratic spline $f_0(x)$ obtained by integrating the square wave $s(x) = \operatorname{sgn}(\sin x)$ twice and shifting vertically such that $\sup |f_0| = 1$. The derivative achieves its maximum at the roots of $f_0$, attaining $|f_0'| = \sqrt{2}$, proving that the constant cannot be improved.
+To prove sharpness of the constant $\sqrt{2}$, consider the $C^1$ periodic quadratic spline $f_0(x)$ obtained by integrating $s(x) = \operatorname{sgn}(\sin x)$ twice and shifting vertically so $M_0 = \pi^2/8$ and $M_1 = \pi/2$ with $M_2 = 1$ (ratio $M_1 / \sqrt{M_0 M_2} = \sqrt{2}$). Standard mollification of $s$ yields $C^2(\mathbb{R})$ functions whose ratios $M_1 / \sqrt{M_0 M_2}$ converge to $\sqrt{2}$, proving that the constant cannot be improved.
 
 ---
 # Proposition 2
-Let $I \subseteq \mathbb{R}$ be an interval of length $|I| \ge 2\sqrt{M_0/M_2}$. Fix an arbitrary point $x \in I$. 
+Let $I \subseteq \mathbb{R}$ be an interval of length $|I| \ge 4\sqrt{M_0/M_2}$ with $M_0, M_2 < \infty$ and $M_2 > 0$. Fix an arbitrary point $x \in I$.
 
-Because $|I| \ge 2\sqrt{M_0/M_2}$, there exists at least one direction (either positive or negative) in which a perturbation $h := 2\sqrt{M_0/M_2}$ remains within the interval $I$. Without loss of generality, suppose $[x, x + h] \subseteq I$ (if only $[x - h, x] \subseteq I$, the identical argument applies using left-sided perturbations).
+Because $|I| \ge 2h$ with $h := 2\sqrt{M_0/M_2}$, for every $0 < h' < h$ at least one of $[x, x + h']$ or $[x - h', x]$ lies inside $I$ (and letting $h' \to h^-$ recovers the bound at $h$, avoiding open-endpoint issues). Without loss of generality, suppose $[x, x + h'] \subseteq I$ (if only $[x - h', x] \subseteq I$, the identical argument applies using left-sided perturbations).
 
 Applying [[Proof of Lagrange's Form of the Taylor Remainder|Taylor's Formula with the Lagrange Remainder]] of order 1 on $[x, x + h]$:
 $$
@@ -142,32 +142,27 @@ M_1 \le 2\sqrt{M_0 M_2} \tag{20}
 \end{gather}
 $$
 
-To prove sharpness of the constant $2$, consider the interval $I = [0, 2]$ and the quadratic function $f(x) = \frac{1}{2}x^2 - 1$. Here $M_0 = \sup_{x \in [0, 2]} |\frac{1}{2}x^2 - 1| = 1$, $M_2 = \sup |f''(x)| = 1$, and $|I| = 2 = 2\sqrt{1/1}$. The derivative is $f'(x) = x$, whose supremum is $M_1 = f'(2) = 2$. Computing $2\sqrt{M_0 M_2} = 2\sqrt{1 \times 1} = 2$, which coincides identically with $M_1$.
+For the sharpness of the constant $2$ on the shorter threshold $|I| \ge 2\sqrt{M_0/M_2}$ (and asymptotically on $[0, \infty)$), consider the interval $I = [0, 2]$ and the quadratic function $f(x) = \frac{1}{2}x^2 - 1$. Here $M_0 = \sup_{x \in [0, 2]} |\frac{1}{2}x^2 - 1| = 1$, $M_2 = \sup |f''(x)| = 1$, and $|I| = 2 = 2\sqrt{1/1}$. The derivative is $f'(x) = x$, whose supremum is $M_1 = f'(2) = 2 = 2\sqrt{M_0 M_2}$.
 
 ---
 # Proposition 3
-Let $f \in C^p(\mathbb{R})$ with $M_0, M_p < \infty$. For every intermediate index $k \in \{1, 2, \dots, p - 1\}$, the norm $M_k$ is bounded by:
-$$
-\begin{gather}
-M_k \le 2^{\frac{k(p-k)}{2}} M_0^{1 - \frac{k}{p}} M_p^{\frac{k}{p}} \tag{21}
-\end{gather}
-$$
+Let $f \in C^p(\mathbb{R})$ with $M_k := \sup_{x \in \mathbb{R}} |f^{(k)}(x)|$ and $M_0, M_p < \infty$. If $M_p = 0$, then $f$ is a polynomial of degree $< p$, hence constant by $M_0 < \infty$, so $M_k = 0$. Assume $M_p > 0$.
 
-The proof proceeds by induction on $p \ge 2$. For $p = 2$, the only intermediate index is $k = 1$. The exponent of $2$ is $\frac{1(2-1)}{2} = \frac{1}{2}$, and the power factors are $M_0^{1 - 1/2} M_2^{1/2} = \sqrt{M_0 M_2}$. Step 21 reduces to:
+First, establish uniform finiteness of all intermediate norms $M_1, \dots, M_{p-1} < \infty$: for any $x \in \mathbb{R}$, Taylor's formula with Lagrange remainder at $x + j$ for $j = 1, \dots, p - 1$ yields the $(p - 1) \times (p - 1)$ linear system
+$$
+\sum_{k=1}^{p-1} \frac{j^k}{k!} f^{(k)}(x) = f(x + j) - f(x) - \frac{j^p}{p!} f^{(p)}(\xi_j), \qquad j = 1, \dots, p - 1,
+$$
+whose coefficient matrix is a scaled nonsingular Vandermonde matrix (independent of $x$). Inverting this matrix expresses each $f^{(k)}(x)$ as a fixed linear combination of quantities uniformly bounded by $2M_0 + \frac{j^p}{p!}M_p$, proving $M_k < \infty$ for all $1 \le k < p$. Given $M_k < \infty$, let $a_k := \log_2 M_k$. Proposition 1 applied to $g := f^{(k-1)}$ yields:
 $$
 \begin{gather}
-M_1 \le 2^{1/2} M_0^{1/2} M_2^{1/2} = \sqrt{2 M_0 M_2} \tag{22}
+M_k \le \sqrt{2 M_{k-1} M_{k+1}} \iff a_k \le \frac{1}{2}(a_{k-1} + a_{k+1}) + \frac{1}{2} \tag{23}
 \end{gather}
 $$
-which was established identically in Proposition 1.
-
-Assume that step 21 holds for all functions in $C^m(\mathbb{R})$ with $m < p$. Applying Proposition 1 to the derivative $g := f^{(k-1)}$ for twice-differentiable $g$:
+Equivalently, the sequence $c_k := a_k + \frac{k^2}{2}$ is discrete-convex on $\{0, 1, \dots, p\}$ since $c_k \le \frac{1}{2}(c_{k-1} + c_{k+1})$ (as $\frac{1}{2}((k-1)^2 + (k+1)^2) - k^2 = 1$, so $\frac{1}{2}((k-1)^2/2 + (k+1)^2/2) - k^2/2 = \frac{1}{2}$). By discrete convexity, for every $1 \le k < p$:
 $$
-\begin{gather}
-M_k \le \sqrt{2 M_{k-1} M_{k+1}} \tag{23}
-\end{gather}
+a_k + \frac{k^2}{2} \le \left(1 - \frac{k}{p}\right) a_0 + \frac{k}{p}\left(a_p + \frac{p^2}{2}\right) \implies a_k \le \left(1 - \frac{k}{p}\right) a_0 + \frac{k}{p} a_p + \frac{k(p - k)}{2}
 $$
-Iterating this logarithmic convexity relation across the sequence of intermediate derivatives $M_1, M_2, \dots, M_{p-1}$ and solving the resulting recurrence establishes step 21 for all $1 \le k < p$.
+Exponentiating base $2$ establishes step 21 for all $1 \le k < p$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

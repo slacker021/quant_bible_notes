@@ -95,13 +95,19 @@ g'(0) = \lim_{h \to 0} \frac{g(h) - g(0)}{h} = 0 \tag{13}
 $$
 Thus, $g$ is differentiable at $x = 0$ with derivative $g'(0) = 0$.
 
-Second, consider any non-zero point $x \neq 0$. In an open neighborhood of $x$ avoiding the origin, $g$ is the product of the differentiable monomial $x \mapsto x^2$ and the differentiable composite function $x \mapsto \sin(1/x)$. Computing the derivative via the product rule and chain rule yields:
+Second, consider any non-zero point $x \neq 0$. For $0 < |h| < |x|$, $x + h \neq 0$, and adding and subtracting $x^2 \sin(1/(x+h))$ in the difference quotient yields:
 $$
 \begin{gather}
-g'(x) = \frac{d}{dx}\big(x^2\big) \sin\left(\frac{1}{x}\right) + x^2 \frac{d}{dx}\left(\sin\left(\frac{1}{x}\right)\right) = 2x \sin\left(\frac{1}{x}\right) + x^2 \cos\left(\frac{1}{x}\right) \left(-\frac{1}{x^2}\right) \tag{14}
+\frac{g(x + h) - g(x)}{h} = (2x + h)\sin\left(\frac{1}{x+h}\right) + x^2 \frac{\sin\left(\frac{1}{x+h}\right) - \sin\left(\frac{1}{x}\right)}{h} \tag{14}
 \end{gather}
 $$
-Simplifying step 14 gives:
+Applying the sum-to-product identity $\sin A - \sin B = 2\cos\frac{A+B}{2}\sin\frac{A-B}{2}$ with $\frac{1}{x+h} - \frac{1}{x} = \frac{-h}{x(x+h)}$ gives:
+$$
+\begin{gather}
+\frac{\sin\left(\frac{1}{x+h}\right) - \sin\left(\frac{1}{x}\right)}{h} = -\frac{1}{x(x+h)} \cos\left(\frac{2x+h}{2x(x+h)}\right) \frac{\sin\left(\frac{-h}{2x(x+h)}\right)}{\frac{-h}{2x(x+h)}}
+\end{gather}
+$$
+Because $\lim_{h \to 0} \frac{-h}{2x(x+h)} = 0$ (with $\frac{-h}{2x(x+h)} \neq 0$ for $h \neq 0$), the fundamental limit $\lim_{t \to 0} \frac{\sin t}{t} = 1$ together with continuity of $\sin$ and $\cos$ yields, as $h \to 0$:
 $$
 \begin{gather}
 g'(x) = 2x \sin\left(\frac{1}{x}\right) - \cos\left(\frac{1}{x}\right) \tag{15}

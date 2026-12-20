@@ -55,7 +55,7 @@ $$
 \psi(z) := \sum_{k=0}^\infty c_{m+k} (z - z_0)^k = c_m + c_{m+1}(z - z_0) + c_{m+2}(z - z_0)^2 + \cdots \tag{7}
 \end{gather}
 $$
-By the properties of power series, $\psi$ is continuous on $B(z_0, r)$, and its value at the center is:
+For any $z \in B(z_0, r) \setminus \{z_0\}$, multiplying $\psi(z)$ by $(z - z_0)^m \neq 0$ recovers the convergent tail $\sum_{n=m}^\infty c_n(z - z_0)^n$, so $\psi$ has radius of convergence at least $r$ and is therefore continuous on $B(z_0, r)$, with center value:
 $$
 \begin{gather}
 \psi(z_0) = c_m \neq 0 \tag{8}
@@ -85,7 +85,7 @@ $$
 c_n = 0, \quad \forall n \in \mathbb{N} \cup \{0\} \tag{11}
 \end{gather}
 $$
-Substituting step 11 into step 3 demonstrates that $h(z) = 0$ identically for all $z \in B(z_0, r)$.
+Substituting step 11 into step 3 demonstrates that $h(z) = 0$ identically for all $z \in B(z_0, r)$. In particular, for two convergent power series $f(z) = \sum_{n=0}^\infty a_n (z - z_0)^n$ and $g(z) = \sum_{n=0}^\infty b_n (z - z_0)^n$ on $B_R(z_0)$ agreeing on a set with accumulation point $z_0$, setting $c_n := a_n - b_n$ immediately yields $a_n = b_n$ for all $n \ge 0$ and $f(z) = g(z)$ for all $z \in B_R(z_0)$.
 
 ---
 # Global Propagation via Domain Connectedness

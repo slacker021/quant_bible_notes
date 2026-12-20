@@ -76,9 +76,9 @@ Step 10 states that the vectors $(x_1^p, \dots, x_n^p)$ and $(y_1^q, \dots, y_n^
 # Proposition 2
 Suppose that $p < 1$ with $p \neq 0$.
 
-Because $\frac{1}{p} + \frac{1}{q} = 1$, the conjugate exponent $q = \frac{p}{p - 1}$ has the opposite sign to $p - 1$, so $p$ and $q$ cannot both be greater than 1. Specifically, when $p \in (0, 1)$, $q < 0$; when $p < 0$, $0 < q < 1$.
+Because $\frac{1}{p} + \frac{1}{q} = 1$, $p$ and $q$ cannot both be greater than $1$. Specifically, when $p \in (0, 1)$, $q = \frac{p}{p-1} < 0$; when $p < 0$, $0 < q < 1$.
 
-Assume that $x_i > 0$ and $y_i > 0$ for all $i \in \{1, \dots, n\}$. Applying [[Proof of Young's Conjugate Inequality|Proposition 2 of Young's Conjugate Inequality]] for $p < 1$ yields the reversed inequality:
+By hypothesis for Part 2, $x_i > 0$ and $y_i > 0$ for all $i \in \{1, \dots, n\}$. Applying [[Proof of Young's Conjugate Inequality|Proposition 2 of Young's Conjugate Inequality]] for $p < 1$ yields the reversed inequality:
 $$
 \begin{gather}
 a_i^{1/p} b_i^{1/q} \ge \frac{a_i}{p} + \frac{b_i}{q} \tag{11}

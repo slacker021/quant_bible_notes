@@ -2,7 +2,7 @@
 dg-publish: true
 ---
 # Algebraic Differentiation
-[[Chapter 1 - Differentiable Functions|Differentiability was formulated through the lens of local linear approximation]]: a real-valued mapping is differentiable at an anchor point if its local increment decomposes into a continuous linear transformation and a remainder term that decays strictly faster than the perturbation of the argument. While the difference quotient provides the formal definition of this property, evaluating limits of incremental ratios for every composite, rational, or transcendental mappingis computationally prohibitive and  inefficient.
+[[Chapter 1 - Differentiable Functions|Differentiability was formulated through the lens of local linear approximation]]: a real-valued mapping is differentiable at an anchor point if its local increment decomposes into a continuous linear transformation and a remainder term that decays strictly faster than the perturbation of the argument. While the difference quotient provides the formal definition of this property, evaluating limits of incremental ratios for every composite, rational, or transcendental mapping is computationally prohibitive and inefficient.
 
 The calculus of differentiation overcomes this limitation by recognizing that the differential operator respects the algebraic structures of the underlying function spaces. When endowed with pointwise addition and multiplication, the collection of differentiable functions constitutes an associative and commutative algebra over the real field $\mathbb{R}$. 
 
@@ -70,7 +70,7 @@ The equation of step 4 reveals that the differential operator acts on the ring o
 >(x^{k+1})' = (x)' x^k + x (x^k)' = 1 \cdot x^k + x \big(k x^{k-1}\big) = (k + 1)x^k \tag{5}
 >\end{gather}
 >$$
->By the [[Proof that Induction Works|principle of induction]], the power rule holds for all positive integers:
+>By [[Proof that Induction Works|induction]], the power rule holds for all positive integers:
 >$$
 >\begin{gather}
 >\frac{d}{dx} x^n = n x^{n-1}, \quad \forall n \in \mathbb{N} \tag{6}
@@ -126,14 +126,14 @@ $$
 \text{and let } f: E \to \mathbb{R} \text{ be a differentiable function on } E. \text{ Then:} \\[2mm]
 1. \text{ If } f \text{ is an even function } (f(-x) = f(x)), \text{ its derivative } f' \text{ is an odd function } (f'(-x) = -f'(x)). \\[2mm]
 2. \text{ If } f \text{ is an odd function } (f(-x) = -f(x)), \text{ its derivative } f' \text{ is an even function } (f'(-x) = f'(x)). \\[2mm]
-3. \text{ If } E \text{ is an open interval containing } 0, \text{ then } f' \text{ is odd if and only if } f \text{ is even.}
+3. \text{ If } E \text{ is an open interval containing } 0, \text{ then } f' \text{ is odd if and only if } f \text{ is even (using MVT, proved in Ch. 3).}
 \end{gather}
 $$
 (see [[Proof of Parity Alternation Under Differentiation]])
 
 ---
 # Composition, Inversion, and Structural Transformations
-While arithmetic operations account for linear and rational interactions, the vast majority of physical and financial models involve the nested nesting of dependencies: a quantity $z$ depends on an intermediate state $y$, which itself is driven by an underlying coordinate $x$.
+While arithmetic operations account for linear and rational interactions, the vast majority of physical and financial models involve the nesting of dependencies: a quantity $z$ depends on an intermediate state $y$, which itself is driven by an underlying coordinate $x$.
 
 ### The Carathéodory Formulation of Differentiability
 The standard limit definition of differentiability involves division by the increment $h$, which complicates proofs of the chain rule when the intermediate function exhibits stagnation ($\Delta y = 0$ for non-zero $\Delta x$). In 1950, Constantin Carathéodory introduced an elegant reformulation that circumvents this division entirely:
@@ -156,7 +156,7 @@ $$
 \textbf{Proposition: Higher-Order Smoothness of the Carathéodory Factor} \\[5mm]
 \text{Let } f: U(x_0) \to \mathbb{R} \text{ be defined on a neighborhood of } x_0, \text{ and suppose that} \\[2mm]
 f(x) - f(x_0) = \phi(x)(x - x_0) \\[2mm]
-\text{for some function } \phi: U(x_0) \to \mathbb{R}. \text{ If } \phi \in C^{n-1}(U(x_0)), \text{ then } f \text{ possesses an } n\text{-th order} \\[2mm]
+\text{for some function } \phi: U(x_0) \to \mathbb{R} \text{ and integer } n \ge 1. \text{ If } \phi \in C^{n-1}(U(x_0)), \text{ then } f \text{ possesses an } n\text{-th order} \\[2mm]
 \text{derivative } f^{(n)}(x_0) \text{ at } x_0, \text{ given by the formula:} \\[3.5mm]
 f^{(n)}(x_0) = n \, \phi^{(n-1)}(x_0)
 \end{gather}
@@ -415,9 +415,10 @@ Suppose that $y = y(x)$ is a differentiable function satisfying an algebraic ide
 $$
 \begin{gather}
 \textbf{Proposition: The Implicit Derivative} \\[5mm]
-\text{Let } x = x(t) \text{ and } y = y(t) \text{ be differentiable functions defined on an open neighborhood } U(t_0). \\[2mm]
-\text{Suppose that } x'(t_0) \neq 0. \text{ Then there exists a neighborhood } V(x_0) \text{ of } x_0 = x(t_0) \\[2mm]
-\text{on which the inverse function } t = t(x) \text{ is defined and differentiable, and the composite} \\[2mm]
+\text{Let } x = x(t) \text{ and } y = y(t) \text{ be defined on an open neighborhood } U(t_0) \text{ and differentiable at } t_0, \\[2mm]
+\text{with } x \text{ continuous and strictly monotone on } U(t_0) \text{ and } x'(t_0) \neq 0. \\[2mm]
+\text{Then there exists a neighborhood } V(x_0) \text{ of } x_0 = x(t_0) \text{ on which the inverse function } t = t(x) \\[2mm]
+\text{is defined and continuous (and differentiable at } x_0\text{), and the composite} \\[2mm]
 \text{implicit function } y(x) := y(t(x)) \text{ is differentiable at } x_0 \text{ with derivative:} \\[3.5mm]
 y'_x(x_0) = \frac{y'_t(t_0)}{x'_t(t_0)}
 \end{gather}
@@ -438,7 +439,9 @@ As an illustration of the Leibniz product rule and vector chain rule applied to 
 $$
 \begin{gather}
 \textbf{Theorem: Conservation of Total Mechanical Energy in Gravitational Systems} \\[5mm]
-\text{Consider } n \text{ point masses } m_1, m_2, \dots, m_n > 0 \text{ in } \mathbb{R}^3 \text{ with positions } \vec{r}_i(t) \text{ governed by Newton's law:} \\[3.5mm]
+\text{Consider } n \ge 2 \text{ constant point masses } m_1, \dots, m_n > 0 \text{ in } \mathbb{R}^3 \text{ and constant } G > 0, \\[2mm]
+\text{with twice differentiable trajectories } \vec{r}_i: I \to \mathbb{R}^3 \text{ on an open interval } I \subseteq \mathbb{R} \\[2mm]
+\text{satisfying } \vec{r}_i(t) \neq \vec{r}_j(t) \text{ for all } i \neq j, \ t \in I, \text{ and governed by Newton's law:} \\[3.5mm]
 m_i \frac{d^2 \vec{r}_i}{dt^2} = -G \sum_{j \neq i} \frac{m_i m_j}{\|\vec{r}_i - \vec{r}_j\|^3} (\vec{r}_i - \vec{r}_j) \\[3.5mm]
 \text{Define the total mechanical energy } E(t) := K(t) + U(t), \text{ where:} \\[2mm]
 K(t) := \frac{1}{2} \sum_{i=1}^n m_i \left\|\frac{d\vec{r}_i}{dt}\right\|^2, \quad U(t) := -\frac{1}{2} G \sum_{i=1}^n \sum_{j \neq i} \frac{m_i m_j}{\|\vec{r}_i - \vec{r}_j\|} \\[3.5mm]

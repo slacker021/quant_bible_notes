@@ -83,13 +83,13 @@ $$
 Multiplying step 11 by $|a_n| > 0$ gives:
 $$
 \begin{gather}
-|a_{n+1}| > |a_n|, \quad \forall n \geq N \tag{12}
+|a_{n+1}| > q|a_n|, \quad \forall n \geq N \tag{12}
 \end{gather}
 $$
 Inductively applying step 12 shows that for all $k \geq 0$:
 $$
 \begin{gather}
-|a_{N+k}| \geq q^k |a_N| > |a_N| > 0 \tag{13}
+|a_{N+k}| \geq q^k |a_N| \ge |a_N| > 0 \tag{13}
 \end{gather}
 $$
 Since $q > 1$, as $k \to \infty$, $q^k |a_N| \to \infty$. Thus:
@@ -109,9 +109,10 @@ $$
 \lim_{n \to \infty} \sqrt[n]{u_n} = L \tag{15}
 \end{gather}
 $$
-To verify step 15, let $\varepsilon > 0$ be arbitrary. Choose $N \in \mathbb{N}$ such that $L - \varepsilon < \frac{u_{k+1}}{u_k} < L + \varepsilon$ for all $k \geq N$. 
-
-Multiplying these inequalities for $k = N, N+1, \dots, n-1$ yields:
+To verify step 15, consider three cases for $L \in [0, +\infty]$:
+- If $L = +\infty$, for any $M > 0$ choose $N \in \mathbb{N}$ such that $\frac{u_{k+1}}{u_k} > M$ for all $k \ge N$. Multiplying for $k = N, \dots, n-1$ ($n > N$) gives $u_n > u_N M^{n-N}$, so $\sqrt[n]{u_n} > u_N^{1/n} M^{1-N/n} \to M$, whence $\liminf \sqrt[n]{u_n} \ge M$; since $M > 0$ is arbitrary, $\lim \sqrt[n]{u_n} = +\infty$.
+- If $L = 0$, for any $\varepsilon > 0$ choose $N$ with $0 < \frac{u_{k+1}}{u_k} < \varepsilon$ for $k \ge N$, yielding $0 < \sqrt[n]{u_n} < u_N^{1/n}\varepsilon^{1-N/n} \to \varepsilon$, whence $\lim \sqrt[n]{u_n} = 0$.
+- If $0 < L < +\infty$, choose any $0 < \varepsilon < L$ and $N \in \mathbb{N}$ such that $0 < L - \varepsilon < \frac{u_{k+1}}{u_k} < L + \varepsilon$ for all $k \geq N$. Multiplying these positive inequalities for $k = N, \dots, n-1$ ($n > N$) yields:
 $$
 \begin{gather}
 (L - \varepsilon)^{n-N} < \frac{u_n}{u_N} < (L + \varepsilon)^{n-N} \tag{16}

@@ -13,9 +13,9 @@ $$
 g(z) := \sum_{n=1}^\infty n c_n (z - z_0)^{n-1} \tag{2}
 \end{gather}
 $$
-By the [[Proof of Cauchy-Hadamard Derivative Invariance|Cauchy-Hadamard Derivative Invariance]], the differentiated series $g(z)$ has the exact same radius of convergence $R$, and hence defines a holomorphic function $g: B(z_0, R) \to \mathbb{C}$.
+By the [[Proof of Cauchy-Hadamard Derivative Invariance|Cauchy-Hadamard Derivative Invariance]], the differentiated series $g(z)$ has the exact same radius of convergence $R$, and hence defines a well-defined function $g: B_R(z_0) \to \mathbb{C}$.
 
-The goal is to prove that $f$ is complex-differentiable at every point $w \in B(z_0, R)$ and that its complex derivative satisfies $f'(w) = g(w)$. Without loss of generality, translate coordinates so that $w = 0$ (or equivalently consider the expansion centered at $z_0 = 0$ for notational clarity).
+The goal is to prove that $f$ is complex-differentiable at every point $w \in B_R(z_0)$ and that its complex derivative satisfies $f'(w) = g(w)$. Without loss of generality, center the expansion at $z_0 = 0$ via $\tilde{f}(\zeta) := f(z_0 + \zeta)$ (keeping $w \in B_R(0)$ arbitrary).
 
 ---
 # Algebraic Decomposition of the Difference Quotient

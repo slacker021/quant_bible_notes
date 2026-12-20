@@ -26,7 +26,7 @@ f'_+(x) = \lim_{h \to 0^+} \frac{f(x + h) - f(x)}{h} = \inf_{h > 0} \frac{f(x + 
 \end{gather}
 $$
 
-Similarly, the left difference quotient $\Delta_-(k) := \frac{f(x) - f(x - k)}{k}$ is a non-decreasing function of $k > 0$ (so it is non-increasing as $k \to 0^+$). By step 2, $\Delta_-(k)$ is bounded from above by $\frac{f(x + h) - f(x)}{h}$. Therefore, the supremum and limit as $k \to 0^+$ exists as a finite real number:
+Similarly, the left difference quotient $\Delta_-(k) := \frac{f(x) - f(x - k)}{k}$ is a non-increasing function of $k \in (0, x - a)$ (so it is non-decreasing as $k \to 0^+$). By step 2, $\Delta_-(k)$ is bounded from above by $\frac{f(x + h) - f(x)}{h}$. Therefore, the supremum and limit as $k \to 0^+$ exist as a finite real number:
 $$
 \begin{gather}
 f'_-(x) = \lim_{k \to 0^+} \frac{f(x) - f(x - k)}{k} = \sup_{k > 0} \frac{f(x) - f(x - k)}{k} \tag{4}

@@ -103,7 +103,7 @@ $$
 
 Step 13 proves that $\Psi = G \circ \varphi^{-1}$ is an antiderivative of $f$ on $I$. 
 
-Furthermore, the pullback mapping $\varphi^*$ induces a bijective linear isometry between the one-dimensional affine spaces of primitives:
+Furthermore, the pullback mapping $\varphi^*$ induces a bijective affine map (an isomorphism of one-dimensional affine spaces, preserving the constant-shift distance $d(F_1, F_2) = |F_1 - F_2|$, with two-sided inverse $\psi^*: G \mapsto G \circ \varphi^{-1}$) between the spaces of primitives:
 $$
 \begin{gather}
 \varphi^*: \int f(x) \, dx \longrightarrow \int f(\varphi(t))\varphi'(t) \, dt, \quad F \mapsto F \circ \varphi \tag{14}

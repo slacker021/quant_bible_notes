@@ -34,7 +34,7 @@ f'(-x) = \lim_{h \to 0} \frac{f(x - h) - f(x)}{h} \tag{4}
 \end{gather}
 $$
 
-Introduce the change of variable $k := -h$. As $h \to 0$, it follows that $k \to 0$ with $k \neq 0$. Substituting $h = -k$ into step 4 yields:
+Introduce the change of variable $k := -h$. By the symmetry of $E$, $-x + h \in E \iff x + k \in E$, and as $h \to 0$ it follows that $k \to 0$ with $k \neq 0$. Substituting $h = -k$ into step 4 yields:
 $$
 \begin{gather}
 \frac{f(x - h) - f(x)}{h} = \frac{f(x + k) - f(x)}{-k} = -\frac{f(x + k) - f(x)}{k} \tag{5}
@@ -79,7 +79,7 @@ $$
 \end{gather}
 $$
 
-Setting the increment variable $k := -h$, step 10 becomes:
+Setting the increment variable $k := -h$ (with $-x + h \in E \iff x + k \in E$ by symmetry of $E$), step 10 becomes:
 $$
 \begin{gather}
 -\frac{f(x - h) - f(x)}{h} = -\frac{f(x + k) - f(x)}{-k} = \frac{f(x + k) - f(x)}{k} \tag{11}
@@ -136,7 +136,7 @@ H'(x) = f'(x) + \big(-f'(x)\big) = 0, \quad \forall x \in E \tag{17}
 \end{gather}
 $$
 
-Because $E$ is an open connected interval and $H'(x) = 0$ identically throughout $E$, the Mean Value Theorem guarantees that $H(x)$ is constant on $E$:
+Because $E$ is an open connected interval and $H'(x) = 0$ identically throughout $E$, the Mean Value Theorem (proved in Chapter 3; forward reference) guarantees that $H(x)$ is constant on $E$:
 $$
 \begin{gather}
 H(x) = C, \quad \forall x \in E \tag{18}

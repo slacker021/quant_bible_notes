@@ -1,0 +1,16 @@
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.PrimitiveWellDefinedness
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.UniquenessOfPrimitives
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.InvarianceUnderDiffeomorphisms
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.DarbouxObstruction
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.LinearityOfPrimitives
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.ChangeOfVariablesIndefinite
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.IntegrationByPartsPrimitives
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.RecursiveQuadraticDenominators
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.PartialFractionDecompositionReal
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.OstrowskysRationalCriterion
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.WeierstrassUniversalSubstitution
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.EulerSubstitutionsQuadratic
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter6.ChebyshevsDifferentialBinomial
+
+set_option linter.style.header false
+set_option linter.style.longLine false

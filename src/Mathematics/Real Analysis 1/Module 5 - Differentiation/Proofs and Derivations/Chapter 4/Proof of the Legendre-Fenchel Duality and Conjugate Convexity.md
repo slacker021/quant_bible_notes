@@ -77,37 +77,13 @@ $$
 \end{gather}
 $$
 
-To prove the reverse inequality $f(x) \le (f^*)^*(x)$, let $x_0 \in I$. By [[Proof of Supporting Tangent Characterization of Convexity|The Supporting Tangent Characterization of Convexity]] (or the existence of a subgradient for convex continuous functions), there exists a slope $s \in \mathbb{R}$ such that:
+To prove the reverse inequality $f(x_0) \le (f^*)^*(x_0)$ for $x_0 \in I$: if $x_0 \in \operatorname{int}(I)$, then by the unilateral differential structure of convex functions, any slope $s \in [f'_-(x_0), f'_+(x_0)]$ satisfies:
 $$
 \begin{gather}
 f(x) \ge f(x_0) + s(x - x_0), \quad \forall x \in I \tag{11}
 \end{gather}
 $$
-Rearranging step 11 yields:
-$$
-\begin{gather}
-sx - f(x) \le sx_0 - f(x_0), \quad \forall x \in I \tag{12}
-\end{gather}
-$$
-Taking the supremum over all $x \in I$ on the left-hand side shows that $s \in I^*$ and:
-$$
-\begin{gather}
-f^*(s) = \sup_{x \in I} \big(sx - f(x)\big) \le sx_0 - f(x_0) \tag{13}
-\end{gather}
-$$
-Rearranging step 13 gives:
-$$
-\begin{gather}
-f(x_0) \le sx_0 - f^*(s) \tag{14}
-\end{gather}
-$$
-Because $s \in I^*$, the right-hand side of step 14 is bounded above by the supremum over all $t \in I^*$:
-$$
-\begin{gather}
-f(x_0) \le \sup_{t \in I^*} \big(tx_0 - f^*(t)\big) = (f^*)^*(x_0) \tag{15}
-\end{gather}
-$$
-Combining step 10 and step 15 establishes that $(f^*)^*(x) = f(x)$ for all $x \in I$, proving that $(f^*)^* \equiv f$.
+Rearranging yields $sx - f(x) \le sx_0 - f(x_0)$, so $s \in I^*$, $f^*(s) \le sx_0 - f(x_0)$, and hence $f(x_0) \le sx_0 - f^*(s) \le (f^*)^*(x_0)$. If $x_0$ is a finite left endpoint of $I$ (a right endpoint is symmetric), choose $x_n \in \operatorname{int}(I)$ with $x_n \to x_0^+$ and slopes $s_n \in [f'_-(x_n), f'_+(x_n)]$. Then $s_n \in I^*$ and $(f^*)^*(x_0) \ge s_n x_0 - f^*(s_n) \ge s_n x_0 - (s_n x_n - f(x_n)) = f(x_n) + (-s_n)(x_n - x_0)$. Because $s_n$ is non-decreasing in $x_n$, either $s_n \le 0$ for large $n$ (so $(f^*)^*(x_0) \ge f(x_n) \to f(x_0)$ by continuity of $f$) or $s_n$ is bounded below and converges to a finite limit $s$ satisfying $f(x) \ge f(x_0) + s(x - x_0)$ on $I$ (giving $s \in I^*$ and $(f^*)^*(x_0) \ge f(x_0)$ as above). Thus $(f^*)^*(x) = f(x)$ for all $x \in I$.
 
 ---
 # Proposition 4
@@ -135,7 +111,7 @@ $$
 $$
 possesses a unique solution, denoted by $x(t) \in I$.
 
-Furthermore, evaluating the second derivative (or inspecting the derivative's sign) reveals:
+Furthermore, inspecting the sign of $\theta_t'(x) = t - f'(x)$ reveals:
 $$
 \begin{gather}
 x < x(t) \implies f'(x) < t \implies \theta_t'(x) > 0 \tag{19}

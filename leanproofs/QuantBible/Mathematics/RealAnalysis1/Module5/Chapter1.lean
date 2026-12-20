@@ -1,0 +1,12 @@
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.UniquenessOfDifferential
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.EquivalenceDifferentiabilityDerivative
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.CaratheodoryDifferentiabilityCriterion
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.TwoSidedDerivativeEquivalence
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.DifferentiabilityImpliesContinuity
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.ModulatedSineFunctions
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.TangentLineBestLinearApproximation
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.CoordinateInvarianceOfTangency
+import QuantBible.Mathematics.RealAnalysis1.Module5.Chapter1.MasterCatalogElementaryDerivatives
+
+set_option linter.style.header false
+set_option linter.style.longLine false

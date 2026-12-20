@@ -69,7 +69,7 @@ Equality 8 contradicts the assumption that $f(x_0^-) \neq f(x_0^+)$.
 3. **Impossibility of Removable Discontinuities:**
 If $f$ has a removable discontinuity at $x_0$, then $\lim_{x \to x_0} f(x) = L \in \mathbb{R}$ exists, but $f(x_0) \neq L$. By the identical mean-value argument, $F'(x_0) = \lim_{x \to x_0} f(\xi_x) = L$, forcing $f(x_0) = L$, which is an immediate contradiction.
 
-Therefore, no function possessing a primitive can exhibit jump or removable discontinuities at any point of its domain. Any discontinuity of an antiderivative derivative must be an essential (oscillatory or infinite) discontinuity.
+Therefore, no function possessing a primitive can exhibit jump or removable discontinuities at any point of its domain. Any discontinuity of a derivative $f = F'$ on $I$ must be an essential (oscillatory, bounded or unbounded) discontinuity—infinite one-sided limits are likewise ruled out by the Mean-Value Theorem (since $\lim_{x \to x_0^\pm} f(x) = \pm\infty$ would force the difference quotient $\frac{F(x)-F(x_0)}{x-x_0} = f(\xi_x) \to \pm\infty$, contradicting finiteness of $F'(x_0) \in \mathbb{R}$).
 $$
 \begin{gather}
 \textbf{Q.E.D.}

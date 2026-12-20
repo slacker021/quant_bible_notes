@@ -16,7 +16,7 @@ $$
 In indefinite integral notation, this is expressed as:
 $$
 \begin{gather}
-W(x) = \int u'(x) v(x) \, dx \tag{2}
+W \in \int u'(x) v(x) \, dx \tag{2}
 \end{gather}
 $$
 
@@ -62,15 +62,12 @@ Q'(x) = \big( u'(x) v(x) + u(x) v'(x) \big) - u'(x) v(x) = u(x) v'(x) \quad \for
 \end{gather}
 $$
 
-Step 8 demonstrates that $Q$ is an antiderivative of the product $u(x) v'(x)$ on $I$. 
-
-Substituting step 2 and step 6 into this result establishes the integration by parts identity:
+Step 8 demonstrates that $Q = uv - W$ is an antiderivative of the product $u(x) v'(x)$ on $I$, establishing the inclusion $uv - \int u'(x)v(x)\,dx \subseteq \int u(x)v'(x)\,dx$ (since $W \in \int u'(x)v(x)\,dx$ was arbitrary). Conversely, for any $\tilde{Q} \in \int u(x)v'(x)\,dx$, set $\tilde{W} := uv - \tilde{Q}$. By linearity of differentiation and step 4, $\tilde{W}' = (u'v + uv') - uv' = u'v$, so $\tilde{W} \in \int u'(x)v(x)\,dx$ and $\tilde{Q} = uv - \tilde{W}$. This establishes the reverse inclusion and therefore the exact set equality:
 $$
 \begin{gather}
 \int u(x) v'(x) \, dx = u(x) v(x) - \int u'(x) v(x) \, dx \tag{9}
 \end{gather}
 $$
-meaning that the set of primitives on the left corresponds precisely to the difference between the function $u(x)v(x)$ and the set of primitives on the right.
 
 ---
 # Proposition 2

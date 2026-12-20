@@ -20,13 +20,7 @@ $$
 \end{gather}
 $$
 
-Extend the functions $f$ and $g$ to the half-open interval $[a, b)$ by defining their boundary values at $a$:
-$$
-\begin{gather}
-f(a) := 0 \quad \text{and} \quad g(a) := 0 \tag{3}
-\end{gather}
-$$
-By virtue of step 2, both extended functions $f$ and $g$ are continuous at $x = a$, and therefore continuous on $[a, x]$ for every $x \in (a, b)$. Furthermore, they are differentiable on the open subinterval $(a, x)$.
+If $a \in \mathbb{R}$ is finite, extend $f$ and $g$ to $[a, b)$ by setting $f(a) := 0$ and $g(a) := 0$. (If $a = -\infty$, substitute $t := -1/x \to 0^+$, reducing to finite endpoint $0$ by the Chain Rule.) By step 2, both extended functions are continuous on $[a, x]$ and differentiable on $(a, x)$ for every $x \in (a, b)$.
 
 Let $x \in (a, b)$ be an arbitrary point. Applying [[Proof of Cauchy's Generalized Finite-Increment Theorem|Cauchy's Generalized Finite-Increment Theorem]] to $f$ and $g$ on the interval $[a, x]$ guarantees the existence of an intermediate point $\xi \in (a, x)$ such that:
 $$
@@ -67,15 +61,15 @@ $$
 \end{gather}
 $$
 
-### Subcase 2A
-Let $\varepsilon > 0$ be given. Because $\lim_{x \to a^+} \frac{f'(x)}{g'(x)} = A$, there exists a point $c \in (a, b)$ such that for all $t \in (a, c)$:
+### Subcase 2A ($A \in \mathbb{R}$ finite)
+Let $\varepsilon > 0$ be given. Because $\lim_{x \to a^+} \frac{f'(x)}{g'(x)} = A$ and $\lim_{x \to a^+} |g(x)| = \infty$, there exists $c \in (a, b)$ such that for all $t \in (a, c)$:
 $$
 \begin{gather}
 \left| \frac{f'(t)}{g'(t)} - A \right| < \frac{\varepsilon}{2} \iff A - \frac{\varepsilon}{2} < \frac{f'(t)}{g'(t)} < A + \frac{\varepsilon}{2} \tag{9}
 \end{gather}
 $$
 
-Now choose any $x \in (a, c)$. Applying [[Proof of Cauchy's Generalized Finite-Increment Theorem|Cauchy's Generalized Finite-Increment Theorem]] on the interval $[x, c]$ guarantees the existence of an intermediate point $\xi \in (x, c) \subset (a, c)$ such that:
+Now choose any $x \in (a, c)$ close enough to $a^+$ that $g(x) \neq 0$ (possible since $|g(x)| \to \infty$). Applying [[Proof of Cauchy's Generalized Finite-Increment Theorem|Cauchy's Generalized Finite-Increment Theorem]] on the interval $[x, c]$ guarantees the existence of an intermediate point $\xi \in (x, c) \subset (a, c)$ such that:
 $$
 \begin{gather}
 \frac{f(x) - f(c)}{g(x) - g(c)} = \frac{f'(\xi)}{g'(\xi)} \tag{10}
@@ -96,9 +90,11 @@ $$
 $$
 Because $c$ is fixed and $\lim_{x \to a^+} |g(x)| = \infty$, the terms $\frac{g(c)}{g(x)} \to 0$ and $\frac{f(c)}{g(x)} \to 0$ as $x \to a^+$. 
 
-Define the factor $\mu(x) := 1 - \frac{g(c)}{g(x)}$ and $\nu(x) := \frac{f(c)}{g(x)}$. Then $\lim_{x \to a^+} \mu(x) = 1$ and $\lim_{x \to a^+} \nu(x) = 0$. 
-
-Shrinking the neighborhood $(a, c)$ to $(a, c_0)$ if necessary, for all $x \in (a, c_0)$ the deviations are sufficiently small that step 11 and step 12 imply:
+Define $Q(x) := \frac{f(x) - f(c)}{g(x) - g(c)}$, $\mu(x) := 1 - \frac{g(c)}{g(x)}$, and $\nu(x) := \frac{f(c)}{g(x)}$. Then $\frac{f(x)}{g(x)} - A = (Q(x) - A) + Q(x)(\mu(x) - 1) + \nu(x)$, and by the triangle inequality:
+$$
+\left|\frac{f(x)}{g(x)} - A\right| \le |Q(x) - A| + |Q(x)|\,|\mu(x) - 1| + |\nu(x)|.
+$$
+Since $|Q(x) - A| < \frac{\varepsilon}{2}$ (so $|Q(x)| \le |A| + \frac{\varepsilon}{2}$), $\mu(x) \to 1$, and $\nu(x) \to 0$ as $x \to a^+$, shrinking $(a, c)$ to $(a, c_0)$ ensures the right-hand side is $< \varepsilon$ for all $x \in (a, c_0)$:
 $$
 \begin{gather}
 \left| \frac{f(x)}{g(x)} - A \right| < \varepsilon, \quad \forall x \in (a, c_0) \tag{13}
@@ -112,7 +108,7 @@ $$
 $$
 
 ### Subcase 2B
-If $A = +\infty$, for any $M > 0$, there exists $c \in (a, b)$ such that $\frac{f'(t)}{g'(t)} > 2M$ for all $t \in (a, c)$. For any $x \in (a, c)$, Cauchy's theorem gives $\frac{f(x) - f(c)}{g(x) - g(c)} = \frac{f'(\xi)}{g'(\xi)} > 2M$. Multiplying by $\left(1 - \frac{g(c)}{g(x)}\right) \to 1$ and adding $\frac{f(c)}{g(x)} \to 0$ ensures that $\frac{f(x)}{g(x)} > M$ for all $x$ sufficiently close to $a^+$. Hence $\lim_{x \to a^+} \frac{f(x)}{g(x)} = +\infty$. An identical argument with $-f$ establishes the case $A = -\infty$.
+If $A = +\infty$, for any $M > 0$, there exists $c \in (a, b)$ such that $\frac{f'(t)}{g'(t)} > 2M$ for all $t \in (a, c)$. For any $x \in (a, c)$ sufficiently close to $a^+$ that $g(x) \neq 0$, $1 - \frac{g(c)}{g(x)} > \frac{3}{4} > 0$, and $\left|\frac{f(c)}{g(x)}\right| < \frac{M}{2}$, Cauchy's theorem gives $\frac{f(x) - f(c)}{g(x) - g(c)} = \frac{f'(\xi)}{g'(\xi)} > 2M$, and hence $\frac{f(x)}{g(x)} > 2M \cdot \frac{3}{4} - \frac{M}{2} = M$. Hence $\lim_{x \to a^+} \frac{f(x)}{g(x)} = +\infty$. An identical argument with $-f$ establishes the case $A = -\infty$.
 $$
 \begin{gather}
 \textbf{Q.E.D.}

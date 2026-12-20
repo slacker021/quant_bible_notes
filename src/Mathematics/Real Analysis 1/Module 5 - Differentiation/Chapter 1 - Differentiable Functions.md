@@ -75,7 +75,7 @@ Whenever the limit of step 7 exists as a finite real number, the affine polynomi
 # Pointwise Differentiability and the Differential
 
 ### Domain Topology and the Necessity of Accumulation Points
- [[Chapter 1 - Basic Definition of Continuity|Continuity holds vacuously]] at every isolated point $a \in E \setminus E'$ of a domain, because a sufficiently small neighborhood contains no other domain points to contradict the proximity condition. 
+[[Chapter 1 - Basic Definition of Continuity|Continuity holds vacuously]] at every isolated point $a \in E \setminus E'$ of a domain, because a sufficiently small neighborhood contains no other domain points to contradict the proximity condition. 
 
 For differentiability, such vacuous behavior is intolerable. Constructing a rate of change requires forming a difference quotient, which in turn requires evaluating the function at points $x \in E$ distinct from $x_0$. Consequently, differentiability is defined strictly at points $x_0 \in E$ that are *accumulation points*—limit points—of $E$:
 $$
@@ -183,7 +183,7 @@ $$
 >[!warning]+ Warning: The Functional Nature of Differentials
 >It is a common pedagogical error to confuse the differential $df(x_0)$ with a specific numerical value. The differential $df(x_0)$ is an operator: it accepts an argument $h$ and produces the linear estimate of the functional change. 
 >
->The symbol $dx$ appearing in $df(x) = f'(x)dx$ is not a scalar multiplier tending to zero, but the canonical dual basis element of $\mathcal{L}(\mathbb{R}, \mathbb{R})$ that projects every tangent displacement onto itself. Vis a-vis, the variable $x$ in $dx$ refers to the variable of the function being differentiated. 
+>The symbol $dx$ appearing in $df(x) = f'(x)dx$ is not a scalar multiplier tending to zero, but the canonical dual basis element of $\mathcal{L}(\mathbb{R}, \mathbb{R})$ that projects every tangent displacement onto itself. Specifically, the variable $x$ in $dx$ refers to the variable of the function being differentiated. 
 
 ---
 # The Derivative and the Multi-Faceted Equivalence Architecture
@@ -260,10 +260,11 @@ The bilateral derivative exists if and only if both semi-derivatives exist and c
 $$
 \begin{gather}
 \textbf{Proposition: Two-Sided Derivative Equivalence} \\[5mm]
-\text{Let } x_0 \text{ be an interior point of } E \subseteq \mathbb{R}. \\[2mm]
+\text{Let } f: E \to \mathbb{R} \text{ and let } x_0 \text{ be an interior point of } E \subseteq \mathbb{R}. \\[2mm]
 \text{The bilateral derivative } f'(x_0) \text{ exists if and only if both one-sided derivatives} \\[2mm]
 f'_-(x_0) \text{ and } f'_+(x_0) \text{ exist and are equal:} \\[3.5mm]
-f'(x_0) \in \mathbb{R} \iff f'_-(x_0) = f'_+(x_0) = f'(x_0).
+f'(x_0) \in \mathbb{R} \iff \big(f'_-(x_0), f'_+(x_0) \in \mathbb{R} \text{ and } f'_-(x_0) = f'_+(x_0)\big), \\[2mm]
+\text{in which case } f'(x_0) = f'_-(x_0) = f'_+(x_0).
 \end{gather}
 $$
 (see [[Proof of the Two-Sided Derivative Equivalence]])
@@ -395,7 +396,7 @@ The rigorous definition of tangency is formulated through the concept of *order 
 $$
 \begin{gather}
 \textbf{Theorem: Tangent Line as the Unique Best Linear Approximation} \\[5mm]
-\text{Let } E \subseteq \mathbb{R} \text{ be an open neighborhood of } x_0, \text{ and let } f: E \to \mathbb{R} \text{ be continuous at } x_0. \\[2mm]
+\text{Let } E \subseteq \mathbb{R} \text{ be an open neighborhood of } x_0, \text{ and let } f: E \to \mathbb{R} \text{ be differentiable at } x_0. \\[2mm]
 \text{Among all affine functions of the form } L(x) := c_0 + c_1(x - x_0), \text{ there exists a unique choice} \\[2mm]
 \text{of coefficients that achieves contact of order at least one with } f \text{ at } x_0\text{:} \\[3.5mm]
 f(x) - L(x) = o(x - x_0) \quad \text{as } x \to x_0 \\[3.5mm]
@@ -436,7 +437,7 @@ $$
 Whether a particle's trajectory is parametrized as $(x(t), y(t))$ or transformed under a rotated Cartesian basis $(x', y')$, the resulting geometric tangent vector aligns with the identical physical direction.
 
 ---
-#  Some Useful Derivates
+# Some Useful Derivatives
 
 The [[Chapter 2 - Limits of Functions|three fundamental trigonometric identities]] can be "flipped" to reveal their reciprocals: 
 $$
@@ -448,25 +449,25 @@ $$
 \text{on their respective maximal domains by the reciprocal identities:} \\[3.5mm]
 \text{1. \textit{Trigonometric Cosecant}: } \csc(x) := \frac{1}{\sin(x)} \quad \left(x \in \mathbb{R} \setminus \{n\pi \mid n \in \mathbb{Z}\}\right) \\[3.5mm]
 \text{2. \textit{Trigonometric Secant}: } \sec(x) := \frac{1}{\cos(x)} \quad \left(x \in \mathbb{R} \setminus \left\{\frac{\pi}{2} + n\pi \ \middle|\ n \in \mathbb{Z}\right\}\right) \\[3.5mm]
-\text{3. \textit{Trigonometric Cotangent}: } \cot(x) := \frac{\cos(x)}{\sin(x)} = \frac{1}{\tan(x)} \quad \left(x \in \mathbb{R} \setminus \{n\pi \mid n \in \mathbb{Z}\}\right)
+\text{3. \textit{Trigonometric Cotangent}: } \cot(x) := \frac{\cos(x)}{\sin(x)} \quad \left(x \in \mathbb{R} \setminus \{n\pi \mid n \in \mathbb{Z}\}\right); \ \cot(x) = \frac{1}{\tan(x)} \text{ for } x \in \mathbb{R} \setminus \left\{\frac{n\pi}{2} \ \middle|\ n \in \mathbb{Z}\right\}
 \end{gather}
 $$
 
-It is with the three reciprocal trigonometric identities that the derivatives of each of the six trigonometric identities, along with three other important general derivatives, can be derived below: 
+It is with the three reciprocal trigonometric identities that the derivatives of each of the six trigonometric functions, along with three other important general derivatives, can be derived below: 
 $$
 \begin{gather}
 \textbf{Theorem: Master Catalog of Elementary Derivatives (Part 1)} \\[5mm]
 \text{The fundamental elementary functions admit the following} \\[2mm]\text{derivative formulas on their domains:} \\[3.5mm]
 \begin{align}
-\text{1. Monomials: } & \frac{d}{dx}\big(x^n\big) = n x^{n-1} \quad (n \in \mathbb{N}, \ x \in \mathbb{R}). \\[2mm]
+\text{1. Monomials: } & \frac{d}{dx}\big(x^n\big) = n x^{n-1} \quad (n \in \mathbb{N}^+, \ x \in \mathbb{R}), \quad \text{and } \frac{d}{dx}(1) = 0. \\[2mm]
 \text{2. General Power: } & \frac{d}{dx}\big(x^\alpha\big) = \alpha x^{\alpha-1} \quad (\alpha \in \mathbb{R}, \ x > 0). \\[2mm]
 \text{3. Natural Exponential: } & \frac{d}{dx}\big(e^x\big) = e^x \quad (x \in \mathbb{R}). \\[2mm]
 \text{4. Trigonometric Sine: } & \frac{d}{dx}\big(\sin x\big) = \cos x \quad (x \in \mathbb{R}). \\[2mm]
 \text{5. Trigonometric Cosine: } & \frac{d}{dx}\big(\cos x\big) = -\sin x \quad (x \in \mathbb{R}). \\[2mm]
-\text{6. Trigonometric Tangent: } & \frac{d}{dx} \big(\tan x \big) = \sec^2(x) \quad \left( x \in \mathbb{R} \setminus \left(  \frac{\pi}{2} + n\pi \right), \text{ where n } \in \mathbb{Z} \right) \\[2mm]
-\text{7. Trigonometric Cosecant: } & \frac{d}{dx} \big(\csc x \big) = - \csc(x)\cot(x) \quad (x \in \mathbb{R} \setminus   \pi n, \text{ where } n \in \mathbb{Z}) \\[2mm]
-\text{8. Trigonometric Secant: } & \frac{d}{dx} \big(\sec(x) \big) = \sec(x)\tan(x) \quad \left( x \in \mathbb{R} \setminus \left(  \frac{\pi}{2} + n\pi \right), \\[2mm] \text{ where } n \in \mathbb{Z} \right)  \\
-\text{9. Trigonometric Contangent: } & \frac{d}{dx} \big(\cot(x)\big) = -\csc^2(x) \quad (x \in \mathbb{R} \setminus   \pi n, \text{ where } n \in \mathbb{Z})
+\text{6. Trigonometric Tangent: } & \frac{d}{dx} \big(\tan x \big) = \sec^2(x) \quad \left( x \in \mathbb{R} \setminus \left\{ \frac{\pi}{2} + n\pi \ \middle|\ n \in \mathbb{Z} \right\} \right) \\[2mm]
+\text{7. Trigonometric Cosecant: } & \frac{d}{dx} \big(\csc x \big) = - \csc(x)\cot(x) \quad \left( x \in \mathbb{R} \setminus \{ n\pi \mid n \in \mathbb{Z} \} \right) \\[2mm]
+\text{8. Trigonometric Secant: } & \frac{d}{dx} \big(\sec(x) \big) = \sec(x)\tan(x) \quad \left( x \in \mathbb{R} \setminus \left\{ \frac{\pi}{2} + n\pi \ \middle|\ n \in \mathbb{Z} \right\} \right) \\
+\text{9. Trigonometric Cotangent: } & \frac{d}{dx} \big(\cot(x)\big) = -\csc^2(x) \quad \left( x \in \mathbb{R} \setminus \{ n\pi \mid n \in \mathbb{Z} \} \right)
 \end{align}
 \end{gather}
 $$

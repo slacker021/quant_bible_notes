@@ -92,7 +92,7 @@ $$
 The polynomial $P(x)$ is thus uniquely determined.
 
 # Theorem 2
-Suppose now that $f$ possesses $n$ derivatives at $x_0$. By virtue of [[Proof of the Local Taylor Formula with Peano Remainder|The Local Taylor Formula with Peano Remainder]], the Taylor polynomial:
+Suppose now that $E$ contains an interval around $x_0$ (two-sided or one-sided), $n \ge 1$, and $f: E \to \mathbb{R}$ possesses $n$ derivatives at $x_0$. By virtue of [[Proof of the Local Taylor Formula with Peano Remainder|The Local Taylor Formula with Peano Remainder]], the Taylor polynomial:
 $$
 \begin{gather}
 T_n(x) := \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k \tag{14}

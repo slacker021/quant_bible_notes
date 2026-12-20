@@ -1,14 +1,14 @@
 ---
 dg-publish: true
 ---
-Let $f$ have continuous derivatives up to order $(n + 2)$ in an open neighborhood $U(x_0)$ of $x_0 \in \mathbb{R}$, and suppose that the $(n + 2)$-th derivative at the center is non-zero:
+Let $f$ have continuous derivatives up to order $(n + 2)$ (with $n \in \mathbb{N}_0$) in an open interval $I = (x_0 - \delta, x_0 + \delta)$ centered at $x_0 \in \mathbb{R}$, and suppose that the $(n + 2)$-th derivative at the center is non-zero:
 $$
 \begin{gather}
 f^{(n+2)}(x_0) \neq 0 \tag{1}
 \end{gather}
 $$
 
-Let $x \in U(x_0) \setminus \{x_0\}$, and define the non-zero displacement $h := x - x_0 \neq 0$. By definition, the Taylor remainder of order $n$ associated with the Taylor polynomial $P_n(x_0; x)$ is:
+Let $x \in I \setminus \{x_0\}$, and define the non-zero displacement $h := x - x_0 \neq 0$. By definition, the Taylor remainder of order $n$ associated with the Taylor polynomial $P_n(x_0; x)$ is:
 $$
 \begin{gather}
 r_n(x_0; x) := f(x) - \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} h^k \tag{2}
@@ -22,7 +22,7 @@ r_n(x_0; x) = \frac{f^{(n+1)}\big(x_0 + \theta(x) h\big)}{(n + 1)!} h^{n+1} \tag
 \end{gather}
 $$
 
-Because $f \in C^{n+2}(U(x_0))$, the derivative function $g(t) := f^{(n+1)}(t)$ is continuously differentiable on $U(x_0)$, with derivative $g'(t) = f^{(n+2)}(t)$. Applying the first-order Taylor expansion with Peano remainder to $g$ at the point $x_0$:
+Because $f \in C^{n+2}(I)$, the derivative function $g(t) := f^{(n+1)}(t)$ is differentiable at $x_0$, with derivative $g'(x_0) = f^{(n+2)}(x_0)$. By the definition of differentiability at $x_0$:
 $$
 \begin{gather}
 g(x_0 + \Delta) = g(x_0) + g'(x_0) \Delta + o(\Delta) \quad \text{as } \Delta \to 0 \tag{4}
@@ -48,7 +48,7 @@ r_n(x_0; x) = \frac{f^{(n+1)}(x_0)}{(n + 1)!} h^{n+1} + \frac{f^{(n+2)}(x_0)}{(n
 \end{gather}
 $$
 
-On the other hand, expanding the function $f(x) = f(x_0 + h)$ to order $(n + 1)$ with Peano remainder via [[Proof of the Local Taylor Formula with Peano Remainder|The Local Taylor Formula with Peano Remainder]]:
+On the other hand, applying [[Proof of Lagrange's Form of the Taylor Remainder|Lagrange's Form of the Taylor Remainder]] at order $(n + 1)$ gives some $\eta(x) \in (0, 1)$ with $r_{n+1}(x_0; x) = \frac{f^{(n+2)}(x_0 + \eta(x)h)}{(n+2)!} h^{n+2}$. By continuity of $f^{(n+2)}$ at $x_0$, $f^{(n+2)}(x_0 + \eta(x)h) = f^{(n+2)}(x_0) + o(1)$ as $h \to 0$, so:
 $$
 \begin{gather}
 f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} h^k + \frac{f^{(n+1)}(x_0)}{(n + 1)!} h^{n+1} + \frac{f^{(n+2)}(x_0)}{(n + 2)!} h^{n+2} + o(h^{n+2}) \tag{8}
@@ -75,31 +75,16 @@ $$
 \end{gather}
 $$
 
-Dividing step 11 by the non-zero monomial $h^{n+2}$:
+Dividing step 11 by the non-zero quantity $\frac{f^{(n+2)}(x_0)}{(n + 1)!} h^{n+2}$:
 $$
 \begin{gather}
-\frac{f^{(n+2)}(x_0)}{(n + 1)!} \theta(x) + o(1) = \frac{f^{(n+2)}(x_0)}{(n + 2)!} + o(1) \tag{12}
+\theta(x) = \frac{(n + 1)!}{(n + 2)!} + o(1) = \frac{1}{n + 2} + o(1) \quad \text{as } x \to x_0 \tag{12}
 \end{gather}
 $$
-
-Taking the limit in step 12 as $h \to 0$ (which corresponds to $x \to x_0$):
+which establishes both the existence and value of the limit:
 $$
 \begin{gather}
-\frac{f^{(n+2)}(x_0)}{(n + 1)!} \lim_{x \to x_0} \theta(x) = \frac{f^{(n+2)}(x_0)}{(n + 2)!} \tag{13}
-\end{gather}
-$$
-
-Because $f^{(n+2)}(x_0) \neq 0$ by step 1, dividing both sides of step 13 by $f^{(n+2)}(x_0)$ yields:
-$$
-\begin{gather}
-\frac{1}{(n + 1)!} \lim_{x \to x_0} \theta(x) = \frac{1}{(n + 2)!} \tag{14}
-\end{gather}
-$$
-
-Multiplying step 14 by $(n + 1)!$ produces the final asymptotic limit:
-$$
-\begin{gather}
-\lim_{x \to x_0} \theta(x) = \frac{(n + 1)!}{(n + 2)!} = \frac{(n + 1)!}{(n + 2)(n + 1)!} = \frac{1}{n + 2} \tag{15}
+\lim_{x \to x_0} \theta(x) = \frac{1}{n + 2} \tag{15}
 \end{gather}
 $$
 $$

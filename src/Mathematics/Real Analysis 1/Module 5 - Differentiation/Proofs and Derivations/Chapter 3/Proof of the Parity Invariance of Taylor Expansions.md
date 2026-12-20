@@ -12,26 +12,13 @@ f(-x) = f(x), \quad \forall x \in (-r, r) \tag{1}
 \end{gather}
 $$
 
-By virtue of [[Proof of Parity Alternation Under Differentiation|Parity Alternation Under Differentiation]], differentiating an even function reverses parity, producing an odd function, while differentiating an odd function produces an even function. By mathematical induction on the derivative order $m \le n$:
+By [[Proof of the Local Taylor Formula with Peano Remainder|The Local Taylor Formula with Peano Remainder]], the Taylor polynomial $P_n(0; x) := \sum_{m=0}^n \frac{f^{(m)}(0)}{m!} x^m$ satisfies $f(x) - P_n(0; x) = o(x^n)$ as $x \to 0$. Substituting $-x$ for $x$ and using the even symmetry $f(-x) = f(x)$ yields $f(x) - P_n(0; -x) = o((-x)^n) = o(x^n)$ as $x \to 0$. By [[Proof of the Uniqueness of Asymptotic Polynomials|Uniqueness of Asymptotic Polynomials]], $P_n(0; -x) = P_n(0; x)$ identically:
 $$
 \begin{gather}
-f^{(m)}(-x) = (-1)^m f^{(m)}(x), \quad \forall x \in (-r, r) \tag{2}
+\sum_{m=0}^n (-1)^m \frac{f^{(m)}(0)}{m!} x^m = \sum_{m=0}^n \frac{f^{(m)}(0)}{m!} x^m \tag{2}
 \end{gather}
 $$
-
-Let $m = 2k + 1 \le n$ be an arbitrary odd integer. Substituting $m = 2k + 1$ into step 2:
-$$
-\begin{gather}
-f^{(2k+1)}(-x) = (-1)^{2k+1} f^{(2k+1)}(x) = -f^{(2k+1)}(x) \tag{3}
-\end{gather}
-$$
-Evaluating step 3 at the origin $x = 0$:
-$$
-\begin{gather}
-f^{(2k+1)}(0) = -f^{(2k+1)}(0) \tag{4}
-\end{gather}
-$$
-Adding $f^{(2k+1)}(0)$ to both sides of step 4:
+Equating coefficients of $x^{2k+1}$ for any odd integer $0 \le 2k + 1 \le n$ gives $-\frac{f^{(2k+1)}(0)}{(2k+1)!} = \frac{f^{(2k+1)}(0)}{(2k+1)!}$, and hence:
 $$
 \begin{gather}
 2 f^{(2k+1)}(0) = 0 \implies f^{(2k+1)}(0) = 0 \tag{5}
@@ -73,26 +60,13 @@ f(-x) = -f(x), \quad \forall x \in (-r, r) \tag{10}
 \end{gather}
 $$
 
-By [[Proof of Parity Alternation Under Differentiation|Parity Alternation Under Differentiation]], differentiating an odd function produces an even function. By induction on $m \le n$:
+By [[Proof of the Local Taylor Formula with Peano Remainder|The Local Taylor Formula with Peano Remainder]], $f(x) - P_n(0; x) = o(x^n)$ as $x \to 0$. Substituting $-x$ and using the odd symmetry $f(-x) = -f(x)$ gives $f(x) - \big(-P_n(0; -x)\big) = o(x^n)$ as $x \to 0$. By [[Proof of the Uniqueness of Asymptotic Polynomials|Uniqueness of Asymptotic Polynomials]], $-P_n(0; -x) = P_n(0; x)$ identically:
 $$
 \begin{gather}
-f^{(m)}(-x) = (-1)^{m+1} f^{(m)}(x), \quad \forall x \in (-r, r) \tag{11}
+\sum_{m=0}^n (-1)^{m+1} \frac{f^{(m)}(0)}{m!} x^m = \sum_{m=0}^n \frac{f^{(m)}(0)}{m!} x^m \tag{11}
 \end{gather}
 $$
-
-Let $m = 2k \le n$ be an arbitrary even integer. Substituting $m = 2k$ into step 11:
-$$
-\begin{gather}
-f^{(2k)}(-x) = (-1)^{2k+1} f^{(2k)}(x) = -f^{(2k)}(x) \tag{12}
-\end{gather}
-$$
-Evaluating step 12 at the origin $x = 0$:
-$$
-\begin{gather}
-f^{(2k)}(0) = -f^{(2k)}(0) \tag{13}
-\end{gather}
-$$
-Adding $f^{(2k)}(0)$ to both sides of step 13:
+Equating coefficients of $x^{2k}$ for any even integer $0 \le 2k \le n$ gives $-\frac{f^{(2k)}(0)}{(2k)!} = \frac{f^{(2k)}(0)}{(2k)!}$, and hence:
 $$
 \begin{gather}
 2 f^{(2k)}(0) = 0 \implies f^{(2k)}(0) = 0 \tag{14}

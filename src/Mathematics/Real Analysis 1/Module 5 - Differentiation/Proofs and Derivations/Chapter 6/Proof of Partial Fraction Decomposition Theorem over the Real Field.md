@@ -149,7 +149,7 @@ $$
 Combining Propositions 1, 2, and 3 establishes the existence of the decomposition:
 $$
 \begin{gather}
-\frac{P_0(x)}{Q(x)} = \sum_{j=1}^r \sum_{\ell=1}^{m_j} \frac{A_{j,\ell}}{(x - a_j)^\ell} + \sum_{k=1}^s \sum_{r=1}^{n_k} \frac{B_{k,r} x + C_{k,r}}{(x^2 + p_k x + q_k)^r} \tag{21}
+\frac{P_0(x)}{Q(x)} = \sum_{j=1}^r \sum_{\ell=1}^{m_j} \frac{A_{j,\ell}}{(x - a_j)^\ell} + \sum_{k=1}^s \sum_{i=1}^{n_k} \frac{B_{k,i} x + C_{k,i}}{(x^2 + p_k x + q_k)^i} \tag{21}
 \end{gather}
 $$
 
@@ -170,7 +170,7 @@ $$
 Consider the linear subspace $W$ formed by all linear combinations of the simple partial fractions:
 $$
 \begin{gather}
-\mathcal{B} = \bigcup_{j=1}^r \left\{ \frac{1}{(x - a_j)^\ell} \right\}_{\ell=1}^{m_j} \cup \bigcup_{k=1}^s \left\{ \frac{x}{(x^2 + p_k x + q_k)^r}, \; \frac{1}{(x^2 + p_k x + q_k)^r} \right\}_{r=1}^{n_k} \tag{24}
+\mathcal{B} = \bigcup_{j=1}^r \left\{ \frac{1}{(x - a_j)^\ell} \right\}_{\ell=1}^{m_j} \cup \bigcup_{k=1}^s \left\{ \frac{x}{(x^2 + p_k x + q_k)^i}, \; \frac{1}{(x^2 + p_k x + q_k)^i} \right\}_{i=1}^{n_k} \tag{24}
 \end{gather}
 $$
 The number of elements in the family $\mathcal{B}$ is:

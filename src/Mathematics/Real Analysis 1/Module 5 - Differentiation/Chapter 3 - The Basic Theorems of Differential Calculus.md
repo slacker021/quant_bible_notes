@@ -142,7 +142,7 @@ $$
 \textbf{Proposition: Root Interlacing for Differentiable Polynomials} \\[5mm]
 \text{Let } P(x) \text{ be a non-constant polynomial with real coefficients. Then:} \\[2mm]
 1. \text{ Between any two consecutive real roots of } P(x), \text{ there exists an odd number} \\[2mm]
-\text{(and hence at least one) of real roots of its derivative } P'(x); \\[3.5mm]
+\text{(and hence at least one) of real roots of its derivative } P'(x), \text{ counted with algebraic multiplicity;} \\[3.5mm]
 2. \text{ If } x_0 \text{ is a root of } P(x) \text{ of multiplicity } m \ge 2, \text{ then } x_0 \text{ is a root of } P'(x) \\[2mm]
 \text{of multiplicity exactly } (m - 1); \\[3.5mm]
 3. \text{ If all roots of } P(x) \text{ are real and distinct, then all roots of } P'(x) \text{ are real, distinct,} \\[2mm]
@@ -248,7 +248,7 @@ $$
 >[!warning]+ Warning: The Essential Role of Domain Connectedness
 >The requirement that the domain $I$ be a connected interval is indispensable. If the domain consists of disconnected components, a vanishing derivative implies constancy only on each individual component, not across the entire domain.
 >
->For example, consider the signum function derivative on $E = \mathbb{R} \setminus \{0\} = (-\infty, 0) \cup (0, \infty)$ defined by $f(x) = \frac{x}{|x|}$. For all $x \neq 0$, $f(x)$ is locally constant, satisfying $f'(x) = 0$. However, $f(-1) = -1 \neq +1 = f(1)$; the function is not globally constant on $E$.
+>For example, consider the signum function on $E = \mathbb{R} \setminus \{0\} = (-\infty, 0) \cup (0, \infty)$ defined by $f(x) = \frac{x}{|x|}$. For all $x \neq 0$, $f(x)$ is locally constant, satisfying $f'(x) = 0$. However, $f(-1) = -1 \neq +1 = f(1)$; the function is not globally constant on $E$.
 
 This constancy identity establishes the uniqueness of *primitives* (antiderivatives): if two functions $f$ and $g$ possess identical derivatives on a connected interval $I$ ($f'(x) = g'(x)$ for all $x \in I$), then their difference has a derivative that vanishes identically: $(f - g)'(x) = 0$. Thus, $f$ and $g$ differ by an additive constant:
 $$
@@ -316,10 +316,10 @@ $$
 1. \text{ If } I = \mathbb{R} \text{ and } M_0, M_2 < \infty, \text{ then the first derivative is bounded by:} \\[2mm]
 M_1 \le \sqrt{2 M_0 M_2} \\[3.5mm]
 \text{where the constant } \sqrt{2} \text{ is sharp;} \\[3.5mm]
-2. \text{ If } I \text{ is any interval of length } |I| \ge 2\sqrt{M_0/M_2}, \text{ then:} \\[2mm]
+2. \text{ If } I \text{ is any interval of length } |I| \ge 4\sqrt{M_0/M_2} \text{ with } M_0, M_2 < \infty \text{ and } M_2 > 0, \text{ then:} \\[2mm]
 M_1 \le 2\sqrt{M_0 M_2} \\[3.5mm]
-\text{where the constant } 2 \text{ is sharp;} \\[3.5mm]
-3. \text{ More generally, if } f \in C^p(\mathbb{R}) \text{ with } M_0, M_p < \infty, \text{ then for all } 1 \le k < p: \\[2mm]
+\text{where the constant } 2 \text{ is sharp (and on } |I| \ge 2\sqrt{M_0/M_2} \text{ the same bound holds via two-endpoint Taylor);} \\[3.5mm]
+3. \text{ More generally, if } f \in C^p(\mathbb{R}) \text{ with } M_k := \sup_{x \in \mathbb{R}} |f^{(k)}(x)| \text{ and } M_0, M_p < \infty, \text{ then for all } 1 \le k < p: \\[2mm]
 M_k \le 2^{\frac{k(p-k)}{2}} M_0^{1 - \frac{k}{p}} M_p^{\frac{k}{p}}
 \end{gather}
 $$
@@ -438,7 +438,7 @@ A natural inquiry concerns the asymptotic location of the intermediate fraction 
 $$
 \begin{gather}
 \textbf{Proposition: Asymptotic Limit of the Taylor Intermediate Fraction} \\[5mm]
-\text{Let } f \text{ have continuous derivatives up to order } (n + 2) \text{ in a neighborhood of } x_0, \\[2mm]
+\text{Let } f \text{ have continuous derivatives up to order } (n + 2) \text{ (with } n \in \mathbb{N}_0\text{) in a neighborhood of } x_0, \\[2mm]
 \text{and suppose } f^{(n+2)}(x_0) \neq 0. \text{ In the Lagrange form of the remainder of order } n: \\[3.5mm]
 r_n(x_0; x) = \frac{f^{(n+1)}\big(x_0 + \theta(x)(x - x_0)\big)}{(n + 1)!} (x - x_0)^{n+1} \\[3.5mm]
 \text{the intermediate parameter } \theta(x) \in (0, 1) \text{ satisfies the limiting behavior:} \\[3.5mm]
@@ -460,7 +460,7 @@ When global bounds on $f^{(n+1)}$ are unavailable, but $f$ is known to possess $
 $$
 \begin{gather}
 \textbf{Theorem: The Local Taylor Formula with Peano Remainder} \\[5mm]
-\text{Let } E \subseteq \mathbb{R} \text{ have } x_0 \text{ as an accumulation point, and let } f: E \to \mathbb{R} \text{ possess derivatives} \\[2mm]
+\text{Let } E \subseteq \mathbb{R} \text{ be a non-degenerate interval containing } x_0, \text{ and let } f: E \to \mathbb{R} \text{ possess derivatives} \\[2mm]
 \text{up to order } n \ge 1 \text{ at } x_0. \text{ Then as } E \ni x \to x_0: \\[3.5mm]
 f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + o\big((x - x_0)^n\big)
 \end{gather}
@@ -471,9 +471,9 @@ Furthermore, this local asymptotic polynomial is unique:
 $$
 \begin{gather}
 \textbf{Theorem: Uniqueness of Asymptotic Polynomials} \\[5mm]
-\text{Let } E \subseteq \mathbb{R} \text{ with accumulation point } x_0, \text{ and suppose there exists a polynomial} \\[2mm]
-P_n(x) = \sum_{k=0}^n c_k (x - x_0)^k \text{ such that } f(x) - P_n(x) = o\big((x - x_0)^n\big) \text{ as } x \to x_0. \\[2mm]
-\text{Then } P_n(x) \text{ is uniquely determined; if } f \text{ has } n \text{ derivatives at } x_0, \text{ then:} \\[3.5mm]
+\text{Let } E \subseteq \mathbb{R} \text{ with accumulation point } x_0, \text{ let } f: E \to \mathbb{R}, \text{ let } n \in \mathbb{N}, \text{ and suppose there exists a polynomial} \\[2mm]
+P_n(x) = \sum_{k=0}^n c_k (x - x_0)^k \text{ such that } f(x) - P_n(x) = o\big((x - x_0)^n\big) \text{ as } E \ni x \to x_0. \\[2mm]
+\text{Then } P_n(x) \text{ is uniquely determined; if } E \text{ contains an interval around } x_0 \text{ and } f \text{ has } n \text{ derivatives at } x_0, \text{ then:} \\[3.5mm]
 c_k = \frac{f^{(k)}(x_0)}{k!}, \quad \forall k \in \{0, 1, \dots, n\}
 \end{gather}
 $$
@@ -484,11 +484,11 @@ The algebraic symmetries of functions impose strict structural constraints on th
 $$
 \begin{gather}
 \textbf{Proposition: Parity Invariance of Taylor Expansions} \\[5mm]
-\text{Let } f: (-r, r) \to \mathbb{R} \text{ be a function differentiable } n \text{ times at the origin } x_0 = 0. \\[2mm]
-1. \text{ If } f \text{ is an even function } (f(-x) = f(x)), \text{ then for all odd integers } 2k + 1 \le n: \\[2mm]
+\text{Let } f: (-r, r) \to \mathbb{R} \text{ (}r > 0\text{) be differentiable } n \in \mathbb{N}^+ \text{ times at the origin } x_0 = 0. \\[2mm]
+1. \text{ If } f \text{ is an even function } (f(-x) = f(x)), \text{ then for all odd integers } 0 \le 2k + 1 \le n: \\[2mm]
 f^{(2k+1)}(0) = 0 \\[2mm]
 \text{and its Taylor polynomial contains exclusively even powers of } x; \\[3.5mm]
-2. \text{ If } f \text{ is an odd function } (f(-x) = -f(x)), \text{ then for all even integers } 2k \le n: \\[2mm]
+2. \text{ If } f \text{ is an odd function } (f(-x) = -f(x)), \text{ then for all even integers } 0 \le 2k \le n: \\[2mm]
 f^{(2k)}(0) = 0 \\[2mm]
 \text{and its Taylor polynomial contains exclusively odd powers of } x.
 \end{gather}
@@ -496,15 +496,15 @@ $$
 (see [[Proof of the Parity Invariance of Taylor Expansions]])
 
 ### Higher-Order Finite Differences and Derivative Representation
-The finite differences of order $k$  are connected to continuum derivatives via the mean value theorem:
+The finite differences of order $k$ are connected to continuum derivatives via the mean value theorem:
 $$
 \begin{gather}
 \textbf{Proposition: Finite Differences and Differential Representation} \\[5mm]
-\text{Let } f \in C^{n-1}[a, b] \text{ with } f^{(n)} \text{ existing on } (a, b). \text{ Let } x_0, x_0 + nh \in [a, b]. \\[2mm]
+\text{Let } f \in C^{n-1}[a, b] \text{ with } f^{(n)} \text{ existing on } (a, b). \text{ Let } x_0, x_0 + nh \in [a, b] \text{ with } h \neq 0. \\[2mm]
 1. \text{ The } n\text{-th forward finite difference } \Delta^n f(x_0; h^n) \text{ admits the representation:} \\[3.5mm]
 \Delta^n f(x_0; h^n) = f^{(n)}(\xi) h^n \\[3.5mm]
-\text{for some intermediate point } \xi \text{ in the convex hull of } \{x_0, x_0 + h, \dots, x_0 + nh\}; \\[3.5mm]
-2. \text{ If } f^{(n)}(x_0) \text{ exists, then the } n\text{-th derivative is realized as the limit of finite differences:} \\[3.5mm]
+\text{for some } \xi \text{ in the interior of the convex hull of } \{x_0, x_0 + h, \dots, x_0 + nh\}; \\[3.5mm]
+2. \text{ If } x_0 \in (a, b) \text{ and } f^{(n)}(x_0) \text{ exists, then the } n\text{-th derivative is realized as the limit of finite differences:} \\[3.5mm]
 f^{(n)}(x_0) = \lim_{h \to 0} \frac{\Delta^n f(x_0; h^n)}{h^n}
 \end{gather}
 $$
@@ -515,7 +515,7 @@ Polynomial interpolation matches functional values and derivatives across multip
 $$
 \begin{gather}
 \textbf{Theorem: Hermite–Lagrange Interpolation Error Formula} \\[5mm]
-\text{Let } x_1 < x_2 < \dots < x_p \text{ be distinct points in an interval } I, \text{ let } n_1, \dots, n_p \in \mathbb{N} \text{ with} \\[2mm]
+\text{Let } x_1 < x_2 < \dots < x_p \text{ (}p \ge 1\text{) be distinct points in an interval } I, \text{ let } n_1, \dots, n_p \in \mathbb{N}^+ \text{ with} \\[2mm]
 \sum_{i=1}^p n_i = n, \text{ and let } f \in C^n(I). \text{ There exists a unique polynomial } H_{n-1}(x) \text{ of degree} \\[2mm]
 \le n - 1 \text{ satisfying } H_{n-1}^{(k)}(x_i) = f^{(k)}(x_i) \text{ for } 0 \le k < n_i \text{ and } 1 \le i \le p. \\[2mm]
 \text{For every } x \in I, \text{ there exists an intermediate point } \xi \text{ in the smallest interval containing} \\[2mm]
@@ -661,7 +661,7 @@ The local Taylor formula provides the most powerful tool in differential calculu
 ---
 # Visual Models of Fundamental Differential Theorems
 
-###  Classification of Local Extrema and Domain Topology
+### Classification of Local Extrema and Domain Topology
 
 ```easy-tikz
 show x from -1.929 to 4.5721 and y from -0.54 to 5.46

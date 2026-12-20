@@ -52,13 +52,13 @@ The geometric series $\sum_{n=0}^\infty q^n$ converges to $\frac{1}{1 - q} < \in
 
 ---
 # Uniform Convergence on Compact Subsets
-Let $K \subset B(z_0, R)$ be a compact subset of the open convergence disk. Because $K$ is compact and the distance function $z \mapsto |z - z_0|$ is continuous, the supremum of $|z - z_0|$ on $K$ is attained at some point in $K$. Hence:
+Let $K \subset B_R(z_0)$ be a compact subset of the open convergence disk. If $K = \emptyset$, uniform convergence on $K$ holds vacuously; thus assume $K \neq \emptyset$ (which implies $R > 0$). Because $K$ is compact and non-empty and the distance function $z \mapsto |z - z_0|$ is continuous, the supremum of $|z - z_0|$ on $K$ is attained at some point in $K$. Hence:
 $$
 \begin{gather}
 r_K := \sup_{z \in K} |z - z_0| < R \tag{7}
 \end{gather}
 $$
-Select a radius $\rho_0$ such that $r_K < \rho_0 < R$. Repeating the construction of step 5, there exists an index $N_0 \in \mathbb{N}$ such that $|c_n| \leq \rho_0^{-n}$ for all $n \geq N_0$. 
+Select a radius $\rho_0$ such that $r_K < \rho_0 < R$. Repeating the construction of step 5, there exists an index $N_0 \ge 1$ such that $|c_n| \leq \rho_0^{-n}$ for all $n \geq N_0$. 
 
 For every $z \in K$ and every $n \geq N_0$, the terms are uniformly bounded:
 $$
@@ -68,7 +68,7 @@ $$
 $$
 Because $0 \leq \frac{r_K}{\rho_0} < 1$, the terms $M_n := (r_K / \rho_0)^n$ form a convergent numerical geometric series $\sum_{n=0}^\infty M_n < \infty$. 
 
-By the Weierstrass $M$-test, the series $\sum_{n=0}^\infty c_n (z - z_0)^n$ converges uniformly and absolutely on $K$. Since every closed disk $\overline{B}(z_0, r) = \{z \in \mathbb{C} : |z - z_0| \leq r\}$ with $r < R$ is compact, uniform convergence holds on all closed subdisks strictly inside $B(z_0, R)$.
+By the Weierstrass $M$-test applied to the tail $\sum_{n=N_0}^\infty c_n(z - z_0)^n$ (and since finitely many initial terms do not affect uniform convergence), the series $\sum_{n=0}^\infty c_n (z - z_0)^n$ converges uniformly and absolutely on $K$. Since every closed disk $\overline{B}(z_0, r) = \{z \in \mathbb{C} : |z - z_0| \leq r\}$ with $r < R$ is compact, uniform convergence holds on all closed subdisks strictly inside $B_R(z_0)$.
 
 ### Exterior Divergence ($|z - z_0| > R$)
 Now consider a point $z \in \mathbb{C}$ such that $|z - z_0| > R$. If $R = \infty$, the exterior is empty, so assume $R < \infty$. 

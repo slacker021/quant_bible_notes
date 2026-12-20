@@ -117,7 +117,7 @@ $$
 (x_1 x_2 - y_1 y_2 + x_1 x_3 - y_1 y_3, \, x_1 y_2 + x_2 y_1 + x_1 y_3 + x_3 y_1) = z_1 \cdot z_2 + z_1 \cdot z_3 \tag{17}
 \end{gather}
 $$
-Therefore, $(\mathbb{C}, +, \cdot)$ satisfies all field axioms.
+Moreover, $1_{\mathbb{C}} = (1, 0) \neq (0, 0) = 0_{\mathbb{C}}$. Therefore, $(\mathbb{C}, +, \cdot)$ satisfies all field axioms.
 
 ---
 # Proposition 2
@@ -157,13 +157,13 @@ $$
 \lim_{n \to \infty} x_n = x^* \quad \text{and} \quad \lim_{n \to \infty} y_n = y^* \tag{22}
 \end{gather}
 $$
-Define $z^* := (x^*, y^*) \in \mathbb{C}$. For the given $\varepsilon > 0$, choose $N_1 \in \mathbb{N}$ such that $|x_n - x^*| < \frac{\varepsilon}{\sqrt{2}}$ for all $n \ge N_1$, and choose $N_2 \in \mathbb{N}$ such that $|y_n - y^*| < \frac{\varepsilon}{\sqrt{2}}$ for all $n \ge N_2$. Setting $N_0 := \max\{N_1, N_2\}$, for all $n \ge N_0$:
+Define $z_0 := (x^*, y^*) \in \mathbb{C}$. Now let $\varepsilon > 0$ be arbitrary. Choose $N_1 \in \mathbb{N}$ such that $|x_n - x^*| < \frac{\varepsilon}{\sqrt{2}}$ for all $n \ge N_1$, and choose $N_2 \in \mathbb{N}$ such that $|y_n - y^*| < \frac{\varepsilon}{\sqrt{2}}$ for all $n \ge N_2$. Setting $N_0 := \max\{N_1, N_2\}$, for all $n \ge N_0$:
 $$
 \begin{gather}
-|z_n - z^*| = \sqrt{(x_n - x^*)^2 + (y_n - y^*)^2} < \sqrt{\left(\frac{\varepsilon}{\sqrt{2}}\right)^2 + \left(\frac{\varepsilon}{\sqrt{2}}\right)^2} = \sqrt{\frac{\varepsilon^2}{2} + \frac{\varepsilon^2}{2}} = \varepsilon \tag{23}
+|z_n - z_0| = \sqrt{(x_n - x^*)^2 + (y_n - y^*)^2} < \sqrt{\left(\frac{\varepsilon}{\sqrt{2}}\right)^2 + \left(\frac{\varepsilon}{\sqrt{2}}\right)^2} = \sqrt{\frac{\varepsilon^2}{2} + \frac{\varepsilon^2}{2}} = \varepsilon \tag{23}
 \end{gather}
 $$
-Hence $\lim_{n \to \infty} z_n = z^*$ in $(\mathbb{C}, d)$. Because every Cauchy sequence in $\mathbb{C}$ converges to a limit in $\mathbb{C}$, the metric space $(\mathbb{C}, d)$ is complete.
+Hence $\lim_{n \to \infty} z_n = z_0$ in $(\mathbb{C}, d)$ (and the limit is unique because $(\mathbb{C}, d)$ is a metric space). Because every Cauchy sequence in $\mathbb{C}$ converges to a unique limit in $\mathbb{C}$, the metric space $(\mathbb{C}, d)$ is complete.
 $$
 \begin{gather}
 \textbf{Q.E.D.}
