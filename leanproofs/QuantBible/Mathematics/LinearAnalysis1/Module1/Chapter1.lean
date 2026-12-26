@@ -1,0 +1,2 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module1.Chapter1.AlgebraicPropertiesOfFn
+import QuantBible.Mathematics.LinearAnalysis1.Module1.Chapter1.PositiveIntegerExponentLawsInF

@@ -5,7 +5,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with add
 
 ---
 # Forward Direction
-Assume that $V_1 + \cdots + V_m$ is a direct sum. By definition of a direct sum, every element of $V_1 + \cdots + V_m$ can be written in exactly one way as a sum $v_1 + \cdots + v_m$ with $v_k \in V_k$ for $k = 1, \dots, m$. Because each $V_k$ [[Proof of Subspace Criterion for Unions of Subspaces|is a subspace]] of $V$, it follows that $0_V \in V_k$ for every $k \in \{1, \dots, m\}$, so repeated application of the additive identity axiom yields the representation:
+Assume that $V_1 + \cdots + V_m$ is a direct sum. By definition of a direct sum, every element of $V_1 + \cdots + V_m$ can be written in exactly one way as a sum $v_1 + \cdots + v_m$ with $v_k \in V_k$ for $k = 1, \dots, m$. Because each $V_k$ [[Proof of the Subspace Criterion|is a subspace]] of $V$, it follows that $0_V \in V_k$ for every $k \in \{1, \dots, m\}$, so repeated application of the additive identity axiom yields the representation:
 $$
 \begin{gather}
 0_V = 0_V + \cdots + 0_V \tag{1}
