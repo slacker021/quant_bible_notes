@@ -102,7 +102,7 @@ $$
 >U := \{p \in \mathcal{P}_3(\mathbb{R}) : p'(5) = 0\} \tag{1}
 >\end{gather}
 >$$
->By [[Proof of The Linearity of Differentiation|the linearity of differentation]] and [[Chapter 3 - Subspaces, Sums, and Direct Sums|the Subspace Criterion]], $U$ is a subspace of $\mathcal{P}_3(\mathbb{R})$. Consider the three polynomials $1$, $(x - 5)^2$, and $(x - 5)^3$ in $\mathcal{P}_3(\mathbb{R})$: their derivatives are $0$, $2(x - 5)$, and $3(x - 5)^2$, all of which vanish at $x = 5$, placing all three polynomials in $U$ by step 1. Suppose scalars $a, b, c \in \mathbb{R}$ satisfy:
+>By [[Proof of The Linearity of Differentiation|the linearity of differentiation]] and [[Chapter 3 - Subspaces, Sums, and Direct Sums|the Subspace Criterion]], $U$ is a subspace of $\mathcal{P}_3(\mathbb{R})$. Consider the three polynomials $1$, $(x - 5)^2$, and $(x - 5)^3$ in $\mathcal{P}_3(\mathbb{R})$: their derivatives are $0$, $2(x - 5)$, and $3(x - 5)^2$, all of which vanish at $x = 5$, placing all three polynomials in $U$ by step 1. Suppose scalars $a, b, c \in \mathbb{R}$ satisfy:
 >$$
 >\begin{gather}
 >a + b(x - 5)^2 + c(x - 5)^3 = 0 \tag{2}
@@ -173,7 +173,7 @@ $$
 # Dimension of Sums, Intersections, and Direct-Sum Decompositions
 
 ### Grassmann's Formula and the Set-Subspace Analogy
-T sum $V_1 + V_2$ of two subspaces was identified as the algebraic analog of the set union $S_1 \cup S_2$. Extending a basis of the intersection $V_1 \cap V_2$ separately to bases of $V_1$ and $V_2$ reveals that adding $\dim V_1 + \dim V_2$ counts every basis vector of $V_1 \cap V_2$ twice, yielding *Grassmann's formula* for the dimension of a sum of two subspaces:
+The sum $V_1 + V_2$ of two subspaces was identified as the algebraic analog of the set union $S_1 \cup S_2$. Extending a basis of the intersection $V_1 \cap V_2$ separately to bases of $V_1$ and $V_2$ reveals that adding $\dim V_1 + \dim V_2$ counts every basis vector of $V_1 \cap V_2$ twice, yielding *Grassmann's formula* for the dimension of a sum of two subspaces:
 $$
 \begin{gather}
 \textbf{Theorem: Dimension Formula for the Sum of Two Subspaces} \\[5mm]
@@ -321,7 +321,9 @@ $$
 >V_1 := \operatorname{span}((1, 0)), \qquad V_2 := \operatorname{span}((0, 1)), \qquad V_3 := \operatorname{span}((1, 1)) \tag{6}
 >\end{gather}
 >$$
->For step 6, $\dim V_1 = \dim V_2 = \dim V_3 = 1$, while every pairwise intersection and the triple intersection equal $\{(0, 0)\}$ and thus have dimension $0$. The naive inclusion-exclusion expression predicts $1 + 1 + 1 - 0 - 0 - 0 + 0 = 3$, which exceeds $\dim \mathbb{R}^2 = 2$. In fact, $V_1 + V_2 + V_3 = \mathbb{R}^2$ has dimension $2$. The set-theoretic proof fails because $(S_1 \cup S_2) \cap S_3 = (S_1 \cap S_3) \cup (S_2 \cap S_3)$ for sets, whereas $(V_1 + V_2) \cap V_3 = \mathbb{R}^2 \cap V_3 = V_3$ has dimension $1$ even though $(V_1 \cap V_3) + (V_2 \cap V_3) = \{0_{\mathbb{R}^2}\}$ has dimension $0$. Substituting into Symmetric Three-Subspace Dimension Identity correctly produces $3 - \frac{0 + 0 + 0}{3} - \frac{1 + 1 + 1}{3} = 2$.
+>For step 6, $\dim V_1 = \dim V_2 = \dim V_3 = 1$, while every pairwise intersection and the triple intersection equal $\{(0, 0)\}$ and thus have dimension $0$. The naive inclusion-exclusion expression predicts $1 + 1 + 1 - 0 - 0 - 0 + 0 = 3$, which exceeds $\dim \mathbb{R}^2 = 2$. In fact, $V_1 + V_2 + V_3 = \mathbb{R}^2$ has dimension $2$.
+>
+>The set-theoretic proof fails because $(S_1 \cup S_2) \cap S_3 = (S_1 \cap S_3) \cup (S_2 \cap S_3)$ for sets, whereas $(V_1 + V_2) \cap V_3 = \mathbb{R}^2 \cap V_3 = V_3$ has dimension $1$ even though $(V_1 \cap V_3) + (V_2 \cap V_3) = \{0_{\mathbb{R}^2}\}$ has dimension $0$. Substituting into Symmetric Three-Subspace Dimension Identity correctly produces $3 - \frac{0 + 0 + 0}{3} - \frac{1 + 1 + 1}{3} = 2$.
 
 ```easy-tikz
 title $\text{Failure of Inclusion-Exclusion in } \mathbb{R}^2$

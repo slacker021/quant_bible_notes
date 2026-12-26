@@ -37,9 +37,9 @@ In both cases, $v_k \in \operatorname{span}(v_1, \dots, v_{k-1})$.
 
 ---
 # Preservation of Span After Removing $v_k$
-Let $L'$ denote the list obtained from $v_1, \dots, v_m$ by removing $v_k$ (so $L' = ()$ when $m = 1$, and $L' = (v_1, \dots, v_{k-1}, v_{k+1}, \dots, v_m)$ when $m \ge 2$).
+Let $k \in \{1, \dots, m\}$ be any index satisfying $v_k \in \operatorname{span}(v_1, \dots, v_{k-1})$ (such as the index constructed above), and let $L'$ denote the list obtained from $v_1, \dots, v_m$ by removing $v_k$ (so $L' = ()$ when $m = 1$, and $L' = (v_1, \dots, v_{k-1}, v_{k+1}, \dots, v_m)$ when $m \ge 2$).
 
-- **Boundary Case $m = 1$ (Forcing $k = 1$):** By the $k = 1$ case above, $v_1 = 0_V$, while $L' = ()$. [[Proof of Elementary Arithmetic Properties of Vector Spaces|The zero-vector scaling property]] gives $a_1 v_1 = a_1 0_V = 0_V$ for all $a_1 \in \mathbb{F}$, so $\operatorname{span}(v_1) = \{0_V\}$. By [[Proof that Span is the Smallest Containing Subspace|the smallest-subspace characterization of span]], $\operatorname{span}(()) = \{0_V\}$, establishing $\operatorname{span}(L') = \operatorname{span}(v_1)$.
+- **Boundary Case $m = 1$ (Forcing $k = 1$):** By hypothesis, $v_1 \in \operatorname{span}(()) = \{0_V\}$, so $v_1 = 0_V$, while $L' = ()$. [[Proof of Elementary Arithmetic Properties of Vector Spaces|The zero-vector scaling property]] gives $a_1 v_1 = a_1 0_V = 0_V$ for all $a_1 \in \mathbb{F}$, so $\operatorname{span}(v_1) = \{0_V\}$. By [[Proof that Span is the Smallest Containing Subspace|the smallest-subspace characterization of span]], $\operatorname{span}(()) = \{0_V\}$, establishing $\operatorname{span}(L') = \operatorname{span}(v_1)$.
 - **General Case $m \ge 2$:** By [[Proof that Span is the Smallest Containing Subspace|the smallest-subspace characterization of span]], $\operatorname{span}(v_1, \dots, v_m)$ is a subspace of $V$ containing all entries of $v_1, \dots, v_m$ and therefore containing every entry of $L'$. Because $\operatorname{span}(L')$ is the [[Proof that Span is the Smallest Containing Subspace|smallest subspace containing all entries of $L'$]], it follows that:
 $$
 \begin{gather}
@@ -47,8 +47,8 @@ $$
 \end{gather}
 $$
 Conversely, [[Proof that Span is the Smallest Containing Subspace|the smallest-subspace characterization of span]] establishes that $\operatorname{span}(L')$ is a subspace of $V$ containing $v_j$ for every $j \in \{1, \dots, m\} \setminus \{k\}$. For the removed vector $v_k$:
-  - If $k = 1$, then $v_1 = 0_V$, and [[Proof of the Subspace Criterion|the subspace criterion]] guarantees $0_V \in \operatorname{span}(L')$.
-  - If $k \ge 2$, then every vector $v_1, \dots, v_{k-1}$ lies in $L' \subseteq \operatorname{span}(L')$, so [[Proof that Span is the Smallest Containing Subspace|the smallest-subspace property of span]] yields $\operatorname{span}(v_1, \dots, v_{k-1}) \subseteq \operatorname{span}(L')$; by step 4, $v_k \in \operatorname{span}(v_1, \dots, v_{k-1}) \subseteq \operatorname{span}(L')$.
+  - If $k = 1$, then by hypothesis $v_1 \in \operatorname{span}(()) = \{0_V\}$, so $v_1 = 0_V$, and [[Proof of the Subspace Criterion|the subspace criterion]] guarantees $0_V \in \operatorname{span}(L')$.
+  - If $k \ge 2$, then every vector $v_1, \dots, v_{k-1}$ lies in $L' \subseteq \operatorname{span}(L')$, so [[Proof that Span is the Smallest Containing Subspace|the smallest-subspace property of span]] yields $\operatorname{span}(v_1, \dots, v_{k-1}) \subseteq \operatorname{span}(L')$; by hypothesis, $v_k \in \operatorname{span}(v_1, \dots, v_{k-1}) \subseteq \operatorname{span}(L')$.
 
 Hence $\operatorname{span}(L')$ contains every vector $v_1, \dots, v_m$. Applying [[Proof that Span is the Smallest Containing Subspace|the smallest-subspace property of span]] once more gives:
 $$

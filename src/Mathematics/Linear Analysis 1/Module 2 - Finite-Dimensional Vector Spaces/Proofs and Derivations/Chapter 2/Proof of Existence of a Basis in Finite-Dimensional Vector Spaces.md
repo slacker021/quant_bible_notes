@@ -15,5 +15,5 @@ $$
 \operatorname{span}(v_1, \dots, v_n) = V \tag{1}
 \end{gather}
 $$
-(When $V \neq \{0_V\}$, necessarily $n \ge 1$, because $\operatorname{span}(()) = \{0_V\}$. Since [[Proof that Every Spanning List Contains a Basis|every spanning list contains a basis]], a sublist $B$ from the spanning list $v_1, \dots, v_n$ of step 1 (obtained by removing zero or more vectors from $v_1, \dots, v_n$) that is linearly independent and satisfies $\operatorname{span}(B) = V$. Therefore $B$ is a basis of $V$ can be extracted. 
+(When $V \neq \{0_V\}$, necessarily $n \ge 1$, because $\operatorname{span}(()) = \{0_V\}$.) Since [[Proof that Every Spanning List Contains a Basis|every spanning list contains a basis]], a sublist $B$ of the spanning list $v_1, \dots, v_n$ of step 1 (obtained by removing zero or more vectors from $v_1, \dots, v_n$) that is linearly independent and satisfies $\operatorname{span}(B) = V$ can be extracted. Therefore $B$ is a basis of $V$.
 $$\textbf{Q.E.D.}$$

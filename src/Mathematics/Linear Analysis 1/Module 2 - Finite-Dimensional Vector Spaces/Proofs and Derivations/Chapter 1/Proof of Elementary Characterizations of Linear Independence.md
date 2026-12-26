@@ -81,6 +81,8 @@ a_1 v_1 + \cdots + a_m v_m = c_1 v_{i_1} + \cdots + c_r v_{i_r} = c_1 u_1 + \cdo
 $$
 Because $v_1, \dots, v_m$ is linearly independent, step 7 forces $a_k = 0_{\mathbb{F}}$ for all $k \in \{1, \dots, m\}$. In particular, $c_j = a_{i_j} = 0_{\mathbb{F}}$ for every $j \in \{1, \dots, r\}$. Therefore $u_1, \dots, u_r$ is linearly independent.
 
+For the two consequences, let $w_1, \dots, w_m$ be any list in $V$. If $w_1, \dots, w_m$ contains $0_V$, so $w_p = 0_V$ for some $p \in \{1, \dots, m\}$, then removing all entries other than $w_p$ produces the length-$1$ sublist $w_p = 0_V$, which is linearly dependent by Proposition 2; by the contrapositive of sublist heredity, $w_1, \dots, w_m$ is linearly dependent. Similarly, if $w_1, \dots, w_m$ contains a repeated vector, so $w_p = w_q$ for some $1 \le p < q \le m$, then removing all entries other than $w_p$ and $w_q$ produces the length-$2$ sublist $w_p, w_q$; since $w_p = 1_{\mathbb{F}} w_q$, Proposition 2 implies that $w_p, w_q$ is linearly dependent, and the contrapositive of sublist heredity again implies that $w_1, \dots, w_m$ is linearly dependent.
+
 ---
 # Proposition 4
 Let $\lambda_1, \dots, \lambda_m \in \mathbb{F} \setminus \{0_{\mathbb{F}}\}$ be nonzero scalars. When $m = 0$, both $v_1, \dots, v_m$ and $\lambda_1 v_1, \dots, \lambda_m v_m$ equal the empty list $()$, which is linearly independent by definition, so the equivalence holds immediately.

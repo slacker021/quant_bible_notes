@@ -10,7 +10,9 @@ Resolving that structural need marks the transition into finite-dimensional line
 # Linear Combinations, Span, and Finite-Dimensional Spaces
 
 ### Lists of Vectors, Linear Combinations, and Span
- [[Chapter 1 - Scalar Fields and Coordinate Spaces|Previously]], elements of $\mathbb{F}^n$ were written as ordered lists of scalars surrounded by parentheses, such as $(2, -7, 8) \in \mathbb{F}^3$. When collecting multiple vectors from $V$—whose entries may themselves be tuples in $\mathbb{F}^n$, polynomials, or functions—surrounding the entire collection with an extra pair of parentheses creates visual clutter. Following standard convention, a *list of vectors* of finite length $m$ is written without outer parentheses, such as $(4, 1, 6), (9, 5, 7)$ for a list of length $2$ in $\mathbb{R}^3$. Combining the vectors in such a list through scalar multiplication and vector addition produces a *linear combination*, and collecting all such combinations yields the *span* of the list:
+[[Chapter 1 - Scalar Fields and Coordinate Spaces|Previously]], elements of $\mathbb{F}^n$ were written as ordered lists of scalars surrounded by parentheses, such as $(2, -7, 8) \in \mathbb{F}^3$. When collecting multiple vectors from $V$—whose entries may themselves be tuples in $\mathbb{F}^n$, polynomials, or functions—surrounding the entire collection with an extra pair of parentheses creates visual clutter. Following standard convention, a *list of vectors* of finite length $m$ is written without outer parentheses, such as $(4, 1, 6), (9, 5, 7)$ for a list of length $2$ in $\mathbb{R}^3$.
+
+Combining the vectors in such a list through scalar multiplication and vector addition produces a *linear combination*, and collecting all such combinations yields the *span* of the list:
 $$
 \begin{align}
 & \textbf{Definition: Linear Combination and Span of a List} \\[5mm]
@@ -663,7 +665,7 @@ $$
 >**Solution:**
 >
 >**Step 1: Linear Independence via Dominant-Pole Asymptotic Ratios:**
->Because $0 < r_j < 1$, [[Proof of Theorem About r and n|it can be confirmed that]]  $\lim_{k \to \infty} r_j^{k - 1} = 0$, so $e_{r_j} \in U_{\text{stab}}$. Suppose $c_1, \dots, c_m \in \mathbb{R}$ satisfy $c_1 e_{r_1} + \cdots + c_m e_{r_m} = 0_{\mathbb{R}^\infty}$, which states coordinatewise that:
+>Because $0 < r_j < 1$, [[Proof of Theorem About r and n|it can be confirmed that]] $\lim_{k \to \infty} r_j^{k - 1} = 0$, so $e_{r_j} \in U_{\text{stab}}$. Suppose $c_1, \dots, c_m \in \mathbb{R}$ satisfy $c_1 e_{r_1} + \cdots + c_m e_{r_m} = 0_{\mathbb{R}^\infty}$, which states coordinatewise that:
 >$$
 >\begin{gather}
 >c_1 r_1^{k - 1} + c_2 r_2^{k - 1} + \cdots + c_m r_m^{k - 1} = 0 \quad \text{for all } k \in \{1, 2, 3, \dots\} \tag{36}

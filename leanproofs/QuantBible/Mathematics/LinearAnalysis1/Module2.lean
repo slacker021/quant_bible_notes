@@ -1,0 +1,3 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module2.Chapter1
+import QuantBible.Mathematics.LinearAnalysis1.Module2.Chapter2
+import QuantBible.Mathematics.LinearAnalysis1.Module2.Chapter3
