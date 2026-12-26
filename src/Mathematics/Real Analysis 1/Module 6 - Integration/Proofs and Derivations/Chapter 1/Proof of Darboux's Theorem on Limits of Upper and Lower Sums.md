@@ -162,7 +162,7 @@ s(f; P_0) > \underline{I}(f) - \frac{\varepsilon}{2} \tag{21}
 \end{gather}
 $$
 
-With the same gauge threshold $\delta := \frac{\varepsilon}{4 (p - 1) M} > 0$ as in step 3, let $P$ be any partition of $[a, b]$ satisfying $\lambda(P) < \delta$, and form the common refinement $P^* = P \cup P_0$.
+If $p = 1$, then $P_0 = \{a, b\} \subseteq P$ for every partition $P$ of $[a, b]$, so by monotonicity under refinement, $\underline{I}(f) - \frac{\varepsilon}{2} < s(f; P_0) \le s(f; P) \le \underline{I}(f)$, and any $\delta > 0$ suffices. Assuming $p \ge 2$, define a fresh gauge threshold $\delta' := \frac{\varepsilon}{4 (p - 1) M} > 0$ using this partition's own $p$, let $P$ be any partition of $[a, b]$ satisfying $\lambda(P) < \delta'$, and form the common refinement $P^* = P \cup P_0$. Define $J_1, J_2$, the subsegments $\Delta_{i, r}^*$ ($r = 1, \dots, k_i$), and their lengths $\Delta x_{i, r}^*$ for this $P_0$ and $P^*$ analogously to Part 1, so that $|J_2| \le p - 1$ and $\sum_{i \in J_2} \Delta x_i < (p - 1) \delta'$.
 
 By the Darboux Sum Monotonicity Under Refinement ([[Proof of the Darboux Sum Monotonicity Under Refinement]]), because $P_0 \subseteq P^*$:
 $$

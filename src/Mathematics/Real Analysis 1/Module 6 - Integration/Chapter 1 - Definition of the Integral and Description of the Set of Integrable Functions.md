@@ -423,7 +423,7 @@ $$
 $$
 (see [[Proof of the Integrability of Monotone Functions]])
 
-For a monotonic function, the supremum and infimum on any subinterval $\Delta_i = [x_{i-1}, x_i]$ are attained exactly at the endpoints: $m_i = f(x_{i-1})$ and $M_i = f(x_i)$. Consequently, the local oscillation is simply $\omega(f; \Delta_i) = f(x_i) - f(x_{i-1})$. When the partition is chosen with equal subinterval lengths $\Delta x_i = \frac{b - a}{n}$, the oscillation sum telescopes:
+For a non-decreasing function, the supremum and infimum on any subinterval $\Delta_i = [x_{i-1}, x_i]$ are attained exactly at the endpoints: $m_i = f(x_{i-1})$ and $M_i = f(x_i)$. Consequently, the local oscillation is simply $\omega(f; \Delta_i) = f(x_i) - f(x_{i-1})$. (For a non-increasing function, $m_i = f(x_i)$ and $M_i = f(x_{i-1})$, so $\omega(f; \Delta_i) = |f(x_i) - f(x_{i-1})|$.) When the partition is chosen with equal subinterval lengths $\Delta x_i = \frac{b - a}{n}$, the oscillation sum for a non-decreasing function telescopes:
 $$
 \begin{gather}
 \sum_{i=1}^n \omega(f; \Delta_i) \Delta x_i = \frac{b - a}{n} \sum_{i=1}^n \big( f(x_i) - f(x_{i-1}) \big) = \frac{b - a}{n} \big( f(b) - f(a) \big) \tag{22}
@@ -585,7 +585,7 @@ Because the rational numbers $\mathbb{Q} \cap [0, 1]$ are dense in $[0, 1]$, the
 
 To verify this, let $\varepsilon > 0$. The set of points in $[0, 1]$ where $T(x) \ge \frac{\varepsilon}{2}$ consists of rational numbers $p/q$ whose denominator satisfies $q \le \frac{2}{\varepsilon}$. Because $q \in \mathbb{N}$ is bounded above, there are only finitely many such fractions in $[0, 1]$. Let this finite set of points be denoted by $\{y_1, y_2, \dots, y_m\}$.
 
-Construct a partition $P$ of $[a, b]$ such that all points $y_k$ are enclosed within subintervals of total aggregate length strictly less than $\frac{\varepsilon}{2}$. On these exceptional subintervals, the oscillation of $T$ is bounded by $\sup T - \inf T = 1 - 0 = 1$, contributing less than $1 \cdot \frac{\varepsilon}{2} = \frac{\varepsilon}{2}$ to the Darboux difference. On all remaining subintervals, no point $y_k$ is present, meaning $T(x) < \frac{\varepsilon}{2}$ everywhere on those subintervals, so the local oscillation satisfies $\omega(T; \Delta_i) \le \frac{\varepsilon}{2}$. Summing across the remaining subintervals yields a contribution strictly less than $\frac{\varepsilon}{2} \sum \Delta x_i = \frac{\varepsilon}{2}(1) = \frac{\varepsilon}{2}$.
+Construct a partition $P$ of $[0, 1]$ such that all points $y_k$ are enclosed within subintervals of total aggregate length strictly less than $\frac{\varepsilon}{2}$. On these exceptional subintervals, the oscillation of $T$ is bounded by $\sup T - \inf T = 1 - 0 = 1$, contributing less than $1 \cdot \frac{\varepsilon}{2} = \frac{\varepsilon}{2}$ to the Darboux difference. On all remaining subintervals, no point $y_k$ is present, meaning $T(x) < \frac{\varepsilon}{2}$ everywhere on those subintervals, so the local oscillation satisfies $\omega(T; \Delta_i) \le \frac{\varepsilon}{2}$. Summing across the remaining subintervals yields a contribution strictly less than $\frac{\varepsilon}{2} \sum \Delta x_i = \frac{\varepsilon}{2}(1) = \frac{\varepsilon}{2}$.
 
 Combining both contributions, the total oscillation satisfies:
 $$

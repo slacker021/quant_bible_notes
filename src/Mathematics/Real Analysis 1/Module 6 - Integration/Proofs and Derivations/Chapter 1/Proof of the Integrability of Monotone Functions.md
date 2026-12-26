@@ -9,7 +9,7 @@ $$
 x \le y \implies f(x) \le f(y) \tag{1}
 \end{gather}
 $$
-for all $x, y \in [a, b]$. If $f$ is non-increasing, the function $g := -f$ is non-decreasing, and the linearity of Riemann integrability ensures that $f \in \mathcal{R}[a, b]$ if and only if $g \in \mathcal{R}[a, b]$.
+for all $x, y \in [a, b]$. If $f$ is non-increasing, the function $g := -f$ is non-decreasing. Because $\inf_{\Delta_i}(-f) = -\sup_{\Delta_i} f$ and $\sup_{\Delta_i}(-f) = -\inf_{\Delta_i} f$ on every subinterval $\Delta_i$, the oscillations satisfy $\omega(g; \Delta_i) = \omega(f; \Delta_i)$ and hence $S(f; P) - s(f; P) = S(g; P) - s(g; P)$ for every partition $P$. By the Riemann Integrability Criterion via Oscillation ([[Proof of the Riemann Integrability Criterion via Oscillation]]), $f \in \mathcal{R}[a, b]$ if and only if $g \in \mathcal{R}[a, b]$.
 
 Because $f$ is non-decreasing, for every $x \in [a, b]$:
 $$

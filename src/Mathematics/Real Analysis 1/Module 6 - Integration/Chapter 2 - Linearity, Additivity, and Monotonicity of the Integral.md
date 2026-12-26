@@ -18,7 +18,7 @@ $$
 $$
 for $\alpha \in \mathbb{R}$ and $x \in [a, b]$, the set $\mathbb{R}^{[a, b]}$ constitutes a real vector space. 
 
-To demonstrate that the subset of Riemann integrable functions $\mathcal{R}[a, b] \subset \mathbb{R}^{[a, b]}$ forms a linear subspace, it must established that any real linear combination of integrable functions remains Riemann integrable, and that the integral operator commutes with scalar scaling and finite summation.
+To demonstrate that the subset of Riemann integrable functions $\mathcal{R}[a, b] \subset \mathbb{R}^{[a, b]}$ forms a linear subspace, it must be established that any real linear combination of integrable functions remains Riemann integrable, and that the integral operator commutes with scalar scaling and finite summation.
 
 Let $P = \{x_0, x_1, \dots, x_n\}$ be an arbitrary partition of $[a, b]$ with intermediate evaluation nodes $\xi = (\xi_1, \dots, \xi_n)$ where $\xi_i \in [x_{i-1}, x_i]$. For any two functions $f, g: [a, b] \to \mathbb{R}$ and arbitrary real scalars $\alpha, \beta \in \mathbb{R}$, the Riemann sum of the linear combination $h := \alpha f + \beta g$ satisfies an exact discrete algebraic identity:
 $$

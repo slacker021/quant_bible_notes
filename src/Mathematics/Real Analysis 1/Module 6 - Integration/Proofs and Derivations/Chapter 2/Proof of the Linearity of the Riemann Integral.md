@@ -89,7 +89,7 @@ Let $(P, \xi)$ be any tagged partition of $[a, b]$ whose mesh satisfies $\lambda
 Substituting step 9 and step 10 into step 7:
 $$
 \begin{gather}
-|\sigma(h; P, \xi) - I| < |\alpha| \left( \frac{\varepsilon}{2(|\alpha| + 1)} \right) + |\beta| \left( \frac{\varepsilon}{2(|\beta| + 1)} \right) \tag{12}
+|\sigma(h; P, \xi) - I| \le |\alpha| \left( \frac{\varepsilon}{2(|\alpha| + 1)} \right) + |\beta| \left( \frac{\varepsilon}{2(|\beta| + 1)} \right) \tag{12}
 \end{gather}
 $$
 

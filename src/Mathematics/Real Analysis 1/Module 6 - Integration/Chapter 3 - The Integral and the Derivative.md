@@ -541,7 +541,7 @@ $$
 $$
 (see [[Proof of Integration by Parts for Definite Integrals]])
 
-Integration by parts serves as an analytical transformation that transfers a differential operator from one functional factor onto another within an integral inner product. This operator-theoretic property is known as *formal adjointness*
+Integration by parts serves as an analytical transformation that transfers a differential operator from one functional factor onto another within an integral inner product. This operator-theoretic property is known as *formal adjointness*.
 
 ### Taylor's Theorem with Integral Remainder
 Taylor's Theorem was derived using Cauchy's and Lagrange's Mean-Value Theorems, producing remainder terms evaluated at an unknown, non-constructive intermediate node $\xi \in (x_0, x)$. 

@@ -816,7 +816,7 @@ As established in step 43 of Counterexample 3, $\int_\pi^\infty \frac{\sin^2 x}{
 >where $k_B$ is the Boltzmann constant.
 >
 >According to collision theory, a chemical reaction occurs only when colliding molecules possess kinetic energy exceeding the activation energy threshold $E_a > 0$. The reactive fraction of collisions is therefore given by the improper integral of the high-energy tail:
->$$ P(E \ge E_a) = \int_{E_a}^\infty f(E)\,dx = \frac{2}{\sqrt{\pi}} (k_B T)^{-3/2} \int_{E_a}^\infty E^{1/2} e^{-E / (k_B T)}\,dE $$
+>$$ P(E \ge E_a) = \int_{E_a}^\infty f(E)\,dE = \frac{2}{\sqrt{\pi}} (k_B T)^{-3/2} \int_{E_a}^\infty E^{1/2} e^{-E / (k_B T)}\,dE $$
 >
 >1. Prove that the total probability integral $\int_0^\infty f(E)\,dE = 1$ converges, thereby confirming that $f(E)$ is a valid normalized probability density.
 >2. Evaluate the improper integral $P(E \ge E_a)$ rigorously via integration by parts, and demonstrate how the leading asymptotic term recovers the classical *Arrhenius activation factor* $e^{-E_a / (k_B T)}$ when $E_a \gg k_B T$.
