@@ -5,7 +5,7 @@ Let $p \in \mathcal{P}(\mathbb{R})$ be a [[Chapter 1 - Span and Linear Independe
 
 ---
 ### Parity Argument on the Real Irreducible Factorization
-Because $n = \deg p$ is odd and positive, $n \ge 1$, so $p$ is nonconstant. By the [[Proof of Unique Irreducible Factorization of Polynomials over R|unique irreducible factorization of polynomials over $\mathbb{R}$]], $p$ admits a factorization:
+Because $n = \deg p$ is odd and positive, $n \ge 1$, so $p$ is nonconstant. By the [[Proof of Unique Irreducible Factorization of Polynomials over R|unique irreducible factorization of polynomials]] over $\mathbb{R}$, $p$ admits a factorization:
 $$
 \begin{gather}
 p(x) = c(x - \lambda_1)\cdots(x - \lambda_m)(x^2 + b_1 x + c_1)\cdots(x^2 + b_M x + c_M) \qquad \forall x \in \mathbb{R}, \tag{1}

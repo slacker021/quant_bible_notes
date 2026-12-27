@@ -24,7 +24,7 @@ Step 2 shows that $x^2 + bx + c$ has no zeros in $\mathbb{R}$. Yet if there exis
 
 ---
 ### Reverse Direction ($b^2 \ge 4c$ Implies Real Factorization)
-Suppose $b^2 \ge 4c$, so $\frac{b^2}{4} - c \ge 0$ in $\mathbb{R}$. By [[Chapter 1 - Basic Properties of Real Numbers|existence of non-negative real square roots]] in $\mathbb{R}$, define $d := \sqrt{\frac{b^2}{4} - c} \ge 0$, so $d^2 = \frac{b^2}{4} - c$. Substituting $c - \frac{b^2}{4} = -d^2$ into step 1 and factoring the difference of squares yields for every $x \in \mathbb{R}$:
+Suppose $b^2 \ge 4c$, so $\frac{b^2}{4} - c \ge 0$ in $\mathbb{R}$. If $b^2 = 4c$, set $d := 0$, which satisfies $d^2 = 0 = \frac{b^2}{4} - c$ directly. If $b^2 > 4c$, then $\frac{b^2}{4} - c > 0$, so by [[Proof of the Rules of Rational Expressions|existence of unique positive square roots]] (with $n = 2$), define $d := \sqrt{\frac{b^2}{4} - c} > 0$, satisfying $d^2 = \frac{b^2}{4} - c$. In either case, $d \ge 0$ and $d^2 = \frac{b^2}{4} - c$. Substituting $c - \frac{b^2}{4} = -d^2$ into step 1 and factoring the difference of squares yields for every $x \in \mathbb{R}$:
 $$
 \begin{gather}
 x^2 + bx + c = \left(x + \frac{b}{2}\right)^2 - d^2 = \left(x + \frac{b}{2} + d\right)\left(x + \frac{b}{2} - d\right) = (x - \lambda_1)(x - \lambda_2), \tag{3}

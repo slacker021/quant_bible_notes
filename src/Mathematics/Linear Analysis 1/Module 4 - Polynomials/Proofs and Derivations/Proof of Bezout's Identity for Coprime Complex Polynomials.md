@@ -35,13 +35,13 @@ $$
 rp + sq = 0_{\mathcal{P}(\mathbb{C})}. \tag{5}
 \end{gather}
 $$
-Suppose for contradiction that $r \neq 0_{\mathcal{P}(\mathbb{C})}$. By [[Proof of Unique Linear Factorization of Complex Polynomials|unique linear factorization over $\mathbb{C}$]], $q$ factors over $\mathbb{C}$ as:
+Suppose for contradiction that $r \neq 0_{\mathcal{P}(\mathbb{C})}$. By [[Proof of Unique Linear Factorization of Complex Polynomials|unique linear factorization]] over $\mathbb{C}$, $q$ factors over $\mathbb{C}$ as:
 $$
 \begin{gather}
 q(z) = d \prod_{j=1}^n (z - \mu_j) \qquad \forall z \in \mathbb{C}, \tag{6}
 \end{gather}
 $$
-for some $d \in \mathbb{C} \setminus \{0\}$ and $\mu_1, \dots, \mu_n \in \mathbb{C}$. It is proved by [[Proof that Induction Works|mathematical induction]] on $k \in \{0, 1, \dots, n\}$ that there exists $h_k \in \mathcal{P}(\mathbb{C}) \setminus \{0_{\mathcal{P}(\mathbb{C})}\}$ such that $r(z) = h_k(z)\prod_{j=1}^k (z - \mu_j)$ for all $z \in \mathbb{C}$ (with empty product $1$ at $k = 0$):
+for some $d \in \mathbb{C} \setminus \{0\}$ and $\mu_1, \dots, \mu_n \in \mathbb{C}$. It is proved by [[Proof that Induction Works|induction]] on $k \in \{0, 1, \dots, n\}$ that there exists $h_k \in \mathcal{P}(\mathbb{C}) \setminus \{0_{\mathcal{P}(\mathbb{C})}\}$ such that $r(z) = h_k(z)\prod_{j=1}^k (z - \mu_j)$ for all $z \in \mathbb{C}$ (with empty product $1$ at $k = 0$):
 - **Base Case ($k = 0$):** Set $h_0 := r \neq 0_{\mathcal{P}(\mathbb{C})}$.
 - **Inductive Step ($1 \le k \le n$):** Assume $r(z) = h_{k-1}(z)\prod_{j=1}^{k-1}(z - \mu_j)$ with $h_{k-1} \in \mathcal{P}(\mathbb{C}) \setminus \{0_{\mathcal{P}(\mathbb{C})}\}$. Substituting into step 5 and using step 6 gives:
 $$

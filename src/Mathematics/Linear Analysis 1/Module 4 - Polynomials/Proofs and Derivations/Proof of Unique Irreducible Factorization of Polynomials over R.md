@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $p \in \mathcal{P}(\mathbb{R})$ be a nonconstant [[Chapter 1 - Span and Linear Independence|polynomial]] with real coefficients of [[Proof of Structure and Dimensionality of Polynomial Spaces|degree]] $n := \deg p \in \mathbb{N}$ ($n \ge 1$). Write $p(x) = \sum_{j=0}^n a_j x^j$ with unique real coefficients $a_0, \dots, a_n \in \mathbb{R}$ ($a_n \neq 0$), and denote by $p_{\mathbb{C}} \in \mathcal{P}(\mathbb{C})$ its canonical extension $p_{\mathbb{C}}(z) := \sum_{j=0}^n a_j z^j$ for $z \in \mathbb{C}$ (identifying [[Chapter 5 - Complex Numbers and Elementary Functions|$\mathbb{R} \subseteq \mathbb{C}$]]). Taking $n = 3$ and $p(x) := 2(x - 1)(x^2 + 2x + 5) \in \mathcal{P}(\mathbb{R})$—where $c = 2$, $m = 1$, $M = 1$, $\lambda_1 = 1$, $(b_1, c_1) = (2, 5)$, and $b_1^2 = 4 < 20 = 4c_1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $p \in \mathcal{P}(\mathbb{R})$ be a nonconstant [[Chapter 1 - Span and Linear Independence|polynomial]] with real coefficients of [[Proof of Structure and Dimensionality of Polynomial Spaces|degree]] $n := \deg p \in \mathbb{N}$ ($n \ge 1$). Write $p(x) = \sum_{j=0}^n a_j x^j$ with unique real coefficients $a_0, \dots, a_n \in \mathbb{R}$ ($a_n \neq 0$), and denote by $p_{\mathbb{C}} \in \mathcal{P}(\mathbb{C})$ its canonical extension $p_{\mathbb{C}}(z) := \sum_{j=0}^n a_j z^j$ for $z \in \mathbb{C}$ (identifying $\mathbb{R} \subseteq \mathbb{C}$ as in [[Chapter 5 - Complex Numbers and Elementary Functions|the complex numbers]]). Taking $n = 3$ and $p(x) := 2(x - 1)(x^2 + 2x + 5) \in \mathcal{P}(\mathbb{R})$—where $c = 2$, $m = 1$, $M = 1$, $\lambda_1 = 1$, $(b_1, c_1) = (2, 5)$, and $b_1^2 = 4 < 20 = 4c_1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Existence via Strong Induction on $n = \deg p$
@@ -14,11 +14,13 @@ $$
 \begin{gather}
 (z - \lambda)(z - \overline{\lambda}) = z^2 - (\lambda + \overline{\lambda})z + \lambda\overline{\lambda} = z^2 + bz + c_0, \tag{1}
 \end{gather}
+$$
     whence $p_{\mathbb{C}}(z) = (z^2 + bz + c_0) q(z)$ for all $z \in \mathbb{C}$. Moreover, since $\operatorname{Im}(\lambda) \neq 0$:
 $$
 \begin{gather}
 b^2 - 4c_0 = 4(\operatorname{Re}(\lambda))^2 - 4\big((\operatorname{Re}(\lambda))^2 + (\operatorname{Im}(\lambda))^2\big) = -4(\operatorname{Im}(\lambda))^2 < 0, \tag{2}
 \end{gather}
+$$
     so $b^2 < 4c_0$. By the [[Proof of Discriminant Criterion for Real Quadratic Factorization|discriminant criterion for real quadratic factorization]] (step 2), $x^2 + bx + c_0 > 0$ for every $x \in \mathbb{R}$. Consequently, for every $x \in \mathbb{R}$, $q(x) = \frac{p(x)}{x^2 + bx + c_0} \in \mathbb{R}$. Writing $q(z) = \sum_{j=0}^{n-2} d_j z^j$ ($d_j \in \mathbb{C}$) gives $\sum_{j=0}^{n-2} \operatorname{Im}(d_j) x^j = \operatorname{Im}(q(x)) = 0$ for all $x \in \mathbb{R}$, so [[Proof of Structure and Dimensionality of Polynomial Spaces|uniqueness of polynomial coefficients]] (Proposition 2) over $\mathbb{R}$ forces $\operatorname{Im}(d_j) = 0$, that is, $d_j \in \mathbb{R}$ for every $j$. Thus $q|_{\mathbb{R}} \in \mathcal{P}(\mathbb{R})$ has degree $n - 2$.
     - If $n = 2$, then $q(x) = c \in \mathbb{R} \setminus \{0\}$ is constant, giving $p(x) = c(x^2 + bx + c_0)$ ($m = 0$, $M = 1$).
     - If $n \ge 3$, applying the strong induction hypothesis to $q|_{\mathbb{R}}$ (of degree $n - 2 \ge 1$) and multiplying by $x^2 + bx + c_0$ produces the stated factorization of $p$ with $m + 2M = (n - 2) + 2 = n$.

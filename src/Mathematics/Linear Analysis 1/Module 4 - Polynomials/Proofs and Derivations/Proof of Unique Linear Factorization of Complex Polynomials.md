@@ -3,7 +3,7 @@ dg-publish: true
 ---
 Let $p \in \mathcal{P}(\mathbb{C})$ be a nonconstant [[Chapter 1 - Span and Linear Independence|polynomial]] over $\mathbb{C}$, so its [[Proof of Structure and Dimensionality of Polynomial Spaces|degree]] $m := \deg p \in \mathbb{N}$ is a positive integer ($m \ge 1$). Taking $m = 2$ and $p(z) := 3z^2 + 3 = 3(z - i)(z + i)$ (where $c = 3 \in \mathbb{C} \setminus \{0\}$ and $(\lambda_1, \lambda_2) = (i, -i)$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
-Both existence and uniqueness are proved by [[Proof that Induction Works|mathematical induction]] on the degree $m \ge 1$.
+Both existence and uniqueness are proved by [[Proof that Induction Works|induction]] on the degree $m \ge 1$.
 
 ---
 ### Existence of the Linear Factorization
@@ -12,14 +12,16 @@ $$
 \begin{gather}
 p(z) = c\left(z + \frac{a_0}{c}\right) = c(z - \lambda_1) \qquad \forall z \in \mathbb{C}. \tag{1}
 \end{gather}
+$$
 - **Inductive Step ($m \ge 2$):** Assume every polynomial in $\mathcal{P}(\mathbb{C})$ of degree $m - 1$ admits a factorization of the asserted form, and let $p \in \mathcal{P}(\mathbb{C})$ have degree $m$. By the [[Proof of the Fundamental Theorem of Algebra (Minimum Modulus Principle)|Fundamental Theorem of Complex Algebra]] over [[Chapter 5 - Complex Numbers and Elementary Functions|the complex numbers]], $p$ possesses at least one zero $\lambda_1 \in \mathbb{C}$. By the [[Proof of the Factor Theorem|Factor Theorem]], there exists a polynomial $q \in \mathcal{P}(\mathbb{C})$ of degree $m - 1 \ge 1$ satisfying:
 $$
 \begin{gather}
 p(z) = (z - \lambda_1)q(z) \qquad \forall z \in \mathbb{C}. \tag{2}
 \end{gather}
+$$
   Applying the induction hypothesis to $q$ produces $c \in \mathbb{C} \setminus \{0\}$ and $\lambda_2, \dots, \lambda_m \in \mathbb{C}$ such that $q(z) = c(z - \lambda_2)\cdots(z - \lambda_m)$ for all $z \in \mathbb{C}$. Substituting this factorization into step 2 yields $p(z) = c(z - \lambda_1)(z - \lambda_2)\cdots(z - \lambda_m)$ for all $z \in \mathbb{C}$.
 
-By [[Proof that Induction Works|mathematical induction]], the stated factorization exists for every $m \ge 1$.
+By [[Proof that Induction Works|induction]], the stated factorization exists for every $m \ge 1$.
 
 ---
 ### Uniqueness of $c$ and the Multiset of Roots
@@ -42,15 +44,18 @@ $$
 \begin{gather}
 0 = (\lambda_1 - \tau_1)(\lambda_1 - \tau_2)\cdots(\lambda_1 - \tau_m). \tag{5}
 \end{gather}
+$$
   Because $\mathbb{C}$ is a field (no zero divisors), step 5 forces $\lambda_1 - \tau_k = 0$ for at least one index $k \in \{1, \dots, m\}$, so $\tau_k = \lambda_1$. Reordering the right-hand factors by swapping $\tau_1$ and $\tau_k$ (without loss of generality, setting $\tau_1 = \lambda_1$), step 4 gives:
 $$
 \begin{gather}
 (z - \lambda_1)\big((z - \lambda_2)\cdots(z - \lambda_m) - (z - \tau_2)\cdots(z - \tau_m)\big) = 0 \qquad \forall z \in \mathbb{C}. \tag{6}
 \end{gather}
-  Because $z - \lambda_1 \neq 0_{\mathcal{P}(\mathbb{C})}$, the [[Proof of Degree Arithmetic and Integral-Domain Property of Polynomials|integral-domain property of $\mathcal{P}(\mathbb{C})$]] applied to step 6 forces:
+$$
+  Because $z - \lambda_1 \neq 0_{\mathcal{P}(\mathbb{C})}$, the [[Proof of Degree Arithmetic and Integral-Domain Property of Polynomials|integral-domain property]] of $\mathcal{P}(\mathbb{C})$ applied to step 6 forces:
 $$
 \begin{gather}
 (z - \lambda_2)\cdots(z - \lambda_m) = (z - \tau_2)\cdots(z - \tau_m) \qquad \forall z \in \mathbb{C}. \tag{7}
 \end{gather}
+$$
   Applying the induction hypothesis to step 7 proves that $(\tau_2, \dots, \tau_m)$ is a permutation of $(\lambda_2, \dots, \lambda_m)$. Together with $\tau_1 = \lambda_1$, $(\tau_1, \dots, \tau_m)$ is a permutation of $(\lambda_1, \dots, \lambda_m)$, completing the induction.
 $$\textbf{Q.E.D.}$$

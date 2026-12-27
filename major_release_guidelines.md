@@ -34,8 +34,7 @@ This specific step recommends the use of either AI or more preferably, automated
 ### Inspect Theorems and Proofs
 Feed individual theorem–proof blocks to a fresh auditor agent with no access to the original conversation. Ask said agent to try to break the proof-theorem statement:
 - Prompt the agent to search for counterexamples, missing hypotheses, and circular invocations of later theorems. 
-- For foundational theorems that the agent flags as suspicious, or where two agents disagree, inspect via `Lean 4`. 
-In addition to contested theorems, all canonical theorems are expected to have a `Lean 4` counterpart that is to be added into the other repository. To prevent context exhaustion and maximize throughput, `Lean 4` formalization is split so that **one dedicated agent handles one Lean proof** (producing both its primary `.lean` file and companion `Checks/` audit file).
+In addition to contested theorems, all canonical theorems are expected to have a `Lean 4` counterpart that is to be added into this repository. To prevent context exhaustion and maximize throughput, `Lean 4` formalization is split so that **one dedicated agent handles one Lean proof** (producing both its primary `.lean` file and companion `Checks/` audit file).
 
 ### Final Editorial Pass
 - With math and figures inspected, perform a final check on the long paragraphs and trim if deemed to be too long. 

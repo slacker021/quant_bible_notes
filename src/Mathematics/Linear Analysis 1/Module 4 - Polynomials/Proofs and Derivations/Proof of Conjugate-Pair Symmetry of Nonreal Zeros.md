@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $p \in \mathcal{P}(\mathbb{C})$ be a polynomial whose coefficients $a_0, a_1, \dots, a_m \in \mathbb{R}$ are all real numbers (identifying [[Chapter 5 - Complex Numbers and Elementary Functions|$\mathbb{R} \subseteq \mathbb{C}$]]), and let $\lambda \in \mathbb{C}$ be a zero of $p$, so $p(\lambda) = 0$. Taking $p(z) := z^2 + 1$ and $\lambda := i$—where $p(i) = 0$ and $p(\overline{i}) = p(-i) = (-i)^2 + 1 = 0$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $p \in \mathcal{P}(\mathbb{C})$ be a polynomial whose coefficients $a_0, a_1, \dots, a_m \in \mathbb{R}$ are all real numbers (identifying $\mathbb{R} \subseteq \mathbb{C}$ as established in [[Chapter 5 - Complex Numbers and Elementary Functions|the complex numbers]]), and let $\lambda \in \mathbb{C}$ be a zero of $p$, so $p(\lambda) = 0$. Taking $p(z) := z^2 + 1$ and $\lambda := i$—where $p(i) = 0$ and $p(\overline{i}) = p(-i) = (-i)^2 + 1 = 0$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Case ($p = 0_{\mathcal{P}(\mathbb{C})}$ or $\deg p = 0$)

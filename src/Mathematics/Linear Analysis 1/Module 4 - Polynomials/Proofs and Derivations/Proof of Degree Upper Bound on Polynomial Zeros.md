@@ -3,7 +3,7 @@ dg-publish: true
 ---
 Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $\mathcal{P}(\mathbb{F})$ denote the [[Proof of Structure and Dimensionality of Polynomial Spaces|polynomial space]] over $\mathbb{F}$ (see also [[Chapter 1 - Span and Linear Independence|span and linear independence]]). Taking $m = 2$ and $p(z) := z^2 - 1_{\mathbb{F}} \in \mathcal{P}(\mathbb{F})$—which has degree $2$ and exactly the two zeros $\pm 1_{\mathbb{F}}$ in $\mathbb{F}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
-The claim is established by [[Proof that Induction Works|mathematical induction]] on the degree $m \in \mathbb{N}$.
+The claim is established by [[Proof that Induction Works|induction]] on the degree $m \in \mathbb{N}$.
 
 ---
 ### Base Case ($m = 1$)
@@ -25,15 +25,18 @@ $$
 \begin{gather}
 p(z) = (z - \lambda) q(z) \qquad \forall z \in \mathbb{F}. \tag{2}
 \end{gather}
-  Let $\mu \in \mathbb{F}$ be an arbitrary zero of $p$, so $p(\mu) = 0_{\mathbb{F}}$. Evaluating step 2 at $z = \mu$ gives $(\mu - \lambda) q(\mu) = 0_{\mathbb{F}}$ in the field $\mathbb{F}$. Because a field has no zero divisors (if $\mu - \lambda \neq 0_{\mathbb{F}}$, multiplying by $(\mu - \lambda)^{-1}$ forces $q(\mu) = 0_{\mathbb{F}}$), either $\mu = \lambda$ or $q(\mu) = 0_{\mathbb{F}}$. Thus the zero set $Z(p) := \{\mu \in \mathbb{F} : p(\mu) = 0_{\mathbb{F}}\}$ satisfies:
+$$
+  Let $\mu \in \mathbb{F}$ be an arbitrary zero of $p$, so $p(\mu) = 0_{\mathbb{F}}$. Evaluating step 2 at $z = \mu$ gives $(\mu - \lambda) q(\mu) = 0_{\mathbb{F}}$ in the field $\mathbb{F}$. Because a field has no zero divisors (if $\mu - \lambda \neq 0_{\mathbb{F}}$, multiplying by $(\mu - \lambda)^{-1}$ forces $q(\mu) = 0_{\mathbb{F}}$), either $\mu = \lambda$ or $q(\mu) = 0_{\mathbb{F}}$. Conversely, $p(\lambda) = 0_{\mathbb{F}}$, and if $q(\mu) = 0_{\mathbb{F}}$ then step 2 gives $p(\mu) = (\mu - \lambda) \cdot 0_{\mathbb{F}} = 0_{\mathbb{F}}$. Thus the zero set $Z(p) := \{\mu \in \mathbb{F} : p(\mu) = 0_{\mathbb{F}}\}$ satisfies:
 $$
 \begin{gather}
 Z(p) = \{\lambda\} \cup Z(q), \tag{3}
 \end{gather}
+$$
   where $Z(q) := \{\mu \in \mathbb{F} : q(\mu) = 0_{\mathbb{F}}\}$. Because $\deg q = m - 1$, the induction hypothesis guarantees $|Z(q)| \le m - 1$. Hence step 3 implies:
 $$
 \begin{gather}
 |Z(p)| \le 1 + |Z(q)| \le 1 + (m - 1) = m. \tag{4}
 \end{gather}
-By [[Proof that Induction Works|mathematical induction]], every polynomial of positive integer degree $m$ in $\mathcal{P}(\mathbb{F})$ has at most $m$ distinct zeros in $\mathbb{F}$.
+$$
+By [[Proof that Induction Works|induction]], every polynomial of positive integer degree $m$ in $\mathcal{P}(\mathbb{F})$ has at most $m$ distinct zeros in $\mathbb{F}$.
 $$\textbf{Q.E.D.}$$

@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $m \ge 0$ be a nonnegative integer, let $p \in \mathcal{P}_m(\mathbb{C})$ be a [[Proof of Structure and Dimensionality of Polynomial Spaces|complex polynomial of degree at most $m$]] over the [[Chapter 1 - Span and Linear Independence|linearly independent]] monomial basis, and suppose there exist $m + 1$ distinct [[Chapter 5 - Complex Numbers and Elementary Functions|real numbers]] $x_0, x_1, \dots, x_m \in \mathbb{R} \subseteq \mathbb{C}$ such that $y_k := p(x_k) \in \mathbb{R}$ for every $k \in \{0, 1, \dots, m\}$. Taking $m = 1$, $x_0 = 0$, $x_1 = 1$, and $p(z) := 2 + 3z \in \mathcal{P}_1(\mathbb{C})$—where $p(0) = 2 \in \mathbb{R}$ and $p(1) = 5 \in \mathbb{R}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $m \ge 0$ be a nonnegative integer, let $p \in \mathcal{P}_m(\mathbb{C})$ be a [[Proof of Structure and Dimensionality of Polynomial Spaces|complex polynomial]] of degree at most $m$ over the [[Chapter 1 - Span and Linear Independence|linearly independent]] monomial basis, and suppose there exist $m + 1$ distinct [[Chapter 5 - Complex Numbers and Elementary Functions|real numbers]] $x_0, x_1, \dots, x_m \in \mathbb{R} \subseteq \mathbb{C}$ such that $y_k := p(x_k) \in \mathbb{R}$ for every $k \in \{0, 1, \dots, m\}$. Taking $m = 1$, $x_0 = 0$, $x_1 = 1$, and $p(z) := 2 + 3z \in \mathcal{P}_1(\mathbb{C})$—where $p(0) = 2 \in \mathbb{R}$ and $p(1) = 5 \in \mathbb{R}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Interpolation over $\mathbb{R}$ and Complex Extension

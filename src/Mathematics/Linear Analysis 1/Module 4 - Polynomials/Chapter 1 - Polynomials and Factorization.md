@@ -4,7 +4,7 @@ dg-publish: true
 # Polynomials and Factorization
 Modules 1, 2, and 3 established the axiomatic architecture of vector spaces over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$, the invariants of finite-dimensional spaces, and the algebra of linear mappings, quotients, products, and dual spaces. To investigate how a single linear operator acts repeatedly on a vector space—forming powers $T^k$ and polynomial combinations $a_0 I + a_1 T + \cdots + a_m T^m$—requires a rigorous algebraic command of polynomials themselves.
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar fields]]), and $\mathcal{P}(\mathbb{F})$ and $\mathcal{P}_m(\mathbb{F})$ denote the [[Chapter 1 - Span and Linear Independence|polynomial function spaces]]. Drawing on the [[Chapter 5 - Complex Numbers and Elementary Functions|arithmetic and analytic foundations of $\mathbb{C}$]] alongside [[Chapter 3 - Dimension|dimension]], [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]], [[Chapter 5 - Products and Quotients of Vector Spaces|quotient spaces]], and [[Chapter 6 - Duality|duality]], this chapter develops complex conjugation identities, degree arithmetic, root bounds, the division algorithm and polynomial quotient spaces, Lagrange interpolation, unique complex linear factorization, formal differentiation, Bézout's identity, and unique irreducible factorization over $\mathbb{R}$.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar fields]]), and $\mathcal{P}(\mathbb{F})$ and $\mathcal{P}_m(\mathbb{F})$ denote the [[Chapter 1 - Span and Linear Independence|polynomial function spaces]]. Drawing on the [[Chapter 5 - Complex Numbers and Elementary Functions|arithmetic and analytic foundations]] of $\mathbb{C}$ alongside [[Chapter 3 - Dimension|dimension]], [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]], [[Chapter 5 - Products and Quotients of Vector Spaces|quotient spaces]], and [[Chapter 6 - Duality|duality]], this chapter develops complex conjugation identities, degree arithmetic, root bounds, the division algorithm and polynomial quotient spaces, Lagrange interpolation, unique complex linear factorization, formal differentiation, Bézout's identity, and unique irreducible factorization over $\mathbb{R}$.
 
 ---
 # Complex Conjugation, Modulus Identities, and Complex Linear Functionals
@@ -74,7 +74,7 @@ $$
 # Degree Arithmetic, Zeros, and the Factor Theorem
 
 ### Degree Arithmetic and the Integral-Domain Property
-A polynomial $p \in \mathcal{P}(\mathbb{F})$ has well-defined coefficients and [[Chapter 1 - Span and Linear Independence|degree]] $\deg p \in \{0, 1, 2, \dots\}$ when $p \neq 0_{\mathcal{P}(\mathbb{F})}$, while the identically zero polynomial is assigned [[Proof of Structure and Dimensionality of Polynomial Spaces|$\deg 0_{\mathcal{P}(\mathbb{F})} := -\infty$]]. Under the extended-integer arithmetic rules $-\infty < m$, $-\infty + m = -\infty$, and $(-\infty) + (-\infty) = -\infty$ for every integer $m$, polynomial addition and pointwise multiplication behave predictably with respect to degree, and $\mathcal{P}(\mathbb{F})$ possesses no zero divisors:
+A polynomial $p \in \mathcal{P}(\mathbb{F})$ has well-defined coefficients and [[Chapter 1 - Span and Linear Independence|degree]] $\deg p \in \{0, 1, 2, \dots\}$ when $p \neq 0_{\mathcal{P}(\mathbb{F})}$, while the identically zero polynomial is assigned [[Proof of Structure and Dimensionality of Polynomial Spaces|degree convention]] $\deg 0_{\mathcal{P}(\mathbb{F})} := -\infty$. Under the extended-integer arithmetic rules $-\infty < m$, $-\infty + m = -\infty$, and $(-\infty) + (-\infty) = -\infty$ for every integer $m$, polynomial addition and pointwise multiplication behave predictably with respect to degree, and $\mathcal{P}(\mathbb{F})$ possesses no zero divisors:
 $$
 \begin{align}
 & \textbf{Proposition: Degree Arithmetic and Integral-Domain Property of Polynomials} \\[5mm]
@@ -140,7 +140,7 @@ $$
 # The Division Algorithm, Quotient Spaces, and Interpolation
 
 ### Polynomial Division via Basis Expansion in $\mathcal{P}_n(\mathbb{F})$
-In integer arithmetic, dividing an integer $p$ by a nonzero divisor $s$ decomposes $p = sq + r$ with remainder strictly smaller than $|s|$. In $\mathcal{P}(\mathbb{F})$, degree plays the exact role of integer magnitude. Rather than appealing to long-division recursion, linear algebra resolves polynomial division in a single stroke: when $n = \deg p \ge m = \deg s$, the graded-degree list $1, z, \dots, z^{m-1}, s, zs, \dots, z^{n-m}s$ hits every degree $0, 1, \dots, n$ once and therefore forms a basis of $\mathcal{P}_n(\mathbb{F})$ by the [[Chapter 3 - Dimension|graded-degree basis criterion for $\mathcal{P}_m(\mathbb{F})$]]:
+In integer arithmetic, dividing an integer $p$ by a nonzero divisor $s$ decomposes $p = sq + r$ with remainder strictly smaller than $|s|$. In $\mathcal{P}(\mathbb{F})$, degree plays the exact role of integer magnitude. Rather than appealing to long-division recursion, linear algebra resolves polynomial division in a single stroke: when $n = \deg p \ge m = \deg s$, the graded-degree list $1, z, \dots, z^{m-1}, s, zs, \dots, z^{n-m}s$ hits every degree $0, 1, \dots, n$ once and therefore forms a basis of $\mathcal{P}_n(\mathbb{F})$ by the [[Chapter 3 - Dimension|graded-degree basis criterion]] for $\mathcal{P}_m(\mathbb{F})$:
 $$
 \begin{align}
 & \textbf{Theorem: Division Algorithm for Polynomials} \\[5mm]
@@ -453,7 +453,7 @@ $$
 >\alpha^2 z_0^2 = 1 \iff \alpha^3 = 1. \tag{12}
 >\end{gather}
 >$$
->Conversely, whenever $\alpha^3 = 1$, taking $z_0 := \alpha^{-1} = \alpha^2$ satisfies $z_0^2 = \alpha^4 = \alpha$ (so $p_\alpha'(z_0) = 0$) and $\alpha z_0 = 1$ (so $p_\alpha(z_0) = 0$). Writing [[Chapter 5 - Complex Numbers and Elementary Functions|$1 = e^{2\pi i k}$]], the critical parameter values are precisely the cube roots of unity $\alpha \in \{1,\, e^{2\pi i / 3},\, e^{4\pi i / 3}\}$.
+>Conversely, whenever $\alpha^3 = 1$, taking $z_0 := \alpha^{-1} = \alpha^2$ satisfies $z_0^2 = \alpha^4 = \alpha$ (so $p_\alpha'(z_0) = 0$) and $\alpha z_0 = 1$ (so $p_\alpha(z_0) = 0$). Writing [[Chapter 5 - Complex Numbers and Elementary Functions|complex exponential representation]] $1 = e^{2\pi i k}$, the critical parameter values are precisely the cube roots of unity $\alpha \in \{1,\, e^{2\pi i / 3},\, e^{4\pi i / 3}\}$.
 >
 >**Step 3 (Verify Multiplicity at $\alpha = 1$):**
 >At $\alpha = 1$, step 10 gives $z_0 = 1$, and factoring out $(z - 1)$ yields:
