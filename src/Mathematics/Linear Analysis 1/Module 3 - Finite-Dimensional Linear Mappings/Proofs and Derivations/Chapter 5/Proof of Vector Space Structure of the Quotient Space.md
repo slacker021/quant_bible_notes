@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $U$ be a subspace of $V$. Let $V/U := \{v + U : v \in V\}$ denote the quotient space equipped with the [[Chapter 5 - Products and Quotients of Vector Spaces|proposed addition and scalar multiplication]]. Taking [[Proof of Algebraic Properties of Fn|$V = \mathbb{F}^2$ over $\mathbb{F}$]] with $U = \{(x, 0_{\mathbb{F}}) : x \in \mathbb{F}\}$—where $v_1 + U = (0_{\mathbb{F}}, 1_{\mathbb{F}}) + U \neq 0_V + U$ and $(v_1 + U) + (v_1 + U) = (0_{\mathbb{F}}, 1_{\mathbb{F}} + 1_{\mathbb{F}}) + U$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $U$ be a subspace of $V$. Let $V/U := \{v + U : v \in V\}$ denote the quotient space equipped with the [[Chapter 5 - Products and Quotients of Vector Spaces|proposed addition and scalar multiplication]]. Taking $V = \mathbb{F}^2$ as a [[Proof of Algebraic Properties of Fn|vector space]] over $\mathbb{F}$ with the subspace $U = \{(x, 0_{\mathbb{F}}) : x \in \mathbb{F}\}$ and $v_1 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$—where $v_1 + U \neq 0_V + U$ and $(v_1 + U) + (v_1 + U) = (0_{\mathbb{F}}, 1_{\mathbb{F}} + 1_{\mathbb{F}}) + U$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Cases ($U = \{0_V\}$ and $U = V$)
@@ -25,14 +25,14 @@ v_1 - v_2 \in U \qquad \text{and} \qquad w_1 - w_2 \in U \tag{2}
 \end{gather}
 $$
 
-1. **Well-Definedness of Addition:** Because $U$ is a subspace of $V$, the [[Proof of the Subspace Criterion|subspace criterion]] ensures closure of $U$ under addition. Applying step 2 gives $(v_1 - v_2) + (w_1 - w_2) \in U$. By [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]] (Proposition 3), scalar distributivity, commutativity, and associativity in $V$, $-(v_2 + w_2) = (-1_{\mathbb{F}})(v_2 + w_2) = (-v_2) + (-w_2)$, whence:
+1. **Well-Definedness of Addition:** Because $U$ is a subspace of $V$, the [[Proof of the Subspace Criterion|subspace criterion]] ensures closure of $U$ under addition. Applying step 2 gives $(v_1 - v_2) + (w_1 - w_2) \in U$. By [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]] (Proposition 3), vector distributivity, commutativity, and associativity in $V$, $-(v_2 + w_2) = (-1_{\mathbb{F}})(v_2 + w_2) = (-v_2) + (-w_2)$, whence:
 $$
 \begin{gather}
 (v_1 + w_1) - (v_2 + w_2) = (v_1 - v_2) + (w_1 - w_2) \in U \tag{3}
 \end{gather}
 $$
    Applying the [[Proof of Equality and Disjointness Criterion for Translates|equality and disjointness criterion for translates]] to step 3 yields $(v_1 + w_1) + U = (v_2 + w_2) + U$. Thus addition $+ : (V/U) \times (V/U) \to V/U$ is well-defined.
-2. **Well-Definedness of Scalar Multiplication:** Let $\lambda \in \mathbb{F}$ be arbitrary. Because $U$ is a subspace of $V$, the [[Proof of the Subspace Criterion|subspace criterion]] ensures closure of $U$ under scalar multiplication. Applying step 2, vector distributivity, and [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]] (Proposition 3: $\lambda(-v_2) = \lambda((-1_{\mathbb{F}})v_2) = (-1_{\mathbb{F}})(\lambda v_2) = -(\lambda v_2)$) gives:
+2. **Well-Definedness of Scalar Multiplication:** Let $\lambda \in \mathbb{F}$ be arbitrary. Because $U$ is a subspace of $V$, the [[Proof of the Subspace Criterion|subspace criterion]] ensures closure of $U$ under scalar multiplication. Applying step 2, vector distributivity, and [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]] (Proposition 3, with scalar associativity in $V$ and commutativity in $\mathbb{F}$: $\lambda(-v_2) = \lambda((-1_{\mathbb{F}})v_2) = (-1_{\mathbb{F}})(\lambda v_2) = -(\lambda v_2)$) gives:
 $$
 \begin{gather}
 \lambda v_1 - \lambda v_2 = \lambda(v_1 - v_2) \in U \tag{4}

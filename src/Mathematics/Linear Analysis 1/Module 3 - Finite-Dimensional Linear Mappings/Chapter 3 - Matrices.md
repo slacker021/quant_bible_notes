@@ -113,7 +113,7 @@ write "$Tv_k = A_{1,k} w_1 + \\cdots + A_{m,k} w_m$" at (7.5, 0.0) in orange, ab
 >$$
 
 ### Vector Space Structure of Matrix Spaces
-To mirror the [[Chapter 1 - Vector Space of Linear Maps|vector space structure of $\mathcal{L}(V, W)$]], matrices of identical dimensions are added and scaled entrywise:
+To mirror the [[Chapter 1 - Vector Space of Linear Maps|vector space structure]] of $\mathcal{L}(V, W)$, matrices of identical dimensions are added and scaled entrywise:
 $$
 \begin{align}
 & \textbf{Definition: Matrix Addition, Scalar Multiplication, and the Space } \mathbb{F}^{m,n} \\[5mm]
@@ -197,7 +197,7 @@ $$
 >A := \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad B := \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \tag{6}
 >\end{gather}
 >$$
->in $\mathbb{F}^{2,2}$ yields $AB = 0_{2,2}$, whereas $BA = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \neq 0_{2,2}$. Thus $AB \neq BA$ in step 6, mirroring [[Chapter 1 - Vector Space of Linear Maps|Noncommutativity of $\mathcal{L}(V)$ for $\dim V > 1$]].
+>in $\mathbb{F}^{2,2}$ yields $AB = 0_{2,2}$, whereas $BA = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \neq 0_{2,2}$. Thus $AB \neq BA$ in step 6, mirroring [[Chapter 1 - Vector Space of Linear Maps|noncommutativity]] of $\mathcal{L}(V)$ for $\dim V > 1$.
 
 With the definition of Matrix Multiplication in place, matrix multiplication corresponds identically to composition of linear maps whenever shared intermediate bases agree:
 $$

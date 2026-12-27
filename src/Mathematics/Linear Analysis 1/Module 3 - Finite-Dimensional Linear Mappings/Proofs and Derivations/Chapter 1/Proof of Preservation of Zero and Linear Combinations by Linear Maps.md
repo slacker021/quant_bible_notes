@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$, and let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]]. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ as [[Proof of Algebraic Properties of Fn|vector spaces over $\mathbb{F}$]] with the projection $T(x_1, x_2) := x_1$—which satisfies $T((x_1, x_2) + (y_1, y_2)) = x_1 + y_1 = T(x_1, x_2) + T(y_1, y_2)$ and $T(\lambda(x_1, x_2)) = \lambda x_1 = \lambda T(x_1, x_2)$—together with $v = (1_{\mathbb{F}}, 0_{\mathbb{F}}) \in V$ ($T v = 1_{\mathbb{F}} \neq 0_{\mathbb{F}}$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$, and let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]]. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ as [[Proof of Algebraic Properties of Fn|coordinate vector spaces]] over $\mathbb{F}$ with the projection $T(x_1, x_2) := x_1$—which satisfies $T((x_1, x_2) + (y_1, y_2)) = x_1 + y_1 = T(x_1, x_2) + T(y_1, y_2)$ and $T(\lambda(x_1, x_2)) = \lambda x_1 = \lambda T(x_1, x_2)$—together with $v = (1_{\mathbb{F}}, 0_{\mathbb{F}}) \in V$ ($T v = 1_{\mathbb{F}} \neq 0_{\mathbb{F}}$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 # Proposition 1
@@ -62,5 +62,5 @@ T\left(\sum_{k=1}^{m+1} c_k v_k\right) &= T\left(\left(\sum_{k=1}^m c_k v_k\righ
 $$
 Step 6 places $m + 1 \in E$.
 
-By [[Proof that Induction Works|mathematical induction]], $E = \mathbb{N}$. Combining this with step 4 proves that $T(\sum_{k=1}^m c_k v_k) = \sum_{k=1}^m c_k T(v_k)$ for every integer $m \ge 0$, all scalars $c_1, \dots, c_m \in \mathbb{F}$, and all vectors $v_1, \dots, v_m \in V$.
+By [[Proof that Induction Works|induction]], $E = \mathbb{N}$. Combining this with step 4 proves that $T(\sum_{k=1}^m c_k v_k) = \sum_{k=1}^m c_k T(v_k)$ for every integer $m \ge 0$, all scalars $c_1, \dots, c_m \in \mathbb{F}$, and all vectors $v_1, \dots, v_m \in V$.
 $$\textbf{Q.E.D.}$$

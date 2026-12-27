@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$. Note that $\mathbb{F}$ is a $1$-dimensional vector space over itself with [[Proof of Algebraic Properties of Fn|basis]] $(1_{\mathbb{F}})$. Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ with $\varphi \in \mathcal{L}(\mathbb{F}^2, \mathbb{F})$ defined by $\varphi(x_1, x_2) := x_1$ and $U := \operatorname{null} \varphi = \{(0_{\mathbb{F}}, x_2) : x_2 \in \mathbb{F}\}$—where $\varphi \neq 0_{\mathcal{L}(V, \mathbb{F})}$ and $\dim(V/U) = 1$ with basis $((1_{\mathbb{F}}, 0_{\mathbb{F}}) + U)$—supplies an explicit non-degenerate witness satisfying the hypotheses of both propositions simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$. Note that $\mathbb{F}$ is a $1$-dimensional vector space over itself with [[Chapter 2 - Bases|basis]] $(1_{\mathbb{F}})$ (as every $c \in \mathbb{F}$ satisfies $c = c 1_{\mathbb{F}}$, and $c 1_{\mathbb{F}} = 0_{\mathbb{F}}$ forces $c = 0_{\mathbb{F}}$). Taking $V = \mathbb{F}^2$ over $\mathbb{F}$ with $\varphi \in \mathcal{L}(\mathbb{F}^2, \mathbb{F})$ defined by $\varphi(x_1, x_2) := x_1$ and $U := \operatorname{null} \varphi = \{(0_{\mathbb{F}}, x_2) : x_2 \in \mathbb{F}\}$—where $\varphi \neq 0_{\mathcal{L}(V, \mathbb{F})}$ and $\dim(V/U) = 1$ with basis $((1_{\mathbb{F}}, 0_{\mathbb{F}}) + U)$—supplies an explicit non-degenerate witness satisfying the hypotheses of both propositions simultaneously.
 
 ---
 # Proposition 1
@@ -53,7 +53,7 @@ Because $(v_0 + \operatorname{null} \varphi)$ is a finite list of length $1$ tha
 ---
 # Proposition 2
 
-Suppose that $U$ is a subspace of the arbitrary (not necessarily finite-dimensional) vector space $V$ over $\mathbb{F}$ such that $\dim(V/U) = 1$. In the boundary case $\dim V = 1$, the hypothesis $\dim(V/U) = 1$ forces $U = \{0_V\}$ (otherwise $U = V$ by [[Proof of Monotonicity of Subspace Dimension|monotonicity of subspace dimension]] and $\dim V = 1$, which would yield $\dim(V/V) = 0 \neq 1$), and any nonzero functional constructed below has $\operatorname{null} \varphi = \{0_V\}$.
+Suppose that $U$ is a subspace of the arbitrary (not necessarily finite-dimensional) vector space $V$ over $\mathbb{F}$ such that $\dim(V/U) = 1$. In the boundary case $\dim V = 1$, the hypothesis $\dim(V/U) = 1$ forces $U = \{0_V\}$ (otherwise $U \neq \{0_V\}$ forces $\dim U \ge 1$ because $\operatorname{span}(()) = \{0_V\}$, so [[Proof of Monotonicity of Subspace Dimension|monotonicity of subspace dimension]] gives $\dim U = 1 = \dim V$ and [[Proof that a Subspace of Full Dimension Equals the Ambient Space|full-dimension equality]] yields $U = V$, giving $\dim(V/V) = 0 \neq 1$ by the [[Proof of Dimension of a Quotient Space|dimension of a quotient space]]), and any nonzero functional constructed below has $\operatorname{null} \varphi = \{0_V\}$.
 
 ### Construction of $\varphi$ via the Linear Map Lemma
 Because $V/U$ is finite-dimensional with $\dim(V/U) = 1$, the [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis]] and [[Proof of Invariance of Basis Length|invariance of basis length]] guarantee that $V/U$ possesses a basis of length $1$. By definition of the [[Chapter 5 - Products and Quotients of Vector Spaces|quotient space]] $V/U$, every element of $V/U$ has the form $v + U$ for some $v \in V$, so there exists $v_0 \in V$ such that $(v_0 + U)$ is a basis of $V/U$.
@@ -72,7 +72,7 @@ $$
 $$
 Step 7 forces $c = 0_{\mathbb{F}}$ and hence $x = 0_{\mathbb{F}}(v_0 + U) = 0_{V/U}$ by [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]]. Because $0_{V/U} \in \operatorname{null} \psi$ (as [[Proof that the Null Space Is a Subspace|the null space is a subspace]] and contains $0_{V/U}$ by the [[Proof of the Subspace Criterion|subspace criterion]]), this proves $\operatorname{null} \psi = \{0_{V/U}\}$.
 
-Let $\pi \in \mathcal{L}(V, V/U)$ be the [[Proof of Dimension of a Quotient Space|quotient map]] $\pi(v) := v + U$, and define the composite map:
+Let $\pi : V \to V/U$ be the [[Chapter 5 - Products and Quotients of Vector Spaces|canonical quotient map]] $\pi(v) := v + U$—which lies in $\mathcal{L}(V, V/U)$ without finite-dimensionality on $V$, since $\pi(v + w) = (v + w) + U = (v + U) + (w + U) = \pi(v) + \pi(w)$ and $\pi(\lambda v) = (\lambda v) + U = \lambda(v + U) = \lambda \pi(v)$ for all $v, w \in V$ and $\lambda \in \mathbb{F}$ by the [[Chapter 5 - Products and Quotients of Vector Spaces|quotient-space operations]]—and define the composite map:
 $$
 \begin{gather}
 \varphi := \psi \circ \pi : V \to \mathbb{F} \tag{8}

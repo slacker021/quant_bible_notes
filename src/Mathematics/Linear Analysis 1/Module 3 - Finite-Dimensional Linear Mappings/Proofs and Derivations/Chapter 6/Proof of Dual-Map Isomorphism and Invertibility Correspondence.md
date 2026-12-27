@@ -7,7 +7,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with add
 # Proposition 1
 
 ### Boundary Cases ($V = \{0_V\}$ or $W = \{0_W\}$)
-If $V = \{0_V\}$ or $W = \{0_W\}$, then [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]] forces $T = 0_{\mathcal{L}(V, W)}$ and $T' = 0_{\mathcal{L}(W', V')}$, so both sides of the equivalence hold simultaneously.
+If $V = \{0_V\}$, then [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]] gives $T(0_V) = 0_W$, forcing $T = 0_{\mathcal{L}(V, W)}$ by [[Chapter 4 - Functions and Cardinality|function equality]]; if $W = \{0_W\}$, then $Tv \in \{0_W\}$ forces $Tv = 0_W$ for every $v \in V$, again giving $T = 0_{\mathcal{L}(V, W)}$. In either case, every $\varphi \in W'$ and $v \in V$ satisfy $(T'(\varphi))(v) = \varphi(Tv) = \varphi(0_W) = 0_{\mathbb{F}}$ by preservation of zero, so $T' = 0_{\mathcal{L}(W', V')}$ and both sides of the equivalence hold simultaneously.
 
 ### General Case (Finite-Dimensional $W$ and Arbitrary $V$)
 1. **Reverse Direction ($T = 0_{\mathcal{L}(V, W)} \implies T' = 0_{\mathcal{L}(W', V')}$):** Suppose $T = 0_{\mathcal{L}(V, W)}$. For every $\varphi \in W'$ and every $v \in V$, $(T'(\varphi))(v) = \varphi(Tv) = \varphi(0_W) = 0_{\mathbb{F}}$ by [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]]. By [[Chapter 4 - Functions and Cardinality|function equality]], $T'(\varphi) = 0_{V'}$ for all $\varphi \in W'$, whence $T' = 0_{\mathcal{L}(W', V')}$.
@@ -25,7 +25,7 @@ Thus $T' = 0_{\mathcal{L}(W', V')}$ if and only if $T = 0_{\mathcal{L}(V, W)}$.
 # Proposition 2
 
 ### Boundary Case ($\dim V = 0$ or $\dim W = 0$)
-If $\dim V = \dim W = 0$, then $V = \{0_V\}$, $W = \{0_W\}$, $V' = \{0_{V'}\}$, and $W' = \{0_{W'}\}$ by [[Proof of Uniqueness of Basis Classification|the dimension-zero classification]] and [[Proof of Dichotomy of Linear Functionals and Dimension of the Dual Space|the dimension of the dual space]], so $T$ and $T'$ are both the unique invertible zero map between zero spaces. If exactly one of $\dim V$ or $\dim W$ is $0$, then $\dim V \neq \dim W$ and $\dim W' = \dim W \neq \dim V = \dim V'$, so [[Proof of Dimensional Classification of Finite-Dimensional Vector Spaces|dimensional classification of finite-dimensional vector spaces]] forbids both $T$ and $T'$ from being invertible.
+If $\dim V = \dim W = 0$, then $V = \{0_V\}$, $W = \{0_W\}$, $V' = \{0_{V'}\}$, and $W' = \{0_{W'}\}$ by [[Proof of Uniqueness of Basis Classification|the dimension-zero classification]] and [[Proof of Dichotomy of Linear Functionals and Dimension of the Dual Space|the dimension of the dual space]], so $T$ and $T'$ are both the unique invertible zero map between zero spaces, with $(T')^{-1} = 0_{\mathcal{L}(V', W')} = (T^{-1})'$. If exactly one of $\dim V$ or $\dim W$ is $0$, then [[Proof of Dichotomy of Linear Functionals and Dimension of the Dual Space|the dimension of the dual space]] certifies that $V'$ and $W'$ are finite-dimensional with $\dim W' = \dim W \neq \dim V = \dim V'$, so [[Proof of Dimensional Classification of Finite-Dimensional Vector Spaces|dimensional classification of finite-dimensional vector spaces]] forbids both $T$ and $T'$ from being invertible.
 
 ### General Case ($V, W$ Finite-Dimensional)
 1. **Forward Direction ($T$ invertible $\implies T'$ invertible):** Suppose $T \in \mathcal{L}(V, W)$ is invertible, with unique inverse $T^{-1} \in \mathcal{L}(W, V)$ satisfying $T^{-1} T = I_V$ and $T T^{-1} = I_W$ by [[Chapter 4 - Invertibility and Isomorphisms|the definition of invertibility]] and [[Proof of Uniqueness and Algebraic Laws of Operator Inverses|uniqueness of operator inverses]]. Applying [[Proof of Algebraic Properties of Dual Maps|the algebraic properties of dual maps]] gives $(T^{-1})' \in \mathcal{L}(V', W')$ satisfying:
@@ -35,7 +35,7 @@ T' (T^{-1})' = (T^{-1} T)' = I_V' = I_{V'} \qquad \text{and} \qquad (T^{-1})' T'
 \end{gather}
 $$
    Step 2 establishes that $T'$ is invertible with $(T')^{-1} = (T^{-1})'$.
-2. **Reverse Direction ($T'$ invertible $\implies T$ invertible):** Suppose $T' \in \mathcal{L}(W', V')$ is invertible. Then $W'$ and $V'$ are isomorphic, so [[Proof of Dimensional Classification of Finite-Dimensional Vector Spaces|dimensional classification of finite-dimensional vector spaces]] yields $\dim W' = \dim V'$. By [[Proof of Dichotomy of Linear Functionals and Dimension of the Dual Space|the dimension of the dual space]], $\dim V = \dim V' = \dim W' = \dim W$.
+2. **Reverse Direction ($T'$ invertible $\implies T$ invertible):** Suppose $T' \in \mathcal{L}(W', V')$ is invertible. Because $V$ and $W$ are finite-dimensional, [[Proof of Dichotomy of Linear Functionals and Dimension of the Dual Space|the dimension of the dual space]] certifies that $V'$ and $W'$ are finite-dimensional with $\dim V' = \dim V$ and $\dim W' = \dim W$. Because $W'$ and $V'$ are isomorphic finite-dimensional spaces, [[Proof of Dimensional Classification of Finite-Dimensional Vector Spaces|dimensional classification of finite-dimensional vector spaces]] yields $\dim W' = \dim V'$, whence $\dim V = \dim V' = \dim W' = \dim W$.
 
    To verify that $T$ is injective, let $v \in \operatorname{null} T$, so $Tv = 0_W$. Because $T'$ is invertible, [[Proof of Equivalence of Invertibility and Bijectivity for Linear Maps|equivalence of invertibility and bijectivity]] guarantees that $T'$ is surjective. Hence for every $\psi \in V'$, there exists $\varphi \in W'$ such that $T'(\varphi) = \psi$, that is, $\varphi \circ T = \psi$. Evaluating at $v$ and applying [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]] gives:
 $$
@@ -49,7 +49,7 @@ $$
 # Proposition 3
 
 ### Boundary Case ($\dim V = 0$ or $\dim W = 0$)
-If $\dim V = 0$ or $\dim W = 0$, then [[Proof of Dichotomy of Linear Functionals and Dimension of the Dual Space|the dimension of the dual space]] gives $\dim V' = 0$ or $\dim W' = 0$. By [[Proof of Dimension of the Space of Linear Maps|the dimension of the space of linear maps]], both $\mathcal{L}(V, W)$ and $\mathcal{L}(W', V')$ are $0$-dimensional zero spaces, and the map $T \mapsto T'$ sends $0_{\mathcal{L}(V, W)}$ to $0_{\mathcal{L}(W', V')}$, which is an isomorphism.
+If $\dim V = 0$ or $\dim W = 0$, then because $V$ and $W$ are finite-dimensional, [[Proof of Dichotomy of Linear Functionals and Dimension of the Dual Space|the dimension of the dual space]] certifies that $V'$ and $W'$ are finite-dimensional with $\dim V' = \dim V$ and $\dim W' = \dim W$, so $\dim V' = 0$ or $\dim W' = 0$. By [[Proof of Dimension of the Space of Linear Maps|the dimension of the space of linear maps]], both $\mathcal{L}(V, W)$ and $\mathcal{L}(W', V')$ are $0$-dimensional zero spaces, and the map $T \mapsto T'$ sends $0_{\mathcal{L}(V, W)}$ to $0_{\mathcal{L}(W', V')}$, which is an isomorphism.
 
 ### Definition, Linearity, and Bijectivity of $\Psi$
 Define $\Psi : \mathcal{L}(V, W) \to \mathcal{L}(W', V')$ by:

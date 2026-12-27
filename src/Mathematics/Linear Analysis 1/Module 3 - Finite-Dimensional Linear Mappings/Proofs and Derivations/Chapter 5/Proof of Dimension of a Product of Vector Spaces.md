@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m \in \mathbb{N}$ be a positive integer, and let $V_1, \dots, V_m$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_{V_1} \in V_1, \dots, 0_{V_m} \in V_m$. Let $V_1 \times \cdots \times V_m$ be the [[Chapter 5 - Products and Quotients of Vector Spaces|product]] [[Proof of Vector Space Structure of the Product of Vector Spaces|vector space]] over $\mathbb{F}$, whose additive identity is $0_{V_1 \times \cdots \times V_m} = (0_{V_1}, \dots, 0_{V_m})$. Taking $m = 2$, $V_1 = \mathbb{F}^2$, and $V_2 = \mathbb{F}$ as [[Proof of Algebraic Properties of Fn|vector spaces over $\mathbb{F}$]]—where $\dim V_1 = 2$, $\dim V_2 = 1$, and $V_1 \times V_2$ has basis $((1_{\mathbb{F}}, 0_{\mathbb{F}}), 0_{\mathbb{F}}), ((0_{\mathbb{F}}, 1_{\mathbb{F}}), 0_{\mathbb{F}}), ((0_{\mathbb{F}}, 0_{\mathbb{F}}), 1_{\mathbb{F}})$ of length $3 = 2 + 1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m \in \mathbb{N}$ be a positive integer, and let $V_1, \dots, V_m$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_{V_1} \in V_1, \dots, 0_{V_m} \in V_m$. Let $V_1 \times \cdots \times V_m$ be the [[Chapter 5 - Products and Quotients of Vector Spaces|product]] [[Proof of Vector Space Structure of the Product of Vector Spaces|vector space]] over $\mathbb{F}$, whose additive identity is $0_{V_1 \times \cdots \times V_m} = (0_{V_1}, \dots, 0_{V_m})$. Taking $m = 2$, $V_1 = \mathbb{F}^2$, and $V_2 = \mathbb{F}$ as [[Proof of Algebraic Properties of Fn|vector spaces]] over $\mathbb{F}$—where $\dim V_1 = 2$, $\dim V_2 = 1$, and $V_1 \times V_2$ has basis $((1_{\mathbb{F}}, 0_{\mathbb{F}}), 0_{\mathbb{F}}), ((0_{\mathbb{F}}, 1_{\mathbb{F}}), 0_{\mathbb{F}}), ((0_{\mathbb{F}}, 0_{\mathbb{F}}), 1_{\mathbb{F}})$ of length $3 = 2 + 1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 # Proposition 1
@@ -19,13 +19,13 @@ $$
 \pi_k(u + v) = u_k + v_k = \pi_k(u) + \pi_k(v), \qquad \pi_k(\lambda v) = \lambda v_k = \lambda \pi_k(v) \tag{2}
 \end{gather}
 $$
-and, using [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties]] $0_{V_r} + 0_{V_r} = 0_{V_r}$ and $\lambda 0_{V_r} = 0_{V_r}$ for every $r \neq k$:
+and, using the additive identity axiom $0_{V_r} + 0_{V_r} = 0_{V_r}$ and the [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic property]] $\lambda 0_{V_r} = 0_{V_r}$ for every $r \neq k$:
 $$
 \begin{gather}
 \iota_k(w + w') = \iota_k(w) + \iota_k(w'), \qquad \iota_k(\lambda w) = \lambda \iota_k(w) \tag{3}
 \end{gather}
 $$
-Step 2 and step 3 confirm that $\pi_k \in \mathcal{L}(V_1 \times \cdots \times V_m, V_k)$ and $\iota_k \in \mathcal{L}(V_k, V_1 \times \cdots \times V_m)$ are [[Chapter 1 - Vector Space of Linear Maps|linear maps]]. Moreover, for every $w \in V_k$, $\pi_k(\iota_k(w)) = w$, so [[Chapter 2 - Null Spaces and Ranges|$\operatorname{range} \pi_k = V_k$]] and $\pi_k$ is surjective. Also, every $v = (v_1, \dots, v_m) \in V_1 \times \cdots \times V_m$ decomposes via componentwise addition and the additive identity axiom in each $V_k$ as:
+Step 2 and step 3 confirm that $\pi_k \in \mathcal{L}(V_1 \times \cdots \times V_m, V_k)$ and $\iota_k \in \mathcal{L}(V_k, V_1 \times \cdots \times V_m)$ are [[Chapter 1 - Vector Space of Linear Maps|linear maps]]. Moreover, for every $w \in V_k$, $\pi_k(\iota_k(w)) = w$, so the [[Chapter 2 - Null Spaces and Ranges|range]] satisfies $\operatorname{range} \pi_k = V_k$ and $\pi_k$ is surjective. Also, every $v = (v_1, \dots, v_m) \in V_1 \times \cdots \times V_m$ decomposes via componentwise addition and the additive identity axiom in each $V_k$ as:
 $$
 \begin{gather}
 (v_1, \dots, v_m) = \sum_{k=1}^m \iota_k(v_k) \tag{4}

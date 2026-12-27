@@ -7,7 +7,7 @@ $$
 T^{-1}(U) := \{v \in V : Tv \in U\} \tag{1}
 \end{gather}
 $$
-Taking $V = \mathbb{F}^3$ and $W = \mathbb{F}^2$ over [[Proof of Algebraic Properties of Fn|$\mathbb{F}$]] with $T(x_1, x_2, x_3) := (x_1, x_2)$ and $U = \{(y_1, 0_{\mathbb{F}}) : y_1 \in \mathbb{F}\}$—where $T^{-1}(U) = \{(x_1, 0_{\mathbb{F}}, x_3) : x_1, x_3 \in \mathbb{F}\}$ has dimension $2 = 1 + 1 = \dim \operatorname{null} T + \dim(U \cap \operatorname{range} T)$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Taking $V = \mathbb{F}^3$ and $W = \mathbb{F}^2$ as [[Proof of Algebraic Properties of Fn|standard coordinate spaces]] over $\mathbb{F}$ with $T(x_1, x_2, x_3) := (x_1, x_2)$ and $U = \{(y_1, 0_{\mathbb{F}}) : y_1 \in \mathbb{F}\}$—where $T^{-1}(U) = \{(x_1, 0_{\mathbb{F}}, x_3) : x_1, x_3 \in \mathbb{F}\}$ has dimension $2 = 1 + 1 = \dim \operatorname{null} T + \dim(U \cap \operatorname{range} T)$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Verification that $T^{-1}(U)$ Is a Subspace of $V$
@@ -17,12 +17,12 @@ By the [[Proof of the Subspace Criterion|subspace criterion]], it suffices to ve
 2. **Closure under Addition:** Let $v_1, v_2 \in T^{-1}(U)$ be arbitrary, so $Tv_1 \in U$ and $Tv_2 \in U$. Because $T$ is [[Chapter 1 - Vector Space of Linear Maps|additive]] and $U$ is [[Proof of the Subspace Criterion|closed under addition]] in $W$, $T(v_1 + v_2) = Tv_1 + Tv_2 \in U$, placing $v_1 + v_2 \in T^{-1}(U)$.
 3. **Closure under Scalar Multiplication:** Let $v \in T^{-1}(U)$ and $\lambda \in \mathbb{F}$ be arbitrary, so $Tv \in U$. Because $T$ is [[Chapter 1 - Vector Space of Linear Maps|homogeneous]] and $U$ is [[Proof of the Subspace Criterion|closed under scalar multiplication]] in $W$, $T(\lambda v) = \lambda(Tv) \in U$, placing $\lambda v \in T^{-1}(U)$.
 
-Thus $T^{-1}(U)$ is a subspace of $V$. Because $V$ is finite-dimensional, $T^{-1}(U)$ is [[Proof that Every Subspace of a Finite-Dimensional Vector Space is Finite-Dimensional|finite-dimensional]]. Furthermore, $\operatorname{null} T$ is a finite-dimensional [[Proof that the Null Space Is a Subspace|subspace of $V$]] and $\operatorname{range} T$ is a [[Proof that the Range Is a Subspace|subspace of $W$]], so $U \cap \operatorname{range} T$ is a subspace of $W$ as an [[Proof of Arbitrary Intersections of Subspaces|intersection of subspaces]].
+Thus $T^{-1}(U)$ is a subspace of $V$. Because $V$ is finite-dimensional, $T^{-1}(U)$ is [[Proof that Every Subspace of a Finite-Dimensional Vector Space is Finite-Dimensional|finite-dimensional]]. Furthermore, $\operatorname{null} T$ is a [[Proof that the Null Space Is a Subspace|subspace]] of $V$ (and hence [[Proof that Every Subspace of a Finite-Dimensional Vector Space is Finite-Dimensional|finite-dimensional]]), and $\operatorname{range} T$ is a [[Proof that the Range Is a Subspace|subspace]] of $W$, so $U \cap \operatorname{range} T$ is a subspace of $W$ as an [[Proof of Arbitrary Intersections of Subspaces|intersection of subspaces]].
 
 ---
 ### Boundary Cases ($V = \{0_V\}$, $U = \{0_W\}$, and $T = 0_{\mathcal{L}(V, W)}$)
 1. **Zero Domain ($V = \{0_V\}$):** Here $T^{-1}(U) = \operatorname{null} T = \{0_V\}$ and $U \cap \operatorname{range} T = \{0_W\}$, so $\dim T^{-1}(U) = 0 = 0 + 0 = \dim \operatorname{null} T + \dim(U \cap \operatorname{range} T)$ by the [[Proof of Uniqueness of Basis Classification|dimension of the zero space]].
-2. **Zero Subspace ($U = \{0_W\}$):** By step 1, $T^{-1}(\{0_W\}) = \{v \in V : Tv = 0_W\} = \operatorname{null} T$, while $\{0_W\} \cap \operatorname{range} T = \{0_W\}$. The [[Proof of Uniqueness of Basis Classification|zero space has dimension $0$]], so $\dim(\{0_W\} \cap \operatorname{range} T) = 0$, giving $\dim T^{-1}(\{0_W\}) = \dim \operatorname{null} T + 0 = \dim \operatorname{null} T + \dim(\{0_W\} \cap \operatorname{range} T)$.
+2. **Zero Subspace ($U = \{0_W\}$):** By step 1, $T^{-1}(\{0_W\}) = \{v \in V : Tv = 0_W\} = \operatorname{null} T$, while $\{0_W\} \cap \operatorname{range} T = \{0_W\}$. The [[Proof of Uniqueness of Basis Classification|zero space has dimension]] $0$, so $\dim(\{0_W\} \cap \operatorname{range} T) = 0$, giving $\dim T^{-1}(\{0_W\}) = \dim \operatorname{null} T + 0 = \dim \operatorname{null} T + \dim(\{0_W\} \cap \operatorname{range} T)$.
 3. **Zero Map ($T = 0_{\mathcal{L}(V, W)}$):** Here $T^{-1}(U) = \operatorname{null} T = V$ and $U \cap \operatorname{range} T = \{0_W\}$, so $\dim T^{-1}(U) = \dim V = \dim \operatorname{null} T + 0 = \dim \operatorname{null} T + \dim(U \cap \operatorname{range} T)$.
 
 ---

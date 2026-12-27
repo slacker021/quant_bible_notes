@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $n$ be a positive integer ($n \ge 1$) so that [[Chapter 3 - Matrices|$\mathbb{F}^{n, n}$]] is defined, let $I_n \in \mathbb{F}^{n, n}$ denote the [[Chapter 4 - Invertibility and Isomorphisms|$n$-by-$n$ identity matrix]], and let $V$ be a finite-dimensional vector space over $\mathbb{F}$ of dimension $\dim V = n$ with fixed basis $v_1, \dots, v_n$. Taking $n = 2$ and $V = \mathbb{F}^2$ with the [[Proof of Algebraic Properties of Fn|standard basis]], $A = \begin{pmatrix} 1_{\mathbb{F}} & 1_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, $B = \begin{pmatrix} 1_{\mathbb{F}} & -1_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, $C = \begin{pmatrix} 1_{\mathbb{F}} + 1_{\mathbb{F}} & 0_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, and $T(x_1, x_2) := (x_1 + x_2, x_2)$—where $AB = I_2 = BA$, $(AC)^{-1} = C^{-1} A^{-1}$, and $\mathcal{M}(T) = A$ is invertible—supplies an explicit non-degenerate witness satisfying the hypotheses of all three propositions simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $n$ be a positive integer ($n \ge 1$) so that the [[Chapter 3 - Matrices|matrix space]] $\mathbb{F}^{n, n}$ is defined, let $I_n \in \mathbb{F}^{n, n}$ denote the $n$-by-$n$ [[Chapter 4 - Invertibility and Isomorphisms|identity matrix]], and let $V$ be a finite-dimensional vector space over $\mathbb{F}$ of dimension $\dim V = n$ with fixed basis $v_1, \dots, v_n$. Taking $n = 2$ and $V = \mathbb{F}^2$ with the [[Chapter 2 - Bases|standard basis]], $A = \begin{pmatrix} 1_{\mathbb{F}} & 1_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, $B = \begin{pmatrix} 1_{\mathbb{F}} & -1_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, $C = \begin{pmatrix} 1_{\mathbb{F}} + 1_{\mathbb{F}} & 0_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, and $T(x_1, x_2) := (x_1 + x_2, x_2)$—where $AB = I_2 = BA$, $(AC)^{-1} = C^{-1} A^{-1}$, and $\mathcal{M}(T) = A$ is invertible—supplies an explicit non-degenerate witness satisfying the hypotheses of all three propositions simultaneously.
 
 ---
 ### Identity-Matrix Multiplication Property
@@ -34,7 +34,7 @@ $$
 
 ---
 # Proposition 2
-Let $T \in \mathcal{L}(V)$ and write [[Chapter 4 - Invertibility and Isomorphisms|$\mathcal{M}(M)$]] for $\mathcal{M}(M, (v_1, \dots, v_n), (v_1, \dots, v_n))$ for any $M \in \mathcal{L}(V)$. Because $I_V v_k = v_k = \sum_{j=1}^n (I_n)_{j, k} v_j$ for each $k \in \{1, \dots, n\}$, the [[Proof of the Unique Representation Criterion for a Basis|unique representation criterion for a basis]] yields $\mathcal{M}(I_V) = I_n$. (At the degenerate boundary $n = 0$, $T = I_{\{0_V\}}$ is invertible and its empty $0$-by-$0$ matrix is vacuously invertible.)
+Let $T \in \mathcal{L}(V)$ and write the [[Chapter 4 - Invertibility and Isomorphisms|single-basis shorthand]] $\mathcal{M}(M)$ for $\mathcal{M}(M, (v_1, \dots, v_n), (v_1, \dots, v_n))$ for any $M \in \mathcal{L}(V)$. Because $I_V v_k = v_k = \sum_{j=1}^n (I_n)_{j, k} v_j$ for each $k \in \{1, \dots, n\}$, the [[Proof of the Unique Representation Criterion for a Basis|unique representation criterion for a basis]] yields $\mathcal{M}(I_V) = I_n$. (At the degenerate boundary $n = 0$, $T = I_{\{0_V\}}$ is invertible and its empty $0$-by-$0$ matrix is vacuously invertible.)
 
 1. **Converse Direction ($T$ Invertible $\implies \mathcal{M}(T)$ Invertible):** Assume that $T \in \mathcal{L}(V)$ is invertible, with [[Proof of Uniqueness and Algebraic Laws of Operator Inverses|unique inverse]] $T^{-1} \in \mathcal{L}(V)$. Applying the [[Proof of Matrix of a Product of Linear Maps|matrix-of-a-product property]] to $T T^{-1} = I_V$ and $T^{-1} T = I_V$ gives:
 $$
@@ -53,7 +53,7 @@ $$
 
 ---
 # Proposition 3
-Suppose $A, B \in \mathbb{F}^{n, n}$ satisfy $AB = I_n$. Equip $\mathbb{F}^n$ with its [[Proof of Algebraic Properties of Fn|standard basis]] $e_1, \dots, e_n$. By the [[Proof of Matrix-Representation Isomorphism|matrix-representation isomorphism]], the matrix map $\mathcal{M} : \mathcal{L}(\mathbb{F}^n) \to \mathbb{F}^{n, n}$ with respect to $e_1, \dots, e_n$ is an isomorphism (hence both injective and surjective by the [[Proof of Equivalence of Invertibility and Bijectivity for Linear Maps|equivalence of invertibility and bijectivity]]). Choose $S, T \in \mathcal{L}(\mathbb{F}^n)$ such that $\mathcal{M}(S) = A$ and $\mathcal{M}(T) = B$. Applying the [[Proof of Matrix of a Product of Linear Maps|matrix-of-a-product property]] together with $\mathcal{M}(I_{\mathbb{F}^n}) = I_n$ yields:
+Suppose $A, B \in \mathbb{F}^{n, n}$ satisfy $AB = I_n$. Equip $\mathbb{F}^n$ with its [[Chapter 2 - Bases|standard basis]] $e_1, \dots, e_n$. By the [[Proof of Matrix-Representation Isomorphism|matrix-representation isomorphism]], the matrix map $\mathcal{M} : \mathcal{L}(\mathbb{F}^n) \to \mathbb{F}^{n, n}$ with respect to $e_1, \dots, e_n$ is an isomorphism (hence both injective and surjective by the [[Proof of Equivalence of Invertibility and Bijectivity for Linear Maps|equivalence of invertibility and bijectivity]]). Choose $S, T \in \mathcal{L}(\mathbb{F}^n)$ such that $\mathcal{M}(S) = A$ and $\mathcal{M}(T) = B$. Applying the [[Proof of Matrix of a Product of Linear Maps|matrix-of-a-product property]] together with $\mathcal{M}(I_{\mathbb{F}^n}) = I_n$ yields:
 $$
 \begin{gather}
 \mathcal{M}(ST) = \mathcal{M}(S)\mathcal{M}(T) = AB = I_n = \mathcal{M}(I_{\mathbb{F}^n}) \tag{7}
@@ -65,5 +65,5 @@ $$
 BA = \mathcal{M}(T)\mathcal{M}(S) = \mathcal{M}(TS) = \mathcal{M}(I_{\mathbb{F}^n}) = I_n \tag{8}
 \end{gather}
 $$
-Step 8 establishes $BA = I_n$.
+Step 8 establishes $BA = I_n$; combined with $AB = I_n$ and uniqueness (item 1 of Proposition 1), both $A$ and $B$ are invertible with $B = A^{-1}$.
 $$\textbf{Q.E.D.}$$

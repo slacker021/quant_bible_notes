@@ -228,7 +228,7 @@ $$
 $$
 (see [[Proof of Matrix-Representation Isomorphism]])
 
-Combining the Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$ with Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism and [[Chapter 3 - Matrices|Vector Space Structure and Dimension of $\mathbb{F}^{m, n}$]] yields the exact dimension of $\mathcal{L}(V, W)$ (extending directly to the degenerate zero-space cases $\dim V = 0$ or $\dim W = 0$, where $\mathcal{L}(V, W) = \{0_{\mathcal{L}(V, W)}\}$):
+Combining the Matrix-Representation Isomorphism between $\mathcal{L}(V, W)$ and $\mathbb{F}^{m, n}$ with Dimensional Classification of Finite-Dimensional Vector Spaces up to Isomorphism and [[Chapter 3 - Matrices|Vector Space Structure and Dimension]] of $\mathbb{F}^{m, n}$ yields the exact dimension of $\mathcal{L}(V, W)$ (extending directly to the degenerate zero-space cases $\dim V = 0$ or $\dim W = 0$, where $\mathcal{L}(V, W) = \{0_{\mathcal{L}(V, W)}\}$):
 $$
 \begin{align}
 & \textbf{Corollary: Dimension of the Space of Linear Maps} \\[5mm]
@@ -522,7 +522,7 @@ $$
 $$
 (see [[Proof of Matrix of an Inverse Operator]])
 
-Finally, the Change-of-Basis Formula together with the [[Chapter 1 - Vector Space of Linear Maps|Center of the Operator Algebra $\mathcal{L}(V)$]] shows that scalar multiples of the identity operator are the *only* operators whose matrix representation remains completely invariant across every choice of basis of $V$:
+Finally, the Change-of-Basis Formula together with the [[Chapter 1 - Vector Space of Linear Maps|Center of the Operator Algebra]] $\mathcal{L}(V)$ shows that scalar multiples of the identity operator are the *only* operators whose matrix representation remains completely invariant across every choice of basis of $V$:
 $$
 \begin{align}
 & \textbf{Proposition: Basis-Invariance Characterization of Scalar Operators} \\[5mm]

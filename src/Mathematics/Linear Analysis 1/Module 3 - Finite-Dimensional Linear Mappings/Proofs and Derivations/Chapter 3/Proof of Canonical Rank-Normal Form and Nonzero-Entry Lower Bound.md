@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be finite-dimensional vector spaces over $\mathbb{F}$ with $n := \dim V \ge 0$ and $m := \dim W \ge 0$, and let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]]. By the [[Proof of the Fundamental Theorem of Linear Maps|Fundamental Theorem of Linear Maps]], $\operatorname{range} T$ is finite-dimensional and $\dim V = \dim \operatorname{null} T + \dim \operatorname{range} T$. Taking $V = \mathbb{F}^3$ and $W = \mathbb{F}^2$ as [[Proof of Algebraic Properties of Fn|vector spaces over $\mathbb{F}$]] with $T(x_1, x_2, x_3) := (x_1, x_2)$—for which $\dim \operatorname{range} T = 2$, $\dim \operatorname{null} T = 1$, every matrix of $T$ has at least $2$ nonzero entries, and with respect to the standard bases $\mathcal{M}(T) = \begin{pmatrix} 1_{\mathbb{F}} & 0_{\mathbb{F}} & 0_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} & 0_{\mathbb{F}} \end{pmatrix}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be finite-dimensional vector spaces over $\mathbb{F}$ with $n := \dim V \ge 0$ and $m := \dim W \ge 0$, and let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]]. By the [[Proof of the Fundamental Theorem of Linear Maps|Fundamental Theorem of Linear Maps]], $\operatorname{range} T$ is finite-dimensional and $\dim V = \dim \operatorname{null} T + \dim \operatorname{range} T$. Taking $V = \mathbb{F}^3$ and $W = \mathbb{F}^2$ as [[Proof of Algebraic Properties of Fn|vector spaces]] over $\mathbb{F}$ with $T(x_1, x_2, x_3) := (x_1, x_2)$—for which $\dim \operatorname{range} T = 2$, $\dim \operatorname{null} T = 1$, every matrix of $T$ has at least $2$ nonzero entries, and with respect to the standard bases $\mathcal{M}(T) = \begin{pmatrix} 1_{\mathbb{F}} & 0_{\mathbb{F}} & 0_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} & 0_{\mathbb{F}} \end{pmatrix}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 # Proposition 1
-Let $v_1, \dots, v_n$ be an arbitrary basis of $V$ and $w_1, \dots, w_m$ be an arbitrary basis of $W$, and let $A := \mathcal{M}(T, (v_1, \dots, v_n), (w_1, \dots, w_m))$ be the [[Chapter 3 - Matrices|matrix of $T$]] with respect to these bases.
+Let $v_1, \dots, v_n$ be an arbitrary basis of $V$ and $w_1, \dots, w_m$ be an arbitrary basis of $W$, and let $A := \mathcal{M}(T, (v_1, \dots, v_n), (w_1, \dots, w_m))$ be the [[Chapter 3 - Matrices|matrix]] of $T$ with respect to these bases.
 
 - **Boundary Case ($\operatorname{range} T = \{0_W\}$):** When $\operatorname{range} T = \{0_W\}$, $\dim \operatorname{range} T = 0$. Because the count of nonzero entries of $A$ is a nonnegative integer (equal to $0$ when $n = 0$ or $m = 0$, and at least $0$ when $n, m \ge 1$), $A$ has at least $0 = \dim \operatorname{range} T$ nonzero entries.
 - **General Case ($\dim \operatorname{range} T \ge 1$):** Because $\operatorname{range} T \neq \{0_W\}$, $V \neq \{0_V\}$ and $W \neq \{0_W\}$, so $n \ge 1$ and $m \ge 1$, and $A \in \mathbb{F}^{m, n}$. Let
@@ -14,7 +14,7 @@ $$
 K := \{k \in \{1, \dots, n\} : A_{\cdot, k} \neq 0_{m, 1}\} \tag{1}
 \end{gather}
 $$
-be the set of indices of nonzero columns of $A$. For every $k \in \{1, \dots, n\} \setminus K$, every entry $A_{j, k}$ ($1 \le j \le m$) equals $0_{\mathbb{F}}$, so the [[Chapter 3 - Matrices|definition of $\mathcal{M}(T)$]] yields $Tv_k = \sum_{j=1}^m 0_{\mathbb{F}} w_j = 0_W$.
+be the set of indices of nonzero columns of $A$. For every $k \in \{1, \dots, n\} \setminus K$, every entry $A_{j, k}$ ($1 \le j \le m$) equals $0_{\mathbb{F}}$, so the [[Chapter 3 - Matrices|definition]] of $\mathcal{M}(T)$ yields $Tv_k = \sum_{j=1}^m 0_{\mathbb{F}} w_j = 0_W$.
 
 Because $v_1, \dots, v_n$ spans $V$, [[Proof of Image Preservation of Linear Independence and Spanning Lists|image preservation of spanning lists]] guarantees that $Tv_1, \dots, Tv_n$ spans $\operatorname{range} T$. Any linear combination $\sum_{k=1}^n c_k (Tv_k)$ reduces to $\sum_{k \in K} c_k (Tv_k)$ because $c_k (Tv_k) = c_k 0_W = 0_W$ for every $k \notin K$. Because $\operatorname{range} T \neq \{0_W\}$, $K$ cannot be empty; listing its elements as $1 \le k_1 < \dots < k_s \le n$ (where $s := |K| \ge 1$) therefore yields:
 $$
@@ -42,7 +42,7 @@ Tv_k = w_k = 1_{\mathbb{F}} w_k + \sum_{\substack{1 \le j \le m \\ j \neq k}} 0_
 \end{gather}
 $$
 By the [[Proof of the Unique Representation Criterion for a Basis|unique representation criterion for a basis]] applied to step 4, $(\mathcal{M}(T))_{k, k} = 1_{\mathbb{F}}$ for $1 \le k \le r$ and $(\mathcal{M}(T))_{j, k} = 0_{\mathbb{F}}$ whenever $j \neq k$.
-- **General Case ($\operatorname{null} T \neq \{0_V\}$ and $\operatorname{range} T \neq \{0_W\}$, so $d \ge 1$ and $r \ge 1$):** Let $u_1, \dots, u_d$ be a basis of $\operatorname{null} T$, which exists by [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of bases in finite-dimensional vector spaces]]. Because $\operatorname{null} T$ is a subspace of $V$, $u_1, \dots, u_d$ is linearly independent in $V$. [[Proof that Every Linearly Independent List Extends to a Basis|Extending $u_1, \dots, u_d$ to a basis]] of $V$ adjoins vectors $v_1, \dots, v_r$, whose count equals $n - d = r$ by [[Proof of Invariance of Basis Length|invariance of basis length]] and the [[Proof of the Fundamental Theorem of Linear Maps|Fundamental Theorem of Linear Maps]]. Reordering this basis places $v_1, \dots, v_r$ first:
+- **General Case ($\operatorname{null} T \neq \{0_V\}$ and $\operatorname{range} T \neq \{0_W\}$, so $d \ge 1$ and $r \ge 1$):** Let $u_1, \dots, u_d$ be a basis of $\operatorname{null} T$, which exists by [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of bases in finite-dimensional vector spaces]]. Because $\operatorname{null} T$ is a subspace of $V$, $u_1, \dots, u_d$ is linearly independent in $V$. [[Proof that Every Linearly Independent List Extends to a Basis|Extending]] $u_1, \dots, u_d$ to a basis of $V$ adjoins vectors $v_1, \dots, v_r$, whose count equals $n - d = r$ by [[Proof of Invariance of Basis Length|invariance of basis length]] and the [[Proof of the Fundamental Theorem of Linear Maps|Fundamental Theorem of Linear Maps]]. Reordering this basis places $v_1, \dots, v_r$ first:
 $$
 \begin{gather}
 v_1, \dots, v_r, u_1, \dots, u_d \tag{5}
@@ -56,7 +56,7 @@ $$
 \sum_{k=1}^r c_k v_k + \sum_{i=1}^d (-a_i) u_i = 0_V \tag{6}
 \end{gather}
 $$
-Linear independence of the basis in step 5 applied to step 6 forces $c_1 = \cdots = c_r = 0_{\mathbb{F}}$, proving that $Tv_1, \dots, Tv_r$ is linearly independent in $W$. [[Proof that Every Linearly Independent List Extends to a Basis|Extending $Tv_1, \dots, Tv_r$]] to a basis of $W$ produces $w_1, \dots, w_m$ ($m \ge r$) with $w_k := Tv_k$ for $1 \le k \le r$.
+Linear independence of the basis in step 5 applied to step 6 forces $c_1 = \cdots = c_r = 0_{\mathbb{F}}$, proving that $Tv_1, \dots, Tv_r$ is linearly independent in $W$. [[Proof that Every Linearly Independent List Extends to a Basis|Extending]] $Tv_1, \dots, Tv_r$ to a basis of $W$ produces $w_1, \dots, w_m$ ($m \ge r$) with $w_k := Tv_k$ for $1 \le k \le r$.
 
 With respect to the basis $v_1, \dots, v_r, u_1, \dots, u_d$ of $V$ and $w_1, \dots, w_m$ of $W$:
 1. For each $k \in \{1, \dots, r\}$, $Tv_k = w_k = 1_{\mathbb{F}} w_k + \sum_{j \neq k} 0_{\mathbb{F}} w_j$.

@@ -6,7 +6,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with add
 ---
 ### Verification that $\{0_{\mathcal{L}(V)}\}$ and $\mathcal{L}(V)$ Are Two-Sided Ideals
 1. **The Zero Ideal $\{0_{\mathcal{L}(V)}\}$:** Because $0_{\mathcal{L}(V)} + 0_{\mathcal{L}(V)} = 0_{\mathcal{L}(V)}$ and $\lambda 0_{\mathcal{L}(V)} = 0_{\mathcal{L}(V)}$ (by [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]]), the [[Proof of the Subspace Criterion|subspace criterion]] ensures that $\{0_{\mathcal{L}(V)}\}$ is a subspace of $\mathcal{L}(V)$. For any $T \in \mathcal{L}(V)$ and $v \in V$, [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]] gives $(T 0_{\mathcal{L}(V)})(v) = T(0_V) = 0_V$ and $(0_{\mathcal{L}(V)} T)(v) = 0_{\mathcal{L}(V)}(T v) = 0_V$, so $T 0_{\mathcal{L}(V)} = 0_{\mathcal{L}(V)} = 0_{\mathcal{L}(V)} T \in \{0_{\mathcal{L}(V)}\}$.
-2. **The Full Algebra $\mathcal{L}(V)$:** By [[Proof of Vector Space Structure of the Space of Linear Maps|the vector space structure of $\mathcal{L}(V)$]] and [[Proof of the Subspace Criterion|the subspace criterion]], $\mathcal{L}(V)$ is a subspace of itself, and by [[Proof of Algebraic Properties of Products of Linear Maps|the algebraic properties of products of linear maps]], $TE \in \mathcal{L}(V)$ and $ET \in \mathcal{L}(V)$ for all $E, T \in \mathcal{L}(V)$.
+2. **The Full Algebra $\mathcal{L}(V)$:** By [[Proof of Vector Space Structure of the Space of Linear Maps|the vector space structure of the space of linear maps]] $\mathcal{L}(V)$ and [[Proof of the Subspace Criterion|the subspace criterion]], $\mathcal{L}(V)$ is a subspace of itself, and by [[Proof of Algebraic Properties of Products of Linear Maps|the algebraic properties of products of linear maps]], $TE \in \mathcal{L}(V)$ and $ET \in \mathcal{L}(V)$ for all $E, T \in \mathcal{L}(V)$.
 
 ---
 ### Boundary Case ($\dim V = 0$)
@@ -21,7 +21,7 @@ E u_0 \neq 0_V \tag{1}
 \end{gather}
 $$
 
-By the [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis in finite-dimensional vector spaces]] and [[Proof of Invariance of Basis Length|invariance of basis length]], $V$ possesses a basis $v_1, \dots, v_n$ of length $n \ge 1$. Furthermore, by step 1 and [[Proof of Elementary Characterizations of Linear Independence|elementary characterizations of linear independence]], the length-$1$ list $(E u_0)$ is linearly independent in $V$. [[Proof that Every Linearly Independent List Extends to a Basis|Extending $(E u_0)$ to a basis]] produces vectors $y_2, \dots, y_n \in V$ (none when $n = 1$) such that:
+By the [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis in finite-dimensional vector spaces]] and [[Proof of Invariance of Basis Length|invariance of basis length]], $V$ possesses a basis $v_1, \dots, v_n$ of length $n \ge 1$. Furthermore, by step 1 and [[Proof of Elementary Characterizations of Linear Independence|elementary characterizations of linear independence]], the length-$1$ list $(E u_0)$ is linearly independent in $V$. [[Proof that Every Linearly Independent List Extends to a Basis|Extending]] $(E u_0)$ to a basis produces vectors $y_2, \dots, y_n \in V$ (none when $n = 1$) such that:
 $$
 \begin{gather}
 E u_0, y_2, \dots, y_n \quad \text{is a basis of } V \tag{2}

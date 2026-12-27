@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $U$, $V$, and $W$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_U \in U$, $0_V \in V$, and $0_W \in W$, and let $I_U \in \mathcal{L}(U)$, $I_V \in \mathcal{L}(V)$, and $I_W \in \mathcal{L}(W)$ denote the respective [[Chapter 1 - Vector Space of Linear Maps|identity operators]]. Taking $U = V = W = \mathbb{F}^2$ as [[Proof of Algebraic Properties of Fn|vector spaces over $\mathbb{F}$]] with $T(x_1, x_2) := (x_1 + x_2, x_2)$ and $S(x_1, x_2) := ((1_{\mathbb{F}} + 1_{\mathbb{F}})x_1, x_2)$—which are invertible with inverses $T^{-1}(x_1, x_2) = (x_1 - x_2, x_2)$ and $S^{-1}(x_1, x_2) = ((1_{\mathbb{F}} + 1_{\mathbb{F}})^{-1} x_1, x_2)$, satisfying $(ST)^{-1}(x_1, x_2) = ((1_{\mathbb{F}} + 1_{\mathbb{F}})^{-1} x_1 - x_2, x_2) = (T^{-1}S^{-1})(x_1, x_2)$—supplies an explicit non-degenerate witness satisfying the hypotheses of all three propositions simultaneously. Note that when any of $U, V, W$ equals the zero space $\{0\}$, every operator equality below holds at the sole vector $0$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $U$, $V$, and $W$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_U \in U$, $0_V \in V$, and $0_W \in W$, and let $I_U \in \mathcal{L}(U)$, $I_V \in \mathcal{L}(V)$, and $I_W \in \mathcal{L}(W)$ denote the respective [[Chapter 1 - Vector Space of Linear Maps|identity operators]]. Taking $U = V = W = \mathbb{F}^2$ as [[Proof of Algebraic Properties of Fn|vector spaces]] over $\mathbb{F}$ with $T(x_1, x_2) := (x_1 + x_2, x_2)$ and $S(x_1, x_2) := ((1_{\mathbb{F}} + 1_{\mathbb{F}})x_1, x_2)$—which are invertible with inverses $T^{-1}(x_1, x_2) = (x_1 - x_2, x_2)$ and $S^{-1}(x_1, x_2) = ((1_{\mathbb{F}} + 1_{\mathbb{F}})^{-1} x_1, x_2)$, satisfying $(ST)^{-1}(x_1, x_2) = ((1_{\mathbb{F}} + 1_{\mathbb{F}})^{-1} x_1 - x_2, x_2) = (T^{-1}S^{-1})(x_1, x_2)$—supplies an explicit non-degenerate witness satisfying the hypotheses of all three propositions simultaneously. Note that under the invertibility hypotheses below, if any of $V, W$ (in Propositions 1 and 2) or $U, V, W$ (in Proposition 3) equals the zero space $\{0\}$, then every space linked to it by an invertible map also equals $\{0\}$ (for any linear map $R \in \mathcal{L}(X, Y)$ with inverse $Q \in \mathcal{L}(Y, X)$, the identities $RQ = I_Y$ and $QR = I_X$ together with [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero]] force $X = \{0_X\} \iff Y = \{0_Y\}$), so every operator equality below holds at the sole vector $0$.
 
 ---
 # Proposition 1
@@ -20,11 +20,11 @@ S_1 &= S_1 I_W \\[2mm]
 &= I_V S_2 = S_2 \tag{2}
 \end{align}
 $$
-Step 2 establishes $S_1 = S_2$, proving that an invertible linear map has a unique inverse (denoted [[Chapter 4 - Invertibility and Isomorphisms|$T^{-1} \in \mathcal{L}(W, V)$]]).
+Step 2 establishes $S_1 = S_2$, proving that an invertible linear map has a unique inverse ([[Chapter 4 - Invertibility and Isomorphisms|denoted]] $T^{-1} \in \mathcal{L}(W, V)$).
 
 ---
 # Proposition 2
-Suppose that $T \in \mathcal{L}(V, W)$ is invertible, with unique inverse $T^{-1} \in \mathcal{L}(W, V)$ furnished by Proposition 1. By [[Chapter 4 - Invertibility and Isomorphisms|definition of $T^{-1}$]]:
+Suppose that $T \in \mathcal{L}(V, W)$ is invertible, with unique inverse $T^{-1} \in \mathcal{L}(W, V)$ furnished by Proposition 1. By [[Chapter 4 - Invertibility and Isomorphisms|definition]] of $T^{-1}$:
 $$
 \begin{gather}
 T^{-1} T = I_V \qquad \text{and} \qquad T T^{-1} = I_W \tag{3}

@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, let $U$ be a subspace of $V$, and let $\pi \in \mathcal{L}(V, V/U)$ denote the [[Chapter 5 - Products and Quotients of Vector Spaces|quotient map]] $\pi(v) := v + U$, which is [[Proof of Dimension of a Quotient Space|linear]], where $V/U$ carries its vector space structure with [[Proof of Vector Space Structure of the Quotient Space|additive identity]] $0_{V/U} = 0_V + U$. Taking $V =$ [[Proof of Algebraic Properties of Fn|$\mathbb{F}^3$ over $\mathbb{F}$]] with $U = \{(x_1, 0_{\mathbb{F}}, 0_{\mathbb{F}}) : x_1 \in \mathbb{F}\}$ and $W = \{(0_{\mathbb{F}}, x_2, x_3) : x_2, x_3 \in \mathbb{F}\}$—where $V = U \oplus W$, $\dim W = 2 = \dim(V/U)$, and $V \cong U \times (V/U)$—supplies an explicit non-degenerate witness satisfying the hypotheses of all three propositions simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, let $U$ be a subspace of $V$, where $V/U$ carries its [[Proof of Vector Space Structure of the Quotient Space|vector space structure]] with additive identity $0_{V/U} = 0_V + U$, and let $\pi : V \to V/U$ denote the [[Chapter 5 - Products and Quotients of Vector Spaces|quotient map]] $\pi(v) := v + U$, which lies in $\mathcal{L}(V, V/U)$ because the [[Chapter 5 - Products and Quotients of Vector Spaces|quotient-space operations]] give $\pi(v + w) = (v + w) + U = (v + U) + (w + U) = \pi(v) + \pi(w)$ and $\pi(\lambda v) = (\lambda v) + U = \lambda(v + U) = \lambda \pi(v)$ for all $v, w \in V$ and $\lambda \in \mathbb{F}$. Taking $V = \mathbb{F}^3$ as a [[Proof of Algebraic Properties of Fn|vector space over]] $\mathbb{F}$ with $U = \{(x_1, 0_{\mathbb{F}}, 0_{\mathbb{F}}) : x_1 \in \mathbb{F}\}$ and $W = \{(0_{\mathbb{F}}, x_2, x_3) : x_2, x_3 \in \mathbb{F}\}$—where $V = U \oplus W$, $\dim W = 2 = \dim(V/U)$, and $V \cong U \times (V/U)$—supplies an explicit non-degenerate witness satisfying the hypotheses of all three propositions simultaneously.
 
 ---
 # Proposition 1
@@ -17,7 +17,7 @@ $$
 \pi|_W(w_1 + w_2) = \pi(w_1 + w_2) = \pi(w_1) + \pi(w_2) = \pi|_W(w_1) + \pi|_W(w_2), \qquad \pi|_W(\lambda w_1) = \lambda \pi|_W(w_1) \tag{1}
 \end{gather}
 $$
-Step 1 confirms [[Chapter 1 - Vector Space of Linear Maps|$\pi|_W \in \mathcal{L}(W, V/U)$]]. To verify surjectivity of $\pi|_W$, let $v + U \in V/U$ be arbitrary (with $v \in V$). Because $V = U + W$, there exist $u \in U$ and $w \in W$ such that $v = u + w$. Since $v - w = u \in U$, the [[Proof of Equality and Disjointness Criterion for Translates|equality criterion for translates]] yields $\pi|_W(w) = w + U = v + U$. Thus [[Chapter 2 - Null Spaces and Ranges|$\operatorname{range}(\pi|_W) = V/U$]]. Because $W$ is finite-dimensional, the [[Proof of the Fundamental Theorem of Linear Maps|Fundamental Theorem of Linear Maps]] applies to $\pi|_W$ and gives:
+Step 1 confirms that [[Chapter 1 - Vector Space of Linear Maps|the restriction is linear]], so $\pi|_W \in \mathcal{L}(W, V/U)$. To verify surjectivity of $\pi|_W$, let $v + U \in V/U$ be arbitrary (with $v \in V$). Because $V = U + W$, there exist $u \in U$ and $w \in W$ such that $v = u + w$. Since $v - w = u \in U$, the [[Proof of Equality and Disjointness Criterion for Translates|equality criterion for translates]] yields $\pi|_W(w) = w + U = v + U$. Thus the [[Chapter 2 - Null Spaces and Ranges|range]] satisfies $\operatorname{range}(\pi|_W) = V/U$. Because $W$ is finite-dimensional, the [[Proof of the Fundamental Theorem of Linear Maps|Fundamental Theorem of Linear Maps]] applies to $\pi|_W$ and gives:
 $$
 \begin{gather}
 \dim W = \dim \operatorname{null}(\pi|_W) + \dim \operatorname{range}(\pi|_W) = \dim \operatorname{null}(\pi|_W) + \dim(V/U) \tag{2}
@@ -27,7 +27,7 @@ Because $\dim \operatorname{null}(\pi|_W) \ge 0$, step 2 forces $\dim W \ge \dim
 
 ### Part (b): Existence of a Finite-Dimensional Complement $W$ with $\dim W = \dim(V/U)$
 1. **Boundary Case ($m = \dim(V/U) = 0$):** Here a basis of $V/U$ is the empty list $()$, whose span is $\{0_{V/U}\} = \{0_V + U\}$. Thus every $v \in V$ satisfies $v + U = 0_V + U$, which by the [[Proof of Equality and Disjointness Criterion for Translates|equality criterion for translates]] forces $v \in U$, whence $U = V$. Taking $W := \{0_V\}$ yields a finite-dimensional subspace with $\dim W = 0 = \dim(V/U)$, $V = U + \{0_V\}$, and $U \cap \{0_V\} = \{0_V\}$; by the [[Proof of Intersection Criterion for Direct Sums of Two Subspaces|intersection criterion for direct sums]], $V = U \oplus W$.
-2. **General Case ($m = \dim(V/U) \ge 1$):** $V/U$ [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|possesses a basis]] of [[Proof of Invariance of Basis Length|length $m$]]. Because every element of $V/U$ is a [[Chapter 5 - Products and Quotients of Vector Spaces|translate of $U$]], there exist vectors $v_1, \dots, v_m \in V$ such that $v_1 + U, \dots, v_m + U$ is a basis of $V/U$. Define:
+2. **General Case ($m = \dim(V/U) \ge 1$):** $V/U$ [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|possesses a basis]] of [[Proof of Invariance of Basis Length|invariant length]] $m$. Because every element of $V/U$ is a [[Chapter 5 - Products and Quotients of Vector Spaces|translate]] of $U$, there exist vectors $v_1, \dots, v_m \in V$ such that $v_1 + U, \dots, v_m + U$ is a basis of $V/U$. Define:
 $$
 \begin{gather}
 W := \operatorname{span}(v_1, \dots, v_m) = \{c_1 v_1 + \cdots + c_m v_m : c_1, \dots, c_m \in \mathbb{F}\} \subseteq V \tag{3}
@@ -116,7 +116,7 @@ Suppose that $U$ is a subspace of $V$, that $v_1 + U, \dots, v_m + U$ ($m \ge 0$
 ### Boundary Cases ($m = 0$ or $n = 0$)
 1. **Both Empty ($m = 0$ and $n = 0$):** Here $V/U = \{0_V + U\}$ forces $V = U$ via the [[Proof of Equality and Disjointness Criterion for Translates|equality criterion for translates]], and $U = \{0_V\}$, so $V = \{0_V\}$ has the empty list $()$ as a basis.
 2. **Quotient Basis Empty ($m = 0$ and $n \ge 1$):** Here $V/U = \{0_V + U\}$ forces $V = U$, so the list $u_1, \dots, u_n$ is already a basis of $V$.
-3. **Subspace Basis Empty ($m \ge 1$ and $n = 0$):** Here $U = \{0_V\}$, so $\operatorname{null} \pi = \{0_V\}$ by [[Proof of Dimension of a Quotient Space|the null space of the quotient map]]. The general argument below with empty $u$-sum shows that $v_1, \dots, v_m$ spans $V$ and is linearly independent in $V$, hence is a basis of $V$.
+3. **Subspace Basis Empty ($m \ge 1$ and $n = 0$):** Here $U = \{0_V\}$, so for any $v \in V$, $\pi(v) = 0_{V/U} \iff v + U = 0_V + U \iff v \in U = \{0_V\}$ by the [[Proof of Equality and Disjointness Criterion for Translates|equality criterion for translates]], giving $\operatorname{null} \pi = \{0_V\}$. The general argument below with empty $u$-sum shows that $v_1, \dots, v_m$ spans $V$ and is linearly independent in $V$, hence is a basis of $V$.
 
 ### General Verification ($m, n \ge 0$)
 Write $\sum_{j=1}^m a_j v_j$ as $0_V$ when $m = 0$ and $\sum_{k=1}^n b_k u_k$ as $0_V$ when $n = 0$.
@@ -147,5 +147,5 @@ $$
 $$
    Because $v_1 + U, \dots, v_m + U$ is linearly independent in $V/U$, step 15 forces $a_j = 0_{\mathbb{F}}$ for all $j \in \{1, \dots, m\}$. Substituting $a_j = 0_{\mathbb{F}}$ back into step 14 (and using [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]]) leaves $\sum_{k=1}^n b_k u_k = 0_V$. Because $u_1, \dots, u_n$ is linearly independent in $U$, this forces $b_k = 0_{\mathbb{F}}$ for all $k \in \{1, \dots, n\}$. Thus $v_1, \dots, v_m, u_1, \dots, u_n$ is linearly independent in $V$.
 
-By step 13 and step 15, $v_1, \dots, v_m, u_1, \dots, u_n$ is a basis of $V$.
+By step 13 and the linear independence established from step 14 and step 15, $v_1, \dots, v_m, u_1, \dots, u_n$ is a basis of $V$.
 $$\textbf{Q.E.D.}$$

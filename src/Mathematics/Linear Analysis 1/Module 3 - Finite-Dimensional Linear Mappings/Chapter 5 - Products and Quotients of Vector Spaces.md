@@ -36,7 +36,7 @@ $$
 >\end{align}
 >$$
 
-Because every slot in step 1 obeys the six axioms of a [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|vector space over $\mathbb{F}$]], the product $V_1 \times \cdots \times V_m$ forms a vector space over $\mathbb{F}$:
+Because every slot in step 1 obeys the six axioms of a [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|vector space]] over $\mathbb{F}$, the product $V_1 \times \cdots \times V_m$ forms a vector space over $\mathbb{F}$:
 $$
 \begin{align}
 & \textbf{Proposition: Vector Space Structure of the Product of Vector Spaces} \\[5mm]
@@ -100,7 +100,7 @@ $$
 >$$
 >The list in step 4 is linearly independent and spans $\mathcal{P}_2(\mathbb{R}) \times \mathbb{R}^2$, forming a basis of length $5 = 3 + 2 = \dim \mathcal{P}_2(\mathbb{R}) + \dim \mathbb{R}^2$, in agreement with the Dimension of a Product of Finite-Dimensional Vector Spaces.
 
-Product spaces also interact cleanly with [[Chapter 1 - Vector Space of Linear Maps|spaces of linear maps]]. Specifying a linear map *out of* a product $V_1 \times \cdots \times V_m$ is equivalent to specifying a tuple of linear maps on the individual factors (obtained by restricting to each slot), while specifying a linear map *into* a product $W_1 \times \cdots \times W_m$ is equivalent to specifying a tuple of coordinate component maps into each factor. Specializing to $m$ copies of $V$ generalizes the [[Chapter 4 - Invertibility and Isomorphisms|Canonical Isomorphism between $V$ and $\mathcal{L}(\mathbb{F}, V)$]]:
+Product spaces also interact cleanly with [[Chapter 1 - Vector Space of Linear Maps|spaces of linear maps]]. Specifying a linear map *out of* a product $V_1 \times \cdots \times V_m$ is equivalent to specifying a tuple of linear maps on the individual factors (obtained by restricting to each slot), while specifying a linear map *into* a product $W_1 \times \cdots \times W_m$ is equivalent to specifying a tuple of coordinate component maps into each factor. Specializing to $m$ copies of $V$ generalizes the [[Chapter 4 - Invertibility and Isomorphisms|Canonical Isomorphism]] between $V$ and $\mathcal{L}(\mathbb{F}, V)$:
 $$
 \begin{align}
 & \textbf{Proposition: Universal-Property Isomorphisms for Linear Maps on and into Products} \\[5mm]
@@ -116,7 +116,7 @@ $$
 >The three isomorphisms of the Universal-Property Isomorphisms for Linear Maps on and into Products require no finite-dimensionality hypothesis and no basis choices:
 >1. **Maps Out of a Product:** With canonical slot inclusions $\iota_k \in \mathcal{L}(V_k, V_1 \times \cdots \times V_m)$ placing $v_k$ in the $k$-th slot and $0$ elsewhere, the correspondence $T \mapsto (T \circ \iota_1, \dots, T \circ \iota_m)$ is an isomorphism whose inverse maps $(T_1, \dots, T_m)$ to $(v_1, \dots, v_m) \mapsto T_1 v_1 + \cdots + T_m v_m$.
 >2. **Maps Into a Product:** With canonical coordinate projections $P_k \in \mathcal{L}(W_1 \times \cdots \times W_m, W_k)$ defined by $P_k(w_1, \dots, w_m) := w_k$, the correspondence $T \mapsto (P_1 \circ T, \dots, P_m \circ T)$ is an isomorphism whose inverse maps $(T_1, \dots, T_m)$ to $v \mapsto (T_1 v, \dots, T_m v)$.
->3. **Power Space $V^m$:** Applying item 1 with $V_1 = \cdots = V_m = \mathbb{F}$ and $W = V$ gives $\mathcal{L}(\mathbb{F}^m, V) \cong \mathcal{L}(\mathbb{F}, V)^m$, which combines with the [[Chapter 4 - Invertibility and Isomorphisms|Canonical Isomorphism between $V$ and $\mathcal{L}(\mathbb{F}, V)$]] to yield $V^m \cong \mathcal{L}(\mathbb{F}^m, V)$ via $(v_1, \dots, v_m) \mapsto \big((z_1, \dots, z_m) \mapsto \sum_{k=1}^m z_k v_k\big)$, recovering the [[Chapter 2 - Null Spaces and Ranges|synthesis map]].
+>3. **Power Space $V^m$:** Applying item 1 with $V_1 = \cdots = V_m = \mathbb{F}$ and $W = V$ gives $\mathcal{L}(\mathbb{F}^m, V) \cong \mathcal{L}(\mathbb{F}, V)^m$, which combines with the [[Chapter 4 - Invertibility and Isomorphisms|Canonical Isomorphism]] between $V$ and $\mathcal{L}(\mathbb{F}, V)$ to yield $V^m \cong \mathcal{L}(\mathbb{F}^m, V)$ via $(v_1, \dots, v_m) \mapsto \big((z_1, \dots, z_m) \mapsto \sum_{k=1}^m z_k v_k\big)$, recovering the [[Chapter 2 - Null Spaces and Ranges|synthesis map]].
 
 When $V_1, \dots, V_m$ are not abstract external spaces, but subspaces of a single ambient vector space $V$, comparing the external product $V_1 \times \cdots \times V_m$ with the internal [[Chapter 3 - Subspaces, Sums, and Direct Sums|sum of subspaces]] $V_1 + \cdots + V_m$ isolates the precise algebraic meaning of a [[Chapter 3 - Subspaces, Sums, and Direct Sums|direct sum of subspaces]]:
 $$
@@ -130,7 +130,9 @@ $$
 $$
 (see [[Proof of Product-Space Characterization of Direct Sums]])
 
-The [[Proof of Subadditivity of Dimension and Direct-Sum Equality Criterion|subadditivity of dimension and direct-sum equality criterion]] established that for finite-dimensional subspaces $V_1, \dots, V_m \subseteq V$, the sum $V_1 + \cdots + V_m$ is a direct sum if and only if $\dim(V_1 + \cdots + V_m) = \dim V_1 + \cdots + \dim V_m$. Combining the Product-Space Characterization of Direct Sums, the Dimension of a Product of Finite-Dimensional Vector Spaces, and the [[Chapter 2 - Null Spaces and Ranges|Fundamental Theorem of Linear Maps]]—together with the [[Chapter 4 - Invertibility and Isomorphisms|Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces]]—yields a second, purely mapping-theoretic derivation of that criterion: because $\Gamma$ is surjective onto $V_1 + \cdots + V_m$, $\Gamma$ is injective if and only if $\dim \operatorname{null} \Gamma = 0$, which by rank-nullity conservation holds if and only if $\dim(V_1 + \cdots + V_m) = \dim(V_1 \times \cdots \times V_m) = \dim V_1 + \cdots + \dim V_m$.
+The [[Proof of Subadditivity of Dimension and Direct-Sum Equality Criterion|subadditivity of dimension and direct-sum equality criterion]] established that for finite-dimensional subspaces $V_1, \dots, V_m \subseteq V$, the sum $V_1 + \cdots + V_m$ is a direct sum if and only if $\dim(V_1 + \cdots + V_m) = \dim V_1 + \cdots + \dim V_m$.
+
+Combining the Product-Space Characterization of Direct Sums, the Dimension of a Product of Finite-Dimensional Vector Spaces, and the [[Chapter 2 - Null Spaces and Ranges|Fundamental Theorem of Linear Maps]]—together with the [[Chapter 4 - Invertibility and Isomorphisms|Equivalence of Invertibility, Injectivity, and Surjectivity on Equidimensional Spaces]]—yields a second, purely mapping-theoretic derivation of that criterion: because $\Gamma$ is surjective onto $V_1 + \cdots + V_m$, $\Gamma$ is injective if and only if $\dim \operatorname{null} \Gamma = 0$, which by rank-nullity conservation holds if and only if $\dim(V_1 + \cdots + V_m) = \dim(V_1 \times \cdots \times V_m) = \dim V_1 + \cdots + \dim V_m$.
 
 ---
 # Translates and Quotient Spaces
@@ -201,7 +203,7 @@ $$
 >[!info]+ Remark: Equivalence Classes Modulo a Subspace and Affine Hulls
 >The Equality and Disjointness Criterion for Translates connects quotient spaces directly to the set-theoretic [[Chapter 3 - Cartesian Products and Relations|theory of relations]]:
 >1. **Equivalence Relation $\sim_U$:** Define a [[Chapter 3 - Cartesian Products and Relations|binary relation]] $\sim_U$ on $V$ by $v \sim_U w \iff v - w \in U$. Because $U$ contains $0_V$ ($v - v = 0_V \in U$), is closed under negation ($v - w \in U \implies w - v = -(v - w) \in U$), and is closed under addition ($u - v \in U$ and $v - w \in U \implies u - w = (u - v) + (v - w) \in U$), $\sim_U$ satisfies reflexivity, symmetry, and transitivity and is therefore an [[Chapter 3 - Cartesian Products and Relations|equivalence relation]].
->2. **Cosets as Equivalence Classes and Partitions:** Under $\sim_U$, the [[Chapter 3 - Cartesian Products and Relations|equivalence class]] of $v \in V$ is precisely the translate $[v] = \{w \in V : v - w \in U\} = v + U$. By the [[Proof of the Fundamental Theorem of Equivalence Relations|Fundamental Theorem of Equivalence Relations]], the quotient space $V/U = V / {\sim_U}$ forms a [[Chapter 3 - Cartesian Products and Relations|partition of $V$]] into nonempty, pairwise disjoint translates whose union is all of $V$.
+>2. **Cosets as Equivalence Classes and Partitions:** Under $\sim_U$, the [[Chapter 3 - Cartesian Products and Relations|equivalence class]] of $v \in V$ is precisely the translate $[v] = \{w \in V : v - w \in U\} = v + U$. By the [[Proof of the Fundamental Theorem of Equivalence Relations|Fundamental Theorem of Equivalence Relations]], the quotient space $V/U = V / {\sim_U}$ forms a [[Chapter 3 - Cartesian Products and Relations|partition]] of $V$ into nonempty, pairwise disjoint translates whose union is all of $V$.
 >3. **Affine Hulls:** Given any finite list of vectors $v_1, \dots, v_m \in V$, their *affine hull*
 >$$
 >\begin{gather}
@@ -624,7 +626,7 @@ $$
 >$$
 >
 >**Step 2: Direct Verification of the Affine-Combination Criterion:**
->Let $x, y \in A_1$ and $\lambda \in \mathbb{R}$, so $Tx = (4, 5)$ and $Ty = (4, 5)$. By [[Chapter 1 - Vector Space of Linear Maps|linearity of $T$]]:
+>Let $x, y \in A_1$ and $\lambda \in \mathbb{R}$, so $Tx = (4, 5)$ and $Ty = (4, 5)$. By [[Chapter 1 - Vector Space of Linear Maps|linearity]] of $T$:
 >$$
 >\begin{gather}
 >T\big(\lambda x + (1 - \lambda)y\big) = \lambda Tx + (1 - \lambda)Ty = \lambda(4, 5) + (1 - \lambda)(4, 5) = (4, 5), \tag{31}

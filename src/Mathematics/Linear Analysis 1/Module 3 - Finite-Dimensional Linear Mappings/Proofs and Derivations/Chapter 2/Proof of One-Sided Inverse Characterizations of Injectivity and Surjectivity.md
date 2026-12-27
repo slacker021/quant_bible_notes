@@ -5,9 +5,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with add
 
 ---
 # Proposition 1
-The linear map $T \in \mathcal{L}(V, W)$ is [[Chapter 2 - Null Spaces and Ranges|injective]] if and only if there exists $S \in \mathcal{L}(W, V)$ such that $ST = I_V$.
-
-##### Converse Direction
+### Converse Direction
 Assume that there exists $S \in \mathcal{L}(W, V)$ such that $ST = I_V$. Let $u, v \in V$ satisfy $Tu = Tv$. Applying $S$ to both sides yields:
 $$
 \begin{gather}
@@ -16,7 +14,7 @@ u = I_V u = (ST)u = S(Tu) = S(Tv) = (ST)v = I_V v = v \tag{1}
 $$
 Step 1 confirms that $T$ is [[Chapter 2 - Null Spaces and Ranges|injective]].
 
-##### Forward Direction
+### Forward Direction
 Assume conversely that $T$ is injective.
 
 - **Boundary Case ($V = \{0_V\}$, including $W = \{0_W\}$):** Set $S := 0_{\mathcal{L}(W, \{0_V\})} \in \mathcal{L}(W, V)$ to be the [[Chapter 1 - Vector Space of Linear Maps|zero linear map]]. By [[Proof of Algebraic Properties of Products of Linear Maps|closure of linear maps under composition]], $ST \in \mathcal{L}(V)$, and at the sole element $0_V \in V$, $(ST)(0_V) = S(T(0_V)) = 0_V = I_V(0_V)$. By [[Chapter 4 - Functions and Cardinality|function equality]], $ST = I_V$.
@@ -27,7 +25,7 @@ $$
 Tv_k = w_k \qquad \text{for every } k \in \{1, \dots, m\} \tag{2}
 \end{gather}
 $$
-Because $\operatorname{range} T$ is a subspace of $W$, $w_1, \dots, w_m$ is linearly independent in $W$. Since [[Proof that Every Linearly Independent List Extends to a Basis|every linearly independent list extends to a basis]] in the finite-dimensional space $W$, we can extend $w_1, \dots, w_m$ to a basis $w_1, \dots, w_m, y_1, \dots, y_r$ of $W$ ($r \ge 0$, empty when $\operatorname{range} T = W$). By the [[Proof of the Linear Map Lemma|Linear Map Lemma]], define $S \in \mathcal{L}(W, V)$ uniquely by:
+Because $\operatorname{range} T$ is a subspace of $W$, $w_1, \dots, w_m$ is linearly independent in $W$. Since [[Proof that Every Linearly Independent List Extends to a Basis|every linearly independent list extends to a basis]] in the finite-dimensional space $W$, $w_1, \dots, w_m$ extends to a basis $w_1, \dots, w_m, y_1, \dots, y_r$ of $W$ ($r \ge 0$, empty when $\operatorname{range} T = W$). By the [[Proof of the Linear Map Lemma|Linear Map Lemma]], define $S \in \mathcal{L}(W, V)$ uniquely by:
 $$
 \begin{gather}
 Sw_k := v_k \quad (1 \le k \le m), \qquad Sy_j := 0_V \quad (1 \le j \le r \text{ when } r \ge 1) \tag{3}
@@ -49,9 +47,7 @@ Because step 5 holds for every $v \in V$, [[Chapter 4 - Functions and Cardinalit
 
 ---
 # Proposition 2
-The linear map $T \in \mathcal{L}(V, W)$ is [[Chapter 2 - Null Spaces and Ranges|surjective]] if and only if there exists $S \in \mathcal{L}(W, V)$ such that $TS = I_W$.
-
-##### Converse Direction
+### Converse Direction
 Assume that there exists $S \in \mathcal{L}(W, V)$ such that $TS = I_W$. Let $w \in W$ be arbitrary. Because $Sw \in V$, the [[Chapter 2 - Null Spaces and Ranges|definition of the range]] gives:
 $$
 \begin{gather}
@@ -60,7 +56,7 @@ w = I_W w = (TS)w = T(Sw) \in \operatorname{range} T \tag{6}
 $$
 Step 6 establishes $W \subseteq \operatorname{range} T \subseteq W$, so $\operatorname{range} T = W$ and $T$ is surjective.
 
-##### Forward Direction
+### Forward Direction
 Assume conversely that $T$ is surjective, so $\operatorname{range} T = W$.
 
 - **Boundary Case ($W = \{0_W\}$, including $V = \{0_V\}$):** Set $S := 0_{\mathcal{L}(\{0_W\}, V)} \in \mathcal{L}(W, V)$. At the sole element $0_W \in W$, the fact that [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|linear maps preserve zero]] gives $(TS)(0_W) = T(S(0_W)) = T(0_V) = 0_W = I_W(0_W)$. By [[Chapter 4 - Functions and Cardinality|function equality]], $TS = I_W$.

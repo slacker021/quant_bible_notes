@@ -41,7 +41,9 @@ $$
 (see [[Proof that the Null Space Is a Subspace]])
 
 ### Injectivity and the Zero-Kernel Criterion
-By the [[Chapter 4 - Functions and Cardinality|definition of injection (one-to-one)]], a function $T : V \to W$ is *injective* (also termed *one-to-one*) if $Tu = Tv$ implies $u = v$ for all $u, v \in V$—equivalently, if $u \neq v$ implies $Tu \neq Tv$. For a general nonlinear function, verifying injectivity requires testing pairs $(u, v)$ across the entire domain. For a linear map $T \in \mathcal{L}(V, W)$, however, the equation $Tu = Tv$ rearranges via linearity to $T(u - v) = 0_W$, compressing all pairwise comparisons into a single check at $0_W$:
+By the [[Chapter 4 - Functions and Cardinality|definition of injection (one-to-one)]], a function $T : V \to W$ is *injective* (also termed *one-to-one*) if $Tu = Tv$ implies $u = v$ for all $u, v \in V$—equivalently, if $u \neq v$ implies $Tu \neq Tv$.
+
+For a general nonlinear function, verifying injectivity requires testing pairs $(u, v)$ across the entire domain. For a linear map $T \in \mathcal{L}(V, W)$, however, the equation $Tu = Tv$ rearranges via linearity to $T(u - v) = 0_W$, compressing all pairwise comparisons into a single check at $0_W$:
 $$
 \begin{gather}
 \textbf{Theorem: Null-Space Criterion for Injectivity} \\[5mm]
@@ -331,7 +333,7 @@ $$
 $$
 (see [[Proof of One-Sided Inverse Characterizations of Injectivity and Surjectivity]])
 
-The [[Chapter 4 - Functions and Cardinality|*preimage*]] $T^{-1}(U) := \{v \in V : Tv \in U\}$ was defined for every function $T : V \to W$ and every subset $U \subseteq W$. When $T$ is linear and $U$ is a subspace of $W$, the preimage $T^{-1}(U)$ forms a subspace of $V$ whose dimension generalizes the Fundamental Theorem of Linear Maps (which corresponds to the special case $U = \{0_W\}$):
+The *[[Chapter 4 - Functions and Cardinality|preimage]]* $T^{-1}(U) := \{v \in V : Tv \in U\}$ was defined for every function $T : V \to W$ and every subset $U \subseteq W$. When $T$ is linear and $U$ is a subspace of $W$, the preimage $T^{-1}(U)$ forms a subspace of $V$ whose dimension generalizes the Fundamental Theorem of Linear Maps (which corresponds to the special case $U = \{0_W\}$):
 $$
 \begin{align}
 & \textbf{Proposition: Preimage Subspace and Dimension Formula} \\[5mm]

@@ -19,7 +19,7 @@ $$
 \varphi(u) \neq 0_{\mathbb{F}} \tag{1}
 \end{gather}
 $$
-   Because $\varphi(u)$ is a nonzero element of the field $\mathbb{F}$, its multiplicative inverse $\varphi(u)^{-1} \in \mathbb{F}$ exists and satisfies $\varphi(u)^{-1}\varphi(u) = 1_{\mathbb{F}}$. Let $\lambda \in \mathbb{F}$ be arbitrary, and set $v := \big(\lambda \varphi(u)^{-1}\big) u \in V$. By [[Chapter 1 - Vector Space of Linear Maps|homogeneity]] of $\varphi$ and step 1:
+   Because $\varphi(u)$ is a nonzero element of the field $\mathbb{F}$, its multiplicative inverse $\varphi(u)^{-1} \in \mathbb{F}$ exists and satisfies $\varphi(u)^{-1}\varphi(u) = 1_{\mathbb{F}}$. Let $\lambda \in \mathbb{F}$ be arbitrary, and set $v := \big(\lambda \varphi(u)^{-1}\big) u \in V$. By [[Chapter 1 - Vector Space of Linear Maps|homogeneity]] of $\varphi$, associativity in $\mathbb{F}$, and the inverse identity guaranteed by step 1:
 $$
 \begin{gather}
 \varphi(v) = \varphi\Big(\big(\lambda \varphi(u)^{-1}\big) u\Big) = \big(\lambda \varphi(u)^{-1}\big) \varphi(u) = \lambda \big(\varphi(u)^{-1} \varphi(u)\big) = \lambda \cdot 1_{\mathbb{F}} = \lambda \tag{2}
@@ -33,7 +33,7 @@ Thus every linear functional $\varphi \in V'$ is either surjective or the zero m
 # Proposition 2
 
 ### Boundary Case ($\dim V = 0$)
-Assume that $V$ is finite-dimensional with $\dim V = 0$. By [[Proof of Uniqueness of Basis Classification|uniqueness of basis classification]], $V = \{0_V\}$. As shown in the boundary case of Proposition 1, the sole element of $V'$ is $0_{V'}$, so $V' = \{0_{V'}\}$. Applying [[Proof of Uniqueness of Basis Classification|uniqueness of basis classification]] to $V'$ shows that $V'$ is finite-dimensional with $\dim V' = 0 = \dim V$.
+Assume that $V$ is finite-dimensional with $\dim V = 0$. Then $V$ admits a basis of length $0$—necessarily the empty list $()$—so $V = \operatorname{span}(()) = \{0_V\}$ by the [[Proof that Span is the Smallest Containing Subspace|span of the empty list]]. As shown in the boundary case of Proposition 1, the sole element of $V'$ is $0_{V'}$, so $V' = \{0_{V'}\}$. Applying [[Proof of Uniqueness of Basis Classification|uniqueness of basis classification]] to $V'$ shows that $V'$ is finite-dimensional with $\dim V' = 0 = \dim V$.
 
 ### General Case ($\dim V \ge 1$)
 Assume that $V$ is finite-dimensional with $\dim V \ge 1$. Because $V$ and $\mathbb{F} = \mathbb{F}^1$ are both finite-dimensional vector spaces over $\mathbb{F}$, the [[Proof of Dimension of the Space of Linear Maps|dimension formula for spaces of linear maps]] applies directly to $V' = \mathcal{L}(V, \mathbb{F})$: $V'$ is finite-dimensional and satisfies:

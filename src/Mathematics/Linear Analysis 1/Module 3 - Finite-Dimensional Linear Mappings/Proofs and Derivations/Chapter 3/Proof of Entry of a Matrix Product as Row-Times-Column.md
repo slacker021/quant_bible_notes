@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m, n, p$ be nonnegative integers, let $A$ be an $m$-by-$n$ [[Chapter 3 - Matrices|matrix]] and $B$ be an $n$-by-$p$ matrix with entries in $\mathbb{F}$, and let $j \in \{1, \dots, m\}$ and $k \in \{1, \dots, p\}$. Taking $m = n = p = 2$ over $\mathbb{F}$ with $A = \begin{pmatrix} 1_{\mathbb{F}} & 1_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, $B = \begin{pmatrix} 1_{\mathbb{F}} & 0_{\mathbb{F}} \\ 1_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, $j = 1$, and $k = 1$—where $(AB)_{1, 1} = 1_{\mathbb{F}} + 1_{\mathbb{F}} = A_{1, \cdot} B_{\cdot, 1}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $m, n, p$ be nonnegative integers, and let $A$ be an $m$-by-$n$ [[Chapter 3 - Matrices|matrix]] and $B$ be an $n$-by-$p$ matrix with entries in $\mathbb{F}$. Taking $m = n = p = 2$ over $\mathbb{F}$ with $A = \begin{pmatrix} 1_{\mathbb{F}} & 1_{\mathbb{F}} \\ 0_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, $B = \begin{pmatrix} 1_{\mathbb{F}} & 0_{\mathbb{F}} \\ 1_{\mathbb{F}} & 1_{\mathbb{F}} \end{pmatrix}$, and index pair $(j, k) = (1, 1)$—where $(AB)_{1, 1} = 1_{\mathbb{F}} + 1_{\mathbb{F}} = A_{1, \cdot} B_{\cdot, 1}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Cases ($m = 0$, $p = 0$, or $n = 0$)
@@ -22,7 +22,7 @@ $$
 (A_{j, \cdot} B_{\cdot, k})_{1, 1} = \sum_{r=1}^n (A_{j, \cdot})_{1, r} (B_{\cdot, k})_{r, 1} = \sum_{r=1}^n A_{j, r} B_{r, k} \tag{2}
 \end{gather}
 $$
-Comparing step 1 and step 2 and invoking the [[Chapter 3 - Matrices|convention identifying a $1$-by-$1$ matrix with its entry]] yields:
+Comparing step 1 and step 2 and invoking the [[Chapter 3 - Matrices|scalar identification convention]] yields:
 $$
 \begin{gather}
 (AB)_{j, k} = A_{j, \cdot} B_{\cdot, k} \tag{3}

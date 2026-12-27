@@ -5,7 +5,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with add
 
 ---
 ### Forward Direction ($\operatorname{rank}(A) = 1$ Implies Outer-Product Factorization)
-Assume that $\operatorname{rank}(A) = 1$. Because the column rank of $A$ equals $c = 1 \ge 1$, [[Proof of Column-Row Factorization|column-row factorization]] guarantees the existence of an $m$-by-$1$ matrix $C \in \mathbb{F}^{m, 1}$ and a $1$-by-$n$ matrix $R \in \mathbb{F}^{1, n}$ such that:
+Assume that $\operatorname{rank}(A) = 1$. Because the column rank of $A$ equals $1 \ge 1$, [[Proof of Column-Row Factorization|column-row factorization]] guarantees the existence of an $m$-by-$1$ matrix $C \in \mathbb{F}^{m, 1}$ and a $1$-by-$n$ matrix $R \in \mathbb{F}^{1, n}$ such that:
 $$
 \begin{gather}
 A = CR \tag{1}

@@ -4,7 +4,9 @@ dg-publish: true
 # Duality
 The preceding chapters of Module 3 developed the theory of general linear mappings $T \in \mathcal{L}(V, W)$ between vector spaces $V$ and $W$ over $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$: [[Chapter 1 - Vector Space of Linear Maps|basis prescription and operator spaces]], [[Chapter 2 - Null Spaces and Ranges|null spaces, ranges, and rank–nullity conservation]], [[Chapter 3 - Matrices|matrix representations and rank invariants]], [[Chapter 4 - Invertibility and Isomorphisms|invertibility and isomorphism classification]], and [[Chapter 5 - Products and Quotients of Vector Spaces|external products and internal quotients]].
 
-Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (a [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]]), and $U$, $V$, and $W$ denote vector spaces over $\mathbb{F}$. Specializing the codomain of linear maps from an arbitrary vector space $W$ to the scalar field $\mathbb{F}$ itself shifts the focus from transforming vectors to *measuring* them. Collecting all scalar-valued linear maps into the *dual space* $V' := \mathcal{L}(V, \mathbb{F})$ produces dual bases that extract coordinates, contravariant *dual maps* $T' \in \mathcal{L}(W', V')$ whose matrices transpose $\mathcal{M}(T)$, *annihilators* $U^0 \subseteq V'$ that encode subspace constraints, exact pairings between $(\operatorname{null} T', \operatorname{range} T')$ and $((\operatorname{range} T)^0, (\operatorname{null} T)^0)$, natural quotient and subspace dual isomorphisms, and the canonical identification of a finite-dimensional space with its double dual $V''$.
+Throughout this chapter, $\mathbb{F}$ denotes either $\mathbb{R}$ or $\mathbb{C}$ (a [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]]), and $U$, $V$, and $W$ denote vector spaces over $\mathbb{F}$. Specializing the codomain of linear maps from an arbitrary vector space $W$ to the scalar field $\mathbb{F}$ itself shifts the focus from transforming vectors to *measuring* them.
+
+Collecting all scalar-valued linear maps into the *dual space* $V' := \mathcal{L}(V, \mathbb{F})$ produces dual bases that extract coordinates, contravariant *dual maps* $T' \in \mathcal{L}(W', V')$ whose matrices transpose $\mathcal{M}(T)$, *annihilators* $U^0 \subseteq V'$ that encode subspace constraints, exact pairings between $(\operatorname{null} T', \operatorname{range} T')$ and $((\operatorname{range} T)^0, (\operatorname{null} T)^0)$, natural quotient and subspace dual isomorphisms, and the canonical identification of a finite-dimensional space with its double dual $V''$.
 
 ---
 # Linear Functionals and the Dual Space
@@ -20,7 +22,7 @@ $$
 & \qquad \qquad V' := \mathcal{L}(V, \mathbb{F}).
 \end{align}
 $$
-Because $V' = \mathcal{L}(V, \mathbb{F})$ is a special case of the [[Chapter 1 - Vector Space of Linear Maps|vector space structure of $\mathcal{L}(V, W)$]], $V'$ is automatically a vector space over $\mathbb{F}$ under pointwise addition $(\varphi + \psi)(v) := \varphi(v) + \psi(v)$ and scalar multiplication $(\lambda \varphi)(v) := \lambda \varphi(v)$, with additive identity $0_{V'} := 0_{\mathcal{L}(V, \mathbb{F})}$.
+Because $V' = \mathcal{L}(V, \mathbb{F})$ is a special case of the [[Chapter 1 - Vector Space of Linear Maps|vector space structure of]] $\mathcal{L}(V, W)$, $V'$ is automatically a vector space over $\mathbb{F}$ under pointwise addition $(\varphi + \psi)(v) := \varphi(v) + \psi(v)$ and scalar multiplication $(\lambda \varphi)(v) := \lambda \varphi(v)$, with additive identity $0_{V'} := 0_{\mathcal{L}(V, \mathbb{F})}$.
 
 >[!danger]+ Intuition: Linear Measurements and Scalar Observables
 >Whereas a vector $v \in V$ represents an abstract state inside a physical or algebraic system, a linear functional $\varphi \in V'$ represents a single scalar-valued linear probe applied to that state—such as reading one coordinate, evaluating a polynomial at a fixed point, computing a definite integral, or measuring a directional component of a force. Collecting all admissible linear probes into $V'$ turns the space of measurements into a vector space of the exact same dimension as $V$.
@@ -548,7 +550,9 @@ $$
 >\varphi_j(\ell_k) = \ell_k(x_j) = \begin{cases} 1 & \text{if } j = k, \\ 0 & \text{if } j \neq k \end{cases} \qquad (0 \le j, k \le 2). \tag{10}
 >\end{gather}
 >$$
->Suppose $c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2 = 0_{\mathcal{P}_2(\mathbb{R})}$ for scalars $c_0, c_1, c_2 \in \mathbb{R}$. Applying $\varphi_j$ to both sides and using step 10 isolates $c_j = 0$ for each $j \in \{0, 1, 2\}$. Because $\dim \mathcal{P}_2(\mathbb{R}) = 3$, the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] theorem certifies that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$. Consequently, step 10 matches the definition of a dual basis, proving that $\varphi_0, \varphi_1, \varphi_2$ is the dual basis of $\ell_0, \ell_1, \ell_2$ (and hence a basis of $(\mathcal{P}_2(\mathbb{R}))'$ by The Dual Basis Is a Basis of the Dual Space).
+>Suppose $c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2 = 0_{\mathcal{P}_2(\mathbb{R})}$ for scalars $c_0, c_1, c_2 \in \mathbb{R}$. Applying $\varphi_j$ to both sides and using step 10 isolates $c_j = 0$ for each $j \in \{0, 1, 2\}$.
+>
+>Because $\dim \mathcal{P}_2(\mathbb{R}) = 3$, the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] theorem certifies that $\ell_0, \ell_1, \ell_2$ is a basis of $\mathcal{P}_2(\mathbb{R})$. Consequently, step 10 matches the definition of a dual basis, proving that $\varphi_0, \varphi_1, \varphi_2$ is the dual basis of $\ell_0, \ell_1, \ell_2$ (and hence a basis of $(\mathcal{P}_2(\mathbb{R}))'$ by The Dual Basis Is a Basis of the Dual Space).
 >
 >**Step 2: Lagrange Interpolation and Dual-Basis Derivation of Simpson's Rule:**
 >Applying item 1 of Coordinate Extraction and Dual-Basis Expansion to any $p \in \mathcal{P}_2(\mathbb{R})$ gives the Lagrange interpolation identity:
@@ -621,7 +625,9 @@ $$
 >$$
 >
 >**Step 2: Basis of the Annihilator $U^0$:**
->Define the two constraint functionals $\beta_1 := \varphi_1 + 2\varphi_2 - \varphi_3$ and $\beta_2 := \varphi_2 + \varphi_3 - 2\varphi_4$ in $V'$. By step 15, $U = \operatorname{null} \beta_1 \cap \operatorname{null} \beta_2$, so both $\beta_1 \in U^0$ and $\beta_2 \in U^0$. Because $\beta_1$ has coefficient $1$ on $\varphi_1$ while $\beta_2$ has coefficient $0$ on $\varphi_1$ and $-2$ on $\varphi_4$, neither is a scalar multiple of the other, making $\beta_1, \beta_2$ linearly independent in $U^0$. Since $\dim U^0 = 2$ by step 18, the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] theorem certifies that $\beta_1, \beta_2$ is a basis of $U^0$, matching $U^0 = (\operatorname{null} \beta_1 \cap \operatorname{null} \beta_2)^0 = \operatorname{span}(\beta_1, \beta_2)$ from item 1 of Annihilator and Dimension of a Finite Intersection of Hyperplanes.
+>Define the two constraint functionals $\beta_1 := \varphi_1 + 2\varphi_2 - \varphi_3$ and $\beta_2 := \varphi_2 + \varphi_3 - 2\varphi_4$ in $V'$. By step 15, $U = \operatorname{null} \beta_1 \cap \operatorname{null} \beta_2$, so both $\beta_1 \in U^0$ and $\beta_2 \in U^0$. Because $\beta_1$ has coefficient $1$ on $\varphi_1$ while $\beta_2$ has coefficient $0$ on $\varphi_1$ and $-2$ on $\varphi_4$, neither is a scalar multiple of the other, making $\beta_1, \beta_2$ linearly independent in $U^0$.
+>
+>Since $\dim U^0 = 2$ by step 18, the [[Chapter 3 - Dimension|Linearly Independent List of Full Dimension Is a Basis]] theorem certifies that $\beta_1, \beta_2$ is a basis of $U^0$, matching $U^0 = (\operatorname{null} \beta_1 \cap \operatorname{null} \beta_2)^0 = \operatorname{span}(\beta_1, \beta_2)$ from item 1 of Annihilator and Dimension of a Finite Intersection of Hyperplanes.
 >
 >**Step 3: Static Equilibrium Classification of $F_1$ and $F_2$:**
 >By step 17, a functional $F \in V'$ belongs to $U^0$ if and only if $F(u_1) = 0$ and $F(u_2) = 0$. Evaluating step 16 on $u_1 = (3, -1, 1, 0)$ and $u_2 = (-4, 2, 0, 1)$ gives:

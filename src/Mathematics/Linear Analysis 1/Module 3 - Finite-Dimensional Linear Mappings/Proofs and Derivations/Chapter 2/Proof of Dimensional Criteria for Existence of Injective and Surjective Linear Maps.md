@@ -26,7 +26,7 @@ $$
 0_W = Tv = T\!\left(\sum_{k=1}^n c_k v_k\right) = \sum_{k=1}^n c_k (Tv_k) = \sum_{k=1}^n c_k w_k \tag{2}
 \end{gather}
 $$
-Because $w_1, \dots, w_n$ is a sublist of the basis $w_1, \dots, w_m$ of $W$, [[Proof of Elementary Characterizations of Linear Independence|any sublist of a linearly independent list is linearly independent]], so $w_1, \dots, w_n$ is linearly independent in $W$. Step 2 therefore forces $c_1 = \cdots = c_n = 0_{\mathbb{F}}$, whence $v = \sum_{k=1}^n 0_{\mathbb{F}} v_k = 0_V$ since [[Proof of Elementary Arithmetic Properties of Vector Spaces|scaling by $0_{\mathbb{F}}$ yields the additive identity]]. Thus $\operatorname{null} T = \{0_V\}$, and [[Proof of Null-Space Criterion for Injectivity|the null-space criterion for injectivity]] certifies that $T$ is injective.
+Because $w_1, \dots, w_n$ is a sublist of the basis $w_1, \dots, w_m$ of $W$, [[Proof of Elementary Characterizations of Linear Independence|any sublist of a linearly independent list is linearly independent]], so $w_1, \dots, w_n$ is linearly independent in $W$. Step 2 therefore forces $c_1 = \cdots = c_n = 0_{\mathbb{F}}$, whence $v = \sum_{k=1}^n 0_{\mathbb{F}} v_k = 0_V$ since [[Proof of Elementary Arithmetic Properties of Vector Spaces|scaling by the zero scalar yields the additive identity]]. Because $v \in \operatorname{null} T$ was arbitrary and $0_V \in \operatorname{null} T$ as [[Proof that the Null Space Is a Subspace|the null space is a subspace]], $\operatorname{null} T = \{0_V\}$, and [[Proof of Null-Space Criterion for Injectivity|the null-space criterion for injectivity]] certifies that $T$ is injective.
 
 ---
 # Proposition 2
@@ -38,14 +38,14 @@ Assume that there exists a [[Chapter 2 - Null Spaces and Ranges|surjective linea
 ##### Converse Direction
 Assume conversely that $n := \dim V \ge \dim W =: m$.
 
-- **Boundary Case ($\dim W = 0$, including $\dim V = 0$):** Here $m = 0$ and $W = \{0_W\}$ by [[Proof of Uniqueness of Basis Classification|the zero-dimensional space characterization]]. Set $T := 0_{\mathcal{L}(V, \{0_W\})} \in \mathcal{L}(V, W)$, the [[Chapter 1 - Vector Space of Linear Maps|zero linear map]]. Because $0_V \in V$ and [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|linear maps map $0_V$ to $0_W$]], $\{0_W\} \subseteq \operatorname{range} T \subseteq W = \{0_W\}$, forcing $\operatorname{range} T = W$. Thus $T$ is [[Chapter 2 - Null Spaces and Ranges|surjective]].
+- **Boundary Case ($\dim W = 0$, including $\dim V = 0$):** Here $m = 0$ and $W = \{0_W\}$ by [[Proof of Uniqueness of Basis Classification|the zero-dimensional space characterization]]. Set $T := 0_{\mathcal{L}(V, \{0_W\})} \in \mathcal{L}(V, W)$, the [[Chapter 1 - Vector Space of Linear Maps|zero linear map]]. Because $0_V \in V$ and [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|linear maps preserve the additive identity]], $T(0_V) = 0_W$ and $\{0_W\} \subseteq \operatorname{range} T \subseteq W = \{0_W\}$, forcing $\operatorname{range} T = W$. Thus $T$ is [[Chapter 2 - Null Spaces and Ranges|surjective]].
 - **General Case ($\dim V \ge \dim W \ge 1$):** Here $n \ge m \ge 1$. Since [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|bases exist]] and [[Proof of Invariance of Basis Length|have invariant length]], choose a basis $v_1, \dots, v_n$ of $V$ and a basis $w_1, \dots, w_m$ of $W$. By [[Proof of the Linear Map Lemma|the linear map lemma]], there is a unique linear map $T \in \mathcal{L}(V, W)$ satisfying:
 $$
 \begin{gather}
 Tv_k := w_k \quad (1 \le k \le m), \qquad Tv_k := 0_W \quad (m + 1 \le k \le n) \tag{3}
 \end{gather}
 $$
-(where the second condition is vacuous when $n = m$). By step 3, $w_k = Tv_k \in \operatorname{range} T$ for every $k \in \{1, \dots, m\}$. Because [[Proof that the Range Is a Subspace|$\operatorname{range} T$ is a subspace]] of $W$ containing the spanning list $w_1, \dots, w_m$ of $W$, and [[Proof that Span is the Smallest Containing Subspace|the span is the smallest containing subspace]], we obtain:
+(where the second condition is vacuous when $n = m$). By step 3, $w_k = Tv_k \in \operatorname{range} T$ for every $k \in \{1, \dots, m\}$. Because $\operatorname{range} T$ is a [[Proof that the Range Is a Subspace|subspace]] of $W$ containing the spanning list $w_1, \dots, w_m$ of $W$, and [[Proof that Span is the Smallest Containing Subspace|the span is the smallest containing subspace]], it follows that:
 $$
 \begin{gather}
 W = \operatorname{span}(w_1, \dots, w_m) \subseteq \operatorname{range} T \subseteq W \tag{4}

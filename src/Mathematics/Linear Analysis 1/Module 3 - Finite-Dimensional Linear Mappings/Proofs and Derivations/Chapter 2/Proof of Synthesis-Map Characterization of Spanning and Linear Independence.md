@@ -13,7 +13,7 @@ for all $(z_1, \dots, z_m) \in \mathbb{F}^m$ (where for $m = 0$, $\mathbb{F}^0 =
 ### Linearity of the Synthesis Map
 Before characterizing spanning and linear independence, verify that $T$ is a [[Chapter 1 - Vector Space of Linear Maps|linear map]] in $\mathcal{L}(\mathbb{F}^m, V)$:
 
-- **Boundary Case ($m = 0$):** Because $\mathbb{F}^0 = \{()\}$ is the zero space and $T(()) = 0_V$, the sole element $() \in \mathbb{F}^0$ and every scalar $\lambda \in \mathbb{F}$ satisfy $T(() + ()) = T(()) = 0_V = 0_V + 0_V = T(()) + T(())$ and $T(\lambda ()) = T(()) = 0_V = \lambda 0_V = \lambda T(())$ by [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]], so $T \in \mathcal{L}(\mathbb{F}^0, V)$.
+- **Boundary Case ($m = 0$):** Because $\mathbb{F}^0 = \{()\}$ is the zero space and $T(()) = 0_V$, the sole element $() \in \mathbb{F}^0$ and every scalar $\lambda \in \mathbb{F}$ satisfy $T(() + ()) = T(()) = 0_V = 0_V + 0_V = T(()) + T(())$ and $T(\lambda ()) = T(()) = 0_V = \lambda 0_V = \lambda T(())$ by the additive identity axiom and [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties of vector spaces]], so $T \in \mathcal{L}(\mathbb{F}^0, V)$.
 - **General Case ($m \ge 1$):** Let $z = (z_1, \dots, z_m), w = (w_1, \dots, w_m) \in \mathbb{F}^m$ and $\lambda \in \mathbb{F}$ be arbitrary. By [[Proof of Algebraic Properties of Fn|coordinatewise operations]] in $\mathbb{F}^m$ together with commutativity, associativity, scalar distributivity, vector distributivity, and scalar associativity in $V$:
 $$
 \begin{align}
@@ -31,7 +31,7 @@ Step 2 and step 3 verify additivity and homogeneity of $T$, so $T \in \mathcal{L
 # Proposition 1
 The list $v_1, \dots, v_m$ spans $V$ if and only if $T$ is [[Chapter 2 - Null Spaces and Ranges|surjective]].
 
-By definition of span and step 1, $\operatorname{span}(v_1, \dots, v_m)$ consists precisely of all linear combinations $z_1 v_1 + \cdots + z_m v_m$ as $(z_1, \dots, z_m)$ ranges over $\mathbb{F}^m$ (yielding $\{0_V\} = \operatorname{span}(())$ when $m = 0$ since [[Proof that Span is the Smallest Containing Subspace|span is the smallest containing subspace]]). By definition of the [[Chapter 2 - Null Spaces and Ranges|range]]:
+By the [[Chapter 1 - Span and Linear Independence|definition of span]] and step 1, $\operatorname{span}(v_1, \dots, v_m)$ consists precisely of all linear combinations $z_1 v_1 + \cdots + z_m v_m$ as $(z_1, \dots, z_m)$ ranges over $\mathbb{F}^m$ (yielding $\operatorname{span}(()) = \{0_V\}$ when $m = 0$, matching the empty sum $T(()) = 0_V$). By definition of the [[Chapter 2 - Null Spaces and Ranges|range]]:
 $$
 \begin{gather}
 \operatorname{range} T = \{T(z_1, \dots, z_m) : (z_1, \dots, z_m) \in \mathbb{F}^m\} = \operatorname{span}(v_1, \dots, v_m) \tag{4}
@@ -46,7 +46,7 @@ The list $v_1, \dots, v_m$ is linearly independent in $V$ if and only if $T$ is 
 By the [[Proof of Null-Space Criterion for Injectivity|null-space criterion for injectivity]] (applicable because $T \in \mathcal{L}(\mathbb{F}^m, V)$), $T$ is injective if and only if $\operatorname{null} T = \{0_{\mathbb{F}^m}\}$, where $0_{\mathbb{F}^m} = (0_{\mathbb{F}}, \dots, 0_{\mathbb{F}})$ (or $()$ when $m = 0$).
 
 - **Boundary Case ($m = 0$):** The empty list $()$ is linearly independent by definition, and $\mathbb{F}^0 = \{0_{\mathbb{F}^0}\}$ forces $\operatorname{null} T = \{0_{\mathbb{F}^0}\}$ since the [[Proof that the Null Space Is a Subspace|null space is a subspace]], so $T$ is injective. Both sides of the equivalence hold.
-- **General Case ($m \ge 1$):** By step 1 and the definition of the [[Chapter 2 - Null Spaces and Ranges|null space]]:
+- **General Case ($m \ge 1$):** For every $(z_1, \dots, z_m) \in \mathbb{F}^m$, by step 1 and the definition of the [[Chapter 2 - Null Spaces and Ranges|null space]]:
 $$
 \begin{gather}
 (z_1, \dots, z_m) \in \operatorname{null} T \iff z_1 v_1 + \cdots + z_m v_m = 0_V \tag{5}

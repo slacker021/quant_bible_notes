@@ -1,12 +1,12 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be arbitrary (not necessarily finite-dimensional) vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$, let $U$ be a subspace of $V$, let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]], and let $\pi \in \mathcal{L}(V, V/U)$ denote the [[Chapter 5 - Products and Quotients of Vector Spaces|quotient map]] $\pi(v) := v + U$ (which is [[Proof of Dimension of a Quotient Space|linear]]), where $V/U$ has [[Proof of Vector Space Structure of the Quotient Space|additive identity]] $0_{V/U} = 0_V + U$. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ [[Proof of Algebraic Properties of Fn|over $\mathbb{F}$]] with $U = \{(0_{\mathbb{F}}, x_2) : x_2 \in \mathbb{F}\}$ and $T(x_1, x_2) := x_1$—where $U = \operatorname{null} T$ and $S((x_1, x_2) + U) := x_1$ is the unique map in $\mathcal{L}(V/U, W)$ satisfying $T = S \circ \pi$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be arbitrary (not necessarily finite-dimensional) vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$, let $U$ be a subspace of $V$, let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]], and let $\pi \in \mathcal{L}(V, V/U)$ denote the [[Chapter 5 - Products and Quotients of Vector Spaces|quotient map]] $\pi(v) := v + U$ (which is [[Proof of Dimension of a Quotient Space|linear]]), where $V/U$ has [[Proof of Vector Space Structure of the Quotient Space|additive identity]] $0_{V/U} = 0_V + U$. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ as [[Proof of Algebraic Properties of Fn|coordinate spaces]] over $\mathbb{F}$ with $U = \{(0_{\mathbb{F}}, x_2) : x_2 \in \mathbb{F}\}$ and $T(x_1, x_2) := x_1$—where $U = \operatorname{null} T$ and $S((x_1, x_2) + U) := x_1$ is the unique map in $\mathcal{L}(V/U, W)$ satisfying $T = S \circ \pi$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Cases ($U = \{0_V\}$, $U = V$, and $T = 0_{\mathcal{L}(V, W)}$)
-1. **Zero Subspace ($U = \{0_V\}$):** Because $0_V \in \operatorname{null} T$ by [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]], the inclusion $\{0_V\} \subseteq \operatorname{null} T$ always holds; simultaneously, $\pi(v) = \{v\}$ is invertible with inverse $\{v\} \mapsto v$, so $S(\{v\}) := Tv$ uniquely satisfies $S \circ \pi = T$.
-2. **Full Ambient Subspace ($U = V$):** Here $V \subseteq \operatorname{null} T$ holds if and only if $T = 0_{\mathcal{L}(V, W)}$. Meanwhile, $V/V = \{V\} = \{0_{V/V}\}$, so any $S \in \mathcal{L}(V/V, W)$ satisfies [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|$S(V) = 0_W$]], forcing $(S \circ \pi)(v) = 0_W$ for all $v \in V$; thus $T = S \circ \pi$ exists if and only if $T = 0_{\mathcal{L}(V, W)}$, in which case $S(V) := 0_W$ is unique.
+1. **Zero Subspace ($U = \{0_V\}$):** Because $0_V \in \operatorname{null} T$ by [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]], the inclusion $\{0_V\} \subseteq \operatorname{null} T$ always holds; simultaneously, $\pi(v) = \{v\}$ is bijective and hence [[Proof of Equivalence of Invertibility and Bijectivity for Linear Maps|invertible]] with linear inverse $\pi^{-1}(\{v\}) = v$, so $S := T \circ \pi^{-1} \in \mathcal{L}(V/\{0_V\}, W)$ (given by $S(\{v\}) = Tv$) uniquely satisfies $S \circ \pi = T$.
+2. **Full Ambient Subspace ($U = V$):** Here $V \subseteq \operatorname{null} T$ holds if and only if $T = 0_{\mathcal{L}(V, W)}$. Meanwhile, $V/V = \{V\} = \{0_{V/V}\}$, so any $S \in \mathcal{L}(V/V, W)$ satisfies $S(V) = 0_W$ by [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero]], forcing $(S \circ \pi)(v) = 0_W$ for all $v \in V$; thus a map $S \in \mathcal{L}(V/V, W)$ satisfying $T = S \circ \pi$ exists if and only if $T = 0_{\mathcal{L}(V, W)}$, in which case the zero map $S(V) := 0_W$ is the unique such map.
 3. **Zero Map ($T = 0_{\mathcal{L}(V, W)}$):** Here $\operatorname{null} T = V$, so $U \subseteq \operatorname{null} T$ always holds, and the zero map $S = 0_{\mathcal{L}(V/U, W)}$ uniquely satisfies $S \circ \pi = T$ because $\pi$ is surjective.
 
 ---
@@ -49,14 +49,14 @@ S\big((v + U) + (w + U)\big) = S\big((v + w) + U\big) = T(v + w) = Tv + Tw = S(v
 S\big(\lambda(v + U)\big) = S\big((\lambda v) + U\big) = T(\lambda v) = \lambda(Tv) = \lambda S(v + U) \tag{6}
 \end{gather}
 $$
-   Step 5 and step 6 confirm [[Chapter 1 - Vector Space of Linear Maps|$S \in \mathcal{L}(V/U, W)$]]. Moreover, for every $v \in V$:
+   Step 5 and step 6 confirm that $S \in \mathcal{L}(V/U, W)$ is a [[Chapter 1 - Vector Space of Linear Maps|linear map]]. Moreover, for every $v \in V$:
 $$
 \begin{gather}
 (S \circ \pi)(v) = S(\pi(v)) = S(v + U) = Tv \tag{7}
 \end{gather}
 $$
    By [[Chapter 4 - Functions and Cardinality|function equality]], step 7 yields $S \circ \pi = T$.
-3. **Uniqueness of $S$:** Suppose that $S_1, S_2 \in \mathcal{L}(V/U, W)$ both satisfy $S_1 \circ \pi = T$ and $S_2 \circ \pi = T$. Let $x \in V/U$ be arbitrary. By definition of [[Chapter 5 - Products and Quotients of Vector Spaces|$V/U$]], $x = v + U = \pi(v)$ for some $v \in V$. Evaluating $S_1$ and $S_2$ at $x$ gives:
+3. **Uniqueness of $S$:** Suppose that $S_1, S_2 \in \mathcal{L}(V/U, W)$ both satisfy $S_1 \circ \pi = T$ and $S_2 \circ \pi = T$. Let $x \in V/U$ be arbitrary. By definition of [[Chapter 5 - Products and Quotients of Vector Spaces|the quotient space]] $V/U$, $x = v + U = \pi(v)$ for some $v \in V$. Evaluating $S_1$ and $S_2$ at $x$ gives:
 $$
 \begin{gather}
 S_1(x) = S_1(\pi(v)) = (S_1 \circ \pi)(v) = Tv = (S_2 \circ \pi)(v) = S_2(\pi(v)) = S_2(x) \tag{8}

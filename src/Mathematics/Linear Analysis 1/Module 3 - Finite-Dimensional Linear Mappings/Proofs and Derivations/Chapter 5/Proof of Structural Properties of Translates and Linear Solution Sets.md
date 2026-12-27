@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ and $W$ be arbitrary (not necessarily finite-dimensional) vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ over $\mathbb{F}$ as [[Proof of Algebraic Properties of Fn|standard coordinate spaces]] with $T(x_1, x_2) := x_1$, $U_1 = \{(0_{\mathbb{F}}, y) : y \in \mathbb{F}\}$, $U_2 = \{(x, 0_{\mathbb{F}}) : x \in \mathbb{F}\}$, $v = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $w = (0_{\mathbb{F}}, 1_{\mathbb{F}})$—where $\{x \in V : Tx = 1_{\mathbb{F}}\} = v + U_1$ and $(v + U_1) \cap (w + U_2) = \{(1_{\mathbb{F}}, 1_{\mathbb{F}})\} + \{0_V\}$—supplies an explicit non-degenerate witness satisfying the hypotheses of all four propositions simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ and $W$ be arbitrary (not necessarily finite-dimensional) vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ over $\mathbb{F}$ as [[Proof of Algebraic Properties of Fn|standard coordinate spaces]] with $T(x_1, x_2) := x_1$, $U_1 = \{(0_{\mathbb{F}}, y) : y \in \mathbb{F}\}$, $U_2 = \{(x, 0_{\mathbb{F}}) : x \in \mathbb{F}\}$, $v = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $w = (0_{\mathbb{F}}, 1_{\mathbb{F}})$—where $\{x \in V : Tx = 1_{\mathbb{F}}\} = v + U_1$ and $(v + U_1) \cap (w + U_2) = (1_{\mathbb{F}}, 1_{\mathbb{F}}) + \{0_V\}$—supplies an explicit non-degenerate witness satisfying the hypotheses of all four propositions simultaneously.
 
 ---
 # Proposition 1
@@ -26,7 +26,7 @@ $$
 v + U = v + W \tag{3}
 \end{gather}
 $$
-Let $u \in U$ be arbitrary. Then $v + u \in v + U = v + W$ by step 3, so there exists $w \in W$ such that $v + u = v + w$. Adding $-v$ to both sides using [[Proof of Uniqueness of Additive Identity and Inverses|uniqueness of additive inverses]] forces $u = w \in W$, proving $U \subseteq W$. By symmetry—interchanging $U$ and $W$ (with $v$ and $x$ interchanged) in step 3—every $w \in W$ satisfies $w \in U$, proving $W \subseteq U$. Therefore $U = W$.
+Let $u \in U$ be arbitrary. Then $v + u \in v + U = v + W$ by step 3, so there exists $w \in W$ such that $v + u = v + w$. Adding $-v$ to both sides using [[Proof of Uniqueness of Additive Identity and Inverses|uniqueness of additive inverses]] forces $u = w \in W$, proving $U \subseteq W$. By symmetry—interchanging $U$ and $W$ in step 3—every $w \in W$ satisfies $w \in U$, proving $W \subseteq U$. Therefore $U = W$.
 
 ---
 # Proposition 2

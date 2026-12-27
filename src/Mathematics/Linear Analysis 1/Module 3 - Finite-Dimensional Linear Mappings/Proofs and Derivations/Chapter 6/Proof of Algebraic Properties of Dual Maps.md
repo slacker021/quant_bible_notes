@@ -10,7 +10,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with add
 If $V = \{0_V\}$, $W = \{0_W\}$, or $T = 0_{\mathcal{L}(V, W)}$, then [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]] forces $\varphi(Tv) = 0_{\mathbb{F}}$ for every $\varphi \in W'$ and every $v \in V$. Hence $T'(\varphi) = \varphi \circ T = 0_{V'}$ for all $\varphi \in W'$, so $T' = 0_{\mathcal{L}(W', V')}$, which is linear.
 
 ### Well-Definedness and Linearity of $T'$
-Let $\varphi \in W' = \mathcal{L}(W, \mathbb{F})$ be arbitrary. Because $T \in \mathcal{L}(V, W)$ and $\varphi \in \mathcal{L}(W, \mathbb{F})$, the fact that [[Chapter 1 - Vector Space of Linear Maps|composition of linear maps is linear]]—as verified for [[Proof of Vector Space Structure of the Space of Linear Maps|spaces of linear maps]] and [[Proof of Algebraic Properties of Products of Linear Maps|products of linear maps]]—guarantees that $T'(\varphi) = \varphi \circ T \in \mathcal{L}(V, \mathbb{F}) = V'$. Thus $T' : W' \to V'$ is well-defined.
+Let $\varphi \in W' = \mathcal{L}(W, \mathbb{F})$ be arbitrary. Because $T \in \mathcal{L}(V, W)$ and $\varphi \in \mathcal{L}(W, \mathbb{F})$, the fact that [[Chapter 1 - Vector Space of Linear Maps|composition of linear maps is linear]]—as verified for [[Proof of Algebraic Properties of Products of Linear Maps|products of linear maps]]—guarantees that $T'(\varphi) = \varphi \circ T \in \mathcal{L}(V, \mathbb{F}) = V'$. Thus $T' : W' \to V'$ is well-defined.
 
 Let $\varphi, \psi \in W'$ and $\lambda \in \mathbb{F}$ be arbitrary. For every $v \in V$, applying the definition of $T'$ and [[Chapter 1 - Vector Space of Linear Maps|pointwise operations]] in $W'$ and $V'$ gives:
 $$
@@ -26,7 +26,7 @@ Because step 1 and step 2 hold for every $v \in V$, [[Chapter 4 - Functions and 
 ---
 # Proposition 2
 
-1. **Additivity ($(S + T)' = S' + T'$ for $S \in \mathcal{L}(V, W)$):** Let $S \in \mathcal{L}(V, W)$ be arbitrary, so $S + T \in \mathcal{L}(V, W)$ and $(S + T)', S', T' \in \mathcal{L}(W', V')$ by Proposition 1. Fix arbitrary $\varphi \in W'$ and $v \in V$. Applying the definitions of dual maps and pointwise addition in $\mathcal{L}(V, W)$ and $\mathcal{L}(W', V')$ together with additivity of $\varphi$ yields:
+1. **Additivity ($(S + T)' = S' + T'$ for $S \in \mathcal{L}(V, W)$):** Let $S \in \mathcal{L}(V, W)$ be arbitrary, so $S + T \in \mathcal{L}(V, W)$ and $(S + T)', S', T' \in \mathcal{L}(W', V')$ by Proposition 1. Fix arbitrary $\varphi \in W'$ and $v \in V$. Applying the definitions of dual maps and pointwise addition in $\mathcal{L}(V, W)$, $V'$, and $\mathcal{L}(W', V')$ together with additivity of $\varphi$ yields:
 $$
 \begin{align}
 \big((S + T)'(\varphi)\big)(v) &= \big(\varphi \circ (S + T)\big)(v) = \varphi(Sv + Tv) = \varphi(Sv) + \varphi(Tv) \\[2mm]
@@ -34,7 +34,7 @@ $$
 \end{align}
 $$
    Applying [[Chapter 4 - Functions and Cardinality|function equality]] to step 3 first over $v \in V$ gives $(S + T)'(\varphi) = (S' + T')(\varphi)$, and then over $\varphi \in W'$ gives $(S + T)' = S' + T'$.
-2. **Homogeneity ($(\lambda T)' = \lambda T'$):** Fix arbitrary $\lambda \in \mathbb{F}$, $\varphi \in W'$, and $v \in V$. Applying the definitions of dual maps and pointwise scalar multiplication together with homogeneity of $\varphi$ yields:
+2. **Homogeneity ($(\lambda T)' = \lambda T'$):** Fix arbitrary $\lambda \in \mathbb{F}$. Then $\lambda T \in \mathcal{L}(V, W)$ by the [[Proof of Vector Space Structure of the Space of Linear Maps|vector space structure of linear maps]], and hence $(\lambda T)', \lambda T' \in \mathcal{L}(W', V')$ by Proposition 1. Fix arbitrary $\varphi \in W'$ and $v \in V$. Applying the definitions of dual maps and pointwise scalar multiplication in $\mathcal{L}(V, W)$, $V'$, and $\mathcal{L}(W', V')$ together with homogeneity of $\varphi$ yields:
 $$
 \begin{align}
 \big((\lambda T)'(\varphi)\big)(v) &= \big(\varphi \circ (\lambda T)\big)(v) = \varphi(\lambda Tv) = \lambda\big(\varphi(Tv)\big) \\[2mm]
@@ -49,7 +49,7 @@ I_V'(\varphi) = \varphi \circ I_V = \varphi = I_{V'}(\varphi) \tag{5}
 \end{gather}
 $$
    By [[Chapter 4 - Functions and Cardinality|function equality]], step 5 gives $I_V' = I_{V'}$.
-4. **Order-Reversal of Composition ($(ST)' = T'S'$ for $S \in \mathcal{L}(W, U)$):** Let $S \in \mathcal{L}(W, U)$ be arbitrary. Then $ST \in \mathcal{L}(V, U)$, so $(ST)' \in \mathcal{L}(U', V')$, while $S' \in \mathcal{L}(U', W')$ and $T' \in \mathcal{L}(W', V')$ give $T'S' \in \mathcal{L}(U', V')$ by Proposition 1 and [[Chapter 1 - Vector Space of Linear Maps|linearity of composition]]. For every $\varphi \in U'$, [[Chapter 4 - Functions and Cardinality|associativity of function composition]] gives:
+4. **Order-Reversal of Composition ($(ST)' = T'S'$ for $S \in \mathcal{L}(W, U)$):** Let $S \in \mathcal{L}(W, U)$ be arbitrary. Then $ST \in \mathcal{L}(V, U)$, so $(ST)' \in \mathcal{L}(U', V')$, while $S' \in \mathcal{L}(U', W')$ and $T' \in \mathcal{L}(W', V')$ give $T'S' \in \mathcal{L}(U', V')$ by Proposition 1 and [[Proof of Algebraic Properties of Products of Linear Maps|composition of linear maps being linear]]. For every $\varphi \in U'$, [[Chapter 4 - Functions and Cardinality|associativity of function composition]] gives:
 $$
 \begin{gather}
 (ST)'(\varphi) = \varphi \circ (ST) = (\varphi \circ S) \circ T = T'(\varphi \circ S) = T'(S'(\varphi)) = (T'S')(\varphi) \tag{6}

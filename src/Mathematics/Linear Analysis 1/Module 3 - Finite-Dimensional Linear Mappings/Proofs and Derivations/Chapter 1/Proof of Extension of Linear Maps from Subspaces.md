@@ -14,7 +14,7 @@ Assume henceforth that $U \neq \{0_V\}$ and $U \neq V$.
 ### General Case ($U \neq \{0_V\}$ and $U \neq V$)
 Because $V$ is finite-dimensional and $U$ is a subspace of $V$, $U$ is also [[Proof that Every Subspace of a Finite-Dimensional Vector Space is Finite-Dimensional|finite-dimensional]]. Hence $U$ admits a [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|basis]] $u_1, \dots, u_m$ of length $m \ge 0$. Because $U \neq \{0_V\}$ and [[Proof that Span is the Smallest Containing Subspace|the span of the empty list]] is $\{0_V\}$, necessarily $m \ge 1$.
 
-Because the addition and scalar multiplication on $U$ are [[Proof of the Subspace Criterion|inherited from]] $V$, the linear independence of $u_1, \dots, u_m$ in $U$ coincides with linear independence of $u_1, \dots, u_m$ in $V$. Because $V$ is finite-dimensional, we can [[Proof that Every Linearly Independent List Extends to a Basis|extend this linearly independent list to a basis]] by adjoining vectors $v_{m+1}, \dots, v_n \in V$ (with $n > m$ because $U \neq V$) such that:
+Because the addition and scalar multiplication on $U$ are [[Proof of the Subspace Criterion|inherited from]] $V$, the linear independence of $u_1, \dots, u_m$ in $U$ coincides with linear independence of $u_1, \dots, u_m$ in $V$. Because $V$ is finite-dimensional, this linearly independent list [[Proof that Every Linearly Independent List Extends to a Basis|extends to a basis]] of $V$ by adjoining vectors $v_{m+1}, \dots, v_n \in V$ (with $n > m$ because $U \neq V$, for if $n = m$ then $V = \operatorname{span}(u_1, \dots, u_m) = U$) such that:
 $$
 \begin{gather}
 u_1, \dots, u_m, v_{m+1}, \dots, v_n \quad \text{is a basis of } V \tag{1}

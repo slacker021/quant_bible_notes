@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be finite-dimensional vector spaces over $\mathbb{F}$ with fixed bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_m$ of $W$ where $n := \dim V \ge 1$ and $m := \dim W \ge 1$, let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]], and fix an integer $k \in \{1, \dots, n\}$. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}^2$ with [[Proof of Algebraic Properties of Fn|standard bases]] and $T(x_1, x_2) := (x_1 + 3x_2, 2x_1 + 5x_2)$—where $\mathcal{M}(T) = \begin{pmatrix} 1_{\mathbb{F}} & 3 \\ 2 & 5 \end{pmatrix}$ has second column $\begin{pmatrix} 3 \\ 5 \end{pmatrix} = \mathcal{M}(Te_2)$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously. (Note that in the boundary case $n = 0$, the domain basis is empty so there are no columns $1 \le k \le n$ to index; in the boundary case $m = 0$ with $n \ge 1$, both $\mathcal{M}(T)_{\cdot, k}$ and $\mathcal{M}(Tv_k)$ are the unique empty $0$-by-$1$ matrix.)
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be finite-dimensional vector spaces over $\mathbb{F}$ with fixed bases $v_1, \dots, v_n$ of $V$ and $w_1, \dots, w_m$ of $W$ where $n := \dim V \ge 1$ and $m := \dim W \ge 1$, let $T \in \mathcal{L}(V, W)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear map]], and fix an integer $k \in \{1, \dots, n\}$. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}^2$ with [[Chapter 2 - Bases|standard bases]] and $T(x_1, x_2) := (x_1 + 3x_2, 2x_1 + 5x_2)$—where $\mathcal{M}(T) = \begin{pmatrix} 1_{\mathbb{F}} & 3 \\ 2 & 5 \end{pmatrix}$ has second column $\begin{pmatrix} 3 \\ 5 \end{pmatrix} = \mathcal{M}(Te_2)$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously. (Note that in the boundary case $n = 0$, the domain basis is empty so there are no columns $1 \le k \le n$ to index; in the boundary case $m = 0$ with $n \ge 1$, both $\mathcal{M}(T)_{\cdot, k}$ and $\mathcal{M}(Tv_k)$ are the unique empty $0$-by-$1$ matrix.)
 
 ---
 ### Entrywise Comparison of $\mathcal{M}(T)_{\cdot, k}$ and $\mathcal{M}(T v_k)$
@@ -11,7 +11,7 @@ $$
 T v_k = \sum_{j=1}^m A_{j, k} w_j = A_{1, k} w_1 + \cdots + A_{m, k} w_m \tag{1}
 \end{gather}
 $$
-By definition of the [[Chapter 3 - Matrices|$k$-th column slice]], $\mathcal{M}(T)_{\cdot, k} = A_{\cdot, k} \in \mathbb{F}^{m, 1}$ is the $m$-by-$1$ column matrix:
+By definition of the $k$-th [[Chapter 3 - Matrices|column slice]], $\mathcal{M}(T)_{\cdot, k} = A_{\cdot, k} \in \mathbb{F}^{m, 1}$ is the $m$-by-$1$ column matrix:
 $$
 \begin{gather}
 \mathcal{M}(T)_{\cdot, k} = \begin{pmatrix} A_{1, k} \\ \vdots \\ A_{m, k} \end{pmatrix} \tag{2}

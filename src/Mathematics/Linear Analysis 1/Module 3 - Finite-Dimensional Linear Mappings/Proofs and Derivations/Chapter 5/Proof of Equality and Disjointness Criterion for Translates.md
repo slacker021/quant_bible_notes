@@ -23,7 +23,7 @@ $$
 z = v + u = (w + (v - w)) + u = w + ((v - w) + u) \in w + U \tag{2}
 \end{gather}
 $$
-   Step 2 proves $v + U \subseteq w + U$. Next, because $v - w \in U$, [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties]] and [[Proof of the Subspace Criterion|scalar closure]] in $U$ give $w - v = -(v - w) = (-1_{\mathbb{F}})(v - w) \in U$. Interchanging the roles of $v$ and $w$ in step 2 therefore yields $w + U \subseteq v + U$, forcing $v + U = w + U$.
+   Step 2 proves $v + U \subseteq w + U$. Next, because $(v - w) + (w - v) = 0_V$ and $v - w \in U$, [[Proof of Uniqueness of Additive Identity and Inverses|uniqueness of additive inverses]], [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties]], and [[Proof of the Subspace Criterion|scalar closure]] in $U$ give $w - v = -(v - w) = (-1_{\mathbb{F}})(v - w) \in U$. Interchanging the roles of $v$ and $w$ in step 2 therefore yields $w + U \subseteq v + U$, forcing $v + U = w + U$.
 2. **Implication $(2) \implies (3)$:** Assume that $v + U = w + U$. Because $U$ is a subspace of $V$, the [[Proof of the Subspace Criterion|subspace criterion]] guarantees $0_V \in U$. Hence $v = v + 0_V \in v + U = w + U$, placing $v \in (v + U) \cap (w + U)$ and proving $(v + U) \cap (w + U) \neq \emptyset$.
 3. **Implication $(3) \implies (1)$:** Assume that $(v + U) \cap (w + U) \neq \emptyset$, and choose a vector $z \in (v + U) \cap (w + U)$. By definition of $v + U$ and $w + U$, there exist $u_1, u_2 \in U$ such that:
 $$
@@ -39,5 +39,5 @@ v - w = (v + u_1) + (-w) + (-u_1) = (w + u_2) + (-w) + (-u_1) = u_2 + (-u_1) \ta
 $$
    Because $u_1, u_2 \in U$ and $U$ is a subspace of $V$, [[Proof of Elementary Arithmetic Properties of Vector Spaces|elementary arithmetic properties]] ($-u_1 = (-1_{\mathbb{F}})u_1$) and the [[Proof of the Subspace Criterion|subspace criterion]] guarantee $-u_1 \in U$ and hence $u_2 + (-u_1) \in U$. Step 4 therefore forces $v - w \in U$.
 
-Combining the three implications in step 1 closes the cycle and completes the proof.
+Combining the three implications closes the cycle for the conditions in step 1 and completes the proof.
 $$\textbf{Q.E.D.}$$

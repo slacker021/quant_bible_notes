@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$, and let $\mathcal{L}(V, W) \subseteq W^V$ denote the set of all linear maps from $V$ to $W$ equipped with the pointwise addition and scalar multiplication defined in [[Chapter 1 - Vector Space of Linear Maps|the chapter on the vector space of linear maps]]. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ as [[Proof of Algebraic Properties of Fn|vector spaces over $\mathbb{F}$]] with the non-zero linear maps $T_1(x_1, x_2) := x_1$ and $T_2(x_1, x_2) := x_2$ in $\mathcal{L}(\mathbb{F}^2, \mathbb{F})$—for which $(T_1 + T_2)(x_1, x_2) = x_1 + x_2$ and $(1_{\mathbb{F}} + 1_{\mathbb{F}})T_1(x_1, x_2) = (1_{\mathbb{F}} + 1_{\mathbb{F}})x_1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ and $W$ be vector spaces over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identities]] $0_V \in V$ and $0_W \in W$, and let $\mathcal{L}(V, W) \subseteq W^V$ denote the set of all linear maps from $V$ to $W$ equipped with the pointwise addition and scalar multiplication defined in [[Chapter 1 - Vector Space of Linear Maps|the chapter on the vector space of linear maps]]. Taking $V = \mathbb{F}^2$ and $W = \mathbb{F}$ as [[Proof of Algebraic Properties of Fn|coordinate vector spaces]] over $\mathbb{F}$ with the non-zero linear maps $T_1(x_1, x_2) := x_1$ and $T_2(x_1, x_2) := x_2$ in $\mathcal{L}(\mathbb{F}^2, \mathbb{F})$—for which $(T_1 + T_2)(x_1, x_2) = x_1 + x_2$ and $(1_{\mathbb{F}} + 1_{\mathbb{F}})T_1(x_1, x_2) = (1_{\mathbb{F}} + 1_{\mathbb{F}})x_1$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Ambient Function Space Structure
@@ -62,5 +62,5 @@ $$
 $$
 Step 5 and step 6 verify that $\lambda T \in \mathcal{L}(V, W)$.
 
-By [[Proof of the Subspace Criterion|the subspace criterion]], $\mathcal{L}(V, W)$ is a subspace of $W^V$, and therefore $\mathcal{L}(V, W)$ is a vector space over $\mathbb{F}$ with additive identity $0_{\mathcal{L}(V, W)}$.
+By [[Proof of the Subspace Criterion|the subspace criterion]], $\mathcal{L}(V, W)$ is a subspace of $W^V$, and therefore $\mathcal{L}(V, W)$ is a vector space over $\mathbb{F}$ with additive identity $0_{\mathcal{L}(V, W)}$. In particular, for any $T \in \mathcal{L}(V, W)$, its unique additive inverse $-T = (-1_{\mathbb{F}})T$ belongs to $\mathcal{L}(V, W)$ and satisfies $(-T)(v) = -(Tv)$ for all $v \in V$ (by uniqueness of additive inverses and item 4 of [[Proof of Vector Space Structure of Function Spaces|the vector space structure of function spaces]]).
 $$\textbf{Q.E.D.}$$

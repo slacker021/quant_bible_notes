@@ -28,7 +28,7 @@ $$
 
 ---
 ### Matrix-Multiplication Formula
-Define $A \in \mathbb{F}^{m, n}$ to be the [[Chapter 3 - Matrices|matrix of $T$]] with respect to the bases $e_1^{(n)}, \dots, e_n^{(n)}$ of $\mathbb{F}^{n, 1}$ and $e_1^{(m)}, \dots, e_m^{(m)}$ of $\mathbb{F}^{m, 1}$:
+Define $A \in \mathbb{F}^{m, n}$ to be the [[Chapter 3 - Matrices|matrix of the linear map]] $T$ with respect to the bases $e_1^{(n)}, \dots, e_n^{(n)}$ of $\mathbb{F}^{n, 1}$ and $e_1^{(m)}, \dots, e_m^{(m)}$ of $\mathbb{F}^{m, 1}$:
 $$
 \begin{gather}
 A := \mathcal{M}\big(T,\, (e_1^{(n)}, \dots, e_n^{(n)}),\, (e_1^{(m)}, \dots, e_m^{(m)})\big) \in \mathbb{F}^{m, n} \tag{4}
@@ -40,5 +40,15 @@ $$
 Tx = \mathcal{M}(Tx) = \mathcal{M}(T)\mathcal{M}(x) = Ax \tag{5}
 \end{gather}
 $$
-Because step 5 holds for every $x \in \mathbb{F}^{n, 1}$, $Tx = Ax$ for all $x \in \mathbb{F}^{n, 1}$.
+Because step 5 holds for every $x \in \mathbb{F}^{n, 1}$, $Tx = Ax$ for all $x \in \mathbb{F}^{n, 1}$, establishing existence.
+
+---
+### Uniqueness
+Suppose $B \in \mathbb{F}^{m, n}$ also satisfies $Tx = Bx$ for every $x \in \mathbb{F}^{n, 1}$. Fix an arbitrary column index $k \in \{1, \dots, n\}$. Expressing [[Proof of Matrix-Vector Products as Linear Combinations of Columns and Rows|a matrix-vector product as a linear combination of the columns]] and using the definition of $e_k^{(n)}$ yields $B e_k^{(n)} = \sum_{r=1}^n (e_k^{(n)})_{r, 1} B_{\cdot, r} = B_{\cdot, k}$ and identically $A e_k^{(n)} = A_{\cdot, k}$. Evaluating both representations at $x := e_k^{(n)} \in \mathbb{F}^{n, 1}$ therefore gives:
+$$
+\begin{gather}
+B_{\cdot, k} = B e_k^{(n)} = T e_k^{(n)} = A e_k^{(n)} = A_{\cdot, k} \tag{6}
+\end{gather}
+$$
+Because step 6 holds for every $k \in \{1, \dots, n\}$, comparing row $j$ of both columns yields $B_{j, k} = (B_{\cdot, k})_{j, 1} = (A_{\cdot, k})_{j, 1} = A_{j, k}$ for all $j \in \{1, \dots, m\}$ and all $k \in \{1, \dots, n\}$, whence $B = A$. Therefore, $A \in \mathbb{F}^{m, n}$ is the unique matrix satisfying $Tx = Ax$ for every $x \in \mathbb{F}^{n, 1}$.
 $$\textbf{Q.E.D.}$$

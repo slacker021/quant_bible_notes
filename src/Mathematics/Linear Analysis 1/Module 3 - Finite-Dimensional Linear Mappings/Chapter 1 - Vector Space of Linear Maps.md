@@ -356,7 +356,9 @@ $$
 (see [[Proof of Simplicity of the Operator Algebra]])
 
 >[!danger]+ Intuition: Why Universal Commutants Collapse to Scalars and Ideals Collapse to $\{0\}$ or $\mathcal{L}(V)$
->In a space $V$ with $\dim V \ge 2$, the Linear Map Lemma allows the construction of highly selective operators $S \in \mathcal{L}(V)$ that isolate a single basis vector $v_j$ and send it to any chosen target $v_k$ while annihilating all other basis vectors. If an operator $T$ fails to be a scalar multiple of $I_V$, it either maps some vector $v$ outside $\operatorname{span}(v)$ or scales two basis vectors by unequal factors; in either case, a custom basis-isolating operator $S$ exposes $ST \neq TS$. By the exact same mechanism, once a two-sided ideal $\mathcal{E}$ contains even a single nonzero operator $E$ (sending some $v_0$ to a nonzero vector $Ev_0$), composing $E$ on the left and right with basis-isolating operators manufactures every elementary basis-to-basis map $E_{j, k}$ inside $\mathcal{E}$; summing scalar multiples of these elementary maps reconstructs all of $\mathcal{L}(V)$.
+>In a space $V$ with $\dim V \ge 2$, the Linear Map Lemma allows the construction of highly selective operators $S \in \mathcal{L}(V)$ that isolate a single basis vector $v_j$ and send it to any chosen target $v_k$ while annihilating all other basis vectors. If an operator $T$ fails to be a scalar multiple of $I_V$, it either maps some vector $v$ outside $\operatorname{span}(v)$ or scales two basis vectors by unequal factors; in either case, a custom basis-isolating operator $S$ exposes $ST \neq TS$.
+>
+>By the exact same mechanism, once a two-sided ideal $\mathcal{E}$ contains even a single nonzero operator $E$ (sending some $v_0$ to a nonzero vector $Ev_0$), composing $E$ on the left and right with basis-isolating operators manufactures every elementary basis-to-basis map $E_{j, k}$ inside $\mathcal{E}$. Summing scalar multiples of these elementary maps reconstructs all of $\mathcal{L}(V)$.
 
 ---
 # Applications of Vector Spaces
@@ -461,14 +463,18 @@ $$
 >Because step 11 is nonzero whenever $(x_1, x_2, x_3) \neq (0, 0, 0)$, it follows that $WD \neq DW$.
 >
 >**Step 3: Response on a Constant DC Bias and a Unit Impulse:**
->Evaluating step 10 and step 11 on $x_{\text{DC}} = (c, c, c, c)$ with $c \neq 0$ yields $(WD)(x_{\text{DC}}) = (c, 0, 0, 0)$ whereas $(DW)(x_{\text{DC}}) = (c, c, c, c)$, with discrepancy $(DW - WD)(x_{\text{DC}}) = (0, c, c, c) \neq 0_{\mathbb{R}^4}$: differencing first rejects the steady DC offset across channels $2, 3, 4$, whereas windowing first turns the flat bias into a ramp whose differences leak a false constant signal $c$ into every downstream channel. On $e_2 = (0, 1, 0, 0)$, $(WD)(e_2) = (0, 2, -3, 0)$ while $(DW)(e_2) = (0, 2, -2, 0)$, leaving a single-sample residual $(DW - WD)(e_2) = (0, 0, 1, 0) = e_3$.
+>Evaluating step 10 and step 11 on $x_{\text{DC}} = (c, c, c, c)$ with $c \neq 0$ yields $(WD)(x_{\text{DC}}) = (c, 0, 0, 0)$ whereas $(DW)(x_{\text{DC}}) = (c, c, c, c)$, with discrepancy $(DW - WD)(x_{\text{DC}}) = (0, c, c, c) \neq 0_{\mathbb{R}^4}$. Differencing first rejects the steady DC offset across channels $2, 3, 4$, whereas windowing first turns the flat bias into a ramp whose differences leak a false constant signal $c$ into every downstream channel.
+>
+>On $e_2 = (0, 1, 0, 0)$, $(WD)(e_2) = (0, 2, -3, 0)$ while $(DW)(e_2) = (0, 2, -2, 0)$, leaving a single-sample residual $(DW - WD)(e_2) = (0, 0, 1, 0) = e_3$.
 >
 >---
 
 >[!example]- Example: Stoichiometric Element-Conservation Mapping on Reaction-Extent Space (Chemical Engineering)
 >
 >**Premise:**
->In a syngas conversion reactor tracking five gas species $(\text{CO}, \text{H}_2, \text{CO}_2, \text{H}_2\text{O}, \text{CH}_4)$ with molar change vector $n = (n_1, n_2, n_3, n_4, n_5) \in \mathbb{R}^5$, three balanced reaction channels (water-gas shift, CO methanation, and $\text{CO}_2$ methanation) alongside a fourth uncompensated boundary feed channel are parameterized by an extent vector $\xi = (\xi_1, \xi_2, \xi_3, \xi_4) \in \mathbb{R}^4$. The species production map $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^5)$ and the atomic inventory map $E \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ into $(\Delta N_{\text{C}}, \Delta N_{\text{H}}, \Delta N_{\text{O}}) \in \mathbb{R}^3$ are defined by:
+>In a syngas conversion reactor tracking five gas species $(\text{CO}, \text{H}_2, \text{CO}_2, \text{H}_2\text{O}, \text{CH}_4)$ with molar change vector $n = (n_1, n_2, n_3, n_4, n_5) \in \mathbb{R}^5$, three balanced reaction channels (water-gas shift, CO methanation, and $\text{CO}_2$ methanation) alongside a fourth uncompensated boundary feed channel are parameterized by an extent vector $\xi = (\xi_1, \xi_2, \xi_3, \xi_4) \in \mathbb{R}^4$.
+>
+>The species production map $S \in \mathcal{L}(\mathbb{R}^4, \mathbb{R}^5)$ and the atomic inventory map $E \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ into $(\Delta N_{\text{C}}, \Delta N_{\text{H}}, \Delta N_{\text{O}}) \in \mathbb{R}^3$ are defined by:
 >$$
 >\begin{align}
 >S(\xi_1, \xi_2, \xi_3, \xi_4) &:= (-\xi_1 - \xi_2,\; \xi_1 - 3\xi_2 - 4\xi_3,\; \xi_1 - \xi_3 + \xi_4,\; -\xi_1 + \xi_2 + 2\xi_3 + \xi_4,\; \xi_2 + \xi_3) \\[2mm]
@@ -502,7 +508,9 @@ $$
 >s_3 &= (0, -4, -1, 2, 1), \qquad & s_4 &= (0, 0, 1, 1, 0). \tag{14}
 >\end{align}
 >$$
->To test $s_1, s_2, s_4$, suppose $c_1 s_1 + c_2 s_2 + c_4 s_4 = (0, 0, 0, 0, 0)$. Reading coordinates $5$, $1$, and $3$ in step 14 sequentially yields $c_2 = 0$, then $-c_1 - c_2 = 0 \implies c_1 = 0$, and finally $c_1 + c_4 = 0 \implies c_4 = 0$. Hence $s_1, s_2, s_4$ is linearly independent in $\mathbb{R}^5$, so Preimage Preservation of Linear Independence under Linear Maps immediately confirms that $e_1, e_2, e_4$ is linearly independent in $\mathbb{R}^4$. By contrast, subtracting $s_2$ from $s_1$ in step 14 yields $s_1 - s_2 + s_3 = 0_{\mathbb{R}^5}$ (because $\text{CO}_2$ methanation equals $\text{CO}$ methanation minus the water-gas shift), proving that $s_1, s_2, s_3$ is linearly dependent.
+>To test $s_1, s_2, s_4$, suppose $c_1 s_1 + c_2 s_2 + c_4 s_4 = (0, 0, 0, 0, 0)$. Reading coordinates $5$, $1$, and $3$ in step 14 sequentially yields $c_2 = 0$, then $-c_1 - c_2 = 0 \implies c_1 = 0$, and finally $c_1 + c_4 = 0 \implies c_4 = 0$. Hence $s_1, s_2, s_4$ is linearly independent in $\mathbb{R}^5$, so Preimage Preservation of Linear Independence under Linear Maps immediately confirms that $e_1, e_2, e_4$ is linearly independent in $\mathbb{R}^4$.
+>
+>By contrast, subtracting $s_2$ from $s_1$ in step 14 yields $s_1 - s_2 + s_3 = 0_{\mathbb{R}^5}$ (because $\text{CO}_2$ methanation equals $\text{CO}$ methanation minus the water-gas shift), proving that $s_1, s_2, s_3$ is linearly dependent.
 >
 >**Step 3: Obstruction to Arbitrary Balance Prescription:**
 >Because $s_1 - s_2 + s_3 = 0_{\mathbb{R}^5}$ and $\mathbb{R}^3 \neq \{0_{\mathbb{R}^3}\}$, Obstruction to Arbitrary Prescription on Linearly Dependent Lists guarantees that arbitrary target triples $(w_1, w_2, w_3) \in (\mathbb{R}^3)^3$ cannot be prescribed on $(s_1, s_2, s_3)$. Specifically, for any linear conservation map $\tilde{E} \in \mathcal{L}(\mathbb{R}^5, \mathbb{R}^3)$ satisfying $\tilde{E}s_k = w_k$, item 3 of Preservation of Additive Identity, Inverses, and Finite Linear Combinations forces:
@@ -539,7 +547,9 @@ $$
 >**Solution:**
 >
 >**Step 1: Basis of $U$, Extension to $\mathbb{R}^4$, and Construction of $T_1$ and $T_2$:**
->Every vector in $U$ in step 16 has the form $(\delta_e, 0, 0, \delta_T) = \delta_e e_1 + \delta_T e_4$, where $e_1 = (1, 0, 0, 0)$ and $e_4 = (0, 0, 0, 1)$ are linearly independent because $a_1 e_1 + a_4 e_4 = (a_1, 0, 0, a_4) = (0, 0, 0, 0)$ forces $a_1 = a_4 = 0$. Hence $u_1 := e_1, u_2 := e_4$ is a basis of $U$. Adjoining $u_3 := e_2 = (0, 1, 0, 0)$ and $u_4 := e_3 = (0, 0, 1, 0)$ yields the permuted standard basis $u_1, u_2, u_3, u_4$ of $\mathbb{R}^4$. From step 17, $Su_1 = (-4, -5, 0)$ and $Su_2 = (1, 2, 0)$. Applying the Linear Map Lemma to construct two extensions in Extension of Linear Maps from Subspaces in Finite-Dimensional Spaces:
+>Every vector in $U$ in step 16 has the form $(\delta_e, 0, 0, \delta_T) = \delta_e e_1 + \delta_T e_4$, where $e_1 = (1, 0, 0, 0)$ and $e_4 = (0, 0, 0, 1)$ are linearly independent because $a_1 e_1 + a_4 e_4 = (a_1, 0, 0, a_4) = (0, 0, 0, 0)$ forces $a_1 = a_4 = 0$. Hence $u_1 := e_1, u_2 := e_4$ is a basis of $U$. Adjoining $u_3 := e_2 = (0, 1, 0, 0)$ and $u_4 := e_3 = (0, 0, 1, 0)$ yields the permuted standard basis $u_1, u_2, u_3, u_4$ of $\mathbb{R}^4$.
+>
+>From step 17, $Su_1 = (-4, -5, 0)$ and $Su_2 = (1, 2, 0)$. Applying the Linear Map Lemma to construct two extensions in Extension of Linear Maps from Subspaces in Finite-Dimensional Spaces:
 >- Defining $T_1 u_1 := (-4, -5, 0)$, $T_1 u_2 := (1, 2, 0)$, $T_1 u_3 := (0, 0, 0)$, and $T_1 u_4 := (0, 0, 0)$ produces:
 >$$
 >\begin{gather}
@@ -619,4 +629,6 @@ $$
 >T_{\text{relay}}(y, \theta) &= P_1\big((L_1 P_1)(y, \theta)\big) = P_1(y + \theta,\; -y) = ((y + \theta) + (-y),\; -y) = (\theta,\; -y) \tag{25}
 >\end{align}
 >$$
->Grouping in the opposite order confirms associativity: $(P_1 L_1)(y, \theta) = (\theta, -y + \theta)$, and $((P_1 L_1) P_1)(y, \theta) = (\theta, -(y + \theta) + \theta) = (\theta, -y)$. By Center of the Operator Algebra $\mathcal{L}(V)$, $T_{\text{relay}}$ commutes with every $S \in \mathcal{L}(\mathbb{R}^2)$ if and only if $T_{\text{relay}} = \lambda I_{\mathbb{R}^2}$ for some $\lambda \in \mathbb{R}$. Because $T_{\text{relay}}(1, 0) = (0, -1)$ in step 25 is not a scalar multiple of $(1, 0)$, no such $\lambda$ exists; hence $T_{\text{relay}}$ does not lie in the center of $\mathcal{L}(\mathbb{R}^2)$ (for instance, $P_1 T_{\text{relay}}(1, 0) = (-1, -1) \neq (0, -1) = T_{\text{relay}} P_1(1, 0)$).
+>Grouping in the opposite order confirms associativity: $(P_1 L_1)(y, \theta) = (\theta, -y + \theta)$, and $((P_1 L_1) P_1)(y, \theta) = (\theta, -(y + \theta) + \theta) = (\theta, -y)$.
+>
+>By Center of the Operator Algebra $\mathcal{L}(V)$, $T_{\text{relay}}$ commutes with every $S \in \mathcal{L}(\mathbb{R}^2)$ if and only if $T_{\text{relay}} = \lambda I_{\mathbb{R}^2}$ for some $\lambda \in \mathbb{R}$. Because $T_{\text{relay}}(1, 0) = (0, -1)$ in step 25 is not a scalar multiple of $(1, 0)$, no such $\lambda$ exists; hence $T_{\text{relay}}$ does not lie in the center of $\mathcal{L}(\mathbb{R}^2)$ (for instance, $P_1 T_{\text{relay}}(1, 0) = (-1, -1) \neq (0, -1) = T_{\text{relay}} P_1(1, 0)$).

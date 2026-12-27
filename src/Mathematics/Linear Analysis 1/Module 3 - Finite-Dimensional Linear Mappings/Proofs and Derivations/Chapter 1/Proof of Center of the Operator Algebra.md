@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a finite-dimensional vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator on $V$]]. Taking $V = \mathbb{F}^2$ [[Proof of Algebraic Properties of Fn|over $\mathbb{F}$]] with $T = (1_{\mathbb{F}} + 1_{\mathbb{F}}) I_{\mathbb{F}^2}$—which commutes with every $S \in \mathcal{L}(\mathbb{F}^2)$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be a finite-dimensional vector space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$, and let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator on $V$]]. Taking $V = \mathbb{F}^2$ [[Proof of Algebraic Properties of Fn|over the scalar field]] $\mathbb{F}$ with $T = (1_{\mathbb{F}} + 1_{\mathbb{F}}) I_{\mathbb{F}^2}$—which commutes with every $S \in \mathcal{L}(\mathbb{F}^2)$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Cases ($\dim V = 0$ and $\dim V = 1$)
@@ -18,7 +18,7 @@ Assume henceforth that $n := \dim V \ge 2$.
 
 ---
 ### Forward Direction
-Assume that $T = \lambda I_V$ for some scalar $\lambda \in \mathbb{F}$. Let $S \in \mathcal{L}(V)$ be arbitrary. Applying [[Proof of Algebraic Properties of Products of Linear Maps|associativity and identity properties of linear-map products]] yields:
+Assume that $T = \lambda I_V$ for some scalar $\lambda \in \mathbb{F}$. Let $S \in \mathcal{L}(V)$ be arbitrary. Applying [[Proof of Algebraic Properties of Products of Linear Maps|scalar compatibility and identity laws of linear-map products]] yields:
 $$
 \begin{gather}
 ST = S(\lambda I_V) = \lambda (S I_V) = \lambda S = \lambda (I_V S) = (\lambda I_V) S = TS \tag{2}
