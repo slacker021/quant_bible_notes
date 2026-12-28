@@ -24,7 +24,7 @@ $$
 >[!danger]+ Intuition: Self-Contained Subsystems Under Repeated Evolution
 >Viewing $v \mapsto Tv$ as one discrete step of a linear dynamical law on $V$, an invariant subspace $U$ is a closed sub-regime: any state starting inside $U$ remains inside $U$ after one step $Tu \in U$, after two steps $T^2 u \in U$, and after any number of steps. Restricting $T$ to $U$ therefore yields a genuine self-contained operator $T|_U \in \mathcal{L}(U)$ on a smaller vector space.
 
-Every linear operator $T \in \mathcal{L}(V)$ admits four canonical invariant subspaces—some of which may coincide, for instance when $T$ is invertible so that $\operatorname{null} T = \{0_V\}$ and $\operatorname{range} T = V$—alongside two sufficient inclusion conditions expressed in terms of [[Chapter 2 - Null Spaces and Ranges|$\operatorname{null} T$ and $\operatorname{range} T$]]:
+Every linear operator $T \in \mathcal{L}(V)$ admits four canonical invariant subspaces—some of which may coincide, for instance when $T$ is invertible so that $\operatorname{null} T = \{0_V\}$ and $\operatorname{range} T = V$—alongside two sufficient inclusion conditions expressed in terms of the [[Chapter 2 - Null Spaces and Ranges|null space and range]] of $T$:
 $$
 \begin{align}
 & \textbf{Proposition: Canonical Invariant Subspaces of a Linear Operator} \\[5mm]
@@ -48,7 +48,7 @@ $$
 (see [[Proof of Lattice Closure of Invariant Subspaces under Sums and Arbitrary Intersections]])
 
 ### Eigenvalues, Eigenvectors, and One-Dimensional Invariant Subspaces
-In contrast to the minimal and maximal invariant subspaces $\{0_V\}$ and $V$, the simplest nontrivial invariant subspaces have dimension $1$. Because every one-dimensional subspace of $V$ has the form $U = [[Chapter 1 - Span and Linear Independence|\operatorname{span}(v)]] = \{\lambda v : \lambda \in \mathbb{F}\}$ for some nonzero vector $v \in V \setminus \{0_V\}$, invariance of $U$ under $T$ requires $Tv \in \operatorname{span}(v)$—meaning $Tv = \lambda v$ for a scalar $\lambda \in \mathbb{F}$. This geometric condition isolates the *eigenvalues* and *eigenvectors* of $T$:
+In contrast to the minimal and maximal invariant subspaces $\{0_V\}$ and $V$, the simplest nontrivial invariant subspaces have dimension $1$. Because every one-dimensional subspace of $V$ has the form $U = \operatorname{span}(v) = \{\lambda v : \lambda \in \mathbb{F}\}$ for some nonzero vector $v \in V \setminus \{0_V\}$, where $\operatorname{span}(v)$ denotes the [[Chapter 1 - Span and Linear Independence|linear span]] of $v$, invariance of $U$ under $T$ requires $Tv \in \operatorname{span}(v)$—meaning $Tv = \lambda v$ for a scalar $\lambda \in \mathbb{F}$. This geometric condition isolates the *eigenvalues* and *eigenvectors* of $T$:
 $$
 \begin{align}
 & \textbf{Definition: Eigenvalue and Eigenvector of a Linear Operator} \\[5mm]
@@ -410,7 +410,7 @@ $$
 $$
 (see [[Proof of Exponent Laws for Linear Operators]])
 
-Using nonnegative powers of $T$, every [[Chapter 1 - Span and Linear Independence|polynomial]] $p \in [[Chapter 1 - Polynomials and Factorization|\mathcal{P}(\mathbb{F})]]$ can be evaluated at $T$ to produce an operator $p(T) \in \mathcal{L}(V)$:
+Using nonnegative powers of $T$, every [[Chapter 1 - Polynomials and Factorization|polynomial]] $p \in \mathcal{P}(\mathbb{F})$ can be evaluated at $T$ to produce an operator $p(T) \in \mathcal{L}(V)$:
 $$
 \begin{align}
 & \textbf{Definition: Polynomial Evaluation at a Linear Operator} \\[5mm]
@@ -492,4 +492,4 @@ $$
 $$
 (see [[Proof of Spectral Divergence of Shift Operators in Infinite Dimensions]])
 
-Notice the stark contrast between Spectral Divergence of Shift Operators in Infinite Dimensions and the finite-dimensional theory: for $\lambda = 0_{\mathbb{F}}$, $R - 0_{\mathbb{F}} I_{\mathbb{F}^\infty} = R$ fails to be surjective and fails to be invertible yet is injective, so $0_{\mathbb{F}}$ is not an eigenvalue of $R$; meanwhile, $L$ possesses an uncountable continuum $\mathbb{F}$ of distinct eigenvalues and a corresponding uncountable family of geometric sequence eigenvectors $\{(1_{\mathbb{F}}, \lambda, \lambda^2, \dots) : \lambda \in \mathbb{F}\}$, every finite sublist of which is linearly independent by Linear Independence of Eigenvectors for Distinct Eigenvalues.
+Notice the stark contrast between Spectral Divergence of Shift Operators in Infinite Dimensions and the finite-dimensional theory. For $\lambda = 0_{\mathbb{F}}$, $R - 0_{\mathbb{F}} I_{\mathbb{F}^\infty} = R$ fails to be surjective and fails to be invertible yet is injective, so $0_{\mathbb{F}}$ is not an eigenvalue of $R$. Meanwhile, $L$ possesses an uncountable continuum $\mathbb{F}$ of distinct eigenvalues and a corresponding uncountable family of geometric sequence eigenvectors $\{(1_{\mathbb{F}}, \lambda, \lambda^2, \dots) : \lambda \in \mathbb{F}\}$, every finite sublist of which is linearly independent by Linear Independence of Eigenvectors for Distinct Eigenvalues.
