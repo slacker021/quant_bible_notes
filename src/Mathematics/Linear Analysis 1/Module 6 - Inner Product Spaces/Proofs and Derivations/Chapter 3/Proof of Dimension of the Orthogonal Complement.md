@@ -5,9 +5,9 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar 
 
 ---
 ### Boundary Cases ($\dim V = 0$, $\dim U = 0$, and $U = V$)
-1. **Zero-Dimensional Ambient Space ($\dim V = 0$):** If $\dim V = 0$, then [[Proof of Uniqueness of Basis Classification|$V = \{0_V\}$]], forcing $U = \{0_V\}$. By [[Proof of Elementary Properties of Orthogonal Complements|the orthogonal complement of the zero subspace]], $U^\perp = \{0_V\}^\perp = V = \{0_V\}$, whence $\dim U^\perp = 0 = 0 - 0 = \dim V - \dim U$.
-2. **Zero-Dimensional Subspace ($\dim U = 0$):** For any finite-dimensional $V$, if $\dim U = 0$, then $U = \{0_V\}$ and [[Proof of Elementary Properties of Orthogonal Complements|$U^\perp = V$]], giving $\dim U^\perp = \dim V = \dim V - 0 = \dim V - \dim U$.
-3. **Full Space ($U = V$):** If $U = V$, then [[Proof of Elementary Properties of Orthogonal Complements|$U^\perp = V^\perp = \{0_V\}$]], giving $\dim U^\perp = 0 = \dim V - \dim V = \dim V - \dim U$.
+1. **Zero-Dimensional Ambient Space ($\dim V = 0$):** If $\dim V = 0$, then the empty list $()$ is a basis of $V$, so [[Proof that Span is the Smallest Containing Subspace|the span of the empty list]] yields $V = \operatorname{span}(()) = \{0_V\}$, forcing $U = \{0_V\}$ and $\dim U = 0$. By [[Proof of Elementary Properties of Orthogonal Complements|the orthogonal complement of the zero subspace]], $U^\perp = \{0_V\}^\perp = V = \{0_V\}$, whence $\dim U^\perp = 0 = 0 - 0 = \dim V - \dim U$.
+2. **Zero-Dimensional Subspace ($\dim U = 0$):** For any finite-dimensional $V$, if $\dim U = 0$, then $U = \{0_V\}$ and [[Proof of Elementary Properties of Orthogonal Complements|the orthogonal complement of the zero subspace]] gives $U^\perp = V$, yielding $\dim U^\perp = \dim V = \dim V - 0 = \dim V - \dim U$.
+3. **Full Space ($U = V$):** If $U = V$, then [[Proof of Elementary Properties of Orthogonal Complements|the orthogonal complement of the full space]] gives $U^\perp = V^\perp = \{0_V\}$, yielding $\dim U^\perp = 0 = \dim V - \dim V = \dim V - \dim U$.
 
 ---
 ### General Dimension Calculation
@@ -20,7 +20,7 @@ $$
 V = U \oplus U^\perp. \tag{1}
 \end{gather}
 $$
-3. **Dimension Identity:** By step 1, $U$ and $U^\perp$ are finite-dimensional subspaces of $V$ whose sum $U + U^\perp$ is the direct sum $V$ in step 1. Applying [[Proof of Subadditivity of Dimension and Direct-Sum Equality Criterion|the direct-sum dimension equality criterion]] (with $m = 2$, $V_1 = U$, and $V_2 = U^\perp$) produces:
+3. **Dimension Identity:** By item 1 above, $U$ and $U^\perp$ are finite-dimensional subspaces of $V$ whose sum $U + U^\perp$ is the direct sum $V$ in step 1. Applying [[Proof of Subadditivity of Dimension and Direct-Sum Equality Criterion|the direct-sum dimension equality criterion]] (with $m = 2$, $V_1 = U$, and $V_2 = U^\perp$) produces:
 $$
 \begin{gather}
 \dim V = \dim(U + U^\perp) = \dim U + \dim U^\perp. \tag{2}

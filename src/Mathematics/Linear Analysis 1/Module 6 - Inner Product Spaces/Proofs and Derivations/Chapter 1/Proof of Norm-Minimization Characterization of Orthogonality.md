@@ -25,7 +25,7 @@ Assume that $\|u\| \le \|u + av\|$ for all $a \in \mathbb{F}$.
 $$
 a_0 := -\frac{\langle u, v \rangle}{\|v\|^2} \in \mathbb{F} \tag{3}
 $$
-is well-defined. By hypothesis, $\|u\| \le \|u + a_0 v\|$; because both norms are nonnegative, squaring preserves the inequality and gives $\|u\|^2 \le \|u + a_0 v\|^2$. Expanding $\|u + a_0 v\|^2$ via [[Chapter 1 - Inner Products and Norms|additivity in both slots]] and [[Proof of Algebraic and Modulus Identities for Complex Conjugation|conjugate homogeneity in the second slot]] yields
+is well-defined. By hypothesis, $\|u\| \le \|u + a_0 v\|$; because both norms are nonnegative, squaring preserves the inequality and gives $\|u\|^2 \le \|u + a_0 v\|^2$. Expanding $\|u + a_0 v\|^2$ via [[Chapter 1 - Inner Products and Norms|additivity and homogeneity in the first slot and conjugate symmetry]], [[Proof of Elementary Algebraic Properties of an Inner Product|additivity and conjugate homogeneity in the second slot]], and the [[Proof of Algebraic and Modulus Identities for Complex Conjugation|modulus-square identity]] yields
 $$
 \begin{align}
 \|u + a_0 v\|^2 &= \langle u + a_0 v, u + a_0 v \rangle \\

@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$ and [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$ inducing the norm $\|w\| := \sqrt{\langle w, w \rangle}$, let $e_1, \dots, e_m$ be an [[Chapter 2 - Orthonormal Bases|orthonormal list]] of length $m \ge 0$ in $V$, and let $v \in V$. Taking $V =$ [[Proof of Algebraic Properties of Fn|$\mathbb{F}^2$]] over $\mathbb{F}$ with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]], $e_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, $v = (1_{\mathbb{F}}, 1_{\mathbb{F}})$ (where $|\langle v, e_1 \rangle|^2 = 1 < 2 = \|v\|^2$ and $v \notin \operatorname{span}(e_1)$), and $v' = (1_{\mathbb{F}}, 0_{\mathbb{F}})$ (where $|\langle v', e_1 \rangle|^2 = 1 = \|v'\|^2$ and $v' \in \operatorname{span}(e_1)$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$ and [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$ inducing the norm $\|w\| := \sqrt{\langle w, w \rangle}$, let $e_1, \dots, e_m$ be an [[Chapter 2 - Orthonormal Bases|orthonormal list]] of length $m \ge 0$ in $V$, and let $v \in V$. Taking $V = \mathbb{F}^2$ as a [[Proof of Algebraic Properties of Fn|vector space]] over $\mathbb{F}$ with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]], $e_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, $v = (1_{\mathbb{F}}, 1_{\mathbb{F}})$ (where $|\langle v, e_1 \rangle|^2 = 1 < 2 = \|v\|^2$ and $v \notin \operatorname{span}(e_1)$), and $v' = (1_{\mathbb{F}}, 0_{\mathbb{F}})$ (where $|\langle v', e_1 \rangle|^2 = 1 = \|v'\|^2$ and $v' \in \operatorname{span}(e_1)$) supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Cases ($m = 0$ and $V = \{0_V\}$)
-Consider first the empty list $m = 0$, denoted $()$. The empty sum $\sum_{k=1}^0 |\langle v, e_k \rangle|^2$ equals $0$, while [[Proof of Elementary Properties of the Induced Norm|the non-negativity of the induced norm]] gives $\|v\|^2 \ge 0$, establishing Bessel's inequality $0 \le \|v\|^2$. Furthermore, equality $0 = \|v\|^2$ holds if and only if $\|v\| = 0$, which by [[Proof of Elementary Properties of the Induced Norm|definiteness of the induced norm]] holds if and only if $v = 0_V$. Because [[Proof that Span is the Smallest Containing Subspace|$\operatorname{span}(()) = \{0_V\}$]], equality holds if and only if $v \in \operatorname{span}(())$.
+Consider first the empty list $m = 0$, denoted $()$. The empty sum $\sum_{k=1}^0 |\langle v, e_k \rangle|^2$ equals $0$, while [[Proof of Elementary Properties of the Induced Norm|the non-negativity of the induced norm]] gives $\|v\|^2 \ge 0$, establishing Bessel's inequality $0 \le \|v\|^2$. Furthermore, equality $0 = \|v\|^2$ holds if and only if $\|v\| = 0$, which by [[Proof of Elementary Properties of the Induced Norm|definiteness of the induced norm]] holds if and only if $v = 0_V$. Because $\operatorname{span}(()) = \{0_V\}$ by [[Proof that Span is the Smallest Containing Subspace|the empty-list span convention]], equality holds if and only if $v \in \operatorname{span}(())$.
 
 When $V = \{0_V\}$, every vector in $V$ has norm $0 \neq 1$, so the only orthonormal list in $V$ is the empty list $()$, which is covered by the $m = 0$ analysis above (with $v = 0_V$ yielding equality $0 = 0$ and $0_V \in \operatorname{span}(())$). Assume henceforth that $m \ge 1$.
 
@@ -17,7 +17,7 @@ $$
 u := \sum_{k=1}^m \langle v, e_k \rangle e_k, \qquad w := v - u, \tag{1}
 \end{gather}
 $$
-so that $v = u + w$. Fix any index $j \in \{1, \dots, m\}$. Using [[Chapter 1 - Inner Products and Norms|additivity]] and [[Proof of Elementary Algebraic Properties of an Inner Product|homogeneity in the first slot]] together with orthonormality ($\langle e_k, e_j \rangle = 1$ for $k = j$ and $\langle e_k, e_j \rangle = 0_{\mathbb{F}}$ for $k \neq j$) yields:
+so that $v = u + w$. Fix any index $j \in \{1, \dots, m\}$. Using [[Chapter 1 - Inner Products and Norms|additivity and homogeneity in the first slot]] (giving [[Proof of Elementary Algebraic Properties of an Inner Product|linearity in the first slot]]) together with orthonormality ($\langle e_k, e_j \rangle = 1$ for $k = j$ and $\langle e_k, e_j \rangle = 0_{\mathbb{F}}$ for $k \neq j$) yields:
 $$
 \begin{align}
 \langle w, e_j \rangle &= \left\langle v - \sum_{k=1}^m \langle v, e_k \rangle e_k, \, e_j \right\rangle \\[2mm]
@@ -37,7 +37,7 @@ $$
 \|v\|^2 = \|u\|^2 + \|w\|^2 = \sum_{k=1}^m |\langle v, e_k \rangle|^2 + \|w\|^2. \tag{4}
 \end{gather}
 $$
-Because [[Proof of Elementary Properties of the Induced Norm|$\|w\| \ge 0$]], $\|w\|^2 \ge 0$. Dropping $\|w\|^2$ from step 4 yields Bessel's inequality:
+Because $\|w\| \ge 0$ by [[Proof of Elementary Properties of the Induced Norm|non-negativity of the induced norm]], $\|w\|^2 \ge 0$. Dropping $\|w\|^2$ from step 4 yields Bessel's inequality:
 $$
 \begin{gather}
 \sum_{k=1}^m |\langle v, e_k \rangle|^2 \le \|v\|^2. \tag{5}

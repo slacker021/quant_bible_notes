@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V$, inner product $\langle \cdot, \cdot \rangle$, and [[Chapter 1 - Inner Products and Norms|induced norm]] $\|x\| := \sqrt{\langle x, x \rangle}$. Taking $V = [[Proof of Algebraic Properties of Fn|\mathbb{F}^2]]$ with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]], $u = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $v = (1_{\mathbb{F}}, 1_{\mathbb{F}})$ yields $|\langle u, v \rangle| = 1 < \sqrt{2} = \|u\|\|v\|$, while $u = (1_{\mathbb{F}}, 0_{\mathbb{F}})$ and $v = (2\cdot 1_{\mathbb{F}}, 0_{\mathbb{F}})$ yield $|\langle u, v \rangle| = 2 = \|u\|\|v\|$; this supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V$, inner product $\langle \cdot, \cdot \rangle$, and [[Chapter 1 - Inner Products and Norms|induced norm]] $\|x\| := \sqrt{\langle x, x \rangle}$. Taking $V = \mathbb{F}^2$ as a [[Proof of Algebraic Properties of Fn|coordinate space]] with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]], $u = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $v = (1_{\mathbb{F}}, 1_{\mathbb{F}})$ yields $|\langle u, v \rangle| = 1 < \sqrt{2} = \|u\|\|v\|$, while $u = (1_{\mathbb{F}}, 0_{\mathbb{F}})$ and $v = (2\cdot 1_{\mathbb{F}}, 0_{\mathbb{F}})$ yield $|\langle u, v \rangle| = 2 = \|u\|\|v\|$; this supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses.
 
 ---
 ### Case 1 ($v = 0_V$, Including the Zero Space $V = \{0_V\}$)
@@ -25,7 +25,7 @@ so $cv$ and $w$ are orthogonal. Applying the [[Proof of the Pythagorean Theorem 
 $$
 \|u\|^2 = \|cv + w\|^2 = \|cv\|^2 + \|w\|^2. \tag{3}
 $$
-Using homogeneity in the first slot, conjugate homogeneity in the second slot, and [[Proof of Algebraic and Modulus Identities for Complex Conjugation|$|c|^2 = c\overline{c}$]], one computes
+Using homogeneity in the first slot, conjugate homogeneity in the second slot, and the [[Proof of Algebraic and Modulus Identities for Complex Conjugation|modulus-square identity]] $|c|^2 = c\overline{c}$, one computes
 $$
 \|cv\|^2 = \langle cv, cv \rangle = c\overline{c}\langle v, v \rangle = |c|^2\|v\|^2 = \frac{|\langle u, v \rangle|^2}{\|v\|^4}\|v\|^2 = \frac{|\langle u, v \rangle|^2}{\|v\|^2}. \tag{4}
 $$

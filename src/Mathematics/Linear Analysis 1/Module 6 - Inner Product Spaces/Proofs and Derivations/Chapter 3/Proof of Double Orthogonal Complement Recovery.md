@@ -15,7 +15,7 @@ Step 1 also covers the zero-dimensional ambient space $V = \{0_V\}$. Assume henc
 
 ---
 ### Forward Inclusion ($U \subseteq (U^\perp)^\perp$)
-Let $u \in U$ be arbitrary. For every $w \in U^\perp$, the [[Chapter 3 - Orthogonal Complements and Minimization Problems|definition of $U^\perp$]] gives $\langle u, w \rangle = 0_{\mathbb{F}}$. By [[Chapter 1 - Inner Products and Norms|conjugate symmetry of the inner product]]:
+Let $u \in U$ be arbitrary. For every $w \in U^\perp$, the [[Chapter 3 - Orthogonal Complements and Minimization Problems|definition]] of $U^\perp$ gives $\langle u, w \rangle = 0_{\mathbb{F}}$. By [[Chapter 1 - Inner Products and Norms|conjugate symmetry of the inner product]]:
 $$
 \begin{gather}
 \langle w, u \rangle = \overline{\langle u, w \rangle} = \overline{0_{\mathbb{F}}} = 0_{\mathbb{F}} \qquad \text{for every } w \in U^\perp. \tag{2}

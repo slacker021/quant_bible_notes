@@ -5,7 +5,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar 
 
 ---
 ### Boundary Case ($\dim U = 0$, $U = \{0_V\}$)
-Suppose $\dim U = 0$, so [[Proof of Uniqueness of Basis Classification|$U = \{0_V\}$]]. By part (b) of the [[Proof of Elementary Properties of Orthogonal Complements|elementary properties of orthogonal complements]], $U^\perp = \{0_V\}^\perp = V$. Hence $U^\perp = \{0_V\}$ holds if and only if $V = \{0_V\}$, which holds if and only if $U = \{0_V\} = V$. (This includes the zero-dimensional ambient space $V = \{0_V\}$.)
+Suppose $\dim U = 0$, so by the [[Chapter 3 - Dimension|definition of dimension]] the empty list $()$ of length $0$ is a basis of $U$, and the [[Proof that Span is the Smallest Containing Subspace|smallest containing subspace property of span]] yields $U = \operatorname{span}(()) = \{0_V\}$. By part (b) of the [[Proof of Elementary Properties of Orthogonal Complements|elementary properties of orthogonal complements]], $U^\perp = \{0_V\}^\perp = V$. Hence $U^\perp = \{0_V\}$ holds if and only if $V = \{0_V\}$, which holds if and only if $U = \{0_V\} = V$. (This includes the zero-dimensional ambient space $V = \{0_V\}$.)
 
 ---
 ### Forward Direction ($U^\perp = \{0_V\} \implies U = V$)

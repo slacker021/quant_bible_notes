@@ -91,7 +91,7 @@ Observe first that for all $x, y \in U$, complex homogeneity of $\|\cdot\|$ with
 $$
 \langle ix, iy \rangle_{\mathbb{R}} = \frac{1}{4}\bigl(\|i(x + y)\|^2 - \|i(x - y)\|^2\bigr) = \frac{1}{4}\bigl(\|x + y\|^2 - \|x - y\|^2\bigr) = \langle x, y \rangle_{\mathbb{R}}. \tag{12}
 $$
-In particular, setting $x = u$ and $y = iv$ (so $iy = i^2 v = -v$) and using $\mathbb{R}$-bilinearity of $\langle \cdot, \cdot \rangle_{\mathbb{R}}$ yields
+In particular, setting $x = iu$ and $y = v$ (so $ix = i^2 u = -u$) and using $\mathbb{R}$-linearity of $\langle \cdot, \cdot \rangle_{\mathbb{R}}$ in the first slot yields
 $$
 \langle iu, v \rangle_{\mathbb{R}} = \langle i(iu), iv \rangle_{\mathbb{R}} = \langle -u, iv \rangle_{\mathbb{R}} = -\langle u, iv \rangle_{\mathbb{R}}. \tag{13}
 $$

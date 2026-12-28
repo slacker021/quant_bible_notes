@@ -5,14 +5,14 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar 
 
 ---
 ### Boundary Case ($\dim V = 0$)
-When $n = \dim V = 0$, the list $L$ has length $0$ and is therefore the empty list $()$. By definition, $()$ is [[Chapter 2 - Orthonormal Bases|vacuously orthonormal]]. Since [[Proof that Span is the Smallest Containing Subspace|$V = \{0_V\} = \operatorname{span}(())$]] and [[Proof that a Linearly Independent List of Full Dimension is a Basis|every linearly independent list of full dimension is a basis]], $()$ is a basis of $V$. Consequently, $()$ is both orthonormal and a basis of $V$, hence an [[Chapter 2 - Orthonormal Bases|orthonormal basis]] of $V$.
+When $n = \dim V = 0$, the list $L$ has length $0$ and is therefore the empty list $()$. By definition, $()$ is [[Chapter 2 - Orthonormal Bases|vacuously orthonormal]]. Moreover, $()$ is [[Chapter 1 - Span and Linear Independence|linearly independent by definition]]. Because $()$ is a linearly independent list in the finite-dimensional space $V$ of length $0 = \dim V$, [[Proof that a Linearly Independent List of Full Dimension is a Basis|every linearly independent list of full dimension is a basis]] implies that $()$ is a basis of $V$. Consequently, $()$ is both orthonormal and a basis of $V$, hence an [[Chapter 2 - Orthonormal Bases|orthonormal basis]] of $V$.
 
 ---
 ### General Case ($\dim V = n \ge 1$)
 Assume henceforth that $n \ge 1$, so $L$ is an orthonormal list $e_1, \dots, e_n$ of length $n = \dim V$ in $V$.
 
 1. **Linear Independence:** Since [[Proof of Linear Independence of Orthonormal Lists|orthonormal lists are linearly independent]], $e_1, \dots, e_n$ is linearly independent in $V$.
-2. **Basis Property:** Because $e_1, \dots, e_n$ is a linearly independent list in the finite-dimensional space $V$ of length $n = \dim V$, [[Proof that a Linearly Independent List of Full Dimension is a Basis|it is a basis of $V$]].
+2. **Basis Property:** Because $e_1, \dots, e_n$ is a linearly independent list in the finite-dimensional space $V$ of length $n = \dim V$, [[Proof that a Linearly Independent List of Full Dimension is a Basis|it is a basis]] of $V$.
 
 Because $e_1, \dots, e_n$ is both orthonormal and a basis of $V$, it is an [[Chapter 2 - Orthonormal Bases|orthonormal basis]] of $V$.
 $$\textbf{Q.E.D.}$$

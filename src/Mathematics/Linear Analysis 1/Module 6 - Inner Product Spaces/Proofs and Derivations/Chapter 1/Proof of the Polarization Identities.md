@@ -5,7 +5,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar 
 
 ---
 ### Part 1 (Real Polarization Identity, $\mathbb{F} = \mathbb{R}$)
-Suppose $\mathbb{F} = \mathbb{R}$. Because every real number equals its complex conjugate, [[Chapter 1 - Inner Products and Norms|conjugate symmetry]] of the inner product simplifies to $\langle v, u \rangle = \langle u, v \rangle$. Expanding $\|u + v\|^2$ and $\|u - v\|^2$ by additivity in both slots and homogeneity gives
+Suppose $\mathbb{F} = \mathbb{R}$. Because every real number equals its complex conjugate, [[Chapter 1 - Inner Products and Norms|conjugate symmetry]] of the inner product simplifies to $\langle v, u \rangle = \langle u, v \rangle$. Expanding $\|u + v\|^2$ and $\|u - v\|^2$ by [[Chapter 1 - Inner Products and Norms|additivity and homogeneity in the first slot]] together with [[Proof of Elementary Algebraic Properties of an Inner Product|additivity and conjugate homogeneity in the second slot]] (where $\overline{-1} = -1$) gives
 $$
 \begin{align}
 \|u + v\|^2 &= \langle u + v, u + v \rangle = \|u\|^2 + \langle u, v \rangle + \langle v, u \rangle + \|v\|^2 = \|u\|^2 + 2\langle u, v \rangle + \|v\|^2, \tag{1} \\[2mm]
@@ -23,7 +23,7 @@ $$
 
 ---
 ### Part 2 (Complex Polarization Identity, $\mathbb{F} = \mathbb{C}$)
-Suppose $\mathbb{F} = \mathbb{C}$. Expanding $\|u + v\|^2$ and $\|u - v\|^2$ via [[Chapter 1 - Inner Products and Norms|additivity in both slots and homogeneity]] gives
+Suppose $\mathbb{F} = \mathbb{C}$. Expanding $\|u + v\|^2$ and $\|u - v\|^2$ via [[Chapter 1 - Inner Products and Norms|additivity and homogeneity in the first slot]] and [[Proof of Elementary Algebraic Properties of an Inner Product|additivity and conjugate homogeneity in the second slot]] (with $\overline{-1} = -1$) gives
 $$
 \begin{align}
 \|u + v\|^2 &= \langle u + v, u + v \rangle = \|u\|^2 + \langle u, v \rangle + \langle v, u \rangle + \|v\|^2, \tag{3} \\[2mm]
@@ -34,7 +34,7 @@ Subtracting equation 4 from equation 3 yields
 $$
 \|u + v\|^2 - \|u - v\|^2 = 2\bigl(\langle u, v \rangle + \langle v, u \rangle\bigr). \tag{5}
 $$
-Next, replace $v$ by $iv$ in equation 5. Using [[Chapter 1 - Inner Products and Norms|homogeneity in the first slot and conjugate homogeneity in the second slot]] ($\langle u, iv \rangle = \overline{i}\langle u, v \rangle = -i\langle u, v \rangle$ and $\langle iv, u \rangle = i\langle v, u \rangle$, via [[Proof of Algebraic and Modulus Identities for Complex Conjugation|complex conjugation]]), equation 5 becomes
+Next, replace $v$ by $iv$ in equation 5. Using [[Chapter 1 - Inner Products and Norms|homogeneity in the first slot]] and [[Proof of Elementary Algebraic Properties of an Inner Product|conjugate homogeneity in the second slot]] ($\langle u, iv \rangle = \overline{i}\langle u, v \rangle = -i\langle u, v \rangle$ and $\langle iv, u \rangle = i\langle v, u \rangle$, via [[Proof of Algebraic and Modulus Identities for Complex Conjugation|complex conjugation]]), equation 5 becomes
 $$
 \|u + iv\|^2 - \|u - iv\|^2 = 2\bigl(\langle u, iv \rangle + \langle iv, u \rangle\bigr) = 2\bigl(-i\langle u, v \rangle + i\langle v, u \rangle\bigr). \tag{6}
 $$

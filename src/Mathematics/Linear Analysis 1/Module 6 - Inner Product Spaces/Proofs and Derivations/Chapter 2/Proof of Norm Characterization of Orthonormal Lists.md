@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the scalar field with [[Chapter 1 - Scalar Fields and Coordinate Spaces|additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$]], let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$ and inner product $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$ inducing the [[Chapter 1 - Inner Products and Norms|norm]] $\|w\| := \sqrt{\langle w, w \rangle}$, and let $e_1, \dots, e_m$ be a finite list of length $m \ge 0$ in $V$. Taking [[Proof of Algebraic Properties of Fn|$V = \mathbb{F}^2$]] over $\mathbb{F}$ with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]], $e_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $e_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$—where $\|e_1\| = \|e_2\| = 1$, $\langle e_1, e_2 \rangle = 0_{\mathbb{F}}$, and $\|a_1 e_1 + a_2 e_2\|^2 = \|(a_1, a_2)\|^2 = |a_1|^2 + |a_2|^2$ for all $a_1, a_2 \in \mathbb{F}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V \in V$ and inner product $\langle \cdot, \cdot \rangle : V \times V \to \mathbb{F}$ inducing the [[Chapter 1 - Inner Products and Norms|norm]] $\|w\| := \sqrt{\langle w, w \rangle}$, and let $e_1, \dots, e_m$ be a finite list of length $m \ge 0$ in $V$. Taking $V = \mathbb{F}^2$ as a [[Proof of Algebraic Properties of Fn|coordinate vector space]] over $\mathbb{F}$ with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]], $e_1 = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $e_2 = (0_{\mathbb{F}}, 1_{\mathbb{F}})$—where $\|e_1\| = \|e_2\| = 1$, $\langle e_1, e_2 \rangle = 0_{\mathbb{F}}$, and $\|a_1 e_1 + a_2 e_2\|^2 = \|(a_1, a_2)\|^2 = |a_1|^2 + |a_2|^2$ for all $a_1, a_2 \in \mathbb{F}$—supplies an explicit non-degenerate witness satisfying all hypotheses simultaneously.
 
 ---
 ### Boundary Cases ($m = 0$ and $V = \{0_V\}$)
@@ -35,7 +35,7 @@ $$
 \end{align}
 $$
 
-By [[Proof that Induction Works|mathematical induction]], $P(r)$ holds for all $r \ge 1$; setting $r = m$ in step 3 establishes the forward direction.
+By [[Proof that Induction Works|induction]], $P(r)$ holds for all $r \ge 1$; evaluating $P(m)$ (step 1 when $m = 1$, and step 3 when $m \ge 2$) establishes the forward direction.
 
 ---
 ### Converse Direction (The Norm Identity Implies Orthonormality)

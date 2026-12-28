@@ -9,7 +9,7 @@ Suppose $U = \{0_V\}$. Then the sole vector in $U$ is $u = 0_V$, while the [[Pro
 
 ---
 ### Best-Approximation Inequality and Uniqueness of the Minimizer
-By the [[Proof of Algebraic and Metric Properties of Orthogonal Projections|algebraic and metric properties of orthogonal projections]], $P_U v \in \operatorname{range} P_U = U$ and $v - P_U v \in U^\perp$. Because $U$ is a subspace of $V$ containing both $P_U v$ and $u$, [[Proof of the Subspace Criterion|closure of $U$ under subtraction]] implies $P_U v - u \in U$. By definition of the [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complement]] $U^\perp$, $v - P_U v$ is orthogonal to $P_U v - u$:
+By the [[Proof of Algebraic and Metric Properties of Orthogonal Projections|algebraic and metric properties of orthogonal projections]], $P_U v \in \operatorname{range} P_U = U$ and $v - P_U v \in U^\perp$. Because $U$ is a subspace of $V$ containing both $P_U v$ and $u$, the [[Proof of the Subspace Criterion|subspace criterion]] ensures $-u = (-1_{\mathbb{F}})u \in U$ and hence $P_U v - u = P_U v + (-u) \in U$. By definition of the [[Chapter 3 - Orthogonal Complements and Minimization Problems|orthogonal complement]] $U^\perp$, $v - P_U v$ is orthogonal to $P_U v - u$:
 $$
 \langle v - P_U v, P_U v - u \rangle = 0_{\mathbb{F}}. \tag{1}
 $$

@@ -5,7 +5,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar 
 
 ---
 ### Boundary Cases ($\dim V = 0$ or $T = 0_{\mathcal{L}(V, W)}$)
-If $\dim V = 0$ ($V = \{0_V\}$) or $T = 0_{\mathcal{L}(V, W)}$, then $\operatorname{null} T = V$, $\operatorname{range} T = \{0_W\}$, and [[Proof of Algebraic Properties of the Pseudoinverse|$T^\dagger = 0_{\mathcal{L}(W, V)}$]], so $T^\dagger b = 0_V$ and $T^\dagger b + \operatorname{null} T = V$. For every $x \in V$, $T(T^\dagger b) - b = -b = Tx - b$, so equality holds in Part (a) for all $x \in V = T^\dagger b + \operatorname{null} T$. Moreover, for every $x \in T^\dagger b + \operatorname{null} T = V$, $\|T^\dagger b\| = \|0_V\| = 0 \le \|x\|$ holds with equality if and only if $x = 0_V = T^\dagger b$ by [[Proof of Elementary Properties of the Induced Norm|definiteness of the induced norm]].
+If $\dim V = 0$ ($V = \{0_V\}$) or $T = 0_{\mathcal{L}(V, W)}$, then $\operatorname{null} T = V$, $\operatorname{range} T = \{0_W\}$, and $T^\dagger = 0_{\mathcal{L}(W, V)}$ (by the [[Proof of Algebraic Properties of the Pseudoinverse|algebraic properties of the pseudoinverse]]), so $T^\dagger b = 0_V$ and $T^\dagger b + \operatorname{null} T = V$. For every $x \in V$, $T(T^\dagger b) - b = -b = Tx - b$, so equality holds in Part (a) for all $x \in V = T^\dagger b + \operatorname{null} T$. Moreover, for every $x \in T^\dagger b + \operatorname{null} T = V$, $\|T^\dagger b\| = \|0_V\| = 0 \le \|x\|$ holds with equality if and only if $x = 0_V = T^\dagger b$ by [[Proof of Elementary Properties of the Induced Norm|definiteness of the induced norm]].
 
 Assume henceforth that $\dim V \ge 1$ and $T \neq 0_{\mathcal{L}(V, W)}$.
 
@@ -15,7 +15,7 @@ Let $x \in V$ be arbitrary. Decompose $Tx - b$ in $W$ as
 $$
 Tx - b = \bigl(Tx - T(T^\dagger b)\bigr) + \bigl(T(T^\dagger b) - b\bigr). \tag{1}
 $$
-By [[Chapter 1 - Vector Space of Linear Maps|linearity of $T$]], the first term in equation 1 equals $T(x - T^\dagger b) \in \operatorname{range} T$. By Part (b) of [[Proof of Algebraic Properties of the Pseudoinverse|the algebraic properties of the pseudoinverse]], $T T^\dagger = P_{\operatorname{range} T}$, so the second term equals
+By [[Chapter 1 - Vector Space of Linear Maps|linearity]] of $T$, the first term in equation 1 equals $T(x - T^\dagger b) \in \operatorname{range} T$. By Part (b) of [[Proof of Algebraic Properties of the Pseudoinverse|the algebraic properties of the pseudoinverse]], $T T^\dagger = P_{\operatorname{range} T}$, so the second term equals
 $$
 T(T^\dagger b) - b = P_{\operatorname{range} T} b - b = -(b - P_{\operatorname{range} T} b). \tag{2}
 $$
@@ -25,7 +25,7 @@ Consequently, $Tx - T(T^\dagger b)$ and $T(T^\dagger b) - b$ are orthogonal. App
 $$
 \|Tx - b\|^2 = \|Tx - T(T^\dagger b)\|^2 + \|T(T^\dagger b) - b\|^2. \tag{3}
 $$
-Because [[Proof of Elementary Properties of the Induced Norm|$\|Tx - T(T^\dagger b)\|^2 \ge 0$]], equation 3 implies $\|T(T^\dagger b) - b\|^2 \le \|Tx - b\|^2$, and taking nonnegative square roots gives
+Because $\|Tx - T(T^\dagger b)\|^2 \ge 0$ by [[Proof of Elementary Properties of the Induced Norm|nonnegativity of the induced norm]], equation 3 implies $\|T(T^\dagger b) - b\|^2 \le \|Tx - b\|^2$, and taking nonnegative square roots gives
 $$
 \|T(T^\dagger b) - b\| \le \|Tx - b\|. \tag{4}
 $$
@@ -49,5 +49,5 @@ By [[Proof of Elementary Properties of the Induced Norm|nonnegativity of the nor
 $$
 \|T^\dagger b\| \le \|x\|. \tag{7}
 $$
-Equality holds in inequality 7 if and only if $\|T^\dagger b\|^2 = \|x\|^2$, which by equation 6 holds if and only if $\|x - T^\dagger b\|^2 = 0$. By [[Proof of Elementary Properties of the Induced Norm|definiteness of the induced norm]], this holds if and only if $x - T^\dagger b = 0_V$, which is equivalent to [[Proof of Uniqueness of Additive Identity and Inverses|$x = T^\dagger b$]].
+Equality holds in inequality 7 if and only if $\|T^\dagger b\|^2 = \|x\|^2$, which by equation 6 holds if and only if $\|x - T^\dagger b\|^2 = 0$. By [[Proof of Elementary Properties of the Induced Norm|definiteness of the induced norm]], this holds if and only if $x - T^\dagger b = 0_V$, which is [[Proof of Uniqueness of Additive Identity and Inverses|equivalent]] to $x = T^\dagger b$.
 $$\textbf{Q.E.D.}$$

@@ -5,11 +5,11 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar 
 
 ---
 ### Boundary Case ($\dim V = 0$)
-Suppose $\dim V = 0$. Then [[Proof of Uniqueness of Basis Classification|$V = \{0_V\}$]], so $v = 0_V$ is the sole element of $V$, making uniqueness immediate. For the only vector $u = 0_V \in V$, [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]] yields $\varphi(0_V) = 0_{\mathbb{F}}$, while [[Chapter 1 - Inner Products and Norms|definiteness of the inner product]] gives $\langle 0_V, 0_V \rangle = 0_{\mathbb{F}}$. Thus $v = 0_V$ is the unique vector in $V$ satisfying $\varphi(u) = \langle u, v \rangle$ for every $u \in V$. Assume henceforth that $n := \dim V \ge 1$.
+Suppose $\dim V = 0$. By [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis]] and [[Proof of Invariance of Basis Length|invariance of basis length]], the empty list $()$ is the unique basis of $V$, and [[Proof that Span is the Smallest Containing Subspace|the span characterization]] yields $V = \operatorname{span}(()) = \{0_V\}$, so $v = 0_V$ is the sole element of $V$, making uniqueness immediate. For the only vector $u = 0_V \in V$, [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|preservation of zero by linear maps]] yields $\varphi(0_V) = 0_{\mathbb{F}}$, while [[Chapter 1 - Inner Products and Norms|definiteness of the inner product]] gives $\langle 0_V, 0_V \rangle = 0_{\mathbb{F}}$. Thus $v = 0_V$—matching the empty sum $\sum_{k=1}^0 \overline{\varphi(e_k)}\,e_k = 0_V$ for the empty orthonormal basis $()$—is the unique vector in $V$ satisfying $\varphi(u) = \langle u, v \rangle$ for every $u \in V$. Assume henceforth that $n := \dim V \ge 1$.
 
 ---
 ### Existence of a Representing Vector ($n \ge 1$)
-By [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces|the existence of an orthonormal basis in finite-dimensional spaces]], $V$ possesses an orthonormal basis $e_1, \dots, e_n$. Define the vector $v \in V$ by
+By [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces|the existence of an orthonormal basis in finite-dimensional spaces]], $V$ possesses at least one orthonormal basis. Let $e_1, \dots, e_n$ be an arbitrary orthonormal basis of $V$, and define the vector $v \in V$ by
 $$
 \begin{gather}
 v := \sum_{k=1}^n \overline{\varphi(e_k)}\, e_k, \tag{1}
@@ -23,7 +23,7 @@ $$
 u = \sum_{k=1}^n \langle u, e_k \rangle e_k. \tag{2}
 \end{gather}
 $$
-Applying [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|linearity of $\varphi$]] to step 2 yields
+Applying [[Proof of Preservation of Zero and Linear Combinations by Linear Maps|linearity]] of $\varphi$ to step 2 yields
 $$
 \begin{gather}
 \varphi(u) = \varphi\!\left(\sum_{k=1}^n \langle u, e_k \rangle e_k\right) = \sum_{k=1}^n \langle u, e_k \rangle \varphi(e_k). \tag{3}
@@ -45,5 +45,5 @@ $$
 0_{\mathbb{F}} = \langle u, v_1 \rangle - \langle u, v_2 \rangle = \langle u, v_1 - v_2 \rangle. \tag{5}
 \end{gather}
 $$
-Evaluating step 5 at $u := v_1 - v_2 \in V$ gives $\langle v_1 - v_2, v_1 - v_2 \rangle = 0_{\mathbb{F}}$. By [[Chapter 1 - Inner Products and Norms|definiteness of the inner product]], $v_1 - v_2 = 0_V$, whence [[Proof of Uniqueness of Additive Identity and Inverses|$v_1 = v_2$]].
+Evaluating step 5 at $u := v_1 - v_2 \in V$ gives $\langle v_1 - v_2, v_1 - v_2 \rangle = 0_{\mathbb{F}}$. By [[Chapter 1 - Inner Products and Norms|definiteness of the inner product]], $v_1 - v_2 = 0_V$; adding $v_2$ to both sides yields $v_1 = v_2$. Because $e_1, \dots, e_n$ in step 1 was an arbitrary orthonormal basis of $V$, uniqueness ensures that step 1 produces the same unique representing vector $v$ for every orthonormal basis of $V$.
 $$\textbf{Q.E.D.}$$

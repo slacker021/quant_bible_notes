@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V$, [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle$, and induced norm $\|x\| := \sqrt{\langle x, x \rangle}$. Let $u, v \in V$ be arbitrary vectors. Taking $V = \mathbb{F}^2$ ([[Proof of Algebraic Properties of Fn|algebraic properties of $\mathbb{F}^n$]]) with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]], $u = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $v = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ gives $\|u + v\| = \sqrt{2} < 2 = \|u\| + \|v\|$ and $|\|u\| - \|v\|| = 0 < \sqrt{2} = \|u - v\|$, supplying an explicit **Non-Vacuity Witness** satisfying all hypotheses.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]] with additive identity $0_{\mathbb{F}}$ and multiplicative identity $1_{\mathbb{F}}$, and let $V$ be an arbitrary (not necessarily finite-dimensional) inner product space over $\mathbb{F}$ with [[Proof of Uniqueness of Additive Identity and Inverses|unique additive identity]] $0_V$, [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle$, and induced norm $\|x\| := \sqrt{\langle x, x \rangle}$. Let $u, v \in V$ be arbitrary vectors. Taking $V = \mathbb{F}^2$ ([[Proof of Algebraic Properties of Fn|algebraic properties of coordinate spaces]]) with the [[Chapter 1 - Inner Products and Norms|Euclidean inner product]], $u = (1_{\mathbb{F}}, 0_{\mathbb{F}})$, and $v = (0_{\mathbb{F}}, 1_{\mathbb{F}})$ gives $\|u + v\| = \sqrt{2} < 2 = \|u\| + \|v\|$ and $|\|u\| - \|v\|| = 0 < \sqrt{2} = \|u - v\|$, supplying an explicit **Non-Vacuity Witness** satisfying all hypotheses.
 
 ---
 ### Part 1 (The Triangle Inequality and Its Equality Condition)
@@ -14,7 +14,7 @@ $$
 &= \|u\|^2 + \|v\|^2 + 2\operatorname{Re}\langle u, v \rangle. \tag{1}
 \end{align}
 $$
-For any complex number $z = x + iy$ with $x, y \in \mathbb{R}$, one has [[Proof of Algebraic and Modulus Identities for Complex Conjugation|$\operatorname{Re}(z) = x \le \sqrt{x^2 + y^2} = |z|$]]; when $\mathbb{F} = \mathbb{R}$, $\operatorname{Re}\langle u, v \rangle = \langle u, v \rangle \le |\langle u, v \rangle|$ holds directly. Applying this bound to $\langle u, v \rangle$ and then invoking the [[Proof of the Cauchy-Schwarz Inequality|Cauchy-Schwarz inequality]] yields
+For any complex number $z = x + iy$ with $x, y \in \mathbb{R}$, the [[Proof of Algebraic and Modulus Identities for Complex Conjugation|complex modulus component bound]] gives $\operatorname{Re}(z) = x \le \sqrt{x^2 + y^2} = |z|$; when $\mathbb{F} = \mathbb{R}$, $\operatorname{Re}\langle u, v \rangle = \langle u, v \rangle \le |\langle u, v \rangle|$ holds directly. Applying this bound to $\langle u, v \rangle$ and then invoking the [[Proof of the Cauchy-Schwarz Inequality|Cauchy-Schwarz inequality]] yields
 $$
 \begin{align}
 \|u + v\|^2 &= \|u\|^2 + \|v\|^2 + 2\operatorname{Re}\langle u, v \rangle \\

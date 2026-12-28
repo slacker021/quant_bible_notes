@@ -5,7 +5,7 @@ Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar 
 
 ---
 ### Boundary Case ($\dim U = 0$, $U = \{0_V\}$)
-Suppose $\dim U = 0$. By [[Proof of Uniqueness of Basis Classification|uniqueness of basis classification]], $U = \{0_V\}$, and by [[Proof of Elementary Properties of Orthogonal Complements|elementary properties of orthogonal complements]], $U^\perp = \{0_V\}^\perp = V$. Hence every $v \in V$ uniquely decomposes as $v = 0_V + v$ with $0_V \in U$ and $v \in U^\perp$, so $P_U v = 0_V$ for all $v \in V$, meaning $P_U = 0_{\mathcal{L}(V)}$. Then:
+Suppose $\dim U = 0$. By [[Proof of Existence of a Basis in Finite-Dimensional Vector Spaces|existence of a basis]] and [[Proof of Invariance of Basis Length|invariance of basis length]], the empty list $()$ is a basis of $U$, so [[Proof that Span is the Smallest Containing Subspace|the span characterization]] yields $U = \operatorname{span}(()) = \{0_V\}$; by [[Proof of Elementary Properties of Orthogonal Complements|elementary properties of orthogonal complements]], $U^\perp = \{0_V\}^\perp = V$. Hence every $v \in V$ uniquely decomposes as $v = 0_V + v$ with $0_V \in U$ and $v \in U^\perp$, so $P_U v = 0_V$ for all $v \in V$, meaning $P_U = 0_{\mathcal{L}(V)}$. Then:
 - $0_{\mathcal{L}(V)} \in \mathcal{L}(V)$ (part (a));
 - $P_U 0_V = 0_V$ (part (b)) and $P_U w = 0_V$ for all $w \in V = U^\perp$ (part (c));
 - $\operatorname{range} P_U = \{0_V\} = U$ (part (d)) and $\operatorname{null} P_U = V = U^\perp$ (part (e));
@@ -21,7 +21,7 @@ Suppose $\dim U = 0$. By [[Proof of Uniqueness of Basis Classification|uniquenes
 ### Linearity, Values, Range, Null Space, and Residual (Parts (a)–(f))
 Let $v, v_1, v_2 \in V$ and $\lambda \in \mathbb{F}$.
 
-- **Part (a) ($P_U \in \mathcal{L}(V)$):** Write $v_1 = u_1 + w_1$ and $v_2 = u_2 + w_2$ with $u_1, u_2 \in U$ and $w_1, w_2 \in U^\perp$, so $P_U v_1 = u_1$ and $P_U v_2 = u_2$. Then $v_1 + v_2 = (u_1 + u_2) + (w_1 + w_2)$. Because $U$ and $U^\perp$ are subspaces of $V$ by [[Proof of Elementary Properties of Orthogonal Complements|elementary properties of orthogonal complements]], $u_1 + u_2 \in U$ and $w_1 + w_2 \in U^\perp$, so uniqueness of the direct-sum decomposition $V = U \oplus U^\perp$ gives:
+- **Part (a) ($P_U \in \mathcal{L}(V)$):** Write $v_1 = u_1 + w_1$ and $v_2 = u_2 + w_2$ with $u_1, u_2 \in U$ and $w_1, w_2 \in U^\perp$, so $P_U v_1 = u_1$ and $P_U v_2 = u_2$. Then $v_1 + v_2 = (u_1 + u_2) + (w_1 + w_2)$. Because $U$ is a subspace of $V$ by hypothesis and $U^\perp$ is a subspace of $V$ by [[Proof of Elementary Properties of Orthogonal Complements|elementary properties of orthogonal complements]], $u_1 + u_2 \in U$ and $w_1 + w_2 \in U^\perp$, so uniqueness of the direct-sum decomposition $V = U \oplus U^\perp$ gives:
 $$
 \begin{gather}
 P_U(v_1 + v_2) = u_1 + u_2 = P_U v_1 + P_U v_2. \tag{1}
@@ -56,7 +56,7 @@ $$
 P_U v = \sum_{k=1}^m \langle P_U v, e_k \rangle e_k. \tag{4}
 \end{gather}
 $$
-  For each $k \in \{1, \dots, m\}$, $e_k \in U$ and $v - P_U v \in U^\perp$ (part (f)), so $\langle e_k, v - P_U v \rangle = 0_{\mathbb{F}}$. By [[Chapter 1 - Inner Products and Norms|conjugate symmetry and additivity in the first slot]], $\langle v - P_U v, e_k \rangle = 0_{\mathbb{F}}$, whence $\langle v, e_k \rangle - \langle P_U v, e_k \rangle = 0_{\mathbb{F}}$, i.e., $\langle P_U v, e_k \rangle = \langle v, e_k \rangle$. Substituting this into step 4 yields:
+  For each $k \in \{1, \dots, m\}$, $e_k \in U$ and $v - P_U v \in U^\perp$ (part (f)), so $\langle e_k, v - P_U v \rangle = 0_{\mathbb{F}}$. By [[Chapter 1 - Inner Products and Norms|conjugate symmetry, additivity, and homogeneity in the first slot]], $\langle v - P_U v, e_k \rangle = 0_{\mathbb{F}}$, whence $\langle v, e_k \rangle - \langle P_U v, e_k \rangle = 0_{\mathbb{F}}$, i.e., $\langle P_U v, e_k \rangle = \langle v, e_k \rangle$. Substituting this into step 4 yields:
 $$
 \begin{gather}
 P_U v = \sum_{k=1}^m \langle v, e_k \rangle e_k. \tag{5}
@@ -71,14 +71,14 @@ $$
 P_{U^\perp} v = w = v - P_U v = (I_V - P_U)v \tag{6}
 \end{gather}
 $$
-  using the [[Proof of Vector Space Structure of the Space of Linear Maps|vector space operations in $\mathcal{L}(V)$]]. Because step 6 holds for all $v \in V$, $P_{U^\perp} = I_V - P_U$.
+  using the [[Proof of Vector Space Structure of the Space of Linear Maps|vector space operations]] in $\mathcal{L}(V)$. Because step 6 holds for all $v \in V$, $P_{U^\perp} = I_V - P_U$.
 - **Part (k) (Vanishing Product $P_X P_Y = 0_{\mathcal{L}(V)}$):** Let $X$ and $Y$ be finite-dimensional subspaces of $V$ (covering $X = \{0_V\}$ or $Y = \{0_V\}$ as well). By the [[Proof of Algebraic Properties of Products of Linear Maps|definition of composition]] and [[Chapter 2 - Null Spaces and Ranges|null spaces]], $P_X P_Y = 0_{\mathcal{L}(V)}$ holds if and only if $P_X(P_Y v) = 0_V$ for all $v \in V$, which holds if and only if $\operatorname{range} P_Y \subseteq \operatorname{null} P_X$. Applying part (d) to $Y$ and part (e) to $X$ gives $\operatorname{range} P_Y = Y$ and $\operatorname{null} P_X = X^\perp$, so:
 $$
 \begin{gather}
 P_X P_Y = 0_{\mathcal{L}(V)} \iff Y \subseteq X^\perp. \tag{7}
 \end{gather}
 $$
-  By the [[Chapter 3 - Orthogonal Complements and Minimization Problems|definition of $X^\perp$]], $Y \subseteq X^\perp$ holds if and only if $\langle x, y \rangle = 0_{\mathbb{F}}$ for all $x \in X$ and all $y \in Y$. Combining this equivalence with step 7 proves that $P_X P_Y = 0_{\mathcal{L}(V)}$ if and only if $\langle x, y \rangle = 0_{\mathbb{F}}$ for all $x \in X$ and all $y \in Y$.
+  By the [[Chapter 3 - Orthogonal Complements and Minimization Problems|definition]] of $X^\perp$, $Y \subseteq X^\perp$ holds if and only if $\langle x, y \rangle = 0_{\mathbb{F}}$ for all $x \in X$ and all $y \in Y$. Combining this equivalence with step 7 proves that $P_X P_Y = 0_{\mathcal{L}(V)}$ if and only if $\langle x, y \rangle = 0_{\mathbb{F}}$ for all $x \in X$ and all $y \in Y$.
 - **Part (l) (Riesz Representation Characterization of $P_U v$):** Fix $v \in V$, and define $\varphi : U \to \mathbb{F}$ by $\varphi(u) := \langle u, v \rangle$ for all $u \in U$. By [[Proof of Elementary Algebraic Properties of an Inner Product|elementary algebraic properties of an inner product]], $u \mapsto \langle u, v \rangle$ lies in $\mathcal{L}(V, \mathbb{F})$, so its restriction $\varphi$ to the subspace $U$ belongs to $U' = \mathcal{L}(U, \mathbb{F})$ as a [[Chapter 3 - Subspaces, Sums, and Direct Sums|subspace restriction]]. Because $U$ is a finite-dimensional inner product space under the [[Chapter 1 - Inner Products and Norms|restricted inner product]], the [[Proof of the Riesz Representation Theorem|Riesz representation theorem]] applied to $U$ guarantees a unique vector $w \in U$ such that $\varphi(u) = \langle u, w \rangle$ for every $u \in U$.
 
   Now $P_U v \in U$ by part (d), and $v - P_U v \in U^\perp$ by part (f), so $\langle u, v - P_U v \rangle = 0_{\mathbb{F}}$ for every $u \in U$. Using [[Proof of Elementary Algebraic Properties of an Inner Product|additivity in the second slot]] gives, for every $u \in U$:
