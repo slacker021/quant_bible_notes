@@ -36,7 +36,7 @@ $$
    - *Closure under scalar multiplication:* For any $c \in \mathbb{R}$ and $T \in \mathcal{S}(V)$, [[Chapter 1 - Self-Adjoint and Normal Operators|conjugate homogeneity of the adjoint]] together with $\bar{c} = c$ (since $c \in \mathbb{R}$) gives $(cT)^* = \bar{c}T^* = cT$, so $cT \in \mathcal{S}(V)$.
    Therefore $\mathcal{S}(V)$ is a subspace of $\mathcal{L}(V)$.
 
-2. **Dimension Formula ($\dim \mathcal{S}(V) = \frac{n(n + 1)}{2}$):** Because $V$ is a finite-dimensional inner product space, the [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces|existence of an orthonormal basis in finite-dimensional spaces]] yields an orthonormal basis $e_1, \dots, e_n$ of $V$. The coordinate-matrix map $\Phi : \mathcal{L}(V) \to \mathbb{R}^{n \times n}$ defined by $\Phi(T) := \mathcal{M}(T, (e_1, \dots, e_n))$ is a vector space isomorphism. By the [[Chapter 1 - Self-Adjoint and Normal Operators|matrix representation of the adjoint with respect to an orthonormal basis over $\mathbb{R}$]],
+2. **Dimension Formula ($\dim \mathcal{S}(V) = \frac{n(n + 1)}{2}$):** Because $V$ is a finite-dimensional inner product space, the [[Proof of Existence of an Orthonormal Basis in Finite-Dimensional Spaces|existence of an orthonormal basis in finite-dimensional spaces]] yields an orthonormal basis $e_1, \dots, e_n$ of $V$. The coordinate-matrix map $\Phi : \mathcal{L}(V) \to \mathbb{R}^{n \times n}$ defined by $\Phi(T) := \mathcal{M}(T, (e_1, \dots, e_n))$ is a vector space isomorphism. By the [[Chapter 1 - Self-Adjoint and Normal Operators|matrix representation of the adjoint with respect to an orthonormal basis]] over $\mathbb{R}$,
 $$
 T^* = T \iff \mathcal{M}(T^*, (e_1, \dots, e_n)) = \mathcal{M}(T, (e_1, \dots, e_n)) \iff \Phi(T)^t = \Phi(T).
 $$
@@ -56,4 +56,10 @@ $$
 $$
 \dim \mathcal{S}(V) = \dim \operatorname{Sym}_n(\mathbb{R}) = \sum_{k=1}^n k = \frac{n(n + 1)}{2}.
 $$
+
+3. **Failure Over $\mathbb{C}$:** Assume $\mathbb{F} = \mathbb{C}$, and recall $n = \dim V \ge 1$. The identity operator $I_V \in \mathcal{L}(V)$ is nonzero and self-adjoint ($I_V^* = I_V$). By conjugate homogeneity of the adjoint,
+$$
+(iI_V)^* = \overline{i}\,I_V^* = -iI_V.
+$$
+Because $iI_V - (-iI_V) = 2iI_V \neq 0_{\mathcal{L}(V)}$, it follows that $(iI_V)^* \neq iI_V$, so $iI_V$ is not self-adjoint. Hence the set of self-adjoint operators on $V$ is not closed under complex scalar multiplication and is therefore not a subspace of $\mathcal{L}(V)$.
 $$\textbf{Q.E.D.}$$

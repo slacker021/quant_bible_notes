@@ -5,7 +5,7 @@ dg-publish: true
 **Volume Name:** *Linear Analysis*
 **Branch of Study:** Mathematics
 **Prerequisites:** None, though this volume is designed to accompany Modules 7 and 8 of [[Mathematics/Real Analysis 1/Appendix/Volume Abstract|Real Analysis 1 Volume Abstract]] and assumes elementary algebraic fluency.
-**Primary Reference:** *Sheldon Axler* (2024): *Linear Algebra Done Right: Fourth Edition*. *Undergraduate Texts in Mathematics*. *Springer Nature*.
+**Primary Reference:** Sheldon Axler (2024): *Linear Algebra Done Right: Fourth Edition*. Undergraduate Texts in Mathematics. Springer Nature.
 
 ---
 # Volume Description

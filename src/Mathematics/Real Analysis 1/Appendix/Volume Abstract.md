@@ -5,7 +5,7 @@ dg-publish: true
 **Volume Name:** *Real Analysis 1*
 **Branch of Study:** Mathematics
 **Prerequisites:** None, as this volume serves as a self-contained entry point to [[The Quant's Bible]], assuming only elementary algebraic fluency. Prior to engaging with Modules 7 and 8, however, the reader is strongly advised to consult the [[Mathematics/Linear Analysis/Appendix/Volume Abstract|Linear Analysis Volume Abstract]].
-**Primary Reference:** *Vladimir Antonovich Zorich* (2015): *Mathematical Analysis: Second Edition*. *Universitext*. *Springer Nature*.
+**Primary Reference:** Vladimir Antonovich Zorich (2015): *Mathematical Analysis 1: Second Edition*. Universitext. Springer Nature.
 
 ---
 # Volume Description
