@@ -1,0 +1,5 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module5.Chapter1
+import QuantBible.Mathematics.LinearAnalysis1.Module5.Chapter2
+import QuantBible.Mathematics.LinearAnalysis1.Module5.Chapter3
+import QuantBible.Mathematics.LinearAnalysis1.Module5.Chapter4
+import QuantBible.Mathematics.LinearAnalysis1.Module5.Chapter5
