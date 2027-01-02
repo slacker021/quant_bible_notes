@@ -174,7 +174,9 @@ $$
 >2. Prove via $\varepsilon$–$\delta$ estimation that $\lim_{(x^1, x^2) \to (0,0)} g_3(x^1, x^2) = 0$.
 >
 >**Solution:**
->1. **Non-Existence for $g_2$ and $\Phi$:** For $g_2$, consider the two sequences $u_k := (1/k, 0)$ and $v_k := (1/k, 1/k^2)$ in $\mathbb{R}^2 \setminus \{(0,0)\}$, both converging to $(0,0)$. One computes $g_2(u_k) = 0 \to 0$, whereas $g_2(v_k) = \frac{1/k^4}{1/k^4 + 1/k^4} = \frac{1}{2} \to \frac{1}{2}$. By the Sequential Characterization of Limits in $\mathbb{R}^2$ and limit uniqueness, $\lim_{(x^1, x^2) \to (0,0)} g_2(x^1, x^2)$ does not exist. For $\Phi$, along $w_k := (0, 1/k) \to (0,0)$ one has $\Phi(w_k) = 0$, whereas along $z_k := (1/k, 0) \to (0,0)$ one has $\Phi(z_k) = k \to +\infty$. Thus $\Phi$ is not ultimately bounded near $(0,0)$ (ruling out a finite limit) and takes value $0$ arbitrarily close to $(0,0)$ (ruling out divergence to $\infty$).
+>1. **Non-Existence for $g_2$ and $\Phi$:**
+>   - For $g_2$, consider the two sequences $u_k := (1/k, 0)$ and $v_k := (1/k, 1/k^2)$ in $\mathbb{R}^2 \setminus \{(0,0)\}$, both converging to $(0,0)$. One computes $g_2(u_k) = 0 \to 0$, whereas $g_2(v_k) = \frac{1/k^4}{1/k^4 + 1/k^4} = \frac{1}{2} \to \frac{1}{2}$. By the Sequential Characterization of Limits in $\mathbb{R}^2$ and limit uniqueness, $\lim_{(x^1, x^2) \to (0,0)} g_2(x^1, x^2)$ does not exist.
+>   - For $\Phi$, along $w_k := (0, 1/k) \to (0,0)$ one has $\Phi(w_k) = 0$, whereas along $z_k := (1/k, 0) \to (0,0)$ one has $\Phi(z_k) = k \to +\infty$. Thus $\Phi$ is not ultimately bounded near $(0,0)$ (ruling out a finite limit) and takes value $0$ arbitrarily close to $(0,0)$ (ruling out divergence to $\infty$).
 >2. **Convergence for $g_3$:** By the AM–GM inequality $2ab \le a^2 + b^2$ applied to $a = (x^1)^2$ and $b = |x^2|$, one obtains:
 >$$
 >\begin{gather}
