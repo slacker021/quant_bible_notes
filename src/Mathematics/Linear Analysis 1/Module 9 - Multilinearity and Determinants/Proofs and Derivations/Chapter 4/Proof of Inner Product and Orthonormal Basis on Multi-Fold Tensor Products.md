@@ -33,7 +33,7 @@ Verify the five [[Chapter 1 - Inner Products and Norms|inner product axioms]] fo
    \langle y, z \rangle = \sum_{j_1,\dots,j_m} c_{j_1,\dots,j_m} \overline{b_{j_1,\dots,j_m}} = \overline{\sum_{j_1,\dots,j_m} b_{j_1,\dots,j_m} \overline{c_{j_1,\dots,j_m}}} = \overline{\langle z, y \rangle}.
    $$
 
-Next, let $v_k, u_k \in V_k$ for $k = 1, \dots, m$. Expanding in the [[Chapter 2 - Orthonormal Bases|orthonormal bases]] $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ gives $v_k = \sum_{j_k=1}^{n_k} v^{(k)}_{j_k} e^{(k)}_{j_k}$ and $u_k = \sum_{j_k=1}^{n_k} u^{(k)}_{j_k} e^{(k)}_{j_k}$ with $\langle v_k, u_k \rangle = \sum_{j_k=1}^{n_k} v^{(k)}_{j_k} \overline{u^{(k)}_{j_k}}$. By [[Proof of Dimension, Basis, and Universal Property of Multi-Fold Tensor Products|$m$-linearity of the tensor product]] and step 1,
+Next, let $v_k, u_k \in V_k$ for $k = 1, \dots, m$. Expanding in the [[Chapter 2 - Orthonormal Bases|orthonormal bases]] $(e^{(k)}_1, \dots, e^{(k)}_{n_k})$ gives $v_k = \sum_{j_k=1}^{n_k} v^{(k)}_{j_k} e^{(k)}_{j_k}$ and $u_k = \sum_{j_k=1}^{n_k} u^{(k)}_{j_k} e^{(k)}_{j_k}$ with $\langle v_k, u_k \rangle = \sum_{j_k=1}^{n_k} v^{(k)}_{j_k} \overline{u^{(k)}_{j_k}}$. By [[Proof of Dimension, Basis, and Universal Property of Multi-Fold Tensor Products|multilinearity of the tensor product]] and step 1,
 $$
 \begin{aligned}
 \langle v_1 \otimes \cdots \otimes v_m,\, u_1 \otimes \cdots \otimes u_m \rangle
@@ -45,7 +45,7 @@ $$
 \tag{2}
 $$
 
-To prove uniqueness, suppose $\langle \cdot, \cdot \rangle_1$ and $\langle \cdot, \cdot \rangle_2$ are inner products on $V_1 \otimes \cdots \otimes V_m$ satisfying step 2 on all simple tensors. For any $z = \sum_{j_1,\dots,j_m} b_{j_1,\dots,j_m} \bigl(e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m}\bigr)$ and $y = \sum_{r_1,\dots,r_m} c_{r_1,\dots,r_m} \bigl(e^{(1)}_{r_1} \otimes \cdots \otimes e^{(m)}_{r_m}\bigr)$ in $V_1 \otimes \cdots \otimes V_m$, linearity in the first slot and conjugate-linearity in the second slot yield
+To prove uniqueness, suppose $\langle \cdot, \cdot \rangle_1$ and $\langle \cdot, \cdot \rangle_2$ are inner products on $V_1 \otimes \cdots \otimes V_m$ satisfying step 2 on all elementary tensors. For any $z = \sum_{j_1,\dots,j_m} b_{j_1,\dots,j_m} \bigl(e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m}\bigr)$ and $y = \sum_{r_1,\dots,r_m} c_{r_1,\dots,r_m} \bigl(e^{(1)}_{r_1} \otimes \cdots \otimes e^{(m)}_{r_m}\bigr)$ in $V_1 \otimes \cdots \otimes V_m$, linearity in the first slot and conjugate-linearity in the second slot yield
 $$
 \begin{aligned}
 \langle z, y \rangle_1 &= \sum_{j_1,\dots,j_m} \sum_{r_1,\dots,r_m} b_{j_1,\dots,j_m} \overline{c_{r_1,\dots,r_m}} \bigl\langle e^{(1)}_{j_1} \otimes \cdots \otimes e^{(m)}_{j_m},\; e^{(1)}_{r_1} \otimes \cdots \otimes e^{(m)}_{r_m} \bigr\rangle_1 \\

@@ -15,7 +15,7 @@ First, verify that $\Gamma(\varphi, w) \in \mathcal{L}(V, W)$ for every $(\varph
 $$
 \Gamma(\varphi, w)(u + \lambda v) = \varphi(u + \lambda v) w = \bigl(\varphi(u) + \lambda \varphi(v)\bigr) w = \varphi(u) w + \lambda \varphi(v) w = \Gamma(\varphi, w)(u) + \lambda \Gamma(\varphi, w)(v),
 $$
-so $\Gamma(\varphi, w)$ is a [[Chapter 3 - Linear Maps|linear map]] from $V$ to $W$.
+so $\Gamma(\varphi, w)$ is a [[Chapter 1 - Vector Space of Linear Maps|linear map]] from $V$ to $W$.
 
 Next, verify that $\Gamma$ is bilinear:
 - For $\varphi_1, \varphi_2 \in V'$, $\lambda \in \mathbb{F}$, $w \in W$, and $v \in V$,
@@ -29,11 +29,11 @@ Next, verify that $\Gamma$ is bilinear:
   $$
   so $w \mapsto \Gamma(\varphi, w)$ is linear.
 
-By the [[Chapter 4 - Tensor Products|universal property of the tensor product]], there exists a unique linear map $\Phi := \widehat{\Gamma} : V' \otimes W \to \mathcal{L}(V, W)$ such that
+Because $V'$ is finite-dimensional and nonzero ($\dim V' = \dim V = m \ge 1$ by [[Chapter 6 - Duality|duality]]), $W$ is finite-dimensional and nonzero, and $\mathcal{L}(V, W)$ is a vector space over $\mathbb{F}$, the [[Chapter 4 - Tensor Products|universal property of the tensor product]] yields a unique linear map $\Phi := \widehat{\Gamma} : V' \otimes W \to \mathcal{L}(V, W)$ such that
 $$
 \Phi(\varphi \otimes w) = \Gamma(\varphi, w) \qquad (\varphi \in V',\; w \in W), \tag{2}
 $$
-meaning that $\Phi(\varphi \otimes w)(v) = \varphi(v) w$ for all $v \in V$. Because step 1 and step 2 make no reference to any bases of $V$ or $W$, the linear map $\Phi$ is canonical.
+meaning that $\Phi(\varphi \otimes w)(v) = \varphi(v) w$ for all $v \in V$. Because step 1 makes no reference to any bases of $V$ or $W$ and step 2 uniquely characterizes $\Phi$ independently of any basis choice, the linear map $\Phi$ is canonical.
 
 ---
 ### Rank Bound on Simple Tensors
@@ -41,11 +41,11 @@ Fix $\varphi \in V'$ and $w \in W$. By step 1 and step 2, every vector in $\oper
 - If $\varphi = 0$ or $w = 0$, then $\Phi(\varphi \otimes w)(v) = \varphi(v) w = 0$ for all $v \in V$, so $\operatorname{range} \Phi(\varphi \otimes w) = \{0\}$ and $\dim \operatorname{range} \Phi(\varphi \otimes w) = 0$.
 - If $\varphi \neq 0$ and $w \neq 0$, then there exists $v_0 \in V$ such that $\varphi(v_0) \neq 0$. Setting $v := \varphi(v_0)^{-1} v_0 \in V$ gives $\Phi(\varphi \otimes w)(v) = \varphi(v_0)^{-1} \varphi(v_0) w = w \in \operatorname{range} \Phi(\varphi \otimes w)$, whence $\operatorname{range} \Phi(\varphi \otimes w) = \operatorname{span}(w)$ and $\dim \operatorname{range} \Phi(\varphi \otimes w) = 1$.
 
-In all cases, $\dim \operatorname{range} \Phi(\varphi \otimes w) \le 1$, so $\Phi(\varphi \otimes w)$ is an operator in $\mathcal{L}(V, W)$ of rank at most $1$.
+In all cases, $\dim \operatorname{range} \Phi(\varphi \otimes w) \le 1$, so $\Phi(\varphi \otimes w)$ is a linear map in $\mathcal{L}(V, W)$ of rank at most $1$.
 
 ---
 ### Proof that $\Phi$ is an Isomorphism
-Let $(e_1, \dots, e_m)$ be a [[Chapter 2 - Bases|basis]] of $V$, let $(\varphi_1, \dots, \varphi_m)$ be the corresponding [[Chapter 6 - Duality|dual basis]] of $V'$ satisfying $\varphi_j(e_r) = \delta_{j,r}$, and let $(f_1, \dots, f_n)$ be a basis of $W$. By the [[Chapter 4 - Tensor Products|basis theorem for tensor products]], $\{\varphi_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V' \otimes W$.
+Let $(e_1, \dots, e_m)$ be a [[Chapter 2 - Bases|basis]] of $V$, let $(\varphi_1, \dots, \varphi_m)$ be the corresponding [[Chapter 6 - Duality|dual basis]] of $V'$ satisfying $\varphi_j(e_r) = \delta_{j,r}$ (where $\delta_{j,r} := 1$ if $j = r$ and $0$ otherwise), and let $(f_1, \dots, f_n)$ be a basis of $W$. By the [[Chapter 4 - Tensor Products|basis theorem for tensor products]], $\{\varphi_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a basis of $V' \otimes W$.
 
 Suppose $z \in \operatorname{null} \Phi$. There exist unique scalars $a_{j,k} \in \mathbb{F}$ ($1 \le j \le m$, $1 \le k \le n$) such that
 $$
@@ -55,13 +55,13 @@ For each $r \in \{1, \dots, m\}$, linearity of $\Phi$ and step 2 give
 $$
 0 = \Phi(z)(e_r) = \sum_{k=1}^n \sum_{j=1}^m a_{j,k} \Phi(\varphi_j \otimes f_k)(e_r) = \sum_{k=1}^n \sum_{j=1}^m a_{j,k} \varphi_j(e_r) f_k = \sum_{k=1}^n a_{r,k} f_k.
 $$
-Because $(f_1, \dots, f_n)$ is linearly independent, $a_{r,k} = 0$ for all $k \in \{1, \dots, n\}$. Since $r \in \{1, \dots, m\}$ was arbitrary, $a_{j,k} = 0$ for all $j$ and $k$, so $z = 0$. Therefore $\operatorname{null} \Phi = \{0\}$, which implies that $\Phi$ is [[Chapter 3 - Null Space and Range|injective]].
+Because $(f_1, \dots, f_n)$ is linearly independent, $a_{r,k} = 0$ for all $k \in \{1, \dots, n\}$. Since $r \in \{1, \dots, m\}$ was arbitrary, $a_{j,k} = 0$ for all $j$ and $k$, so $z = 0$. Therefore $\operatorname{null} \Phi = \{0\}$, which implies that $\Phi$ is [[Chapter 2 - Null Spaces and Ranges|injective]].
 
-Finally, because [[Chapter 6 - Duality|$\dim V' = \dim V = m$]], the [[Chapter 4 - Tensor Products|dimension formula for tensor products]] and the [[Chapter 3 - Matrices|dimension formula for $\mathcal{L}(V, W)$]] give
+Finally, because $\dim V' = \dim V = m$ by [[Chapter 6 - Duality|duality]], the [[Chapter 4 - Tensor Products|dimension formula for tensor products]] and the [[Proof of Dimension of the Space of Linear Maps|dimension formula]] for $\mathcal{L}(V, W)$ give
 $$
 \dim(V' \otimes W) = (\dim V')(\dim W) = mn = (\dim V)(\dim W) = \dim \mathcal{L}(V, W).
 $$
-An injective linear map between finite-dimensional vector spaces of equal dimension is [[Chapter 4 - Invertibility and Isomorphisms|bijective]]. Hence $\Phi$ is a canonical isomorphism from $V' \otimes W$ onto $\mathcal{L}(V, W)$.
+An injective linear map between finite-dimensional vector spaces of equal dimension is [[Chapter 4 - Invertibility and Isomorphisms|bijective]]. Hence $\Phi$ is a canonical linear isomorphism from $V' \otimes W$ onto $\mathcal{L}(V, W)$, and by the uniqueness of $\Phi$ as a linear map satisfying step 2, it is the unique linear isomorphism with this property.
 $$
 \textbf{Q.E.D.}
 $$

@@ -1,11 +1,11 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], and let $V$ and $W$ be [[Chapter 3 - Dimension|finite-dimensional vector spaces]] over $\mathbb{F}$ with additive identities $0_V$ and $0_W$, respectively. Equip $\mathbb{F}^{V \times W}$, the set of all functions $f : V \times W \to \mathbb{F}$, with [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|pointwise addition and scalar multiplication]]: for $f, g \in \mathbb{F}^{V \times W}$, $\lambda \in \mathbb{F}$, and $(v, w) \in V \times W$,
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], and let $V$ and $W$ be [[Chapter 3 - Dimension|finite-dimensional vector spaces]] over $\mathbb{F}$ with additive identities $0_V$ and $0_W$, respectively. Equip $\mathbb{F}^{V \times W}$, the set of all functions $f : V \times W \to \mathbb{F}$, with [[Chapter 2 - Axiomatic Vector Spaces and Elementary Properties|pointwise addition and scalar multiplication]]: for $f, g \in \mathbb{F}^{V \times W}$, $\lambda \in \mathbb{F}$, and $(v, w) \in V \times W$,
 $$
 (f + g)(v, w) := f(v, w) + g(v, w), \qquad (\lambda f)(v, w) := \lambda f(v, w).
 $$
-Let $\mathcal{B}(V, W) \subseteq \mathbb{F}^{V \times W}$ denote the set of all bilinear functionals on $V \times W$, namely functions $\beta : V \times W \to \mathbb{F}$ such that $v \mapsto \beta(v, w)$ belongs to [[Chapter 6 - Duality|$V'$]] for each $w \in W$ and $w \mapsto \beta(v, w)$ belongs to $W'$ for each $v \in V$.
+Let $\mathcal{B}(V, W) \subseteq \mathbb{F}^{V \times W}$ denote the set of all bilinear functionals on $V \times W$, namely functions $\beta : V \times W \to \mathbb{F}$ such that $v \mapsto \beta(v, w)$ belongs to the [[Chapter 6 - Duality|dual space]] $V'$ for each $w \in W$ and $w \mapsto \beta(v, w)$ belongs to $W'$ for each $v \in V$.
 
 Taking $V = \mathbb{F}^2$, $W = \mathbb{F}^3$, and $\beta_0 : \mathbb{F}^2 \times \mathbb{F}^3 \to \mathbb{F}$ defined by $\beta_0\bigl((x_1, x_2), (y_1, y_2, y_3)\bigr) := x_1 y_1 + 2x_2 y_3$ supplies an explicit **Non-Vacuity Witness**: $\beta_0 \in \mathcal{B}(\mathbb{F}^2, \mathbb{F}^3)$ is nonzero since $\beta_0\bigl((1, 0), (1, 0, 0)\bigr) = 1$, and $\dim \mathcal{B}(\mathbb{F}^2, \mathbb{F}^3) = 2 \cdot 3 = 6$.
 
@@ -49,9 +49,9 @@ Therefore $\mathcal{B}(V, W)$ is a subspace of $\mathbb{F}^{V \times W}$, and he
 
 ---
 ### Explicit Isomorphism and Dimension of $\mathcal{B}(V, W)$
-First consider the boundary case in which $\dim V = 0$ or $\dim W = 0$, so that $V = \{0_V\}$ or $W = \{0_W\}$. For any $\beta \in \mathcal{B}(V, W)$ and $(v, w) \in V \times W$, if $V = \{0_V\}$ then $v = 0_V$ and [[Chapter 1 - Vector Space of Linear Maps|linearity]] in the first slot implies $\beta(0_V, w) = 0$; if $W = \{0_W\}$ then $w = 0_W$ and linearity in the second slot implies $\beta(v, 0_W) = 0$. Consequently $\mathcal{B}(V, W) = \{0_{\mathbb{F}^{V \times W}}\}$, whence [[Chapter 3 - Dimension|$\dim \mathcal{B}(V, W) = 0 = (\dim V)(\dim W)$]].
+First consider the boundary case in which $\dim V = 0$ or $\dim W = 0$, so that $V = \{0_V\}$ or $W = \{0_W\}$. For any $\beta \in \mathcal{B}(V, W)$ and $(v, w) \in V \times W$, if $V = \{0_V\}$ then $v = 0_V$ and [[Chapter 1 - Vector Space of Linear Maps|linearity]] in the first slot implies $\beta(0_V, w) = 0$; if $W = \{0_W\}$ then $w = 0_W$ and linearity in the second slot implies $\beta(v, 0_W) = 0$. Consequently $\mathcal{B}(V, W) = \{0_{\mathbb{F}^{V \times W}}\}$, whence its [[Chapter 3 - Dimension|dimension]] satisfies $\dim \mathcal{B}(V, W) = 0 = (\dim V)(\dim W)$.
 
-Suppose now that $m := \dim V \ge 1$ and $n := \dim W \ge 1$. Let $(e_1, \dots, e_m)$ be a [[Chapter 2 - Bases|basis]] of $V$ and $(f_1, \dots, f_n)$ be a basis of $W$. Recall that $\mathbb{F}^{m, n}$ denotes the [[Chapter 3 - Matrices|vector space of $m$-by-$n$ matrices]] with entries in $\mathbb{F}$, and $\dim \mathbb{F}^{m, n} = mn$.
+Suppose now that $m := \dim V \ge 1$ and $n := \dim W \ge 1$. Let $(e_1, \dots, e_m)$ be a [[Chapter 2 - Bases|basis]] of $V$ and $(f_1, \dots, f_n)$ be a basis of $W$. Recall that $\mathbb{F}^{m, n}$ denotes the [[Chapter 3 - Matrices|vector space]] of $m$-by-$n$ matrices with entries in $\mathbb{F}$, and $\dim \mathbb{F}^{m, n} = mn$.
 
 Define $\Phi : \mathcal{B}(V, W) \to \mathbb{F}^{m, n}$ by $\Phi(\beta) := \mathcal{M}(\beta)$, where $\mathcal{M}(\beta)_{j, k} := \beta(e_j, f_k)$ for all $j \in \{1, \dots, m\}$ and $k \in \{1, \dots, n\}$. Conversely, for each $C \in \mathbb{F}^{m, n}$, define $\beta_C : V \times W \to \mathbb{F}$ by
 $$
@@ -108,7 +108,7 @@ Finally verify that $\Phi \circ \Psi = I_{\mathbb{F}^{m, n}}$ and $\Psi \circ \P
    $$
    Thus $\Psi(\Phi(\beta)) = \beta_{\mathcal{M}(\beta)} = \beta$.
 
-Because $\Phi$ and $\Psi$ are linear maps that are mutual inverses, both $\beta \mapsto \mathcal{M}(\beta)$ and $C \mapsto \beta_C$ are [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]] between $\mathcal{B}(V, W)$ and $\mathbb{F}^{m, n}$. Since [[Chapter 4 - Invertibility and Isomorphisms|isomorphic finite-dimensional vector spaces have equal dimension]],
+Because $\Phi$ and $\Psi$ are linear maps that are mutual inverses, both $\beta \mapsto \mathcal{M}(\beta)$ and $C \mapsto \beta_C$ are [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]] between $\mathcal{B}(V, W)$ and $\mathbb{F}^{m, n}$. In particular, because $\mathbb{F}^{m, n}$ is finite-dimensional and $\Psi : \mathbb{F}^{m, n} \to \mathcal{B}(V, W)$ is surjective, $\mathcal{B}(V, W)$ is spanned by the image under $\Psi$ of any basis of $\mathbb{F}^{m, n}$ and is therefore finite-dimensional. Since [[Chapter 4 - Invertibility and Isomorphisms|isomorphic finite-dimensional vector spaces have equal dimension]],
 $$
 \dim \mathcal{B}(V, W) = \dim \mathbb{F}^{m, n} = mn = (\dim V)(\dim W).
 $$

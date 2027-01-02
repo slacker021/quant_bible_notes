@@ -1,9 +1,9 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], let $V$ be a [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$, let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator]], and let $\lambda \in \mathbb{F}$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], let $V$ be a [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector space over $\mathbb{F}$ with $n := \dim V \ge 1$, let $T \in \mathcal{L}(V)$ be a [[Chapter 1 - Vector Space of Linear Maps|linear operator]], and let $\lambda \in \mathbb{F}$.
 
-Taking $V = \mathbb{F}^2$ ($n = 2$), $T(x_1, x_2) := (2x_1, 3x_2)$, and $\lambda = 2$ supplies an explicit **Non-Vacuity Witness**: the nonzero vector $(1, 0) \in \mathbb{F}^2$ satisfies $T(1, 0) = 2(1, 0)$, so $2$ is an eigenvalue of $T$, while $(2I_{\mathbb{F}^2} - T)(x_1, x_2) = (0, x_2)$ is non-invertible and $\det(2I_{\mathbb{F}^2} - T) = 0$.
+Taking $V = \mathbb{F}^2$ ($n = 2$), $T(x_1, x_2) := (2x_1, 3x_2)$, and $\lambda = 2$ supplies an explicit **Non-Vacuity Witness**: the nonzero vector $(1, 0) \in \mathbb{F}^2$ satisfies $T(1, 0) = 2(1, 0)$, so $2$ is an eigenvalue of $T$, while $(2I_{\mathbb{F}^2} - T)(x_1, x_2) = (0, -x_2)$ is non-invertible and $\det(2I_{\mathbb{F}^2} - T) = 0$.
 
 ---
 ### Equivalence via Invertibility

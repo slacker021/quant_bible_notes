@@ -1,0 +1,15 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.SignReversalUnderPairwiseSlotTransposition
+
+/-!
+# Verification Companion: SignReversalUnderPairwiseSlotTransposition
+# Target Module: QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.SignReversalUnderPairwiseSlotTransposition
+-/
+
+section SignReversalUnderPairwiseSlotTranspositionCheck
+
+open QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2
+
+#check @sign_reversal_under_pairwise_slot_transposition
+#check @sign_reversal_under_pairwise_slot_transposition_witness
+
+end SignReversalUnderPairwiseSlotTranspositionCheck

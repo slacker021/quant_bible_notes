@@ -41,6 +41,16 @@ $$
 g'(0) = \lim_{x \to 0} \frac{g(x) - g(0)}{x} = \operatorname{tr} T.
 $$
 
+Moreover, for every $x \in \mathbb{F} \setminus \{0\}$, step 2 yields
+$$
+g(x) - 1 - x \operatorname{tr} T = x^2 \sum_{k=0}^{n-2} (-1)^{n+k} c_k x^{n-k-2},
+$$
+where the sum is empty (and equal to $0$) when $n = 1$, and every exponent satisfies $n - k - 2 \ge 0$ when $n \ge 2$. For $0 < |x| \le 1$, the triangle inequality and $|x|^{n-k-2} \le 1$ give
+$$
+|g(x) - 1 - x \operatorname{tr} T| \le \left(\sum_{k=0}^{n-2} |c_k|\right) |x|^2,
+$$
+which also holds at $x = 0$ since $g(0) = 1$. Hence $\det(I_V + xT) = 1 + x \operatorname{tr} T + O(x^2)$ as $x \to 0$.
+
 $$
 \textbf{Q.E.D.}
 $$

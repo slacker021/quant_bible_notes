@@ -7,7 +7,7 @@ Taking $V = \mathbb{F}^2$ ($n = m = 2$), $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \en
 
 ---
 ### Multiplicativity for Linear Operators
-Because [[Proof of One-Dimensionality of Top-Degree Alternating Forms|$\dim V^{(n)}_{\mathrm{alt}} = 1$]], there exists a nonzero alternating $n$-linear form $\alpha \in V^{(n)}_{\mathrm{alt}}$. For any $v_1, \dots, v_n \in V$, applying the definitions of $\alpha_{ST}$, $\alpha_S$, $\det S$, $\alpha_T$, and $\det T$ in succession yields
+Because $V^{(n)}_{\mathrm{alt}}$ is [[Proof of One-Dimensionality of Top-Degree Alternating Forms|one-dimensional]] ($\dim V^{(n)}_{\mathrm{alt}} = 1$), there exists a nonzero alternating $n$-linear form $\alpha \in V^{(n)}_{\mathrm{alt}}$. For any $v_1, \dots, v_n \in V$, applying the definitions of $\alpha_{ST}$, $\alpha_S$, $\det S$, $\alpha_T$, and $\det T$ in succession yields
 $$
 \begin{aligned}
 \alpha_{ST}(v_1, \dots, v_n) &= \alpha(ST v_1, \dots, ST v_n) \\

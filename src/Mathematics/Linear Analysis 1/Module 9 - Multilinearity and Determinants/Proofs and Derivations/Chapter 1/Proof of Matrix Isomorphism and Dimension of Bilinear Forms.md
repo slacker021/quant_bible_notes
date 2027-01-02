@@ -62,7 +62,7 @@ Verify that $\Phi \circ \Psi = I_{\mathbb{F}^{n,n}}$ and $\Psi \circ \Phi = I_{V
    $$
    Thus $\Psi(\Phi(\beta)) = \beta_{\mathcal{M}(\beta)} = \beta$.
 
-Because $\Phi$ and $\Psi$ are linear maps that are mutual inverses, both $\beta \mapsto \mathcal{M}(\beta)$ and $A \mapsto \beta_A$ are [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]] between $V^{(2)}$ and $\mathbb{F}^{n,n}$. Since [[Chapter 4 - Invertibility and Isomorphisms|isomorphic finite-dimensional vector spaces have equal dimension]],
+Because $\Phi$ and $\Psi$ are linear maps that are mutual inverses, both $\beta \mapsto \mathcal{M}(\beta)$ and $A \mapsto \beta_A$ are [[Chapter 4 - Invertibility and Isomorphisms|isomorphisms]] between $V^{(2)}$ and $\mathbb{F}^{n,n}$. By the [[Proof of Equivalence of Invertibility and Bijectivity for Linear Maps|equivalence of invertibility and bijectivity for linear maps]], $\Psi$ is both injective and surjective. By the [[Proof of Vector Space Structure and Dimension of Matrix Spaces|vector space structure and dimension of matrix spaces]], the $n^2$ standard matrix units $E_{j,k} \in \mathbb{F}^{n,n}$ ($1 \le j, k \le n$) form a basis of $\mathbb{F}^{n,n}$. Applying [[Proof of Image Preservation of Linear Independence and Spanning Lists|image preservation of linear independence and spanning lists]] to $\Psi$ shows that the $n^2$ bilinear forms $\Psi(E_{j,k}) = \beta_{E_{j,k}}$ ($1 \le j, k \le n$) are linearly independent in $V^{(2)}$ and span $\operatorname{range} \Psi = V^{(2)}$, forming a finite basis of $V^{(2)}$. Thus $V^{(2)}$ is finite-dimensional, and since [[Chapter 4 - Invertibility and Isomorphisms|isomorphic finite-dimensional vector spaces have equal dimension]],
 $$
 \dim V^{(2)} = \dim \mathbb{F}^{n,n} = n^2 = (\dim V)^2.
 $$

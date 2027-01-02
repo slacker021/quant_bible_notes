@@ -7,7 +7,7 @@ Taking $W = \mathbb{F}^2$, $V = \mathcal{P}_1(\mathbb{F})$, $S(a, b) := a + bx$ 
 
 ---
 ### Pullback of Alternating Top-Degree Forms
-Let $\tau \in W^{(n)}_{\mathrm{alt}}$ be an arbitrary [[Chapter 2 - Alternating Multilinear Forms|alternating $n$-linear form]] on $W$. Define $\alpha : V^n \to \mathbb{F}$ by
+Let $\tau \in W^{(n)}_{\mathrm{alt}}$ be an arbitrary [[Chapter 2 - Alternating Multilinear Forms|alternating multilinear form]] of degree $n$ on $W$. Define $\alpha : V^n \to \mathbb{F}$ by
 $$
 \alpha(v_1, \dots, v_n) := \tau(S^{-1}v_1, \dots, S^{-1}v_n) \qquad (v_1, \dots, v_n \in V). \tag{1}
 $$
@@ -36,7 +36,7 @@ $$
 &= (\det T)\,\tau(w_1, \dots, w_n).
 \end{aligned}
 $$
-Hence $\tau_{S^{-1}TS} = (\det T)\tau$ for every $\tau \in W^{(n)}_{\mathrm{alt}}$. Because [[Proof of One-Dimensionality of Top-Degree Alternating Forms|$\dim W^{(n)}_{\mathrm{alt}} = 1$]], a nonzero $\tau \in W^{(n)}_{\mathrm{alt}}$ exists, so the unique scalar characterizing $S^{-1}TS$ in the [[Chapter 3 - Determinants|definition of the operator determinant]] is $\det(S^{-1}TS) = \det T$.
+Hence $\tau_{S^{-1}TS} = (\det T)\tau$ for every $\tau \in W^{(n)}_{\mathrm{alt}}$. Because [[Proof of One-Dimensionality of Top-Degree Alternating Forms|the space of top-degree alternating forms is one-dimensional]], $\dim W^{(n)}_{\mathrm{alt}} = 1$, so a nonzero $\tau \in W^{(n)}_{\mathrm{alt}}$ exists; thus the unique scalar characterizing $S^{-1}TS$ in the [[Chapter 3 - Determinants|definition of the operator determinant]] is $\det(S^{-1}TS) = \det T$.
 
 $$
 \textbf{Q.E.D.}

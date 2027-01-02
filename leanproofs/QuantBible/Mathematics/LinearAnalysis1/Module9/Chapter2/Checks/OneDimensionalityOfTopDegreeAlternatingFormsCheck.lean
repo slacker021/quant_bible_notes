@@ -1,0 +1,16 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.OneDimensionalityOfTopDegreeAlternatingForms
+
+/-!
+# Verification Companion: OneDimensionalityOfTopDegreeAlternatingForms
+# Target Module: QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.OneDimensionalityOfTopDegreeAlternatingForms
+-/
+
+section OneDimensionalityOfTopDegreeAlternatingFormsCheck
+
+open QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2
+
+#check @alternatingFormsSubmodule
+#check @one_dimensionality_of_top_degree_alternating_forms
+#check @one_dimensionality_of_top_degree_alternating_forms_witness
+
+end OneDimensionalityOfTopDegreeAlternatingFormsCheck

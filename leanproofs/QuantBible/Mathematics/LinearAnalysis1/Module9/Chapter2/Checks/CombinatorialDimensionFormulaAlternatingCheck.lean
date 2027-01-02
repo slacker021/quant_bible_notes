@@ -1,0 +1,16 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.CombinatorialDimensionFormulaAlternating
+
+/-!
+# Verification Companion: CombinatorialDimensionFormulaAlternating
+# Target Module:
+  QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.CombinatorialDimensionFormulaAlternating
+-/
+
+section CombinatorialDimensionFormulaAlternatingCheck
+
+open QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2
+
+#check @combinatorial_dimension_formula_alternating
+#check @combinatorial_dimension_formula_alternating_witness
+
+end CombinatorialDimensionFormulaAlternatingCheck

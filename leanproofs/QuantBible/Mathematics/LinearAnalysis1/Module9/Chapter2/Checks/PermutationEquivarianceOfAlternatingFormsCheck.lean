@@ -1,0 +1,16 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.PermutationEquivarianceOfAlternatingForms
+
+/-!
+# Verification Companion: PermutationEquivarianceOfAlternatingForms
+# Target Module:
+  QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.PermutationEquivarianceOfAlternatingForms
+-/
+
+section PermutationEquivarianceOfAlternatingFormsCheck
+
+open QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2
+
+#check @permutation_equivariance_of_alternating_forms
+#check @permutation_equivariance_of_alternating_forms_witness
+
+end PermutationEquivarianceOfAlternatingFormsCheck

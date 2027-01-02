@@ -33,7 +33,10 @@ $$
 &= \alpha(v_1, \dots, v_n).
 \end{aligned} \tag{2}
 $$
-Since $v_1, \dots, v_n \in \mathbb{F}^n$ were arbitrary, step 2 proves that the map $(v_1, \dots, v_n) \mapsto \det(v_1 \ \cdots \ v_n)$ is identically equal to $\alpha$, and hence is an alternating $n$-linear form on $\mathbb{F}^n$.
+Since $v_1, \dots, v_n \in \mathbb{F}^n$ were arbitrary, step 2 proves that the map $(v_1, \dots, v_n) \mapsto \det(v_1 \ \cdots \ v_n)$ is identically equal to $\alpha$, and hence is an alternating $n$-linear form on $\mathbb{F}^n$. Evaluating step 2 at the standard basis $(e_1, \dots, e_n)$ and noting that $(e_1 \ \cdots \ e_n) = I_n$ further yields
+$$
+\det(e_1 \ \cdots \ e_n) = \det I_n = \alpha(e_1, \dots, e_n) = 1.
+$$
 
 $$
 \textbf{Q.E.D.}

@@ -7,7 +7,7 @@ Taking $V = \mathbb{F}^2$ ($n = 2$) and $T(x_1, x_2) := (2x_1, 3x_2)$ supplies a
 
 ---
 ### Invertibility Implies Nonzero Determinant and Inverse Identity
-Suppose first that $T$ is [[Chapter 4 - Invertibility and Isomorphisms|invertible]], so there exists $T^{-1} \in \mathcal{L}(V)$ satisfying $T T^{-1} = I_V$. Since [[Proof of Elementary Scaling and Eigenbasis Identities for Operator Determinants|$\det I_V = 1$]] and the [[Proof of Multiplicativity of the Determinant for Operators and Matrices|determinant is multiplicative]], we have
+Suppose first that $T$ is [[Chapter 4 - Invertibility and Isomorphisms|invertible]], so there exists $T^{-1} \in \mathcal{L}(V)$ satisfying $T T^{-1} = I_V$. Since [[Proof of Elementary Scaling and Eigenbasis Identities for Operator Determinants|$\det I_V = 1$]] and the [[Proof of Multiplicativity of the Determinant for Operators and Matrices|determinant is multiplicative]], it follows that
 $$
 1 = \det I_V = \det(T T^{-1}) = (\det T)(\det(T^{-1})). \tag{1}
 $$
@@ -28,6 +28,13 @@ $$
 \alpha_T(v, e_2, \dots, e_n) = \alpha(Tv, Te_2, \dots, Te_n) = \alpha(0, Te_2, \dots, Te_n) = 0,
 $$
 contradicting step 2. Thus $\operatorname{null} T = \{0\}$, so $T$ is injective and therefore [[Chapter 4 - Invertibility and Isomorphisms|invertible]].
+
+---
+### Equivalent Formulation for Square Matrices
+For any square matrix $A \in \mathbb{F}^{n, n}$ (with $n \ge 1$), let $T_A \in \mathcal{L}(\mathbb{F}^n)$ be the unique linear operator whose matrix with respect to the [[Chapter 2 - Bases|standard basis]] of $\mathbb{F}^n$ is $\mathcal{M}(T_A) = A$, so that $\det A = \det T_A$ by definition of the matrix determinant. By the [[Proof of Algebraic Laws and One-Sided Invertibility of Square Matrices|operator–matrix invertibility correspondence]], $A$ is invertible if and only if $T_A$ is invertible. Applying the operator result established above to $T_A \in \mathcal{L}(\mathbb{F}^n)$ (where $\dim \mathbb{F}^n = n \ge 1$) shows that $A$ is invertible if and only if $\det A = \det T_A \neq 0$. Moreover, when $A$ (and hence $T_A$) is invertible, the [[Proof of Matrix of an Inverse Operator|matrix of an inverse operator]] identity gives $\mathcal{M}(T_A^{-1}) = (\mathcal{M}(T_A))^{-1} = A^{-1}$, so
+$$
+\det(A^{-1}) = \det(T_A^{-1}) = \frac{1}{\det T_A} = \frac{1}{\det A}.
+$$
 
 $$
 \textbf{Q.E.D.}

@@ -1,0 +1,15 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2.AdjacentEqualityCriterionForAlternatingForms
+
+/-!
+# Verification Companion: AdjacentEqualityCriterionForAlternatingForms
+# Target Module: AdjacentEqualityCriterionForAlternatingForms
+-/
+
+section AdjacentEqualityCriterionForAlternatingFormsCheck
+
+open QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter2
+
+#check @adjacent_equality_criterion_alternating
+#check @adjacent_equality_criterion_alternating_witness
+
+end AdjacentEqualityCriterionForAlternatingFormsCheck

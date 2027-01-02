@@ -53,7 +53,7 @@ Let $v, v_1, v_2 \in V$, $w, w_1, w_2 \in W$, and $\lambda \in \mathbb{F}$, and 
 ### Zero-Vanishing Criterion for Elementary Tensors
 Let $v \in V$ and $w \in W$. Prove that $v \otimes w = 0_{V \otimes W}$ if and only if $v = 0_V$ or $w = 0_W$.
 
-- **Sufficiency ($\Leftarrow$).** Suppose $v = 0_V$. Because every $\varphi \in V'$ satisfies [[Chapter 1 - Vector Space of Linear Maps|$\varphi(0_V) = 0$]], for all $(\varphi, \tau) \in V' \times W'$,
+- **Sufficiency ($\Leftarrow$).** Suppose $v = 0_V$. Because every $\varphi \in V'$ satisfies $\varphi(0_V) = 0$ by [[Chapter 1 - Vector Space of Linear Maps|linearity]], for all $(\varphi, \tau) \in V' \times W'$,
   $$
   (0_V \otimes w)(\varphi, \tau) = \varphi(0_V)\tau(w) = 0 \cdot \tau(w) = 0,
   $$
@@ -63,7 +63,7 @@ Let $v \in V$ and $w \in W$. Prove that $v \otimes w = 0_{V \otimes W}$ if and o
   $$
   so $v \otimes 0_W = 0_{V \otimes W}$.
 
-- **Necessity ($\Rightarrow$).** Prove the contrapositive: suppose $v \neq 0_V$ and $w \neq 0_W$. Because $(v)$ is a list of length $1$ with nonzero entry, $(v)$ is [[Chapter 2 - Linear Independence|linearly independent]] in $V$. [[Chapter 2 - Bases|Extending]] $(v)$ to a basis of the finite-dimensional space $V$ and applying the [[Chapter 1 - Vector Space of Linear Maps|Linear Map Lemma]] yields a linear functional $\varphi \in V'$ such that $\varphi(v) = 1$. Likewise, $(w)$ is linearly independent in $W$, so extending $(w)$ to a basis of $W$ and applying the Linear Map Lemma yields $\tau \in W'$ such that $\tau(w) = 1$. Therefore
+- **Necessity ($\Rightarrow$).** Prove the contrapositive: suppose $v \neq 0_V$ and $w \neq 0_W$. Because $(v)$ is a list of length $1$ with nonzero entry, $(v)$ is [[Chapter 1 - Span and Linear Independence|linearly independent]] in $V$. [[Chapter 2 - Bases|Extending]] $(v)$ to a basis of the finite-dimensional space $V$ and applying the [[Chapter 1 - Vector Space of Linear Maps|Linear Map Lemma]] yields a linear functional $\varphi \in V'$ such that $\varphi(v) = 1$. Likewise, $(w)$ is linearly independent in $W$, so extending $(w)$ to a basis of $W$ and applying the Linear Map Lemma yields $\tau \in W'$ such that $\tau(w) = 1$. Therefore
   $$
   (v \otimes w)(\varphi, \tau) = \varphi(v)\tau(w) = 1 \cdot 1 = 1 \neq 0,
   $$

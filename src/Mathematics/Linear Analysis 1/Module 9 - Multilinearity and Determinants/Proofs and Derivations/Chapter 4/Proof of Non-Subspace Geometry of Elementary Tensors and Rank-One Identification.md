@@ -13,7 +13,7 @@ Suppose for contradiction that $\mathcal{E}(V, W)$ is a subspace of $V \otimes W
 $$
 e_1 \otimes f_1 + e_2 \otimes f_2 = v \otimes w. \tag{1}
 $$
-[[Chapter 2 - Bases|Extend]] $(e_1, e_2)$ to a basis of $V$ and $(f_1, f_2)$ to a basis of $W$. By the [[Chapter 1 - Vector Space of Linear Maps|Linear Map Lemma]], there exist [[Chapter 6 - Duality|dual functionals]] $\varphi_1, \varphi_2 \in V'$ and $\tau_1, \tau_2 \in W'$ satisfying $\varphi_r(e_j) = \delta_{r, j}$ and $\tau_s(f_k) = \delta_{s, k}$ for all $r, j, s, k \in \{1, 2\}$. Evaluating both sides of step 1 at $(\varphi_1, \tau_1)$, $(\varphi_2, \tau_2)$, $(\varphi_1, \tau_2)$, and $(\varphi_2, \tau_1)$ gives
+[[Chapter 2 - Bases|Extend]] $(e_1, e_2)$ to a basis of $V$ and $(f_1, f_2)$ to a basis of $W$. By the [[Chapter 1 - Vector Space of Linear Maps|Linear Map Lemma]], there exist [[Chapter 6 - Duality|dual functionals]] $\varphi_1, \varphi_2 \in V'$ and $\tau_1, \tau_2 \in W'$ satisfying $\varphi_r(e_j) = \delta_{r, j}$ and $\tau_s(f_k) = \delta_{s, k}$ for all $r, j, s, k \in \{1, 2\}$, where $\delta_{p, q} := 1$ if $p = q$ and $0$ otherwise. Evaluating both sides of step 1 at $(\varphi_1, \tau_1)$, $(\varphi_2, \tau_2)$, $(\varphi_1, \tau_2)$, and $(\varphi_2, \tau_1)$ gives
 $$
 \varphi_1(v)\tau_1(w) = 1, \qquad \varphi_2(v)\tau_2(w) = 1, \qquad \varphi_1(v)\tau_2(w) = 0, \qquad \varphi_2(v)\tau_1(w) = 0.
 $$
@@ -29,6 +29,7 @@ Let $m, n \ge 1$ be positive integers, let $(e_1, \dots, e_m)$ denote the [[Chap
 $$
 \Theta\!\left(\sum_{k=1}^n \sum_{j=1}^m A_{j, k} (e_j \otimes f_k)\right) := A = (A_{j, k})_{1 \le j \le m,\, 1 \le k \le n} \in \mathbb{F}^{m, n}.
 $$
+Because $\{e_j \otimes f_k\}_{j = 1, \dots, m;\, k = 1, \dots, n}$ is a basis of $\mathbb{F}^m \otimes \mathbb{F}^n$, $\Theta$ is well-defined and linear, and because it maps this basis bijectively onto the [[Chapter 3 - Matrices|standard matrix-unit basis]] $\{E_{j, k}\}_{1 \le j \le m,\, 1 \le k \le n}$ of $\mathbb{F}^{m, n}$, $\Theta$ is a linear isomorphism.
 For any $v = (v_1, \dots, v_m) = \sum_{j=1}^m v_j e_j \in \mathbb{F}^m$ and $w = (w_1, \dots, w_n) = \sum_{k=1}^n w_k f_k \in \mathbb{F}^n$, [[Proof of Bilinearity and Zero-Vanishing Criterion for Elementary Tensors|bilinearity of the tensor product]] gives
 $$
 v \otimes w = \left(\sum_{j=1}^m v_j e_j\right) \otimes \left(\sum_{k=1}^n w_k f_k\right) = \sum_{k=1}^n \sum_{j=1}^m (v_j w_k)(e_j \otimes f_k),
@@ -37,15 +38,15 @@ so $\Theta(v \otimes w)$ is the matrix $A \in \mathbb{F}^{m, n}$ with entries $A
 
 Prove that $\Theta\bigl(\mathcal{E}(\mathbb{F}^m, \mathbb{F}^n)\bigr) = \{A \in \mathbb{F}^{m, n} : \operatorname{rank} A \le 1\}$:
 
-1. **Inclusion ($\subseteq$).** Let $A = \Theta(v \otimes w)$ with $v = (v_1, \dots, v_m) \in \mathbb{F}^m$ and $w = (w_1, \dots, w_n) \in \mathbb{F}^n$. For each $k \in \{1, \dots, n\}$, the $k$-th column of $A$ is $A_{\cdot, k} = w_k v \in \mathbb{F}^m$. Consequently,
+1. **Inclusion ($\subseteq$).** Let $A = \Theta(v \otimes w)$ with $v = (v_1, \dots, v_m) \in \mathbb{F}^m$ and $w = (w_1, \dots, w_n) \in \mathbb{F}^n$, and let $u \in \mathbb{F}^{m, 1}$ be the column matrix with entries $u_{j, 1} := v_j$ for $1 \le j \le m$. Because $A_{j, k} = v_j w_k = w_k u_{j, 1}$ for all $j \in \{1, \dots, m\}$ and $k \in \{1, \dots, n\}$, the $k$-th column of $A$ is $A_{\cdot, k} = w_k u \in \mathbb{F}^{m, 1}$ for each $k \in \{1, \dots, n\}$. Consequently,
    $$
-   \operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) \subseteq \operatorname{span}(v).
+   \operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) \subseteq \operatorname{span}(u) \subseteq \mathbb{F}^{m, 1}.
    $$
-   Because $\dim \operatorname{span}(v) \le 1$, it follows that the [[Chapter 3 - Matrices|matrix rank]] satisfies $\operatorname{rank} A = \dim \operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) \le 1$ by [[Chapter 3 - Dimension|dimension monotonicity]].
+   Because $\dim \operatorname{span}(u) \le 1$, it follows that the [[Chapter 3 - Matrices|matrix rank]] satisfies $\operatorname{rank} A = \dim \operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) \le 1$ by [[Chapter 3 - Dimension|dimension monotonicity]].
 
 2. **Reverse inclusion ($\supseteq$).** Conversely, let $A \in \mathbb{F}^{m, n}$ satisfy $\operatorname{rank} A \le 1$.
-   - If $\operatorname{rank} A = 0$, then $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) = \{0_{\mathbb{F}^m}\}$, so $A = 0_{\mathbb{F}^{m, n}} = \Theta(0_{\mathbb{F}^m} \otimes 0_{\mathbb{F}^n}) \in \Theta\bigl(\mathcal{E}(\mathbb{F}^m, \mathbb{F}^n)\bigr)$.
-   - If $\operatorname{rank} A = 1$, then the column space $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) \subseteq \mathbb{F}^m$ has dimension $1$, so there exists a nonzero vector $v = (v_1, \dots, v_m) \in \mathbb{F}^m$ forming a [[Chapter 2 - Bases|basis]] of this column space. Hence, for each $k \in \{1, \dots, n\}$, there exists a unique scalar $w_k \in \mathbb{F}$ such that $A_{\cdot, k} = w_k v$, meaning $A_{j, k} = v_j w_k$ for all $j \in \{1, \dots, m\}$ and $k \in \{1, \dots, n\}$. Setting $w := (w_1, \dots, w_n) \in \mathbb{F}^n$ gives $A = \Theta(v \otimes w) \in \Theta\bigl(\mathcal{E}(\mathbb{F}^m, \mathbb{F}^n)\bigr)$.
+   - If $\operatorname{rank} A = 0$, then $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) = \{0_{m, 1}\}$, so $A_{\cdot, k} = 0_{m, 1}$ for all $k \in \{1, \dots, n\}$, hence $A = 0_{m, n} = \Theta(0_{\mathbb{F}^m} \otimes 0_{\mathbb{F}^n}) \in \Theta\bigl(\mathcal{E}(\mathbb{F}^m, \mathbb{F}^n)\bigr)$.
+   - If $\operatorname{rank} A = 1$, then the column space $\operatorname{span}(A_{\cdot, 1}, \dots, A_{\cdot, n}) \subseteq \mathbb{F}^{m, 1}$ has dimension $1$, so there exists a nonzero column matrix $u \in \mathbb{F}^{m, 1}$ forming a [[Chapter 2 - Bases|basis]] of this column space. Hence, for each $k \in \{1, \dots, n\}$, there exists a unique scalar $w_k \in \mathbb{F}$ such that $A_{\cdot, k} = w_k u$, meaning $A_{j, k} = w_k u_{j, 1} = u_{j, 1} w_k$ for all $j \in \{1, \dots, m\}$ and $k \in \{1, \dots, n\}$. Setting $v := (u_{1, 1}, \dots, u_{m, 1}) \in \mathbb{F}^m$ and $w := (w_1, \dots, w_n) \in \mathbb{F}^n$ yields $A_{j, k} = v_j w_k$ for all $j \in \{1, \dots, m\}$ and $k \in \{1, \dots, n\}$, so $A = \Theta(v \otimes w) \in \Theta\bigl(\mathcal{E}(\mathbb{F}^m, \mathbb{F}^n)\bigr)$.
 
 Therefore, under the identification $\Theta : \mathbb{F}^m \otimes \mathbb{F}^n \to \mathbb{F}^{m, n}$, the set of elementary tensors $\mathcal{E}(\mathbb{F}^m, \mathbb{F}^n)$ corresponds precisely to the set of $m$-by-$n$ matrices over $\mathbb{F}$ of rank at most $1$.
 $$

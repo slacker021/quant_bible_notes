@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], and let $V$ be a finite-dimensional nonzero inner product space over $\mathbb{F}$ with [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle$, induced norm $\|\cdot\|$, and [[Chapter 3 - Dimension|dimension]] $n := \dim V \ge 1$. Let $S, T \in \mathcal{L}(V)$ be [[Chapter 1 - Vector Space of Linear Maps|linear operators on $V$]] such that $S$ is [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|unitary]] and $T$ is [[Chapter 3 - Positive Operators|positive]].
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], and let $V$ be a finite-dimensional nonzero inner product space over $\mathbb{F}$ with [[Chapter 1 - Inner Products and Norms|inner product]] $\langle \cdot, \cdot \rangle$, induced norm $\|\cdot\|$, and [[Chapter 3 - Dimension|dimension]] $n := \dim V \ge 1$. Let $S, T \in \mathcal{L}(V)$ be [[Chapter 1 - Vector Space of Linear Maps|linear operators]] on $V$ such that $S$ is [[Chapter 4 - Isometries, Unitary Operators, and Matrix Factorization|unitary]] and $T$ is [[Chapter 3 - Positive Operators|positive]].
 
 Taking $V = \mathbb{F}^2$ ($n = 2$) with the standard inner product, $S_0(z_1, z_2) := (-z_2, z_1)$ (unitary, with $\det S_0 = 1$ and $|\det S_0| = 1$), and $T_0(z_1, z_2) := (4z_1, 9z_2)$ (positive, with $\det T_0 = 36 \ge 0$, $\sqrt{T_0}(z_1, z_2) = (2z_1, 3z_2)$, and $\det \sqrt{T_0} = 6 = \sqrt{\det T_0}$) supplies an explicit **Non-Vacuity Witness** satisfying all hypotheses simultaneously.
 
@@ -18,7 +18,7 @@ $$
 
 ---
 ### Nonnegativity of the Determinant of a Positive Operator
-Because $T \in \mathcal{L}(V)$ is positive, $T$ is [[Chapter 3 - Positive Operators|self-adjoint]]. By the [[Chapter 2 - The Spectral Theorem|Real or Complex Spectral Theorem]], there exists an orthonormal basis $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$, with corresponding eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{F}$. For each $k \in \{1, \dots, n\}$, positivity of $T$ and $\|e_k\| = 1$ give
+Because $T \in \mathcal{L}(V)$ is positive, $T$ is [[Chapter 3 - Positive Operators|self-adjoint]] (and hence normal, since $T^* T = T^2 = T T^*$). By the [[Chapter 2 - The Spectral Theorem|Real or Complex Spectral Theorem]], there exists an orthonormal basis $(e_1, \dots, e_n)$ of $V$ consisting of eigenvectors of $T$, with corresponding eigenvalues $\lambda_1, \dots, \lambda_n \in \mathbb{F}$. For each $k \in \{1, \dots, n\}$, positivity of $T$ and $\|e_k\| = 1$ give
 $$
 \lambda_k = \lambda_k \langle e_k, e_k \rangle = \langle \lambda_k e_k, e_k \rangle = \langle T e_k, e_k \rangle \ge 0. \tag{2}
 $$

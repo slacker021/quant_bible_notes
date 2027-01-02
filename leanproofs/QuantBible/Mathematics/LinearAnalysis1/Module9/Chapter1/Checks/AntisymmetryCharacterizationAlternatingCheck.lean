@@ -1,0 +1,15 @@
+import QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter1.AntisymmetryCharacterizationAlternating
+
+/-!
+# Verification Companion: AntisymmetryCharacterizationAlternating
+# Target Module: QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter1.AntisymmetryCharacterizationAlternating
+-/
+
+section AntisymmetryCharacterizationAlternatingCheck
+
+open QuantBible.Mathematics.LinearAnalysis1.Module9.Chapter1
+
+#check @antisymmetry_characterization_alternating
+#check @antisymmetry_characterization_alternating_witness
+
+end AntisymmetryCharacterizationAlternatingCheck

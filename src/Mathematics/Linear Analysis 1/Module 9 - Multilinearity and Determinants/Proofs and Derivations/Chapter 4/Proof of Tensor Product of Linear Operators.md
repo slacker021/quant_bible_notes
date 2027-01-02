@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], and let $V$ and $W$ be [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector spaces over $\mathbb{F}$ with $m := \dim V \ge 1$ and $n := \dim W \ge 1$. Let $S, S_1, S_2 \in \mathcal{L}(V)$ and $T, T_1, T_2 \in \mathcal{L}(W)$ be [[Chapter 3 - Linear Maps|linear operators]]. For the adjoint identity, assume further that $V$ and $W$ are equipped with [[Chapter 1 - Inner Products and Norms|inner products]] $\langle \cdot, \cdot \rangle$ and that $V \otimes W$ is equipped with the [[Proof of Existence and Uniqueness of the Tensor-Product Inner Product|unique tensor-product inner product]] satisfying $\langle v \otimes w, u \otimes x \rangle = \langle v, u \rangle \langle w, x \rangle$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Scalar Fields and Coordinate Spaces|scalar field]], and let $V$ and $W$ be [[Chapter 3 - Dimension|finite-dimensional]] nonzero vector spaces over $\mathbb{F}$ with $m := \dim V \ge 1$ and $n := \dim W \ge 1$. Let $S, S_1, S_2 \in \mathcal{L}(V)$ and $T, T_1, T_2 \in \mathcal{L}(W)$ be [[Chapter 1 - Vector Space of Linear Maps|linear operators]]. For the adjoint identity, assume further that $V$ and $W$ are equipped with [[Chapter 1 - Inner Products and Norms|inner products]] $\langle \cdot, \cdot \rangle$ and that $V \otimes W$ is equipped with the [[Proof of Existence and Uniqueness of the Tensor-Product Inner Product|unique tensor-product inner product]] satisfying $\langle v \otimes w, u \otimes x \rangle = \langle v, u \rangle \langle w, x \rangle$.
 
 Taking $V = W = \mathbb{C}^2$ with the standard inner product, $S(z_1, z_2) := (iz_1, 2z_2)$, and $T(w_1, w_2) := (3w_1 + w_2, w_2)$ supplies an explicit **Non-Vacuity Witness**: $S$ and $T$ are invertible with $S^{-1}(z_1, z_2) = (-iz_1, \frac{1}{2}z_2)$ and $T^{-1}(w_1, w_2) = (\frac{1}{3}(w_1 - w_2), w_2)$, $(S \otimes T)^{-1} = S^{-1} \otimes T^{-1}$, and $(S \otimes T)^* = S^* \otimes T^*$ where $S^*(z_1, z_2) = (-iz_1, 2z_2)$ and $T^*(w_1, w_2) = (3w_1, w_1 + w_2)$.
 
@@ -51,7 +51,7 @@ $$
 $$
 Hence $S \otimes T$ is [[Chapter 4 - Invertibility and Isomorphisms|invertible]] with $(S \otimes T)^{-1} = S^{-1} \otimes T^{-1}$.
 
-Conversely, suppose that $S \otimes T$ is invertible. Assume for contradiction that $S$ is not invertible. Because $V$ is finite-dimensional, non-invertibility of $S$ implies that $S$ is [[Chapter 4 - Invertibility and Isomorphisms|not injective]], so there exists $v \in V \setminus \{0\}$ such that $Sv = 0$. Since $W$ is nonzero, there exists $w \in W \setminus \{0\}$. By the [[Chapter 3 - Linear Maps|linear map lemma]], choose $\varphi \in V'$ with $\varphi(v) = 1$ and $\tau \in W'$ with $\tau(w) = 1$. Then $(v \otimes w)(\varphi, \tau) = \varphi(v)\tau(w) = 1 \neq 0$, so $v \otimes w \neq 0$. However, by step 2 and bilinearity of $\otimes$,
+Conversely, suppose that $S \otimes T$ is invertible. Assume for contradiction that $S$ is not invertible. Because $V$ is finite-dimensional, non-invertibility of $S$ implies that $S$ is [[Chapter 4 - Invertibility and Isomorphisms|not injective]], so there exists $v \in V \setminus \{0\}$ such that $Sv = 0$. Since $W$ is nonzero, there exists $w \in W \setminus \{0\}$. By [[Proof of Separation by Linear Functionals and Null-Space Proportionality|separation of vectors by linear functionals]], choose $\varphi \in V'$ with $\varphi(v) = 1$ and $\tau \in W'$ with $\tau(w) = 1$. Then $(v \otimes w)(\varphi, \tau) = \varphi(v)\tau(w) = 1 \neq 0$, so $v \otimes w \neq 0$. However, by step 2 and bilinearity of $\otimes$,
 $$
 (S \otimes T)(v \otimes w) = (Sv) \otimes (Tw) = 0 \otimes (Tw) = (0 \cdot 0) \otimes (Tw) = 0 \cdot \bigl(0 \otimes (Tw)\bigr) = 0,
 $$
@@ -59,9 +59,9 @@ contradicting the injectivity of $S \otimes T$. Therefore $S$ is invertible. By 
 
 ---
 ### Part (d): Adjoint Identity
-Assume $V$ and $W$ are inner product spaces. Let $(e_1, \dots, e_m)$ be a [[Chapter 2 - Bases|basis]] of $V$ and $(f_1, \dots, f_n)$ be a basis of $W$, so that $\{e_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a [[Chapter 4 - Tensor Products|basis of $V \otimes W$]].
+Assume $V$ and $W$ are inner product spaces. Let $(e_1, \dots, e_m)$ be a [[Chapter 2 - Bases|basis]] of $V$ and $(f_1, \dots, f_n)$ be a basis of $W$, so that $\{e_j \otimes f_k\}_{j=1,\dots,m;\, k=1,\dots,n}$ is a [[Chapter 4 - Tensor Products|basis]] of $V \otimes W$.
 
-For any simple tensors $v \otimes w$ and $u \otimes x$ in $V \otimes W$, step 2 and the [[Proof of Existence and Uniqueness of the Tensor-Product Inner Product|defining property of the tensor-product inner product]] together with the [[Chapter 3 - Adjoints|definition of the adjoints]] $S^*$ and $T^*$ yield
+For any simple tensors $v \otimes w$ and $u \otimes x$ in $V \otimes W$, step 2 and the [[Proof of Existence and Uniqueness of the Tensor-Product Inner Product|defining property of the tensor-product inner product]] together with the [[Chapter 1 - Self-Adjoint and Normal Operators|definition of the adjoints]] $S^*$ and $T^*$ yield
 $$
 \begin{aligned}
 \langle (S \otimes T)(v \otimes w),\, u \otimes x \rangle &= \langle (Sv) \otimes (Tw),\, u \otimes x \rangle \\
@@ -85,7 +85,7 @@ $$
 &= \langle z,\, (S^* \otimes T^*) \zeta \rangle.
 \end{aligned}
 $$
-Because the [[Chapter 3 - Adjoints|adjoint of an operator]] on a finite-dimensional inner product space is uniquely characterized by this identity, it follows that $(S \otimes T)^* = S^* \otimes T^*$.
+Because the [[Chapter 1 - Self-Adjoint and Normal Operators|adjoint of an operator]] on a finite-dimensional inner product space is uniquely characterized by this identity, it follows that $(S \otimes T)^* = S^* \otimes T^*$.
 $$
 \textbf{Q.E.D.}
 $$

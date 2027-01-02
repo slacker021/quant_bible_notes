@@ -12,6 +12,7 @@ $$
 \begin{gather}
 0 = \alpha(u + w, u + w) = \alpha(u, u + w) + \alpha(w, u + w) = \alpha(u, u) + \alpha(u, w) + \alpha(w, u) + \alpha(w, w). \tag{1}
 \end{gather}
+$$
 Because $\alpha$ is alternating, $\alpha(u, u) = 0$ and $\alpha(w, w) = 0$. Substituting these values into step 1 yields $\alpha(u, w) + \alpha(w, u) = 0$, and adding $-\alpha(w, u)$ to both sides establishes $\alpha(u, w) = -\alpha(w, u)$.
 
 ---
@@ -21,6 +22,7 @@ $$
 \begin{gather}
 2\alpha(v, v) = \alpha(v, v) + \alpha(v, v) = 0. \tag{2}
 \end{gather}
+$$
 Because $\operatorname{char}(\mathbb{F}) \neq 2$, the scalar $2 \in \mathbb{F}$ is nonzero and possesses the multiplicative inverse $\frac{1}{2} \in \mathbb{F}$. Multiplying both sides of step 2 by $\frac{1}{2}$ yields $\alpha(v, v) = 0$. Because $v \in V$ was arbitrary, $\alpha \in V^{(2)}_{\mathrm{alt}}$.
 
 $$

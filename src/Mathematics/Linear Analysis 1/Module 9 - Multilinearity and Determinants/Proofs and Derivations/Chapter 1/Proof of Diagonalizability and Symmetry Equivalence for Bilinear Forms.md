@@ -1,7 +1,7 @@
 ---
 dg-publish: true
 ---
-Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], noting that $\operatorname{char}(\mathbb{F}) = 0 \neq 2$. Let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with $n := [[Chapter 3 - Dimension|\dim V]] \ge 1$, and let $\rho \in V^{(2)}$ be a bilinear form on $V$.
+Let $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$ denote the [[Chapter 1 - Formal Vector Fields|scalar field]], noting that $\operatorname{char}(\mathbb{F}) = 0 \neq 2$. Let $V$ be a finite-dimensional nonzero vector space over $\mathbb{F}$ with [[Chapter 3 - Dimension|dimension]] $n := \dim V \ge 1$, and let $\rho \in V^{(2)}$ be a bilinear form on $V$.
 
 Taking $V = \mathbb{F}^2$ and $\rho((x_1, x_2), (y_1, y_2)) = x_1 y_2 + x_2 y_1$ supplies an explicit **Non-Vacuity Witness**: $\rho \in V^{(2)}_{\mathrm{sym}}$; with respect to the standard basis $\bigl((1, 0), (0, 1)\bigr)$, $\mathcal{M}(\rho) = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ is symmetric; and with respect to the basis $\bigl((1, 1), (1, -1)\bigr)$, $\mathcal{M}(\rho) = \begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix}$ is diagonal.
 
@@ -54,7 +54,7 @@ Taking $V = \mathbb{F}^2$ and $\rho((x_1, x_2), (y_1, y_2)) = x_1 y_2 + x_2 y_1$
   $$
   The restriction $\rho|_{U \times U}$ belongs to $U^{(2)}_{\mathrm{sym}}$. By the induction hypothesis, there exists a basis $(e_1, \dots, e_{n-1})$ of $U$ such that $\mathcal{M}\bigl(\rho|_{U \times U}, (e_1, \dots, e_{n-1})\bigr)$ is a diagonal matrix.
 
-  Because $v \notin U = \operatorname{span}(e_1, \dots, e_{n-1})$ and $(e_1, \dots, e_{n-1})$ is linearly independent, the appended list $\mathcal{B} := (e_1, \dots, e_{n-1}, v)$ is [[Chapter 1 - Span and Linear Independence|linearly independent]] and has length $n = \dim V$, so $\mathcal{B}$ is a [[Chapter 3 - Dimension|basis of $V$]].
+  Because $v \notin U = \operatorname{span}(e_1, \dots, e_{n-1})$ and $(e_1, \dots, e_{n-1})$ is linearly independent, the appended list $\mathcal{B} := (e_1, \dots, e_{n-1}, v)$ is [[Chapter 1 - Span and Linear Independence|linearly independent]] and has length $n = \dim V$, so $\mathcal{B}$ is a [[Chapter 3 - Dimension|basis]] of $V$.
 
   For every $k \in \{1, \dots, n - 1\}$, $e_k \in U$ gives $\rho(e_k, v) = 0$, and symmetry of $\rho$ gives $\rho(v, e_k) = \rho(e_k, v) = 0$. For all $j, k \in \{1, \dots, n - 1\}$ with $j \neq k$, $\rho(e_j, e_k) = \rho|_{U \times U}(e_j, e_k) = 0$ by the choice of $(e_1, \dots, e_{n-1})$. Therefore $\mathcal{M}(\rho, \mathcal{B})$ is a diagonal matrix.
 
